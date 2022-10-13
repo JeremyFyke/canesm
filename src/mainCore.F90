@@ -44,14 +44,11 @@ contains
   !!     in this driver. We access the variables and parameters
   !!     through use statements for modules:
 
-  subroutine main_core_driver(NML, runyr, IMONTH, DOM, NDAY, metTimeIndex, ncount, & ! in 
-                              IYEAR, IDAY, lastDOY, metDone, N) ! out/inout
+  subroutine main_core_driver(NML, runyr, NDAY, ncount, IDAY, lastDOY, leapnow, N)
 
-    use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
-                                   DELT, TFREZ
+    use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, DELT, TFREZ
     use ctemStateVars,      only : vrot, vgat, c_switch, ctem_tile, tracer
     use classStateVars,     only : class_gat, class_rot, initDiagnosticVars, class_out
-    use modelStateDrivers,  only : updateInput, updateMet
     use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
     use classGatherScatter, only : classGather, classScatter
     use ctemGatherScatter,  only : ctems2, ctemg1, ctemg2
@@ -65,24 +62,18 @@ contains
     implicit none
 
     ! Arguments
-    integer, intent(in) :: NML           !< Counter representing number of mosaic tiles on modelled domain that are land
-    integer, intent(in) :: runyr         !< Year of the model run (counts up starting with readMetStartYear continously, even if metLoop > 1)
-    integer, intent(in) :: IMONTH        !< Month of the year simulation is in.
-    integer, intent(in) :: DOM           !< Day of month counter
-    integer, intent(in) :: NDAY          !< Number of short (physics) timesteps in one day. e.g., if physics timestep is 15 min this is 48.
-    integer, intent(in) :: metTimeIndex  !< Counter used to move through the meteorological input arrays
-    integer, intent(in) :: NCOUNT        !< Counter for daily averaging
+    integer, intent(in) :: NML     !< Counter representing number of mosaic tiles on modelled domain that are land
+    integer, intent(in) :: runyr   !< Year of the model run (counts up starting with readMetStartYear continously, even if metLoop > 1)
+    integer, intent(in) :: NDAY    !< Number of short (physics) timesteps in one day. e.g., if physics timestep is 15 min this is 48.
+    integer, intent(in) :: NCOUNT  !< Counter for daily averaging
 
-    integer, intent(out)   :: IYEAR      !< Year of run
+    integer, intent(in) :: IDAY    !< Julian day of the year (computed in updateMet, which is not done for CanESM, so must be passed in).
+    integer, intent(in) :: lastDOY !< Initialized to 365 days, can be overwritten later if leap = true and it is a leap year.
+    logical, intent(in) :: leapnow !< Leap year flag
+    integer, intent(inout) :: N    !< Time loop counter
 
-    integer, intent(inout) :: IDAY       !< Julian day of the year (computed in updateMet, which is not done for CanESM, so must be passed in).
-    integer, intent(inout) :: lastDOY    !< Initialized to 365 days, can be overwritten later if leap = true and it is a leap year.
-    logical, intent(inout) :: metDone    !< Logical switch when the end of the stored meteorological array is reached.
-    integer, intent(inout) :: N          !< Time loop counter
 
     ! Local variables
-    integer :: IHOUR   !< Hour of day
-    integer :: IMIN    !< Minutes elapsed in current hour
     integer :: NMW     !< Counter representing number of mosaic tiles on modelled domain that are lakes
     integer :: NLANDCS !< Number of modelled areas that contain subareas of canopy over snow
     integer :: NLANDGS !< Number of modelled areas that contain subareas of snow over bare ground
@@ -90,9 +81,6 @@ contains
     integer :: NLANDG  !< Number of modelled areas that contain subareas of bare ground
     integer :: NLANDI  !< Number of modelled areas that are ice sheets
     integer :: I, J, K, L, M
-
-    ! leap year flag (if the switch 'leap' is true, this will be used, otherwise it remains false)
-    logical :: leapnow
 
     !    =================================================================================
 
@@ -681,7 +669,6 @@ contains
                                                           !!          the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
                                                           !!          useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
                                                           !!          useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme. 
-    fixedYearOBSWETF  => c_switch%fixedYearOBSWETF,     & !< integer: set the year to use for observed wetland fraction if transientOBSWETF is false. 
     IDISP             => c_switch%IDISP,                & !< integer: if idisp=0, vegetation displacement heights are ignored,
                                                           !!          because the atmospheric model considers these to be part
                                                           !!          of the "terrain".
@@ -760,23 +747,14 @@ contains
     faregat           => vgat%faregat,                  & !< real, dimension(:)    :!(ilg) ! the ROT is FAREROT 
 
     ! Model switches:
-    agcm_classic_on   => c_switch%agcm_classic_on,      & !< logical: 
+    !agcm_classic_on   => c_switch%agcm_classic_on,      & !< logical:  Not currently used, but might be needed in the future.
     ctem_on           => c_switch%ctem_on,              & !< logical: 
     Ncycle_on         => c_switch%Ncycle_on,            & !< logical:
     dofire            => c_switch%dofire,               & !< logical: 
     PFTCompetition    => c_switch%PFTCompetition,       & !< logical: 
     lnduseon          => c_switch%lnduseon,             & !< logical: 
-    fertilizeron      => c_switch%fertilizeron,         & !< logical:
-    depositionon      => c_switch%depositionon,         & !< logical: 
-    transientCO2      => c_switch%transientCO2,         & !< logical: 
     doMethane         => c_switch%doMethane,            & !< logical: 
-    transientCH4      => c_switch%transientCH4,         & !< logical: 
-    transientPOPD     => c_switch%transientPOPD,        & !< logical: 
-    transientOBSWETF  => c_switch%transientOBSWETF,     & !< logical: 
-    transientFER      => c_switch%transientFER,         & !< logical:
-    transientDEP      => c_switch%transientDEP,         & !< logical:
     inibioclim        => c_switch%inibioclim,           & !< logical: 
-    leap              => c_switch%leap,                 & !< logical: 
 
     ! ROW vars:
 
@@ -1415,17 +1393,6 @@ contains
 
     !    =================================================================================
 
-    leapnow = .false.
-
-    if ( .not. agcm_classic_on ) then
-      !
-      !> Update the meteorological forcing data for current time step
-      !
-      call updateMet(metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone)
-    end if
-
-    !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
-
     if (N == 0) then
   
       ! This section should only execute the first time through the time loop.
@@ -1524,65 +1491,6 @@ contains
     end if ! if (N == 0)
 
     N = N + 1
-
-    ! Check if we are on the first timestep of the day
-    if (ihour == 0 .and. imin == 0) then
-
-      ! Find the daylength of this day
-      daylrow = findDaylength(real(iday),radjrow(1)) ! following rest of code, radjrow is always given index of 1 offline.
-      
-      if ( .not. agcm_classic_on ) then
-        ! Update the lightning if fire is on and transientLGHT is true
-        if (dofire .and. ctem_on) call updateInput('LGHT',runyr,imonth = imonth,iday = iday,dom = DOM)
-
-        ! Update the wetland fractions if we are using read-in wetland fractions
-        if (ctem_on .and. doMethane .and. (transientOBSWETF .or. fixedYearOBSWETF /= - 9999)) then
-          call updateInput('OBSWETF',runyr,imonth = imonth,iday = iday,dom = DOM)
-        end if
-
-        ! Check if this is the first day of the year
-        if (iday == 1) then
-
-          ! Check if this year is a leap year, and if so adjust the monthdays, monthend and mmday values.
-          if (leap) call findLeapYears(iyear,leapnow,lastDOY)
-
-          ! If needed, update values that were read in from the accessory input files (popd, wetlands, lightning...)
-          if (ctem_on) then
-
-            if (transientCO2) call updateInput('CO2',runyr)
-            if (useTracer > 0 .and. transientCO2) call updateInput('tracerCO2',runyr)
-            if (doMethane .and. transientCH4) call updateInput('CH4',runyr)
-            if (dofire .and. transientPOPD) call updateInput('POPD',runyr)
-            if (lnduseon) then
-              call updateInput('LUC',runyr)
-            else ! If landuse change is not on, then set the next years landcover to be
-              ! the same as this years.
-              nfcancmxrow = pfcancmxrow
-            end if
-
-            if (Ncycle_on) then
-                if (fertilizeron .and. transientFER) call updateInput('FER',runyr)
-                if (depositionon .and. transientDEP) call updateInput('DEP',runyr)
-            end if
-
-            ! Reset the peatland degree days counter (JM:FLAG is this ok for S. Hemi to be Jan 1?)
-            pddrow = 0
-
-          end if
-        end if ! first day
-      end if ! not agcm
-    end if ! first timestep
-
-    !> The cosine of the solar zenith angle COSZ is calculated from the day of
-    !> the year, the hour, the minute and the latitude using basic radiation geometry,
-    !> and (avoiding vanishingly small numbers) is assigned to CSZROW.  The fractional
-    !> cloud cover FCLOROW is commonly not available so a rough estimate is
-    !> obtained by setting it to 1 when precipitation is occurring, and to the fraction
-    !> of incoming diffuse radiation XDIFFUS otherwise (assumed to be 1 when the sun
-    !> is at the horizon, and 0.10 when it is at the zenith). These calculations are
-    !> done in findCloudiness
-
-    if ( .not. agcm_classic_on ) call findCloudiness(nltest, imin, ihour, iday, lastDOY)
 
     !> atmosphericVarsCalc evaluates a series of derived atmospheric variables
 

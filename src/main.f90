@@ -29,8 +29,9 @@ contains
     use classGatherScatter, only : classGatherPrep
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
                                    ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
-    use modelStateDrivers,  only : read_initialstate, write_restart, getInput, deallocInput, getMet
-    use generalUtils,       only : run_model, findPermafrostVars, initRandomSeed, checksumCalc, makeDOYArray
+    use modelStateDrivers,  only : read_initialstate, write_restart, deallocInput, getMet, updateMet, getInput, updateInput
+    use generalUtils,       only : run_model, findPermafrostVars, initRandomSeed, checksumCalc, makeDOYArray, &
+                                   findDaylength, findLeapYears, findCloudiness
     use metDisaggModule,    only : disaggMet
     use outputManager,      only : consecDays
 
@@ -45,16 +46,19 @@ contains
     integer :: lastDOY             !< Initialized to 365 days, can be overwritten later is leap = true and it is a leap year.
     integer :: metTimeIndex        !< Counter used to move through the meteorological input arrays
     logical :: metDone             !< Logical switch when the end of the stored meteorological array is reached.
+    logical :: leapnow             !< Leap year flag (if the switch 'leap' is true, this will be used, otherwise it remains false)
     integer :: runyr               !< Year of the model run (counts up starting with readMetStartYear continously, even if metLoop > 1)
 
+    integer :: N       !< Timestep counter
     integer :: NCOUNT  !< Counter for daily averaging
     integer :: NDAY    !< Number of short (physics) timesteps in one day. e.g., if physics timestep is 15 min this is 48.
+    integer :: IYEAR   !< Year of run
     integer :: IMONTH  !< Month of the year simulation is in.
+    integer :: IDAY    !< Julian day of the year
+    integer :: IHOUR   !< Hour of day
+    integer :: IMIN    !< Minutes elapsed in current hour
     integer :: DOM     !< Day of month counter
     integer :: NT      !<
-    integer :: IDAY    !< Julian day of the year
-    integer :: IYEAR   !< Year of run
-    integer :: N       !< Timestep counter
 
     integer :: NML     !< Counter representing number of mosaic tiles on modelled domain that are land
 
@@ -111,8 +115,13 @@ contains
     lnduseon          => c_switch%lnduseon,             & !< logical: 
     fertilizeron      => c_switch%fertilizeron,         & !< logical:
     depositionon      => c_switch%depositionon,         & !< logical: 
+    transientCO2      => c_switch%transientCO2,         & !< logical: 
     doMethane         => c_switch%doMethane,            & !< logical: 
+    transientCH4      => c_switch%transientCH4,         & !< logical: 
+    transientPOPD     => c_switch%transientPOPD,        & !< logical: 
     transientOBSWETF  => c_switch%transientOBSWETF,     & !< logical: 
+    transientFER      => c_switch%transientFER,         & !< logical:
+    transientDEP      => c_switch%transientDEP,         & !< logical:
     doAnnualOutput    => c_switch%doAnnualOutput,       & !< logical: 
     doMonthOutput     => c_switch%doMonthOutput,        & !< logical: 
     doDayOutput       => c_switch%doDayOutput,          & !< logical: 
@@ -122,10 +131,16 @@ contains
                                                           !!          not coordinates, when running a sub-region 
     ! ROW:
     ipeatlandrow     => vrot%ipeatland,                 & !< integer, dimension(:,:) : This is first set in read_from_ctm. 
+    daylrow          => vrot%dayl,                      & !< real, dimension(:) : 
+    pfcancmxrow      => vrot%pfcancmx,                  & !< real, dimension(:,:,:) : 
+    nfcancmxrow      => vrot%nfcancmx,                  & !< real, dimension(:,:,:) : 
+    pddrow           => vrot%pdd,                       & !< real, dimension(:,:) : 
+
     latIndexROW      => class_rot%latIndexROW,          & !< real, dimension(:) : Index of grid cell being run on the input files grid (latitude)
     lonIndexROW      => class_rot%lonIndexROW,          & !< real, dimension(:) : Index of grid cell being run on the input files grid (longitude)
     DLONROW          => class_rot%DLONROW,              & !< real, dimension(:) : 
     DLATROW          => class_rot%DLATROW,              & !< real, dimension(:) : 
+    RADJROW          => class_rot%RADJROW,              & !< real, dimension(:) : Latitude of grid cell (positive north of equator) [rad] 
     ZBLDROW          => class_rot%ZBLDROW,              & !< real, dimension(:) : 
     ZDHROW           => class_rot%ZDHROW,               & !< real, dimension(:) : 
     ZDMROW           => class_rot%ZDMROW,               & !< real, dimension(:) : 
@@ -286,12 +301,77 @@ contains
 
     mainModelLoop: do while (run_model)
 
+      leapnow = .false.
+
+      !
+      !> Update the meteorological forcing data for current time step
+      !
+      call updateMet(metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone)
+
+      ! Check if we are on the first timestep of the day
+      if (ihour == 0 .and. imin == 0) then
+  
+        ! Find the daylength of this day
+        daylrow = findDaylength(real(iday),radjrow(1)) ! following rest of code, radjrow is always given index of 1 offline.
+        
+        ! Update the lightning if fire is on and transientLGHT is true
+        if (dofire .and. ctem_on) call updateInput('LGHT',runyr,imonth = imonth,iday = iday,dom = DOM)
+  
+        ! Update the wetland fractions if we are using read-in wetland fractions
+        if (ctem_on .and. doMethane .and. (transientOBSWETF .or. fixedYearOBSWETF /= - 9999)) then
+          call updateInput('OBSWETF',runyr,imonth = imonth,iday = iday,dom = DOM)
+        end if
+  
+        ! Check if this is the first day of the year
+        if (iday == 1) then
+  
+          ! Check if this year is a leap year, and if so adjust the monthdays, monthend and mmday values.
+          if (leap) call findLeapYears(iyear,leapnow,lastDOY)
+  
+          ! If needed, update values that were read in from the accessory input files (popd, wetlands, lightning...)
+          if (ctem_on) then
+  
+            if (transientCO2) call updateInput('CO2',runyr)
+            if (useTracer > 0 .and. transientCO2) call updateInput('tracerCO2',runyr)
+            if (doMethane .and. transientCH4) call updateInput('CH4',runyr)
+            if (dofire .and. transientPOPD) call updateInput('POPD',runyr)
+            if (lnduseon) then
+              call updateInput('LUC',runyr)
+            else ! If landuse change is not on, then set the next years landcover to be
+              ! the same as this years.
+              nfcancmxrow = pfcancmxrow
+            end if
+  
+            if (Ncycle_on) then
+                if (fertilizeron .and. transientFER) call updateInput('FER',runyr)
+                if (depositionon .and. transientDEP) call updateInput('DEP',runyr)
+            end if
+  
+            ! Reset the peatland degree days counter (JM:FLAG is this ok for S. Hemi to be Jan 1?)
+            pddrow = 0
+  
+          end if
+        end if ! first day
+      end if ! first timestep
+  
+      !> The cosine of the solar zenith angle COSZ is calculated from the day of
+      !> the year, the hour, the minute and the latitude using basic radiation geometry,
+      !> and (avoiding vanishingly small numbers) is assigned to CSZROW.  The fractional
+      !> cloud cover FCLOROW is commonly not available so a rough estimate is
+      !> obtained by setting it to 1 when precipitation is occurring, and to the fraction
+      !> of incoming diffuse radiation XDIFFUS otherwise (assumed to be 1 when the sun
+      !> is at the horizon, and 0.10 when it is at the zenith). These calculations are
+      !> done in findCloudiness
+  
+      call findCloudiness(nltest, imin, ihour, iday, lastDOY)
+
       !> classGatherPrep assigns values to vectors governing the gather-scatter operations
       call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
                             NML, 1, NMTEST, NMTEST, NLAT, ILG, 1, NLTEST)
 
-      call main_core_driver(NML, runyr, IMONTH, DOM, NDAY, metTimeIndex, ncount, & ! in 
-                            IYEAR, IDAY, lastDOY, metDone, N) ! out/inout
+      !> The call to main_core_driver is the same in both CLASSIC and CanAM.
+      !> Changes to it and all common routines must be applicable to both models.
+      call main_core_driver(NML, runyr, NDAY, ncount, IDAY, lastDOY, leapnow, N)
 
       if (ncount == nday) then
 
