@@ -162,9 +162,10 @@ esac
 # determine where the compilation will happen
 if (( local_compilation == 1 )); then
     # compile locally
+    #   - use readlink to avoid just copying a link to another source repo
     canesm_src="$(pwd)/tmp_canesm_build"
     echo "compiling in a local, temporary, source location: $canesm_src"
-    cp -rp ${CANESM_SRC_ROOT} ${canesm_src}
+    cp -rp $(readlink -f ${CANESM_SRC_ROOT}) ${canesm_src}
 else 
     # compile in the source location
     canesm_src=${CANESM_SRC_ROOT}
