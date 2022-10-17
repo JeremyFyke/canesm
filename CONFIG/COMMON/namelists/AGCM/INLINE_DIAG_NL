@@ -1,4 +1,19 @@
-&cosp_nl
+! This file contains all namelists for diagnostic calculations within CanAM
+! (block: diag_switches). Each diagnostic switch activates its corresponding
+! parameters. The naming convention for basic branching is: switch_"feature"_diag.
+! Further subbranching or parameters are then defined in the namelists
+! "feature"_diag_switches and "feature"_diag_param, respectively.
+
+! ----------------- Switches for CanAM diagnostics --------------------------
+&diag_switches
+   !--- Switches to turn on diagnostics within CanAM
+   switch_cosp_diag   = .false.       ! Switch to turn on COSP diagnostics
+   switch_pbl_diag    = .false.       ! Switch to turn on planetary boundary layer diagnostics
+/
+
+! ----------------- COSP ----------------------------------------------------
+&cosp_diag_param
+   !--- Parameters for the diagnostics related to COSP
 ! ISCCP simulator
 ! By default these ISCCP simulator options are true when COSP turned on
   Lisccp_sim=.false.
@@ -26,7 +41,6 @@
   Lclhcalipsoliq=.true.  ! Liquid, ice and undefined cloud fractions
   Lcllcalipsoliq=.true.
   Lclmcalipsoliq=.true.
-  Lclhcalipsoliq=.true.
   Lcltcalipsoliq=.true.
   Lclhcalipsoice=.true.
   Lcllcalipsoice=.true.
@@ -93,4 +107,24 @@
 
 ! COSP calling frequency, can be multiples of ISRAD
   ISCOSP=4
+/
+
+! ----------------- Planetary bouyndary layer -------------------------------
+&pbl_diag_init
+   !--- List of initialization values to allocate arrays for boundary layer diagnostics
+   iz_pbl_state  = 8       ! Dimension of the array z_pbl_state which prescribes heights to
+                           ! evaluate boundary layer state variables
+   iz_pbl_gust   = 7       ! Dimension of the array z_pbl_wust which prescribes heights to
+                           ! evaluate wind gusts in the boundary layer
+/
+&pbl_diag_param
+   !--- Parameters for planetary boundary layer diagnostics
+   z_pbl_state = 2,10,50,100,150,200,250,300  ! Predefined heights (m) to evaluate state variables in the planetary boundary layer.
+   z_pbl_gust  = 10,50,100,150,200,250,300    ! Predefined heights (m) to evaluate wind gusts.
+/
+
+&pbl_diag_switches
+   !--- Switches to control further subbranching of boundary layer diagnostics
+   switch_pbl_state_heights   = .false.       ! Switch to calculate state variables on predefined heights (z_pbl_state)
+   switch_pbl_wind_gust       = .false.       ! Switch to estimate wind gusts on predefined heights (z_pbl_gust)
 /
