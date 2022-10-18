@@ -321,20 +321,20 @@ if (( compile_nemo == 1 )) ; then
 
     # compile nemo executable
     echo 'build-nemo -p $EXEC_STORAGE_DIR '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-    build-nemo -c -p $EXEC_STORAGE_DIR "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
+    build-nemo -s "move" -p $EXEC_STORAGE_DIR "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
 fi
 
 wait
 echo "Compiling ALL - DONE!"
-echo "Check for compilation errors in .compile-canesm-* !"
+echo "Storing executables in ${EXEC_STORAGE_DIR}!"
 
 #================================================
 # Store Executables (ocean done within build-nemo)
 #================================================
 # move executables
-(( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target
-(( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/${coupler_exec} $cpl_target
-(( compile_diags == 1 )) && cp -rf ${CanDIAG_build_dir}/bin $diag_bin_dir
+(( compile_atmos == 1 )) && { rm -f $agcm_target; mv ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target; }
+(( compile_cpl == 1 ))   && { rm -f $cpl_target;  mv ${CPL_build_dir}/${coupler_exec} $cpl_target; }
+(( compile_diags == 1 )) && { rm -rf $diag_bin_dir; mv ${CanDIAG_build_dir}/bin $diag_bin_dir; }
 if (( local_compilation == 1 )); then
     # clean up temporary local repo
     rm -rf ${canesm_src} 
@@ -370,3 +370,4 @@ if (( compile_diags == 1 )); then
     is_file_or_valid_link ${diag_bin_dir} || echo "Failed to build candiag binaries!"
 fi
 
+echo "Check for compilation errors in .compile-canesm-* !"
