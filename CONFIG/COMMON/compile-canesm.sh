@@ -233,13 +233,9 @@ if (( compile_diags == 1 )) ; then
     if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exists == 0 )) ; then
         echo "Compiling CanDIAG..."
 
-        # check if the reference library was previously linked in
-        if [[ -L "bin" ]]; then
-            make clean 2> /dev/null # swallow warnings about no arguments
-        fi
-
-        # clean if user requested it
-        if (( clean_compile == 1 )); then 
+        # clean the build directory if the reference lib was previously linked in,
+        #   or requested by the user
+        if [[ -L "bin" ]] || (( clean_compile == 1 )) ; then
             make clean 2> /dev/null # swallow warnings about no arguments
         fi
 
@@ -254,8 +250,6 @@ if (( compile_diags == 1 )) ; then
         echo "Using CanDIAG Reference Library..."
         make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
         ln -s ${CANDIAG_REF_PATH}/build/bin bin
-        ln -s ${CANDIAG_REF_PATH}/build/lib64 lib64
-        ln -s ${CANDIAG_REF_PATH}/build/lib32 lib32
     fi
     cd $WRK_DIR
 fi
