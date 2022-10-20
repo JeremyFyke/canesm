@@ -14,18 +14,30 @@
 
 ! Here the physics options are specified
 &phys_options
+      decay_strat_aerosol = .false. ! Control if the stratospheric aerosols decay from initial value
+      use_tke = .false.             ! use .true. to turn on TKE scheme
+      solar_refraction = .true.     ! Control if direct-beam is refracted in solar radiative transfer
+      zero_thermal_source = .false. ! Control using thermal sources in thermal radiative transfer
+      gas_chem=.false.              ! logical flag to run with gas phase chemistry
+      scheme_nogwd="SCINOCCA"       ! Select non-oro GWD scheme. Other options are HINES and MEDKLA (for Medvedev-Klaassen)
+      new_duinit = .false.          ! Control if using updated version of routine to initialize soil fields for dust emission
 /
 
-&switches
-      !--- Switches to control branches in CanAM.  Needs to start with "switch_"
-      switch_decay_strat_aerosol = .false. ! Control if the stratospheric aerosols decay from initial value
-      switch_use_tke = .false.             ! use .true. to turn on TKE scheme
-      switch_solar_refraction = .true.     ! Control if direct-beam is refracted in solar radiative transfer
-      switch_zero_thermal_source = .false. ! Control using thermal sources in thermal radiative transfer
-      switch_gas_chem=.false.              ! logical flag to run with gas phase chemistry
-      switch_mam=.false.                   ! logical flag to run in high-top mode
-      switch_scheme_nogwd="SCINOCCA"       ! Select non-oro GWD scheme. Other options are HINES and MEDKLA (for Medvedev-Klaassen)
-      switch_new_duinit = .false.          ! Control if using updated version of routine to initialize soil fields for dust emission
+! Sizes and dimensions used in the Physics
+&phys_dims
+  ntld   = 1
+  ntlk   = 3
+  ntwt   = 2
+  levoz  = 49
+  levox  = 19
+  ioxtyp = 1
+  ioztyp = 6
+/
+
+&CTEM_PARAMS
+  initpool      = -1000, ! switch for method initializing CTEM carbon pools (0: init to 0, year: init from that year from file on disk, negative val: init from coupler restart
+  lndcvrmod     = 01850, ! switch to control how land cover is updated (12345: update cont. from yr to yr (1850 -> 2100), year: keep july cover for that year)
+  lndcvr_offset = 00000, ! offset between model year and calendar year
 /
 
 &adjustable_parm

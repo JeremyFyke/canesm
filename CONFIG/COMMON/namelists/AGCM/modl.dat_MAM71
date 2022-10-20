@@ -35,36 +35,33 @@
   ilaun=43
 /
 
+&agcm_sizes
+  nlatd   = 96,         ! number of gaussian latitudes on the dynamics grid
+  lonsld  = 192,        ! number of longitudes on the dynamics grid
+  lond    = 192         ! number of grid points per slice for dynamics
+  nlat    = 64,         ! number of gaussian latitudes on the physics grid
+  lonsl   = 128,        ! number of longitudes on the physics grid
+  lonp    = 128,        ! number of grid points per slice for physics
+  ilev    = 71,         ! number of vertical model levels
+  levs    = 71,         ! number of vertical moisture levels
+  nnodex  = 32,         ! number of (smp?) nodes used to run the AGCM
+  ilg     = 131
+  ilgd    = 195
+  lmtotal = 64
+/
+!  ntrac=16,             ! total number of tracers in the AGCM
+!  ntraca=12,            ! number of advected tracers in the AGCM
+
 ! Other critical scalar parameters need to define the structure of CanAM
 &CRIT_PARAM_CANAM_SCALAR
   lmt=63,               ! spectral truncation wave number
-  nlatd=96,             ! number of gaussian latitudes on the dynamics grid
-  lonsld=192,           ! number of longitudes on the dynamics grid
-  lond=192              ! number of grid points per slice for dynamics
-  nlat=64,              ! number of gaussian latitudes on the physics grid
-  lonsl=128,            ! number of longitudes on the physics grid
   lon=128,              ! number of grid points per slice for physics
   lay=2,
-  ilev=71,              ! number of vertical model levels
-  levs=71,              ! number of vertical moisture levels
-  ntrac=16,             ! total number of tracers in the AGCM
-  ntraca=12,            ! number of advected tracers in the AGCM
   coord=ET15,
   plid=.0575,
-  ntld=1,               ! number of land tiles in CLASS
-  ntlk=3,               ! number of lake tiles in CLASS
-  ntwt=2,               ! number of water tiles in CLASS
   iflm=1,               ! integer switch to control fractional land mask (1 -> on)
-  ioztyp=6,             ! integer switch to control input ozone distribution
-  ioxtyp=0,             ! integer switch to control input oxidant distribution
   nnode_a=32,           ! number of (smp?) nodes used to run the AGCM - this doesn't seem to be the right name.. it gets changed to NNODEX in the code
   NRFP=1
-/
-
-&CTEM_PARAMS
-  initpool=-1000,       ! switch for method initializing CTEM carbon pools (0: init to 0, year: init from that year from file on disk, negative val: init from coupler restart
-  lndcvrmod="01850",    ! switch to control how land cover is updated (12345: update cont. from yr to yr (1850 -> 2100), year: keep july cover for that year)
-  lndcvr_offset="00000",! offset between model year and calendar year
 /
 
 ! The following namelist is related to surface tiling
