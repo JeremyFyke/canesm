@@ -11,28 +11,14 @@
                     !   0 -> just outputs the input variables
                     !   1 -> if bails if there are inconsistencies
   newrun=0,
-  levs1=80,         ! TODO: assess removing this variable as its redudant and need to be equal to levs if this namelist is used (kount=0 only)
+  levs1=80,         ! number of vertical moisture levels; for initialization runs (kount=0 only)
 
   incd=1,
-  issp=72,
-  isgg=72,
-  israd=288,
-  isen=1,
-  iepr=0,
-  icsw=12,
-  iclw=12,
-  isbeg=36,
   jlatpr=0,
-  istr=72,
-  ishf=4,
-  isst=6,
-  iocean=00001,
-  icemod=00001,
   delt=300.0,       ! AGCM time-step
   ifdiff=0,
   icoordc="ET15",
   iyear=1850,
-  ilaun=47
 /
 
 &agcm_sizes
@@ -64,137 +50,118 @@
   NRFP=1
 /
 
-! The following namelist is related to surface tiling
-&SURFACE_TILES_LIST
-! Tile indices (for land)
-  iltgen=1,
-! Tile indices for in-land water bodies (un-resolved lakes, resolved water, and resolved ice)
-  iktulk=1,
-  iktrwt=2,
-  iktric=3,
-! Tile indices for ocean(open ocean and sea-ice)
-  iwtwat=1,
-  iwtsic=2,
+&agcm_options
+  agcm_river_routing = .true.
+  biogeochem = .true.
+  cf_sites = .false.
+  dynrhs = .false.
+  isavdts = .false.
+  myrssti = .false.
+  parallel_io = .true.
+  relax = .false.
+  timers = .false.
+  use_canam_32bit = .true.
+  rcm = .false.
 /
 
-! The following namelist is related to tracers specifications in CanAM
-! Configurations related to tracers' attributes and corrections
-! Eg. tracers_inp_list = ' CO2,ADV=1,PHS=1,SRF=2,WET=0,DRY=0,CCH=0,IC=0,XREF=0.0,XPOW=1.0,MW=44.011,BNDC=0.0'
-! NAME: Tracer short name (4-letter characters)
-! ADV:  Integer flag to indicate if tracer is to be advected or not
-! PHS:  Integer flag to indicate if physics is applied to the tracer (I/0)
-! SRF:  Integer flag to indicate availability of surface fluxes;
-!       chem (generic?) tracers have special flags -1 and -2
-! WET:  Integer flag to indicate if tracer undergoes wet deposition
-! DRY:  Integer flag to indicate if tracer undergoes dry deposition
-! CCH:  Integer flag to indicate if tracer undergoes convective transport
-! XREF: Reference value for hybrid tracer
-! XPOW: Reference power value for hybrid tracer
-! MW:   Molecular weight (-1 means no chemistry and not used)
-! BNDC: Real-valued tracer boundary condition concentration (for generic/passive
-!       tracers; formerly contrac)
-!
-&tracer_config
- tracers_inp_list = ' ',
+! Parameters for relaxation scheme
+&relax_parm
+      !--- Set the relaxation parameters
+      relax_spc = 1             ! spectral nudging
+      relax_spc_bc = 0          ! spectral climatological nudging
 
- ! Variables related to hybrid transfer for moisture
- sref=   7.27E-3,
- spow=        1.,
- itrvarc="QHYB",
- moistc="QHYB",
+      relax_tg1 = 0             ! Ground temperature level 1 nudging
+      relax_tg1_bc = 0          ! Ground temperature level 1 climatological nudging
 
- reset_tracer_at_kount = 0 ! kount value at which tracer corrections are reset
-                           ! (typically the kount value in the 1st restart file of the run)
- reset_tracer_corr = 0     ! reset all tracer corrections computed in ENERSVB if set to 1
- reset_xsfx_corr = 0       ! reset CO2 tracer corrections XC* in GCM18 if set to 1
-/
+      relax_wg1 = 0             ! Ground moisture level 1 nudging
+      relax_wg1_bc = 0          ! Ground moisture level 1 climatological nudging
 
-! Emission scenario modes:
-! The "em_aerosol_scn_mode" parameter determines the emissions to be used from sources
-! which **could** be transient in nature, as follows:
-!  em_aerosol_scn_mode =   -1     continuously update aerosol emissions time series from data in the file "lltrans"
-!                      = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "lltrans"
-!                      =    0     use AEROCOMM data which has repeated annual cycle
-! NOTE!!! For now, there must be a consistency between this switch and the cpp directive
-!         "transient_aerosol_emissions" in the cppdef_config.h file. That is, for em_aerosol_scn_mode=0,
-!         one must use "#undef transient_aerosol_emissions" and alternatively otherwise,
-!         "#def transient_aerosol_emissions". There is a consistency check done in the
-!         AGCM driver to ensure that this does not slip under the radar. Once the
-!         methodology is in place, the direct cpp directive will be removed and these
-!         comments modified to reflect the documentation of how things are done.
-!
-! The "conc_ozone_scn_mode" parameter determines concentrations which **could** be transient in nature, as follows:
-!
-! conc_ozone_scn_mode  =   -1     continuously update ozone concentrations form data in the file "oztrans"
-!                      = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "oztrans"
-!                      =    0     use the data in the file "ozclim_zonal", which has repeated annual cycle
-! NOTE!!! For now, there must be a consistency between this switch and the cpp directive
-!         "transient_ozone_concentrations" in the cppdef_config.h file. That is, for conc_ozone_scn_mode=0,
-!         one must use "#undef transient_ozone_concentrations" and alternatively otherwise,
-!         "#def transient_ozone_concentrations". There is a consistency check done in the
-!         AGCM driver to ensure that this does not slip under the radar. Once the
-!         methodology is in place, the direct cpp directive will be removed and these
-!         comments modified to reflect the documentation of how things are done.
-!
-! xxx_scn_mode =   -1     continuously update emission from 1850 to 2100
-!              = yyyymmdd use the emission of day "dd" of month "mm" of the year "yyyy"
-!              = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100
-!              =    0   turn it off
-!
-! The ghg_xxx_scn_mode parameters determine how the data in ghg_scenario is to be interpolated.
-!  ghg_xxx is one of ghg_co2, ghg_ch4, ghg_n2o, ghg_f11, ghg_f12, ghg_f113, ghg_f114
-!
-! ghg_xxx_scn_mode =   -1     continuously update GHG time series from data in the file
-!                  = YYYYMMDD use a constant value from YYYY/MM/DD
-!                  = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100
-!                  =    0     use a default constant value (the value set in radcons4)
-! The default value when ghg_xxx_scn_mode is not set is "0"
-!
-! The "vtau_scn_mode" parameter determines the nature of the time variations in the stratospheric aerosols.
-!
-! vtau_scn_mode  =   -1     continuously update stratospheric aerosols form data in the file "vtau"
-!                =  YYYYMM  use a constant value from YYYY/MM in the file "vtau"
-!                = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "vtau"
-! The default value when vtau_scn_mode is not set is -1.  This means that the run will die if
-! the runs extends longer than the available dataset.
-! The vtaufile_type parameter defines the "type" of the stratospheric aerosol forcing file.
-! vtaufile_type = 1 is a dataset that only contains optical thickness at 550 nm
-!   - for example, sato_volcanic_4_tau_t63_1850_2300_monthly
-! vtaufile_type = 2 is a dataset that contains optical properties in the CCCma radiation bands
-! with data on pressure levels
-!   - for example, cmip_canesm_radiation_185001-201412_v1
-! NOTE: The value of vtaufile_type and vtaufile must be consistent or the run will crash
-!
-! The "vtau_offset_year" offset year for the file with the stratospheric aerosols.
-!
-! vtau_offset_year  =   0 (default) read the forcing data for the same year as the model year
-!                   =  +N read the forcing data for the year ($year + N)
-!                   =  -N read the forcing data for the year ($year - N)
-&em_scenario_cfgs
-  em_aerosol_scn_mode = 0
-  conc_ozone_scn_mode = 0
-  em_co2_scn_mode = 0
+      relax_ocn = 0             ! Upper ocean (SST/SIC/SICN) nudging
+      relax_ocn_bc = 0          ! Upper ocean climatological nudging
 
-  ghg_co2_scn_mode = 0
-  ghg_ch4_scn_mode = 0
-  ghg_n2o_scn_mode = 0
-  ghg_f11_scn_mode = 0
-  ghg_f12_scn_mode = 0
-  ghg_f113_scn_mode = 0
-  ghg_f114_scn_mode = 0
+      iperiod_spc=6             ! Spectral nudging cycle in hours.
+      iperiod_lnd=24            ! Land nudging cycle in hours.
+      iperiod_lnd_clm=6         ! Land climatological nudging cycle in hours.
+      iperiod_ocn=24            ! Ocean nudging cycle in hours.
+      iperiod_ocn_clm=24        ! Ocean climatological nudging cycle in hours.
 
-  ghg_co2_scn_offset = 0.d0
-  ghg_ch4_scn_offset = 0.d0
-  ghg_n2o_scn_offset = 0.d0
-  ghg_f11_scn_offset = 0.d0
-  ghg_f12_scn_offset = 0.d0
-  ghg_f113_scn_offset = 0.d0
-  ghg_f114_scn_offset = 0.d0
+      relax_p=1.                ! VORT vorticity relaxation switch.
+      relax_c=1.                ! DIV  divergence relaxation switch.
+      relax_t=1.                ! TEMP temperature relaxation switch.
+      relax_es=1.               ! ES   humidity relaxation switch.
+      relax_ps=0.               ! PS   ln(surface pressure) relaxation switch.
 
-  vtau_scn_mode=0
-  vtaufile_type=2
-  vtau_offset_year=0
+      tauh_p=24.                ! VORT relaxation time scale in hours
+      tauh_c=24.                ! DIV  relaxation time scale in hours
+      tauh_t=24.                ! TEMP relaxation time scale in hours
+      tauh_es=24.               ! HUM  relaxation time scale in hours
+      tauh_ps=24.               ! PS   relaxation time scale in hours
 
+      tauh_tg1=72.              ! TG1 relaxation time scale in hours
+      tauh_wg1=72.              ! WG1 relaxation time scale in hours
+
+      ntrunc_p=21               ! truncation of VORT tendencies
+      ntrunc_c=21               ! truncation of DIV  tendencies
+      ntrunc_t=21               ! truncation of TEMP tendencies
+      ntrunc_es=21              ! truncation of HUM  tendencies
+      ntrunc_ps=21              ! truncation of PS   tendencies
+
+      itrunc_tnd = 1            ! itrunc_tnd - (0/1) truncate tendency with truncf
+      itrunc_anl = 0            ! trunc_anl - (0/1) truncate analysis data towards which model is nudged
+
+      ivfp=0                    ! =0, no vertical profile to nudge everywhere with equal strength
+                                ! =1, use vertical profile at the top to reduce nudging near the top
+                                ! =2 vertical profile at the bottom to reduce nudging near the bottom
+                                ! =3 vertical profile both at the top and bottom to reduce nudging at both ends
+
+      sgtop=0.001               ! top full levels (0.001~1hPa)
+      shtop=0.001               ! top half levels (0.001~1hPa)
+
+      sgfullt_p=0.010           ! where to start reducing forcing (0.010~10hPa)
+      sgfullt_c=0.010           ! where to start reducing forcing (0.010~10hPa)
+      shfullt_t=0.010           ! where to start reducing forcing (0.010~10hPa)
+      shfullt_e=0.010           ! where to start reducing forcing (0.010~10hPa)
+
+      sgdampt_p=0.010           ! reduction factor from sgfull to sgtop (0.01=1%)
+      sgdampt_c=0.010           ! reduction factor from sgfull to sgtop (0.01=1%)
+      shdampt_t=0.010           ! reduction factor from shfull to shtop (0.01=1%)
+      shdampt_e=0.010           ! reduction factor from shfull to shtop (0.01=1%)
+
+      sgbot=0.995               ! bottom full levels (0.995~995hPa)
+      shbot=0.995               ! bottom half levels (0.995~995hPa)
+      sgfullb_p=0.850           ! where to start reducing forcing (0.850~850hPa)
+      sgfullb_c=0.850           ! where to start reducing forcing (0.850~850hPa)
+      shfullb_t=0.850           ! where to start reducing forcing (0.850~850hPa)
+      shfullb_e=0.850           ! where to start reducing forcing (0.850~850hPa)
+
+      sgdampb_p=0.010           ! reduction factor from sgfulb to sgbot (0.01=1%)
+      sgdampb_c=0.010           ! reduction factor from sgfulb to sgbot (0.01=1%)
+      shdampb_t=0.010           ! reduction factor from shfulb to shbot (0.01=1%)
+      shdampb_e=0.010           ! reduction factor from shfulb to shbot (0.01=1%)
+
+      tauh_sst=72.              ! in hours - nudging time scale for SSTs
+      tauh_edge=72.             ! in hours - nudging time scale for sea-ice mass (SIC) near edge
+                                ! may use shorter time scale since it is better observed
+      tauh_sic=168.             ! in hours - nudging time scale for sea-ice mass (SIC)
+
+      rlx_sst=1.                ! convert delta sst to heat tendency
+      rlx_sic=1.                ! convert delta sic to heat tendency
+
+      rlx_tbeg=1.               ! turn on/off (1/0) tbeg heat tendency
+      rlx_tbei=1.               ! turn on/off (1/0) tbei heat tendency
+      rlx_tbes=1.               ! turn on/off (1/0) tbes heat tendency
+
+      rlc_tbeg=0.               ! turn on/off (1/0) tbeg heat clim. tendency
+      rlc_tbei=0.               ! turn on/off (1/0) tbei heat clim. tendency
+      rlc_tbes=0.               ! turn on/off (1/0) tbes heat clim. tendency
+
+      rlx_sbeg=1.               ! turn on/off (1/0) sbeg heat tendency
+      rlx_sbei=1.               ! turn on/off (1/0) sbei heat tendency
+      rlx_sbes=1.               ! turn on/off (1/0) sbes heat tendency
+
+      rlc_sbeg=0.               ! turn on/off (1/0) sbeg heat clim. tendency
+      rlc_sbei=0.               ! turn on/off (1/0) sbei heat clim. tendency
+      rlc_sbes=0.               ! turn on/off (1/0) sbes heat clim. tendency
 /
 
 ! Details about the vertical layer information (from the critical parameters)
