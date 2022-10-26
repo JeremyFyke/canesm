@@ -111,6 +111,15 @@ if [[ $RUNID != $runid_env ]]; then
   exit 1
 fi
 
+#==========================================================
+# Run code checking and update logs for ECCC platforms
+#==========================================================
+if (( CODE_CHECKS == 1 )) ; then 
+    [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    strict_check $flgs $runid compilation
+    [[ $? -ne 0 ]] && exit 1
+fi
+
 #=========================
 # Set inherited variables
 #=========================
@@ -158,7 +167,6 @@ case $optimization_level in
         ;;
 esac
 
-
 # determine where the compilation will happen
 if (( local_compilation == 1 )); then
     # compile locally
@@ -181,7 +189,7 @@ source $compilation_env_file
 #==========================================================
 if (( CODE_CHECKS == 1 )) ; then 
     [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-    strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
+    strict_check $flgs $runid compilation
     [[ $? -ne 0 ]] && exit 1
 fi
 
