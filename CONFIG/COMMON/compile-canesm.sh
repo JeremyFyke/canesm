@@ -320,7 +320,6 @@ fi
 
 wait
 echo "Compiling ALL - DONE!"
-echo "Storing executables in ${EXEC_STORAGE_DIR}!"
 
 #================================================
 # Store Executables (ocean done within build-nemo)
@@ -332,6 +331,14 @@ echo "Storing executables in ${EXEC_STORAGE_DIR}!"
 if (( local_compilation == 1 )); then
     # clean up temporary local repo
     rm -rf ${canesm_src} 
+fi
+
+#=======================================================================
+# Add soft link to storage directory in $WRK_DIR, if not already present
+#=======================================================================
+exec_dir_name=$(basename $EXEC_STORAGE_DIR)
+if [[ ! -e ${WRK_DIR}/${exec_dir_name} ]]; then
+    ln -s ${EXEC_STORAGE_DIR} ${WRK_DIR}/${exec_dir_name}
 fi
 
 #============================================
@@ -363,5 +370,4 @@ fi
 if (( compile_diags == 1 )); then
     is_file_or_valid_link ${diag_bin_dir} || echo "Failed to build candiag binaries!"
 fi
-
 echo "Check for compilation errors in .compile-canesm-* !"
