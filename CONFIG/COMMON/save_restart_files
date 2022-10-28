@@ -114,6 +114,9 @@ case $config in
           (( ${#coupler_restart_namelists_to_use[@]} )) && bail "The use of coupler namelists isn't valid for an OMIP run!" ;;
 esac
 
+# disable the save_nemo_files if NEMO start from rest (no restart)
+[[ $save_nemo_files == 1 ]] && [[ $nemo_from_rest == 'on' ]] && save_nemo_files=0
+
 # derive start_year and start_month
 start_date=(${start_time//:/ })
 start_year=${start_date[0]:-1}
