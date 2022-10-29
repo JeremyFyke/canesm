@@ -14,7 +14,7 @@
   levs1=49,         ! number of vertical moisture levels; for initialization run
   incd=1,
   jlatpr=0,
-  delt=900.0,       ! AGCM time-step
+  delt=900.0,       ! AGCM time-step in secs
   ifdiff=0,
   icoordc="ET15",
   iyear=1850,
@@ -56,7 +56,7 @@
   dynrhs = .false.
   isavdts = .false.
   myrssti = .false.
-  parallel_io = .true.
+  parallel_io = .true.  ! =.true. means to use parallel I/O for AGCM model files. Set #define parallel_io in cppdefs file!
   relax = .false.
   timers = .false.
   use_canam_32bit = .true.

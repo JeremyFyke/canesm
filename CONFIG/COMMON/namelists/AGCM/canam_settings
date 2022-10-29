@@ -26,7 +26,7 @@
       ntwt   = 2
       levoz  = 49
       levox  = 19
-      ioxtyp = 1
+      ioxtyp = 1  ! 0 - Use the oxidants from restart file, 1 - Use the oxidants on pressure levels from the external file
       ioztyp = 6
 /
 
