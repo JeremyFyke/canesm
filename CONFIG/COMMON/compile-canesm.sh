@@ -120,10 +120,6 @@ cpl_target=${EXEC_STORAGE_DIR}/${coupler_exec}
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
-# define cpp key files
-cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
-cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
-
 # determine the targets for this config, and if necessary, determine what to compile
 case $CONFIG in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
@@ -268,8 +264,6 @@ if (( compile_atmos == 1 )) ; then
     # compile and place into background
     (   cd $AGCM_build_dir;                                                     \
         $MAKE_CMD agcm32bit=$agcm32bit                                          \
-             CPP_CONFIG_FILE=$cppdef_config_file                                \
-             CPP_SIZES_FILE=$cppdef_sizes_file                                  \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
     ) &
@@ -288,9 +282,7 @@ if (( compile_cpl == 1 )) ; then
 
     # compile and place into background
     (   cd $CPL_build_dir;                                                      \
-        $MAKE_CMD CPP_CONFIG_FILE=$cppdef_config_file                           \
-             CPP_SIZES_FILE=$cppdef_sizes_file                                  \
-             MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
+        $MAKE_CMD MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}     \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
     ) &
 fi
