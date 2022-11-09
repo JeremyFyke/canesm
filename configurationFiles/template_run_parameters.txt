@@ -695,12 +695,12 @@ kn(10:12)  =0.46, 0.44, 0.00,
     mu_nit      = 6.5E-4,      !< coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
     topt_nit    = 20,          !< optimum temperature for nitrification in degree C, following Riedo et al. (1998)
     nitdenitdpth= 0.5,         !< maximum depth (m) of occurance of nitrification and denitrification
-    mu_no_nit   = 8.47E-2,     !< coeff. for nitrification-induced NO loss
-    mu_n2o_nit  = 3.1E-2,      !< coeff. for nitrification-induced N2O loss
+    mu_no_nit   = 0.0025,      !< coeff. for nitrification-induced NO loss, following Li et al. (2000)
+    mu_n2o_nit  = 0.0006,      !< coeff. for nitrification-induced N2O loss, following Li et al. (2000)
     mu_denit    = 4.4E-3,      !< coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
     topt_denit  = 22.5,        !< optimum temperature for denitrification in degree C, following Li et al. (2000)
-    mu_no_denit = 8.8E-2,      !< coeff. for NO loss through denitrification
-    mu_n2o_denit= 3.2E-2,      !< coeff. for N2O loss through denitrification
+    mu_no_denit = 0.075,      !< coeff. for NO loss through denitrification, following Butterbach-Bahl et al. (2013)
+    mu_n2o_denit= 0.075,      !< coeff. for N2O loss through denitrification, following Butterbach-Bahl et al. (2013)
     denitswthrsh= 0.3,         !< soil wetness onset threshold for denitrification.
     ntolerance  = 1.E-2,       !< our tolerance for balancing N budget in g N/m2 used to be 10^-4. Only for runs with luc, balnitro.f90 fails.
                               !! of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.
