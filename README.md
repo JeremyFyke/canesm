@@ -1,4 +1,3 @@
-BS
 [![build status](https://gitlab.science.gc.ca/CanESM/CanESM5/badges/develop_canesm/build.svg)](https://gitlab.science.gc.ca/CanESM/CanESM5/commits/develop_canesm)
 
 # CanESM: The Canadian Earth System Model
