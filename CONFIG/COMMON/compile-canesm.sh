@@ -114,7 +114,7 @@ fi
 #==========================================================
 # Run code checking and update logs for ECCC platforms
 #==========================================================
-if (( CODE_CHECKS == 1 )) ; then 
+if (( CODE_CHECKS == 1 )) ; then
     [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
     strict_check $flgs $runid compilation
     [[ $? -ne 0 ]] && exit 1
