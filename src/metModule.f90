@@ -93,6 +93,10 @@ contains
     !! linear interpolation
     if (allocated(metfracFsf))call linearInterpolation(metfracFsf)
 
+        !> metfracFsf is the fraction of total incoming SW that is diffuse so we use
+    !! linear interpolation
+    if (allocated(metfracFsf))call linearInterpolation(metfracFsf)
+
     !> Adjust the met arrays for the timezone relative to Greenwich and also
     !! trim off the added two days.
     call timeShift(timeZone(longitude), vcount, vcountPlus)
@@ -698,6 +702,8 @@ contains
     if (allocated(metfracFsf)) metfracFsf = tmpfracFsf(shortSteps:vcountPlus - shortSteps)
 
     deallocate(tmpFss,tmpFdl,tmpPre,tmpTa,tmpQa,tmpUv,tmpPres)
+    
+    if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
 
     if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
 

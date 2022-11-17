@@ -23,7 +23,8 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
                                GROWN, GROWB, RRESID, SRESID, FRTOT, FRTOTS, FCANCMX, &
                                ICTEM, ctem_on, RMATC, AILC, PAIC, AILCG, &
                                NOL2PFTS, AILCGS, FCANCS, FCANC, ZOLNC, CMASVEGC, &
-                               SLAIC, ipeatland)
+                               SLAIC, ipeatland, &
+                               LAIPAIRatio, LAISPAISRatio)  
 
   !     * JAN 11/19 - E.Humphreys Allow 5th PFT to be buried by snow as for grasses.
   !     * JAN 2019 - J. Melton    Remove common block parameters, use classicParams instead.
@@ -152,7 +153,7 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
                                PI, ZOLNG, ZOLNS, ZOLNI, ZORATG, GROWYR, ZORAT, &
                                CANEXT, XLEAF, classpfts, CL4CTEM, ctempfts, &
                                nonSoilPondLim, bareSoilPondLim, buriedGrassPondLim, &
-                               treePondLim, grassPondLim
+                               treePondLim, grassPondLim, ICAPCWL
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
 
@@ -317,6 +318,9 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
   real, intent(in)   :: CMASVEGC(ILG,IC)   !<
   real, intent(in)   :: SLAIC(ILG,IC)      !<
   !
+  real, intent(out)   :: LAIPAIRatio(ILG)   !< LAI to PAI ratio for canopy over bare ground (G. Meyer, July2021)
+  real, intent(out)   :: LAISPAISRatio(ILG) !<LAI to PAI ratio for canopy over snow (G. Meyer, July2021)
+  !
   !     * NOL2PFTS - NUMBER OF LEVEL 2 CTEM PFTs
   !     * SEE BIO2STR SUBROUTINE FOR EXPLANATION OF OTHER CTEM VARIABLES
 
@@ -328,6 +332,8 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
   logical, intent(in) :: ctem_on
 
   integer :: M, N, K1, K2
+
+  real :: AILCAN(ILG), AILCNS(ILG)  !< Leaf area index of canopy over bare ground and snow (G. Meyer, July2021)
   !
   !-----------------------------------------------------------------------
   !
@@ -900,8 +906,10 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
       PAICNS(I) = PAICNS(I) / FCS(I)
     end if
     !
-    CWLCAP(I) = 0.20 * PAICAN(I)
-    CWLCPS(I) = 0.20 * PAICNS(I)
+    ! CWLCAP(I) = 0.20 * PAICAN(I)
+    ! CWLCPS(I) = 0.20 * PAICNS(I)
+    CWLCAP(I) = ICAPCWL * PAICAN(I)   ! replaced the 0.20 by a parameter read in from run-parameters-file (G. Meyer, Dec2021)
+    CWLCPS(I) = ICAPCWL * PAICNS(I)   ! replaced the 0.20 by a parameter read in from run-parameters-file (G. Meyer, Dec2021)
     !
     RRESID(I) = 0.0
     if (RCAN(I) < 1.0E-5 .or. (FC(I) + FCS(I)) < 1.0E-5) then
@@ -1584,6 +1592,49 @@ subroutine calcLandSurfParams (FC, FG, FCS, FGS, PAICAN, PAICNS, FSVF, FSVFS, & 
       end do ! loop 850
     end do ! loop 860
   end if
+
+  !> In loop 900, determine the green LAI for the canopy over bare ground and snow as it is done for the PAI. Then calculate the 
+  !! ratio of LAI to PAI for the canopy over bare ground and snow. This will be used to determine the dry fraction
+  !! of the canopy used in the partitioning of canopy evaporation and transpiration (in canopyWaterUpdate.f90) 
+  !!
+  do I = IL1,IL2 ! loop 900
+    if (FC(I) > 0.) then ! For canopy over bare ground
+      AILCAN(I) = 0.
+      if (ctem_on) then
+        do J = 1,ICTEM
+          AILCAN(I) = AILCAN(I) + FCANC(I,J) * AILCG(I,J)
+        end do
+      else ! CLASS (physics) only
+        do J = 1,IC
+          AILCAN(I) = AILCAN(I) + FCAN(I,J) * AIL(I,J)
+        end do
+      end if  ! CTEM on/off
+      AILCAN(I) = AILCAN(I) / FC(I)
+    end if
+
+    if (FCS(I) > 0.) then ! For canopy over bare ground
+      AILCNS(I) = 0.
+      if (ctem_on) then
+        do J = 1,ICTEM
+          AILCNS(I) = AILCNS(I) + FCANCS(I,J) * AILCGS(I,J)
+        end do
+      else ! CLASS (physics) only
+        do J = 1,IC
+          AILCNS(I) = AILCNS(I) + FCANS(I,J) * AIL(I,J)
+        end do
+      end if ! CTEM on/off 
+      AILCNS(I) = AILCNS(I) / FCS(I)
+    end if
+
+    LAIPAIRatio(I) = 0.
+    if (PAICAN(I) > 0.) then
+        LAIPAIRatio(I) = AILCAN(I) / PAICAN(I)
+    end if    
+    LAISPAISRatio(I) = 0.
+    if (PAICNS(I) > 0.) then
+        LAISPAISRatio(I) = AILCNS(I) / PAICNS(I)
+    end if 
+  end do  ! loop 900
 
   return
 end subroutine calcLandSurfParams
