@@ -45,11 +45,8 @@ module classStateVars
 
     integer, dimension(ilg) :: ILMOS     !< Index of grid cell corresponding to current element of gathered vector of land surface variables [ ]
     integer, dimension(ilg) :: JLMOS     !< Index of mosaic tile corresponding to current element of gathered vector of land surface variables [ ]
-    integer, dimension(ilg) :: IWMOS     !< Index of grid cell corresponding to current element of gathered vector of inland water body variables [ ]
-    integer, dimension(ilg) :: JWMOS     !< Index of mosaic tile corresponding to current element of gathered vector of inland water body variables [ ]
     integer, dimension(ilg) :: IGDRGAT   !< Index of soil layer in which bedrock is encountered
 
-    !real, dimension(ilg) :: GCGAT   !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
     real, dimension(ilg) :: TZSGAT  !< Vertical temperature gradient in a snow pack
     real, dimension(ilg) :: PCSNGAT !< Snow fall flux \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(ilg) :: ALBSGAT !< Snow albedo [ ]
@@ -406,7 +403,6 @@ module classStateVars
     real, dimension(nlat) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)
     real, dimension(nlat) :: FCLOROW !< Fractional cloud cover [ ]
     real, dimension(nlat) :: RHOSROW !< Density of snow \f$[kg m^{-3}]\f$
-    !real, dimension(nlat) :: GCROW   !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
     real, dimension(nlat) :: GGEOROW !<
     real, dimension(nlat) :: PADRROW !<
     real, dimension(nlat) :: PREROW  !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
@@ -521,7 +517,6 @@ module classStateVars
     real, dimension(nlat,nmos) :: XDIFFUS !<
 
     integer, dimension(nlat,nmos) :: IGDRROT !<
-    !integer, dimension(nlat,nmos) :: MIDROT  !< Mosaic tile type identifier (1 for land surface, 0 for inland lake)
     real, dimension(nlat,nmos) :: ALBSROT !< Snow albedo [ ]
     real, dimension(nlat,nmos) :: CMAIROT !<
     real, dimension(nlat,nmos) :: GROROT  !< Vegetation growth index [ ]
@@ -1222,7 +1217,7 @@ contains
 
     print *, 'begin class dump'
     print *, 'ILMOS ', class_gat%ILMOS
-    print *, 'IWMOS ', class_gat%IWMOS
+    print *, 'JLMOS ', class_gat%JLMOS
     print *, 'IGDRGAT ', class_gat%IGDRGAT
     print *, 'PCSNGAT ', class_gat%PCSNGAT
     print *, 'CMAIGAT ', class_gat%CMAIGAT
