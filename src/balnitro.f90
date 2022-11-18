@@ -281,7 +281,7 @@ do 160 j = 1, icc
    pftkind = ctempfts(j)
    do 170 i = il1, il2
         diff1 = 0.0
-        if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 '.or. pftkind == 'Sedge   ') then
+        if (pftkind == 'GrassC3 ' .or. pftkind == 'GrassC4 ' .or. pftkind == 'Sedge   ') then
               diff1 = abs(nbleafmas(i,j) - (  pnbleafmas(i,j)        &
                                             + gl2bl_grass_nflux(i,j) &
                                             - nlitrveg_l(i,j)))

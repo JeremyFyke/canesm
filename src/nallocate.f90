@@ -173,7 +173,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
          ! Calculate symbiotic BNF:
          select case (pftkind)
 
-         case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh','BdlDCoSh')   
+         case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh','BdlDCoSh')  
            if (ntchrveg(i,j) > 0.0 .and. isand(i,1) /= -4 .and. isand(i,1) /= -3) then
              if ((tbar(i,1)-273.16)<44.83 .and. (tbar(i,1)-273.16)>1.41) then
                bnf_nat(i,j) = max(0.,(r_bnf_s(sort(j)) * (nstress(i,j) + b_bnf(sort(j))))&

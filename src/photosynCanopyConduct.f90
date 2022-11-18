@@ -1237,7 +1237,7 @@ end subroutine photosynCanopyConduct
 !! \cite Sellers1996-bh and MOSES (Cox et al. 1999) \cite Cox1999-ia with some minor modifications as described in
 !! Arora (2003)\cite Arora2003-3b7. Arora (2003) \cite Arora2003-3b7 outlines four possible configurations for the
 !! model based on choice of a \f$\textit{big-leaf}\f$ or \f$\textit{two-leaf}\f$ (sunlight and shaded leaves) mode
-!! and stomatal conductance formulations based on either Ball et a. (1987) \cite Ball1987-ou or Leuning (1995)
+!! and stomatal conductance formulations based on either Ball et al. (1987) \cite Ball1987-ou or Leuning (1995)
 !! \cite Leuning1995-ab. The Ball et al. (1987) \cite Ball1987-ou formulation uses relative humidity while
 !! Leuning (1995) \cite Leuning1995-ab uses vapour pressure deficit in calculation of canopy conductance.
 !! While the model remains capable of all four possible configurations, in practice, the model is usually run using the
@@ -1251,8 +1251,8 @@ end subroutine photosynCanopyConduct
 !! on \f$G_\mathrm{o}\f$ by the amount of available light is calculated as (\f$mol\, CO_2\, m^{-2}\, s^{-1}\f$)
 !!
 !! \f[
-!!  J_\mathrm{e} = \left\{\begin{array}{l l}\varepsilon\, (1-{\nu})I \left[\frac{c_{i} - \Gamma}{c_{i} + 2\Gamma}\right], \qquad C_3 plants\\
-!! J_\mathrm{e} = \varepsilon\, (1-{\nu})I, \qquad C_4 plants \end{array} \right. \qquad (Eqn 1)
+!!  J_\mathrm{e} = \left\{\begin{array}{l l}\varepsilon\, (1-{\nu})I \left[\frac{c_{i} - \Gamma}{c_{i} + 2\Gamma}\right], \qquad C_3 ~\text{plants}\\
+!! \varepsilon\, (1-{\nu})I, \qquad C_4 ~\text{plants} \end{array} \right. \qquad (Eqn 1)
 !! \f]
 !! where \f$I\f$ is the incident photosynthetically active radiation (\f$PAR\f$;\f$mol\, photons\, m^{-2}\, s^{-1}\f$), \f${\nu}\f$
 !! is the leaf scattering coefficient, with values of 0.15 and 0.17 for \f$C_3\f$ and \f$C_4\f$ plants, respectively,
@@ -1263,8 +1263,8 @@ end subroutine photosynCanopyConduct
 !! The Rubisco enzyme limited photosynthesis rate, \f$J_\mathrm{c}\f$, is given by
 !! \f[
 !! J_\mathrm{c} = \left\{\begin{array}{l l} V_\mathrm{m} \left[\frac{c_\mathrm{i} - \Gamma}{c_\mathrm{i} + K_\mathrm{c}(1
-!! + O_\mathrm{a}/K_\mathrm{o})}\right], \qquad C_3 plants\\
-!! J_\mathrm{c} = V_\mathrm{m}, \qquad C_4 plants \end{array} \right. \qquad(Eqn 2)
+!! + O_\mathrm{a}/K_\mathrm{o})}\right], \qquad C_3 ~\text{plants}\\
+!! V_\mathrm{m}, \qquad C_4 ~\text{plants} \end{array} \right. \qquad(Eqn 2)
 !! \f]
 !!
 !! where \f$V_\mathrm{m}\f$ is the maximum catalytic capacity of Rubisco (\f$mol\, CO_2\, m^{-2}\, s^{-1}\f$), adjusted
@@ -1274,8 +1274,8 @@ end subroutine photosynCanopyConduct
 !! The transport capacity (\f$J_\mathrm{s}\f$) limitation determines the maximum capacity to transport the
 !! products of photosynthesis for \f$C_3\f$ plants, while for \f$C_4\f$ plants it represents \f$CO_2\f$ limitation
 !! \f[
-!! J_\mathrm{s} = \left\{\begin{array}{l l} 0.5 V_\mathrm{m}, \qquad C_3 plants\\ 2
-!! \times 10^4\, V_\mathrm{m} \frac{c_\mathrm{i}}{p}, \qquad C_4 plants \end{array} \right.
+!! J_\mathrm{s} = \left\{\begin{array}{l l} 0.5 V_\mathrm{m}, \qquad C_3 ~\text{plants}\\ 2
+!! \times 10^4\, V_\mathrm{m} \frac{c_\mathrm{i}}{p}, \qquad C_4 ~\text{plants} \end{array} \right.
 !! \qquad (Eqn 3)\f]
 !!
 !! where \f$p\f$ is surface atmospheric pressure (\f$Pa\f$).
@@ -1315,7 +1315,7 @@ end subroutine photosynCanopyConduct
 !! equals the leaf respiratory losses (used in Eqs. 1 and 2). \f$\Gamma\f$ is zero for \f$C_4\f$ plants
 !! but is sensitive to oxygen partial pressure for \f$C_3\f$ plants as
 !! \f[
-!! \label{co2comp} \Gamma = \left\{\begin{array}{l l} \frac{O_\mathrm{a}}{2 \sigma}, C_3 plants\\ 0, C_4 plants, \end{array} \right.\qquad (Eqn 8)
+!! \label{co2comp} \Gamma = \left\{\begin{array}{l l} \frac{O_\mathrm{a}}{2 \sigma}, C_3 ~\text{plants}\\ 0, C_4 ~\text{plants}, \end{array} \right.\qquad (Eqn 8)
 !! \f]
 !!
 !! where \f$\sigma\f$ is the selectivity of Rubisco for \f$CO_2\f$ over \f$O_2\f$ (unitless), estimated by

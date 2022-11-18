@@ -1,7 +1,7 @@
 !> \file
 !> Organizes calculation of radiation-related and other
 !! surface parameters.
-!! @author D. Verseghy, M. Lazare, J. Cole, Y. Wu, J. Melton
+!! @author D. Verseghy, M. Lazare, J. Cole, Y. Wu, J. Melton, G. Meyer
 !!
 subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASSA
                             ALVSG, ALIRG, ALVSCS, ALIRCS, ALVSSN, ALIRSN, &
@@ -35,8 +35,11 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
                             IDAY, ILG, IL1, IL2, NBS, &
                             JL, N, IC, ICP1, IG, IDISP, IZREF, &
                             IWF, IPAI, IHGT, IALC, IALS, IALG, &
-                            ISNOALB, ALVSCTM, ALIRCTM, ipeatland)
+                            ISNOALB, ALVSCTM, ALIRCTM, ipeatland, &
+                            DSL, LAIPAIRatio, LAISPAISRatio) 
 
+  !     * APR  4/22 - G.Meyer     Pass additional variables to groundAlbedo for DSL
+  !     *                         ground evaporation parameterization
   !     * OCT  3/16 - J.Melton    Implementing Yuanqiao Wu's peatland code, added
   !                               ipeatland
   !     * AUG 30/16 - J.Melton    Replace ICTEMMOD with ctem_on (logical switch).
@@ -348,6 +351,9 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   real, intent(in) :: BI    (ILG,IG)   !< Clapp and Hornberger empirical "b" parameter [ ]
   real, intent(in) :: PSIWLT(ILG,IG)   !< Soil moisture suction at wilting point [m]
   real, intent(in) :: HCPS  (ILG,IG)   !< Volumetric heat capacity of soil particles \f$[J m^{-3}]\f$
+  real, intent(in) :: DSL (ILG)        !< Thickness of dry surface layer
+  real, intent(in) :: LAIPAIRatio(ILG)   !< LAI to PAI ratio for canopy over bare ground [] 
+  real, intent(in) :: LAISPAISRatio(ILG) !<LAI to PAI ratio for canopy over snow [] 
   !
   integer, intent(in)   :: ISAND (ILG,IG)  !< Sand content flag
   !
@@ -496,7 +502,7 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
                           FCANCMX, ICTEM, ctem_on, RMATC, &
                           AILC, PAIC, AILCG, NOL2PFTS, &
                           AILCGS, FCANCS, FCANC, ZOLNC, CMASVEGC, SLAIC, &
-                          ipeatland)
+                          ipeatland, LAIPAIRatio, LAISPAISRatio)
   !
   !     * BARE SOIL ALBEDOS.
   !
@@ -504,7 +510,8 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
                     ALGWV, ALGWN, ALGDV, ALGDN, &
                     THLIQ, FSNOW, ALVSC(1,ICP1), ALIRC(1,ICP1), &
                     FCANMX(1, ICP1), AGVDAT, AGIDAT, FG, ISAND, &
-                    ILG, IG, IL1, IL2, JL, IALG)
+                    ILG, IG, IL1, IL2, JL, IALG, &
+                    DSL)
 
 
   !     * SNOW ALBEDOS AND TRANSMISSIVITY.

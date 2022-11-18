@@ -289,6 +289,9 @@ DELT = 1800.0,
   ! Grass area ponding  limit (m)
   grassPondLim = 0.003
 
+  ! Interception capacity of canopy over bare ground for liquid water (unitless)
+  ICAPCWL = 0.20
+
 ! Four-band albedo parameters:
 
   ! "climatological" snow grain size, SSA = 60 m^2/kg
@@ -303,6 +306,18 @@ DELT = 1800.0,
   ! #  else
   ! REAL, PARAMETER :: ZSNMIN=5.E-2,ZSNMAX1=10.E-2,ZSNMAX2=25.E-2
   ! #  endif
+
+! Dry surface layer (DSL) parameters: (G. Meyer, Dec 2021)
+  ! Fraction of the porosity that determines at which moisture value the DSL initiates (unitless)
+  DSLinit = 0.8   
+   ! Maximum DSL thickness (m) following Swenson and Lawrence (2014)
+  DELTAZ = 0.015 
+  ! If you do not want to use the DSL parameterization and replicate results using the original CEVAP
+  ! formulation, set DSLinit and DELTAZ = 0.0
+  ! DSLinit = 0.0
+  ! DELTAZ = 0.0
+  !air dry matric potential (m)
+  PSIAIR = 1E4    
 
 ! -------------------------------------
 

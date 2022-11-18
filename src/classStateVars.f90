@@ -8,6 +8,7 @@
 
 module classStateVars
 
+  ! G. Meyer  Aug 2022   - Include variables for the dry surface layer (DSL) parameterization
   ! S.R.C.    April 2022 - This module was modified to statically allocate these variables thus removing allocClassVars
   ! E. Chan   Nov 2020   - Declare soil temperature variables (TBARROT/TBARGAT, TBARC/G/CS/GS) with a precision 
   ! R. Harvey Nov 2018     of 64-bits to ensure proper accuracy in simulations of deep soil beyond ~10-20 m.
@@ -289,6 +290,12 @@ module classStateVars
     real, dimension(ilg) :: ZPLMGS  !<
     real, dimension(ilg) :: ZPLIMC  !<
     real, dimension(ilg) :: ZPLIMG  !<
+    real, dimension(ilg) :: DSL     !< Thickness of dry surface layer 
+    real, dimension(ilg) :: DSLC    !< Thickness of dry surface layer under canopy 
+    real, dimension(ilg) :: RB      !< Leaf boundary resistance of vegetation 
+    real, dimension(ilg) :: LAIPAIRatio   !< LAI to PAI ratio for canopy over bare ground [] 
+    real, dimension(ilg) :: LAISPAISRatio !< LAI to PAI ratio for canopy over snow [] 
+    
     !
     !     * DIAGNOSTIC ARRAYS USED FOR CHECKING ENERGY AND WATER
     !     * BALANCES.
@@ -796,6 +803,7 @@ module classStateVars
     real, dimension(nlat) :: GROUNDEVAP   !< evaporation and sublimation from the ground surface (formed from QFG and QFN), kg /m/mon
     real, dimension(nlat) :: CANOPYEVAP   !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
     real, dimension(nlat) :: EVSPSBL_MO   !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
+    real, dimension(nlat) :: TSURFACC_MO     !< Ground surface temperature [K]
     integer, dimension(nlat) :: altotcntr_m !< Used to count the number of time steps with the sun above the horizon
 
     ! allocated with nlat,ignd:
@@ -885,6 +893,7 @@ contains
       class_out%ALSNOACC_MO(I) = 0.
       class_out%altotcntr_m(i) = 0
       class_out%MRSO_MO(i) = 0.
+      class_out%TSURFACC_MO(I) = 0.
 
       do J = 1,IGND
         class_out%TBARACC_MO(I,J) = 0.
@@ -1090,6 +1099,8 @@ contains
       class_gat%WTRSGAT(K) = 0.0
       class_gat%WTRGGAT(K) = 0.0
       class_gat%DRGAT  (K) = 0.0
+      class_gat%DSL    (K) = 0.0
+      class_gat%DSLC   (K) = 0.0
     end do ! loop 330
 
     do L = 1,IGND ! loop 334
@@ -1190,6 +1201,7 @@ contains
     class_rot%ILMOROW = 0.
     class_rot%UEROW = 0.
     class_rot%HBLROW = 0.
+    ! class_rot%groundHeatFluxROW = 0.
 
     ! These are nml,ignd
     class_rot%HMFGROW = 0.

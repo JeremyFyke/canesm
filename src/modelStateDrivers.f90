@@ -42,7 +42,7 @@ module modelStateDrivers
   real(r8), dimension(:), allocatable :: OBSWETFTime      !< The time from the observed wetland distribution file
   real, dimension(:), allocatable :: OBSWETFFromFile      !< The array of observed wetland distribution from the OBSWETFFile
 
-  real, dimension(:), allocatable :: metTime              !< The time from the Met file
+  real(r8), dimension(:), allocatable :: metTime          !< The time from the Met file
   real, dimension(:), allocatable :: metFss               !< Incoming total shortwave radiation from metFile \f$[W m^{-2} ]\f$
   real, dimension(:), allocatable :: metfracFsf           !< Incoming diffuse fraction of total shortwave radiation from metFile \f$[ ]\f$
   real, dimension(:), allocatable :: metFdl               !< Incoming longwave radiation from metFile \f$[W m^{-2} ]\f$
@@ -516,7 +516,6 @@ contains
     metFssId    = ncOpen(metFileFss,nf90_nowrite)
     call checkTimeUnits(metFssId,metFileFss)  ! Check that the file has the expected time units      
     metFssVarName = ncGetVarName(metFssId)
-
     !> Check if we have a diffuse shortwave radiation file, if so do as the rest of the met vars
     if (trim(metFilefracFsf) /= '') then
       metfracFsfId    = ncOpen(metFilefracFsf,nf90_nowrite)
