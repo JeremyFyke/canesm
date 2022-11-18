@@ -60,6 +60,10 @@ module ctemStateVars
     character(350) :: CO2File   !< Location of the netcdf file containing atmospheric \f$CO_2\f$ values
     integer :: fixedYearCO2     !< set the year to use for atmospheric \f$CO_2\f$ if transientCO2 is false. (ppmv)
 
+    logical :: useStaticPeatDep !< True will keep the peat depth at the sdep value. This is used for spinup to ensure
+                                !! that the disequilibrium between the peatland and the driving climate, time period 
+                                !! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+                                !! of the model to spinup.
     logical :: doMethane        !< Setting to true will enable wetland CH4 and soil uptake of CH4 subroutines and also require the
                                 !! [CH4] input file.
     logical :: transientCH4     !< use \f$CH_4\f$ time series, if false, fixedYearCH4 is used

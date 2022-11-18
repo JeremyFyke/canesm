@@ -269,7 +269,7 @@ contains
 
             ! Define the variable
             varid = ncDefVar(fileId, label, nf90_double, [lonDimId, latDimId, timeDimId])
-            call ncPutAtt(fileId, varId, '_FillValue', realValues = fillValue)
+            !call ncPutAtt(fileId, varId, '_FillValue', realValues = fillValue)
             call ncEndDef(fileId)
 
         else
