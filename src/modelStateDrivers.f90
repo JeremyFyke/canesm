@@ -109,7 +109,8 @@ contains
 
     use ctemStateVars, only : c_switch
     use classicParams, only : nmos, testnmos, nlat, ignd, testignd, ilg, zero, ican, test2ican, icc, test2icc  ! These are set in this subroutine !
-    use outputManager, only : myDomain, writeStaticVars
+    use outputManager, only : writeStaticVars
+    use readJobOpts,   only : myDomain
 
     implicit none
 
@@ -1430,7 +1431,6 @@ contains
     use ctemStateVars, only : c_switch, vrot, tracer
     use classicParams, only : icc, nmos, nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, &
                               albdif_lut, albdir_lut, trandif_lut, trandir_lut
-    !use outputManager, only : checkForTime
     use tracerModule, only : convertTracerUnits
 
     implicit none
@@ -2315,7 +2315,7 @@ contains
     use classicParams, only : delt
     use ctemStateVars, only : c_switch
     use generalUtils,  only : parseTimeStamp, closeEnough
-    use outputManager, only : myDomain
+    use readJobOpts,   only : myDomain
 
     implicit none
 

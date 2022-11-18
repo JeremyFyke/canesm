@@ -67,6 +67,16 @@ Shrubs have been implemented as a fifth CLASS PFT allowing for the model physics
 | Grass (Grass) | \f$C_3\f$ ('GrassC3 ') | \f$C_4\f$ ('GrassC4 ')| Sedges ('Sedge   ')  |
 | Broadleaf shrub (BdlSh) | Evergreen Shrubs ('BdlEvgSh') | Deciduous Shrubs ('BdlDCoSh')|  |
 
+Canada specific PFTs have been implemented in CLASSIC to allow for a better representation of the carbon cycle within the canada domain (Curasi et al., 2022) \cite Curasi2022-ss. Parameters for this configuration are found in the configurationFiles/template_run_parameters_canada.txt file):
+
+| CLASS PFTs | CTEM PFTs --- | ---| ---|
+|:---------------:|:---------:|----------------|------------|
+| Needleleaf tree (NdlTr) | Evergreen ('NdlEvgTr') | Deciduous ('NdlDcdTr') | Continental Evergreen ('NdlEvgCtTr') | Interior Evergreen ('NdlEvgItTr') |
+| Broadleaf tree (BdlTr) | Evergreen ('BdlEvgTr') | Cold Deciduous ('BdlDCoTr') | Drought/Dry Decidous ('BdlDDrTr') |
+| Crop (Crops) | \f$C_3\f$ ('CropC3  ') | \f$C_4\f$ ('CropC4  ')|  |
+| Grass (Grass) | \f$C_3\f$ ('GrassC3 ') | \f$C_4\f$ ('GrassC4 ')| Sedges ('Sedge   ')  |
+| Broadleaf shrub (BdlSh) | Evergreen Shrubs ('BdlEvgSh') | Deciduous Shrubs ('BdlDCoSh')|  |
+
 The model is not limited to these PFTs provided PFT-specific parameters can be determined. As well it is important to thoughtfully integrate new PFTs. Within the model code there are checks for unknown PFTs based upon the short names of the known PFTs in the tables above.
 
 # Rate change equations for carbon pools {#CTEMRateChgEqns}
