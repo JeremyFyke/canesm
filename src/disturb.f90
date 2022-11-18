@@ -276,6 +276,7 @@ contains
     real :: nrootltdt_s(ilg,icc)  !< N structural root litter generated due to disturbance \f$(g N/m^2)\f$
 
     real :: barefrac(ilg)         !< bare fraction of each grid cell
+    real :: litterTemp(ilg,icc) !< temporary total per pft/per tile litter mass for calculation purposes
  
     associate( &
     Ncycle_on => c_switch%Ncycle_on                     & !< logical: true if nitrogen cycle is on. 
@@ -782,15 +783,30 @@ contains
           !FLAG COMBAK perLayC need to remove the litter burned in proportion to the rootmass 
           ! proportion per layer. This is temporary until we use the per layer detrital pools
           ! fully.      
-          
           ! litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
           !                 + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
-          litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-                          + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * rmatctem(i,j,1)
-          
+          !litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+          !                + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * rmatctem(i,j,1)
+            
+          !ltrcemls is now distributed across the layers based on the fraction of the total 
+          !per-pft and per-tile litter fraction in each layer rather than using rmatctem
+          litterTemp(i,j) = sum(litrmass(i,j,:))
+          if(litterTemp(i,j) /= 0) then
+            litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+                            + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * (litrmass(i,j,1)/litterTemp(i,j))
+          else
+            litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+                            + rootltdt(i,j) * rmatctem(i,j,1)
+          end if
+      
           do k = 2,ignd
-            !litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
-            litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * rmatctem(i,j,k)
+          ! litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+          ! litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * rmatctem(i,j,k)
+            if(litterTemp(i,j) /= 0) then
+              litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * (litrmass(i,j,k)/litterTemp(i,j))
+            else
+              litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+            end if
           end do
           
           ! end FLAG
