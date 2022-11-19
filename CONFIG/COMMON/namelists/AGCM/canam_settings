@@ -234,6 +234,7 @@
       transient_aerosol_emissions = .true.     ! Use transient aerosol emissions (.true.)
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
       emists = .true.                          ! Emissions???
+      with_2022_emissions = .false.            ! Use 2022 updated non-transient aerosol emission file
 /
 
 ! Set configurations used to debug CanAM
