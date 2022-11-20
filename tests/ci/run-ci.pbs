@@ -35,7 +35,8 @@ function on_exit(){
 }
 trap 'on_exit $?' EXIT
 
-# create/navigate to the job scratch space
+# create/navigate to the job scratch space (after cleaning stale ones)
+rm -rf ${SCRATCH_SPACE}
 mkdir -p ${SCRATCH_SPACE}
 cd $SCRATCH_SPACE
 
