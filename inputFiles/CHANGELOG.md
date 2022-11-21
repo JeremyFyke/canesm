@@ -2,6 +2,9 @@
 
 The numbering here should use the same numbering as the main code for release versions but minor increments need not match up.
 
+## 1.0.7 
+
+### Add in the Trail Valley Creek dwarf-shrub tundra site (CA-TVC) (Nov 21 2022)
 ## 1.0.6
 
 ### Addition of new variables (Jan 5 2022)
