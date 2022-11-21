@@ -791,7 +791,7 @@ contains
           !ltrcemls is now distributed across the layers based on the fraction of the total 
           !per-pft and per-tile litter fraction in each layer rather than using rmatctem
           litterTemp(i,j) = sum(litrmass(i,j,:))
-          if(litterTemp(i,j) /= 0) then
+          if(litterTemp(i,j) > 0.0) then
             litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
                             + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * (litrmass(i,j,1)/litterTemp(i,j))
           else
@@ -802,7 +802,7 @@ contains
           do k = 2,ignd
           ! litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
           ! litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * rmatctem(i,j,k)
-            if(litterTemp(i,j) /= 0) then
+            if(litterTemp(i,j) > 0.0) then
               litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * (litrmass(i,j,k)/litterTemp(i,j))
             else
               litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
