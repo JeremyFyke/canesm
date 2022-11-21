@@ -556,7 +556,7 @@ SOCI = 18.0 ;
 // Vegetation canopy temperature
 TCAN = -7.2220830580051825 ;
 
-// Soil drainage index
+// Snow albedo
 ALBS = 0.8254167789415139 ;
 
 // Vegetation growth index
