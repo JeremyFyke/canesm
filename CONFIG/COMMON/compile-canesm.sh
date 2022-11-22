@@ -123,11 +123,11 @@ diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 # determine the targets for this config, and if necessary, determine what to compile
 case $CONFIG in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
-         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; is_coupled=1; } ;;
-   AMIP) targets="$agcm_target $cpl_target";# this CONFIG is coupled ? 
-         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_diags=0; } ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; } ;;
+   AMIP) targets="$agcm_target $cpl_target";
+         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_diags=1; } ;;
    OMIP) targets="$nemo_target";
-         [[ $user_defined_compilation -eq 0 ]] && { compile_nemo=1; is_coupled=0; } ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_nemo=1; } ;;
       *) echo "Unknown 'CONFIG' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
 esac
 echo "compile_diags=$compile_diags"
@@ -177,7 +177,7 @@ source $compilation_env_file
 # Run code checking and update logs for ECCC platforms
 #==========================================================
 if (( CODE_CHECKS == 1 )) ; then 
-    [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
     strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
     [[ $? -ne 0 ]] && exit 1
 fi
@@ -314,10 +314,11 @@ if (( compile_nemo == 1 )) ; then
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
+    (( local_compilation == 1 ))  && nemo_opts=( "-c" "${nemo_opts[@]}")
 
     # compile nemo executable
-    echo 'build-nemo -p $EXEC_STORAGE_DIR '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-    build-nemo -s "move" -p $EXEC_STORAGE_DIR "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &&
+    echo 'build-nemo '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
+    build-nemo -s "move" "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 && 
     echo '  CanNEMO:Compilation Suceed' || echo '  CanNEMO:Compilation failed' & 
 fi
 
