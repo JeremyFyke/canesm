@@ -147,6 +147,8 @@ contains
     ZRFHROW          => class_rot%ZRFHROW,              & !< real, dimension(:) : 
     ZRFMROW          => class_rot%ZRFMROW,              & !< real, dimension(:) : 
     FAREROT          => class_rot%FAREROT,              & !< real, dimension(:,:) : 
+    TCANROT          => class_rot%TCANROT,              & !< real, dimension(:,:) : Vegetation canopy temperature [K]
+    TAROW            => class_rot%TAROW,                & !< real, dimension(:) : Air temperature at reference height [K] 
 
     ! GAT:
     ILMOS             => class_gat%ILMOS,               & !< integer, dimension(:) : Index of gridcell corresponding to current element of gathered vector of land surface variables [ ] 
@@ -276,8 +278,6 @@ contains
 
     !> Now disaggregate the meteorological forcing to the right timestep
     !! for this model run (if needed; this is checked for in the subroutine)
-    !! NOTE: At present this can't handle leap years as you need to then
-    !! change diurnalDistribution to know which years are which 
     call disaggMet(longitude, latitude, arrayDOYs)
 
     ! Initialize accumulated array for monthly & yearly outputs
@@ -324,6 +324,18 @@ contains
   
         ! Check if this is the first day of the year
         if (iday == 1) then
+
+          ! Check if TCAN is coming into the model with an unreasonable value. If so, correct it
+          ! with the air temp for the upcoming timestep.
+          do i = 1,nlat ! loop 100
+            do m = 1,nmos
+              if (TCANROT(i,m) > 373. .or. TCANROT(i,m) < 173.) then
+                print*,'Bad incoming TCAN value (',TCANROT(i,m),') automatically overwritten'
+                print*,' with TA value:', TAROW(i)
+                TCANROT(i,m) = TAROW(i)
+              end if 
+            end do
+          end do          
   
           ! Check if this year is a leap year, and if so adjust the monthdays, monthend and mmday values.
           if (leap) call findLeapYears(iyear,leapnow,lastDOY)

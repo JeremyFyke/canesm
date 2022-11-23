@@ -35,13 +35,13 @@
 
 
 ! Initialization and restart files
-    init_file = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/initfiles/global/initFile_CLASSIC_v1.0.nc' ,     !< location of the model initialization file
+    init_file = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/initfiles/global/T63/initFile_CLASSIC_v1.0.nc' ,     !< location of the model initialization file
     rs_file_to_overwrite = 'rsFile.nc' ,      ! location of the existing netcdf file that will be 
                                               ! **overwritten** for the restart file typically here you
                                               !  will just copy the init_file and rename it so it can be
                                               ! overwritten.
 ! Namelist of model parameters
-    runparams_file = 'configurationFiles/template_run_parameters.txt' ,    ! location of the namelist file containing the model parameters
+    runparams_file = 'configurationFiles/default_run_parameters.txt' ,    ! location of the namelist file containing the model parameters
 
 ! CTEM (biogeochemistry) switches:
  ctem_on = .true. ,     ! set this to true for using ctem simulated dynamic lai and canopy mass, else class simulated specified
@@ -69,7 +69,7 @@
 
     !CO2 switches:
         transientCO2 = .true. , ! Read in time varying CO2 concentration from CO2File or if set to false then use only the year of fixedYearCO2 value
-        CO2File = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/CO2/TRENDY_CO2_1700-2020_GCP2021.nc' ,
+        CO2File = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/CO2/TRENDY_v11_CO2_1700-2021_GCP2022.nc' ,
         fixedYearCO2 = 1850 ,   ! If transientCO2 = .true., this is ignored.
 
     !CH4 switches:
@@ -78,7 +78,7 @@
 
           ! Read in of atmospheric methane concentration for soil CH4 uptake. 
           transientCH4 = .true. , ! Read in time varying CH4 concentration from CH4File or if set to false then use only the year of fixedYearCH4 value
-          CH4File = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/CH4/CH4_1700_2020_for_GCP_2021.nc',
+          CH4File = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/CH4/CH4_1700_2020_for_GCP_2021.nc',
           fixedYearCH4 = 1850 ,   !If transientCH4 = .true., this is ignored.
 
           ! Wetland switches:
@@ -96,12 +96,12 @@
         dofire = .true. ,               ! If true the fire disturbance parameterization is turned on.
 
             transientPOPD = .false. ,    ! Read in time varying population density from POPDFile or if set to false then use only the year of fixedYearPOPD.
-            POPDFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/population/global/T63/popd_trendyv10_1700_2020_t63_chunked.nc' ,
-            fixedYearPOPD = 1850 ,      ! If transientPOPD = .true., this is ignored.
+            POPDFile = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/population/global/1deg/popd_trendy_v11_1700_2023_1deg.nc' ,
+            fixedYearPOPD = 1700 ,      ! If transientPOPD = .true., this is ignored.
 
             transientLGHT= .false.      !use lightning strike time series, otherwise use fixedYearLGHT
-            LGHTFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/lightning/global/T63/lisotd_1995_2014_climtlgl_lghtng_as_ts_1700_2050_chunked.nc' , ! Location of the netcdf file containing lightning strike values
-            fixedYearLGHT = 1850 ,    ! set the year to use for lightning strikes if transientLGHT is false.
+            LGHTFile = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/lightning/global/1deg/lisotd_1995_2014_climtlgl_lghtng_for_2014_chunked_1deg.nc' , ! Location of the netcdf file containing lightning strike values
+            fixedYearLGHT = 2010 ,    ! set the year to use for lightning strikes if transientLGHT is false.
 
     ! Competition switches:
         PFTCompetition = .false. ,      ! If true, competition between PFTs for space on a grid cell is implimented
@@ -118,7 +118,7 @@
         ! not updated beyond the initial read in of landcover for fixedYearLUC, or if -9999 then the LUCFile is
         ! not used at all.
         lnduseon = .false. ,
-        LUCFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/landcover/global/T63/LUH_HYDE_TRENDY_2021_v10_based_crop_landcover_9_CTEM_fractions_1700_2021_T63.nc'
+        LUCFile = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/landcover/global/1deg/ESA_CCI_land_cover_with_LUH_TRENDY_v11_crops_9_PFTs_1deg_1700_2021.nc'
         fixedYearLUC = 1850 ,
 
     ! Nitrogen cycle switches:
@@ -127,13 +127,13 @@
        ! Fertilizer:
           fertilizeron = .true. ,
           transientFER = .false. ,  ! Read in time varying N fertilizer from FERFile or if set to false then use only the year of fixedYearFER.
-          FERFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/nitrogen/global/T63/t63_NMIP_N_fertilizer_1700_2020.nc',
+          FERFile = '/space/hall5/sitestore/eccc/crd/ccrn/users/skg001/input_process/TRENDY_N_input_process/process_nfer/nfer_total_final_1deg.nc',
           fixedYearFER = 1850 ,
        
        ! Deposition:
           depositionon = .true. ,
           transientDEP = .false. ,  ! Read in time varying N deposition from DEPFile or if set to false then use only the year of fixedYearDEP.
-          DEPFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/nitrogen/global/T63/t63_1700_2020_input4MIPs_hist_plus_ssp585_nitrogen_deposition.nc',
+          DEPFile = '/space/hall5/sitestore/eccc/crd/ccrn/users/skg001/input_process/TRENDY_N_input_process/process_ndep/ndep_total_final_1deg.nc',
           fixedYearDEP = 1850 ,
 
 ! Physics switches:
@@ -172,7 +172,7 @@
     isnoalb = 0 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used. 
                   ! if it is set to 1, the new four-band routines are used. 
                   ! At present, the four band algorithm is NOT recommended to be used offline.
-    alb4BandParamsFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/albedo_lookup/classic4BandAlbedoLookUpFile.nc',  ! Look up table file for the 4-band albedo parameterization (if isnoalb = 0 set empty like '')
+    alb4BandParamsFile = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/albedo_lookup/classic4BandAlbedoLookUpFile.nc',  ! Look up table file for the 4-band albedo parameterization (if isnoalb = 0 set empty like '')
 
  ! Iteration scheme
     ! ITC, ITCG and ITG are switches to choose the iteration scheme to be used in calculating the canopy or ground surface temperature

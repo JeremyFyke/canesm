@@ -706,7 +706,7 @@ contains
     TBARROT           => class_rot%TBARROT,             & !< real(r8), dimension(:,:,:) : 
     THLQROT           => class_rot%THLQROT,             & !< real, dimension(:,:,:) : 
     THICROT           => class_rot%THICROT,             & !< real, dimension(:,:,:) : 
-    TCANROT           => class_rot%TCANROT,             & !< real, dimension(:,:)   : 
+    TCANROT           => class_rot%TCANROT,             & !< real, dimension(:,:)   : Vegetation canopy temperature [K]
     TSNOROT           => class_rot%TSNOROT,             & !< real, dimension(:,:)   : 
     TPNDROT           => class_rot%TPNDROT,             & !< real, dimension(:,:)   : 
     ZPNDROT           => class_rot%ZPNDROT,             & !< real, dimension(:,:)   : 
@@ -749,7 +749,6 @@ contains
       GGEOROW(i) = 0.0
     end do
 
-    !GCROW = ncGet1DVar(initid, 'GC', start = [lonIndex,latIndex], count = [1,1])
     DRNROT = ncGet2DVar(initid, 'DRN', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SDEPROT = ncGet2DVar(initid, 'SDEP', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SOCIROT = ncGet2DVar(initid, 'SOCI', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
@@ -769,7 +768,6 @@ contains
     ALBSROT = ncGet2DVar(initid, 'ALBS', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     RHOSROT = ncGet2DVar(initid, 'RHOS', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     GROROT = ncGet2DVar(initid, 'GRO', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-    !MIDROT = ncGet2DVar(initid, 'MID', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     maxAnnualActLyr = ncGet2DVar(initid, 'maxAnnualActLyr', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     LNZ0ROT = ncGet3DVar(initid, 'LNZ0', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
     ALVCROT = ncGet3DVar(initid, 'ALVC', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
@@ -815,61 +813,6 @@ contains
       bots = bots + delz(n)
       ZBOT(n) = bots
     end do
-
-    ! if (isnoalb == 1) then
-    !   ! Read in the look up table that is used by the four-band albedo parameterization
-
-    !   ! Determine the size of the arrays to be read in.
-    !   albdim = NSWE * NREFF * NSMU * NSALB * NBC
-    !   allocate(tmpalb(4,4,albdim))
-
-    !   ! Diffuse albedo
-    !   tmpalb(1,1,:) = ncGet1DVar(albid, 'albedoDiffuse1', start = [1], count = [albdim])
-    !   tmpalb(1,2,:) = ncGet1DVar(albid, 'albedoDiffuse2', start = [1], count = [albdim])
-    !   tmpalb(1,3,:) = ncGet1DVar(albid, 'albedoDiffuse3', start = [1], count = [albdim])
-    !   tmpalb(1,4,:) = ncGet1DVar(albid, 'albedoDiffuse4', start = [1], count = [albdim])
-
-    !   ! Direct albedo
-    !   tmpalb(2,1,:) = ncGet1DVar(albid, 'albedoDirect1', start = [1], count = [albdim])
-    !   tmpalb(2,2,:) = ncGet1DVar(albid, 'albedoDirect2', start = [1], count = [albdim])
-    !   tmpalb(2,3,:) = ncGet1DVar(albid, 'albedoDirect3', start = [1], count = [albdim])
-    !   tmpalb(2,4,:) = ncGet1DVar(albid, 'albedoDirect4', start = [1], count = [albdim])
-
-    !   ! Diffuse transmissivity
-    !   tmpalb(3,1,:) = ncGet1DVar(albid, 'transmisDiffuse1', start = [1], count = [albdim])
-    !   tmpalb(3,2,:) = ncGet1DVar(albid, 'transmisDiffuse2', start = [1], count = [albdim])
-    !   tmpalb(3,3,:) = ncGet1DVar(albid, 'transmisDiffuse3', start = [1], count = [albdim])
-    !   tmpalb(3,4,:) = ncGet1DVar(albid, 'transmisDiffuse4', start = [1], count = [albdim])
-
-    !   ! Direct transmissivity
-    !   tmpalb(4,1,:) = ncGet1DVar(albid, 'transmisDirect1', start = [1], count = [albdim])
-    !   tmpalb(4,2,:) = ncGet1DVar(albid, 'transmisDirect2', start = [1], count = [albdim])
-    !   tmpalb(4,3,:) = ncGet1DVar(albid, 'transmisDirect3', start = [1], count = [albdim])
-    !   tmpalb(4,4,:) = ncGet1DVar(albid, 'transmisDirect4', start = [1], count = [albdim])
-
-    !   do i = 1,nbnd_lut
-    !     ipnt = 1
-    !     do isalb = 1,nsalb ! nsfa
-    !       do ismu = 1,nsmu
-    !         do isgs = 1,nreff ! nsgs
-    !           do iswe = 1,nswe
-    !             do ibc = 1,nbc
-    !               albdif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(1,i,ipnt)
-    !               albdir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(2,i,ipnt)
-    !               trandif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(3,i,ipnt)
-    !               trandir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(4,i,ipnt)
-    !               ipnt = ipnt + 1
-    !             end do ! ibc
-    !           end do ! iswe
-    !         end do ! isgs
-    !       end do ! ismu
-    !     end do ! isalb
-    !   end do ! nbnd
-
-    !   deallocate(tmpalb)
-
-    ! end if ! isnoalb
-
 
     if (.not. ctem_on) then
       FCANROT = ncGet3DVar(initid, 'FCAN', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
