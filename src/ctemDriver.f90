@@ -125,14 +125,14 @@ contains
                                           deltat, tolrance
     use landuseChange,             only : luc
     use competitionScheme,         only : bioclim, existence, competition, expansion
-    use disturbance_scheme,        only : disturb
+    use disturbance_scheme,        only : disturbance
     use heterotrophicRespirationMod, only : heterotrophicRespiration, updatePoolsHetResp
     use peatlandsMod,              only : peatDayEnd, peatDepth, updateMossC
     use ctemUtilities,             only : genSortIndex
     use autotrophicRespiration,    only : mainres
     use balanceCarbon,             only : balcar, prepBalanceC
     use mortality,                 only : mortalty, updatePoolsMortality
-    use turnover,                  only : turnoverStemRoot, updatePoolsTurnover
+    use turnoverMod,               only : turnoverStemRoot, updatePoolsTurnover
     use applyAllometry,            only : allometry
     use tracerModule,              only : prepTracer, doTracerBalance, checkTracerBalance
     use methaneProcesses,          only : soil_ch4uptake, wetland_methane
@@ -874,19 +874,19 @@ contains
     !! snow sub-areas for phenology purposes (for example, leaf onset is not assumed to occur
     !! at different times over these sub-areas) we use average soil and root temperature in
     !! the phenology subroutine.
-    call phenolgy(il1, il2, ilg, leapnow, tbar, thice, &! In
-                  thliq, THLW, THFC, ta, ipeatland, &! In
-                  pheanveg, iday, radj, roottemp, useTracer, &! In
-                  rmatctem, sort, fcancmx, isand, dayl_max, &! In
-                  gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
-                  bleafmas, stemmass, stemmass_ns, stemmass_s, &! In/Out
-                  rootmass, rootmass_ns, rootmass_s, &! In/Out
-                  lfstatus, pandays, colddays_leaffall, colddays_harvest, lfthrs, & ! In/Out
-                  tracerGLeafMass, tracerBLeafMass, & ! In/Out
-                  re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l, & !Out
-                  gl2bl_grass_cflux, bl2ltr_grass_cflux, & !Out
-                  flhrloss, flhrloss_ns, flhrloss_s, leaflitr, leaflitr_ns, leaflitr_s, & !In/Out
-                  tracerLeafLitr) ! Out
+    call phenology(il1, il2, ilg, leapnow, tbar, thice, &! In
+                   thliq, THLW, THFC, ta, ipeatland, &! In
+                   pheanveg, iday, radj, roottemp, useTracer, &! In
+                   rmatctem, sort, fcancmx, isand, dayl_max, &! In
+                   gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
+                   bleafmas, stemmass, stemmass_ns, stemmass_s, &! In/Out
+                   rootmass, rootmass_ns, rootmass_s, &! In/Out
+                   lfstatus, pandays, colddays_leaffall, colddays_harvest, lfthrs, & ! In/Out
+                   tracerGLeafMass, tracerBLeafMass, & ! In/Out
+                   re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l, & !Out
+                   gl2bl_grass_cflux, bl2ltr_grass_cflux, & !Out
+                   flhrloss, flhrloss_ns, flhrloss_s, leaflitr, leaflitr_ns, leaflitr_s, & !In/Out
+                   tracerLeafLitr) ! Out
 
 
     !> While leaf litter is calculated in the phenology subroutine, stem
@@ -969,30 +969,30 @@ contains
     !! a given grid cell. however, when ctem is operated at a point scale then it is assumed that the
     !! spatial scale is 1 hectare = 10, 000 m2. the disturbance subroutine may be stopped from simulating
     !! any fire by specifying fire extingushing probability equal to 1.
-    call disturb(thliq, THLW, THFC, uwind, useTracer, & ! In
-                 vwind, lightng, fcancmx, isand, & ! In
-                 rmatctem, ilg, il1, il2, sort, & ! In
-                 grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
-                 dofire, currlat, iday, fsnow, & ! In
-                 stemmass, stemmass_ns, stemmass_s, & ! In/Out
-                 rootmass, rootmass_ns, rootmass_s, & ! In/Out
-                 gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
-                 bleafmas, litrmass, nstemmass, nstemmass_ns, & ! In/Out
-                 nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
-                 ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
-                 nlitrmass, & ! In/Out
-                 tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, tracerLitrMass, & ! In/Ou
-                 stemltdt, rootltdt, glfltrdt, blfltrdt, & ! Out (Primary)
-                 glcaemls, rtcaemls, stcaemls, & ! Out (Primary)
-                 blcaemls, ltrcemls, burnfrac, & ! Out (Primary)
-                 nstemltdt, nrootltdt, nglfltrdt, nblfltrdt, & ! Out (Primary)
-                 glniemls, rtniemls, stniemls, & ! Out (Primary)
-                 blniemls, ltrnemls, & ! Out (Primary)
-                 pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
-                 emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
-                 emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
-                 emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
-                 mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
+    call disturbance(thliq, THLW, THFC, uwind, useTracer, & ! In
+                     vwind, lightng, fcancmx, isand, & ! In
+                     rmatctem, ilg, il1, il2, sort, & ! In
+                     grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
+                     dofire, currlat, iday, fsnow, & ! In
+                     stemmass, stemmass_ns, stemmass_s, & ! In/Out
+                     rootmass, rootmass_ns, rootmass_s, & ! In/Out
+                     gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
+                     bleafmas, litrmass, nstemmass, nstemmass_ns, & ! In/Out
+                     nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
+                     ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
+                     nlitrmass, & ! In/Out
+                     tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, tracerLitrMass, & ! In/Ou
+                     stemltdt, rootltdt, glfltrdt, blfltrdt, & ! Out (Primary)
+                     glcaemls, rtcaemls, stcaemls, & ! Out (Primary)
+                     blcaemls, ltrcemls, burnfrac, & ! Out (Primary)
+                     nstemltdt, nrootltdt, nglfltrdt, nblfltrdt, & ! Out (Primary)
+                     glniemls, rtniemls, stniemls, & ! Out (Primary)
+                     blniemls, ltrnemls, & ! Out (Primary)
+                     pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
+                     emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
+                     emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
+                     emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
+                     mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
     !> Calculate NBP (net biome production) for each pft by taking into account
     !! C emission losses. The disturbance routine produces emissions due to fire

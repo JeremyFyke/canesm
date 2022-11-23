@@ -497,14 +497,14 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     !     * OTHER RELATED QUANTITIES.
     !
     if (ISLFD < 2) then
-      call DRCOEF(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
-                  CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
-                  ILG, IL1, IL2)
+      call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
+                   CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
+                   ILG, IL1, IL2)
     else
-      call FLXSURFZ(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
-                    UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
-                    TZERO, QZERO, H, ZOM, ZOH, &
-                    LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
+      call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
+                     UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
+                     TZERO, QZERO, H, ZOM, ZOH, &
+                     LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
     end if
     !
     !     * REMAINING CALCULATIONS.
@@ -762,14 +762,14 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     !
     if (NUMIT > 0) then
       if (ISLFD < 2) then
-        call DRCOEF(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
-                    CRIB, TVIRTS, TVIRTA, VA, FI, JEVAP, &
-                    ILG, IL1, IL2)
+        call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
+                     CRIB, TVIRTS, TVIRTA, VA, FI, JEVAP, &
+                     ILG, IL1, IL2)
       else
-        call FLXSURFZ(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
-                      UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
-                      TZERO, QZERO, H, ZOM, ZOH, &
-                      LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, JEVAP, JL)
+        call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
+                       UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
+                       TZERO, QZERO, H, ZOM, ZOH, &
+                       LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, JEVAP, JL)
       end if
     end if
     !
@@ -842,14 +842,14 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     !       * OTHER RELATED QUANTITIES.
     !
     if (ISLFD < 2) then
-      call DRCOEF(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
-                  CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
-                  ILG, IL1, IL2)
+      call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
+                   CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
+                   ILG, IL1, IL2)
     else
-      call FLXSURFZ(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
-                    UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
-                    TZERO, QZERO, H, ZOM, ZOH, &
-                    LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
+      call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
+                     UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
+                     TZERO, QZERO, H, ZOM, ZOH, &
+                     LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
     end if
   end if
   !>

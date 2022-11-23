@@ -962,10 +962,10 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
       end do
       !
     else if (ISLFD == 1) then
-      call SLDIAG(SUT, SVT, STT, SQT, &
-                  CDMX, CDHX, UWIND, VWIND, TPOTA, QA, &
-                  TACCS, QACCS, ZOM, ZOH, FCS, ZRSLDM, &
-                  ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
+      call SLDIAG2(SUT, SVT, STT, SQT, &
+                   CDMX, CDHX, UWIND, VWIND, TPOTA, QA, &
+                   TACCS, QACCS, ZOM, ZOH, FCS, ZRSLDM, &
+                   ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
       call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FCS, ILG, IL1, IL2) ! Formerly SCREENRH
       !
@@ -979,9 +979,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do
     else if (ISLFD == 2) then
-      call DIASURFZ(SU, SV, ST, SQ, ILG, UWIND, VWIND, TACCS, QACCS, &
-                    ZOM, ZOH, ILMOX, ZRSLFM, HBLX, UEX, FTEMPX, FVAPX, &
-                    ZDSLM, ZDSLH, RADJ, FCS, IL1, IL2, JL)
+      call DIASURFZ2(SU, SV, ST, SQ, ILG, UWIND, VWIND, TACCS, QACCS, &
+                     ZOM, ZOH, ILMOX, ZRSLFM, HBLX, UEX, FTEMPX, FVAPX, &
+                     ZDSLM, ZDSLH, RADJ, FCS, IL1, IL2, JL)
     end if
     !
     do I = IL1,IL2 ! loop 175
@@ -1137,10 +1137,10 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
       end do
       !
     else if (ISLFD == 1) then
-      call SLDIAG(SUT, SVT, STT, SQT, &
-                  CDMX, CDHX, UWIND, VWIND, TPOTA, QA, &
-                  TSURX, QSURX, ZOM, ZOH, FGS, ZRSLDM, &
-                  ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
+      call SLDIAG2(SUT, SVT, STT, SQT, &
+                   CDMX, CDHX, UWIND, VWIND, TPOTA, QA, &
+                   TSURX, QSURX, ZOM, ZOH, FGS, ZRSLDM, &
+                   ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
       call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FGS, ILG, IL1, IL2) ! Formerly SCREENRH
       !
@@ -1154,9 +1154,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do
     else if (ISLFD == 2) then
-      call DIASURFZ(SU, SV, ST, SQ, ILG, UWIND, VWIND, TSURX, QSURX, &
-                    ZOM, ZOH, ILMOX, ZRSLFM, HBLX, UEX, FTEMPX, FVAPX, &
-                    ZDSLM, ZDSLH, RADJ, FGS, IL1, IL2, JL)
+      call DIASURFZ2(SU, SV, ST, SQ, ILG, UWIND, VWIND, TSURX, QSURX, &
+                     ZOM, ZOH, ILMOX, ZRSLFM, HBLX, UEX, FTEMPX, FVAPX, &
+                     ZDSLM, ZDSLH, RADJ, FGS, IL1, IL2, JL)
     end if
     !
     do I = IL1,IL2 ! loop 275
@@ -1328,10 +1328,10 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do
     else if (ISLFD == 1) then
-      call SLDIAG(SUT, SVT, STT, SQT, &
-                  CDMX, CDHX, UWIND, VWIND, TPOTA, QA, &
-                  TACCO, QACCO, ZOM, ZOH, FC, ZRSLDM, &
-                  ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
+      call SLDIAG2(SUT, SVT, STT, SQT, &
+                   CDMX, CDHX, UWIND, VWIND, TPOTA, QA, &
+                   TACCO, QACCO, ZOM, ZOH, FC, ZRSLDM, &
+                   ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
       call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FC, ILG, IL1, IL2) ! Formerly SCREENRH
       !
@@ -1345,9 +1345,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do
     else if (ISLFD == 2) then
-      call DIASURFZ(SU, SV, ST, SQ, ILG, UWIND, VWIND, TACCO, QACCO, &
-                    ZOM, ZOH, ILMOX, ZRSLFM, HBLX, UEX, FTEMPX, FVAPX, &
-                    ZDSLM, ZDSLH, RADJ, FC, IL1, IL2, JL)
+      call DIASURFZ2(SU, SV, ST, SQ, ILG, UWIND, VWIND, TACCO, QACCO, &
+                     ZOM, ZOH, ILMOX, ZRSLFM, HBLX, UEX, FTEMPX, FVAPX, &
+                     ZDSLM, ZDSLH, RADJ, FC, IL1, IL2, JL)
     end if
     !
     do I = IL1,IL2 ! loop 375
@@ -1492,10 +1492,10 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do
     else if (ISLFD == 1) then
-      call SLDIAG(SUT, SVT, STT, SQT, &
-                  CDMX, CDHX, UWIND, VWIND, TPOTA, QA, &
-                  TSURX, QSURX, ZOM, ZOH, FG, ZRSLDM, &
-                  ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
+      call SLDIAG2(SUT, SVT, STT, SQT, &
+                   CDMX, CDHX, UWIND, VWIND, TPOTA, QA, &
+                   TSURX, QSURX, ZOM, ZOH, FG, ZRSLDM, &
+                   ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
       call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FG, ILG, IL1, IL2) ! Formerly SCREENRH
       !
@@ -1512,9 +1512,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do
     else if (ISLFD == 2) then
-      call DIASURFZ(SU, SV, ST, SQ, ILG, UWIND, VWIND, TSURX, QSURX, &
-                    ZOM, ZOH, ILMOX, ZRSLFM, HBLX, UEX, FTEMPX, FVAPX, &
-                    ZDSLM, ZDSLH, RADJ, FG, IL1, IL2, JL)
+      call DIASURFZ2(SU, SV, ST, SQ, ILG, UWIND, VWIND, TSURX, QSURX, &
+                     ZOM, ZOH, ILMOX, ZRSLFM, HBLX, UEX, FTEMPX, FVAPX, &
+                     ZDSLM, ZDSLH, RADJ, FG, IL1, IL2, JL)
     end if
     !
     do I = IL1,IL2 ! loop 475

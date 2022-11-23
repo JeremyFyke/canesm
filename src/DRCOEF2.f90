@@ -3,7 +3,7 @@
 !! This work has been described in \cite Abdella1996-em.
 !! @author K. Abdella, N. Macfarlane, M. Lazare, D. Verseghy, E. Chan
 !
-subroutine DRCOEF (CDM, CDH, RIB, CFLUX, QG, QA, ZOMIN, ZOHIN, &
+subroutine DRCOEF2(CDM, CDH, RIB, CFLUX, QG, QA, ZOMIN, ZOHIN, &
                    CRIB, TVIRTG, TVIRTA, VA, FI, ITER, &
                    ILG, IL1, IL2)
   !
@@ -196,4 +196,4 @@ subroutine DRCOEF (CDM, CDH, RIB, CFLUX, QG, QA, ZOMIN, ZOHIN, &
   end do ! loop 100
 
   return
-end subroutine DRCOEF
+end subroutine DRCOEF2

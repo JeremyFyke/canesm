@@ -1079,14 +1079,14 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
     !     * ATMOSPHERE.
     !
     if (ISLFD < 2) then
-      call DRCOEF(CDM, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
-                  CRIB, TVRTAC, TVIRTA, VA, FI, ITER, &
-                  ILG, IL1, IL2)
+      call DRCOEF2(CDM, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
+                   CRIB, TVRTAC, TVIRTA, VA, FI, ITER, &
+                   ILG, IL1, IL2)
     else
-      call FLXSURFZ(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
-                    UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
-                    TAC, QAC, H, ZOM, ZOH, &
-                    LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
+      call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
+                     UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
+                     TAC, QAC, H, ZOM, ZOH, &
+                     LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
     end if
     !
     !     * CALCULATE CANOPY AIR TEMPERATURE AND SPECIFIC HUMIDITY OF
@@ -1466,14 +1466,14 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
     !
     if (NUMIT > 0) then
       if (ISLFD < 2) then
-        call DRCOEF(CDM, CDH, RIB, CFLUX, QA, QA, ZOSCLM, ZOSCLH, &
-                    CRIB, TVIRTC, TVIRTA, VA, FI, IEVAPC, &
-                    ILG, IL1, IL2)
+        call DRCOEF2(CDM, CDH, RIB, CFLUX, QA, QA, ZOSCLM, ZOSCLH, &
+                     CRIB, TVIRTC, TVIRTA, VA, FI, IEVAPC, &
+                     ILG, IL1, IL2)
       else
-        call FLXSURFZ(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
-                      UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
-                      TCAN, QCAN, H, ZOM, ZOH, &
-                      LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, IEVAPC, JL)
+        call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
+                       UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
+                       TCAN, QCAN, H, ZOM, ZOH, &
+                       LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, IEVAPC, JL)
       end if
     end if
     !
@@ -1618,14 +1618,14 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
     !     * ATMOSPHERE.
     !
     if (ISLFD < 2) then
-      call DRCOEF(CDM, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
-                  CRIB, TVRTAC, TVIRTA, VA, FI, ITER, &
-                  ILG, IL1, IL2)
+      call DRCOEF2(CDM, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
+                   CRIB, TVRTAC, TVIRTA, VA, FI, ITER, &
+                   ILG, IL1, IL2)
     else
-      call FLXSURFZ(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
-                    UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
-                    TAC, QAC, H, ZOM, ZOH, &
-                    LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
+      call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
+                     UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
+                     TAC, QAC, H, ZOM, ZOH, &
+                     LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
     end if
   end if
   !
