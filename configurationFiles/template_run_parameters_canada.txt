@@ -750,49 +750,62 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
 
   !> coefficient to relate Vcmax to leaf nitrogen content
 
-    alpha_vcmax(1:4)      = 1.30E-5, 1.30E-5, 1.30E-5, 1.30E-5,
-    alpha_vcmax(5:8)      = 5.10E-6, 1.30E-5, 1.30E-5, 1.30E-5,
-    alpha_vcmax(9:12)      = 1.30E-5, 1.30E-5, 0.00, 0.00,
-    alpha_vcmax(13:16)    = 1.30E-5, 1.30E-5, 1.30E-5, 0.00, !FLAG - sedge values are not set!
-    alpha_vcmax(17:20)    = 1.30E-5, 1.30E-5, 0.00, 0.00, !FLAG - shrub values are not set!
+    alpha_vcmax(1:4)      = 9.7E-6,  9.7E-6, 9.7E-6, 9.7E-6,
+    alpha_vcmax(5:8)      = 25.9E-6, 30.4E-6, 25.9E-6, 30.4E-6,
+    alpha_vcmax(9:12)     = 41.3E-6, 41.3E-6, 0.00, 0.00,
+    alpha_vcmax(13:16)    = 28.2E-6, 28.2E-6, 28.2E-6, 0.00, !FLAG - sedge values are not set!
+    alpha_vcmax(17:20)    = 30.4E-6, 30.4E-6, 0.00, 0.00, !FLAG - shrub values are not set!
 
-    beta_vcmax(1:4)     = 8.50E-6, 8.50E-6, 8.50E-6, 8.50E-6,
-    beta_vcmax(5:8)     = 8.50E-6, 8.50E-6, 8.50E-6, 8.50E-6,
-    beta_vcmax(9:12)     = 8.50E-6, 8.50E-6, 0.00, 0.00,
-    beta_vcmax(13:16)   = 8.50E-6, 8.50E-6,8.50E-6,  0.00, !FLAG - sedge values are not set!
-    beta_vcmax(17:20)   = 8.50E-6, 8.50E-6, 0.00,  0.00, !FLAG - shrub values are not set!
+    beta_vcmax(1:4)     = 34.1E-6, 34.1E-6, 34.1E-6, 34.1E-6,
+    beta_vcmax(5:8)     = 6.4E-6,  5.4E-6, 6.4E-6, 5.4E-6,
+    beta_vcmax(9:12)    = 23.7E-6, 23.7E-6, 0.00, 0.00,
+    beta_vcmax(13:16)   = 22.2E-6, 22.2E-6, 22.2E-6, 0.00, !FLAG - sedge values are not set!
+    beta_vcmax(17:20)   = 5.4E-6,  5.4E-6,  0.00,  0.00, !FLAG - shrub values are not set!
+
+  !< rate parameters for symbiotic BNF; \f$g N m^{-2} day{-1}\f$
+    r_bnf_s(1:4)              = 0.02, 0.02,  0.02, 0.02,
+    r_bnf_s(5:8)              = 0.02, 0.02,  0.02, 0.02,
+    r_bnf_s(9:12)             = 0.02, 0.02,  0.,   0.,
+    r_bnf_s(13:16)            = 0.02, 0.02,  0.02, 0.,
+    r_bnf_s(17:20)            = 0.02, 0.02,  0.,   0.,
+    
+    b_bnf(1:4)              = -0.25, -0.25, -0.25, -0.25,
+    b_bnf(5:8)              = -0.25, -0.25, -0.25, -0.25,
+    b_bnf(9:12)             =  0.,   0.,     0.,   0.,
+    b_bnf(13:16)            = -0.25, -0.25, -0.25, 0.,
+    b_bnf(17:20)            = -0.25, -0.25,  0.,   0.,
 
     ! nitrogen cycle parameters: -------------------------------------------------
-    fertstd  = 80             !< start day of applying fertilizer (or end day if Southern Hemisphere)
-    fertend  = 265            !< end day of applying fertilizer (or end day if Southern Hemisphere)
-    bnfdpth     = 0.5         !< maximum depth (m) of occurance for the BNF following Vitousek et al. (2013)
-    !alpha_a     = 2.17E-2     !< coeff. for anthropogenic BNF
-    !alpha_n     = 3.7E-3      !< coeff. for natural BNF
-    topt_bnf    = 25          !< optimum temperature for BNF in degree C
-    nvol_coeff  = 1.8         !< coeff. for nitrogen volatilization
-    nh3atm      = 3.E-7       !< concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
-    mu_nit      = 8.3E-4      !< coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
-    topt_nit    = 20          !< optimum temperature for nitrification in degree C, following Riedo et al. (1998)
-    nitdenitdpth= 0.5         !< maximum depth (m) of occurance of nitrification and denitrification
-    mu_no_nit   = 8.47E-2     !< coeff. for nitrification-induced NO loss
-    mu_n2o_nit  = 3.1E-2      !< coeff. for nitrification-induced N2O loss
-    mu_denit    = 4.4E-3      !< coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
-    topt_denit  = 22.5        !< optimum temperature for denitrification in degree C, following Li et al. (2000)
-    mu_no_denit = 8.8E-2      !< coeff. for NO loss through denitrification
-    mu_n2o_denit= 3.2E-2      !< coeff. for N2O loss through denitrification
-    denitswthrsh= 0.3         !< soil wetness onset threshold for denitrification.
-    ntolerance  = 1.E-2       !< our tolerance for balancing N budget in g N/m2 used to be 10^-4. Only for runs with luc, balnitro.f90 fails.
+    fertstd  = 80,             !< start day of applying fertilizer (or end day if Southern Hemisphere)
+    fertend  = 265,            !< end day of applying fertilizer (or end day if Southern Hemisphere)
+    bnfdpth     = 0.5,         !< maximum depth (m) of occurance for the BNF following Vitousek et al. (2013)
+    k_redcoeff_vcmax = 0.01,   !< parameter describing reduction of V_cmax
+    r_bnf_f = 0.0001,          !< rate parameter for free-living BNF; \f$g N kg C^{-1} day^{-1}\f$
+    C_cost_bnf_s = 6.5,        !< unit C per unit N; \f$ g C g N^{-1}\f$
+    nvol_coeff  = 1.8,         !< coeff. for nitrogen volatilization
+    nh3atm      = 3.E-7,       !< concentration of NH3 in the free atmosphere (\f$gN/m^3\f$), 0.3 micro.gN/m3 following Riddick et al. (2016)
+    mu_nit      = 6.5E-4,      !< coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+    topt_nit    = 20,          !< optimum temperature for nitrification in degree C, following Riedo et al. (1998)
+    nitdenitdpth= 0.5,         !< maximum depth (m) of occurance of nitrification and denitrification
+    mu_no_nit   = 0.0025,      !< coeff. for nitrification-induced NO loss, following Li et al. (2000)
+    mu_n2o_nit  = 0.0006,      !< coeff. for nitrification-induced N2O loss, following Li et al. (2000)
+    mu_denit    = 4.4E-3,      !< coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
+    topt_denit  = 22.5,        !< optimum temperature for denitrification in degree C, following Li et al. (2000)
+    mu_no_denit = 0.075,      !< coeff. for NO loss through denitrification, following Butterbach-Bahl et al. (2013)
+    mu_n2o_denit= 0.075,      !< coeff. for N2O loss through denitrification, following Butterbach-Bahl et al. (2013)
+    denitswthrsh= 0.3,         !< soil wetness onset threshold for denitrification.
+    ntolerance  = 1.E-2,       !< our tolerance for balancing N budget in g N/m2 used to be 10^-4. Only for runs with luc, balnitro.f90 fails.
                               !! of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.
-    nleach_coeff= 1.15E-3     !< coeff. for nitrogen leaching
-    coeff_a     = 4.92E-5     !< coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)
-    coeff_p_nh4 = 1.0         !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
-    coeff_p_no3 = 1.0         !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
-    b_nh4       = 1.0         !< sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
-    b_no3       = 1.0         !< sorption/desorption buffer factor for NO3-, following Wania et al. (2012)
-    kphalf      = 3.0         !< half-saturation constant for nitrogen uptake, following Wania et al. (2012)
-    const_c2n_humus = 13.0    !< constant C:N ratio for the humus pool used in nMineralImm.f90
-    initial_c2n = 1.E10       !< arbitrary value for the initial C:N ratios
-    ccost_coeff = 0.5         !< coeff. for carbon cost associated with nitrogen active uptake (\f$ kg C/kg N\f$)
+    nleach_coeff= 1.15E-3,     !< coeff. for nitrogen leaching
+    coeff_a     = 0.25,        !< coeff. for active nitrogen uptake, (\f$g N/g rootC day\f$)
+    coeff_p_nh4 = 0.1,         !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
+    coeff_p_no3 = 0.1,         !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
+    b_nh4       = 1.0,         !< sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
+    b_no3       = 1.0,         !< sorption/desorption buffer factor for NO3-, following Wania et al. (2012)
+    kphalf      = 10.0,        !< half-saturation constant for nitrogen uptake, following Wania et al. (2012)
+    const_c2n_humus = 13.0,    !< constant C:N ratio for the humus pool used in nMineralImm.f90
+    initial_c2n = 1.E10,       !< arbitrary value for the initial C:N ratios
+    ccost_coeff = 0.5,         !< coeff. for carbon cost associated with nitrogen active uptake (\f$ kg C/kg N\f$)
 
 ! disturbance parameters: ------------
 
@@ -1131,7 +1144,7 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
 
     !< Base respiration rates for root in kg c/kg c.year at 15 degrees celcius (prescribed run values)
     bsrtroot(1:4)     = 0.5000, 0.2850, 0.5000, 0.5000,
-    bsrtroot(5:8)    = 0.6500, 0.2250, 0.0550, 0.2250,
+    bsrtroot(5:8)    = 0.5000, 0.2250, 0.4000, 0.2250,
     bsrtroot(9:12)   = 0.1600, 0.1600, 0.0000, 0.0000,
     bsrtroot(13:16)   = 0.1000, 0.1000, 0.1000, 0.0000,
     bsrtroot(17:20)   = 0.5000, 0.2850, 0.0000, 0.0000,
