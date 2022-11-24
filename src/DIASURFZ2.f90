@@ -4,7 +4,7 @@
 !! @author Y. Delage, G. Pellerin, B. Bilodeau, R. Sarrazin, G. Pellerin, D. Verseghy,
 !! M. Mackay, F. Seglenieks, P.Bartlett, E.Chan, B.Dugas, J.Melton
 !
-subroutine DIASURFZ (UZ, VZ, TZ, QZ, NI, U, V, TG, QG, Z0, Z0T, ILMO, ZA, &
+subroutine DIASURFZ2(UZ, VZ, TZ, QZ, NI, U, V, TG, QG, Z0, Z0T, ILMO, ZA, &
                      H, UE, FTEMP, FVAP, ZU, ZT, LAT, F, IL1, IL2, JL)
 
   use classicParams, only : AS, ASX, CI, BETA, FACTN, HMIN, ANGMAX, &
@@ -203,4 +203,4 @@ contains
     !
     return
   end function PSI
-end subroutine DIASURFZ
+end subroutine DIASURFZ2

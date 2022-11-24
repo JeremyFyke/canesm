@@ -171,7 +171,7 @@ subroutine snowAlbedoTransmiss (ALVSSN, ALIRSN, ALVSSC, ALIRSC, ALBSNO, & ! Form
           end if
         end do ! I
 
-        call SNOW_ALBVAL(ALDIF, & ! OUTPUT
+        call SNOW_ALBVAL2(ALDIF, & ! OUTPUT
                          ALDIR, &
                          CSZ, & ! INPUT
                          SALBG, &
@@ -184,7 +184,7 @@ subroutine snowAlbedoTransmiss (ALVSSN, ALIRSN, ALVSSC, ALIRSC, ALBSNO, & ! Form
                          ILG, &
                          NBS)
 
-        call SNOW_TRANVAL(TRDIF, & ! OUTPUT
+        call SNOW_TRANVAL2(TRDIF, & ! OUTPUT
                           TRDIR, &
                           CSZ, &  ! INPUT
                           SALBG, &

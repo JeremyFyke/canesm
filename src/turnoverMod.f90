@@ -3,7 +3,7 @@
 !! Also updates the vegetation pools for changes due to the turnover calculations.
 !! @author Vivek Arora, Joe Melton
 !!
-module turnover
+module turnoverMod
 
   implicit none
 
@@ -448,4 +448,4 @@ contains
   !! For defining which layers are frozen, we use the active layer depth.
   !!
 
-end module turnover
+end module turnoverMod

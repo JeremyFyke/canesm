@@ -2,7 +2,7 @@
 !> Calculates near surface output variables
 !! @author Y. Delage, D. Verseghy, M. Lazare, J. Melton
 !
-subroutine SLDIAG (SUT, SVT, STT, SQT, CDM, CDH, UA, VA, TA, QA, T0, Q0, &
+subroutine SLDIAG2(SUT, SVT, STT, SQT, CDM, CDH, UA, VA, TA, QA, T0, Q0, &
                    Z0M, Z0E, F, ZA, ZU, ZT, ILG, IL1, IL2, JL)
 
   !     * JUN 23/14 - M.LAZARE.   New version for gcm18+:
@@ -139,4 +139,4 @@ subroutine SLDIAG (SUT, SVT, STT, SQT, CDM, CDH, UA, VA, TA, QA, T0, Q0, &
   end do ! loop 100
 
   return
-end subroutine SLDIAG
+end subroutine SLDIAG2

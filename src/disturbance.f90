@@ -5,7 +5,7 @@ module disturbance_scheme
   implicit none
 
   ! Subroutines
-  public  :: disturb
+  public  :: disturbance
   public  :: burntobare
 
 contains
@@ -16,7 +16,7 @@ contains
   !> Calculates whether fire occurs, burned area, amount of C emitted and litter generated
   !> @author V. Arora, J. Melton, A. Asaadi
 
-  subroutine disturb (thliq, THLW, THFC, uwind, useTracer, & ! In
+  subroutine disturbance (thliq, THLW, THFC, uwind, useTracer, & ! In
                       vwind, lightng, fcancmx, isand, & ! In
                       rmatctem, ilg, il1, il2, sort, & ! In
                       grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
@@ -971,7 +971,7 @@ contains
     lterm = temp
 
     end associate
-  end subroutine disturb
+  end subroutine disturbance
   !> @}
   ! ------------------------------------------------------------------------------------
 
@@ -1255,7 +1255,7 @@ contains
         else if (barefrac(i) < 0.) then
           write(6, * )' In burntobare you have negative bare area,which should be impossible...'
           write(6, * )' bare is',barefrac(i),' original was',pbarefra(i)
-          call errorHandler('disturb - burntobare', - 6)
+          call errorHandler('disturbance - burntobare', - 6)
         end if
       end if
     end do ! loop 100
@@ -1299,7 +1299,7 @@ contains
           write(6, * )'into account burn area'
           write(6, * )'vgbiomas_temp(',i,') = ',vgbiomas_temp(i)
           write(6, * )'pvgbioms(',i,') = ',pvgbioms(i)
-          call errorHandler('disturb', - 7)
+          call errorHandler('disturbance', - 7)
         end if
         if (abs(gavgltms_temp(i) - pgavltms(i)) > tolrance) then
           write(6, * )'grid averaged litter densities do not balance'
@@ -1307,7 +1307,7 @@ contains
           write(6, * )'into account burn area'
           write(6, * )'gavgltms_temp(',i,') = ',gavgltms_temp(i)
           write(6, * )'pgavltms(',i,') = ',pgavltms(i)
-          call errorHandler('disturb', - 8)
+          call errorHandler('disturbance', - 8)
         end if
         if (abs(gavgscms_temp(i) - pgavscms(i)) > tolrance) then
           write(6, * )'grid averaged soilc densities do not balance'
@@ -1315,7 +1315,7 @@ contains
           write(6, * )'into account burn area'
           write(6, * )'gavgscms_temp(',i,') = ',gavgscms_temp(i)
           write(6, * )'pgavscms(',i,') = ',pgavscms(i)
-          call errorHandler('disturb', - 9)
+          call errorHandler('disturbance', - 9)
         end if
         if (abs(nvgbiomas_temp(i)-pnvgbioms(i)).gt.tolrance)then
           write(6,*)'grid averaged N biomass densities do not balance'
@@ -1323,7 +1323,7 @@ contains
           write(6,*)'into account burn area'
           write(6,*)'nvgbiomas_temp(',i,')=',nvgbiomas_temp(i)
           write(6,*)'pnvgbioms(',i,')=',pnvgbioms(i)
-          call errorHandler('disturb',-10)
+          call errorHandler('disturbance',-10)
         end if
         if (abs(gavgnltms_temp(i)-pgavnltms(i)).gt.tolrance)then
           write(6,*)'grid averaged N litter densities do not balance'
@@ -1331,7 +1331,7 @@ contains
           write(6,*)'into account burn area'
           write(6,*)'gavgnltms_temp(',i,')=',gavgnltms_temp(i)
           write(6,*)'pgavnltms(',i,')=',pgavnltms(i)
-          call errorHandler('disturb',-11)
+          call errorHandler('disturbance',-11)
         end if
         if (abs(gavgsnms_temp(i)-pgavsnms(i)).gt.tolrance)then
           write(6,*)'grid averaged soiln densities do not balance'
@@ -1339,7 +1339,7 @@ contains
           write(6,*)'into account burn area'
           write(6,*)'gavgsnms_temp(',i,')=',gavgsnms_temp(i)
           write(6,*)'pgavsnms(',i,')=',pgavsnms(i)
-          call errorHandler('disturb',-12)
+          call errorHandler('disturbance',-12)
         end if
         if (abs(gavgnh4_temp(i)-pgavnh4(i)).gt.tolrance)then
           write(6,*)'grid averaged nh4 densities do not balance'
