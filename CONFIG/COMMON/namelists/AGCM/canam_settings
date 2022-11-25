@@ -194,6 +194,7 @@
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
       cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
+      lightning = .false.                      ! lightning scheme from Etton-Bohm et al (2021) for fire ignition in CTEM and for NOx emissions in gas chemistry.
       agcm_classic = .false.                   ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
 
       ! Affects physics connecting to dynamic core and other physics
