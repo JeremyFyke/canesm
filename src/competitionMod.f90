@@ -528,7 +528,7 @@ contains
     use classicParams,       only : zero, kk, numcrops, numgrass, numtreepfts, &
                                     icc, ican, deltat, iccp1, seed, bio2sap, bioclimrt, &
                                     tolrance, crop, grass, numgrass, iccp2, ignd, icp1, &
-                                    nol2pfts, reindexPFTs
+                                    nol2pfts, reindexPFTs, minbare
     use disturbance_scheme,  only : burntobare
 
     use ctemStatevars, only : c_switch
@@ -1098,16 +1098,13 @@ contains
     do n = 1,icc - numcrops ! loop 540
       do i = il1,il2 ! loop 541
         vegfrac(i) = vegfrac(i) + usefrac(i,n)
-        if (abs(usefrac(i,n) - seed) <= zero) then
-          mincfrac(i) = mincfrac(i) + usefrac(i,n)
-        end if
       end do ! loop 541
     end do ! loop 540
 
     do n = 1,icc - numcrops ! loop 550
       do i = il1,il2 ! loop 551
-        if (vegfrac(i) > 1.0 .and. abs(usefrac(i,n) - seed) > zero) then
-          term = (1. - mincfrac(i)) / (vegfrac(i) - mincfrac(i))
+        if (vegfrac(i) > 1.0) then
+          term = (1.-cropfrac(i)-minbare)/(vegfrac(i)-cropfrac(i))
           usefrac(i,n) = usefrac(i,n) * term
         end if
       end do ! loop 551

@@ -1013,7 +1013,7 @@ contains
 
 
 
-    use classicParams, only : crop, icc, seed, standreplace, grass, zero, &
+    use classicParams, only : crop, icc, standreplace, grass, zero, &
                               iccp1, tolrance, numcrops, iccp2, ignd
 
     implicit none
@@ -1140,7 +1140,7 @@ contains
           pbarefra(i) = pbarefra(i) - fcancmx(i,j)
           pftfracb(i,j) = fcancmx(i,j)
 
-          pftfraca(i,j) = max(seed,fcancmx(i,j) - burnvegf(i,j) * standreplace(n))
+          pftfraca(i,j) = max(0.0,fcancmx(i,j) - burnvegf(i,j) * standreplace(n))
 
           fcancmx(i,j) = pftfraca(i,j)
 
@@ -1172,7 +1172,7 @@ contains
               if (stemmass(i,j) * term > pstemmass(i,j) .and. pstemmass(i,j) > 0.) then
                 !> the pstemmass is from before the fire occurred,i.e. no thinning !
                 pftfraca_old = pftfraca(i,j)
-                pftfraca(i,j) = max(seed,stemmass(i,j) * pftfracb(i,j) / pstemmass(i,j))
+                pftfraca(i,j) = max(0.0,stemmass(i,j) * pftfracb(i,j) / pstemmass(i,j))
                 fcancmx(i,j) = pftfraca(i,j)
 
                 !> adjust the bare frac to accomodate for the changes
@@ -1184,7 +1184,7 @@ contains
               if (gleafmas(i,j) * term > pgleafmass(i,j) .and. pgleafmass(i,j) > 0.) then
                 !> the pgleafmass is from before the fire occurred,i.e. no thinning !
                 pftfraca_old = pftfraca(i,j)
-                pftfraca(i,j) = max(seed,gleafmas(i,j) * pftfracb(i,j) / pgleafmass(i,j))
+                pftfraca(i,j) = max(0.0,gleafmas(i,j) * pftfracb(i,j) / pgleafmass(i,j))
                 fcancmx(i,j) = pftfraca(i,j)
 
                 !> adjust the bare frac to accomodate for the changes

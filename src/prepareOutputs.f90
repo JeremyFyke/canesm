@@ -1760,7 +1760,7 @@ contains
 
     use classStateVars, only : class_rot
     use ctemStateVars,  only : vrot, c_switch !, resetdaily, ctem_grd ctem_tile,
-    use classicParams,  only : icc, ignd, nmos, iccp1, wtCH4, seed, convertkgC, iccp2, convertg2kg, convertkgN
+    use classicParams,  only : icc, ignd, nmos, iccp1, wtCH4, convertkgC, iccp2, convertg2kg, convertkgN
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -2875,7 +2875,7 @@ contains
     use classStateVars, only : class_rot
     use ctemStateVars,  only : ctem_tile_mo, vrot, ctem_grd_mo, c_switch, &
                                resetMonthEnd, ctem_mo, tracer
-    use classicParams,  only : icc, iccp1, nmon, mmday, monthend, monthdays, seed, iccp2, ignd, convertkgN, convertg2kg
+    use classicParams,  only : icc, iccp1, nmon, mmday, monthend, monthdays, iccp2, ignd, convertkgN, convertg2kg
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -4547,7 +4547,7 @@ contains
     use classStateVars, only : class_rot
     use ctemStateVars,  only : ctem_tile_yr, vrot, ctem_grd_yr, c_switch, ctem_yr, &
                                resetYearEnd, vgat
-    use classicParams,  only : icc, iccp1, seed, iccp2, ignd, nlat, nmos, convertkgN, convertg2kg
+    use classicParams,  only : icc, iccp1, iccp2, ignd, nlat, nmos, convertkgN, convertg2kg
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none

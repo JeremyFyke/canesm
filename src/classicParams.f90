@@ -311,16 +311,9 @@ module classicParams
   real, dimension(kk) :: kn               !< Canopy light/nitrogen extinction coefficient
 
   ! Moved definitions in "readInParams" here and allocate via "allocateParamsCTEM".
-
-  real, dimension(kk) :: omega_compete
-  real, dimension(kk) :: epsilonl_compete
-  real, dimension(kk) :: epsilons_compete
-  real, dimension(kk) :: epsilonr_compete
-  real, dimension(kk) :: bsrtstem_compete
-  real, dimension(kk) :: bsrtroot_compete
+  
   real, dimension(kk) :: mxmortge_compete
   real, dimension(kk) :: maxage_compete
-  real, dimension(kk) :: drlsrtmx_compete
 
   ! allocate.f90 parameters: ----------
 
@@ -856,13 +849,9 @@ contains
         ctempfts, &
         kn, &
         omega, &
-        omega_compete, &
         epsilonl, &
-        epsilonl_compete, &
         epsilons, &
-        epsilons_compete, &
         epsilonr, &
-        epsilonr_compete, &
         rtsrmin, &
         rtsrmin_peat, &
         aldrlfon, &
@@ -947,9 +936,7 @@ contains
         furniture, &
         bmasthrs, &
         bsrtstem, &
-        bsrtstem_compete, &
         bsrtroot, &
-        bsrtroot_compete, &
         minlvfr, &
         mossMaxSnow, &
         mossMinTemp, &
@@ -1001,7 +988,6 @@ contains
         lfespany, &
         lfespany_peat, &
         drlsrtmx, &
-        drlsrtmx_compete, &
         colda, &
         coldlmt, &
         coldthrs, &
@@ -1161,15 +1147,8 @@ contains
     ! NOTE: maxage has a peatland specific parameter set. This one below is 
     ! overwritten by the peatland one in mortality if a tile is a peatland!
     if (PFTCompetitionSwitch) then
-      omega = omega_compete
-      epsilonl = epsilonl_compete
-      epsilons = epsilons_compete
-      epsilonr = epsilonr_compete
-      bsrtstem = bsrtstem_compete
-      bsrtroot = bsrtroot_compete
-      mxmortge = mxmortge_compete
       maxage = maxage_compete
-      drlsrtmx = drlsrtmx_compete
+      mxmortge = mxmortge_compete
     end if
 
     ! Determine the efoldfact parameter which is calculated from eftime.
