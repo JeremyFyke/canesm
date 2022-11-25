@@ -185,8 +185,7 @@ GROWYR(10:18,4,2) = 0.,0.,305.,274.,244.,244.,244.,244.,244.,
 ZORAT =  1.0, 1.0, 1.0, 1.0, 1.0,
 
 ! Attenuation coefficient used in calculating the sky view factor for vegetation canopies (variable c in the documentation for subroutine CANALB)
-CANEXT = -0.5, -1.5, -0.8, -0.8, -0.5, !tested needleleaf tree value for shrubs (GM, Jan2020)
-!CANEXT = -0.5, -1.5, -0.8, -0.8, -1.5,
+CANEXT = -0.5, -1.5, -0.8, -0.8, -0.5,
 
 ! Leaf dimension factor used in calculating the leaf boundary resistance (variable Cl in the documentation for subroutine APREP)
 XLEAF = 0.0247, 0.0204, 0.0456, 0.0456, 0.0204,
@@ -290,6 +289,9 @@ DELT = 1800.0,
   ! Grass area ponding  limit (m)
   grassPondLim = 0.003
 
+  ! Interception capacity of canopy over bare ground for liquid water (unitless)
+  ICAPCWL = 0.20
+
 ! Four-band albedo parameters:
 
   ! "climatological" snow grain size, SSA = 60 m^2/kg
@@ -304,6 +306,18 @@ DELT = 1800.0,
   ! #  else
   ! REAL, PARAMETER :: ZSNMIN=5.E-2,ZSNMAX1=10.E-2,ZSNMAX2=25.E-2
   ! #  endif
+
+! Dry surface layer (DSL) parameters: (G. Meyer, Dec 2021)
+  ! Fraction of the porosity that determines at which moisture value the DSL initiates (unitless)
+  DSLinit = 0.8   
+   ! Maximum DSL thickness (m) following Swenson and Lawrence (2014)
+  DELTAZ = 0.015 
+  ! If you do not want to use the DSL parameterization and replicate results using the original CEVAP
+  ! formulation, set DSLinit and DELTAZ = 0.0
+  ! DSLinit = 0.0
+  ! DELTAZ = 0.0
+  !air dry matric potential (m)
+  PSIAIR = 1E4    
 
 ! -------------------------------------
 
@@ -663,21 +677,21 @@ kn(13:15) = 0.50, 0.50, 0.00,
     stemmassmax(4:6)   = 7.00, 7.00, 7.00,
     stemmassmax(7:9)   = 3.00, 3.00, 0.00,
     stemmassmax(10:12) = 0.00, 0.00, 0.00,
-    stemmassmax(13:15) = 5.00, 5.00, 0.00,  !FLAG - shrub value is not set! GM Jan 2021.
+    stemmassmax(13:15) = 5.00, 5.00, 0.00,
 
    !> Max. root pool for each PFT
     rootmassmax(1:3)   = 1.40, 1.40, 0.00,
     rootmassmax(4:6)   = 1.40, 1.40, 1.40,
     rootmassmax(7:9)   = 0.50, 0.50, 0.00,
     rootmassmax(10:12) = 1.00, 1.00, 1.00,
-    rootmassmax(13:15) = 1.40, 1.40, 0.0,  !FLAG - shrub value is not set! GM Jan 2021.
+    rootmassmax(13:15) = 1.40, 1.40, 0.0,
 
    !> Reallocation coefficient
     re_alloc(1:3)   = 0.00, 0.10, 0.00,
     re_alloc(4:6)   = 0.00, 0.10, 0.00,
     re_alloc(7:9)   = 0.00, 0.00, 0.00,
     re_alloc(10:12) = 0.01, 0.01, 0.01,
-    re_alloc(13:15) = 0.00, 0.10, 0.00,  !FLAG - shrub value is not set! JM Oct 2020.
+    re_alloc(13:15) = 0.00, 0.10, 0.00,
 
 ! nitrogen cycle parameters: ----------
 
@@ -685,15 +699,15 @@ kn(13:15) = 0.50, 0.50, 0.00,
    nresorp_coeff(1:3)   = 0.00, 0.54, 0.00,
    nresorp_coeff(4:6)   = 0.00, 0.54, 0.54,
    nresorp_coeff(7:9)   = 0.00, 0.00, 0.00,
-   nresorp_coeff(10:12) = 0.00, 0.00, 0.00, !FLAG - sedge values are not set!
-   nresorp_coeff(13:15) = 0.00, 0.54, 0.00, !FLAG - shrub values are not set!
+   nresorp_coeff(10:12) = 0.00, 0.00, 0.00,
+   nresorp_coeff(13:15) = 0.00, 0.54, 0.00,
 
   !> leaf max & min C:N ratios
     c2n_lmax(1:3)   = 56.1, 56.1, 0.00,
     c2n_lmax(4:6)   = 33.5, 33.1, 33.5,
     c2n_lmax(7:9)   = 21.2, 21.2, 0.00,
-    c2n_lmax(10:12) = 21.2, 21.2, 21.2, !FLAG - sedge values set same as grass.
-    c2n_lmax(13:15) = 33.1, 33.1, 0.00, !FLAG - shrub values set same as bdl-dcd-cold tree.
+    c2n_lmax(10:12) = 21.2, 21.2, 21.2,
+    c2n_lmax(13:15) = 35.1, 33.1, 0.00, !FLAG - shrub values set same as bdl-dcd-cold tree.
     
     c2n_lmin(1:3)   = 25.5, 25.5, 0.00,
     c2n_lmin(4:6)   = 15.2, 15.05, 15.2,
@@ -706,60 +720,62 @@ kn(13:15) = 0.50, 0.50, 0.00,
     c2n_smax(4:6)   = 253.4, 253.4, 253.4,
     c2n_smax(7:9)   = 21.2, 21.2, 00.00,
     c2n_smax(10:12) = 00.00, 00.00, 00.00,
-    c2n_smax(13:15) = 253.4, 253.4, 00.00, !FLAG - shrub values set same as bdl-dcd-cold tree.
+    c2n_smax(13:15) = 253.4, 253.4, 00.00,
     
     c2n_smin(1:3)   = 252.4, 252.4, 0.000,
     c2n_smin(4:6)   = 115.2, 115.2, 115.2,
     c2n_smin(7:9)   = 9.64,  9.64, 0.000,
     c2n_smin(10:12) = 0.000, 0.000, 0.000,
-    c2n_smin(13:15) = 115.2, 115.2, 0.000, !FLAG - shrub values set same as bdl-dcd-cold tree.
+    c2n_smin(13:15) = 115.2, 115.2, 0.000,
 
   !> root max & min C:N ratios
     c2n_rmax(1:3)   = 62.0, 62.0, 0.00,
     c2n_rmax(4:6)   = 62.0, 62.0, 62.0, 
     c2n_rmax(7:9)   = 62.0, 62.0, 0.00,
-    c2n_rmax(10:12) = 62.0, 62.0, 62.0, !FLAG - sedge values set same as grass.
-    c2n_rmax(13:15) = 62.0, 62.0, 0.00, !FLAG - shrub values set same as bdl-dcd-cold tree.
+    c2n_rmax(10:12) = 62.0, 62.0, 62.0,
+    c2n_rmax(13:15) = 62.0, 62.0, 0.00,
 
     c2n_rmin(1:3)   = 28.2, 28.2, 0.0,
     c2n_rmin(4:6)   = 28.2, 28.2, 28.2,
     c2n_rmin(7:9)   = 28.2, 28.2, 0.00,
-    c2n_rmin(10:12) = 28.2, 28.2, 28.2, !FLAG - sedge values set same as grass.
-    c2n_rmin(13:15) = 28.2, 28.2, 0.00, !FLAG - shrub values set same as bdl-dcd-cold tree.
+    c2n_rmin(10:12) = 28.2, 28.2, 28.2,
+    c2n_rmin(13:15) = 28.2, 28.2, 0.00,
 
   !> coefficient to relate Vcmax to leaf nitrogen content
     alpha_vcmax(1:3)      = 14.2E-6, 14.2E-6, 0.00,
     alpha_vcmax(4:6)      = 36.2E-6, 33.1E-6, 36.2E-6,
     alpha_vcmax(7:9)      = 41.3E-6, 41.3E-6, 0.00,
-    alpha_vcmax(10:12)    = 28.2E-6, 28.2E-6, 28.2E-6, !FLAG - sedge values set same as grass.
-    alpha_vcmax(13:15)    = 33.1E-6, 33.1E-6, 0.00, !FLAG - shrub values set same as bdl-dcd-cold tree.
+    alpha_vcmax(10:12)    = 28.2E-6, 28.2E-6, 28.2E-6,
+    alpha_vcmax(13:15)    = 39.7E-6, 39.7E-6, 0.00,
+    ! alpha_vcmax(13:15)    = 33.1E-6, 33.1E-6, 0.00, !FLAG - shrub values set same as bdl-dcd-cold tree.
     
     beta_vcmax(1:3)       = 34.1E-6, 34.1E-6, 0.00,
     beta_vcmax(4:6)       = 6.4E-6, 5.4E-6, 6.4E-6,
     beta_vcmax(7:9)       = 23.7E-6, 23.7E-6, 0.00,
-    beta_vcmax(10:12)     = 22.2E-6, 22.2E-6, 22.2E-6, !FLAG - sedge values set same as grass.
-    beta_vcmax(13:15)     = 5.4E-6, 5.4E-6, 0.00, !FLAG - shrub values set same as bdl-dcd-cold tree.
+    beta_vcmax(10:12)     = 22.2E-6, 22.2E-6, 22.2E-6,
+    beta_vcmax(13:15)     = 4.61E-6, 4.61E-6, 0.00,
+    ! beta_vcmax(13:15)     = 5.4E-6, 5.4E-6, 0.00, !FLAG - shrub values set same as bdl-dcd-cold tree.
     
 
   !< rate parameters for symbiotic BNF; \f$g N m^{-2} day{-1}\f$
     r_bnf_s(1:3)              = 0.02, 0.02,  0.,
     r_bnf_s(4:6)              = 0.03, 0.02,  0.03,
-    r_bnf_s(7:9)              = 0.1,  0.1,   0.,
-    r_bnf_s(10:12)            = 0.02, 0.02,  0.02, !FLAG - sedge values set same as grass.
-    r_bnf_s(13:15)            = 0.02, 0.02,  0., !FLAG - shrub values set same as bdl-dcd-cold tree.
+    r_bnf_s(7:9)              = 0.02, 0.02,  0.,
+    r_bnf_s(10:12)            = 0.02, 0.02,  0.02,
+    r_bnf_s(13:15)            = 0.02, 0.02,  0.,
     
     b_bnf(1:3)              = -0.5, -0.5,  0.,
     b_bnf(4:6)              = -0.5, -0.5,  -0.5,
     b_bnf(7:9)              =  0.,   0.,   0.,
-    b_bnf(10:12)            = -0.5, -0.5,  -0.5, !FLAG - sedge values set same as grass.
-    b_bnf(13:15)            = -0.5, -0.5,  0., !FLAG - shrub values set same as bdl-dcd-cold tree.
+    b_bnf(10:12)            = -0.5, -0.5,  -0.5,
+    b_bnf(13:15)            = -0.5, -0.5,  0.,
 
   !< max. fraction of rootmass_ns allocated to symbiotic BNF
     max_frac_bnf(1:3)              = 0.1,  0.1,  0.,
     max_frac_bnf(4:6)              = 0.1,  0.1,  0.1,
     max_frac_bnf(7:9)              = 0.1,  0.1,  0.,
-    max_frac_bnf(10:12)            = 0.1,  0.1,  0.1, !FLAG - sedge values set same as grass.
-    max_frac_bnf(13:15)            = 0.1,  0.1,  0., !FLAG - shrub values set same as bdl-dcd-cold tree.
+    max_frac_bnf(10:12)            = 0.1,  0.1,  0.1,
+    max_frac_bnf(13:15)            = 0.1,  0.1,  0.,
 
     ! nitrogen cycle parameters: -------------------------------------------------
     fertstd  = 80,             !< start day of applying fertilizer (or end day if Southern Hemisphere)
@@ -773,12 +789,12 @@ kn(13:15) = 0.50, 0.50, 0.00,
     mu_nit      = 6.5E-4,      !< coeff. for nitrification (\f$day^{-1}\f$), following Lin et al. (2000)
     topt_nit    = 20,          !< optimum temperature for nitrification in degree C, following Riedo et al. (1998)
     nitdenitdpth= 0.5,         !< maximum depth (m) of occurance of nitrification and denitrification
-    mu_no_nit   = 8.47E-2,     !< coeff. for nitrification-induced NO loss
-    mu_n2o_nit  = 3.1E-2,      !< coeff. for nitrification-induced N2O loss
+    mu_no_nit   = 0.0025,      !< coeff. for nitrification-induced NO loss, following Li et al. (2000)
+    mu_n2o_nit  = 0.0006,      !< coeff. for nitrification-induced N2O loss, following Li et al. (2000)
     mu_denit    = 4.4E-3,      !< coeff. for denitrification (\f$day^{-1}\f$), following Lin et al. (2000)
     topt_denit  = 22.5,        !< optimum temperature for denitrification in degree C, following Li et al. (2000)
-    mu_no_denit = 8.8E-2,      !< coeff. for NO loss through denitrification
-    mu_n2o_denit= 3.2E-2,      !< coeff. for N2O loss through denitrification
+    mu_no_denit = 0.075,      !< coeff. for NO loss through denitrification, following Butterbach-Bahl et al. (2013)
+    mu_n2o_denit= 0.075,      !< coeff. for N2O loss through denitrification, following Butterbach-Bahl et al. (2013)
     denitswthrsh= 0.3,         !< soil wetness onset threshold for denitrification.
     ntolerance  = 1.E-2,       !< our tolerance for balancing N budget in g N/m2 used to be 10^-4. Only for runs with luc, balnitro.f90 fails.
                               !! of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.
@@ -831,14 +847,16 @@ kn(13:15) = 0.50, 0.50, 0.00,
     maxsprd(4:6)    = 0.28, 0.28, 0.28,
     maxsprd(7:9)   = 0.00, 0.00, 0.00,
     maxsprd(10:12)   = 0.51, 0.75, 0.51,
-    maxsprd(13:15)   = 0.38, 0.38, 0.00,
+    maxsprd(13:15)   = 0.43, 0.43, 0.00,
+    ! maxsprd(13:15)   = 0.38, 0.38, 0.00,
 
     !> fraction of green leaf biomass converted to gases due to combustion
     frco2glf(1:3)     = 0.42, 0.42, 0.00,
     frco2glf(4:6)    = 0.42, 0.42, 0.42,
     frco2glf(7:9)   = 0.00, 0.00, 0.00,
     frco2glf(10:12)   = 0.48, 0.48, 0.48,
-    frco2glf(13:15)   = 0.42, 0.42, 0.00,
+    frco2glf(13:15)   = 0.47, 0.47, 0.00,
+    ! frco2glf(13:15)   = 0.42, 0.42, 0.00,
 
     !> fraction of brown leaf biomass converted to gases due to combustion
     frco2blf(1:3)     = 0.00, 0.00, 0.00,
@@ -852,7 +870,8 @@ kn(13:15) = 0.50, 0.50, 0.00,
     frltrglf(4:6)    = 0.20, 0.20, 0.20,
     frltrglf(7:9)   = 0.00, 0.00, 0.00,
     frltrglf(10:12)   = 0.10, 0.10, 0.10,
-    frltrglf(13:15)   = 0.20, 0.20, 0.00,
+    frltrglf(13:15)   = 0.15, 0.15, 0.00,
+    ! frltrglf(13:15)   = 0.20, 0.20, 0.00,
 
     !> fraction of brown leaf biomass becoming litter after combustion
     frltrblf(1:3)     = 0.00, 0.00, 0.00,
@@ -866,14 +885,16 @@ kn(13:15) = 0.50, 0.50, 0.00,
     frco2stm(4:6)    = 0.12, 0.06, 0.06,
     frco2stm(7:9)   = 0.00, 0.00, 0.00,
     frco2stm(10:12)   = 0.00, 0.00, 0.00,
-    frco2stm(13:15)   = 0.12, 0.12, 0.00,
+    frco2stm(13:15)   = 0.18, 0.18, 0.00,
+    ! frco2stm(13:15)   = 0.12, 0.12, 0.00,
 
     !> fraction of stem biomass becoming litter after combustion
     frltrstm(1:3)     = 0.60, 0.60, 0.00,
     frltrstm(4:6)    = 0.60, 0.40, 0.40,
     frltrstm(7:9)   = 0.00, 0.00, 0.00,
     frltrstm(10:12)   = 0.00, 0.00, 0.00,
-    frltrstm(13:15)   = 0.60, 0.60, 0.00,
+    frltrstm(13:15)   = 0.70, 0.70, 0.00,
+    ! frltrstm(13:15)   = 0.60, 0.60, 0.00,
 
     !> fraction of root biomass converted to gases due to combustion
     frco2rt(1:3)     = 0.0, 0.0, 0.0,
@@ -887,21 +908,24 @@ kn(13:15) = 0.50, 0.50, 0.00,
     frltrrt(4:6)    = 0.10, 0.10, 0.10,
     frltrrt(7:9)   = 0.00, 0.00, 0.00,
     frltrrt(10:12)   = 0.25, 0.25, 0.25,
-    frltrrt(13:15)   = 0.10, 0.10, 0.00,
+    frltrrt(13:15)   = 0.15, 0.15, 0.00,
+    ! frltrrt(13:15)   = 0.10, 0.10, 0.00,
 
     !> fraction of litter burned during fire and emitted as gases
     frltrbrn(1:3)     = 0.30, 0.30, 0.00,
     frltrbrn(4:6)    = 0.36, 0.36, 0.36,
     frltrbrn(7:9)   = 0.00, 0.00, 0.00,
     frltrbrn(10:12)   = 0.42, 0.42, 0.42,
-    frltrbrn(13:15)   = 0.36, 0.36, 0.00,
+    frltrbrn(13:15)   = 0.39, 0.39, 0.00,
+    ! frltrbrn(13:15)   = 0.36, 0.36, 0.00,
 
     !> pft prevalence for stand replacing fire events (based on resistance to fire damage, ie. cambial kill)(unitless)
     standreplace(1:3)     = 0.20, 0.20, 0.00,
     standreplace(4:6)    = 0.50, 0.20, 0.15,
     standreplace(7:9)   = 0.00, 0.00, 0.00,
     standreplace(10:12)   = 0.25, 0.25, 0.25,
-    standreplace(13:15)   = 0.20, 0.20, 0.00,
+    standreplace(13:15)   = 0.15, 0.15, 0.00,
+    ! standreplace(13:15)   = 0.20, 0.20, 0.00,
 
     ! Emissions factors by chemical species
     !    Values are from Andreae 2011 as described in Li et al. 2012 Biogeosci. Units: g species / (kg DOM)
@@ -964,12 +988,20 @@ kn(13:15) = 0.50, 0.50, 0.00,
     emif_h2(10:12)   = 1.80, 0.98, 1.80,
     emif_h2(13:15)   = 1.80, 1.80, 0.00,
 
-    !> pft-specific emission factors for NOx,g species / (kg DOM)
-    emif_nox(1:3)     = 3.24, 3.24, 0.00,
-    emif_nox(4:6)    = 2.90, 3.24, 2.49,
-    emif_nox(7:9)   = 3.24, 2.49, 0.00,
-    emif_nox(10:12)   = 3.24, 2.49, 3.24,
-    emif_nox(13:15)   = 3.24, 3.24, 0.00,
+ !> pft-specific emission factors for NOx,g species / (kg DOM) from Bray et al. 2021
+    emif_nox(1:3)    = 1.80, 3.00, 0.00,
+    emif_nox(4:6)    = 2.60, 1.30, 1.30,
+    emif_nox(7:9)    = 3.50, 3.50, 0.00,
+    emif_nox(10:12)  = 2.80, 2.80, 2.80,
+    emif_nox(13:15)  = 3.90, 3.90, 0.00,
+    ! emif_nox(13:15)  = 1.80, 1.80, 0.00,
+
+    !> Old values from Andreae 2011 as described in Li et al. 2012 Biogeosci.
+    !emif_nox(1:3)     = 3.24, 3.24, 0.00,
+    !emif_nox(4:6)    = 2.90, 3.24, 2.49,
+    !emif_nox(7:9)   = 3.24, 2.49, 0.00,
+    !emif_nox(10:12)   = 3.24, 2.49, 3.24,
+    !emif_nox(13:15)   = 3.24, 3.24, 0.00,
 
     !    values from Wiedinmyer et al. 2011 (species: "NOx (as NO)" from Table 1)
     !real, dimension(kk) :: emif_nox = [ 1.80, 2.30, 0.00, &
@@ -977,12 +1009,28 @@ kn(13:15) = 0.50, 0.50, 0.00,
     !             3.50, 3.50, 0.00, &
     !             2.80, 2.80, 0.00 ]
 
-    !> pft-specific emission factors for N2O,g species / (kg DOM)
-    emif_n2o(1:3)     = 0.26, 0.26, 0.00,
-    emif_n2o(4:6)    = 0.23, 0.26, 0.20,
-    emif_n2o(7:9)   = 0.26, 0.20, 0.00,
-    emif_n2o(10:12)   = 0.26, 0.20, 0.26,
-    emif_n2o(13:15)   = 0.26, 0.26, 0.00,
+    !> pft-specific emission factors for N2O,g species / (kg DOM) from Bray et al. 2021
+    emif_n2o(1:3)   = 0.41, 0.41, 0.00,
+    emif_n2o(4:6)   = 0.20, 0.16, 0.16,
+    emif_n2o(7:9)   = 0.10, 0.10, 0.00,
+    emif_n2o(10:12) = 0.21, 0.21, 0.21,
+    emif_n2o(13:15) = 0.25, 0.25, 0.00,
+    ! emif_n2o(13:15) = 0.16, 0.16, 0.00,
+
+    !> Old values from Andreae 2011 as described in Li et al. 2012 Biogeosci.
+    !emif_n2o(1:3)     = 0.26, 0.26, 0.00,
+    !emif_n2o(4:6)    = 0.23, 0.26, 0.20,
+    !emif_n2o(7:9)   = 0.26, 0.20, 0.00,
+    !emif_n2o(10:12)   = 0.26, 0.20, 0.26,
+    !emif_n2o(13:15)   = 0.26, 0.26, 0.00,
+
+    !> pft-specific emission factors for NH3,g species / (kg DOM) from Bray et al. 2021
+    emif_nh3(1:3)     = 3.50, 3.50, 0.00,
+    emif_nh3(4:6)     = 0.76, 1.50, 1.50,
+    emif_nh3(7:9)     = 2.30, 2.30, 0.00,
+    emif_nh3(10:12)   = 0.49, 0.49, 0.49,
+    emif_nh3(13:15)   = 1.20, 1.20, 0.00,
+    ! emif_nh3(13:15)   = 1.50, 1.50, 0.00,
 
     !     emission factors for aerosols
 
@@ -1154,6 +1202,12 @@ kn(13:15) = 0.50, 0.50, 0.00,
 ! peatlands_mod.f90 parameters:
 
     ! mosspht subroutine parameters
+
+        !< Maximum snow depth under which moss photosynthesis is allowed to occur (m)
+        mossMaxSnow = 0.05,
+
+        !< Minimum ground surface temperature under which moss photosynthesis is allowed to occur (deg C)
+        mossMinTemp = 0.5,
 
         !< Base dark respiration rate of moss umol CO2/m2/s
         rmlmoss25 = 1.1, ! (best estimate is from fig. 6b in Williams and Flanagan (1998) seasonal variation not considered

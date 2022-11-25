@@ -3,7 +3,7 @@
 !! FLXSURFZ is a variant of FLXSURF3 that permits to input
 !! wind and temperature (humidity) at different levels
 !! @author Y. Delage, G. Pellerin, B. Bilodeau, M. Desgagne, R. Sarrazin, C. Girard, D. Verseghy, V. Fortin, J. P. Paquin, R. Harvey, J. Melton
-subroutine FLXSURFZ (CDM, CDH, CTU, RIB, FTEMP, FVAP, ILMO, &
+subroutine FLXSURFZ2(CDM, CDH, CTU, RIB, FTEMP, FVAP, ILMO, &
                      UE, FCOR, TA, QA, ZU, ZT, VA, &
                      TG, QG, H, Z0, Z0T, &
                      LZZ0, LZZ0T, FM, FH, N, IL1, IL2, FI, ITER, JL)
@@ -321,4 +321,4 @@ contains
     !
     return
   end function PSI
-end subroutine FLXSURFZ
+end subroutine FLXSURFZ2

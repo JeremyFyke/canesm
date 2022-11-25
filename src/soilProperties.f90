@@ -114,7 +114,7 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
           DELZW(I,M,J) = DELZ(J)
         else if (SDEPTH(I,M) < (ZBOT(J) - DELZ(J) + 0.025)) then
           DELZW(I,M,J) = 0.0
-          ISAND(I,M,J) = - 3
+          ISAND(I,M,J) = -3
         else
           ! This sets the minimum soil layer thickness to be 10 cm. Any thinner usually leads to 
           ! numerical stability issues.

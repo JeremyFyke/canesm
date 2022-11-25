@@ -8,6 +8,7 @@
 
 module classStateVars
 
+  ! G. Meyer  Aug 2022   - Include variables for the dry surface layer (DSL) parameterization
   ! S.R.C.    April 2022 - This module was modified to statically allocate these variables thus removing allocClassVars
   ! E. Chan   Nov 2020   - Declare soil temperature variables (TBARROT/TBARGAT, TBARC/G/CS/GS) with a precision 
   ! R. Harvey Nov 2018     of 64-bits to ensure proper accuracy in simulations of deep soil beyond ~10-20 m.
@@ -45,11 +46,8 @@ module classStateVars
 
     integer, dimension(ilg) :: ILMOS     !< Index of grid cell corresponding to current element of gathered vector of land surface variables [ ]
     integer, dimension(ilg) :: JLMOS     !< Index of mosaic tile corresponding to current element of gathered vector of land surface variables [ ]
-    integer, dimension(ilg) :: IWMOS     !< Index of grid cell corresponding to current element of gathered vector of inland water body variables [ ]
-    integer, dimension(ilg) :: JWMOS     !< Index of mosaic tile corresponding to current element of gathered vector of inland water body variables [ ]
     integer, dimension(ilg) :: IGDRGAT   !< Index of soil layer in which bedrock is encountered
 
-    !real, dimension(ilg) :: GCGAT   !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
     real, dimension(ilg) :: TZSGAT  !< Vertical temperature gradient in a snow pack
     real, dimension(ilg) :: PCSNGAT !< Snow fall flux \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(ilg) :: ALBSGAT !< Snow albedo [ ]
@@ -289,6 +287,12 @@ module classStateVars
     real, dimension(ilg) :: ZPLMGS  !<
     real, dimension(ilg) :: ZPLIMC  !<
     real, dimension(ilg) :: ZPLIMG  !<
+    real, dimension(ilg) :: DSL     !< Thickness of dry surface layer 
+    real, dimension(ilg) :: DSLC    !< Thickness of dry surface layer under canopy 
+    real, dimension(ilg) :: RB      !< Leaf boundary resistance of vegetation 
+    real, dimension(ilg) :: LAIPAIRatio   !< LAI to PAI ratio for canopy over bare ground [] 
+    real, dimension(ilg) :: LAISPAISRatio !< LAI to PAI ratio for canopy over snow [] 
+    
     !
     !     * DIAGNOSTIC ARRAYS USED FOR CHECKING ENERGY AND WATER
     !     * BALANCES.
@@ -406,7 +410,6 @@ module classStateVars
     real, dimension(nlat) :: latIndexROW!< Index of grid cell being run on the input files grid (latitude)
     real, dimension(nlat) :: FCLOROW !< Fractional cloud cover [ ]
     real, dimension(nlat) :: RHOSROW !< Density of snow \f$[kg m^{-3}]\f$
-    !real, dimension(nlat) :: GCROW   !< Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land)
     real, dimension(nlat) :: GGEOROW !<
     real, dimension(nlat) :: PADRROW !<
     real, dimension(nlat) :: PREROW  !< Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$
@@ -521,7 +524,6 @@ module classStateVars
     real, dimension(nlat,nmos) :: XDIFFUS !<
 
     integer, dimension(nlat,nmos) :: IGDRROT !<
-    !integer, dimension(nlat,nmos) :: MIDROT  !< Mosaic tile type identifier (1 for land surface, 0 for inland lake)
     real, dimension(nlat,nmos) :: ALBSROT !< Snow albedo [ ]
     real, dimension(nlat,nmos) :: CMAIROT !<
     real, dimension(nlat,nmos) :: GROROT  !< Vegetation growth index [ ]
@@ -796,6 +798,7 @@ module classStateVars
     real, dimension(nlat) :: GROUNDEVAP   !< evaporation and sublimation from the ground surface (formed from QFG and QFN), kg /m/mon
     real, dimension(nlat) :: CANOPYEVAP   !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
     real, dimension(nlat) :: EVSPSBL_MO   !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
+    real, dimension(nlat) :: TSURFACC_MO     !< Ground surface temperature [K]
     integer, dimension(nlat) :: altotcntr_m !< Used to count the number of time steps with the sun above the horizon
 
     ! allocated with nlat,ignd:
@@ -885,6 +888,7 @@ contains
       class_out%ALSNOACC_MO(I) = 0.
       class_out%altotcntr_m(i) = 0
       class_out%MRSO_MO(i) = 0.
+      class_out%TSURFACC_MO(I) = 0.
 
       do J = 1,IGND
         class_out%TBARACC_MO(I,J) = 0.
@@ -1090,6 +1094,8 @@ contains
       class_gat%WTRSGAT(K) = 0.0
       class_gat%WTRGGAT(K) = 0.0
       class_gat%DRGAT  (K) = 0.0
+      class_gat%DSL    (K) = 0.0
+      class_gat%DSLC   (K) = 0.0
     end do ! loop 330
 
     do L = 1,IGND ! loop 334
@@ -1190,6 +1196,7 @@ contains
     class_rot%ILMOROW = 0.
     class_rot%UEROW = 0.
     class_rot%HBLROW = 0.
+    ! class_rot%groundHeatFluxROW = 0.
 
     ! These are nml,ignd
     class_rot%HMFGROW = 0.
@@ -1222,7 +1229,7 @@ contains
 
     print *, 'begin class dump'
     print *, 'ILMOS ', class_gat%ILMOS
-    print *, 'IWMOS ', class_gat%IWMOS
+    print *, 'JLMOS ', class_gat%JLMOS
     print *, 'IGDRGAT ', class_gat%IGDRGAT
     print *, 'PCSNGAT ', class_gat%PCSNGAT
     print *, 'CMAIGAT ', class_gat%CMAIGAT

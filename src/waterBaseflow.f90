@@ -255,13 +255,19 @@ subroutine waterBaseflow (THLIQX, THICEX, TBARWX, ZPOND, TPOND, & ! Formerly WEN
   !! matrix are assigned to ponded water, and the ponded water
   !! temperature is updated accordingly.
   !!
-  do J = 1,IGP1 ! loop 300                                                              <<< unterminated do loop
-    do K = 1,IGP1
-      do I = IL1,IL2
-        if (IGRN(I) > 0 .and. K <= NINF(I)) ZMAT(I,K,J) = 0.0
-      end do
-    end do
-  end do ! loop 300
+  ! do J = 1,IGP1 ! loop 300                                                              <<< unterminated do loop
+  !   do K = 1,IGP1
+  !     do I = IL1,IL2
+  !       if (IGRN(I) > 0 .and. K <= NINF(I)) ZMAT(I,K,J) = 0.0
+  !     end do
+  !   end do
+  ! end do ! loop 300
+  do I = IL1, IL2
+    if (IGRN(I) > 0) then
+      ZMAT(I,1:NINF(I),:) = 0.
+    end if 
+  end do
+
   !
   !     * ASSIGN VALUES IN MATRIX "ZMAT": DETERMINE DEPTH OUT OF EACH
   !     * SOIL LAYER J WHICH IS FILLED BY WATER FROM RESERVOIR K

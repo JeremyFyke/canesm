@@ -44,7 +44,7 @@ contains
                      pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
                      pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
                      lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! Out
-                     ilmos, jlmos, iwmos, jwmos, nml, &! In
+                     ilmos, jlmos, nml, &! In
                      gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
                      stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
                      rootmassrow, rootmass_NSrow, rootmasssrow, &! In
@@ -139,8 +139,6 @@ contains
 
     integer, intent(in) :: ilmos (ilg)
     integer, intent(in) :: jlmos  (ilg)
-    integer, intent(in) :: iwmos  (ilg)
-    integer, intent(in) :: jwmos (ilg)
     integer, intent(in) :: nml
     real, intent(in) :: gleafmasrow(nlat,nmos,icc)
     real, intent(in) :: gleafmas_NSrow(nlat,nmos,icc)
@@ -435,7 +433,7 @@ contains
                      nimmobilveg_nh4row, &
                      nimmobilveg_no3row, &
                      fNnetlandvegrow, redcoeff_vcmaxrow, &
-                     ilmos, jlmos, iwmos, jwmos, &
+                     ilmos, jlmos, &
                      nml, fcancmxgat, rmatcgat, zolncgat, paicgat, &
                      ailcgat, ailcggat, cmasvegcgat, slaicgat, &
                      ailcgsgat, rmatctemgat, &
@@ -794,7 +792,7 @@ contains
     real, intent(in) :: tracersoilCMassgat(ilg,iccp2,ignd)      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
 
     integer, intent(in) :: nml
-    integer, intent(in)  :: ilmos(ilg), jlmos(ilg), iwmos(ilg), jwmos(ilg) !     gather-scatter index arrays.
+    integer, intent(in)  :: ilmos(ilg), jlmos(ilg) !     gather-scatter index arrays.
     !
     integer ::  k,l,m
 
@@ -1337,7 +1335,7 @@ contains
                      nmineralveg_humusgat, netnmineralveg_gat, nimmobilveg_nh4gat, &
                      nimmobilveg_no3gat, &
                      fNnetlandveggat, redcoeff_vcmaxgat, &
-                     ilmos, jlmos, iwmos, jwmos, &
+                     ilmos, jlmos, &
                      nml, fcancmxrow, ailcgsrow, fcancsrow, fcancrow, &
                      co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, &
                      co2i2csrow, xdiffus, cfluxcgrow, &
@@ -1442,7 +1440,7 @@ contains
     !
     !     * gather-scatter index arrays.
     !
-    integer, intent(in) :: ilmos(ilg), jlmos(ilg), iwmos(ilg), jwmos(ilg)
+    integer, intent(in) :: ilmos(ilg), jlmos(ilg)
     !
     !
     real, intent(out) :: fcancmxgat(ilg,icc), &

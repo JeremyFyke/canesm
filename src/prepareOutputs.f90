@@ -49,13 +49,14 @@ contains
     real :: FLSTAR
     real :: FSSTAR
     real :: TCN, TPN, TSN, TSURF, ZSN
+    ! real :: DSLav
     real :: an_grd, rml_grd, totvegarea
     real, dimension(nltest,nmtest,ignd) :: PSI
     real, dimension(nltest,ignd) :: PSI_grid
     real :: temp
-    real, dimension(icc) :: anveggrd, rmlveggrd, fcanctot
+    real, dimension(icc) :: anveggrd, rmlveggrd, fcanctot 
     integer :: i, j, m
-
+    
     ! Associate names with variables defined in derived types.
     associate( &
     ctem_on           => c_switch%ctem_on,              & !< logical: True if this run includes the biogeochemistry parameterizations (CTEM) 
@@ -152,12 +153,12 @@ contains
     TPNDROT=> class_rot%TPNDROT,                        & !< real, dimension(:,:) : Temperature of ponded water [K] 
     ZPNDROT=> class_rot%ZPNDROT,                        & !< real, dimension(:,:) : Depth of ponded water [m] 
     dlzwrot => class_rot%dlzwrot,                       & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
-
-    PREROW  => class_rot%PREROW,                        & !< real, dimension(:): Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$ 
-    UVROW => class_rot%UVROW,                           & !< real, dimension(:): Wind speed at reference height \f$[m s^{-1} ]\f$ 
-    TAROW  => class_rot%TAROW,                          & !< real, dimension(:): Air temperature at reference height [K] 
-    QAROW => class_rot%QAROW,                           & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$ 
-    PRESROW => class_rot%PRESROW,                       & !< real, dimension(:) : Surface air pressure [Pa] 
+        
+    PREROW  => class_rot%PREROW,                        & !< real, dimension(:): Surface precipitation rate \f$[kg m^{-2}  s^{-1} ]\f$
+    UVROW => class_rot%UVROW,                           & !< real, dimension(:): Wind speed at reference height \f$[m s^{-1} ]\f$
+    TAROW  => class_rot%TAROW,                          & !< real, dimension(:): Air temperature at reference height [K]
+    QAROW => class_rot%QAROW,                           & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$
+    PRESROW => class_rot%PRESROW,                       & !< real, dimension(:) : Surface air pressure [Pa]
 
     ! FLAG some of the row variables here can probably be moved to local vars. JM Nov 2017.
     FSSROW => class_rot%FSSROW,                         & !< real, dimension(:) : Shortwave radiation \f$[W m^{-2} ]\f$
@@ -309,6 +310,7 @@ contains
         ILMOROW(I) = ILMOROW(I) + ILMOROT(I,M) * FAREROT(I,M)
         UEROW(I) = UEROW(I) + UEROT(I,M) * FAREROT(I,M)
         HBLROW(I) = HBLROW(I) + HBLROT(I,M) * FAREROT(I,M)
+        
         do J = 1,IGND
           HMFGROW(I,J) = HMFGROW(I,J) + HMFGROT(I,M,J) * FAREROT(I,M)
           HTCROW(I,J) = HTCROW(I,J) + HTCROT(I,M,J) * FAREROT(I,M)
@@ -1095,7 +1097,7 @@ contains
 
   subroutine class_monthly_aw (lonLocalIndex, latLocalIndex, IDAY, realyr, NCOUNT, NDAY, nltest, nmtest, lastDOY)
 
-    use classStateVars, only : class_out, resetClassMon, class_rot
+    use classStateVars, only : class_out, resetClassMon, class_rot, class_gat
     use classicParams,  only : nmon, monthend, nmos, ignd, SBC, DELT, TFREZ
     use outputManager,  only : writeOutput1D, consecDays
 
@@ -1128,6 +1130,11 @@ contains
 
     ! Associate names with variables defined in derived types.
     associate( &
+    TSFSGAT => class_gat%TSFSGAT,                       & !< real, dimension(:,:) : Ground surface temperature over subarea [K]
+    FG => class_gat%FG,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - bare ground [ ]
+    FC => class_gat%FC,                                 & !< real, dimension(:) : Subarea fractional coverage of modelled area - ground under canopy [ ]
+    FGS => class_gat%FGS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered bare ground [ ]
+    FCS => class_gat%FCS,                               & !< real, dimension(:) : Subarea fractional coverage of modelled area - snow-covered ground under canopy  [ ]
     TBARROT         => class_rot%TBARROT,               & !< real(r8), dimension(:,:,:): 
     THLQROT         => class_rot%THLQROT,               & !< real, dimension(:,:,:): 
     THICROT         => class_rot%THICROT,               & !< real, dimension(:,:,:): 
@@ -1140,8 +1147,8 @@ contains
     HFSROT          => class_rot%HFSROT,                & !< real, dimension(:,:): 
     QEVPROT         => class_rot%QEVPROT,               & !< real, dimension(:,:): 
     groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:): Heat flux at soil surface \f$[W m^{-2} ]\f$ 
-    SCANROT         => class_rot%SCANROT,                & !< real, dimension(:,:): Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
-    RCANROT         => class_rot%RCANROT,                & !< real, dimension(:,:): Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
+    SCANROT         => class_rot%SCANROT,               & !< real, dimension(:,:): Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
+    RCANROT         => class_rot%RCANROT,               & !< real, dimension(:,:): Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
     SNOROT          => class_rot%SNOROT,                & !< real, dimension(:,:): 
     WSNOROT         => class_rot%WSNOROT,               & !< real, dimension(:,:): 
     RHOSROT         => class_rot%RHOSROT,               & !< real, dimension(:,:): Density of snow \f$[kg m^{-3}]\f$ 
@@ -1201,7 +1208,8 @@ contains
     ALSNOACC_MO       => class_out%ALSNOACC_MO,         & !< real, dimension(:) : 
     altotcntr_m       => class_out%altotcntr_m,         & !< integer, dimension(:) : 
     MRSO_MO           => class_out%MRSO_MO,             & !< real, dimension(:) : 
-    MRSOL_MO           => class_out%MRSOL_MO            & !< real, dimension(:,:) : 
+    MRSOL_MO          => class_out%MRSOL_MO,            & !< real, dimension(:,:) : 
+    TSURFACC_MO       => class_out%TSURFACC_MO          & !< real, dimension(:) : Ground surface temperature[K]
     )
 
     ! ------------
@@ -1241,6 +1249,8 @@ contains
       FTABLE_tmp = FTABLE_tmp + FTABLE(I,M) * FAREROT(I,M)
       GROUNDEVAP(I) = GROUNDEVAP(I) + (QFGROT(I,M) + QFNROT(I,M)) * FAREROT(I,M) ! ground evap includes both evap and sublimation from snow
       CANOPYEVAP(I) = CANOPYEVAP(I) + (QFCLROT(I,M) + QFCFROT(I,M)) * FAREROT(I,M) ! canopy evap includes both evap and sublimation
+      ! Find the surface temperature for the grid average over all subareas (1-4)
+      TSURFACC_MO(I) = TSURFACC_MO(I) + FCS(I) * TSFSGAT(I,1) + FGS(I) * TSFSGAT(I,2) + FC(I) * TSFSGAT(I,3) + FG(I) * TSFSGAT(I,4)
 
       if (SNOROT(I,M) > 0.0) then
         WSNOACC_MO(I) = WSNOACC_MO(I) + WSNOROT(I,M) * FAREROT(I,M)
@@ -1327,6 +1337,7 @@ contains
         TRANSPACC_MO(I) = TRANSPACC_MO(I)/real(NDMONTH)
         GROUNDEVAP(I) = GROUNDEVAP(I) /real(NDMONTH)
         CANOPYEVAP(I) = CANOPYEVAP(I) /real(NDMONTH)
+        TSURFACC_MO(I) = TSURFACC_MO(I)/real(NDMONTH)
 
         do J = 1,IGND
           TBARACC_MO(I,J) = TBARACC_MO(I,J)/real(NDMONTH)
@@ -1380,7 +1391,9 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_mo',timeStamp,'ftable', [FTABLE_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_max_mo',timeStamp,'ftablemax', [FTABLE_MAX_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_min_mo',timeStamp,'ftablemin', [FTABLE_MIN_MO(I)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'wue_mo' ,timeStamp,'wue', [tovere])
         ! tovere
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'tsurf_mo'  ,timeStamp,'ts', [TSURFACC_MO(I)])
 
         call resetClassMon(nltest)
 
@@ -1591,7 +1604,7 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_min_yr' ,timeStamp,'ftablemin', [ftable_min_yr(i)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thlqacc_yr',timeStamp,'mrsll', [THLQACC_YR(I,:)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thicacc_yr',timeStamp,'mrsfl', [THICACC_YR(I,:)])
-
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'wue_yr' ,timeStamp,'wue', [tovere])
       !> ADD INITIALIZTION FOR YEARLY ACCUMULATED ARRAYS
       call resetClassYr(nltest)
 
@@ -2719,11 +2732,15 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_d',timeStamp,'cStem',[stemmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d',timeStamp,'cRoot',[rootmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_d',timeStamp,'fVegLitter',[tltrleafrow(i,m,:) + tltrstemrow(i,m,:) + tltrrootrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_d',timeStamp,'fVegLitter',&
+                  [(tltrleafrow(i,m,:) + tltrstemrow(i,m,:) + tltrrootrow(i,m,:)) * convertkgC]) ! convert from umol CO2/m2/s to kgC/m2/s
                 
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'leaflitr_d',timeStamp,'fLeafLitter',[tltrleafrow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemlitr_d',timeStamp,'fStemLitter',[tltrstemrow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootlitr_d',timeStamp,'fRootLitter',[tltrrootrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'leaflitr_d',timeStamp,'fLeafLitter',&
+                    [tltrleafrow(i,m,:) * convertkgC]) ! convert from umol CO2/m2/s to kgC/m2/s
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemlitr_d',timeStamp,'fStemLitter',&
+                    [tltrstemrow(i,m,:) * convertkgC]) ! convert from umol CO2/m2/s to kgC/m2/s
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootlitr_d',timeStamp,'fRootLitter',&
+                    [tltrrootrow(i,m,:) * convertkgC]) ! convert from umol CO2/m2/s to kgC/m2/s
                
 
                 !do k = 1,iccp2

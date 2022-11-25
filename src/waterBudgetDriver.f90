@@ -30,7 +30,9 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                               ISAND, IGDR, &
                               IWF, ILG, IL1, IL2, N, &
                               JL, IC, IG, IGP1, IGP2, &
-                              NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI)
+                              NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
+                              RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS, & 
+                              LAIPAIRatio, LAISPAISRatio) 
   !
   !     * AUG 04/15 - M.LAZARE.   SPLIT FROOT INTO TWO ARRAYS, FOR CANOPY
   !     *                         AREAS WITH AND WITHOUT SNOW.
@@ -130,7 +132,10 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   !     * INTEGER CONSTANTS.
   !
   integer, intent(in) :: IWF   !< Flag governing lateral soil water flow calculations
-  integer, intent(in) :: ILG, IL1, IL2, JL, IC, IG, IGP1, IGP2, N
+  integer, intent(in) :: ILG, IL1, IL2, JL, IC, N
+  integer, intent(in) :: IG        !< Number of soil layers, set in the code
+  integer, intent(in) :: IGP1      !< Number of soil layers plus one more
+  integer, intent(in) :: IGP2      !< Number of soil layers plus two more
   integer, intent(in) :: NLANDCS   !< Number of modelled areas that contain subareas of canopy over snow
   integer, intent(in) :: NLANDGS   !< Number of modelled areas that contain subareas of snow
   integer, intent(in) :: NLANDC    !< Number of modelled areas that contain subareas of canopy over bare ground
@@ -330,6 +335,17 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real, intent(in) :: WFCINT(ILG)      !< WATROF parameter used when running MESH code [ ]
   real, intent(in) :: DELZ  (IG)       !< Overall thickness of soil layer [m]
   !
+  ! The following variables were added for the partitioning into canopy evaporation and transpiration (G. Meyer)
+  real, intent(in) :: RC    (ILG) !< Stomatal resistance of vegetation over bare ground \f$[s m^{-1} ]\f$ 
+  real, intent(in) :: RCS   (ILG)  !< Stomatal resistance of vegetation over snow \f$[s m^{-1}]\f$
+  real, intent(in) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ 
+  real, intent(in) :: FRAINC(ILG) !< Fractional coverage of canopy by liquid water over snow-free subarea [ ]
+  real, intent(in) :: FSNOWC(ILG) !< Fractional coverage of canopy by frozen water over snow-free subarea [ ]
+  real, intent(in) :: FRAICS(ILG) !< Fractional coverage of canopy by liquid water over snow-covered subarea [ ]
+  real, intent(in) :: FSNOCS(ILG) !< Fractional coverage of canopy by frozen water over snow-covered subarea [ ]
+  real, intent(in) :: LAIPAIRatio(ILG)   !< LAI to PAI ratio for canopy over bare ground [] (GM, July2021)
+  real, intent(in) :: LAISPAISRatio(ILG) !<LAI to PAI ratio for canopy over snow [] (GM, July2021)
+  !
   integer, intent(in) :: ISAND(ILG,IG) !< Sand content flag
   integer, intent(in) :: IGDR  (ILG)   !< Index of soil layer in which bedrock is encountered
   !
@@ -489,7 +505,8 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                            TBARCS, ZSNOCS, WLSTCS, CHCAPS, QFCF, QFCL, QFN, QFC, &
                            HTCC, HTCS, HTC, FCS, CMASCS, TSNOCS, HCPSCS, RHOSCS, &
                            FROOTS, THPOR, THLMIN, DELZW, EVLOST, RLOST, IROOT, &
-                           IG, ILG, IL1, IL2, JL, N)
+                           IG, ILG, IL1, IL2, JL, N, &
+                           RB, RCS, FRAICS, FSNOCS, LAISPAISRatio)
     call canopyInterception(2, RPCCS, TRPCCS, SPCCS, TSPCCS, RAICNS, SNOCNS, & ! Formerly CANADD
                             TCANS, CHCAPS, HTCC, ROFC, ROVG, PCPN, PCPG, &
                             FCS, FSVFS, CWLCPS, CWFCPS, CMASCS, RHOSNI, &
@@ -629,7 +646,8 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                            TBARC, ZSNOWC, WLOSTC, CHCAP, QFCF, QFCL, QFN, QFC, &
                            HTCC, HTCS, HTC, FC, CMASSC, TSNOWC, HCPSC, RHOSC, &
                            FROOT, THPOR, THLMIN, DELZW, EVLOST, RLOST, IROOT, &
-                           IG, ILG, IL1, IL2, JL, N)
+                           IG, ILG, IL1, IL2, JL, N, &
+                           RB, RC, FRAINC, FSNOWC, LAIPAIRatio)
     call canopyInterception(1, RPCC, TRPCC, SPCC, TSPCC, RAICAN, SNOCAN, & ! Formerly CANADD
                             TCANO, CHCAP, HTCC, ROFC, ROVG, PCPN, PCPG, &
                             FC, FSVF, CWLCAP, CWFCAP, CMASSC, RHOSNI, &

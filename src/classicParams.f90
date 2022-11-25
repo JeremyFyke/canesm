@@ -12,6 +12,7 @@ module classicParams
 
   ! Change History:
 
+  ! April 2021 - GM - Add in new parameters for dry surface layer (DSL) parameterization (DSLinit, DELTAZ, PSIAIR)
   ! Sep 2018 - EC - Relocate variables defined in "readInParams" to the main module and allocate them
   !                 in "allocateParamsCTEM". Cray compiler doesn't currently support namelists using
   !                 dynamic arrays dimensioned by a parameter specified in the main module.
@@ -140,7 +141,7 @@ module classicParams
 
   !> Logical switch for using constant allocation factors (default value is false)
   logical :: consallo = .false.
-
+  
   ! --------------------------------------------------------------
 
   ! Originally read from netcdf initialization now made static
@@ -150,8 +151,8 @@ module classicParams
   integer, parameter :: ignd = 20        !< Number of soil layers, set in the code
 
   ! Originally read in from the run parameters file now made static
-  integer, parameter :: ican = 5             !< Number of CLASS (physics) pfts, set in the code
-  integer, parameter :: icc = 12               !< Number of CTEM (biogeochemical) pfts, set in the code
+  integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code
+  integer, parameter :: icc = 9               !< Number of CTEM (biogeochemical) pfts, set in the code
   integer, parameter :: l2max = 3             !< Maximum number of level 2 CTEM PFTs, set in the code
 
   ! These are used for the model checks for these parameters
@@ -290,11 +291,17 @@ module classicParams
   real :: buriedGrassPondLim  !< Buried grass under snow ponding limit (m)
   real :: treePondLim         !< Treed area ponding limit (m)  
   real :: grassPondLim        !< Grass area ponding  limit (m)  
+  real :: ICAPCWL             !< Interception capacity of canopy over bare ground for liquid water (unitless) 
 
   ! Four-band albedo information
   real :: REFF0_LAND  ! "climatological" snow grain size, SSA = 60 m^2/kg
   real :: ZSNMIN
   real :: ZSNMAX2
+
+  ! Dry surface layer (DSL) parameters: (G. Meyer, April 2021)
+  real :: DSLinit    !< Fraction of the porosity that determines at which moisture value the DSL initiates
+  real :: DELTAZ     !< Maximum DSL thickness (m) from Swenson and Lawrence (2014)
+  real :: PSIAIR     !< Air dry matric potential (m)
 
   ! ----------------------
   ! ----------------------
@@ -621,19 +628,19 @@ module classicParams
   real :: gamma_m                                 !< equivalent co2 fertilization effect that model actually gives without any photosynthesis down-regulation
 
   ! non-structural carbon parameters: ----------
-  real, dimension(kk) :: Fmax_leaf    !> Maximum flux from leaf nsc pool to leaf structural pool.
-  real, dimension(kk) :: Fmax_stem    !> Maximum flux from stem nsc pool to stem structural pool.
-  real, dimension(kk) :: Fmax_root    !> Maximum flux from root nsc pool to root structural pool.
-  real, dimension(kk) :: Fmax_leaf_N  !> Maximum flux from leaf non-structural N pool to leaf structural N pool.
-  real, dimension(kk) :: Fmax_stem_N  !> Maximum flux from stem non-structural N pool to stem structural N pool.
-  real, dimension(kk) :: Fmax_root_N  !> Maximum flux from root non-structural N pool to root structural N pool.
-  real, dimension(kk) :: min_ns2t_l   !> Minimum (nsc/total) leaf pool ratio, following table 3 in N. Li et al. (2016).
-  real, dimension(kk) :: min_ns2t_s   !> Minimum (nsc/total) stem pool ratio, following table 3 in N. Li et al. (2016).
-  real, dimension(kk) :: min_ns2t_r   !> Minimum (nsc/total) root pool ratio, following table 3 in N. Li et al. (2016).
-  real, dimension(kk) :: gleafmasmax  !> Leaf pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(kk) :: stemmassmax  !> Stem pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(kk) :: rootmassmax  !> Root pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(kk) :: re_alloc     !> Coeff. used in the reallocation of non-structural C during leaf out period.
+  real, dimension(kk) :: Fmax_leaf    !< Maximum flux from leaf nsc pool to leaf structural pool.
+  real, dimension(kk) :: Fmax_stem    !< Maximum flux from stem nsc pool to stem structural pool.
+  real, dimension(kk) :: Fmax_root    !< Maximum flux from root nsc pool to root structural pool.
+  real, dimension(kk) :: Fmax_leaf_N  !< Maximum flux from leaf non-structural N pool to leaf structural N pool.
+  real, dimension(kk) :: Fmax_stem_N  !< Maximum flux from stem non-structural N pool to stem structural N pool.
+  real, dimension(kk) :: Fmax_root_N  !< Maximum flux from root non-structural N pool to root structural N pool.
+  real, dimension(kk) :: min_ns2t_l   !< Minimum (nsc/total) leaf pool ratio, following table 3 in N. Li et al. (2016).
+  real, dimension(kk) :: min_ns2t_s   !< Minimum (nsc/total) stem pool ratio, following table 3 in N. Li et al. (2016).
+  real, dimension(kk) :: min_ns2t_r   !< Minimum (nsc/total) root pool ratio, following table 3 in N. Li et al. (2016).
+  real, dimension(kk) :: gleafmasmax  !< Leaf pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: stemmassmax  !< Stem pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: rootmassmax  !< Root pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: re_alloc     !< Coeff. used in the reallocation of non-structural C during leaf out period.
 
   ! nitrogen cycle parameters: -------------------------------------------------
   integer :: fertstd           !< start day of applying fertilizer (or end day if Southern Hemisphere)
@@ -666,17 +673,17 @@ module classicParams
   real :: initial_c2n          !< arbitrary value for the initial C:N ratios
   real :: ccost_coeff          !< coeff. for carbon cost associated with nitrogen active uptake (\f$ kg C/kg N\f$)
   real, dimension(kk) :: nresorp_coeff !< leaf nitrogen resorption efficiency coefficient, following Yasumura et al. (2005)
-  real, dimension(kk) :: c2n_lmax     !> max leaf C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(kk) :: c2n_smax     !> max stem C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(kk) :: c2n_rmax     !> max root C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(kk) :: c2n_lmin     !> min leaf C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(kk) :: c2n_smin     !> min stem C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(kk) :: c2n_rmin     !> min root C:N ratio for individual PFTs, following Wania et al. (2012)
-  real, dimension(kk) :: alpha_vcmax  !> PFT-dependent coeff. to relate Vcmax to leaf N content
-  real, dimension(kk) :: beta_vcmax   !> PFT-dependent coeff. to relate Vcmax to leaf N content
-  real, dimension(kk) :: ngleafmasmax !> L pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(kk) :: nstemmassmax !> S pool's max for each PFT estimated from model values during normal growth mode.
-  real, dimension(kk) :: nrootmassmax !> R pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: c2n_lmax     !< max leaf C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: c2n_smax     !< max stem C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: c2n_rmax     !< max root C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: c2n_lmin     !< min leaf C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: c2n_smin     !< min stem C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: c2n_rmin     !< min root C:N ratio for individual PFTs, following Wania et al. (2012)
+  real, dimension(kk) :: alpha_vcmax  !< PFT-dependent coeff. to relate Vcmax to leaf N content
+  real, dimension(kk) :: beta_vcmax   !< PFT-dependent coeff. to relate Vcmax to leaf N content
+  real, dimension(kk) :: ngleafmasmax !< L pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: nstemmassmax !< S pool's max for each PFT estimated from model values during normal growth mode.
+  real, dimension(kk) :: nrootmassmax !< R pool's max for each PFT estimated from model values during normal growth mode.
   real, dimension(kk) :: r_bnf_s      !< rate of symbiotic BNF for each PFT
   real, dimension(kk) :: max_frac_bnf      !< max. fraction of gleafmas_ns allocated to symbiotic BNF
   real, dimension(kk) :: b_bnf                !< intercept of symbiotic BNF
@@ -686,8 +693,8 @@ module classicParams
   character(350)    :: runParamsFile
   logical          :: PFTCompetitionSwitch
   real :: zbldJobOpt, zrfhJobOpt, zrfmJobOpt
-  real, dimension(ican) :: RSMN, QA50, VPDA, VPDB, PSGA, PSGB !< These are temporary variables storing these parameters until they are
-                                                                        !! transfered into their ROT structure in read_initialstate
+  real, dimension(ican) :: RSMN, QA50, VPDA, VPDB, PSGA, PSGB ! These are temporary variables storing these parameters until they are
+                                                              ! transfered into their ROT structure in read_initialstate
   !! @}
 
   ! --------------------------------------------------------------------------
@@ -837,9 +844,13 @@ contains
         buriedGrassPondLim, &
         treePondLim, &
         grassPondLim, &
+        ICAPCWL, &
         REFF0_LAND, &
         ZSNMIN, &
         ZSNMAX2, &
+        DSLinit, &
+        DELTAZ, &
+        PSIAIR, &
         modelpft, &
         classpfts, &
         ctempfts, &

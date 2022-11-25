@@ -3,7 +3,7 @@
 !! This work has been described in \cite Abdella1996-em.
 !! @author K. Abdella, N. Macfarlane, M. Lazare, D. Verseghy, E. Chan
 !
-subroutine DRCOEF (CDM, CDH, RIB, CFLUX, QG, QA, ZOMIN, ZOHIN, &
+subroutine DRCOEF2(CDM, CDH, RIB, CFLUX, QG, QA, ZOMIN, ZOHIN, &
                    CRIB, TVIRTG, TVIRTA, VA, FI, ITER, &
                    ILG, IL1, IL2)
   !
@@ -187,7 +187,8 @@ subroutine DRCOEF (CDM, CDH, RIB, CFLUX, QG, QA, ZOMIN, ZOHIN, &
       !         * CALCULATE CD*MOD(V) UNDER FREE-CONVECTIVE LIMIT.
       !
       if (TVIRTG(I) > TVIRTA(I)) then
-        CLIMIT = 1.9E-3 * (TVIRTG(I) - TVIRTA(I)) ** 0.333333
+        CLIMIT = MAX(1.9E-3 * (TVIRTG(I) - TVIRTA(I)) ** 0.333333,0.)
+        ! CLIMIT = 1.9E-3 * (TVIRTG(I) - TVIRTA(I)) ** 0.333333
       else
         CLIMIT = 0.
       end if
@@ -196,4 +197,4 @@ subroutine DRCOEF (CDM, CDH, RIB, CFLUX, QG, QA, ZOMIN, ZOHIN, &
   end do ! loop 100
 
   return
-end subroutine DRCOEF
+end subroutine DRCOEF2

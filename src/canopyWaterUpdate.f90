@@ -2,14 +2,18 @@
 !! Updates liquid and frozen water stores on canopy and in soil in
 !! response to calculated sublimation, evaporation and transpiration
 !! rates.
-!! @author D. Verseghy, M. Lazare
+!! @author D. Verseghy, M. Lazare, G. Meyer
 !
 subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSNOW, & ! Formerly CANVAP
                               WLOST, CHCAP, QFCF, QFCL, QFN, QFC, HTCC, HTCS, HTC, &
                               FI, CMASS, TSNOW, HCPSNO, RHOSNO, FROOT, THPOR, &
                               THLMIN, DELZW, EVLOST, RLOST, IROOT, &
-                              IG, ILG, IL1, IL2, JL, N)
+                              IG, ILG, IL1, IL2, JL, N, &
+                              RB, RC, FRAINC, FSNOWC, LAIPAIRatio) 
 
+  !     * APR 08/22 - G.MEYER.    Make canopy evaporation - transpiration partitioning
+  !     *                         dependent on wet and dry canopy fractions and the 
+  !     *                         ratio of rb to rc (EcTResistancePartSwitch; loop 300). 
   !     * SEP 15/05 - D.VERSEGHY. REMOVE HARD CODING OF IG=3.
   !     * SEP 13/04 - D.VERSEGHY. ADD "IMPLICIT NONE" COMMAND.
   !     * JUN 20/02 - D.VERSEGHY. TIDY UP SUBROUTINE CALL; SHORTENED
@@ -94,6 +98,11 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   real, intent(in) :: TSNOW (ILG)  !< Temperature of the snow pack [C]
   real, intent(in) :: HCPSNO(ILG)  !< Heat capacity of snow pack \f$[J m^{-3} K^{-1}] (C_s)\f$
   real, intent(in) :: RHOSNO(ILG)  !< Density of snow pack \f$[kg m^{-3}]\f$
+  real, intent(in) :: RC    (ILG) !< Stomatal resistance of vegetation over bare ground \f$[s m^{-1} ]\f$ 
+  real, intent(in) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ 
+  real, intent(in) :: FRAINC(ILG) !< Fractional coverage of canopy by liquid water over snow-free subarea [ ]
+  real, intent(in) :: FSNOWC(ILG) !< Fractional coverage of canopy by frozen water over snow-free subarea [ ]
+  real, intent(in) :: LAIPAIRatio(ILG)  !< LAI to PAI ratio for canopy over bare ground or snow [] 
   !
   !     * WORK ARRAYS.
   !
@@ -103,12 +112,20 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !
   !     * TEMPORARY VARIABLES.
   !
-  real :: SLOST, THTRAN, THLLIM
+  real :: SLOST, THTRAN, THLLIM, fWet(ILG), fDry(ILG), RBRCperc(ILG) !added fWet, fDry and RBRCperc 
+  ! fWet determines the contribution of the fraction of the canopy that is wet (covered by liquid or frozen water); used to
+  ! determine the contributions of canopy evaporation and transpiration; RBRCperc determines the contribution of the leaf 
+  ! boundary layer resistance to the leaf boundary and stomatal resistance
+  logical :: EcTResistancePartSwitch
+  
+  EcTResistancePartSwitch = .True.  ! Switch determining whether to use the leaf boundary layer and stomatal resistances to determine 
+  ! the partitioning into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
+  ! there is no intercepted water on the canopy; set to false for original calculation
 
   ! C-----------------------------------------------------------------------
   !>
   !! The calculated fluxes of liquid and frozen water from the canopy
-  !! to the overlying air, obtained as outputs of waterCalcPrep, are applied
+  !! to the overlying air, obtained as outputs of waterCalcPrep.f90, are applied
   !! to the liquid and frozen intercepted water stores on the
   !! vegetation canopy, and to the liquid and frozen moisture stores
   !! at the surface and in the soil. Since there may not be sufficient
@@ -229,28 +246,115 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !! in any of the soil layers. If IROOT is zero, no transpiration can
   !! occur and the excess evaporation is stored in the temporary
   !! variable EVLOST.
+  !!
+  !! Modifications to canopy evaporation and transpiration (in loop 300 when EcTResistancePartSwitch is set to True): \n
+  !! In CLASSIC, for snow-covered canopies the evaporative flux from the canopy (ET\f$_{c}\f$) is first assigned to sublimation, as liquid water, if present, 
+  !! is assumed to be within or underneath the snow and no $T$ is expected to occur. When there is only liquid water present on the canopy, we modified the original 
+  !! formulation so that \f$T\f$ is allowed to occur from a partially-wet canopy instead of from a completely dry canopy only. To separate the calculated amount of 
+  !! evapotranspired water (ET\f$_{c}\f$) into \f$E_c\f$ and \f$T\f$, we determine the wet (\f$f_{wet}\f$) and dry (\f$f_{dry}\f$) fractions of the canopy 
+  !! similar to Fan et al. (2019) \cite Fan2019-ap as 
+  !! \f[f_{wet} = \left\{\begin{array}{l l} F_l \qquad \text {for $F_l$ $\geq$ 0.01 and $F_l$ $\leq$ 0.99} \\
+  !! 0 \qquad \text {for $F_l$ $<$ 0.01} \\
+  !! 1 \qquad \text {for $F_l$ $>$ 0.99} \end{array} \right.
+  !! \f] 
+  !! \f[f_{dry} = \left\{\begin{array}{l l} (1 - f_{wet}) \frac{\text{LAI}}{\text{PAI}}  \qquad \text {for $f_{wet}$ $\geq$ 0.01 and $f_{wet}$ $\leq$ 0.99} \\
+  !! 1 \qquad \text {for $f_{wet} <$ 0.01} \\
+  !! 0 \qquad \text {for $f_{wet} >$ 0.99} \end{array} \right.
+  !! \f]
+  !! In general, only the leaves and not stems of a canopy can transpire, \f$f_{dry}\f$ is adjusted by the LAI to PAI ratio. \f$F_l\f$ is the fractional coverage of 
+  !! the canopy covered by liquid water (unitless) determined as
+  !! \f[F_l = \left\{\begin{array}{l l} \text{min($W_l$ / $W_{l,max}$, 1)} \qquad \text {for $W_{l,max} >$ 0} \\
+  !! 0 \qquad \text {for $W_{l,max}$ = 0} \end{array} \right. 
+  !! \f]
+  !! where \f$W_l\f$ (\f$kg ~m^{-2}\f$) is the amount of liquid water stored on the canopy and \f$W_{l,max}\f$ (\f$kg ~m^{-2}\f$) is the storage capacity of the canopy 
+  !! for liquid water, which is calculated as 
+  !! \f$W_{l,max} = p_l \times \text{PAI}\f$
+  !! with the maximum storage of liquid water \f$p_l\f$ set as 0.20 \f$kg ~m^{-2}\f$ Bartlett et al. (2006) \cite Bartlett2006-xp .
+  !! \f$W_l\f$ is calculated as the sum of \f$W_l\f$ of the previous time step and the rainfall intercepted by the canopy during the current time step
+  !! \f$W_{l,t} = \min(W_{l,t-1} + \Delta t \rho_w (P - \chi P), W_{l,max}),\f$
+  !! where \f$P\f$ is the rainfall rate (\f$m s^{-1}\f$), \f$\chi\f$ is the canopy gap fraction (unitless), \f$\Delta t\f$ is the model physics timestep (s) and 
+  !! \f$\rho_w\f$ (\f$kg ~m^{-3}\f$) the density of liquid water. To determine the canopy fractional coverage of liquid water exposed to the air, \f$F_l\f$ is decreased 
+  !! by the fractional snow coverage (\f$F_s\f$).
+  !! \f$F_l = \text{max}(0,\text{min}(F_l - F_s, 1))\f$
+  !! and, similar to \f$F_l\f$, \f$F_s\f$ is found by
+  !! \f[F_s = \left\{\begin{array}{l l} \text{min($W_f$ / $W_{f,max}$,1)} \qquad \text {for $W_{f,max} >$ 0}) \\
+  !! 0 \qquad \text {for $W_{f,max}$ = 0}), \end{array} \right.
+  !! \f]
+  !! where \f$W_f\f$ (\f$kg ~m^{-2}\f$) is the amount of frozen water stored on the canopy and \f$W_{f,max}\f$ (\f$kg ~m^{-2}\f$) is the storage capacity of the canopy 
+  !! for frozen water. If there is no plant  available water in the root zone, the wet canopy fraction is set to 1, as \f$T\f$ is not allowed to occur. 
+  !!
+  !! The predicted mass of water evapotranspired from the canopy (\f$W_E; ~kg ~m^{-2}\f$; RLOST in the code) is calculated as 
+  !! \f$W_E = \text{ET}_c \times \rho_w \Delta t,\f$
+  !! where ET\f$_{c}\f$ is the evapotranspiration rate from the canopy (\f$m ~s^{-1}\f$). The wet and dry canopy fractions as well as \f$F_{RbRc}\f$ determine 
+  !! the fractions of \f$W_E\f$ coming from \f$E_c\f$ and \f$T\f$, respectively. The amount of \f$W_l\f$ is adjusted by the amount of water evaporated from the wet 
+  !! canopy fraction as
+  !! \f$W_l = \text{$W_l$ - (1 - $f_{dry}$) (1 - $F_{RbRc}$) $W_E$}~\text{for $W_E$ (1 - $f_{dry}$)(1 - $F_{RbRc}$) $\le$ $W_l$}\f$
+  !! and \f$W_E\f$ is reduced by the amount being evaporated
+  !! \f[W_E = \left\{\begin{array}{l l} \text{$W_E$ ($F_{RbRc}$ + $f_{dry}$ - $f_{dry}$ $F_{RbRc}$)} \qquad \text{for $W_E$ (1 - $f_{dry}$) (1 - $F_{RbRc}$) $\le$ $W_l$} \\
+  !! \text{$W_E$ - $W_l$} \qquad \text{for $W_E$ (1 - $f_{dry}$) (1 - $F_{RbRc}$) $> W_l$} \end{array} \right.
+  !! \f]
+  !! The contribution of the leaf boundary layer resistance (\f$r_b; s ~m^{-1}\f$) to the total resistance, the sum of \f$r_b\f$ and the stomatal resistance (\f$r_c\f$ 
+  !! or \f$1/g_c; s ~m^{-1}\f$), is calculated as a proportion of the total resistance from the leaf boundary layer and stomata to determine when canopy evaporation is 
+  !! dominant and when \f$T\f$ can occur, as
+  !! \f$F_{RbRc} = r_b / (r_b + r_c).\f$
+  !! In the second case, where \f$W_l\f$ could not meet the calculated amount of water to be evaporated, \f$W_l\f$ is then set to zero. If the 
+  !! predicted mass of water evapotranspired from the vegetation (\f$W_E\f$) after considering evaporation from wet leaves is greater than zero, it is treated as 
+  !! \f$T\f$. If there is enough water available in the root zone and \f$T\f$ can occur, the soil water content removed by \f$T\f$ and the \f$T\f$ flux are calculated 
+  !! for each soil layer and the liquid water content of each soil layer containing roots is updated. 
   !
   !     * EVAPORATION.  IF WATER ON CANOPY IS INSUFFICIENT TO SUPPLY
   !     * DEMAND, ASSIGN RESIDUAL TO TRANSPIRATION.
   !
-  do I = IL1,IL2 ! loop 300
-    if (FI(I) > 0. .and. EVAP(I) > 0.) then
-      RLOST(I) = EVAP(I) * RHOW * DELT
-      if (RLOST(I) <= RAICAN(I)) then
-        RAICAN(I) = RAICAN(I) - RLOST(I)
-        EVAP  (I) = 0.
-        RLOST (I) = 0.
-      else
-        RLOST(I) = RLOST(I) - RAICAN(I)
-        QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
-        if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
-        EVAP  (I) = 0.
-        RAICAN(I) = 0.
+  if (EcTResistancePartSwitch) then
+    do I = IL1,IL2 ! loop 300 (version using Ec and T partitioning dependent on resistances; G. Meyer, July2021)  
+      RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
+      if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0. 
+      fWet(I) = FRAINC(I)
+      fDry(I) = (1 - fWet(I)) * LAIPAIRatio(I)
+      if (fWet(I) < 0.01) then
+      fWet(I) = 0.  
+      fDry(I) = 1.
+      end if  
+      if (fWet(I) > 0.99 .or. IROOT(I) == 0) then
+        fWet(I) = 1.   
+        fDry(I) = 0.
       end if
-    end if
-  end do ! loop 300
+      if (FI(I) > 0. .and. EVAP(I) > 0.) then
+        RLOST(I) = EVAP(I) * RHOW * DELT
+        if (RLOST(I) * (1 - fDry(I)) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
+          RAICAN(I) = RAICAN(I) - RLOST(I) * (1 - fDry(I)) * (1.0 - RBRCperc(I))
+          EVAP  (I) = 0.
+          RLOST (I) = RLOST(I) * (RBRCperc(I) + fDry(I) - fDry(I) * RBRCperc(I))
+          if (RLOST(I) > 0.) QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+        else
+          RLOST(I) = RLOST(I) - RAICAN(I)
+          QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+          if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
+          EVAP  (I) = 0.
+          RAICAN(I) = 0.
+          end if
+        end if
+    end do ! loop 300
+  else
+    do I = IL1,IL2 ! loop 300 (original way)
+      if (FI(I) > 0. .and. EVAP(I) > 0.) then
+        RLOST(I) = EVAP(I) * RHOW * DELT
+        if (RLOST(I) <= RAICAN(I)) then
+          RAICAN(I) = RAICAN(I) - RLOST(I)
+          EVAP  (I) = 0.
+          RLOST (I) = 0.
+        else
+          RLOST(I) = RLOST(I) - RAICAN(I)
+          QFCL(I) = QFCL(I) - FI(I) * RLOST(I) / DELT
+          if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
+          EVAP  (I) = 0.
+          RAICAN(I) = 0.
+        end if
+      end if
+    end do ! loop 300
+  end if
   !>
-  !! The next loop is performed if IROOT=1, i.e. if transpiration is
+  !! The next loop (loop 400) is performed if IROOT=1, i.e. if transpiration is
   !! possible. For each soil layer, the volumetric water content that
   !! is removed by transpiration, THTRAN, is calculated from RLOST
   !! (converted to a volumetric content by dividing by the density of
@@ -292,7 +396,7 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
     end do
   end do ! loop 400
   !>
-  !! In the final cleanup, the canopy heat capacity is recalculated,
+  !! In the final cleanup (loop 500), the canopy heat capacity is recalculated,
   !! the contents of EVLOST are added to WLOST, and the remaining
   !! internal energy calculations are completed.
   !

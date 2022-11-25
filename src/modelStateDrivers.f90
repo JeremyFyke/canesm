@@ -42,7 +42,7 @@ module modelStateDrivers
   real(r8), dimension(:), allocatable :: OBSWETFTime      !< The time from the observed wetland distribution file
   real, dimension(:), allocatable :: OBSWETFFromFile      !< The array of observed wetland distribution from the OBSWETFFile
 
-  real, dimension(:), allocatable :: metTime              !< The time from the Met file
+  real(r8), dimension(:), allocatable :: metTime          !< The time from the Met file
   real, dimension(:), allocatable :: metFss               !< Incoming total shortwave radiation from metFile \f$[W m^{-2} ]\f$
   real, dimension(:), allocatable :: metfracFsf           !< Incoming diffuse fraction of total shortwave radiation from metFile \f$[ ]\f$
   real, dimension(:), allocatable :: metFdl               !< Incoming longwave radiation from metFile \f$[W m^{-2} ]\f$
@@ -109,7 +109,8 @@ contains
 
     use ctemStateVars, only : c_switch
     use classicParams, only : nmos, testnmos, nlat, ignd, testignd, ilg, zero, ican, test2ican, icc, test2icc  ! These are set in this subroutine !
-    use outputManager, only : myDomain, writeStaticVars
+    use outputManager, only : writeStaticVars
+    use readJobOpts,   only : myDomain
 
     implicit none
 
@@ -516,7 +517,6 @@ contains
     metFssId    = ncOpen(metFileFss,nf90_nowrite)
     call checkTimeUnits(metFssId,metFileFss)  ! Check that the file has the expected time units      
     metFssVarName = ncGetVarName(metFssId)
-
     !> Check if we have a diffuse shortwave radiation file, if so do as the rest of the met vars
     if (trim(metFilefracFsf) /= '') then
       metfracFsfId    = ncOpen(metFilefracFsf,nf90_nowrite)
@@ -706,7 +706,7 @@ contains
     TBARROT           => class_rot%TBARROT,             & !< real(r8), dimension(:,:,:) : 
     THLQROT           => class_rot%THLQROT,             & !< real, dimension(:,:,:) : 
     THICROT           => class_rot%THICROT,             & !< real, dimension(:,:,:) : 
-    TCANROT           => class_rot%TCANROT,             & !< real, dimension(:,:)   : 
+    TCANROT           => class_rot%TCANROT,             & !< real, dimension(:,:)   : Vegetation canopy temperature [K]
     TSNOROT           => class_rot%TSNOROT,             & !< real, dimension(:,:)   : 
     TPNDROT           => class_rot%TPNDROT,             & !< real, dimension(:,:)   : 
     ZPNDROT           => class_rot%ZPNDROT,             & !< real, dimension(:,:)   : 
@@ -749,7 +749,6 @@ contains
       GGEOROW(i) = 0.0
     end do
 
-    !GCROW = ncGet1DVar(initid, 'GC', start = [lonIndex,latIndex], count = [1,1])
     DRNROT = ncGet2DVar(initid, 'DRN', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SDEPROT = ncGet2DVar(initid, 'SDEP', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     SOCIROT = ncGet2DVar(initid, 'SOCI', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
@@ -769,7 +768,6 @@ contains
     ALBSROT = ncGet2DVar(initid, 'ALBS', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     RHOSROT = ncGet2DVar(initid, 'RHOS', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     GROROT = ncGet2DVar(initid, 'GRO', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-    !MIDROT = ncGet2DVar(initid, 'MID', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     maxAnnualActLyr = ncGet2DVar(initid, 'maxAnnualActLyr', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
     LNZ0ROT = ncGet3DVar(initid, 'LNZ0', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
     ALVCROT = ncGet3DVar(initid, 'ALVC', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
@@ -816,61 +814,6 @@ contains
       ZBOT(n) = bots
     end do
 
-    ! if (isnoalb == 1) then
-    !   ! Read in the look up table that is used by the four-band albedo parameterization
-
-    !   ! Determine the size of the arrays to be read in.
-    !   albdim = NSWE * NREFF * NSMU * NSALB * NBC
-    !   allocate(tmpalb(4,4,albdim))
-
-    !   ! Diffuse albedo
-    !   tmpalb(1,1,:) = ncGet1DVar(albid, 'albedoDiffuse1', start = [1], count = [albdim])
-    !   tmpalb(1,2,:) = ncGet1DVar(albid, 'albedoDiffuse2', start = [1], count = [albdim])
-    !   tmpalb(1,3,:) = ncGet1DVar(albid, 'albedoDiffuse3', start = [1], count = [albdim])
-    !   tmpalb(1,4,:) = ncGet1DVar(albid, 'albedoDiffuse4', start = [1], count = [albdim])
-
-    !   ! Direct albedo
-    !   tmpalb(2,1,:) = ncGet1DVar(albid, 'albedoDirect1', start = [1], count = [albdim])
-    !   tmpalb(2,2,:) = ncGet1DVar(albid, 'albedoDirect2', start = [1], count = [albdim])
-    !   tmpalb(2,3,:) = ncGet1DVar(albid, 'albedoDirect3', start = [1], count = [albdim])
-    !   tmpalb(2,4,:) = ncGet1DVar(albid, 'albedoDirect4', start = [1], count = [albdim])
-
-    !   ! Diffuse transmissivity
-    !   tmpalb(3,1,:) = ncGet1DVar(albid, 'transmisDiffuse1', start = [1], count = [albdim])
-    !   tmpalb(3,2,:) = ncGet1DVar(albid, 'transmisDiffuse2', start = [1], count = [albdim])
-    !   tmpalb(3,3,:) = ncGet1DVar(albid, 'transmisDiffuse3', start = [1], count = [albdim])
-    !   tmpalb(3,4,:) = ncGet1DVar(albid, 'transmisDiffuse4', start = [1], count = [albdim])
-
-    !   ! Direct transmissivity
-    !   tmpalb(4,1,:) = ncGet1DVar(albid, 'transmisDirect1', start = [1], count = [albdim])
-    !   tmpalb(4,2,:) = ncGet1DVar(albid, 'transmisDirect2', start = [1], count = [albdim])
-    !   tmpalb(4,3,:) = ncGet1DVar(albid, 'transmisDirect3', start = [1], count = [albdim])
-    !   tmpalb(4,4,:) = ncGet1DVar(albid, 'transmisDirect4', start = [1], count = [albdim])
-
-    !   do i = 1,nbnd_lut
-    !     ipnt = 1
-    !     do isalb = 1,nsalb ! nsfa
-    !       do ismu = 1,nsmu
-    !         do isgs = 1,nreff ! nsgs
-    !           do iswe = 1,nswe
-    !             do ibc = 1,nbc
-    !               albdif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(1,i,ipnt)
-    !               albdir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(2,i,ipnt)
-    !               trandif_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(3,i,ipnt)
-    !               trandir_lut(ibc,iswe,isgs,ismu,isalb,i) = tmpalb(4,i,ipnt)
-    !               ipnt = ipnt + 1
-    !             end do ! ibc
-    !           end do ! iswe
-    !         end do ! isgs
-    !       end do ! ismu
-    !     end do ! isalb
-    !   end do ! nbnd
-
-    !   deallocate(tmpalb)
-
-    ! end if ! isnoalb
-
-
     if (.not. ctem_on) then
       FCANROT = ncGet3DVar(initid, 'FCAN', start = [lonIndex,latIndex,1,1], count = [1,1,icp1,nmos], format = [nlat,nmos,icp1])
       ! Error check:
@@ -914,64 +857,63 @@ contains
     ! Check that the THIC and THLQ values are set to zero for soil layers
     ! that are non-permeable (bedrock).
      do i = 1,nlat
-       do j = 1,nmos
-         do m = 1,ignd - 1
-           if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) > SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
-             if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
-               if (any(SANDROT(i,j,m+2:ignd) > 0.) .or. any(CLAYROT(i,j,m+2:ignd) > 0.) .or. &
-                   any(ORGMROT(i,j,m+2:ignd) > 0.) .or. any(THLQROT(i,j,m+2:ignd) > zero) .or. &
-                   any(THICROT(i,j,m+2:ignd) > zero)) then
-                  write(*,*)' '
-                  write(*,*)'For ground layer ',m+2,' and onwards ...'
-                  write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
-                  write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
-                  write(*,*)' '
-                  SANDROT(i,j,m+2:ignd) = -3.0
-                  CLAYROT(i,j,m+2:ignd) = -3.0
-                  ORGMROT(i,j,m+2:ignd) = -3.0
-                  THLQROT(i,j,m+2:ignd) = 0.
-                  THICROT(i,j,m+2:ignd) = 0.
-               end if 
-             endif 
-             exit
-           end if
-         end do
-       end do
+      do j = 1,nmos
+        if (FAREROT(i,j) > zero) then !  only operate on tiles in use.
+          do m = 1,ignd - 1
+            if (zbot(m) < SDEPROT(i,j) .and. zbot(m + 1) >= SDEPROT(i,j)) then ! if soil permeable depth lies in layer m+1
+              if ( (m+2).le.ignd ) then ! and m+2, i.e. the next layer is not past the last layer
+                if (any(SANDROT(i,j,m+2:ignd) > 0.) .or. any(CLAYROT(i,j,m+2:ignd) > 0.) .or. &
+                    any(ORGMROT(i,j,m+2:ignd) > 0.) .or. any(THLQROT(i,j,m+2:ignd) > zero) .or. &
+                    any(THICROT(i,j,m+2:ignd) > zero)) then
+                    write(*,*)' '
+                    write(*,*)'For ground layer ',m+2,' in tile ',j,' and onwards ...'
+                    write(*,*)'setting SAND, CLAY, & ORGM to -3, and setting THIC and THLQ to zero,'
+                    write(*,*)'since soil permeable depth SDEP ',SDEPROT(i,j),' lies in layer ',m+1
+                    write(*,*)' '
+                    SANDROT(i,j,m+2:ignd) = -3.0
+                    CLAYROT(i,j,m+2:ignd) = -3.0
+                    ORGMROT(i,j,m+2:ignd) = -3.0
+                    THLQROT(i,j,m+2:ignd) = 0.
+                    THICROT(i,j,m+2:ignd) = 0.
+                end if 
+              end if 
+              exit
+            end if
+          end do
+        else ! this tile is not in use, set the values to 0 so that the model won't do an NAN operations in soilProperties.
+             ! the model will otherwise ignore this tile in other operations. 
+          SANDROT(i,j,:) = 0.
+          CLAYROT(i,j,:) = 0.
+          ORGMROT(i,j,:) = 0.
+          THLQROT(i,j,:) = 0.
+          THICROT(i,j,:) = 0.
+        end if 
+      end do
      end do
 
     if (ctem_on) then
 
       grclarearow = ncGet1DVar(initid, 'grclarea', start = [lonIndex,latIndex], count = [1,1])
 
-      ! FLAG: grclarearow is now gathered to grclarea
-      !do i = 1,nmos
-      !  grclarea(i) = grclarea(1)  ! grclarea is ilg, but offline nlat is always 1 so ilg = nmos.
-      !end do
-
       slopefrac = ncGet3DVar(initid, 'slopefrac', start = [lonIndex,latIndex,1,1], count = [1,1,8,nmos], format = [nlat,nmos,8])
       Cmossmas = ncGet2DVar(initid, 'Cmossmas', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       litrmsmoss = ncGet2DVar(initid, 'litrmsmoss', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       dmoss = ncGet2DVar(initid, 'dmoss', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
-
       peatSoilC = ncGet2DVar(initid, 'peatSoilC', start = [lonIndex,latIndex,1], count = [1,1,nmos], format = [nlat,nmos])
       fcancmxrow = ncGet3DVar(initid, 'fcancmx', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
-      !gleafmasrow = ncGet3DVar(initid, 'gleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       gleafmas_NSrow = ncGet3DVar(initid, 'gleafmas_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       gleafmassrow  = ncGet3DVar(initid, 'gleafmas_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       lygleafmasmaxrow = ncGet3DVar(initid, 'lygleafmasmax', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       bleafmasrow = ncGet3DVar(initid, 'bleafmas', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
-      !stemmassrow = ncGet3DVar(initid, 'stemmass', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stemmass_NSrow = ncGet3DVar(initid, 'stemmass_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stemmasssrow = ncGet3DVar(initid, 'stemmass_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       lystemmassmaxrow = ncGet3DVar(initid, 'lystemmassmax', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
-      !rootmassrow = ncGet3DVar(initid, 'rootmass', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       rootmass_NSrow = ncGet3DVar(initid, 'rootmass_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       rootmasssrow = ncGet3DVar(initid, 'rootmass_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       lyrootmassmaxrow = ncGet3DVar(initid, 'lyrootmassmax', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       grwtheffrow = ncGet3DVar(initid, 'grwtheff', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])      
       litrmassrow = ncGet4DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
       soilcmasrow = ncGet4DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
-      !flhrlossrow = ncGet3DVar(initid, 'flhrloss', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       flhrloss_nsrow = ncGet3DVar(initid, 'flhrloss_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       flhrloss_srow = ncGet3DVar(initid, 'flhrloss_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stmhrlosrow = ncGet3DVar(initid, 'stmhrlos', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
@@ -1417,7 +1359,6 @@ contains
     use ctemStateVars, only : c_switch, vrot, tracer
     use classicParams, only : icc, nmos, nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, &
                               albdif_lut, albdir_lut, trandif_lut, trandir_lut
-    !use outputManager, only : checkForTime
     use tracerModule, only : convertTracerUnits
 
     implicit none
@@ -1754,7 +1695,11 @@ contains
         ! We read in only the suggested year of daily inputs
 
         ! If we are using leap years, check if that year is a leap year
-        call findLeapYears(fixedYearLGHT, dummyVar, lastDOY)
+        if (leap) then
+          call findLeapYears(fixedYearLGHT, dummyVar, lastDOY)
+        else 
+          lastDOY = 365
+        end if 
 
         allocate(LGHTFromFile(lastDOY))
         LGHTFromFile = ncGet1DVar(lghtid,trim(lghtVarName),start = [lonloc,latloc,arrindex], count = [1,1,lastDOY])
@@ -1887,7 +1832,11 @@ contains
         ! We read in only the suggested year's worth of daily data
 
         ! If we are using leap years, check if that year is a leap year
-        call findLeapYears(fixedYearOBSWETF, dummyVar, lastDOY)
+        if (leap) then
+          call findLeapYears(fixedYearOBSWETF, dummyVar, lastDOY)
+        else  
+          lastDOY = 365
+        end if 
 
         allocate(OBSWETFFromFile(lastDOY))
         OBSWETFFromFile = ncGet1DVar(obswetid,trim(obswetVarName),start = [lonloc,latloc,arrindex], count = [1,1,lastDOY])
@@ -2294,7 +2243,7 @@ contains
     use classicParams, only : delt
     use ctemStateVars, only : c_switch
     use generalUtils,  only : parseTimeStamp, closeEnough
-    use outputManager, only : myDomain
+    use readJobOpts,   only : myDomain
 
     implicit none
 
@@ -2494,7 +2443,7 @@ contains
 
     metDone = .false.
     laststepyr = iyear
-
+    
     ! Find the timestep info from the array already read in.
     theTime =  parseTimeStamp(metTime(metTimeIndex))
 
@@ -2516,7 +2465,7 @@ contains
     dom = theTime(3)
     dayfrac = theTime(4)
     iday = int(theTime(5))
-
+    
     !> The dayfrac can then be parsed to give the hour and minute.
     numsteps = nint(dayfrac * 24. / (delt / 3600.))
     stepPerHour = nint(3600./delt)
@@ -2537,6 +2486,7 @@ contains
     PREROW(i)   = metPre(metTimeIndex)
     TAROW(i)    = metTa(metTimeIndex) ! This is converted from the read-in degree C to K in main_driver !
     QAROW(i)    = metQa(metTimeIndex)
+    
     ! To prevent a divide by zero in atmosphericVarsCalc, we set this lower limit on the specific humidity.
     if (QAROW(i) == 0.) then
       QAROW(i) = 1.E-6
@@ -2546,6 +2496,19 @@ contains
 
     UVROW(i)    = metUv(metTimeIndex)
     PRESROW(i)  = metPres(metTimeIndex)
+
+    ! Sanity check the values read in. This is in C so > 100 or < -100 is unreasonable.
+    if (TAROW(i) > 100. .or. TAROW(i) < -100.) then
+      print*,'TAROW as read in by updateMet is unreasonable: ',TAROW(i)
+      call abandonCell('updateMet says: Check your met file')
+    end if 
+
+    ! Sanity check the values read in. This is mm/s so > 100 mm/s or a negative value is unreasonable.
+    ! World record is apparently 38mm in 1 min.
+    if (PREROW(i) > 100. .or. PREROW(i) < 0.) then
+      print*,'PREROW as read in by updateMet is unreasonable: ',PREROW(i)
+      call abandonCell('updateMet says: Check your met file')
+    end if 
 
     !> If the end of the timeseries is reached, change the metDone switch to true.
     if (metTimeIndex ==  size(metTime)) metDone = .true.

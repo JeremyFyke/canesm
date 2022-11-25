@@ -18,8 +18,11 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
                                DCFLXM, CFLUXM, WZERO, TRTOP, A, B, &
                                LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
                                ipeatland, co2conc, pressg, coszs, Cmossmas, &
-                               dmoss, anmoss, rmlmoss, iday, daylength, pdd)
+                               dmoss, anmoss, rmlmoss, iday, daylength, pdd, &
+                               RSOIL) 
   !
+  !     * OCT 29/20 - G. MEYER. Include effects of dry surface layer (DSL)
+  !                             parameterization on  latent heat flux.
   !     * OCT 30/16 - J. MELTON. Finish implementation of peatland code by
   !                              Yuanqiao Wu.
   !     * OCT 26/16 - D.VERSEGHY. ADD ZPOND TO CALCULATION OF EVPMAX.
@@ -222,6 +225,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
   real, intent(in) :: dmoss(ilg)
   real, intent(in) :: daylength(ilg)
   real, intent(inout) :: pdd(ilg)
+  real, intent(in) :: RSOIL (ILG)
   !
   !     * INTERNAL WORK ARRAYS.
   !
@@ -311,7 +315,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     do I = IL1,IL2
       if (FI(I) > 0.) then
         TRTOP(I,1) = 0.
-        QSWNV(i) = FSSB(I,1) * (1.0 - ALVISG(I)) 
+        QSWNV(i) = FSSB(I,1) * (1.0 - ALVISG(I))
         if (ISNOALB == 0) then
           QSWNI = FSSB(I,2) * (1.0 - ALNIRG(I))
         else if (ISNOALB == 1) then
@@ -332,7 +336,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
       do I = IL1,IL2
         if (FI(I) > 0.) then
           TRTOP(I,1) = TRSNOWG(I,1)
-          QSWNV(i) = FSSB(I,1) * (1.0 - ALSNO(I,1))  
+          QSWNV(i) = FSSB(I,1) * (1.0 - ALSNO(I,1))
           QSWNI = FSSB(I,2) * (1.0 - ALSNO(I,2))
           QSWNET(I) = QSWNV(i) + QSWNI
           QTRANS(I) = QSWNET(I) * TRTOP(I,1)
@@ -372,7 +376,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
       QMELT(I) = 0.0
       RESID(I) = 999999.
       DCFLXM(I) = 0.0
-      CFLUX(I) = 0.0
+      !CFLUX(I) = 0.0
       if (ISNOW == 1) then
         KF(I) = 3
         EVPMAX(I) = RHOSNO(I) * ZSNOW(I) / DELT
@@ -386,7 +390,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
 
   !    Do moss photosynthesis:
   !!   Moss subroutine finds ground evaporation rate and photosynthesis
-  call mossPht(il1, il2, iday, qswnv, thliq, co2conc, tstart, zsnow, & 
+  call mossPht(il1, il2, iday, qswnv, thliq, co2conc, tstart, zsnow, &
                pressg, Cmossmas, dmoss, anmoss, rmlmoss, &
                cevapmoss, ievapmoss, ipeatland, daylength, pdd)
   !>
@@ -462,11 +466,12 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
         EVBETA(I) = 1.0
         QZERO(I) = Q0SAT(I)
       else
-        
-        if (ipeatland(i) == 0) then ! uplands 
-          EVBETA(I) = CEVAP(I)
+
+        if (ipeatland(i) == 0) then ! uplands
+          ! modify EVBETA to use CEVAP calculated for DSL (G. Meyer)
+          EVBETA(I) = MIN(1 / (MAX(CFLUX(I),0.) * RSOIL(I) + 1), CEVAP(I))
         else
-          ! Evaporation coefficient, evbeta, is controled by moss in peatlands          
+          ! Evaporation coefficient, evbeta, is controlled by moss in peatlands
           evbeta(i) = cevapmoss(i)
           ievap(i) = ievapmoss(i)
           if (ipeatland(i) > 2) print*,'Warning: energBalNoVegSolve - check if correctly setup for ipeatland > 2'
@@ -497,14 +502,14 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     !     * OTHER RELATED QUANTITIES.
     !
     if (ISLFD < 2) then
-      call DRCOEF(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
-                  CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
-                  ILG, IL1, IL2)
+      call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
+                   CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
+                   ILG, IL1, IL2)
     else
-      call FLXSURFZ(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
-                    UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
-                    TZERO, QZERO, H, ZOM, ZOH, &
-                    LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
+      call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
+                     UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
+                     TZERO, QZERO, H, ZOM, ZOH, &
+                     LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
     end if
     !
     !     * REMAINING CALCULATIONS.
@@ -762,14 +767,14 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     !
     if (NUMIT > 0) then
       if (ISLFD < 2) then
-        call DRCOEF(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
-                    CRIB, TVIRTS, TVIRTA, VA, FI, JEVAP, &
-                    ILG, IL1, IL2)
+        call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
+                     CRIB, TVIRTS, TVIRTA, VA, FI, JEVAP, &
+                     ILG, IL1, IL2)
       else
-        call FLXSURFZ(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
-                      UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
-                      TZERO, QZERO, H, ZOM, ZOH, &
-                      LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, JEVAP, JL)
+        call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
+                       UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
+                       TZERO, QZERO, H, ZOM, ZOH, &
+                       LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, JEVAP, JL)
       end if
     end if
     !
@@ -842,14 +847,14 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     !       * OTHER RELATED QUANTITIES.
     !
     if (ISLFD < 2) then
-      call DRCOEF(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
-                  CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
-                  ILG, IL1, IL2)
+      call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
+                   CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
+                   ILG, IL1, IL2)
     else
-      call FLXSURFZ(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
-                    UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
-                    TZERO, QZERO, H, ZOM, ZOH, &
-                    LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
+      call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
+                     UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
+                     TZERO, QZERO, H, ZOM, ZOH, &
+                     LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
     end if
   end if
   !>
