@@ -132,7 +132,10 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   !     * INTEGER CONSTANTS.
   !
   integer, intent(in) :: IWF   !< Flag governing lateral soil water flow calculations
-  integer, intent(in) :: ILG, IL1, IL2, JL, IC, IG, IGP1, IGP2, N
+  integer, intent(in) :: ILG, IL1, IL2, JL, IC, N
+  integer, intent(in) :: IG        !< Number of soil layers, set in the code
+  integer, intent(in) :: IGP1      !< Number of soil layers plus one more
+  integer, intent(in) :: IGP2      !< Number of soil layers plus two more
   integer, intent(in) :: NLANDCS   !< Number of modelled areas that contain subareas of canopy over snow
   integer, intent(in) :: NLANDGS   !< Number of modelled areas that contain subareas of snow
   integer, intent(in) :: NLANDC    !< Number of modelled areas that contain subareas of canopy over bare ground

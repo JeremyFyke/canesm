@@ -27,23 +27,6 @@ module outputManager
   public :: checkForTime
   public :: writeStaticVars
 
-  !> Stores geographic information about the total domain and the region to be simulated
-  type simulationDomain
-    real, dimension(:), allocatable     :: lonLandCell, latLandCell     !< Long/Lat values of only the land cells in our model domain
-    integer, dimension(:), allocatable  :: lonLandIndex, latLandIndex   !< Indexes of only the land cells in our model domain for our resolution
-    real, dimension(:), allocatable     :: allLonValues, allLatValues   !< All long/Lat values in our model domain (including ocean/non-land)
-    integer, dimension(:), allocatable  :: lonLocalIndex, latLocalIndex  !< The index for only the region that is being simulated
-    real, dimension(:), allocatable     :: latUnique, lonUnique          !< The index for only the region that is being simulated with each value only once
-    integer                             :: LandCellCount    !> number of land cells that the model will run over
-    real, dimension(4) :: domainBounds                      !> Corners of the domain to be simulated (netcdfs)
-    integer :: srtx                                         !> starting index for this simulation for longitudes
-    integer :: srty                                         !> starting index for this simulation for latitudes
-    integer :: cntx                                         !> number of grid cells for this simulation in the longitude direction
-    integer :: cnty                                         !> number of grid cells for this simulation in the latitude direction
-  end type
-
-  type(simulationDomain) :: myDomain
-
   !> Used to set up the output netcdf files.
   type outputDescriptor
     character(80)   :: group                = ''
@@ -354,7 +337,8 @@ contains
 
     use fileIOModule
     use ctemStateVars,     only : c_switch
-    use classicParams,        only : ignd,icc,nmos,iccp1
+    use classicParams,     only : ignd,icc,nmos,iccp1
+    use readJobOpts,       only : myDomain
 
     implicit none
 
@@ -985,6 +969,7 @@ contains
   subroutine writeStaticVars(svarname,slongName,sunits,sVar)
 
     use fileIOModule
+    use readJobOpts, only : myDomain
 
     implicit none
 

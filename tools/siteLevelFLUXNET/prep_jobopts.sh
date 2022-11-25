@@ -146,6 +146,11 @@ for f in $inputs/*; do
     # Replace output_directory
     sed -i "/output_director/s|'.*'|'$runfolder/outputFiles/$current/netCDF'|" $jof
 
+    # Adjust Output Options to produce daily output only
+    sed -i "/JDSTD/s|= [0-9\.]*\s*,|= 1 ,| ; /JDENDD/s|= [0-9\.]*\s*,|= 366 ,|" $jof
+    sed -i "/JDSTY/s| = [0-9]* ,| = $start_year ,| ; /JDENDY/s| = [0-9]* ,| = $end_year ,|" $jof
+    sed -i "/dodayoutput/s| = \..*\. | = .true. | ; /domonthoutput/s| = \..*\. | = .false. | ; /doAnnualOutput/s| = \..*\. | = .false. |" $jof
+
     echo "Making output directory"
     mkdir -p $runfolder/outputFiles/${current}/netCDF
   fi

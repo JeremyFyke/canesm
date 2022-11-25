@@ -35,6 +35,7 @@ module ctemStateVars
   !> Switches for running the model, read from the joboptions file
   type ctem_switches
 
+    logical :: agcm_classic_on  !< True if running CLASSIC within CanESM.
     logical :: projectedGrid    !< True if you have a projected lon lat grid, false if not. Projected grids can only have
     !! regions referenced by the indexes, not coordinates, when running a sub-region
     logical :: ctem_on          !< True if this run includes the biogeochemistry parameterizations (CTEM)
@@ -59,6 +60,10 @@ module ctemStateVars
     character(350) :: CO2File   !< Location of the netcdf file containing atmospheric \f$CO_2\f$ values
     integer :: fixedYearCO2     !< set the year to use for atmospheric \f$CO_2\f$ if transientCO2 is false. (ppmv)
 
+    logical :: useStaticPeatDep !< True will keep the peat depth at the sdep value. This is used for spinup to ensure
+                                !! that the disequilibrium between the peatland and the driving climate, time period 
+                                !! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+                                !! of the model to spinup.
     logical :: doMethane        !< Setting to true will enable wetland CH4 and soil uptake of CH4 subroutines and also require the
                                 !! [CH4] input file.
     logical :: transientCH4     !< use \f$CH_4\f$ time series, if false, fixedYearCH4 is used
@@ -3043,6 +3048,7 @@ contains
     implicit none
 
     print *, 'begin ctem dump'
+    print *, 'agcm_classic_on ', c_switch%agcm_classic_on
     print *, 'projectedGrid ', c_switch%projectedGrid
     print *, 'ctem_on ', c_switch%ctem_on
     print *, 'Ncycle_on ', c_switch%Ncycle_on

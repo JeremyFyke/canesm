@@ -5,7 +5,7 @@
 !! carbon pools for dcd trees and grasses accounting for nsc reallocation during leafout period.
 !!
 !> @author V. Arora, J. Melton, A. Asaadi
-subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
+subroutine phenology (il1, il2, ilg, leapnow, tbar, thice, & ! In
                      thliq, THLW, THFC, ta, ipeatland, & ! In
                      anveg, iday, radl, roottemp, useTracer, & ! In
                      rmatctem, sort, fcancmx, isand, dayl_max, & ! In
@@ -298,8 +298,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
           end if                                 
         else if (lfstatus(i,j) < 0 .or. lfstatus(i,j) > 4) then 
           ! Something has really gone wrong, kill the run and notify.
-          print * ,'no valid value given for lfstatus in phenolgy ',i,j,lfstatus(i,j)
-          call errorHandler('phenolgy', 0)          
+          print * ,'no valid value given for lfstatus in phenology ',i,j,lfstatus(i,j)
+          call errorHandler('phenology', 0)          
         end if 
 
         ! Add one to pandays(i,j) if daily An is positive, otherwise set it to zero.
@@ -361,8 +361,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if
 
           else ! bad lfstatus value
-            print * ,'Bad NdlEvgTr lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad NdlEvgTr lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
         case ('NdlDcdTr') ! Needle leaf Deciduous Tree =======================
@@ -431,8 +431,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else ! bad lfstatus value
-            print * ,'Bad NdlDcdTr lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad NdlDcdTr lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if 
 
         case ('BdlEvgTr') ! Broadleaf Evergreen Tree =========================
@@ -465,8 +465,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if
 
           else ! bad lfstatus value
-            print * ,'Bad BdlEvgTr lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad BdlEvgTr lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
         case ('BdlDCoTr') ! Broadleaf Deciduous Cold Tree ==================================
@@ -548,8 +548,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else ! bad lfstatus value
-            print * ,'Bad BdlDCoTr lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad BdlDCoTr lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
 
@@ -627,8 +627,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else ! bad lfstatus value
-            print * ,'Bad BdlDDrTr lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad BdlDDrTr lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
         case ('CropC3  ') ! =================================================================
@@ -689,8 +689,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else ! bad lfstatus value
-            print * ,'Bad CropC3 lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad CropC3 lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
         case ('CropC4  ') ! =================================================================
@@ -751,8 +751,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else ! bad lfstatus value
-            print * ,'Bad CropC4 lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad CropC4 lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
         case ('GrassC3 ') ! ===========================================================
@@ -791,8 +791,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else ! bad lfstatus value            
-            print * ,'Bad GrassC3 lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad GrassC3 lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
         case ('GrassC4 ') ! ==========================================================
@@ -831,8 +831,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else ! bad lfstatus value
-            print * ,'Bad GrassC4 lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad GrassC4 lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
         case ('Sedge   ') ! ==========================================================
@@ -870,8 +870,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else ! bad lfstatus value
-            print * ,'Bad Sedge lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad Sedge lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
 
@@ -906,8 +906,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if
 
           else ! bad lfstatus value            
-            print * ,'Bad BdlEvgSh lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad BdlEvgSh lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
         case ('BdlDCoSh') ! Broadleaf Deciduous Shrub ====================================
@@ -977,14 +977,14 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else ! bad lfstatus value
-            print * ,'Bad BdlDCoSh lftstatus in phenolgy ',pftkind
-            call errorHandler('phenolgy', - 1)
+            print * ,'Bad BdlDCoSh lftstatus in phenology ',pftkind
+            call errorHandler('phenology', - 1)
           end if
 
         case default !=========================================================================
 
-          print * ,'Unknown CTEM PFT in phenolgy ',pftkind
-          call errorHandler('phenolgy', - 1)
+          print * ,'Unknown CTEM PFT in phenology ',pftkind
+          call errorHandler('phenology', - 1)
         
         end select
       end if 
@@ -1166,8 +1166,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
             lwrtemp = lwrthrsh(n)
 
         case default
-           print * ,'Unknown CTEM PFT in phenolgy ',pftkind
-           call errorHandler('phenolgy', - 7)
+           print * ,'Unknown CTEM PFT in phenology ',pftkind
+           call errorHandler('phenology', - 7)
 
         end select
         
@@ -1225,8 +1225,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
           ! other pfts, do nothing
 
         case default
-          print * ,'Unknown CTEM PFT in phenolgy ',pftkind
-          call errorHandler('phenolgy', - 8)
+          print * ,'Unknown CTEM PFT in phenology ',pftkind
+          call errorHandler('phenology', - 8)
 
         end select
       end if
@@ -1321,8 +1321,8 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
     case default
 
-      print * ,'Unknown CTEM PFT in phenolgy ',pftkind
-      call errorHandler('phenolgy', - 6)
+      print * ,'Unknown CTEM PFT in phenology ',pftkind
+      call errorHandler('phenology', - 6)
 
     end select
   end do ! loop 620
@@ -1347,7 +1347,7 @@ subroutine phenolgy (il1, il2, ilg, leapnow, tbar, thice, & ! In
   end do ! loop 650
 
   return
-end subroutine phenolgy
+end subroutine phenology
 !> \file
 !> The leaf phenology parametrization used in CTEM v. 1.0 is described in detail by \cite Arora2005-6b1 . Changes between
 !! version 1.0 and 2.0 are limited to parameter values and the parametrization is briefly described here. There are four

@@ -2732,11 +2732,15 @@ contains
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_d',timeStamp,'cStem',[stemmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d',timeStamp,'cRoot',[rootmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'ailcg_d',timeStamp,'lai',[ailcgrow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_d',timeStamp,'fVegLitter',[tltrleafrow(i,m,:) + tltrstemrow(i,m,:) + tltrrootrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_d',timeStamp,'fVegLitter',&
+                  [(tltrleafrow(i,m,:) + tltrstemrow(i,m,:) + tltrrootrow(i,m,:)) * convertkgC]) ! convert from umol CO2/m2/s to kgC/m2/s
                 
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'leaflitr_d',timeStamp,'fLeafLitter',[tltrleafrow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemlitr_d',timeStamp,'fStemLitter',[tltrstemrow(i,m,:)])
-                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootlitr_d',timeStamp,'fRootLitter',[tltrrootrow(i,m,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'leaflitr_d',timeStamp,'fLeafLitter',&
+                    [tltrleafrow(i,m,:) * convertkgC]) ! convert from umol CO2/m2/s to kgC/m2/s
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'stemlitr_d',timeStamp,'fStemLitter',&
+                    [tltrstemrow(i,m,:) * convertkgC]) ! convert from umol CO2/m2/s to kgC/m2/s
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'rootlitr_d',timeStamp,'fRootLitter',&
+                    [tltrrootrow(i,m,:) * convertkgC]) ! convert from umol CO2/m2/s to kgC/m2/s
                
 
                 !do k = 1,iccp2

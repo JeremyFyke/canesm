@@ -8,6 +8,23 @@ module readJobOpts
   public :: readOptions
   public :: parsecoords
 
+  !> Stores geographic information about the total domain and the region to be simulated
+  type simulationDomain
+    real, dimension(:), allocatable     :: lonLandCell, latLandCell     !< Long/Lat values of only the land cells in our model domain
+    integer, dimension(:), allocatable  :: lonLandIndex, latLandIndex   !< Indexes of only the land cells in our model domain for our resolution
+    real, dimension(:), allocatable     :: allLonValues, allLatValues   !< All long/Lat values in our model domain (including ocean/non-land)
+    integer, dimension(:), allocatable  :: lonLocalIndex, latLocalIndex !< The index for only the region that is being simulated
+    real, dimension(:), allocatable     :: latUnique, lonUnique         !< The index for only the region that is being simulated with each value only once
+    integer                             :: LandCellCount                !< number of land cells that the model will run over
+    real, dimension(4) :: domainBounds                                  !< Corners of the domain to be simulated (netcdfs)
+    integer :: srtx                                                     !< starting index for this simulation for longitudes
+    integer :: srty                                                     !< starting index for this simulation for latitudes
+    integer :: cntx                                                     !< number of grid cells for this simulation in the longitude direction
+    integer :: cnty                                                     !< number of grid cells for this simulation in the latitude direction
+  end type
+
+  type(simulationDomain) :: myDomain
+
 contains
 
   ! ---------------------------------------------------
@@ -18,8 +35,6 @@ contains
   !> @author Joe Melton, Ed Chan
 
   subroutine readFromJobOptions
-
-    use outputManager, only : myDomain
 
     implicit none
 
@@ -86,11 +101,13 @@ contains
     implicit none
 
     integer :: input_unit 
+    integer :: ioerr = 0
     real :: ZBLD, ZRFH, ZRFM
 
     ! -------------
 
-    logical, pointer :: projectedGrid
+    logical, pointer :: agcm_classic_on   !< Switch for running CLASSIC in CanESM
+    logical, pointer :: projectedGrid  
 
     ! ctem model switches
 
@@ -108,6 +125,7 @@ contains
     logical, pointer :: transientCO2
     character(:), pointer :: CO2File
     integer, pointer :: fixedYearCO2
+    logical, pointer :: useStaticPeatDep
     logical, pointer :: doMethane
     logical, pointer :: transientCH4
     character(:), pointer :: CH4File
@@ -176,23 +194,23 @@ contains
     ! -------------
     ! Output switches
 
-    integer, pointer :: jhhstd  !< day of the year to start writing the half-hourly output
-    integer, pointer :: jhhendd !< day of the year to stop writing the half-hourly output
-    integer, pointer :: jdstd   !< day of the year to start writing the daily output
-    integer, pointer :: jdendd  !< day of the year to stop writing the daily output
-    integer, pointer :: jhhsty  !< simulation year (iyear) to start writing the half-hourly output
-    integer, pointer :: jhhendy !< simulation year (iyear) to stop writing the half-hourly output
-    integer, pointer :: jdsty   !< simulation year (iyear) to start writing the daily output
-    integer, pointer :: jdendy  !< simulation year (iyear) to stop writing the daily output
-    integer, pointer :: jmosty    !< Year to start writing out the monthly output files. If you want to write monthly outputs right
-    logical, pointer :: doperpftoutput    !< Switch for making extra output files that are at the per PFT level
-    logical, pointer :: dopertileoutput    !< Switch for making extra output files that are at the per tile level
-    logical, pointer :: doAnnualOutput    !< Switch for making annual output files
-    logical, pointer :: doMonthOutput    !< Switch for making monthly output files
-    logical, pointer :: doDayOutput    !< Switch for making daily output files
-    logical, pointer :: doHhOutput    !< Switch for making half hourly output files
+    integer, pointer :: jhhstd          !< day of the year to start writing the half-hourly output
+    integer, pointer :: jhhendd         !< day of the year to stop writing the half-hourly output
+    integer, pointer :: jdstd           !< day of the year to start writing the daily output
+    integer, pointer :: jdendd          !< day of the year to stop writing the daily output
+    integer, pointer :: jhhsty          !< simulation year (iyear) to start writing the half-hourly output
+    integer, pointer :: jhhendy         !< simulation year (iyear) to stop writing the half-hourly output
+    integer, pointer :: jdsty           !< simulation year (iyear) to start writing the daily output
+    integer, pointer :: jdendy          !< simulation year (iyear) to stop writing the daily output
+    integer, pointer :: jmosty          !< Year to start writing out the monthly output files. If you want to write monthly outputs right
+    logical, pointer :: doperpftoutput  !< Switch for making extra output files that are at the per PFT level
+    logical, pointer :: dopertileoutput !< Switch for making extra output files that are at the per tile level
+    logical, pointer :: doAnnualOutput  !< Switch for making annual output files
+    logical, pointer :: doMonthOutput   !< Switch for making monthly output files
+    logical, pointer :: doDayOutput     !< Switch for making daily output files
+    logical, pointer :: doHhOutput      !< Switch for making half hourly output files
     logical, pointer :: doChecksums
-    character(:), pointer :: Comment   !< Comment about the run that will be written to the output netcdfs
+    character(:), pointer :: Comment    !< Comment about the run that will be written to the output netcdfs
 
     ! Order of the namelist and order in the file don't have to match.
 
@@ -210,6 +228,7 @@ contains
         transientCO2, &
         CO2File, &
         fixedYearCO2, &
+        useStaticPeatDep, &
         doMethane, &
         transientCH4, &
         CH4File, &
@@ -288,7 +307,10 @@ contains
         doChecksums, &
         Comment
 
+    namelist /canesm_options/ agcm_classic_on
+
     ! Point pointers:
+    agcm_classic_on  => c_switch%agcm_classic_on
     projectedGrid   => c_switch%projectedGrid
     metLoop         => c_switch%metLoop
     readMetStartYear=> c_switch%readMetStartYear
@@ -310,6 +332,7 @@ contains
     transientCO2    => c_switch%transientCO2
     CO2File         => c_switch%CO2File
     fixedYearCO2    => c_switch%fixedYearCO2
+    useStaticPeatDep=> c_switch%useStaticPeatDep
     doMethane       => c_switch%doMethane
     transientCH4    => c_switch%transientCH4
     CH4File         => c_switch%CH4File
@@ -377,8 +400,16 @@ contains
     doChecksums     => c_switch%doChecksums
     Comment         => c_switch%Comment
 
-    ! Read the options.
+    ! Read the job options.
     read(input_unit,nml = joboptions)
+
+    ! Set the default canesm_options.
+    agcm_classic_on=.false.
+
+    ! Read the canesm_options namelist, if it is supplied.
+    rewind(input_unit)
+    read(input_unit,nml = canesm_options, iostat=ioerr)
+    !if ( ioerr == 0 ) write(*,canesm_options)
 
     ! Assign some vars that are passed out
     runParamsFile = runparams_file

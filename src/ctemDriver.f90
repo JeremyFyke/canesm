@@ -30,7 +30,7 @@ contains
                    ipeatland, anmoss, rmlmoss, gppmoss, & ! In
                    wtable, maxAnnualActLyr, & ! In
                    PFTCompetition, dofire, lnduseon, inibioclim, & ! In
-                   leapnow, useTracer, tracerCO2, & ! In
+                   leapnow, useTracer, tracerCO2, useStaticPeatDep, & ! In
                    pfcancmx, nfcancmx, & ! In/Out
                    Ncycle_on, CFLUX_GA, soilpH, & ! In
                    USTARBS_GA, nfertil, ndeposit, & !In
@@ -125,14 +125,14 @@ contains
                                           deltat, tolrance
     use landuseChange,             only : luc
     use competitionScheme,         only : bioclim, existence, competition, expansion
-    use disturbance_scheme,        only : disturb
+    use disturbance_scheme,        only : disturbance
     use heterotrophicRespirationMod, only : heterotrophicRespiration, updatePoolsHetResp
-    use peatlandsMod,              only : peatDayEnd, peatDepth, updateMossC
+    use peatlandsMod,              only : peatDayEnd, peatDepth, updateMossC, peatStorage
     use ctemUtilities,             only : genSortIndex
     use autotrophicRespiration,    only : mainres
     use balanceCarbon,             only : balcar, prepBalanceC
     use mortality,                 only : mortalty, updatePoolsMortality
-    use turnover,                  only : turnoverStemRoot, updatePoolsTurnover
+    use turnoverMod,               only : turnoverStemRoot, updatePoolsTurnover
     use applyAllometry,            only : allometry
     use tracerModule,              only : prepTracer, doTracerBalance, checkTracerBalance
     use methaneProcesses,          only : soil_ch4uptake, wetland_methane
@@ -196,10 +196,14 @@ contains
     real, dimension(ilg), intent(in) :: maxAnnualActLyr     !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
     real, intent(in) :: tracerCO2(:)       !< Tracer CO2 value read in from tracerCO2File, units vary (simple: ppm, 14C \f$\Delta ^{14}C\f$)
     integer, intent(in) :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
-    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
-    !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
-    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
-    !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
+                                      !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
+                                      !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+                                      !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+                                      !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
+    logical, intent(in) :: useStaticPeatDep  !< True will keep the peat depth at the sdep value. This is used for spinup to ensure
+                                              !! that the disequilibrium between the peatland and the driving climate, time period 
+                                              !! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+                                              !! of the model to spinup.
 
     real, dimension(ilg), intent(in) :: CFLUX_GA       !< aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
     real, dimension(ilg), intent(in) :: USTARBS_GA     !< friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
@@ -878,19 +882,19 @@ contains
     !! snow sub-areas for phenology purposes (for example, leaf onset is not assumed to occur
     !! at different times over these sub-areas) we use average soil and root temperature in
     !! the phenology subroutine.
-    call phenolgy(il1, il2, ilg, leapnow, tbar, thice, &! In
-                  thliq, THLW, THFC, ta, ipeatland, &! In
-                  pheanveg, iday, radj, roottemp, useTracer, &! In
-                  rmatctem, sort, fcancmx, isand, dayl_max, &! In
-                  gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
-                  bleafmas, stemmass, stemmass_ns, stemmass_s, &! In/Out
-                  rootmass, rootmass_ns, rootmass_s, &! In/Out
-                  lfstatus, pandays, colddays_leaffall, colddays_harvest, lfthrs, & ! In/Out
-                  tracerGLeafMass, tracerBLeafMass, & ! In/Out
-                  re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l, & !Out
-                  gl2bl_grass_cflux, bl2ltr_grass_cflux, & !Out
-                  flhrloss, flhrloss_ns, flhrloss_s, leaflitr, leaflitr_ns, leaflitr_s, & !In/Out
-                  tracerLeafLitr) ! Out
+    call phenology(il1, il2, ilg, leapnow, tbar, thice, &! In
+                   thliq, THLW, THFC, ta, ipeatland, &! In
+                   pheanveg, iday, radj, roottemp, useTracer, &! In
+                   rmatctem, sort, fcancmx, isand, dayl_max, &! In
+                   gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
+                   bleafmas, stemmass, stemmass_ns, stemmass_s, &! In/Out
+                   rootmass, rootmass_ns, rootmass_s, &! In/Out
+                   lfstatus, pandays, colddays_leaffall, colddays_harvest, lfthrs, & ! In/Out
+                   tracerGLeafMass, tracerBLeafMass, & ! In/Out
+                   re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l, & !Out
+                   gl2bl_grass_cflux, bl2ltr_grass_cflux, & !Out
+                   flhrloss, flhrloss_ns, flhrloss_s, leaflitr, leaflitr_ns, leaflitr_s, & !In/Out
+                   tracerLeafLitr) ! Out
 
 
     !> While leaf litter is calculated in the phenology subroutine, stem
@@ -973,30 +977,30 @@ contains
     !! a given grid cell. however, when ctem is operated at a point scale then it is assumed that the
     !! spatial scale is 1 hectare = 10, 000 m2. the disturbance subroutine may be stopped from simulating
     !! any fire by specifying fire extingushing probability equal to 1.
-    call disturb(thliq, THLW, THFC, uwind, useTracer, & ! In
-                 vwind, lightng, fcancmx, isand, & ! In
-                 rmatctem, ilg, il1, il2, sort, & ! In
-                 grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
-                 dofire, currlat, iday, fsnow, & ! In
-                 stemmass, stemmass_ns, stemmass_s, & ! In/Out
-                 rootmass, rootmass_ns, rootmass_s, & ! In/Out
-                 gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
-                 bleafmas, litrmass, nstemmass, nstemmass_ns, & ! In/Out
-                 nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
-                 ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
-                 nlitrmass, & ! In/Out
-                 tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, tracerLitrMass, & ! In/Ou
-                 stemltdt, rootltdt, glfltrdt, blfltrdt, & ! Out (Primary)
-                 glcaemls, rtcaemls, stcaemls, & ! Out (Primary)
-                 blcaemls, ltrcemls, burnfrac, & ! Out (Primary)
-                 nstemltdt, nrootltdt, nglfltrdt, nblfltrdt, & ! Out (Primary)
-                 glniemls, rtniemls, stniemls, & ! Out (Primary)
-                 blniemls, ltrnemls, & ! Out (Primary)
-                 pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
-                 emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
-                 emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
-                 emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
-                 mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
+    call disturbance(thliq, THLW, THFC, uwind, useTracer, & ! In
+                     vwind, lightng, fcancmx, isand, & ! In
+                     rmatctem, ilg, il1, il2, sort, & ! In
+                     grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
+                     dofire, currlat, iday, fsnow, & ! In
+                     stemmass, stemmass_ns, stemmass_s, & ! In/Out
+                     rootmass, rootmass_ns, rootmass_s, & ! In/Out
+                     gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
+                     bleafmas, litrmass, nstemmass, nstemmass_ns, & ! In/Out
+                     nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
+                     ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
+                     nlitrmass, & ! In/Out
+                     tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, tracerLitrMass, & ! In/Ou
+                     stemltdt, rootltdt, glfltrdt, blfltrdt, & ! Out (Primary)
+                     glcaemls, rtcaemls, stcaemls, & ! Out (Primary)
+                     blcaemls, ltrcemls, burnfrac, & ! Out (Primary)
+                     nstemltdt, nrootltdt, nglfltrdt, nblfltrdt, & ! Out (Primary)
+                     glniemls, rtniemls, stniemls, & ! Out (Primary)
+                     blniemls, ltrnemls, & ! Out (Primary)
+                     pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
+                     emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
+                     emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
+                     emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
+                     mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
     !> Calculate NBP (net biome production) for each pft by taking into account
     !! C emission losses. The disturbance routine produces emissions due to fire
@@ -1094,9 +1098,33 @@ contains
       end do
     end do
 
-    !> At the end of the day, find the depth of the peat, 
+    !> At the end of the day, find the depth of the peat (can be dynamic or static), 
     do i = il1,il2
-      if (ipeatland(i) == 1 .or. ipeatland(i) == 2) peatdep(i) = peatDepth(peatSoilC(i)) ! only bogs and fens
+      if (ipeatland(i) == 1 .or. ipeatland(i) == 2) then
+        if (.not. useStaticPeatDep) then
+          ! Dynamically determine the peat depth based upon the amount of peat soil C
+          peatdep(i) = peatDepth(peatSoilC(i)) ! only bogs and fen
+        else 
+
+          ! First remove the peatSoilC value (since it has been changed during the timestep) from
+          ! the grid average soil C mass (used for carbon balance):
+          gavgscms(i) = gavgscms(i) - peatSoilC(i)
+
+          ! Don't allow the peat depth to dynamically change during the run. This is used for the purpose
+          ! of spinup to ensure that the disequilibrium between the peatland and the driving climate, time period 
+          ! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+          ! of the model to spinup. 
+          peatdep(i) = soildpth(i)
+
+          ! Also ensure the peatSoilC remains based upon this peat depth.
+          peatSoilC(i) = peatStorage(peatdep(i))
+
+          ! Now redefine the grid average soil C mass using the defined peatSoilC. The changed value is
+          ! used as the previous value for the next day so must be corrected to the constant peatSoilC value.
+          gavgscms(i) = gavgscms(i) + peatSoilC(i)
+          
+        end if 
+      end if 
     end do
 
     !> then update the degree days for moss photosynthesis and the peat bottom layer depth

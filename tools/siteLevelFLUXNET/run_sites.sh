@@ -29,5 +29,6 @@ for f in $runfolder/*; do
     echo "Running $current..."
     echo
     singularity exec -B $container_root:$container_root $container $rootdir/bin/CLASSIC_serial_gnu $f/job_options_file.txt 0/0/0/0
+    # $rootdir/bin/CLASSIC_serial_gnu $f/job_options_file.txt 0/0/0/0
   fi
 done

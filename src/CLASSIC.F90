@@ -85,7 +85,7 @@ contains
     ! PROCESS LAND CELLS
     ! This section runs the model over all of the land cells. There are LandCellCount valid(i.e. land) cells, stored in lonLandCell and latLandCell
 
-    use outputManager,       only : myDomain
+    use readJobOpts, only: myDomain
     use fileIOModule
 
     implicit none
