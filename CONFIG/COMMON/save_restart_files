@@ -78,13 +78,6 @@ if [[ $runid != $runid_env ]]; then
   exit 1
 fi
 
-# Run code checking and update logs
-if (( CODE_CHECKS == 1 )) ; then
-    (( PRODUCTION == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
-    strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
-    [[ $? -ne 0 ]] && exit 1
-fi
-
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set inherited variables
 #~~~~~~~~~~~~~~~~~~~~~~~~~
