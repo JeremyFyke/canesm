@@ -392,9 +392,18 @@ contains
           end do
 
           if (kend == 9999) then
-            write(6,2100) i,j,k,kend
-2100        format(' at (i) = (',i3,'),pft = ',i2,', depth = ',i2,' kend &
-  is not assigned. kend  = ',i5)
+		  do m = reindexPFTs(j,1),reindexPFTs(j,2) ! loop 412
+            write(6,2100) i,j,k,kend,zroot,soildpth(i), & 
+                  maxAnnualActLyr(i),zbotw(i,k)
+2100        format(' at (i) = (',i3,'),pft = ',i2,', depth = ',i2,' kend', &
+                  ' is not assigned. kend  = ',i5,', zroot = ',F9.3, &
+                  ', soildpth = ',F9.3,', mAAL = ',F9.3,', zbotw = ',F9.3)
+            write(6,2101) m,rootdpth(i,j),rootdpth(i,m),rootmass(i,m),&
+                  alpha(sort(m)),b(m),mxrtdpth(sort(m))
+2101        format(' m = ',i3,', rootdpth(i,j) = ',F9.3,', rootdpth(i,m) = ', &
+                   F9.3,', rootmass = ',F9.4,', alpha = ',F9.3,', b(m) = ',F9.3, &
+                   ', mx = ',F9.3)
+          end do ! loop 412
             call errorHandler('allometry', - 3)
           end if
 

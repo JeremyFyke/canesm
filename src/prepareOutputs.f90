@@ -146,6 +146,7 @@ contains
     SCANROT => class_rot%SCANROT,                       & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
     RCANROT => class_rot%RCANROT,                       & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
     SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
+    BCSNROT => class_rot%BCSNROT,                       & !< real, dimension(:,:) : !< Black carbon mixing ratio \f$[kg m^{-3}]\f$ 
     WSNOROT => class_rot%WSNOROT,                       & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
     TCANROT=> class_rot%TCANROT,                        & !< real, dimension(:,:) : Vegetation canopy temperature [K] 
     TSNOROT=> class_rot%TSNOROT,                        & !< real, dimension(:,:) : Snowpack temperature [K] 
@@ -164,6 +165,7 @@ contains
     FDLROW => class_rot%FDLROW,                         & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$
     RHOSROW => class_rot%RHOSROW,                       & !< real, dimension(:) : Density of snow \f$[kg m^{-3}]\f$
     SNOROW => class_rot%SNOROW,                         & !< real, dimension(:) : Mass of snow pack \f$[kg m^{-2}]\f$
+    BCSNROW => class_rot%BCSNROW,                       & !< Black carbon mixing ratio \f$[kg m^{-3}]\f$
     CDHROW => class_rot%CDHROW,                         & !< real, dimension(:) : Surface drag coefficient for heat [ ]
     CDMROW => class_rot%CDMROW,                         & !< real, dimension(:) : Surface drag coefficient for momentum [ ]
     HFSROW => class_rot%HFSROW,                         & !< real, dimension(:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
@@ -621,7 +623,8 @@ contains
     real, dimension(nltest) :: SCANACC !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
     real, dimension(nltest) :: ZSNACC  !< Depth of snow pack \f$[ m ]\f$
     real, dimension(nltest) :: SNOACC  !< Mass of snow pack \f$[kg m^{-2} ]\f$
-    real, dimension(nltest) :: FSNOACC  !< Fractional cover of snow pack \f$[fraction]\f$
+    real, dimension(nltest) :: BCSNACC !< Black carbon mixing ratio \f$[kg m^{-3}]\f$
+    real, dimension(nltest) :: FSNOACC !< Fractional cover of snow pack \f$[fraction]\f$
     real, dimension(nltest) :: TAACC   !< Air temperature at reference height [K]
     real, dimension(nltest) :: TCANACC !< Vegetation canopy temperature [K]
     real, dimension(nltest) :: TSNOACC !< Snowpack temperature [K]
@@ -651,6 +654,7 @@ contains
     THICROT=> class_rot%THICROT,                        & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     THLQROT=> class_rot%THLQROT,                        & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
+    BCSNROT => class_rot%BCSNROT,                       & !< Black carbon mixing ratio \f$[kg m^{-3}]\f$ 
     FSNOROT => class_rot%FSNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
     HFSROT => class_rot%HFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ 
     QEVPROT => class_rot%QEVPROT,                       & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ 
@@ -697,6 +701,7 @@ contains
     ROFNACC_M => class_rot%ROFNACC_M,                   & !< real, dimension(:,:) : Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     ZSNACC_M  => class_rot%ZSNACC_M,                    & !< real, dimension(:,:) : Depth of snow pack \f$[ m ]\f$
     SNOACC_M  => class_rot%SNOACC_M,                    & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ (accumulated)
+    BCSNACC_M  => class_rot%BCSNACC_M,                  & !< Black carbon mixing ratio \f$[kg m^{-3}]\f$ (accumulated)
     FSNOACC_M => class_rot%FSNOACC_M,                   & !< real, dimension(:,:) : Fractional snow coverage [ ] (accumulated)
     OVRACC_M  => class_rot%OVRACC_M,                    & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     wtableACC_M => class_rot%wtableACC_M,                   & !< real, dimension(:,:) : Depth of water table in soil [m]
@@ -767,6 +772,7 @@ contains
           RHOSACC_M(I,M) = RHOSACC_M(I,M) + RHOSROT(I,M)
           TSNOACC_M(I,M) = TSNOACC_M(I,M) + TSNOROT(I,M)
           WSNOACC_M(I,M) = WSNOACC_M(I,M) + WSNOROT(I,M)
+          BCSNACC_M(I,M) = BCSNACC_M(I,M) + BCSNROT(I,M)
         end if
         if (TCANROT(I,M) > 0.5) then
           TCANACC_M(I,M) = TCANACC_M(I,M) + TCANROT(I,M)
@@ -798,7 +804,7 @@ contains
       QEVPACC(:) = 0.0 ;   RCANACC(:) = 0.0 ; RHOSACC(:) = 0.0 ;  ROFACC(:) = 0.0
       ROFSACC(:) = 0.0 ;  ROFBACC(:) = 0.0 ; ROFCACC(:) = 0.0 ;  ROFNACC(:) = 0.0
       SCANACC(:) = 0.0 ;   SNOACC(:) = 0.0 ; FSNOACC(:) = 0.0 ;  TAACC(:) = 0.0   ; TCANACC(:) = 0.0
-      TRANSPACC(:) = 0.0 ; TSNOACC(:) = 0.0 ; UVACC(:) = 0.0 ;   WSNOACC(:) = 0.0
+      TRANSPACC(:) = 0.0 ; TSNOACC(:) = 0.0 ; UVACC(:) = 0.0 ;   WSNOACC(:) = 0.0 ; BCSNACC(:) = 0.0
       wtableACC(:) = 0.0 ; ALTOTACC(:) = 0.0 ; THLQACC(:,:) = 0.0 ; THICACC(:,:) = 0.0
       TBARACC(:,:) = 0.0 ; ZPNDACC(:) = 0.0 ;   ALSNOACC(:) = 0.0 ; ZSNACC(:) = 0.0
 
@@ -833,6 +839,7 @@ contains
           RHOSACC(I) = RHOSACC(I) + RHOSACC_M(I,M) * FAREROT(I,M)
           TSNOACC(I) = TSNOACC(I) + TSNOACC_M(I,M) * FAREROT(I,M)
           WSNOACC(I) = WSNOACC(I) + WSNOACC_M(I,M) * FAREROT(I,M)
+          BCSNACC(I) = BCSNACC(I) + BCSNACC_M(I,M) * FAREROT(I,M)
           TCANACC(I) = TCANACC(I) + TCANACC_M(I,M) * FAREROT(I,M)
           ZSNACC(I) = ZSNACC(I) + ZSNACC_M(I,M) * FAREROT(I,M)
           SNOACC(I) = SNOACC(I) + SNOACC_M(I,M) * FAREROT(I,M)
@@ -900,7 +907,6 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'rofbacc_d',timeStamp,'mrrob', [ROFBACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ovracc_d',timeStamp,'mrros', [OVRACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'rofcacc_d',timeStamp,'mrroc', [ROFCACC(I)/REAL(NDAY)])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'rofnacc_d',timeStamp,'mrron', [ROFNACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'zpndacc_d',timeStamp,'zpond', [ZPNDACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'snm_d' ,timeStamp,'snm', [HMFNACC(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'wtdacc_d',timeStamp,'wtd', [wtableACC(I)/REAL(NDAY)])
@@ -1151,15 +1157,17 @@ contains
     HFSROT          => class_rot%HFSROT,                & !< real, dimension(:,:): 
     QEVPROT         => class_rot%QEVPROT,               & !< real, dimension(:,:): 
     groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:): Heat flux at soil surface \f$[W m^{-2} ]\f$ 
-    SCANROT         => class_rot%SCANROT,                & !< real, dimension(:,:): Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
-    RCANROT         => class_rot%RCANROT,                & !< real, dimension(:,:): Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
+    SCANROT         => class_rot%SCANROT,               & !< real, dimension(:,:): Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
+    RCANROT         => class_rot%RCANROT,               & !< real, dimension(:,:): Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
+    BCSNROT         => class_rot%BCSNROT,               & !< real, dimension(:,:): 
     SNOROT          => class_rot%SNOROT,                & !< real, dimension(:,:): 
-    FSNOROT          => class_rot%FSNOROT,                & !< real, dimension(:,:): 
+    FSNOROT          => class_rot%FSNOROT,              & !< real, dimension(:,:): 
     WSNOROT         => class_rot%WSNOROT,               & !< real, dimension(:,:): 
     RHOSROT         => class_rot%RHOSROT,               & !< real, dimension(:,:): Density of snow \f$[kg m^{-3}]\f$ 
     ROFOROT         => class_rot%ROFOROT,               & !< real, dimension(:,:): Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
     ROFBROT         => class_rot%ROFBROT,               & !< real, dimension(:,:): Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
     ROFROT          => class_rot%ROFROT,                & !< real, dimension(:,:): 
+    ROFNROT         => class_rot%ROFNROT,               & !< real, dimension(:,:): 
     QFSROT          => class_rot%QFSROT,                & !< real, dimension(:,:): 
     QFGROT          => class_rot%QFGROT,                & !< real, dimension(:,:): 
     QFNROT          => class_rot%QFNROT,                & !< real, dimension(:,:): 
@@ -1187,12 +1195,14 @@ contains
     groundHeatFlux_MO => class_out%groundHeatFlux_MO,   & !< real, dimension(:) : Heat flux at soil surface \f$[W m^{-2} ]\f$ 
     SCAN_MO           => class_out%SCAN_MO,             & !< real, dimension(:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
     RCAN_MO           => class_out%RCAN_MO,             & !< real, dimension(:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
+    BCSNACC_MO        => class_out%BCSNACC_MO,          & !< real, dimension(:) : Black carbon mixing ratio \f$[kg m^{-3} ]\f$ 
     SNOACC_MO         => class_out%SNOACC_MO,           & !< real, dimension(:) : Mass of snow pack \f$[kg m^{-2} ]\f$ 
     FSNOACC_MO         => class_out%FSNOACC_MO,           & !< real, dimension(:) : Fractional snow cover [ ] 
     ZSNACC_MO         => class_out%ZSNACC_MO,           & !< real, dimension(:) : Depth of snow pack \f$[ m ]\f$ 
     WSNOACC_MO        => class_out%WSNOACC_MO,          & !< real, dimension(:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
     OVRACC_MO         => class_out%OVRACC_MO,           & !< real, dimension(:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     ROFBACC_MO        => class_out%ROFBACC_MO,          & !< real, dimension(:) : Base flow from bottom of the soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
+    ROFNACC_MO        => class_out%ROFNACC_MO,          & !< real, dimension(:) : Liquid water rubnoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     ROFACC_MO         => class_out%ROFACC_MO,           & !< real, dimension(:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ 
     PREACC_MO         => class_out%PREACC_MO,           & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$ 
     EVAPACC_MO        => class_out%EVAPACC_MO,          & !< real, dimension(:) : Diagnosed total surface evaporation water vapour flux over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
@@ -1257,10 +1267,12 @@ contains
 
       if (SNOROT(I,M) > 0.0) then
         WSNOACC_MO(I) = WSNOACC_MO(I) + WSNOROT(I,M) * FAREROT(I,M)
+        BCSNACC_MO(I) = BCSNACC_MO(I) + BCSNROT(I,M) * FAREROT(I,M)
       end if
 
       OVRACC_MO(I) = OVRACC_MO(I) + ROFOROT(I,M) * FAREROT(I,M)
       ROFBACC_MO(I) = ROFBACC_MO(I) + ROFBROT(I,M) * FAREROT(I,M)
+      ROFNACC_MO(I) = ROFNACC_MO(I) + ROFNROT(I,M) * FAREROT(I,M)
       ROFACC_MO(I) = ROFACC_MO(I) + ROFROT(I,M) * FAREROT(I,M)
       PREACC_MO(I) = PREACC_MO(I) + PREROW(I) * FAREROT(I,M)
       EVAPACC_MO(I) = EVAPACC_MO(I) + QFSROT(I,M) * FAREROT(I,M) ! Only evaporation
@@ -1329,12 +1341,14 @@ contains
         FSNOACC_MO(I) = FSNOACC_MO(I)/real(NDMONTH)
         ZSNACC_MO(I) = ZSNACC_MO(I)/real(NDMONTH)
         WSNOACC_MO(I) = WSNOACC_MO(I)/real(NDMONTH)
+        BCSNACC_MO(I) = BCSNACC_MO(I)/real(NDMONTH)
         TAACC_MO(I) = TAACC_MO(I)/real(NDMONTH)
         ACTLYR_MO(I) = ACTLYR_MO(I)/real(NDMONTH)
         FTABLE_MO(I) = FTABLE_MO(I)/real(NDMONTH)
         MRSO_MO(I) = MRSO_MO(I)/real(NDMONTH)
         OVRACC_MO(I) = OVRACC_MO(I) /real(NDMONTH)
         ROFBACC_MO(I) = ROFBACC_MO(I) /real(NDMONTH)
+        ROFNACC_MO(I) = ROFNACC_MO(I) /real(NDMONTH)
         ROFACC_MO(I) = ROFACC_MO(I) /real(NDMONTH)
         PREACC_MO(I) = PREACC_MO(I) /real(NDMONTH)
         EVAPACC_MO(I) = EVAPACC_MO(I)/real(NDMONTH)

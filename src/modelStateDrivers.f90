@@ -2540,7 +2540,9 @@ contains
     ULROW => class_rot%ULROW,        & !< real, dimension(:) : Zonal component of wind velocity \f$[m s^{-1} ]\f$
     VLROW => class_rot%VLROW,        & !< real, dimension(:) : Meridional component of wind velocity \f$[m s^{-1} ]\f$
     VMODROW => class_rot%VMODROW,    & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$
-    FSSBROL => class_rot%FSSBROL     & !< real, dimension(:,:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
+    FSSBROL => class_rot%FSSBROL,     & !< real, dimension(:,:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
+    FSDBROL => class_rot%FSDBROL,     & !< real, dimension(:,:,:) : Direct solar radiation in each modelled wavelength band  [W m-2]
+    FSFBROL => class_rot%FSFBROL     & !< real, dimension(:,:,:) : Diffuse solar radiation in each modelled wavelength band  [W m-2]
     )
 
     metDone = .false.
@@ -2625,6 +2627,18 @@ contains
     FSSBROL(I,:,1) = FSVHROW(I,:)
     FSSBROL(I,:,2) = FSIHROW(I,:)
 
+   ! if ISNOALB=1, 4-band albedo requires direct and diffuse components for each band. Both are partitioned 50:50 between the
+   ! incoming visible and near-infrared, and the near-infrared is splitted into the 3-band using 0.75, 0.23, and 0.02 provided by
+   ! Jason (based on radiative transfer simulations), LW August 2022.
+    FSFBROL(I,:,1) = 0.5 * fracFSFROW(I)*FSSROW(I)
+    FSFBROL(I,:,2) = FSFBROL(I,:,1)*0.75
+    FSFBROL(I,:,3) = FSFBROL(I,:,1)*0.23
+    FSFBROL(I,:,4) = FSFBROL(I,:,1)*0.02
+    FSDBROL(I,:,1) = 0.5 * (FSSROW(I)-fracFSFROW(I)*FSSROW(I))
+    FSDBROL(I,:,2) = FSDBROL(I,:,1)*0.75
+    FSDBROL(I,:,3) = FSDBROL(I,:,1)*0.23
+    FSDBROL(I,:,4) = FSDBROL(I,:,1)*0.02 
+
     !if (allocated(metfracFsf)) then
       ! If we have the diffuse radiation read in from an external file, we could assign it to the 
       ! FSFBROL variable but I have not done that here as it is only used in the 4-band albedo and
@@ -2658,7 +2672,6 @@ contains
 
     ! Get the time units that are in the file
     fileUnits = ncGetAtt(ncid,'time','units')
-    
     ! Check that against what we are expecting
     if (trim(fileUnits) /= trim(expected) .and. trim(fileUnits) /= trim(altexpected)) then
       print*,'Time units in your file',trim(fileName),' are "',trim(fileUnits),'"'

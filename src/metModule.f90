@@ -670,6 +670,7 @@ contains
       metPres = cshift(metPres,int(timeZoneOffset))
       if (allocated(metfracFsf)) metfracFsf = cshift(metfracFsf,int(timeZoneOffset))
     end if 
+      if (allocated(metfracFsf)) metfracFsf = cshift(metfracFsf,int(timeZoneOffset)) !LiboTest
 
     !> Transfer the present contents of the met*** arrays to temp ones.
     call move_alloc(metFss,tmpFss)

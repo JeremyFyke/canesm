@@ -292,8 +292,8 @@ module classicParams
   real :: grassPondLim        !< Grass area ponding  limit (m)  
 
   ! Four-band albedo information
-  real :: REFF0_LAND  ! "climatological" snow grain size, SSA = 60 m^2/kg
-  real :: ZSNMIN
+  real :: REFF0_LAND  ! "climatological" effective radius of fresh snow grain size, SSA = 60 m^2/kg
+  real :: ZSNMIN      ! The minimum depth of snowpack, below which the effective radius is kept constant\f$[m]\f$
   real :: ZSNMAX1     ! A shallow homogeneous layer of snow at the top of the snowpack, 
                       ! below which there is no transfer of BC between the layer and 
                       ! underlying snow except for removal of BC by meltwater scavenging (m)

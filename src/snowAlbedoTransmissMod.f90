@@ -151,7 +151,7 @@ contains
     !
     !     * INPUT ARRAYS.
     !
-    real, intent(in)    :: ALVSG  (ILG)    !< Near-IR albedo f bare ground  [  ]
+    real, intent(in)    :: ALVSG  (ILG)    !< Near-IR albedo of bare ground  [  ]
     real, intent(in)    :: ALIRG  (ILG)    !< Visible albedo of bare ground  [  ]
     real, intent(in)    :: FSDB(ILG,NBS)!< Direct solar radiation in each modelled wavelength band \f$[W m^{-2}]\f$
     real, intent(in)    :: FSFB(ILG,NBS)!< Diffuse solar radiation in each modelled wavelength band \f$[W m^{-2}]\f$
