@@ -273,9 +273,9 @@ subroutine nuptake(il1, il2, sort, fcancmx, zbotw, delzw, & ! In
 
           if (temp_mineral > 0.0) then
              nuptakeveg_a_ptnl_nh4(i,j) = nh4_mass(i,j) / b_nh4 &
-                                          * coeff_a * (finerootfr(i,j) * rootmass(i,j))/ temp_mineral
+                                          * coeff_a(sort(j)) * (finerootfr(i,j) * rootmass(i,j))/ temp_mineral
              nuptakeveg_a_ptnl_no3(i,j) = no3_mass(i,j) / b_no3 &
-                                          * coeff_a * (finerootfr(i,j) * rootmass(i,j))/ temp_mineral
+                                          * coeff_a(sort(j)) * (finerootfr(i,j) * rootmass(i,j))/ temp_mineral
           end if
           temp_mineral = 0.0
 

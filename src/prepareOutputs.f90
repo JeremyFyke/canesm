@@ -1760,7 +1760,7 @@ contains
 
     use classStateVars, only : class_rot
     use ctemStateVars,  only : vrot, c_switch !, resetdaily, ctem_grd ctem_tile,
-    use classicParams,  only : icc, ignd, nmos, iccp1, wtCH4, seed, convertkgC, iccp2, convertg2kg, convertkgN
+    use classicParams,  only : icc, ignd, nmos, iccp1, wtCH4, convertkgC, iccp2, convertg2kg, convertkgN
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -2754,8 +2754,8 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_d',timeStamp,'nStem',[nstemmassrow(i,m,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_d',timeStamp,'nRoot',[nrootmassrow(i,m,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_d',timeStamp,'nh4',[nh4_massrow(i,m,:)])
-                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_d',timeStamp,'nLitter',[nlitrmassrow(i,m,:)])
-                  call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_d',timeStamp,'nSoil',[soilnmasrow(i,m,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_d',timeStamp,'nLitter',[nlitrmassrow(i,m,1:iccp1)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_d',timeStamp,'nSoil',[soilnmasrow(i,m,1:iccp1)])
                 end if ! Ncycle_on
             end if
 
@@ -2875,7 +2875,7 @@ contains
     use classStateVars, only : class_rot
     use ctemStateVars,  only : ctem_tile_mo, vrot, ctem_grd_mo, c_switch, &
                                resetMonthEnd, ctem_mo, tracer
-    use classicParams,  only : icc, iccp1, nmon, mmday, monthend, monthdays, seed, iccp2, ignd, convertkgN, convertg2kg
+    use classicParams,  only : icc, iccp1, nmon, mmday, monthend, monthdays, iccp2, ignd, convertkgN, convertg2kg
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -4338,8 +4338,8 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_mo',timeStamp,'nbLeaf',[nbleafmas_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_mo',timeStamp,'nStem',[nstemmass_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_mo',timeStamp,'nRoot',[nrootmass_mo(i,m,:)])
-              call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_mo',timeStamp,'nLitter',[nlitrmass_mo(i,m,:)])
-              call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_mo',timeStamp,'nSoil',[soilnmas_mo(i,m,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_mo',timeStamp,'nLitter',[nlitrmass_mo(i,m,1:iccp1)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_mo',timeStamp,'nSoil',[soilnmas_mo(i,m,1:iccp1)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_mo',timeStamp,'nh4',[nh4_mass_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_mo',timeStamp,'no3',[no3_mass_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_tot_mo',timeStamp,'bnf_tot',[bnf_tot_mo(i,m,:)])
@@ -4547,7 +4547,7 @@ contains
     use classStateVars, only : class_rot
     use ctemStateVars,  only : ctem_tile_yr, vrot, ctem_grd_yr, c_switch, ctem_yr, &
                                resetYearEnd, vgat
-    use classicParams,  only : icc, iccp1, seed, iccp2, ignd, nlat, nmos, convertkgN, convertg2kg
+    use classicParams,  only : icc, iccp1, iccp2, ignd, nlat, nmos, convertkgN, convertg2kg
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -4849,6 +4849,16 @@ contains
     fNnetland_yr_t      =>ctem_tile_yr%fNnetland_yr_t,             & !< real, dimension(:,:) :
 
     pftexistrow       => vrot%pftexist,                            & !< logical, dimension(:,:,:) :
+    twarmmrow         => vrot%twarmm,                              & !< real, dimension(:,:) :
+    tcoldmrow         => vrot%tcoldm,                              & !< real, dimension(:,:) :
+    gdd5row         => vrot%gdd5,                              & !< real, dimension(:,:) :
+    aridityrow         => vrot%aridity,                              & !< real, dimension(:,:) :
+    srplsmonrow         => vrot%srplsmon,                              & !< real, dimension(:,:) :
+    defctmonrow         => vrot%defctmon,                              & !< real, dimension(:,:) :
+    anndefctrow         => vrot%anndefct,                              & !< real, dimension(:,:) :
+    annsrplsrow         => vrot%annsrpls,                              & !< real, dimension(:,:) :
+    annpcprow         => vrot%annpcp,                              & !< real, dimension(:,:) :
+    dry_season_lengthrow         => vrot%dry_season_length,                              & !< real, dimension(:,:) :
     gppvegrow         => vrot%gppveg,                              & !< real, dimension(:,:,:) :
     vcmax0row         => vrot%vcmax0,                              & !< real, dimension(:,:,:) :
     leafns2srow       => vrot%leafns2s,                            & !< real, dimension(:,:,:) :
@@ -5851,6 +5861,16 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'pftexistrow_yr_g' ,timeStamp,'landCoverExist',[pftExist])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'fcancmxrow_yr_g' ,timeStamp,'landCoverFrac',[fcancmxNoSeed(1:icc),1 - sumfare])
         end do
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'twarmm_yr_g' ,timeStamp,'twarmm', [twarmmrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'tcoldm_yr_g' ,timeStamp,'tcoldm', [tcoldmrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'gdd5_yr_g' ,timeStamp,'gdd5', [gdd5row(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'aridity_yr_g' ,timeStamp,'aridity', [aridityrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'srplsmon_yr_g' ,timeStamp,'srplsmon', [srplsmonrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'defctmon_yr_g' ,timeStamp,'defctmon', [defctmonrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'anndefct_yr_g' ,timeStamp,'anndefct', [anndefctrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'annsrpls_yr_g' ,timeStamp,'annsrpls', [annsrplsrow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'annpcp_yr_g' ,timeStamp,'annpcp', [annpcprow(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'dry_season_length_yr_g' ,timeStamp,'dry_season_length', [dry_season_lengthrow(i)])
       else
         do m = 1,nmtest
           sumfare = 0.0
@@ -5953,8 +5973,8 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_yr',timeStamp,'nbLeaf',[nbleafmas_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_yr',timeStamp,'nStem',[nstemmass_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_yr',timeStamp,'nRoot',[nrootmass_yr(i,m,:)])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_yr',timeStamp,'nLitter',[nlitrmass_yr(i,m,:)])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_yr',timeStamp,'nSoil',[soilnmas_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_yr',timeStamp,'nLitter',[nlitrmass_yr(i,m,1:iccp1)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_yr',timeStamp,'nSoil',[soilnmas_yr(i,m,1:iccp1)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_tot_yr',timeStamp,'bnf_tot',[bnf_tot_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_nat_yr',timeStamp,'bnf_nat',[bnf_nat_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_ant_yr',timeStamp,'bnf_ant',[bnf_ant_yr(i,m,:)])
@@ -5967,14 +5987,21 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_yr',timeStamp,'no',[no_nitdenit_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_yr',timeStamp,'nitrif',[nitrif_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'netnmineral_yr',timeStamp,'netnmineral',[netnmineral_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_yr',timeStamp,'nimmobil_nh4',[nimmobil_nh4_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_yr',timeStamp,'nimmobil_no3',[nimmobil_no3_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_litr_yr',timeStamp,'nmineral_litr',[nmineral_litr_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_yr',timeStamp,'nmineral_humus',[nmineral_humus_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_yr',timeStamp,'nuptake',[nuptake_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_yr',timeStamp,'c2n_l',[c2n_l_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_yr',timeStamp,'ndemand_npp',[ndemand_wp_npp_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_l_yr',timeStamp,'nlitr_l',[nlitr_l_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'no_denit_yr',timeStamp,'no_denit',[no_denit_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_denit_yr',timeStamp,'n2o_denit',[n2o_denit_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_yr',timeStamp,'n2',[n2_denit_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_yr',timeStamp,'nvol',[nvol_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_yr',timeStamp,'nleach',[nleach_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_yr',timeStamp,'nlitr', [nlitr_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nhumtrs_yr',timeStamp,'nhumtrs', [nhumtrs_yr(i,m,:)])
           end if ! Ncycle
 
           if (dofire .or. lnduseon) then

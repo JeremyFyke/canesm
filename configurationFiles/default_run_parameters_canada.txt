@@ -775,6 +775,13 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
     b_bnf(13:16)            = -0.25, -0.25, -0.25, 0.,
     b_bnf(17:20)            = -0.25, -0.25,  0.,   0.,
 
+  !< coeff. for active nitrogen uptake, (\f$g N/g rootC day\f$)
+    coeff_a(1:4)              = 0.25,  0.25,  0.25,  0.25,
+    coeff_a(5:8)              = 0.25,  0.25,  0.25,  0.25,
+    coeff_a(9:12)             = 0.05,  0.05,  0.,    0.,
+    coeff_a(13:16)            = 0.05,  0.05,  0.05,  0.,
+    coeff_a(17:20)            = 0.25,  0.25,  0.,    0.,
+    
     ! nitrogen cycle parameters: -------------------------------------------------
     fertstd  = 80,             !< start day of applying fertilizer (or end day if Southern Hemisphere)
     fertend  = 265,            !< end day of applying fertilizer (or end day if Southern Hemisphere)
@@ -797,7 +804,6 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
     ntolerance  = 1.E-2,       !< our tolerance for balancing N budget in g N/m2 used to be 10^-4. Only for runs with luc, balnitro.f90 fails.
                               !! of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.
     nleach_coeff= 1.15E-3,     !< coeff. for nitrogen leaching
-    coeff_a     = 0.25,        !< coeff. for active nitrogen uptake, (\f$g N/g rootC day\f$)
     coeff_p_nh4 = 0.1,         !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
     coeff_p_no3 = 0.1,         !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
     b_nh4       = 1.0,         !< sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
