@@ -620,16 +620,16 @@ contains
     pgleafmassrow     => vrot%pgleafmass,               & !< real, dimension(:,:,:) : Green leaf mass from previous timestep, is value before fire. used by burntobare subroutine 
     grwtheffrow       => vrot%grwtheff,                 & !< real, dimension(:,:,:) : growth efficiency. change in biomass per year per unit max.
                                                           !!                          lai (\f$kg c/m^2\f$)/(m2/m2),for use in mortality subroutine 
-    twarmm            => vrot%twarmm,                   & !< real, dimension(:,:) : temperature of the warmest month (c) 
-    tcoldm            => vrot%tcoldm,                   & !< real, dimension(:,:) : temperature of the coldest month (c) 
-    gdd5              => vrot%gdd5,                     & !< real, dimension(:,:) : growing degree days above 5 c 
-    aridity           => vrot%aridity,                  & !< real, dimension(:,:) : aridity index, ratio of potential evaporation to precipitation 
-    srplsmon          => vrot%srplsmon,                 & !< real, dimension(:,:) : number of months in a year with surplus water i.e.precipitation more than potential evaporation 
-    defctmon          => vrot%defctmon,                 & !< real, dimension(:,:) : number of months in a year with water deficit i.e.precipitation less than potential evaporation 
-    anndefct          => vrot%anndefct,                 & !< real, dimension(:,:) : annual water deficit (mm) 
-    annsrpls          => vrot%annsrpls,                 & !< real, dimension(:,:) : annual water surplus (mm) 
-    annpcp            => vrot%annpcp,                   & !< real, dimension(:,:) : annual precipitation (mm) 
-    dry_season_length => vrot%dry_season_length,        & !< real, dimension(:,:) : length of dry season (months) 
+    twarmmrow         => vrot%twarmm,                   & !< real, dimension(:,:) : temperature of the warmest month (c) 
+    tcoldmrow         => vrot%tcoldm,                   & !< real, dimension(:,:) : temperature of the coldest month (c) 
+    gdd5row           => vrot%gdd5,                     & !< real, dimension(:,:) : growing degree days above 5 c 
+    aridityrow        => vrot%aridity,                  & !< real, dimension(:,:) : aridity index, ratio of potential evaporation to precipitation 
+    srplsmonrow       => vrot%srplsmon,                 & !< real, dimension(:,:) : number of months in a year with surplus water i.e.precipitation more than potential evaporation 
+    defctmonrow       => vrot%defctmon,                 & !< real, dimension(:,:) : number of months in a year with water deficit i.e.precipitation less than potential evaporation 
+    anndefctrow       => vrot%anndefct,                 & !< real, dimension(:,:) : annual water deficit (mm) 
+    annsrplsrow       => vrot%annsrpls,                 & !< real, dimension(:,:) : annual water surplus (mm) 
+    annpcprow         => vrot%annpcp,                   & !< real, dimension(:,:) : annual precipitation (mm) 
+    dry_season_lengthrow => vrot%dry_season_length,        & !< real, dimension(:,:) : length of dry season (months) 
     litrmassrow       => vrot%litrmass,                 & !< real, dimension(:,:,:,:) : Litter mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
     soilcmasrow       => vrot%soilcmas,                 & !< real, dimension(:,:,:,:) : Soil C mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
     slopefrac         => vrot%slopefrac,                & !< real, dimension(:,:,:) : 
@@ -979,43 +979,29 @@ contains
 
       if (PFTCompetition .and. inibioclim) then  ! read in the bioclimatic parameters
 
-        twarmm(:,1) = ncGet1DVar(initid, 'twarmm', start = [lonIndex,latIndex], count = [1,1])!, format = [nlat])
-        tcoldm(:,1) = ncGet1DVar(initid, 'tcoldm', start = [lonIndex,latIndex], count = [1,1])!, format = [nlat])
-        gdd5(:,1) = ncGet1DVar(initid, 'gdd5', start = [lonIndex,latIndex], count = [1,1])!, format = [nlat])
-        aridity(:,1) = ncGet1DVar(initid, 'aridity', start = [lonIndex,latIndex], count = [1,1])!, format = [nlat])
-        srplsmon(:,1) = ncGet1DVar(initid, 'srplsmon', start = [lonIndex,latIndex], count = [1,1])!, format = [nlat])
-        defctmon(:,1) = ncGet1DVar(initid, 'defctmon', start = [lonIndex,latIndex], count = [1,1])!, format = [nlat])
-        anndefct(:,1) = ncGet1DVar(initid, 'anndefct', start = [lonIndex,latIndex], count = [1,1])!, format = [nlat])
-        annsrpls(:,1) = ncGet1DVar(initid, 'annsrpls', start = [lonIndex,latIndex], count = [1,1])!, format = [nlat])
-        annpcp(:,1) = ncGet1DVar(initid, 'annpcp', start = [lonIndex,latIndex], count = [1,1])!, format = [nlat])
-        dry_season_length(:,1) = ncGet1DVar(initid, 'dry_season_length', start = [lonIndex,latIndex], count = [1,1])!, format = [nlat])
-
-        !> Take the first tile value now and put it over the other tiles
-        do m = 1,nmos
-          twarmm(:,m) = twarmm(:,1)
-          tcoldm(:,m) = tcoldm(:,1)
-          gdd5(:,m) = gdd5(:,1)
-          aridity(:,m) = aridity(:,1)
-          srplsmon(:,m) = srplsmon(:,1)
-          defctmon(:,m) = defctmon(:,1)
-          anndefct(:,m) = anndefct(:,1)
-          annsrpls(:,m) = annsrpls(:,1)
-          annpcp(:,m) = annpcp(:,1)
-          dry_season_length(:,m) = dry_season_length(:,1)
-        end do
+        twarmmrow = ncGet1DVar(initid, 'twarmm', start = [lonIndex,latIndex], count = [1,1])
+        tcoldmrow = ncGet1DVar(initid, 'tcoldm', start = [lonIndex,latIndex], count = [1,1])
+        gdd5row = ncGet1DVar(initid, 'gdd5', start = [lonIndex,latIndex], count = [1,1])
+        aridityrow = ncGet1DVar(initid, 'aridity', start = [lonIndex,latIndex], count = [1,1])
+        srplsmonrow = ncGet1DVar(initid, 'srplsmon', start = [lonIndex,latIndex], count = [1,1])
+        defctmonrow = ncGet1DVar(initid, 'defctmon', start = [lonIndex,latIndex], count = [1,1])
+        anndefctrow = ncGet1DVar(initid, 'anndefct', start = [lonIndex,latIndex], count = [1,1])
+        annsrplsrow = ncGet1DVar(initid, 'annsrpls', start = [lonIndex,latIndex], count = [1,1])
+        annpcprow = ncGet1DVar(initid, 'annpcp', start = [lonIndex,latIndex], count = [1,1])
+        dry_season_lengthrow = ncGet1DVar(initid, 'dry_season_length', start = [lonIndex,latIndex], count = [1,1])
 
       else if (PFTCompetition .and. .not. inibioclim) then ! set them to zero
 
-        twarmm = 0.0
-        tcoldm = 0.0
-        gdd5 = 0.0
-        aridity = 0.0
-        srplsmon = 0.0
-        defctmon = 0.0
-        anndefct = 0.0
-        annsrpls = 0.0
-        annpcp = 0.0
-        dry_season_length = 0.0
+        twarmmrow = 0.0
+        tcoldmrow = 0.0
+        gdd5row = 0.0
+        aridityrow = 0.0
+        srplsmonrow = 0.0
+        defctmonrow = 0.0
+        anndefctrow = 0.0
+        annsrplsrow = 0.0
+        annpcprow = 0.0
+        dry_season_lengthrow = 0.0
 
       end if
 
@@ -1339,16 +1325,16 @@ contains
 
         ! Since these climate related variables are only sensible at the gridcell level,we just write out the
         ! value for the first tile (nlat is always 1 offline too).
-        call ncPutVar(rsid, 'twarmm', realValues = reshape(twarmm(1:1,1:1), [1]),start = [lonIndex,latIndex], count = [1,1])
-        call ncPutVar(rsid, 'tcoldm', realValues = reshape(tcoldm(1:1,1:1), [1]),start = [lonIndex,latIndex], count = [1,1])
-        call ncPutVar(rsid, 'gdd5', realValues = reshape(gdd5(1:1,1:1), [1]),start = [lonIndex,latIndex], count = [1,1])
-        call ncPutVar(rsid, 'aridity', realValues = reshape(aridity(1:1,1:1), [1]),start = [lonIndex,latIndex], count = [1,1])
-        call ncPutVar(rsid, 'srplsmon', realValues = reshape(srplsmon(1:1,1:1), [1]),start = [lonIndex,latIndex], count = [1,1])
-        call ncPutVar(rsid, 'defctmon', realValues = reshape(defctmon(1:1,1:1), [1]),start = [lonIndex,latIndex], count = [1,1])
-        call ncPutVar(rsid, 'anndefct', realValues = reshape(anndefct(1:1,1:1), [1]),start = [lonIndex,latIndex], count = [1,1])
-        call ncPutVar(rsid, 'annsrpls', realValues = reshape(annsrpls(1:1,1:1), [1]),start = [lonIndex,latIndex], count = [1,1])
-        call ncPutVar(rsid, 'annpcp', realValues = reshape(annpcp(1:1,1:1), [1]),start = [lonIndex,latIndex], count = [1,1])
-        call ncPutVar(rsid, 'dry_season_length', realValues = reshape(dry_season_length(1:1,1:1), [1]),start = [lonIndex,latIndex], count = [1,1])
+        call ncPutVar(rsid, 'twarmm', realValues = twarmm, start = [lonIndex,latIndex], count = [1,1])
+        call ncPutVar(rsid, 'tcoldm', realValues = tcoldm, start = [lonIndex,latIndex], count = [1,1])
+        call ncPutVar(rsid, 'gdd5', realValues = gdd5, start = [lonIndex,latIndex], count = [1,1])
+        call ncPutVar(rsid, 'aridity', realValues = aridity, start = [lonIndex,latIndex], count = [1,1])
+        call ncPutVar(rsid, 'srplsmon', realValues = srplsmon, start = [lonIndex,latIndex], count = [1,1])
+        call ncPutVar(rsid, 'defctmon', realValues = defctmon, start = [lonIndex,latIndex], count = [1,1])
+        call ncPutVar(rsid, 'anndefct', realValues = anndefct, start = [lonIndex,latIndex], count = [1,1])
+        call ncPutVar(rsid, 'annsrpls', realValues = annsrpls, start = [lonIndex,latIndex], count = [1,1])
+        call ncPutVar(rsid, 'annpcp', realValues = annpcp, start = [lonIndex,latIndex], count = [1,1])
+        call ncPutVar(rsid, 'dry_season_length', realValues = dry_season_length, start = [lonIndex,latIndex], count = [1,1])
 
       end if ! PFTCompetition
 

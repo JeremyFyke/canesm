@@ -453,16 +453,16 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: uvaccrow_m            !<
     real, dimension(nlat,nmos) :: vvaccrow_m            !<
     real, dimension(nlat,nmos) :: qevpacc_m_save        !<
-    real, dimension(nlat,nmos) :: twarmm                !< temperature of the warmest month(c)
-    real, dimension(nlat,nmos) :: tcoldm                !< temperature of the coldest month(c)
-    real, dimension(nlat,nmos) :: gdd5                  !< growing degree days above 5 c
-    real, dimension(nlat,nmos) :: aridity               !< aridity index, ratio of potential evaporation to precipitation
-    real, dimension(nlat,nmos) :: srplsmon              !< number of months in a year with surplus water i.e. precipitation more than potential evaporation
-    real, dimension(nlat,nmos) :: defctmon              !< number of months in a year with water deficit i.e. precipitation less than potential evaporation
-    real, dimension(nlat,nmos) :: anndefct              !< annual water deficit(mm)
-    real, dimension(nlat,nmos) :: annsrpls              !< annual water surplus(mm)
-    real, dimension(nlat,nmos) :: annpcp                !< annual precipitation(mm)
-    real, dimension(nlat,nmos) :: dry_season_length     !< length of dry season(months)
+    real, dimension(nlat) :: twarmm                !< temperature of the warmest month(c)
+    real, dimension(nlat) :: tcoldm                !< temperature of the coldest month(c)
+    real, dimension(nlat) :: gdd5                  !< growing degree days above 5 c
+    real, dimension(nlat) :: aridity               !< aridity index, ratio of potential evaporation to precipitation
+    real, dimension(nlat) :: srplsmon              !< number of months in a year with surplus water i.e. precipitation more than potential evaporation
+    real, dimension(nlat) :: defctmon              !< number of months in a year with water deficit i.e. precipitation less than potential evaporation
+    real, dimension(nlat) :: anndefct              !< annual water deficit(mm)
+    real, dimension(nlat) :: annsrpls              !< annual water surplus(mm)
+    real, dimension(nlat) :: annpcp                !< annual precipitation(mm)
+    real, dimension(nlat) :: dry_season_length     !< length of dry season(months)
 
     integer, dimension(nlat,nmos) :: ipeatland !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
     real, dimension(nlat,nmos) :: litrmsmoss
@@ -2033,16 +2033,6 @@ contains
     vrot%netnmineralveg  = 0.0
     vrot%fNnetlandveg = 0.0
     vrot%redcoeff_vcmax = 0.0
-    vrot%twarmm = 0.0
-    vrot%tcoldm = 0.0
-    vrot%gdd5 = 0.0
-    vrot%aridity = 0.0
-    vrot%srplsmon = 0.0
-    vrot%defctmon = 0.0
-    vrot%anndefct = 0.0
-    vrot%annsrpls = 0.0
-    vrot%annpcp = 0.0
-    vrot%dry_season_length = 0.0
     vrot%twarmm = 0.0
     vrot%tcoldm = 0.0
     vrot%gdd5 = 0.0
