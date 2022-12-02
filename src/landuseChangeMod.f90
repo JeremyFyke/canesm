@@ -1326,7 +1326,7 @@ contains
   subroutine adjustLucFracs (i, onetile_perPFT, nfcancmxrow, &
                              bare_ground_frac, PFTCompetition)
 
-    use classicParams, only : nlat, nmos, icc, seed
+    use classicParams, only : nlat, nmos, icc
 
     implicit none
 
@@ -1349,7 +1349,7 @@ contains
     tot = 0.0
 
     if (PFTCompetition) then
-      min_val = seed
+      min_val = 0.
     else
       min_val = 0.
     end if
@@ -1398,7 +1398,7 @@ contains
 
   subroutine adjustFracsComp (il1, il2, nilg, iday, pfcancmx, yesfrac, delfrac, outdelfrac)
 
-    use classicParams, only : icc, crop, zero, seed
+    use classicParams, only : icc, crop, zero
 
     implicit none
 
@@ -1439,13 +1439,6 @@ contains
           fmy(i,j) = pfcancmx(i,j) + (real(iday - 1) * delfrac(i,j)) ! previous day
           chgcrop(i) = chgcrop(i) + (fmx(i,j) - fmy(i,j))
           cropfrac(i) = cropfrac(i) + fmx(i,j)
-        else
-          !> add the seed fracs to the cropfrac for use below since we can't take
-          !> area from a pft that only has a seed fraction.
-          if (yesfrac(i,j) == seed) then
-            cropfrac(i) = cropfrac(i) + seed
-          end if
-
         end if
       end do
     end do
@@ -1460,7 +1453,7 @@ contains
 
         !> Adjust the non-crop PFT fractions to find their proportional fraction that does not include crops.
         do j = 1,icc
-          if (.not. crop(j) .and. yesfrac(i,j) > seed) then
+          if (.not. crop(j)) then
 
             adjus_fracs(i,j) = yesfrac(i,j) / (1. - cropfrac(i))
             outdelfrac(i,j) = chgcrop(i) * adjus_fracs(i,j)

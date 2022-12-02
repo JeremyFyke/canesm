@@ -3177,22 +3177,130 @@
                 <units>T/F</units>
             </variant>
             <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>pftexistrow_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>pftexistrow_mo_g</nameInCode>
                 <units>T/F</units>
             </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>twarmm</shortName>
+            <defaultUnits>C</defaultUnits>
             <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>pftexistrow_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>twarmm_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the coldest month</standardName>
+            <longName>temperature of the coldest month</longName>
+            <shortName>tcoldm</shortName>
+            <defaultUnits>C</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>tcoldm_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>growing degree days above 5 C</standardName>
+            <longName>growing degree days above 5 C</longName>
+            <shortName>gdd5</shortName>
+            <defaultUnits>C</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>gdd5_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>aridity index, ratio of potential evaporation to precipitation</standardName>
+            <longName>aridity index, ratio of potential evaporation to precipitation</longName>
+            <shortName>aridity</shortName>
+            <defaultUnits>ratio</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>aridity_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>number of months in a year with surplus water</standardName>
+            <longName>number of months in a year with surplus water</longName>
+            <shortName>srplsmon</shortName>
+            <defaultUnits>month</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>srplsmon_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>number of months in a year with water deficit</standardName>
+            <longName>number of months in a year with water deficit</longName>
+            <shortName>defctmon</shortName>
+            <defaultUnits>month</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>defctmon_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>annual water deficit (mm)</standardName>
+            <longName>annual water deficit (mm)</longName>
+            <shortName>anndefct</shortName>
+            <defaultUnits>mm</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>anndefct_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>annual water surplus (mm)</standardName>
+            <longName>annual water surplus (mm)</longName>
+            <shortName>annsrpls</shortName>
+            <defaultUnits>mm</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>annsrpls_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>annual precipitation (mm)</standardName>
+            <longName>annual precipitation (mm)</longName>
+            <shortName>annpcp</shortName>
+            <defaultUnits>mm</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>annpcp_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>annual maximum dry month length (months)</standardName>
+            <longName>annual maximum dry month length (months)</longName>
+            <shortName>dry_season_length</shortName>
+            <defaultUnits>month</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>dry_season_length_yr_g</nameInCode>
+                <units>C</units>
             </variant>
         </variable>
     </group>
@@ -4342,6 +4450,12 @@
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>ngleafmas_mo</nameInCode>
+                <units>kg N m$^{-2}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>ngleafmas_mo_t</nameInCode>
                 <units>kg N m$^{-2}$</units>
@@ -5487,7 +5601,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="245" includeBareGround="false" dormant="true">
+        <variable id="245" includeBareGround="false" dormant="false">
             <standardName>leaf N litterfall</standardName>
             <longName>leaf N litterfall</longName>
             <shortName>nlitr_l</shortName>

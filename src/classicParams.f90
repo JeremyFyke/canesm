@@ -311,16 +311,9 @@ module classicParams
   real, dimension(kk) :: kn               !< Canopy light/nitrogen extinction coefficient
 
   ! Moved definitions in "readInParams" here and allocate via "allocateParamsCTEM".
-
-  real, dimension(kk) :: omega_compete
-  real, dimension(kk) :: epsilonl_compete
-  real, dimension(kk) :: epsilons_compete
-  real, dimension(kk) :: epsilonr_compete
-  real, dimension(kk) :: bsrtstem_compete
-  real, dimension(kk) :: bsrtroot_compete
+  
   real, dimension(kk) :: mxmortge_compete
   real, dimension(kk) :: maxage_compete
-  real, dimension(kk) :: drlsrtmx_compete
 
   ! allocate.f90 parameters: ----------
 
@@ -366,9 +359,13 @@ module classicParams
   real, dimension(kk) :: tcoldmin         !< minimum coldest month temperature
   real, dimension(kk) :: tcoldmax         !< maximum coldest month temperature
   real, dimension(kk) :: twarmmax         !< maximum warmest month temperature
+  real, dimension(kk) :: twarmmin         !< minimum warmest month temperature
   real, dimension(kk) :: gdd5lmt          !< minimum gdd above 5 c required to exist
-  real, dimension(kk) :: aridlmt          !< aridity index limit for broadleaf drought/dry deciduous trees
-  real, dimension(kk) :: dryseasonlmt     !< minimum length of dry season for PFT to exist
+  real, dimension(kk) :: aridmin          !< aridity index minimum
+  real, dimension(kk) :: aridmax          !< aridity index maximum
+  real, dimension(kk) :: dryseasonmin     !< minimum length of dry season for PFT to exist
+  real, dimension(kk) :: dryseasonmax     !< maximum length of dry season for PFT to exist
+  real, dimension(kk) :: annsrplsmin      !< minimum annual water surplus
   real, dimension(kk) :: bio2sap          !< multiplying factor for converting biomass density to sapling density
                                                       !! smaller numbers give faster colonization rates.
   real :: bioclimrt                                   !< mortality rate (1/year) for pfts that no longer exist within their pre-defined bioclimatic range
@@ -852,13 +849,9 @@ contains
         ctempfts, &
         kn, &
         omega, &
-        omega_compete, &
         epsilonl, &
-        epsilonl_compete, &
         epsilons, &
-        epsilons_compete, &
         epsilonr, &
-        epsilonr_compete, &
         rtsrmin, &
         rtsrmin_peat, &
         aldrlfon, &
@@ -877,9 +870,13 @@ contains
         tcoldmin, &
         tcoldmax, &
         twarmmax, &
+        twarmmin, &
         gdd5lmt, &
-        aridlmt, &
-        dryseasonlmt, &
+        aridmin, &
+        aridmax, &
+        dryseasonmin, &
+        dryseasonmax, &
+        annsrplsmin, &
         bio2sap, &
         bioclimrt, &
         grescoef, &
@@ -939,9 +936,7 @@ contains
         furniture, &
         bmasthrs, &
         bsrtstem, &
-        bsrtstem_compete, &
         bsrtroot, &
-        bsrtroot_compete, &
         minlvfr, &
         mossMaxSnow, &
         mossMinTemp, &
@@ -993,7 +988,6 @@ contains
         lfespany, &
         lfespany_peat, &
         drlsrtmx, &
-        drlsrtmx_compete, &
         colda, &
         coldlmt, &
         coldthrs, &
@@ -1153,15 +1147,8 @@ contains
     ! NOTE: maxage has a peatland specific parameter set. This one below is 
     ! overwritten by the peatland one in mortality if a tile is a peatland!
     if (PFTCompetitionSwitch) then
-      omega = omega_compete
-      epsilonl = epsilonl_compete
-      epsilons = epsilons_compete
-      epsilonr = epsilonr_compete
-      bsrtstem = bsrtstem_compete
-      bsrtroot = bsrtroot_compete
-      mxmortge = mxmortge_compete
       maxage = maxage_compete
-      drlsrtmx = drlsrtmx_compete
+      mxmortge = mxmortge_compete
     end if
 
     ! Determine the efoldfact parameter which is calculated from eftime.
