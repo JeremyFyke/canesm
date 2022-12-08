@@ -7,7 +7,7 @@ set -e
 #==============
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [opt_level=debug/repro/opt]
+  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [opt_lvl=debug/repro/opt]
 
   Flags:
       -d compile CanDIAG
@@ -24,7 +24,7 @@ Usage='Usage:
   Arguments:
     config_file :   (optional) file containing the configuration parameters to be used in this compilation.
                                Defaults to canesm.cfg in the current working directory.
-    opt_level   :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
+    opt_lvl   :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
                                 "debug" -> use debugging symbols during compilation (for use with DDT or other debuggers)
                                 "repro" -> reduce optimization to allow for reproducible settings 
                                 "opt"   -> use optimization compilation settings 
