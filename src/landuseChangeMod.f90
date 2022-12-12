@@ -1182,6 +1182,18 @@ contains
         lucltrinn(i) = grdennpap(i)
         lucsocinn(i) = grdennfur(i)
 
+        ! If the entire grid cell is bare ground, add lucemcom to the litter C pool:
+        if (( 1 - barefrac(i) ) < zero ) then
+          do j = 1,icc
+            if (fcancmx(i,j) > zero) then
+              litrmass(i,j,1)=litrmass(i,j,1)+lucemcom(i)
+              if (Ncycle_on) nlitrmass(i,j) = nlitrmass(i,j) + lucemcomn(i)
+            end if
+          end do
+          lucemcom(i) = 0.0
+          lucemcomn(i) = 0.0
+        end if
+
         !> convert all land use change fluxes to u-mol CO2-C/m2.sec
         lucemcom(i) = lucemcom(i) * 963.62
         lucltrin(i) = lucltrin(i) * 963.62
