@@ -341,26 +341,12 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
     omega(13:16) =  1.00, 1.00, 1.00, 0.00,
     omega(17:20) =  0.80, 0.50, 0.00, 0.00,
 
-    !omega, Parameter used in allocation formulae (competition run values!)
-    omega_compete(1:4)   =  0.80, 0.50, 0.80, 0.80,
-    omega_compete(5:8)  =  0.80, 0.45, 0.80, 0.45,
-    omega_compete(9:12) =  0.05, 0.05, 0.00, 0.00,
-    omega_compete(13:16) =  1.00, 1.00, 1.00, 0.00,
-    omega_compete(17:20) =  0.80, 0.50, 0.00, 0.00,
-
     !epsilon_l, Parameter used in allocation formulae (prescribed run values!)
     epsilonl(1:4)     =  0.20, 0.06, 0.20, 0.20,
     epsilonl(5:8)    =  0.35, 0.35, 0.25, 0.35,
     epsilonl(9:12)   =  0.80, 0.80, 0.00, 0.00,
     epsilonl(13:16)   =  0.01, 0.01, 0.01, 0.00,
     epsilonl(17:20)   = 0.20, 0.06, 0.00, 0.00,
-
-    !epsilon_l, Parameter used in allocation formulae (competition run values!)
-    epsilonl_compete(1:4)   =  0.19, 0.45, 0.19, 0.19,
-    epsilonl_compete(5:8)  =  0.39, 0.50, 0.30, 0.50,
-    epsilonl_compete(9:12) =  0.80, 0.80, 0.00, 0.00,
-    epsilonl_compete(13:16) =  0.10, 0.10, 0.60, 0.00,  !Sedge YW less allocation to root than real grass
-    epsilonl_compete(17:20) =  0.19, 0.45, 0.00, 0.00,
 
     !epsilon_s, Parameter used in allocation formulae (prescribed run values!)
     epsilons(1:4)     =  0.15, 0.05, 0.15, 0.15,
@@ -369,26 +355,12 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
     epsilons(13:16)   =  0.00, 0.00, 0.00, 0.00,
     epsilons(17:20)   =  0.15, 0.05, 0.00, 0.00,
 
-    !epsilon_s, Parameter used in allocation formulae (competition run values!)
-    epsilons_compete(1:4)     =  0.40, 0.34, 0.40, 0.40,
-    epsilons_compete(5:8)    =  0.21, 0.35, 0.10, 0.35,
-    epsilons_compete(9:12)   =  0.15, 0.15, 0.00, 0.00,
-    epsilons_compete(13:16)   =  0.00, 0.00, 0.00, 0.00,
-    epsilons_compete(17:20)   =  0.40, 0.34, 0.00, 0.00,
-
     !epsilon_r, Parameter used in allocation formulae (prescribed run values!)
     epsilonr(1:4)     =  0.65, 0.89, 0.65, 0.65,
     epsilonr(5:8)    =  0.60, 0.55, 0.65, 0.55,
     epsilonr(9:12)   =  0.05, 0.05, 0.00, 0.00,
     epsilonr(13:16)   =  0.99, 0.99, 0.99, 0.00,
     epsilonr(17:20)   =  0.65, 0.89, 0.00, 0.00,
-
-    !epsilon_r, Parameter used in allocation formulae (competition run values!)
-    epsilonr_compete(1:4)     =  0.41, 0.21, 0.41, 0.41,
-    epsilonr_compete(5:8)    =  0.40, 0.15, 0.60, 0.15,
-    epsilonr_compete(9:12)   =  0.05, 0.05, 0.00, 0.00,
-    epsilonr_compete(13:16)   =  0.90, 0.90, 0.40, 0.00,  !Sedge YW less allocation to root than real grass
-    epsilonr_compete(17:20)   =  0.41, 0.21, 0.00, 0.00,
 
     !Minimum root:shoot ratio mostly for support and stability
     rtsrmin(1:4)     =  0.16, 0.16, 0.16, 0.16,
@@ -511,55 +483,83 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
 
     ! existence subroutine:
 
-    !> minimum coldest month temperature
+    !> minimum coldest month temperature for PFT to exist
     tcoldmin(1:4)     =  -999.9, -999.9,   -999.9, -999.9,
-    tcoldmin(5:8)    =  2.5,  -35.0,   4.0, -35.0,
+    tcoldmin(5:8)    =  =  0.0,    -40.0,    10.0, -40.0,
     tcoldmin(9:12)   =  -999.9, -999.9,   0.0, 0.0,
     tcoldmin(13:16)   =  -999.9, -999.9,-999.9, 0.0,
     tcoldmin(17:20)   =  -999.9, -999.9,   0.0, 0.0,
 
-    !> maximum coldest month temperature
-    tcoldmax(1:4)     =  18.0,  -28.0,   18.0, 18.0,
-    tcoldmax(5:8)    =  999.9,   16.0, 900.0, 16.0,
+    !> maximum coldest month temperature for PFT to exist
+    tcoldmax(1:4)     =  -3.0,  -28.0,   -3.0, -3.0,
+    tcoldmax(5:8)    =  999.9,   10.0, 900.0, 10.0,
     tcoldmax(9:12)   =  999.9,  999.9,   0.0, 0.0,
     tcoldmax(13:16)   =  999.9,  999.9, 999.9, 0.0,
-    tcoldmax(17:20)   =     18.0,  -28.0,   0.0, 0.0,
+    tcoldmax(17:20)   =     -3.0,  -28.0,   0.0, 0.0,
 
-    !> maximum warmest month temperature
-    twarmmax(1:4)     =  99.9,  25.0,  99.9, 99.9,
+    !> maximum warmest month temperature for PFT to exist
+    twarmmax(1:4)     =  99.9,  18.0,  99.9, 99.9,
     twarmmax(5:8)    =  99.9,  99.9, 99.9, 99.9,
     twarmmax(9:12)   =  99.9,  99.9,  0.0, 0.0,
     twarmmax(13:16)   =  99.9,  99.9, 99.9, 0.0,
-    twarmmax(17:20)   =  99.9,  25.0,   0.0, 0.0,
+    twarmmax(17:20)   =  99.9,  18.0,   0.0, 0.0,
 
-    !> minimum gdd above 5 c required to exist
-    gdd5lmt(1:4)     =  375.0,  600.0,  375.0, 375.0,
-    gdd5lmt(5:8)    =  1200.0,  300.0,  9.9, 300.0,
+    !> minimum warmest month temperature for PFT to exist
+    twarmmin(1:4)     =  99.9,  99.0,  99.0, 99.0,
+    twarmmin(5:8)     =  99.9,  99.9,  99.9, 99.9,
+    twarmmin(9:12)     =  99.9,  99.9,  0.0, 0.0,
+    twarmmin(13:16)   =  99.9,  21.0,  99.9, 0.0,
+    twarmmin(17:20)     =  99.9,  99.0,  0.0, 0.0,
+
+    !> minimum gdd above 5 c required for PFT to exist
+    gdd5lmt(1:4)     =  330.0,  210.0,  330.0, 330.0,
+    gdd5lmt(5:8)    =  1120.0,  260.0,  9.9, 260.0,
     gdd5lmt(9:12)   =  9.9,    9.9,  0.0, 0.0,
     gdd5lmt(13:16)   =  9.9,    9.9,  9.9, 0.0,
-    gdd5lmt(17:20)   = 375.0, 600.0,   0.0, 0.0,
+    gdd5lmt(17:20)   = 330.0,  210.0,   0.0, 0.0,
 
-    !> aridity index limit for broadleaf drought/dry deciduous trees
-    aridlmt(1:4)     = 9.9,  9.9,  9.9, 9.9,
-    aridlmt(5:8)    = 9.9,  9.9,  0.9, 9.9,
-    aridlmt(9:12)   = 9.9,  9.9,  0.0, 0.0,
-    aridlmt(13:16)   = 9.9,  9.9,  9.9, 0.0,
-    aridlmt(17:20)   = 9.9,  9.9,   0.0, 0.0,
+    !> aridity index minimum for PFT to exist
+    aridmin(1:4)     = 9.9,  9.9,  9.9, 9.9,
+    aridmin(5:8)    = 9.9,  9.9,  0.9, 9.9,
+    aridmin(9:12)   = 9.9,  9.9,  0.0, 0.0,
+    aridmin(13:16)   = 9.9,  0.7,  9.9, 0.0,
+    aridmin(17:20)   = 9.9,  9.9,   0.0, 0.0,
+
+    !> aridity index maximum for PFT to exist
+    aridmax(1:4)     = 8.0,  8.0, 8.0,  8.0,
+    aridmax(5:8)    = 8.0,  8.0,  8.0,  8.0,
+    aridmax(9:12)   = 8.0,  8.0,  0.0, 0.0,
+    aridmax(13:16)   = 8.0,  8.0, 8.0, 0.0,
+    aridmax(17:20)   = 8.0,  8.0,   0.0, 0.0,
 
     !> minimum length of dry season for PFT to exist
-    dryseasonlmt(1:4)     = 9.0,  99.9,    9.0, 9.0,
-    dryseasonlmt(5:8)    = 99.9,  99.9,    5.5, 99.9,
-    dryseasonlmt(9:12)   = 99.9,  99.9,    0.0, 0.0,
-    dryseasonlmt(13:16)   = 99.9,  99.9,   99.9, 0.0,
-    dryseasonlmt(17:20)   = 9.0,  99.9,   99.9, 0.0,
+    dryseasonmin(1:4)     = 99.9,  99.9,    99.9,  99.9,
+    dryseasonmin(5:8)    = 99.9,  99.9,    5.5, 99.9,
+    dryseasonmin(9:12)   = 99.9,  99.9,    0.0, 0.0,
+    dryseasonmin(13:16)   = 99.9,  99.9,   99.9, 0.0,
+    dryseasonmin(17:20)   = 99.9,  99.9,   99.9, 0.0,
+
+    !> maximum length of dry season for PFT to exist
+    dryseasonmax(1:4)     = 99.9,  99.9,    99.9,  99.9,
+    dryseasonmax(5:8)    = 7.0,  99.9,    99.9, 99.9,
+    dryseasonmax(9:12)   = 99.9,  99.9,    0.0, 0.0,
+    dryseasonmax(13:16)   = 99.9,  99.9,   99.9, 0.0,
+    dryseasonmax(17:20)   = 99.9,  99.9,   99.9, 0.0,
+
+    !> minimum annual water surplus for PFT to exist
+    annsrplsmin(1:4)   = 200.0, 200.0,   200.0, 200.0,
+    annsrplsmin(5:8)   = 200.0, 200.0,   200.0, 200.0,
+    annsrplsmin(9:12)   = -99.9, -99.9,  0.0,  0.0,
+    annsrplsmin(13:16) = -99.9, -99.9,   -99.9, 0.0,
+    annsrplsmin(17:20) = 200.0, 200.0, 0.0,    0.0,
 
     !> multiplying factor for converting biomass density to sapling density
     ! smaller numbers give faster colonization rates.
-    bio2sap(1:4)     = 0.32, 0.20, 0.32, 0.32,
-    bio2sap(5:8)    = 0.08, 0.14, 0.13, 0.14,
+    bio2sap(1:4)     = 0.30, 0.12, 0.30, 0.30,
+    bio2sap(5:8)    = 0.15, 0.14, 0.25, 0.14,
     bio2sap(9:12)   = 0.00, 0.00, 0.00, 0.00,
-    bio2sap(13:16)   = 0.20, 0.20, 0.20, 0.00,
-    bio2sap(17:20)   =  0.32, 0.20, 0.00, 0.00,
+    bio2sap(13:16)   = 0.10, 0.10, 0.10, 0.00,
+    bio2sap(17:20)   =  0.30, 0.12, 0.00, 0.00,
 
     !< mortality rate (1/year) for pfts that no longer exist within their pre-defined bioclimatic range
     bioclimrt = 0.25,
@@ -585,18 +585,18 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
     humicfac_bg = 0.45,
 
     !> Minimum lai below which a pft doesn't expand
-    laimin(1:4)     = 1.0,   1.0,  1.0, 1.0,
-    laimin(5:8)    = 1.5,   1.0,  1.0, 1.0,
+    laimin(1:4)     =  1.0,   0.25, 1.0, 1.0,
+    laimin(5:8)    = 1.5,   1.5,  1.5, 1.5,
     laimin(9:12)   = 1.0,   1.0,  0.0, 0.0,
-    laimin(13:16)   = 0.01, 0.01, 0.01, 0.0,
+    laimin(13:16)   = 0.5, 0.5, 0.5, 0.0,
     laimin(17:20)   = 1.0, 1.0, 0.0, 0.0,
 
     !> Maximum lai above which a pft always expands and lambdamax fraction of npp is used for expansion
-    laimax(1:4)     = 4.0, 3.0, 4.0, 4.0,
-    laimax(5:8)    = 6.0, 5.0, 5.0, 5.0,
+    laimax(1:4)     = 4.0, 2.0, 4.0, 4.0,
+    laimax(5:8)    = 6.0, 6.0, 6.0, 6.0,
     laimax(9:12)   = 8.0, 8.0, 0.0, 0.0,
-    laimax(13:16)   = 4.0, 4.0, 4.0, 0.0,
-    laimax(17:20)   =  4.0, 3.0, 0.0, 0.0,
+    laimax(13:16)   = 3.0, 3.0, 3.0, 0.0,
+    laimax(17:20)   =  4.0, 2.0, 0.0, 0.0,
 
     !< Max. fraction of npp that is allocated for reproduction/colonization
     lambdamax      = 0.10,
@@ -1141,26 +1141,12 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
     bsrtstem(13:16)   = 0.0000, 0.0000, 0.0000, 0.0000,  ! no stem component for grasses
     bsrtstem(17:20)   = 0.0900, 0.0550, 0.0000, 0.0000,
 
-    !< Base respiration rates for stem in kg c/kg c.year at 15 degrees celcius (competition run values)
-    bsrtstem_compete(1:4)     = 0.0700, 0.0550, 0.0700, 0.0700,
-    bsrtstem_compete(5:8)    = 0.0500, 0.0335, 0.0350, 0.0335,
-    bsrtstem_compete(9:12)   = 0.0365, 0.0365, 0.0000, 0.0000,
-    bsrtstem_compete(13:16)   = 0.0000, 0.0000, 0.0000, 0.0000, ! no stem component for grasses
-    bsrtstem_compete(17:20)   = 0.0700, 0.0350, 0.0000, 0.0000,
-
     !< Base respiration rates for root in kg c/kg c.year at 15 degrees celcius (prescribed run values)
     bsrtroot(1:4)     = 0.5000, 0.2850, 0.5000, 0.5000,
     bsrtroot(5:8)    = 0.5000, 0.2250, 0.4000, 0.2250,
     bsrtroot(9:12)   = 0.1600, 0.1600, 0.0000, 0.0000,
     bsrtroot(13:16)   = 0.1000, 0.1000, 0.1000, 0.0000,
     bsrtroot(17:20)   = 0.5000, 0.2850, 0.0000, 0.0000,
-
-    !< Base respiration rates for root in kg c/kg c.year at 15 degrees celcius (competition run values)
-    bsrtroot_compete(1:4)     = 0.5000, 0.2850, 0.5000, 0.5000,
-    bsrtroot_compete(5:8)    = 0.4000, 0.2250, 0.1500, 0.2250,
-    bsrtroot_compete(9:12)   = 0.1600, 0.1600, 0.0000, 0.0000,
-    bsrtroot_compete(13:16)   = 0.1000, 0.1000, 0.1000, 0.0000,
-    bsrtroot_compete(17:20)   = 0.5000, 0.2850, 0.0000, 0.0000,
 
     !< Minimum live wood fraction
     minlvfr = 0.05,
@@ -1391,7 +1377,7 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
     mxmortge_compete(1:4)     = 0.005, 0.005,  0.005, 0.005,
     mxmortge_compete(5:8)    = 0.005, 0.005, 0.005, 0.005,
     mxmortge_compete(9:12)   = 0.00,  0.00,  0.00, 0.00,
-    mxmortge_compete(13:16)   = 0.050,  0.100,  0.050, 0.00,
+    mxmortge_compete(13:16)   = 0.100,  0.100,  0.100, 0.00,
     mxmortge_compete(17:20)   = 0.005, 0.005,  0.00, 0.00,
 
     !< Maximum plant age. used to calculate intrinsic mortality rate. Maximum age for crops is set to zero since they will be harvested
@@ -1404,11 +1390,11 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
     !maxage(17:20)   =  250.0, 400.0,0.0, 0.00,
 
     ! maxage when ipeatland indicates bog/fen
-    maxage_peat(1:4)     = 250.0, 400.0,   250.0, 250.0,   !(prescribed run values)
-    maxage_peat(5:8)    = 600.0, 250.0, 500.0, 250.0,
+    maxage_peat(1:4)     = 500.0, 800.0,   500.0, 500.0,   !(prescribed run values)
+    maxage_peat(5:8)    = 600.0, 250.0, 250.0, 250.0,
     maxage_peat(9:12)   = 0.0,   0.0,   0.0, 0.00,
     maxage_peat(13:16)   = 0.0,   0.0,   0.0, 0.00,
-    maxage_peat(17:20)   =  250, 400.0,0.0,0.0,        
+    maxage_peat(17:20)   =  500.0, 800.0, 0.0, 0.0,        
     
 
     maxage_compete(1:4)     = 800.0, 500.0,   800.0, 800.0, !(competition run values)
@@ -1439,13 +1425,6 @@ kn(17:20) = 0.50, 0.50, 0.00, 0.00,
     drlsrtmx(9:12)   = 0.005, 0.005, 0.000, 0.000,
     drlsrtmx(13:16)   = 0.050, 0.050, 0.050, 0.000,
     drlsrtmx(17:20)   = 0.0025, 0.005, 0.000, 0.000,
-
-    !< Max. loss rate for drought stress for all 9 pfts, (1/day) (competition run values)
-    drlsrtmx_compete(1:4)     = 0.006, 0.005, 0.006, 0.006,
-    drlsrtmx_compete(5:8)    = 0.010, 0.025, 0.030, 0.025,
-    drlsrtmx_compete(9:12)   = 0.005, 0.005, 0.000, 0.000,
-    drlsrtmx_compete(13:16)   = 0.020, 0.020, 0.020, 0.000,
-    drlsrtmx_compete(17:20)   = 0.006, 0.005, 0.000, 0.000,
 
     !> Parameter determining how fast cold temperatures causes leaves to fall
     colda(1:4)     = 3.0, 3.0, 3.0, 3.0,
