@@ -7,7 +7,7 @@ set -e
 #==============
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [opt_level=debug/repro/opt]
+  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [opt_lvl=debug/repro/opt]
 
   Flags:
       -d compile CanDIAG
@@ -24,7 +24,7 @@ Usage='Usage:
   Arguments:
     config_file :   (optional) file containing the configuration parameters to be used in this compilation.
                                Defaults to canesm.cfg in the current working directory.
-    opt_level   :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
+    opt_lvl   :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
                                 "debug" -> use debugging symbols during compilation (for use with DDT or other debuggers)
                                 "repro" -> reduce optimization to allow for reproducible settings 
                                 "opt"   -> use optimization compilation settings 
@@ -120,18 +120,14 @@ cpl_target=${EXEC_STORAGE_DIR}/${coupler_exec}
 nemo_target=${EXEC_STORAGE_DIR}/${nemo_exec}
 diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 
-# define cpp key files
-cppdef_config_file=${WRK_DIR}/config/cppdef_config.h
-cppdef_sizes_file=${WRK_DIR}/config/cppdef_sizes.h
-
 # determine the targets for this config, and if necessary, determine what to compile
 case $CONFIG in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
-         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; is_coupled=1; } ;;
-   AMIP) targets="$agcm_target $cpl_target";# this CONFIG is coupled ? 
-         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_diags=0; } ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; } ;;
+   AMIP) targets="$agcm_target $cpl_target";
+         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_diags=1; } ;;
    OMIP) targets="$nemo_target";
-         [[ $user_defined_compilation -eq 0 ]] && { compile_nemo=1; is_coupled=0; } ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_nemo=1; } ;;
       *) echo "Unknown 'CONFIG' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
 esac
 echo "compile_diags=$compile_diags"
@@ -162,9 +158,10 @@ esac
 # determine where the compilation will happen
 if (( local_compilation == 1 )); then
     # compile locally
+    #   - use readlink to avoid just copying a link to another source repo
     canesm_src="$(pwd)/tmp_canesm_build"
     echo "compiling in a local, temporary, source location: $canesm_src"
-    cp -rp ${CANESM_SRC_ROOT} ${canesm_src}
+    cp -rp $(readlink -f ${CANESM_SRC_ROOT}) ${canesm_src}
 else 
     # compile in the source location
     canesm_src=${CANESM_SRC_ROOT}
@@ -180,7 +177,7 @@ source $compilation_env_file
 # Run code checking and update logs for ECCC platforms
 #==========================================================
 if (( CODE_CHECKS == 1 )) ; then 
-    [[ $production -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
     strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
     [[ $? -ne 0 ]] && exit 1
 fi
@@ -232,13 +229,9 @@ if (( compile_diags == 1 )) ; then
     if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exists == 0 )) ; then
         echo "Compiling CanDIAG..."
 
-        # check if the reference library was previously linked in
-        if [[ -L "bin" ]]; then
-            make clean 2> /dev/null # swallow warnings about no arguments
-        fi
-
-        # clean if user requested it
-        if (( clean_compile == 1 )); then 
+        # clean the build directory if the reference lib was previously linked in,
+        #   or requested by the user
+        if [[ -L "bin" ]] || (( clean_compile == 1 )) ; then
             make clean 2> /dev/null # swallow warnings about no arguments
         fi
 
@@ -253,8 +246,6 @@ if (( compile_diags == 1 )) ; then
         echo "Using CanDIAG Reference Library..."
         make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
         ln -s ${CANDIAG_REF_PATH}/build/bin bin
-        ln -s ${CANDIAG_REF_PATH}/build/lib64 lib64
-        ln -s ${CANDIAG_REF_PATH}/build/lib32 lib32
     fi
     cd $WRK_DIR
 fi
@@ -273,8 +264,6 @@ if (( compile_atmos == 1 )) ; then
     # compile and place into background
     (   cd $AGCM_build_dir;                                                     \
         $MAKE_CMD agcm32bit=$agcm32bit                                          \
-             CPP_CONFIG_FILE=$cppdef_config_file                                \
-             CPP_SIZES_FILE=$cppdef_sizes_file                                  \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
              && echo '  CanAM:Compilation Suceed' || echo '  CanAM:Compilation failed'
@@ -294,9 +283,7 @@ if (( compile_cpl == 1 )) ; then
 
     # compile and place into background
     (   cd $CPL_build_dir;                                                      \
-        $MAKE_CMD CPP_CONFIG_FILE=$cppdef_config_file                           \
-             CPP_SIZES_FILE=$cppdef_sizes_file                                  \
-             MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
+        $MAKE_CMD MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}     \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
              && echo '  CanCPL:Compilation Suceed' || echo '  CanCPL:Compilation failed'
     ) &
@@ -328,34 +315,34 @@ if (( compile_nemo == 1 )) ; then
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
     (( local_compilation == 1 ))  && nemo_opts=( "-c" "${nemo_opts[@]}")
-    nemo_opts+=( "is_coupled=$is_coupled" )
 
     # compile nemo executable
-    echo 'build-nemo -p $EXEC_STORAGE_DIR '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-    build-nemo "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 && 
+    echo 'build-nemo '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
+    build-nemo -s "move" "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 && 
     echo '  CanNEMO:Compilation Suceed' || echo '  CanNEMO:Compilation failed' & 
 fi
 
 wait
 echo "Compiling ALL - DONE!"
-echo "Check for compilation errors in .compile-canesm-*$$.log !"
 
 #================================================
 # Store Executables (ocean done within build-nemo)
 #================================================
+# move executables
+(( compile_atmos == 1 )) && { rm -f $agcm_target; mv ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target; }
+(( compile_cpl == 1 ))   && { rm -f $cpl_target;  mv ${CPL_build_dir}/${coupler_exec} $cpl_target; }
+(( compile_diags == 1 )) && { rm -rf $diag_bin_dir; mv ${CanDIAG_build_dir}/bin $diag_bin_dir; }
 if (( local_compilation == 1 )); then
-    # hard copy executables 
-    (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target
-    (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/${coupler_exec} $cpl_target
-    (( compile_diags == 1 )) && cp -rf ${CanDIAG_build_dir}/bin $diag_bin_dir
-
     # clean up temporary local repo
     rm -rf ${canesm_src} 
-else
-    # use links
-    (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target ; }
-    (( compile_cpl == 1 ))   && { rm -f $cpl_target   ; ln -s ${CPL_build_dir}/${coupler_exec} $cpl_target ; }
-    (( compile_diags == 1 )) && { rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir ; }
+fi
+
+#=======================================================================
+# Add soft link to storage directory in $WRK_DIR, if not already present
+#=======================================================================
+exec_dir_name=$(basename $EXEC_STORAGE_DIR)
+if [[ ! -e ${WRK_DIR}/${exec_dir_name} ]]; then
+    ln -s ${EXEC_STORAGE_DIR} ${WRK_DIR}/${exec_dir_name}
 fi
 
 #============================================
@@ -387,4 +374,4 @@ fi
 if (( compile_diags == 1 )); then
     is_file_or_valid_link ${diag_bin_dir} || echo "Failed to build candiag binaries!"
 fi
-
+echo "Check for compilation errors in .compile-canesm-*$$.log !"
