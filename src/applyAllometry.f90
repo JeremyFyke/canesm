@@ -272,7 +272,6 @@ contains
             end if
           case ('BdlSh')
             if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands
-              !veghght(i,m) = min(10.0 * stemmass(i,m) ** 0.385,45.0) ! FLAG SET TO TREES !! !! ! !
               veghght(i,m) = min(4.0,0.25 * (stemmass(i,m) ** 0.2)) !Changed to shrubs like peatland, but they can be taller than 1m, shrub edit**
             else ! peatland shrubs
               veghght(i,m) = min(1.0,0.25 * (stemmass(i,m) ** 0.2))
