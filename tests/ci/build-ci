@@ -135,8 +135,9 @@ if (( need_agcm_diags == 1 )); then
     fi
 fi
 
-# store compilation logs so they can be picked up as artifacts
+# store compilation logs so they can be picked up as artifacts (cleaning stale ones if this is a retry)
 log_storage_dir=${CI_PROJECT_DIR}/ci_logs_compilation_logs_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
+rm -rf $log_storage_dir
 mkdir $log_storage_dir
 for f in $(ls ${log_prefix}*); do
     cp ${f} ${log_storage_dir}/${f#\.}
