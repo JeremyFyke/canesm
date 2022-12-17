@@ -46,7 +46,7 @@ contains
 
     real, intent(in)    :: longitude, latitude  ! in degrees
     integer, intent(inout) :: arrayDOYs(:)   !< Array to fill with last days of year
-    integer             :: vcount, vcountPlus
+    integer             :: vcount, vcountPlus, i
 
     !> First check that we should be doing the disaggregation. If we are already
     !! at the needed timestep (delt) then we can return to the main. The limit
@@ -77,11 +77,18 @@ contains
     !> If we have read in the snow flux, we want to convert that to a fraction
     !! of the total so that we can later just apply it to the total after
     !! the precipDistribution. So calculate it now.
-    if (.not. allocated(metFracSnow)) then
-      allocate(metFracSnow(size(metSnow)))
-      metFracSnow = metSnow / metPre
+    if (allocated(metSnow)) then
+      if (.not. allocated(metFracSnow)) allocate(metFracSnow(size(metSnow)))
+      do i = 1,size(metSnow)
+        if (metPre(i) > 0.) then
+          metFracSnow(i) = max(0., min(1.0, metSnow(i) / metPre(i)))
+        else ! because metPre is total, if it is 0 then snow must be too.
+          metFracSnow(i) = 0.
+        end if 
+      end do 
       ! The rest of the work here is done on metFracSnow. At the end we will
       ! recreate metSnow but now on the expanded arrays.
+      deallocate(metSnow)
     end if 
     
     !> Expand original MET data to physics timestep. This increases the array size
@@ -118,6 +125,7 @@ contains
 
     !> Now find back the snow flux in the larger arrays
     if (allocated(metFracSnow)) then
+      if (.not. allocated(metSnow)) allocate(metSnow(size(metPre)))
       metSnow = metFracSnow * metPre
       deallocate(metFracSnow)
     end if 
