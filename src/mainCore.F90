@@ -1562,7 +1562,7 @@ contains
                      DLATROW, maxAnnualActLyrROT)
 
     ! FLAG New for Jason's Albedo
-    ! Calculate snow fall flux in kg/m2/s
+    ! Calculate snowfall flux in kg/m2/s
     if (isnoalb == 1) then
       do K = 1,NML
         PCSNGAT(K) = SPCPGAT(K) * RHSIGAT(K)  ! snowfall rate * density of fresh snow

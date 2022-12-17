@@ -47,6 +47,8 @@ module modelStateDrivers
   real, dimension(:), allocatable :: metfracFsf           !< Incoming diffuse fraction of total shortwave radiation from metFile \f$[ ]\f$
   real, dimension(:), allocatable :: metFdl               !< Incoming longwave radiation from metFile \f$[W m^{-2} ]\f$
   real, dimension(:), allocatable :: metPre               !< Precipitation from metFile \f$[kg m^{-2} s^{-1} ]\f$
+  real, dimension(:), allocatable :: metSnow              !< Precipitation that is snow from metFile \f$[kg m^{-2} s^{-1} ]\f$
+  real, dimension(:), allocatable :: metFracSnow          !< Fraction of total precipitation that is snow from metFile \f$[ ]\f$
   real, dimension(:), allocatable :: metTa                !< Air temperature from metFile (Celsius)
   real, dimension(:), allocatable :: metQa                !< Specific humidity from metFile
   real, dimension(:), allocatable :: metUv                !< Wind speed from metFile
@@ -60,6 +62,8 @@ module modelStateDrivers
   character(80) :: metFdlVarName                  !> Name of variable in file
   integer :: metPreId                             !> netcdf file id for the precipitation meteorology file
   character(80) :: metPreVarName                  !> Name of variable in file
+  integer :: metSnowId                            !> netcdf file id for the snow precipitation meteorology file
+  character(80) :: metSnowVarName                 !> Name of variable in file
   integer :: metTaId                              !> netcdf file id for the air temperature meteorology file
   character(80) :: metTaVarName                   !> Name of variable in file
   integer :: metQaId                              !> netcdf file id for the specific humidity meteorology file
@@ -130,7 +134,8 @@ contains
     metFileFss              => c_switch%metFileFss,           & !< character(350): 
     metFilefracFsf          => c_switch%metFilefracFsf,       & !< character(350): File name for the diffuse fraction of total shortwave radiation input file
     metFileFdl              => c_switch%metFileFdl,           & !< character(350): 
-    metFilePre              => c_switch%metFilePre,           & !< character(350): 
+    metFilePre              => c_switch%metFilePre,           & !< character(350):
+    metFileSnow             => c_switch%metFileSnow,          & !< character(350): File name for the snow flux file
     metFileTa               => c_switch%metFileTa,            & !< character(350): 
     metFileQa               => c_switch%metFileQa,            & !< character(350): 
     metFileUv               => c_switch%metFileUv,            & !< character(350): 
@@ -530,6 +535,14 @@ contains
     metPreId    = ncOpen(metFilePre,nf90_nowrite)
     call checkTimeUnits(metPreId,metFilePre)  ! Check that the file has the expected time units      
     metPreVarName = ncGetVarName(metPreId)
+
+    !> Check if we have a fraction of precip that is snow file, if so do as the rest of the met vars
+    if (trim(metFileSnow) /= '') then
+      metSnowId    = ncOpen(metFileSnow,nf90_nowrite)
+      call checkTimeUnits(metSnowId,metFileSnow)  ! Check that the file has the expected time units      
+      metSnowVarName = ncGetVarName(metSnowId)
+    end if 
+
     metTaId     = ncOpen(metFileTa,nf90_nowrite)
     call checkTimeUnits(metTaId,metFileTa)  ! Check that the file has the expected time units      
     metTaVarName = ncGetVarName(metTaId)
@@ -2283,8 +2296,15 @@ contains
     projectedGrid     => c_switch%projectedGrid,        & !< logical: True if you have a projected lon lat grid, false if not. Projected grids can only have
                                                           !!          regions referenced by the indexes, not coordinates, when running a sub-region
     metFilefracFsf    => c_switch%metFilefracFsf,       & !< character(350): File name for the diffuse fraction of total shortwave radiation input file 
+    metFileSnow       => c_switch%metFileSnow,          & !< character(350): location of the preciptiation that is snow meteorology file
     readMetStartYear  => c_switch%readMetStartYear,     & !< integer: First year of meteorological forcing to read in from the met file 
-    readMetEndYear    => c_switch%readMetEndYear        & !< integer: Last year of meteorological forcing to read in from the met file 
+    readMetEndYear    => c_switch%readMetEndYear,       & !< integer: Last year of meteorological forcing to read in from the met file
+    IPCP              => c_switch%IPCP                  & !< integer: if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 C.
+                                                          !!          if ipcp=2, a linear partitioning of precipitation betweeen
+                                                          !!          rainfall and snowfall is done between 0 C and 2 C.
+                                                          !!          if ipcp=3, rainfall and snowfall are partitioned according to
+                                                          !!          a polynomial curve between 0 C and 6 C. 
+                                                          !!          if a snow flux file is supplied IPCP is ignored and read-in values are used.
     )
 
     !! It is very important that the files have time as the fastest varying dimension.
@@ -2327,14 +2347,6 @@ contains
     validTimestep=lastIndex-firstIndex+1
     allocate(metTime(validTimeStep))
     metTime=fileTime(firstIndex:lastIndex)
-
-    !  Error check, if metTime is of shape 0 then your met year start is
-    ! not in your met file so throw an error message
-    !if (size(metTime) == 0) then
-    !  print * ,' *** Check readMetStartYear in your joboptions file '
-    !  print * ,'as it appears to be in conflict with your met file'
-    !  call errorHandler('modelStateDrivers:getMet', - 1)
-    !end if
 
     ! Check that the first day is Jan 1, otherwise warn the user
     firstTime =  parseTimeStamp(metTime(1))
@@ -2386,6 +2398,11 @@ contains
     ! Only allocate the metFsf if we actually have that as an input file.
     if (trim(metFilefracFsf) /= '' .and. .not. allocated(metfracFsf)) allocate(metfracFsf(validTimestep))
 
+    ! Only allocate the metFsf if we actually have that as an input file.
+    if (trim(metFileSnow) /= '') then
+       if (.not. allocated(metSnow)) allocate(metSnow(validTimestep))
+    end if 
+
     ! NOTE: Carefully check that your incoming inputs are in the expected units !
 
     ! WARNING. If you use ncdump on a file it will show the opposite order for the
@@ -2398,6 +2415,10 @@ contains
     end if 
     metFdl = ncGet1DVar(metFdlId,trim(metFdlVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
     metPre = ncGet1DVar(metPreId,trim(metPreVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
+    if (allocated(metSnow)) then
+      metSnow = ncGet1DVar(metSnowId,trim(metSnowVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
+      IPCP = 4 ! Set it to overwrite whatever is in the job options file. IPCP = 4 tells it to use the read in values.
+    end if 
     metTa = ncGet1DVar(metTaId,trim(metTaVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
     metQa = ncGet1DVar(metQaId,trim(metQaVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
     metUv = ncGet1DVar(metUvId,trim(metUvVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
@@ -2443,6 +2464,8 @@ contains
     FDLROW => class_rot%FDLROW,      & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
     FDLROT => class_rot%FDLROT,      & !< real, dimension(:,:) : Downwelling longwave sky radiation (tile version of FDLROW) \f$[W m^{-2} ]\f$ 
     PREROW => class_rot%PREROW,      & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
+    RPREROW => class_rot%RPREROW,    & !< real, dimension(:) : Rainfall rate over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
+    SPREROW => class_rot%SPREROW,    & !< real, dimension(:) : Snowfall rate over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
     TAROW => class_rot%TAROW,        & !< real, dimension(:) : Air temperature at reference height [K] 
     QAROW => class_rot%QAROW,        & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$ 
     UVROW => class_rot%UVROW,        & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$ 
@@ -2497,7 +2520,14 @@ contains
       fracFSFROW(I) = -9999. ! Flag used to denote no real value. 
     end if 
     FDLROW(i)   = metFdl(metTimeIndex)
-    PREROW(i)   = metPre(metTimeIndex)
+
+    if (.not. allocated(metSnow)) then ! No snow given so just operate on the total P.
+      PREROW(i)   = metPre(metTimeIndex)
+    else ! We have the snow so find the rain from the total.
+      SPREROW(i) = metSnow(metTimeIndex)
+      RPREROW(i) = max(0., min(metPre(metTimeIndex), metPre(metTimeIndex) - SPREROW(i)))
+    end if 
+
     TAROW(i)    = metTa(metTimeIndex) ! This is converted from the read-in degree C to K in main_driver !
     QAROW(i)    = metQa(metTimeIndex)
     

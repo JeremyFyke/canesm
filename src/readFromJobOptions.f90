@@ -161,6 +161,7 @@ contains
     character(:), pointer :: metFilefracFsf     !< character(350): File name for the diffuse fraction of total shortwave radiation input file
     character(:), pointer :: metFileFdl
     character(:), pointer :: metFilePre
+    character(:), pointer :: metFileSnow   !< character(350): location of the snow meteorology file
     character(:), pointer :: metFileTa
     character(:), pointer :: metFileQa
     character(:), pointer :: metFileUv
@@ -262,6 +263,7 @@ contains
         metFilefracFsf, &
         metFileFdl, &
         metFilePre, &
+        metFileSnow, &
         metFileTa, &
         metFileQa, &
         metFileUv, &
@@ -360,6 +362,7 @@ contains
     metFilefracFsf  => c_switch%metFilefracFsf
     metFileFdl      => c_switch%metFileFdl
     metFilePre      => c_switch%metFilePre
+    metFileSnow     => c_switch%metFileSnow
     metFileTa       => c_switch%metFileTa
     metFileQa       => c_switch%metFileQa
     metFileUv       => c_switch%metFileUv
