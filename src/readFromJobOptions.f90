@@ -191,6 +191,10 @@ contains
     integer, pointer :: IALG
     integer, pointer :: isnoalb
     character(:), pointer :: alb4BandParamsFile
+    character(:), pointer :: blackCarbonFile
+    logical, pointer :: blackCdepon
+    logical, pointer :: blackCtransientDep
+    integer, pointer :: fixedYearBCDep
 
     ! -------------
     ! Output switches
@@ -289,6 +293,10 @@ contains
         IALG, &
         isnoalb, &
         alb4BandParamsFile, &
+        blackCdepon, &
+        blackCtransientDep, &
+        blackCarbonFile, &
+        fixedYearBCDep, &
         output_directory, &
         xmlFile, &
         doperpftoutput, &
@@ -384,6 +392,10 @@ contains
     IALG            => c_switch%IALG
     isnoalb         => c_switch%isnoalb
     alb4BandParamsFile => c_switch%alb4BandParamsFile
+    blackCarbonFile => c_switch% blackCarbonFile
+    blackCdepon     => c_switch%blackCdepon
+    blackCtransientDep => c_switch%blackCtransientDep
+    fixedYearBCDep => c_switch%fixedYearBCDep
     leap            => c_switch%leap
     jhhstd          => c_switch%jhhstd
     jhhendd         => c_switch%jhhendd

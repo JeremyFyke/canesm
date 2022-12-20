@@ -124,6 +124,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   !     * APR 11/89 - D.VERSEGHY. LAND SURFACE WATER BUDGET CALCULATIONS.
   !
   use classicParams, only : DELT, TFREZ, HCPW, HCPSND, SPHW, SPHICE, RHOW
+  use snowProcesses, only : snowAging
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
 
@@ -305,8 +306,8 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real, intent(in) :: TSNOGS(ILG)  !< Temperature of snow pack in bare areas [K]
   real, intent(in) :: WSNOCS(ILG)  !< Liquid water content of snow pack under vegetation \f$[kg m^{-2}]\f$
   real, intent(in) :: WSNOGS(ILG)  !< Liquid water content of snow pack in bare areas \f$[kg m^{-2}]\f$
-  real, intent(in) :: RHOSCS(ILG)  !< Density of snow under vegetation \f$[kg m^{-3}]\f$
-  real, intent(in) :: RHOSGS(ILG)  !< Density of snow in bare areas \f$[kg m^{-3}]\f$
+  real, intent(inout) :: RHOSCS(ILG)  !< Density of snow under vegetation \f$[kg m^{-3}]\f$
+  real, intent(inout) :: RHOSGS(ILG)  !< Density of snow in bare areas \f$[kg m^{-3}]\f$
   real, intent(in) :: ZPLIMC(ILG)  !< Subarea maximum ponding depth [m]
   real, intent(in) :: ZPLIMG(ILG)  !< Subarea maximum ponding depth [m]
   real, intent(in) :: ZPLMCS(ILG)  !< Subarea maximum ponding depth [m]

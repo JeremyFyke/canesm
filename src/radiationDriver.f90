@@ -129,6 +129,7 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   !
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
+  use snowAlbedoTransmissMod, only : snowAlbedoTransmiss
 
   implicit none
   !
@@ -317,7 +318,7 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   real, intent(in) :: SNO   (ILG)  !< Mass of snow pack \f$[kg m^{-2}] (W_s)\f$
   real, intent(in) :: TSNOW (ILG)  !< Snowpack temperature [K]
   real, intent(in) :: RHOSNO(ILG)  !< Density of snow \f$[kg m^{-3}] (\rho_s)\f$
-  real, intent(in) :: ALBSNO(ILG)  !< Snow albedo [ ]
+  real, intent(inout) :: ALBSNO(ILG)  !< Snow albedo [ ]
   real, intent(in) :: FCLOUD(ILG)  !< Fractional cloud cover [ ]
   real, intent(in) :: TA    (ILG)  !< Air temperature at reference height [K]
   real, intent(in) :: VPD   (ILG)  !< Vapour pressure deficit of air [mb]

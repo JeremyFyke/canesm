@@ -56,7 +56,7 @@ contains
     use ctemDriver,         only : ctem
     use tracerModule,       only : decay14C
     use applyAllometry,     only : allometry
-    use fourBandAlbedo,     only : fourBandDriver
+    use snowProcesses,      only : snowProcessesDriver
     use generalUtils,       only : findPermafrostVars
 
     implicit none
@@ -178,7 +178,7 @@ contains
     FSGGAT => class_gat%FSGGAT,                         & !< real, dimension(:) : 
     FLGGAT => class_gat%FLGGAT,                         & !< real, dimension(:) : 
     GUSTGAT => class_gat%GUSTGAT,                       & !< real, dimension(:) : 
-    DEPBGAT => class_gat%DEPBGAT,                       & !< real, dimension(:) : 
+    DEPBGAT => class_gat%DEPBGAT,                       & !< real, dimension(:) : Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$ 
     GTBS => class_gat%GTBS,                             & !< real, dimension(:) : 
     SFCUBS => class_gat%SFCUBS,                         & !< real, dimension(:) : 
     SFCVBS => class_gat%SFCVBS,                         & !< real, dimension(:) : 
@@ -492,7 +492,7 @@ contains
     FSGROL => class_rot%FSGROL,                         & !< real, dimension(:) : 
     FLGROL => class_rot%FLGROL,                         & !< real, dimension(:) : 
     GUSTROL => class_rot%GUSTROL,                       & !< real, dimension(:) : 
-    DEPBROW => class_rot%DEPBROW,                       & !< real, dimension(:) : 
+    DEPBROW => class_rot%DEPBROW,                       & !< real, dimension(:) : Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$
 
     ! These are allocated the dimension: 'nlat,nmos'
 
@@ -746,7 +746,8 @@ contains
                                                           !!          corresponding parameter calculated by class is overridden by
                                                           !!          a user-supplied input value. 
     isnoalb           => c_switch%isnoalb,              & !< integer: if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
-                                                          !!          if it is set to 1, the new four-band routines are used. 
+                                                          !!          if it is set to 1, the new four-band routines are used.
+    blackCdepon       => c_switch%blackCdepon,          & !< logical: If true, include consideration of black carbon deposition in snow processes (4-band scheme)  
     todfrac           => vgat%todfrac,                  & !< real, dimension(:,:)  :!(ilg,icc) 
     netrad_gat        => vgat%netrad_gat,               & !< real, dimension(:)    :!(ilg) 
     preacc_gat        => vgat%preacc_gat,               & !< real, dimension(:)    :!(ilg) 
@@ -1561,14 +1562,12 @@ contains
                      GGEOROW, GUSTROL, REFROT, BCSNROT, DEPBROW, &
                      DLATROW, maxAnnualActLyrROT)
 
-    ! FLAG New for Jason's Albedo
-    ! Calculate snowfall flux in kg/m2/s
+    ! Calculate snow fall flux in kg/m2/s. This is used by the CanESM snow processes subroutines.
     if (isnoalb == 1) then
       do K = 1,NML
         PCSNGAT(K) = SPCPGAT(K) * RHSIGAT(K)  ! snowfall rate * density of fresh snow
       end do
     end if
-    ! End flag
 
     !    * INITIALIZATION OF DIAGNOSTIC VARIABLES SPLIT OUT OF classGather
     !    * FOR CONSISTENCY WITH GCM APPLICATIONS.
@@ -2056,10 +2055,11 @@ contains
     end if  ! if (ctem_on)
 
     if (isnoalb == 1) then
-      call fourBandDriver(NML, SNOGAT, TSNOGAT, & ! in
-                          ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, & ! in
-                          ALBSGAT, RHOSGAT, & ! in/out
-                          TZSGAT, REFGAT) ! out
+      ! Calls the snow aging scheme from CanESM (from within the snowProcessesDriver)
+      call snowProcessesDriver(NML, SNOGAT, TSNOGAT, DEPBGAT, ROFNGAT, & ! in
+                              ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, blackCdepon, & ! in
+                              ALBSGAT, RHOSGAT, BCSNGAT, & ! in/out
+                              TZSGAT, REFGAT) ! out
     end if
 
     !> classScatter performs the scatter operation, scattering the variables from
