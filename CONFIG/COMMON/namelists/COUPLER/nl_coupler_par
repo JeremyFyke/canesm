@@ -19,8 +19,12 @@
 
 &comm_coupler_par
   ! the follow values are configuration parameters that are required across multiple programs
-  specified_bc_year_offset = 1            ! Value added to the year in the specified boundary conditions (AMIP-only)
-  couple_serial = .false.                 ! If true, the AGCM and ocean are stepped sequentially
+  couple_serial = .false.                           ! If true, the AGCM and ocean are stepped sequentially
+  atm_forcing_from_file = .false.                   ! False for ESM runs (forcing comes from ocean, True for AMIP
+  use_nemo = .true.                                 ! True for ESM runs, False for AMIP
+  specified_bc_file = 'coupler_specified_bc_file'   !
+  specified_bc_year_offset = 1                      ! (AMIP-only) Value added to the year in the specified boundary conditions (AMIP-only)
+  specified_bc_type = 3                             ! (AMIP-only) Define the TYPE of data that is fed to the AGCM for its bcs (1 = monthly climatology, 2 = daily climatology, 3 = multi-year monthly data, 4 = multi-year daily data
 /
 
 ! Regridding options for coupler to ocean fluxes. Valid options include:
@@ -48,7 +52,4 @@
   nlon_i = 360              ! number of points in the zonal direction for the ice
   nlat_i = 292              ! number of points in meridional direction for the ice
   olap_i = 0                ! number of points that overlap in the zonal direction for the ice
-  nlon_canom = 256          ! number of points in the zonal direction for the OLD ocean (slated for removal)
-  nlat_canom = 192          ! number of points in meridional direction for the OLD ocean (slated for removal)
-  olap_canom = 1            ! number of points that overlap in the zonal direction for the OLD ocean (slated for removal)
 /
