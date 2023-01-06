@@ -24,10 +24,11 @@
     ! Meteorological forcing files. 
     ! For site-level simulations as long as you provide meteorology on the same timestep as the model physics (typically 
     ! 30 minutes) your meteorology will be used as is. If you have no diffuse shortwave radiation file use 'NIL'.
-      metFileFss = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/tswrf_crujra.v2.2.5d_1700_2020.nc',        !< location of the incoming total shortwave radiation meteorology file
+      metFileFss = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/tswrf_crujra.v2.2.5d_1700_2020.nc',        !< location of the incoming total shortwave radiation meteorology file
       metFilefracFsf = '',        !< location of the incoming diffuse fraction of total shortwave radiation meteorology file (if none set empty like '')
       metFileFdl = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/dlwrf_crujra.v2.2.5d_1700_2020.nc',        !< location of the incoming longwave radiation meteorology file
       metFilePre = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/pre_crujra.v2.2.5d_1700_2020.nc',        !< location of the precipitation meteorology file
+      metFileSnow = '',        !< location of the snow meteorology file (if none set empty like '')
       metFileTa = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/tmp_crujra.v2.2.5d_1700_2020.nc'         !< location of the air temperature meteorology file
       metFileQa = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/spfh_crujra.v2.2.5d_1700_2020.nc',         !< location of the specific humidity meteorology file
       metFileUv = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/wind_crujra.v2.2.5d_1700_2020.nc',         !< location of the wind speed meteorology file
@@ -64,7 +65,7 @@
                             !               tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.                         
                             ! useTracer = 2 [Not implemented yet] means the tracer is 14C and will then call a 14C decay scheme. 
                             ! useTracer = 3 [Not implemented yet] means the tracer is 13C and will then call a 13C fractionation scheme. 
-        tracerCO2file = 'inputFiles/tracerCO2.nc'  ! Tracer CO2 file, this file needs to be correctly chosen for the useTracer option. It uses the transientCO2 
+        tracerCO2file = ''  ! Tracer CO2 file, this file needs to be correctly chosen for the useTracer option. It uses the transientCO2 
                             ! and fixedYearCO2 switches to determine how it is read in.
 
     !CO2 switches:
@@ -89,7 +90,7 @@
               ! to false and set fixedYearOBSWETF to -9999. The slope fractions in the init_file will then be used to
               ! dynamically determine wetland extent.
               transientOBSWETF = .false. ,  ! use observed wetland fraction time series, otherwise use fixedYearOBSWETF
-              OBSWETFFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/wetland/global/T63/gcp-ch4_wetlands_1838-2017_t63_final_daily.nc',             ! Location of the netcdf file containing observed wetland fraction
+              OBSWETFFile = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/wetland/global/T63/gcp-ch4_wetlands_1838-2017_t63_final_daily.nc',             ! Location of the netcdf file containing observed wetland fraction
               fixedYearOBSWETF = -9999 ,    ! set the year to use for observed wetland fraction if transientOBSWETF is false.
 
     !Fire switches
@@ -164,15 +165,27 @@
                   ! model with staggered vertical thermodynamic and momentum
                   ! levels, ISLFD must be set to 2, since FLXSURFZ allows inputs
                   ! on staggered levels and DRCOEF does not.)
-    IPCP = 1 ,    ! if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 C. if ipcp=2, a linear partitioning of precipitation between
+    IPCP = 1 ,    ! If a metFileSnow is supplied, this option is *IGNORED*. if ipcp=1, the rainfall-snowfall cutoff is taken 
+                  ! to lie at 0 C. if ipcp=2, a linear partitioning of precipitation between
                   ! rainfall and snowfall is done between 0 C and 2 C. if ipcp=3, rainfall and snowfall are partitioned according to
-                  ! a polynomial curve between 0 C and 6 C.
+                  ! a polynomial curve between 0 C and 6 C. 
     IWF = 0 ,     ! if iwf=0, only overland flow and baseflow are modelled, and the ground surface slope is not modelled. if iwf=n (0<n<4),
                   ! the watflood calculations of overland flow and interflow are performed; interflow is drawn from the top n soil layers.
+    
+    ! Albedo scheme switches:
     isnoalb = 0 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used. 
-                  ! if it is set to 1, the new four-band routines are used. 
+                  ! if it is set to 1, the four-band routines are used. It also then requires the 
+                  ! alb4BandParamsFile to be specified. Optionally, one can run with black carbon deposition 
+                  ! considered by setting blackCdepon to true.
                   ! At present, the four band algorithm is NOT recommended to be used offline.
-    alb4BandParamsFile = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/albedo_lookup/classic4BandAlbedoLookUpFile.nc',  ! Look up table file for the 4-band albedo parameterization (if isnoalb = 0 set empty like '')
+        
+        alb4BandParamsFile = '/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/albedo_lookup/classic4BandAlbedoLookUpFile.nc',  ! Look up table file for the 4-band albedo parameterization (if isnoalb = 0 set empty like '')
+    
+        ! Black carbon deposition
+            blackCdepon = .true. ,  ! If true, include consideration of black carbon deposition in snow processes (4-band scheme)
+            blackCtransientDep = .false. ,  ! Read in time varying black carbon deposition from DEPblackCarbonFileFile or if set to false then use only the year of fixedYearBCDep.
+            blackCarbonFile = '/space/hall5/sitestore/eccc/crd/ccrp/users/lbw001/data/bc_CanESM5/', ! Black carbon deposition flux file. If isnoalb = 0, this can be left empty.
+            fixedYearBCDep = 1850 ,  ! set the year to use for black carbon deposition flux if blackCtransientDep is false.
 
  ! Iteration scheme
     ! ITC, ITCG and ITG are switches to choose the iteration scheme to be used in calculating the canopy or ground surface temperature

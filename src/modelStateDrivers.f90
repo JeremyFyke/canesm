@@ -23,6 +23,8 @@ module modelStateDrivers
   public  :: deallocInput
   private :: closestCell
 
+  ! Note: the inputs that are daily should be defined r8 for the their time vectors to ensure precision is kept.
+
   integer, dimension(:), allocatable :: CO2Time           !< The time (years) from the CO2File
   real, dimension(:), allocatable :: CO2FromFile          !< The array of CO2 values (ppm) from the CO2File
   integer, dimension(:), allocatable :: tracerCO2Time     !< The time (years) from the tracerCO2File
@@ -33,6 +35,8 @@ module modelStateDrivers
   real, dimension(:), allocatable :: POPDFromFile         !< The array of CH4 values (ppm) from the POPDFile
   real(r8), dimension(:), allocatable :: LGHTTime         !< The time from the lightning density file (usually months)
   real, dimension(:), allocatable :: LGHTFromFile         !< The array of lightning density from the LGHTFile
+  real(r8), dimension(:), allocatable :: BCDepTime         !< The time from the lightning density file (usually months)
+  real, dimension(:), allocatable :: BCDepFromFile         !< The array of lightning density from the LGHTFile
   integer, dimension(:), allocatable :: LUCTime           !< The time from the LUC file
   real, dimension(:,:), allocatable :: LUCFromFile        !< The array of LUC from the LUCFile
   integer, dimension(:), allocatable :: FERTime           !< The time from the FER file
@@ -47,6 +51,8 @@ module modelStateDrivers
   real, dimension(:), allocatable :: metfracFsf           !< Incoming diffuse fraction of total shortwave radiation from metFile \f$[ ]\f$
   real, dimension(:), allocatable :: metFdl               !< Incoming longwave radiation from metFile \f$[W m^{-2} ]\f$
   real, dimension(:), allocatable :: metPre               !< Precipitation from metFile \f$[kg m^{-2} s^{-1} ]\f$
+  real, dimension(:), allocatable :: metSnow              !< Precipitation that is snow from metFile \f$[kg m^{-2} s^{-1} ]\f$
+  real, dimension(:), allocatable :: metFracSnow          !< Fraction of total precipitation that is snow from metFile \f$[ ]\f$
   real, dimension(:), allocatable :: metTa                !< Air temperature from metFile (Celsius)
   real, dimension(:), allocatable :: metQa                !< Specific humidity from metFile
   real, dimension(:), allocatable :: metUv                !< Wind speed from metFile
@@ -60,6 +66,8 @@ module modelStateDrivers
   character(80) :: metFdlVarName                  !> Name of variable in file
   integer :: metPreId                             !> netcdf file id for the precipitation meteorology file
   character(80) :: metPreVarName                  !> Name of variable in file
+  integer :: metSnowId                            !> netcdf file id for the snow precipitation meteorology file
+  character(80) :: metSnowVarName                 !> Name of variable in file
   integer :: metTaId                              !> netcdf file id for the air temperature meteorology file
   character(80) :: metTaVarName                   !> Name of variable in file
   integer :: metQaId                              !> netcdf file id for the specific humidity meteorology file
@@ -89,6 +97,8 @@ module modelStateDrivers
   integer :: obswetid                             !> netcdf file id for the observed wetland distribution input file
   character(80) :: obswetVarName                  !> Name of variable in file
   integer :: albid                                !> netcdf file id for the 4 band albedo parameter look up table (only if isnoalb = 1)
+  character(80) :: bcDepVarName                    !> Name of variable in file
+  integer :: bcid                                 !> netcdf file id for the black carbon deposition flux file (only used if isnoabl = 1 & blackCdepon = true)
 
   real :: metInputTimeStep                        !> The timestep of the read in meteorology (hours)
   integer :: totlon,totlat                        !> Number of lons/lats in the init file.
@@ -130,7 +140,8 @@ contains
     metFileFss              => c_switch%metFileFss,           & !< character(350): 
     metFilefracFsf          => c_switch%metFilefracFsf,       & !< character(350): File name for the diffuse fraction of total shortwave radiation input file
     metFileFdl              => c_switch%metFileFdl,           & !< character(350): 
-    metFilePre              => c_switch%metFilePre,           & !< character(350): 
+    metFilePre              => c_switch%metFilePre,           & !< character(350):
+    metFileSnow             => c_switch%metFileSnow,          & !< character(350): File name for the snow flux file
     metFileTa               => c_switch%metFileTa,            & !< character(350): 
     metFileQa               => c_switch%metFileQa,            & !< character(350): 
     metFileUv               => c_switch%metFileUv,            & !< character(350): 
@@ -159,7 +170,9 @@ contains
     fixedYearDEP            => c_switch%fixedYearDEP,         & !< integer: 
     fixedYearOBSWETF        => c_switch%fixedYearOBSWETF,     & !< integer: 
     isnoalb                 => c_switch%isnoalb,              & !< integer: 
-    alb4BandParamsFile      => c_switch%alb4BandParamsFile    & !< character(350):
+    alb4BandParamsFile      => c_switch%alb4BandParamsFile,   & !< character(350):
+    blackCarbonFile         => c_switch%blackCarbonFile,      & !< character(350):
+    blackCdepon             => c_switch%blackCdepon          & !< integer
     )
 
     ! ------------
@@ -455,9 +468,14 @@ contains
     call ncEndDef(rsid)
     
     !> If using the four band albedo parameterization, open the file containing the look up table for the 
-    !! parameters.
+    !! parameters and possibly the black carbon deposition file.
     if (isnoalb == 1) then 
       albid = ncOpen(alb4BandParamsFile,nf90_nowrite)
+      if (blackCdepon) then
+        bcid = ncOpen(blackCarbonFile,nf90_nowrite)
+        call checkTimeUnits(bcid,blackCarbonFile)  ! Check that the file has the expected time units      
+        bcDepVarName = ncGetVarName(bcid)
+      end if 
     end if 
 
     if (ctem_on) then
@@ -530,6 +548,14 @@ contains
     metPreId    = ncOpen(metFilePre,nf90_nowrite)
     call checkTimeUnits(metPreId,metFilePre)  ! Check that the file has the expected time units      
     metPreVarName = ncGetVarName(metPreId)
+
+    !> Check if we have a fraction of precip that is snow file, if so do as the rest of the met vars
+    if (trim(metFileSnow) /= '') then
+      metSnowId    = ncOpen(metFileSnow,nf90_nowrite)
+      call checkTimeUnits(metSnowId,metFileSnow)  ! Check that the file has the expected time units      
+      metSnowVarName = ncGetVarName(metSnowId)
+    end if 
+
     metTaId     = ncOpen(metFileTa,nf90_nowrite)
     call checkTimeUnits(metTaId,metFileTa)  ! Check that the file has the expected time units      
     metTaVarName = ncGetVarName(metTaId)
@@ -1418,6 +1444,8 @@ contains
     depositionon    => c_switch%depositionon,           & !< logical: 
     fixedYearDEP    => c_switch%fixedYearDEP,           & !< integer: 
     transientDEP    => c_switch%transientDEP,           & !< logical: 
+    blackCtransientDep => c_switch%blackCtransientDep,  & ! logical: If true, allow time-varying black carbon deposition flux in snow processes (4-band scheme)
+    fixedYearBCDep  => c_switch%fixedYearBCDep,         & ! integer: set the year to use for black carbon deposition flux if blackCtransientDep is false.
     leap            => c_switch%leap,                   & !< logical: 
     useTracer       => c_switch%useTracer,              & !< integer: useTracer = 0, the tracer code is not used.
                                                           !!          useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
@@ -1450,10 +1478,6 @@ contains
       fileTime = ncGetTime(CO2id, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in the year
-      !end do
       fileTime=aint(fileTime/10000)
 
       if (transientCO2) then
@@ -1518,11 +1542,7 @@ contains
       end if
       
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  tracerCO2Time(i) = int(dateTime(1)) ! Rewrite putting in the year
-      !end do
-      tracerCO2Time = int(fileTime)/10000
+      tracerCO2Time = aint(fileTime)/10000
 
       if (transientCO2) then
         ! We read in the whole CO2 times series and store it.
@@ -1553,10 +1573,6 @@ contains
       fileTime = ncGetTime(ch4id, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in the year
-      !end do
       fileTime=aint(fileTime/10000)
 
       if (transientCH4) then
@@ -1603,10 +1619,6 @@ contains
       fileTime = ncGetTime(popid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in the year
-      !end do
       fileTime=aint(fileTime/10000)
 
       if (.not. projectedGrid) then
@@ -1661,10 +1673,6 @@ contains
 
       ! The lightning file is daily (expected format is "day as %Y%m%d.%f")
       ! We want to retain all except the partial day.
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime64(i) = dateTime(1) * 10000. + dateTime(2) * 100. + dateTime(3)
-      !end do
       fileTime=aint(fileTime)
 
       if (.not. projectedGrid) then
@@ -1687,8 +1695,13 @@ contains
 
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The LGHT file does not contain first requested day')
-        arrindex2 = fndloc(fileTime,endTime,1)
-        if (arrindex2 == 0) stop ('getInput says: The LGHT file does not contain last requested day')
+        if (metLoop == 1) then
+          arrindex2 = fndloc(fileTime,endTime,1)
+          if (arrindex2 == 0) stop ('getInput says: The LGHT file does not contain last requested day')
+        else
+          arrindex2 = lengthOfFile
+        end if
+        
         ntimes = arrindex2 - arrindex + 1
 
         ! Read in and keep only the required elements.
@@ -1734,10 +1747,6 @@ contains
       fileTime = ncGetTime(lucid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in only the year
-      !end do
       fileTime=aint(fileTime/10000)
 
       if (.not. projectedGrid) then
@@ -1799,10 +1808,6 @@ contains
 
       ! The obswetf file is daily (expected format is "day as %Y%m%d.%f")
       ! We want to retain all except any partial day info.
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) * 10000. + dateTime(2) * 100. + dateTime(3)
-      !end do
       fileTime=aint(fileTime)
 
       if (.not. projectedGrid) then
@@ -1823,8 +1828,13 @@ contains
 
         arrindex = fndloc(fileTime,startTime,1)
         if (arrindex == 0) stop ('getInput says: The OBSWETF file does not contain first requested day')
-        arrindex2 = fndloc(fileTime,endTime,1)
-        if (arrindex2 == 0) stop ('getInput says: The OBSWETF file does not contain last requested day')
+        
+        if (metLoop == 1) then
+          arrindex2 = fndloc(fileTime,endTime,1)
+          if (arrindex2 == 0) stop ('getInput says: The OBSWETF file does not contain last requested day')
+        else
+          arrindex2 = lengthOfFile
+        end if
         ntimes = arrindex2 - arrindex + 1
 
         ! Read in and keep only the required elements.
@@ -1870,10 +1880,6 @@ contains
       fileTime = ncGetTime(ferid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1,lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in the year
-      !end do
       fileTime = aint(fileTime/10000)
    
       if (.not. projectedGrid) then
@@ -1929,10 +1935,6 @@ contains
       fileTime = ncGetTime(depid, 'time', start = 1, count = lengthOfFile)
 
       ! Parse these into just years (expected format is "day as %Y%m%d.%f")
-      !do i = 1, lengthOfFile
-      !  dateTime = parseTimeStamp(fileTime(i))
-      !  fileTime(i) = dateTime(1) ! Rewrite putting in the year
-      !end do
       fileTime = aint(fileTime/10000)
 
       if (.not. projectedGrid) then
@@ -2033,6 +2035,81 @@ contains
 
       deallocate(tmpalb)
 
+    case ('BlackCarbon')
+
+      ! Black carbon is a daily input.
+      lengthOfFile = ncGetDimLen(bcid, 'time')
+      allocate(fileTime(lengthOfFile))
+      
+      fileTime = ncGetTime(bcid, 'time', start = 1, count = lengthOfFile)
+      
+      ! The BC deposition file is daily (expected format is "day as %Y%m%d.%f")
+      ! We want to retain all except the partial day.
+      fileTime=aint(fileTime)
+      
+      if (.not. projectedGrid) then
+        lonloc = closestCell(bcid,'lon',longitude)
+        latloc = closestCell(bcid,'lat',latitude)
+      else
+        ! For projected grids, we use the index of the cells, not their coordinates.
+        lonloc = projLonInd
+        latloc = projLatInd
+      end if
+
+      ! Units expected are "kg/m2/s"
+
+      if (blackCtransientDep) then  ! Get a multiyear timeseries of BC dep.    
+      
+        ! Find the beginning and end day in the file.
+        ! Assume we are grabbing from first day of start year to last day of last year.
+        ! If metLoop > 1 then just grab the whole file.
+
+        startTime = real(readMetStartYear,kind=r8) * 10000. + 1. * 100. + 1.
+        arrindex = fndloc(fileTime,startTime,1)
+        if (arrindex == 0) stop ('getInput says: The BC dep file does not contain first requested day')
+        
+        if (metLoop == 1) then
+          endTime = real(readMetEndYear,kind=r8) * 10000. + 12. * 100. + 31.
+          arrindex2 = fndloc(fileTime,endTime,1)
+          if (arrindex2 == 0) stop ('getInput says: The BC dep file does not contain last requested day')
+        else 
+          arrindex2 = lengthOfFile
+        end if
+        ntimes = arrindex2 - arrindex + 1
+
+        ! Read in and keep only the required elements.
+
+        allocate(BCDepFromFile(ntimes))
+        BCDepFromFile = ncGet1DVar(bcid,trim(bcDepVarName),start = [lonloc,latloc,arrindex], count = [1,1,ntimes])
+
+        allocate(BCDepTime(ntimes))
+        BCDepTime = fileTime(arrindex:arrindex2)
+
+      else ! Just get a single year of values
+
+        ! Find the requested day and year in the file.
+        ! Assume we are grabbing from day 1
+        startTime = real(fixedYearBCDep,kind=r8) * 10000. + 1. * 100. + 1.
+
+        arrindex = fndloc(fileTime,startTime,1)
+        if (arrindex == 0) stop ('getInput says: The BC dep. file does not contain requested year')
+
+        ! We read in only the suggested year of daily inputs
+
+        ! If we are using leap years, check if that year is a leap year
+        call findLeapYears(fixedYearBCDep, dummyVar, lastDOY)
+
+        allocate(BCDepFromFile(lastDOY))
+        BCDepFromFile = ncGet1DVar(bcid,trim(bcDepVarName),start = [lonloc,latloc,arrindex], count = [1,1,lastDOY])
+
+        ! Lastly, remake the BCDepTime to be only counting for one year for simplicity
+        allocate(BCDepTime(lastDOY))
+        do d = 1,lastDOY
+          BCDepTime(d) = d
+        end do
+
+      end if
+
     case default
       stop ('Specify an input kind for getInput')
 
@@ -2054,6 +2131,7 @@ contains
   subroutine updateInput (inputRequested, yearNeeded, imonth, iday, dom)
 
     use ctemStateVars, only : vrot, c_switch, vgat, tracer
+    use classStateVars, only : class_rot
     use classicParams, only : nmos, testnmos
     use generalUtils,  only : abandonCell
     use tracerModule, only : convertTracerUnits
@@ -2066,7 +2144,7 @@ contains
     integer, intent(in), optional :: iday
     integer, intent(in), optional :: dom            ! day of month
     integer :: arrindex, lengthTime, i, m
-    real(r8) :: LGHTTimeNow, OBSWTimeNow
+    real(r8) :: LGHTTimeNow, OBSWTimeNow, BCdepTimeNow
     character(4) :: seqstring
 
     associate( &
@@ -2085,8 +2163,10 @@ contains
     transientDEP    => c_switch%transientDEP,           & !< logical: 
     depositionon    => c_switch%depositionon,           & !< logical: 
     Ncycle_on       => c_switch%Ncycle_on,              & !< logical: 
+    blackCtransientDep => c_switch%blackCtransientDep,  & ! logical: If true, allow time-varying black carbon deposition flux in snow processes (4-band scheme)
     lightng         => vgat%lightng,                    & !< real, dimension(:) : total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
                                                           !!                      to ground lightning is some fixed fraction of total lightning. 
+    DEPBROW         => class_rot%DEPBROW,               & !< real, dimension(:) : Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$
     wetfrac_presgat => vgat%wetfrac_pres                & !< real, dimension(:) : 
     )
 
@@ -2234,6 +2314,31 @@ contains
         end do
       end if
 
+    case ('BlackCarbon')
+
+      ! This file is daily so we need to find the day we are looking for.
+      ! imonth is starting at 0 so add 1 always.
+
+      if (blackCtransientDep) then
+        BCdepTimeNow = real(yearNeeded,kind=r8) * 10000. + real(imonth + 1) * 100. + real(dom)
+      else ! we only need the day
+        BCdepTimeNow = iday
+      end if
+
+      ! Find the requested year in the file.
+      arrindex = fndloc(BCDepTime,BCdepTimeNow,1)
+      if (arrindex == 0) then
+        write (seqstring,'(I0)') BCdepTimeNow
+        call abandonCell('updateInput says: The BC dep file does not contain requested time: '//seqstring)
+      else
+        DEPBROW(1) = BCDepFromFile(arrindex)
+        ! Since BC dep is the same for all tiles, and nlat is always 1 offline, then we
+        ! can just pass the same values across all ilg.
+        do m = 1,size(DEPBROW)
+          DEPBROW(m) = DEPBROW(1)
+        end do
+      end if
+
     case default
       stop ('specify an input kind for updateInput')
     end select
@@ -2283,8 +2388,15 @@ contains
     projectedGrid     => c_switch%projectedGrid,        & !< logical: True if you have a projected lon lat grid, false if not. Projected grids can only have
                                                           !!          regions referenced by the indexes, not coordinates, when running a sub-region
     metFilefracFsf    => c_switch%metFilefracFsf,       & !< character(350): File name for the diffuse fraction of total shortwave radiation input file 
+    metFileSnow       => c_switch%metFileSnow,          & !< character(350): location of the preciptiation that is snow meteorology file
     readMetStartYear  => c_switch%readMetStartYear,     & !< integer: First year of meteorological forcing to read in from the met file 
-    readMetEndYear    => c_switch%readMetEndYear        & !< integer: Last year of meteorological forcing to read in from the met file 
+    readMetEndYear    => c_switch%readMetEndYear,       & !< integer: Last year of meteorological forcing to read in from the met file
+    IPCP              => c_switch%IPCP                  & !< integer: if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 C.
+                                                          !!          if ipcp=2, a linear partitioning of precipitation betweeen
+                                                          !!          rainfall and snowfall is done between 0 C and 2 C.
+                                                          !!          if ipcp=3, rainfall and snowfall are partitioned according to
+                                                          !!          a polynomial curve between 0 C and 6 C. 
+                                                          !!          if a snow flux file is supplied IPCP is ignored and read-in values are used.
     )
 
     !! It is very important that the files have time as the fastest varying dimension.
@@ -2327,14 +2439,6 @@ contains
     validTimestep=lastIndex-firstIndex+1
     allocate(metTime(validTimeStep))
     metTime=fileTime(firstIndex:lastIndex)
-
-    !  Error check, if metTime is of shape 0 then your met year start is
-    ! not in your met file so throw an error message
-    !if (size(metTime) == 0) then
-    !  print * ,' *** Check readMetStartYear in your joboptions file '
-    !  print * ,'as it appears to be in conflict with your met file'
-    !  call errorHandler('modelStateDrivers:getMet', - 1)
-    !end if
 
     ! Check that the first day is Jan 1, otherwise warn the user
     firstTime =  parseTimeStamp(metTime(1))
@@ -2386,6 +2490,11 @@ contains
     ! Only allocate the metFsf if we actually have that as an input file.
     if (trim(metFilefracFsf) /= '' .and. .not. allocated(metfracFsf)) allocate(metfracFsf(validTimestep))
 
+    ! Only allocate the metFsf if we actually have that as an input file.
+    if (trim(metFileSnow) /= '') then
+       if (.not. allocated(metSnow)) allocate(metSnow(validTimestep))
+    end if 
+
     ! NOTE: Carefully check that your incoming inputs are in the expected units !
 
     ! WARNING. If you use ncdump on a file it will show the opposite order for the
@@ -2398,6 +2507,10 @@ contains
     end if 
     metFdl = ncGet1DVar(metFdlId,trim(metFdlVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
     metPre = ncGet1DVar(metPreId,trim(metPreVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
+    if (allocated(metSnow)) then
+      metSnow = ncGet1DVar(metSnowId,trim(metSnowVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
+      IPCP = 4 ! Set it to overwrite whatever is in the job options file. IPCP = 4 tells it to use the read in values.
+    end if 
     metTa = ncGet1DVar(metTaId,trim(metTaVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
     metQa = ncGet1DVar(metQaId,trim(metQaVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
     metUv = ncGet1DVar(metUvId,trim(metUvVarName),start = [lonloc,latloc,firstIndex], count = [1,1,validTimestep])
@@ -2443,6 +2556,8 @@ contains
     FDLROW => class_rot%FDLROW,      & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
     FDLROT => class_rot%FDLROT,      & !< real, dimension(:,:) : Downwelling longwave sky radiation (tile version of FDLROW) \f$[W m^{-2} ]\f$ 
     PREROW => class_rot%PREROW,      & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
+    RPREROW => class_rot%RPREROW,    & !< real, dimension(:) : Rainfall rate over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
+    SPREROW => class_rot%SPREROW,    & !< real, dimension(:) : Snowfall rate over modelled area \f$[kg m^{-2} s^{-1} ]\f$ 
     TAROW => class_rot%TAROW,        & !< real, dimension(:) : Air temperature at reference height [K] 
     QAROW => class_rot%QAROW,        & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$ 
     UVROW => class_rot%UVROW,        & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$ 
@@ -2452,7 +2567,9 @@ contains
     ULROW => class_rot%ULROW,        & !< real, dimension(:) : Zonal component of wind velocity \f$[m s^{-1} ]\f$
     VLROW => class_rot%VLROW,        & !< real, dimension(:) : Meridional component of wind velocity \f$[m s^{-1} ]\f$
     VMODROW => class_rot%VMODROW,    & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$
-    FSSBROL => class_rot%FSSBROL     & !< real, dimension(:,:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
+    FSSBROL => class_rot%FSSBROL,     & !< real, dimension(:,:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
+    FSDBROL => class_rot%FSDBROL,     & !< real, dimension(:,:,:) : Direct solar radiation in each modelled wavelength band  [W m-2]
+    FSFBROL => class_rot%FSFBROL     & !< real, dimension(:,:,:) : Diffuse solar radiation in each modelled wavelength band  [W m-2]
     )
 
     metDone = .false.
@@ -2497,7 +2614,14 @@ contains
       fracFSFROW(I) = -9999. ! Flag used to denote no real value. 
     end if 
     FDLROW(i)   = metFdl(metTimeIndex)
-    PREROW(i)   = metPre(metTimeIndex)
+
+    if (.not. allocated(metSnow)) then ! No snow given so just operate on the total P.
+      PREROW(i)   = metPre(metTimeIndex)
+    else ! We have the snow so find the rain from the total.
+      SPREROW(i) = metSnow(metTimeIndex)
+      RPREROW(i) = max(0., min(metPre(metTimeIndex), metPre(metTimeIndex) - SPREROW(i)))
+    end if 
+
     TAROW(i)    = metTa(metTimeIndex) ! This is converted from the read-in degree C to K in main_driver !
     QAROW(i)    = metQa(metTimeIndex)
     
@@ -2551,6 +2675,19 @@ contains
     FSSBROL(I,:,1) = FSVHROW(I,:)
     FSSBROL(I,:,2) = FSIHROW(I,:)
 
+   ! if ISNOALB=1, 4-band albedo requires direct and diffuse components for each band. Both are partitioned 50:50 between the
+   ! incoming visible and near-infrared, and the near-infrared is splitted into the 3-band using 0.75, 0.23, and 0.02 provided by
+   ! Jason (based on radiative transfer simulations). Use residual for the last band to avoid possible small surplus due to
+   ! numerical rounding.
+    FSFBROL(I,:,1) = 0.5 * fracFSFROW(I)*FSSROW(I)
+    FSFBROL(I,:,2) = FSFBROL(I,:,1)*0.75
+    FSFBROL(I,:,3) = FSFBROL(I,:,1)*0.23
+    FSFBROL(I,:,4) = FSFBROL(I,:,1)-FSFBROL(I,:,2)-FSFBROL(I,:,3)
+    FSDBROL(I,:,1) = 0.5 * (FSSROW(I)-fracFSFROW(I)*FSSROW(I))
+    FSDBROL(I,:,2) = FSDBROL(I,:,1)*0.75
+    FSDBROL(I,:,3) = FSDBROL(I,:,1)*0.23
+    FSDBROL(I,:,4) = FSDBROL(I,:,1)-FSDBROL(I,:,2)-FSDBROL(I,:,3)
+
     !if (allocated(metfracFsf)) then
       ! If we have the diffuse radiation read in from an external file, we could assign it to the 
       ! FSFBROL variable but I have not done that here as it is only used in the 4-band albedo and
@@ -2584,7 +2721,6 @@ contains
 
     ! Get the time units that are in the file
     fileUnits = ncGetAtt(ncid,'time','units')
-    
     ! Check that against what we are expecting
     if (trim(fileUnits) /= trim(expected) .and. trim(fileUnits) /= trim(altexpected)) then
       print*,'Time units in your file',trim(fileName),' are "',trim(fileUnits),'"'
@@ -2651,6 +2787,8 @@ contains
     if (allocated(DEPFromFile))   deallocate(DEPFromFile)
     if (allocated(OBSWETFTime)) deallocate(OBSWETFTime)
     if (allocated(OBSWETFFromFile)) deallocate(OBSWETFFromFile)
+    if (allocated(BCDepTime)) deallocate(BCDepTime)
+    if (allocated(BCDepFromFile)) deallocate(BCDepFromFile)
 
     deallocate(metTime,metFss,metFdl,metPre,metPres,metQa,metTa,metUv)
 
