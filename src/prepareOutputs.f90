@@ -546,10 +546,12 @@ contains
         an_grd = 0.
         rml_grd = 0.
         totvegarea = sum(fcanctot)
-        do j = 1,icc
-          an_grd  = an_grd + anveggrd(j)  * fcanctot(j) / totvegarea
-          rml_grd = rml_grd + rmlveggrd(j) * fcanctot(j) / totvegarea
-        end do
+        if (totvegarea > 0.) then
+          do j = 1,icc
+            an_grd  = an_grd + anveggrd(j)  * fcanctot(j) / totvegarea
+            rml_grd = rml_grd + rmlveggrd(j) * fcanctot(j) / totvegarea          
+          end do
+        end if   
         call writeOutput1D(lonLocalIndex,latLocalIndex,'gpp_hh_g',timeStamp,'gpp', [an_grd])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'rml_hh_g',timeStamp,'rmLeaf', [rml_grd])
       end if ! ctem_on

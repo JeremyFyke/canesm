@@ -425,6 +425,13 @@ subroutine phenology (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
           else if (lfstatus(i,j) == 4) then ! no leaves
 
+            ! If a new PFT is ever started with lfstatus of 4, this makes sure 
+            ! these are correctly set.
+            flhrloss(i,j) = 0.0  ! reset to 0.
+            flhrloss_ns(i,j) = 0.0
+            flhrloss_s(i,j)  = 0.0
+            if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+
             if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(1) + TFREZ)) then
               ! Ok to switch to "max. growth" mode
               lfstatus(i,j) = 1  
@@ -541,6 +548,14 @@ subroutine phenology (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
           else if (lfstatus(i,j) == 4) then ! no leaves
 
+            ! If a new PFT is ever started with lfstatus of 4, this makes sure 
+            ! these are correctly set.
+            flhrloss(i,j) = 0.0  ! reset to 0.
+            flhrloss_ns(i,j) = 0.0
+            flhrloss_s(i,j)  = 0.0
+            if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+
+
             if (pandays(i,j) >= dayschk(n) .and. roottemp(i,j) > (roothrsh + TFREZ) .or. &
                 (daylngth(i) > 11.0 .and. roottemp(i,j) > (11.15 + TFREZ))) then
               ! Ok to switch to "max. growth" mode
@@ -620,6 +635,13 @@ subroutine phenology (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
           else if (lfstatus(i,j) == 4) then ! no leaves
 
+            ! If a new PFT is ever started with lfstatus of 4, this makes sure 
+            ! these are correctly set.
+            flhrloss(i,j) = 0.0  ! reset to 0.
+            flhrloss_ns(i,j) = 0.0
+            flhrloss_s(i,j)  = 0.0
+            if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+
             if (pandays(i,j) >= dayschk(n) .and. roottemp(i,j) > (roothrsh + TFREZ) .or. &
                 (daylngth(i) > 11.0 .and. roottemp(i,j) > (11.15 + TFREZ))) then
               ! Ok to switch to "max. growth" mode
@@ -683,6 +705,13 @@ subroutine phenology (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
           else if (lfstatus(i,j) == 4) then ! no leaves
 
+            ! If a new PFT is ever started with lfstatus of 4, this makes sure 
+            ! these are correctly set.
+            flhrloss(i,j) = 0.0  ! reset to 0.
+            flhrloss_ns(i,j) = 0.0
+            flhrloss_s(i,j)  = 0.0
+            if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
+
             if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(2) + TFREZ)) then
               ! Ok to switch to "max. growth" mode
               lfstatus(i,j) = 1  
@@ -744,6 +773,13 @@ subroutine phenology (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if 
 
           else if (lfstatus(i,j) == 4) then ! no leaves
+
+            ! If a new PFT is ever started with lfstatus of 4, this makes sure 
+            ! these are correctly set.
+            flhrloss(i,j) = 0.0  ! reset to 0.
+            flhrloss_ns(i,j) = 0.0
+            flhrloss_s(i,j)  = 0.0
+            if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
 
             if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(2) + TFREZ)) then
               ! Ok to switch to "max. growth" mode
@@ -970,6 +1006,13 @@ subroutine phenology (il1, il2, ilg, leapnow, tbar, thice, & ! In
             end if
 
           else if (lfstatus(i,j) == 4) then ! no leaves
+
+            ! If a new PFT is ever started with lfstatus of 4, this makes sure 
+            ! these are correctly set.
+            flhrloss(i,j) = 0.0  ! reset to 0.
+            flhrloss_ns(i,j) = 0.0
+            flhrloss_s(i,j)  = 0.0
+            if (useTracer > 0) tracerFlHrLoss(i,j) = 0.
 
             if (pandays(i,j) >= dayschk(n) .and. ta(i) > (coldthrs(1) + TFREZ)) then
               ! Ok to switch to "max. growth" mode
