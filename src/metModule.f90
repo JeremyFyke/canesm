@@ -749,7 +749,7 @@ contains
     if (allocated(metfracFsf)) metfracFsf = tmpfracFsf(shortSteps:vcountPlus - shortSteps)
     if (allocated(metFracSnow)) metFracSnow = tmpFracSnow(shortSteps:vcountPlus - shortSteps)
 
-    deallocate(tmpFss,tmpFdl,tmpPre,tmpTa,tmpQa,tmpUv,tmpPres,tmpFracSnow)
+    deallocate(tmpFss,tmpFdl,tmpPre,tmpTa,tmpQa,tmpUv,tmpPres)
     
     if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
     if (allocated(tmpFracSnow)) deallocate(tmpFracSnow)
