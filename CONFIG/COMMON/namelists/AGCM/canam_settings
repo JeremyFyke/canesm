@@ -232,6 +232,11 @@
       transient_aerosol_emissions = .true.     ! Use transient aerosol emissions (.true.)
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
       emists = .true.                          ! Emissions???
+
+      ! Affects vertical diffusion
+      scheme_min_background_vrtdf = "equal"    ! Sets whether the minimal background diffusivties of momentum, heat, moisture, and tracers
+                                               ! are "equal" or can be "variable". When "equal" is chosen all minimal diffusivity values 
+                                               ! are set to ap_rkmn (value for momentum). 
 /
 
 ! Set configurations used to debug CanAM
@@ -251,28 +256,51 @@
 
 ! Adjustable parameters in the parameterizations.  Needs to start with a "ap_"
 &adjustable_parm
+      ! Convection, precipitation, cloud paramters
       ap_uicefac = 4200.0       ! Ice fall speed in cond11.f
       ap_facaut = 0.1203704     ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
       ap_facacc = 15.0          ! Accretion rate factor for ipam .eq.0 in cond11.f
-      ap_cdnc_fac = 100.0       ! Factor for cloud droplet number concentration in cond11.f
+      ap_cdnc_fac = 60          ! Sacling factor for cloud droplet number concentration in cond11.f
       ap_cdnc_exp = 0.2         ! Exponent for cloud droplet number concentration in cond11.f
-      ap_cdnc_scale = 0.6       ! Scaling for cloud droplet number concentration in cond11.f
-      ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f
       ap_scale_scmbf = 0.03     ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
       ap_weight = 0.75          ! downdraft evaporation efficiency in cldprpc.f
-      ap_fmax = 0.0002          ! maximum updraft fractional entrainment rate in cldprpc.f
+      ap_fmax = 0.0002          ! maximum updraft fractional entrainment rate in cldprpc.f      
       ap_alf = 5.0E8            ! Prognostic closure limiting value of convective mass flux in closur10.f
       ap_taus1 = 21600.0        ! dissipation timescale in closur10.f
       ap_c0fac = 0.02           ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
-      ap_rkxmin = 0.1           ! background vertical diffusivity of tracers in vrtdf22.f
-      ap_rkmn = 0.1             ! background vertical diffusivity of momentum in vrtdf22.f
-      ap_rkhmin = 0.1           ! background vertical diffusivity of temperature in vrtdf22.f
-      ap_rkqmin = 0.1           ! background vertical diffusivity of moisture in vrtdf22.f
-      ap_xlmin = 10.0           ! finite stability cutoff in vrtdf22.f
-      ap_almc_min = 600.0       ! Asymptotic cloudy mixing length in vrtdf22.f
       ap_csigma = 0.2           ! Large-scale variance in statistical cloud scheme in statcld5.f
       ap_scale_cvsg = 3.0E-3    ! Convective variance in statistical cloud scheme in statcld5.f
-      ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
+      ap_gamma = 5              ! (scprp8, trnasc10)
+      ap_amu = 4.5              ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
+      ap_aphi = 4.E-04          ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
+
+      ! Gravity Wave
+      ap_gwd_fcrit = 0.22  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
+      ap_gwd_gphil = 1.0   ! topographic sharpness parameter (gwdfl17) \f$[]\f$
+      ap_gwd_cdblk2d = 1.0 ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
+      ap_gwd_cdblk3d = 0.5 ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
+
+      ! Land module 
+      ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f 
+      ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f     
+      ! Vertical diffusion
+      ap_vrtdf_rkxmin = 0.1           ! background vertical diffusivity of tracers in vrtdf22.f
+      ap_vrtdf_rkmn = 0.1             ! background vertical diffusivity of momentum in vrtdf22.f
+      ap_vrtdf_rkhmin = 0.1           ! background vertical diffusivity of temperature in vrtdf22.f
+      ap_vrtdf_rkqmin = 0.1           ! background vertical diffusivity of moisture in vrtdf22.f
+      ap_vrtdf_xlmin = 10.0           ! finite stability cutoff in vrtdf22.f
+      ap_vrtdf_almc_min_land = 600.0  ! Asymptotic cloudy mixing length over land in vrtdf22.f
+      ap_vrtdf_almc_min_ocean = 600.0 ! Asymptotic cloudy mixing length over ocean in vrtdf22.f
+      ap_vrtdf_riinf = 0.25           ! Asymptotic flux Richardson number for stability cut-off (vrtdf22) \f$[]\f$
+      ap_vrtdf_prandtl_max = 3        ! Maximum Prandtl number (vrtdf22) \f$[]\f$
+
+      ! Sea-ice module
+      ap_seaice_cons = 0.31     ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
+      ap_seaice_coni = 2.25     ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
+
+      ! Aerosolds 
+      ap_aero_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
+
 /
 
 ! Parameters for CTEM
