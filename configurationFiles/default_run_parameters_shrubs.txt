@@ -1,12 +1,12 @@
 &classicPFTbasic
 
-! In this header, the basic numbers of PFTs is listed. Below this initial namelist is the parameters for each PFT.
+! In this header, the basic numbers of PFTs are listed. Below this initial namelist is the parameters for each PFT.
 
-! The three parameters below must not be set when the model is compiler in classicParams.f90 (near line 146)
-! Number of PFTs considered by the physics subroutines. This is just a test and must match the initialization file and classicParams.f90.
+! The three parameters below must set when the model is compiled in classicParams.f90 (look near line 146)
+! Number of PFTs considered by the physics subroutines. This is used as a test and must match the initialization file and classicParams.f90.
 testican = 5 ,
 
-! Number of CTEM level PFTs. This is just a test and must match the initialization file and classicParams.f90.
+! Number of CTEM level PFTs. This is used as a test and must match the initialization file and classicParams.f90.
 testicc = 12 ,
 
 ! Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs associated with a single CLASS PFT. This is just a test and must match classicParams.f90.
