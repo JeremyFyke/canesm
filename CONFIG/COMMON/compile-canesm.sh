@@ -240,12 +240,16 @@ if (( compile_diags == 1 )) ; then
         [[ -e $make_template ]] || ln -s ${WRK_DIR}/config/${make_template}
 
         # compile
-        make COMPILER_TEMPLATE=${make_template} \
-            -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1 &
+        ( make COMPILER_TEMPLATE=${make_template} \
+            -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1                    \
+              && echo '  CanDIAG:Compilation Suceed' || echo '  CanDIAG:Compilation failed' ) & 
+
     else
         echo "Using CanDIAG Reference Library..."
-        make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
-        ln -s ${CANDIAG_REF_PATH}/build/bin bin
+        # clean existing links/dirs and swallow warnings about no arguments
+        ( make clean 2>&1                    \
+              && echo '  CanDIAG:Compilation Suceed' || echo '  CanDIAG:Compilation failed'
+        ln -s ${CANDIAG_REF_PATH}/build/bin bin ) & 
     fi
     cd $WRK_DIR
 fi
@@ -323,6 +327,7 @@ fi
 
 wait
 echo "Compiling ALL - DONE!"
+echo "Check for compilation errors in .compile-canesm-*$$.log !"
 
 #================================================
 # Store Executables (ocean done within build-nemo)
@@ -373,4 +378,3 @@ fi
 if (( compile_diags == 1 )); then
     is_file_or_valid_link ${diag_bin_dir} || echo "Failed to build candiag binaries!"
 fi
-echo "Check for compilation errors in .compile-canesm-*$$.log !"
