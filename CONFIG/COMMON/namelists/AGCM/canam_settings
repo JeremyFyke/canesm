@@ -234,9 +234,9 @@
       emists = .true.                          ! Emissions???
 
       ! Affects vertical diffusion
-      scheme_min_background_vrtdf = "equal"    ! Sets whether the minimal background diffusivties of momentum, heat, moisture, and tracers
-                                               ! are "equal" or can be "variable". When "equal" is chosen all minimal diffusivity values 
-                                               ! are set to ap_rkmn (value for momentum). 
+      scheme_min_background_vrtdf = "variable"  ! Sets whether the minimal background diffusivties of momentum, heat, moisture, and tracers
+                                                ! are "equal" or can be "variable". When "equal" is chosen all minimal diffusivity values 
+                                                ! are set to ap_rkmn (value for momentum). 
 /
 
 ! Set configurations used to debug CanAM
