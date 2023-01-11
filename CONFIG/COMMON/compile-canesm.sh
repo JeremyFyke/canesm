@@ -245,6 +245,8 @@ if (( compile_diags == 1 )) ; then
               && echo '  CanDIAG:Compilation Suceed' || echo '  CanDIAG:Compilation failed' ) & 
 
     else
+        echo "Using CanDIAG Reference Library..."
+        # clean existing links/dirs and swallow warnings about no arguments
         ( make clean 2>&1                    \
               && echo '  CanDIAG:Compilation Suceed' || echo '  CanDIAG:Compilation failed'
         ln -s ${CANDIAG_REF_PATH}/build/bin bin ) & 
