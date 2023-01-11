@@ -346,7 +346,8 @@ echo "Check for compilation errors in .compile-canesm-*$$.log !"
 if (( local_compilation == 1 )); then
     # hard copy executables 
     (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target
-    (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/${coupler_exec} $cpl_target
+    (( compile_cpl == 1 ))   && {cp -f ${CPL_build_dir}/${coupler_exec} $cpl_target ;
+                                 cp -f ${CPL_build_dir}/cancpl_regrid.exe ${EXEC_STORAGE_DIR}/ }
     (( compile_diags == 1 )) && cp -rf ${CanDIAG_build_dir}/bin $diag_bin_dir
 
     # clean up temporary local repo
@@ -354,7 +355,8 @@ if (( local_compilation == 1 )); then
 else
     # use links
     (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/${agcm_exec} $agcm_target ; }
-    (( compile_cpl == 1 ))   && { rm -f $cpl_target   ; ln -s ${CPL_build_dir}/${coupler_exec} $cpl_target ; }
+    (( compile_cpl == 1 ))   && { rm -f $cpl_target   ; ln -s ${CPL_build_dir}/${coupler_exec} $cpl_target ;  
+                                  rm -f ${EXEC_STORAGE_DIR}/cancpl_regrid.exe ; ln -s ${CPL_build_dir}/cancpl_regrid.exe ${EXEC_STORAGE_DIR}/ ; }
     (( compile_diags == 1 )) && { rm -f $diag_bin_dir ; ln -s ${CanDIAG_build_dir}/bin $diag_bin_dir ; }
 fi
 
