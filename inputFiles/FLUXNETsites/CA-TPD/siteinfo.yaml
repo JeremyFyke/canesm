@@ -12,7 +12,7 @@ PFTs: "0.05 NdlEvgTr, 0.95 BdlDCoTr" # use same PFT naming convention as in run_
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
 landscape_state: "undisturbed"
-doi: "	10.18140/FLX/1440112"
+doi: "10.18140/FLX/1440112"
 notes: "
 Temperate pine plantation - Southeastern Canada
 
