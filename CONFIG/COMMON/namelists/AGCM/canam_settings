@@ -206,6 +206,8 @@
       scheme_nogwd="SCINOCCA"                  ! Select non-oro GWD scheme. Other options are HINES and MEDKLA (for Medvedev-Klaassen)
 
       ! Affects mainly radiative transfer
+      scheme_rad="RADDRIV10"                   ! Select the radiative transfer scheme. Other options is "RADDRIV11"
+      rad_flux_nstrm = 0                       ! RT flux approximation type; '0' (Default) Legacy method; '2' for 2-stream approximation; '4' for 4-stream approximation.
       cfc11_effective = .true.                 ! Use "effective" CFC11 in radiative transfer (.true.)
       isnoalb = .true.                         ! Use 4-band snow albedo parameterization (.true.) or default CLASS parameterization (.false.)
       with_solvar = .false.                    ! Account for variability in the incident solar radiation (.true.) or not (.false)
@@ -232,11 +234,13 @@
       transient_aerosol_emissions = .true.     ! Use transient aerosol emissions (.true.)
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
       emists = .true.                          ! Emissions???
-
+      with_2022_emissions = .false.            ! Use 2022 updated non-transient aerosol emission file
+      
       ! Affects vertical diffusion
       scheme_min_background_vrtdf = "variable"  ! Sets whether the minimal background diffusivties of momentum, heat, moisture, and tracers
                                                 ! are "equal" or can be "variable". When "equal" is chosen all minimal diffusivity values 
-                                                ! are set to ap_rkmn (value for momentum). 
+                                                ! are set to ap_rkmn (value for momentum). Default is "variable" as of CanAM-5.2 
+
 /
 
 ! Set configurations used to debug CanAM
@@ -292,11 +296,11 @@
       ap_vrtdf_almc_min_land = 600.0  ! Asymptotic cloudy mixing length over land in vrtdf22.f
       ap_vrtdf_almc_min_ocean = 600.0 ! Asymptotic cloudy mixing length over ocean in vrtdf22.f
       ap_vrtdf_riinf = 0.25           ! Asymptotic flux Richardson number for stability cut-off (vrtdf22) \f$[]\f$
-      ap_vrtdf_prandtl_max = 3        ! Maximum Prandtl number (vrtdf22) \f$[]\f$
+      ap_vrtdf_prandtl_max = 3.0      ! Maximum Prandtl number (vrtdf22) \f$[]\f$
 
       ! Sea-ice module
-      ap_seaice_cons = 0.31     ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
-      ap_seaice_coni = 2.25     ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
+      ap_seaice_cons = 0.3054645  ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
+      ap_seaice_coni = 2.25       ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
 
       ! Aerosolds 
       ap_aero_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
