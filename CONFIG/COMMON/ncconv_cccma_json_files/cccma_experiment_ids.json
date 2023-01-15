@@ -1271,7 +1271,7 @@
             "CHEM",
             "BGC"
         ],
-        "description":"DECK: present-day (year 2000) control with CO2 specified at 1985",
+        "description":"DECK: present-day (year 2000) control with CO2 specified at 1985 which is used for tuning excercises",
         "end_year":"",
         "experiment":"present-day (year 2000) control",
         "experiment_id":"pdControl",
