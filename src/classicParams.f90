@@ -144,7 +144,7 @@ module classicParams
   ! --------------------------------------------------------------
 
   ! Originally read from netcdf initialization now made static
-  integer, parameter :: nlat = 1        !< Number of cells we are running, set in the code. Offline this always 1.
+  integer, parameter :: nlat = 131      !< Number of cells we are running, set in the code. Offline this always 1.
   integer, parameter :: nmos = 1        !< Number of mosaic tiles, set in the code
   integer, parameter :: ilg = nlat * nmos         !< nlat x nmos
   integer, parameter :: ignd = 20        !< Number of soil layers, set in the code
