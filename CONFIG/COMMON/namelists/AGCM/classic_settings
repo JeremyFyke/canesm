@@ -157,12 +157,12 @@
                   ! model with staggered vertical thermodynamic and momentum
                   ! levels, ISLFD must be set to 2, since FLXSURFZ allows inputs
                   ! on staggered levels and DRCOEF does not.)
-    IPCP = 1 ,    ! if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 C. if ipcp=2, a linear partitioning of precipitation between
+    IPCP = 4 ,    ! if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 C. if ipcp=2, a linear partitioning of precipitation between
                   ! rainfall and snowfall is done between 0 C and 2 C. if ipcp=3, rainfall and snowfall are partitioned according to
                   ! a polynomial curve between 0 C and 6 C.
     IWF = 0 ,     ! if iwf=0, only overland flow and baseflow are modelled, and the ground surface slope is not modelled. if iwf=n (0<n<4),
                   ! the watflood calculations of overland flow and interflow are performed; interflow is drawn from the top n soil layers.
-    isnoalb = 0 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used. 
+    isnoalb = 1 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used. 
                   ! if it is set to 1, the new four-band routines are used. 
                   ! At present, the four band algorithm is NOT recommended to be used offline.
     alb4BandParamsFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/albedo_lookup/classic4BandAlbedoLookUpFile.nc',  ! Look up table file for the 4-band albedo parameterization (if isnoalb = 0 set empty like '')
