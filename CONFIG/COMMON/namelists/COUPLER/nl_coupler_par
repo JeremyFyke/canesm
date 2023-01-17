@@ -27,19 +27,6 @@
   specified_bc_type = 3                             ! (AMIP-only) Define the TYPE of data that is fed to the AGCM for its bcs (1 = monthly climatology, 2 = daily climatology, 3 = multi-year monthly data, 4 = multi-year daily data
 /
 
-! Regridding options for coupler to ocean fluxes. Valid options include:
-!   conservative, conserve_2nd, bilinear, patch, nearest_stod, nearest_dtos
-!   Reference:http://www.earthsystemmodeling.org/esmf_releases/last_built/esmpy_doc/html/RegridMethod.html
-&ocean_regrid
-  momentum_flux = "bilinear"     ! Wind stresses
-  water_flux    = "conservative" ! Freshwater fluxes
-  heat_flux     = "conserve_2nd" ! Heat fluxes
-  windspeed     = "bilinear" ! Wind speed modulus
-  ice_melt      = "conserve_2nd" ! Top and bottom ice melt
-  pressure      = "bilinear" ! Surface pressure
-  tracer        = "bilinear" ! Atmospheric tracer concentrations
-/
-
 &comm_coupler_horz_dims
   ! The following variables define the common horizontal grid sizes within the coupler that are used.
   ! These are required across multiple programs.
@@ -52,4 +39,118 @@
   nlon_i = 360              ! number of points in the zonal direction for the ice
   nlat_i = 292              ! number of points in meridional direction for the ice
   olap_i = 0                ! number of points that overlap in the zonal direction for the ice
+/
+
+&variable_lists
+    ! NOTE: order matters for ocn transfers - i.e. the ocean vars must be defined in
+    !   the same order that NEMO expects to send/receive them (will be checked at runtime)
+
+    !~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ! FIELD SPECS
+    !           Coupler Var Name , CCC Name , Var Use, Interpolation Method , Normalization Method, Use Src Mask, Use Dest Mask
+    !
+    ! Regrid reference:http://www.earthsystemmodeling.org/esmf_releases/last_built/esmpy_doc/html/RegridMethod.html
+    !   NOTES: 
+    !       - Var Use describes how this variable is used within CanCPL:
+    !           - 'send_to_cpl'  : component sends during main communication step
+    !           - 'rcv_from_cpl' : component receives during main communication step
+    !           - 'misc'         : general catch all for other variable types
+    !       - The last four columns only apply for variables that are received by components (i.e. use the rcv_from_cpl value)
+    !~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ! ATM 2 CPL (no regridding required)
+    atm_var_list(1)  = "UFSO_atm", "UFSO", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(2)  = "VFSO_atm", "VFSO", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(3)  = "UFSI_atm", "UFSI", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(4)  = "VFSI_atm", "VFSI", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(5)  = "RIVO_atm", "RIVO", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(6)  = "FSGO_atm", "FSGO", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(7)  = "FSGI_atm", "FSGI", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(8)  = "PMSL_atm", "PMSL", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(9)  = "SWMX_atm", "SWMX", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(10) = "CO2_atm",  "XSRF", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(11) = "BEGO_atm", "BEGO", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(12) = "BWGO_atm", "BWGO", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(13) = "RAIN_atm", "RAIN", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(14) = "SNOW_atm", "SNOW", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(15) = "BWGI_atm", "BWGI", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(16) = "BEGI_atm", "BEGI", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(17) = "SLIM_atm", "SLIM", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(18) = "GTICE_atm"," GTI", "send_to_cpl", "", "", .false., .false.
+
+    ! CPL 2 ATM (regrid from ocn grid -> atm grid before sending)
+    atm_var_list(19) = "GT_atm",    "  GT", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(20) = "SIC_atm",   " SIC", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(21) = "SICN_atm",  "SICN", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(22) = "SNO_atm",   " SNO", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(23) = "CO2flx_atm","XSFX", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+
+    ! GENERAL ATM VARS THAT CANCPL NEEDS TO KNOW ABOUT
+    atm_var_list(24) = "FLND_atm", "FLND", "misc", "", "", .false.
+
+    ! OCN 2 CPL (no regridding required)
+    ocn_var_list(1)= "O_SSTSST", "NEMO", "send_to_cpl", "", "", .false., .false.
+    ocn_var_list(2)= "O_TepIce", "NEMO", "send_to_cpl", "", "", .false., .false.
+    ocn_var_list(3)= "OIceFrc",  "NEMO", "send_to_cpl", "", "", .false., .false.
+    ocn_var_list(4)= "OIceTck",  "NEMO", "send_to_cpl", "", "", .false., .false.
+    ocn_var_list(5)= "OSnwTck",  "NEMO", "send_to_cpl", "", "", .false., .false.
+    ocn_var_list(6)= "O_CO2FLX", "NEMO", "send_to_cpl", "", "", .false., .false
+
+    ! CPL 2 OCN (regridding atm grid -> ocn grid before sending)
+    ocn_var_list(7) = "O_OTaux1", "NEMO", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+    ocn_var_list(8) = "O_OTauy1", "NEMO", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+    ocn_var_list(9) = "O_ITaux1", "NEMO", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+    ocn_var_list(10)= "O_ITauy1", "NEMO", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+    ocn_var_list(11)= "O_QsrIce", "NEMO", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(12)= "O_QsrMix", "NEMO", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(13)= "O_QnsIce", "NEMO", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(14)= "O_QnsMix", "NEMO", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(15)= "OTotRain", "NEMO", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
+    ocn_var_list(16)= "OTotSnow", "NEMO", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
+    ocn_var_list(17)= "OTotEvap", "NEMO", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
+    ocn_var_list(18)= "OIceEvap", "NEMO", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
+    ocn_var_list(19)= "O_Wind10", "NEMO", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+    ocn_var_list(20)= "O_dQnsdT", "NEMO", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(21)= "O_Runoff", "NEMO", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
+    ocn_var_list(22)= "O_AtmCO2", "NEMO", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+    ocn_var_list(23)= "O_MSLP",   "NEMO", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+
+    ! GENERAL OCN VARS THAT CANCPL NEEDS TO KNOW ABOUT
+    !   - GTICE_ocn is purely diagnostics with CanCPL (it doesn't get sent anywhere) it it is produced
+    !       from AGCM fields and thus needs to be regridded to the ocn grid
+    ocn_var_list(24)= "GTICE_ocn", "NEMO", "misc", "conserve_2nd", "fracarea", .false., .true.
+
+    !~~~~~~~~~~~~~~~~~~~~~
+    ! Message Information
+    !           Name, CCC_Name, Message type
+    !~~~~~~~~~~~~~~~~~~~~~
+    ! Character messages
+    msg_list(1) = 'MSG',     " MSG", "char_msg"
+    msg_list(2) = 'MSG_ocn', "MSGO", "char_msg"
+    msg_list(3) = 'MSG_atm', "MSGA", "char_msg"
+    msg_list(4) = 'MSG_ice', "MSGI", "char_msg"
+    msg_list(5) = 'MSG_nemo',"MSGN", "char_msg"
+
+    ! Signal messages (integers)
+    msg_list(6)  = 'Sp_Op1',        "SpOp", "signal"
+    msg_list(7)  = 'Sp_Op2',        "SpOp", "signal"
+    msg_list(8)  = 'Sp_Op3',        "SpOp", "signal"
+    msg_list(9)  = 'Sp_Op4',        "SpOp", "signal"
+    msg_list(10) = 'Sp_Op5',        "SpOp", "signal"
+    msg_list(11) = 'Sp_Op6',        "SpOp", "signal"
+    msg_list(12) = 'Sp_Op7',        "SpOp", "signal"
+    msg_list(13) = 'Sp_Op8',        "SpOp", "signal"
+    msg_list(14) = 'Sp_Op9',        "SpOp", "signal"
+    msg_list(15) = 'Sp_Op10',       "SpOp", "signal"
+    msg_list(16) = 'start_cpl2atm', "SpOp", "signal"
+    msg_list(17) = 'stop_cpl2atm',  "SpOp", "signal"
+    msg_list(18) = 'start_atm2cpl', "SpOp", "signal"
+    msg_list(19) = 'stop_atm2cpl',  "SpOp", "signal"
+    msg_list(20) = 'start_cpl2ocn', "SpOp", "signal"
+    msg_list(21) = 'stop_cpl2ocn',  "SpOp", "signal"
+    msg_list(22) = 'start_ocn2cpl', "SpOp", "signal"
+    msg_list(23) = 'stop_ocn2cpl',  "SpOp", "signal"
+    msg_list(24) = 'start_cpl2ice', "SpOp", "signal"
+    msg_list(25) = 'stop_cpl2ice',  "SpOp", "signal"
+    msg_list(26) = 'start_ice2cpl', "SpOp", "signal"
+    msg_list(27) = 'stop_ice2cpl',  "SpOp", "signal"
 /
