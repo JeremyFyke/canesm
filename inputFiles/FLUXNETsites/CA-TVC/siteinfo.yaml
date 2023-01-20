@@ -8,7 +8,7 @@ start: 2013
 end: 2019
 ZRFH:  2
 ZRFM:  4
-PFTs: "60 % Sedge, 5 % BdlEvgSh, 28 % BdlDCoSh" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "0.60 Sedge, 0.05 BdlEvgSh, 0.28 BdlDCoSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
 landscape_state: "undisturbed"
