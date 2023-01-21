@@ -96,7 +96,7 @@ contains
     real :: saic(ilg,ican)        !<
     real :: sfcancmx(ilg,ican)    !< sum of fcancmxs
     real :: pai(ilg,icc)          !<
-    real :: sla(icc)              !<
+    real :: sla(icc)              !< specific leaf area (m2/kg)
     real :: lnrghlth(ilg,icc)     !<
     real :: averough(ilg,ican)    !<
     real :: b(icc)                !<
