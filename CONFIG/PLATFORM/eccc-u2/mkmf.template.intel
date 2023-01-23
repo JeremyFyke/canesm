@@ -63,10 +63,17 @@ ifeq ($(COMPILE_32BIT),0)
 FFLAGS += $(FFLAGS_64BIT)
 endif
 
-# INCLUDE_FLAGS
-#---------------
+# INCLUDE AND LINK FLAGS
+#-----------------------
+ifeq ($(COMPILE_WITH_ESMF),1)
+ifndef CANESM_ESMF_INSTALL_DIR
+$(error CANESM_ESMF_INSTALL_DIR must be set to compile with ESMF!)
+endif
+endif
+
+# INCLUDE FLAGS
 INCLUDE_FLAGS_DEFAULT = -I./
-INCLUDE_FLAGS_ESMF = -I/home/scrd102/canesm_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/canesm_libs/esmf/ESMF_8_1_1/include
+INCLUDE_FLAGS_ESMF = -I${CANESM_ESMF_INSTALL_DIR}/mod -I${CANESM_ESMF_INSTALL_DIR}/include
 INCLUDE_FLAGS = $(INCLUDE_FLAGS_DEFAULT)
 ifeq ($(COMPILE_WITH_ESMF),1)
 INCLUDE_FLAGS += $(INCLUDE_FLAGS_ESMF)
@@ -75,10 +82,9 @@ endif
 # append to FFLAGS
 FFLAGS += $(INCLUDE_FLAGS)
 
-# LDFLAGS
-#--------
+# LINK FLAGS
 LDFLAGS_OPENMP = -qopenmp
-LDFLAGS_ESMF = -L/home/scrd102/canesm_libs/esmf/ESMF_8_1_1/lib -lesmf
+LDFLAGS_ESMF = -L${CANESM_ESMF_INSTALL_DIR}/lib -lesmf
 LDFLAGS_NETCDF = $(shell nf-config --flibs)
 LDFLAGS_DEFAULT = -mkl $(LDFLAGS_OPENMP) $(LDFLAGS_NETCDF)
 LDFLAGS = $(LDFLAGS_DEFAULT) 
