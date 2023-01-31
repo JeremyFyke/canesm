@@ -1,3 +1,7 @@
+- 2023-01-31: Alter maestro temporary file cleanup so there is a task for each loop and reduced
+                the default lage time to 0, so loops are cleaned up after they complete successfully,
+                saving their necessary output files.
+
 - 2022-09-08: Static allocation of the physics arrays in CanAM is no longer supported. This is necessary
                 to move towards more runtime configuration of the model both within the spectral and future
                 GEM versions
