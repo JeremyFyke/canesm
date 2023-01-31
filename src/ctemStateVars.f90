@@ -240,6 +240,8 @@ module ctemStateVars
   type veg_rot
 
     logical, dimension(nlat,nmos,icc) :: pftexist  !< logical array indicating pfts exist(t) or not(f)
+    real, dimension(nlat,nmos,icc) :: cc        !< colonization rate
+    real, dimension(nlat,nmos,icc) :: mm        !< mortality rate
     integer, dimension(nlat,nmos,icc) :: lfstatus  !< leaf phenology status
     integer, dimension(nlat,nmos,icc) :: pandays   !< days with positive net photosynthesis(an) for use in
     !< the phenology subroutine
@@ -989,6 +991,8 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: rootdpth_mo   !<
     real, dimension(nlat,nmos,icc) :: litrfallveg_mo !<
     real, dimension(nlat,nmos,iccp2) :: humiftrsveg_mo !<
+    real, dimension(nlat,nmos,icc) :: cc_mo        !<
+    real, dimension(nlat,nmos,icc) :: mm_mo        !<
     real, dimension(nlat,nmos,icc) :: npp_mo        !<
     real, dimension(nlat,nmos,icc) :: gpp_mo        !<
     real, dimension(nlat,nmos,icc) :: vcmax0_mo     !<
@@ -1412,6 +1416,8 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: rootmass_yr  !<
     real, dimension(nlat,nmos,icc) :: rootmass_NS_yr  !<
     real, dimension(nlat,nmos,icc) :: rootmasss_yr   !<
+    real, dimension(nlat,nmos,icc) :: cc_yr       !<
+    real, dimension(nlat,nmos,icc) :: mm_yr       !<
     real, dimension(nlat,nmos,icc) :: npp_yr       !<
     real, dimension(nlat,nmos,icc) :: gpp_yr       !<
     real, dimension(nlat,nmos,icc) :: vcmax0_yr      !<
@@ -2404,6 +2410,8 @@ contains
         do j = 1,icc
           ! per pft
           ctem_mo%laimaxg_mo(i,m,j) = 0.0
+          ctem_mo%cc_mo(i,m,j) = 0.0
+          ctem_mo%mm_mo(i,m,j) = 0.0
           ctem_mo%npp_mo(i,m,j) = 0.0
           ctem_mo%gpp_mo(i,m,j) = 0.0
           ctem_mo%vcmax0_mo(i,m,j) = 0.0
@@ -2863,6 +2871,8 @@ contains
           ctem_yr%vgbiomas_yr(i,m,j) = 0.0
           ctem_yr%totcmass_yr(i,m,j) = 0.0
           ctem_yr%veghght_yr(i,m,j) = 0.0
+          ctem_yr%cc_yr(i,m,j) = 0.0
+          ctem_yr%mm_yr(i,m,j) = 0.0
           ctem_yr%npp_yr(i,m,j) = 0.0
           ctem_yr%gpp_yr(i,m,j) = 0.0
           ctem_yr%vcmax0_yr(i,m,j) = 0.0
