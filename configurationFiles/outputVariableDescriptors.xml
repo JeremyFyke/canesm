@@ -4171,7 +4171,7 @@
             <standardName>N2 loss</standardName>
             <longName>Nitrogen gas loss through denitrification</longName>
             <shortName>n2</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4213,7 +4213,7 @@
             <standardName>Ammonia volatilization</standardName>
             <longName>Ammonia volatilization from ammonium pool</longName>
             <shortName>nvol</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4255,7 +4255,7 @@
             <standardName>Nitrogen leaching</standardName>
             <longName>Nitrogen leaching from nitrate pool</longName>
             <shortName>nleach</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4297,7 +4297,7 @@
             <standardName>Ammonium deposition</standardName>
             <longName>Ammonium deposition</longName>
             <shortName>ndep_nh4</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4339,7 +4339,7 @@
             <standardName>Nitrate deposition</standardName>
             <longName>Nitrate deposition</longName>
             <shortName>ndep_no3</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4381,7 +4381,7 @@
             <standardName>N fertilizer</standardName>
             <longName>Nitrogen fertilizer</longName>
             <shortName>nfer_nh4</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4951,7 +4951,7 @@
             <standardName>Nitrogen demand</standardName>
             <longName>Total vegetation NPP-based nitrogen demand</longName>
             <shortName>ndemand_npp</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4993,7 +4993,7 @@
             <standardName>passive ammonium uptake</standardName>
             <longName>Plant passive ammonium uptake</longName>
             <shortName>nuptake_p_nh4</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5041,7 +5041,7 @@
             <standardName>passive nitrate uptake</standardName>
             <longName>Plant passive nitrate uptake</longName>
             <shortName>nuptake_p_no3</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5089,7 +5089,7 @@
             <standardName>actual active ammonium uptake</standardName>
             <longName>Plant actual active ammonium uptake</longName>
             <shortName>nuptake_a_actl_nh4</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5137,7 +5137,7 @@
             <standardName>actual active nitrate uptake</standardName>
             <longName>Plant actual active nitrate uptake</longName>
             <shortName>nuptake_a_actl_no3</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5185,7 +5185,7 @@
             <standardName>nitrogen allocation to leaves</standardName>
             <longName>nitrogen allocation to leaves</longName>
             <shortName>nalloc_l</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5227,7 +5227,7 @@
             <standardName>nitrogen allocation to stem</standardName>
             <longName>nitrogen allocation to stem</longName>
             <shortName>nalloc_s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5269,7 +5269,7 @@
             <standardName>nitrogen allocation to root</standardName>
             <longName>nitrogen allocation to root</longName>
             <shortName>nalloc_r</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5311,7 +5311,7 @@
             <standardName>resorped N from leaves allocated to stem</standardName>
             <longName>resorped N from leaves allocated to stem</longName>
             <shortName>nresorped_s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5353,7 +5353,7 @@
             <standardName>resorped N from leaves allocated to root</standardName>
             <longName>resorped N from leaves allocated to root</longName>
             <shortName>nresorped_r</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5395,7 +5395,7 @@
             <standardName>reallocated N from S to L</standardName>
             <longName>reallocated N from S to L during leaf out period</longName>
             <shortName>nre_alloc_s2l</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5437,7 +5437,7 @@
             <standardName>reallocated N from R to L</standardName>
             <longName>reallocated N from R to L during leaf out period</longName>
             <shortName>nre_alloc_r2l</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5479,7 +5479,7 @@
             <standardName>N flux from nsn to s L pool</standardName>
             <longName>nitrogen flux from non-structural to structural leaf pool</longName>
             <shortName>nleafns2s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5521,7 +5521,7 @@
             <standardName>N flux from nsn to s S pool</standardName>
             <longName>nitrogen flux from non-structural to structural stem pool</longName>
             <shortName>nstemns2s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5563,7 +5563,7 @@
             <standardName>N flux from nsn to s R pool</standardName>
             <longName>nitrogen flux from non-structural to structural root pool</longName>
             <shortName>nrootns2s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5605,7 +5605,7 @@
             <standardName>leaf N litterfall</standardName>
             <longName>leaf N litterfall</longName>
             <shortName>nlitr_l</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5647,7 +5647,7 @@
             <standardName>stem N litterfall</standardName>
             <longName>stem N litterfall</longName>
             <shortName>nlitr_s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5689,7 +5689,7 @@
             <standardName>root N litterfall</standardName>
             <longName>root N litterfall</longName>
             <shortName>nlitr_r</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5731,42 +5731,42 @@
             <standardName>N flux from ngleafmas to nbleafmas</standardName>
             <longName>N flux from ngleafmas to nbleafmas</longName>
             <shortName>gl2bl_grass_nflux</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>gl2bl_grass_nflux_yr_g</nameInCode>
-                <units>g N m$^{-2}$ yr$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>gl2bl_grass_nflux_yr_t</nameInCode>
-                <units>g N m$^{-2}$ yr$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>gl2bl_grass_nflux_mo_g</nameInCode>
-                <units>g N m$^{-2}$ mo$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>gl2bl_grass_nflux_mo_t</nameInCode>
-                <units>g N m$^{-2}$ mo$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>gl2bl_grass_nflux_d_g</nameInCode>
-                <units>g N m$^{-2}$ d$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>gl2bl_grass_nflux_d_t</nameInCode>
-                <units>g N m$^{-2}$ d$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
         <variable id="249" includeBareGround="false" dormant="false">
@@ -6439,7 +6439,7 @@
             <standardName>total N litterfall</standardName>
             <longName>total N litterfall</longName>
             <shortName>nlitr</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -6469,7 +6469,7 @@
             <standardName>Total plant nitrogen uptake</standardName>
             <longName>Total active+passive NH4+NO3 plant nitrogen uptake</longName>
             <shortName>nuptake</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>

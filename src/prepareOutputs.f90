@@ -2754,8 +2754,8 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_d',timeStamp,'nStem',[nstemmassrow(i,m,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_d',timeStamp,'nRoot',[nrootmassrow(i,m,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_d',timeStamp,'nh4',[nh4_massrow(i,m,:)])
-                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_d',timeStamp,'nLitter',[nlitrmassrow(i,m,:)])
-                  call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_d',timeStamp,'nSoil',[soilnmasrow(i,m,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_d',timeStamp,'nLitter',[nlitrmassrow(i,m,1:iccp1)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_d',timeStamp,'nSoil',[soilnmasrow(i,m,1:iccp1)])
                 end if ! Ncycle_on
             end if
 
@@ -4277,15 +4277,15 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emc_mo_g' ,timeStamp,'fDeforestToAtmos',[luc_emc_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrin_mo_g' ,timeStamp,'fDeforestToLitter',[lucltrin_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocin_mo_g' ,timeStamp,'fDeforestToSoil',[lucsocin_mo_g(i)])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emcn_mo_g' ,timeStamp,'fDeforestToAtmosN',[luc_emcn_mo_g(i)])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrinn_mo_g' ,timeStamp,'fDeforestToLitterN',[lucltrinn_mo_g(i)])
-          call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocinn_mo_g' ,timeStamp,'fDeforestToSoilN',[lucsocinn_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'luctot_mo_g' ,timeStamp,'fDeforestTotal', &
                              [lucsocin_mo_g(i) + lucltrin_mo_g(i) + luc_emc_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'fProductDecomp_mo_g' ,timeStamp,'fProductDecomp',[fProductDecomp_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'cProduct_mo_g' ,timeStamp,'cProduct',[cProduct_mo_g(i)])
           if (Ncycle_on) then
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nProduct_mo_g' ,timeStamp,'nProduct',[nProduct_mo_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emcn_mo_g' ,timeStamp,'fDeforestToAtmosN',[luc_emcn_mo_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrinn_mo_g' ,timeStamp,'fDeforestToLitterN',[lucltrinn_mo_g(i)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocinn_mo_g' ,timeStamp,'fDeforestToSoilN',[lucsocinn_mo_g(i)])
           end if
         end if
 
@@ -4338,8 +4338,8 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_mo',timeStamp,'nbLeaf',[nbleafmas_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_mo',timeStamp,'nStem',[nstemmass_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_mo',timeStamp,'nRoot',[nrootmass_mo(i,m,:)])
-              call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_mo',timeStamp,'nLitter',[nlitrmass_mo(i,m,:)])
-              call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_mo',timeStamp,'nSoil',[soilnmas_mo(i,m,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_mo',timeStamp,'nLitter',[nlitrmass_mo(i,m,1:iccp1)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_mo',timeStamp,'nSoil',[soilnmas_mo(i,m,1:iccp1)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_mo',timeStamp,'nh4',[nh4_mass_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_mo',timeStamp,'no3',[no3_mass_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_tot_mo',timeStamp,'bnf_tot',[bnf_tot_mo(i,m,:)])
@@ -4514,11 +4514,13 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emc_mo_t' ,timeStamp,'fDeforestToAtmos',[luc_emc_mo_t(i,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrin_mo_t' ,timeStamp,'fDeforestToLitter',[lucltrin_mo_t(i,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocin_mo_t' ,timeStamp,'fDeforestToSoil',[lucsocin_mo_t(i,:)])
-              call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emcn_mo_t' ,timeStamp,'fDeforestToAtmosN',[luc_emcn_mo_t(i,:)])
-              call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrinn_mo_t' ,timeStamp,'fDeforestToLitterN',[lucltrinn_mo_t(i,:)])
-              call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocinn_mo_t' ,timeStamp,'fDeforestToSoilN',[lucsocinn_mo_t(i,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'luctot_mo_t' ,timeStamp,'fDeforestTotal', &
                                  [lucsocin_mo_t(i,:) + lucltrin_mo_t(i,:) + luc_emc_mo_t(i,:)])
+              if (Ncycle_on) then
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emcn_mo_t' ,timeStamp,'fDeforestToAtmosN',[luc_emcn_mo_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrinn_mo_t' ,timeStamp,'fDeforestToLitterN',[lucltrinn_mo_t(i,:)])
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocinn_mo_t' ,timeStamp,'fDeforestToSoilN',[lucsocinn_mo_t(i,:)])  
+              end if
             end if
           end if
         end if
@@ -5893,15 +5895,15 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emc_yr_g' ,timeStamp,'fDeforestToAtmos',[luc_emc_yr_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrin_yr_g' ,timeStamp,'fDeforestToLitter',[lucltrin_yr_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocin_yr_g' ,timeStamp,'fDeforestToSoil',[lucsocin_yr_g(i)])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emcn_yr_g' ,timeStamp,'fDeforestToAtmosN',[luc_emcn_yr_g(i)])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrinn_yr_g' ,timeStamp,'fDeforestToLitterN',[lucltrinn_yr_g(i)])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocinn_yr_g' ,timeStamp,'fDeforestToSoilN',[lucsocinn_yr_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'luctot_yr_g' ,timeStamp,'fDeforestTotal', &
                            [lucsocin_yr_g(i) + lucltrin_yr_g(i) + luc_emc_yr_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'fProductDecomp_yr_g' ,timeStamp,'fProductDecomp',[fProductDecomp_yr_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'cProduct_yr_g' ,timeStamp,'cProduct',[cProduct_yr_g(i)])
         if (Ncycle_on) then
           call writeOutput1D(lonLocalIndex,latLocalIndex,'nProduct_yr_g' ,timeStamp,'nProduct',[nProduct_yr_g(i)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emcn_yr_g' ,timeStamp,'fDeforestToAtmosN',[luc_emcn_yr_g(i)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrinn_yr_g' ,timeStamp,'fDeforestToLitterN',[lucltrinn_yr_g(i)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocinn_yr_g' ,timeStamp,'fDeforestToSoilN',[lucsocinn_yr_g(i)])
         end if
       end if
 
@@ -5973,8 +5975,8 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_yr',timeStamp,'nbLeaf',[nbleafmas_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_yr',timeStamp,'nStem',[nstemmass_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_yr',timeStamp,'nRoot',[nrootmass_yr(i,m,:)])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_yr',timeStamp,'nLitter',[nlitrmass_yr(i,m,:)])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_yr',timeStamp,'nSoil',[soilnmas_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_yr',timeStamp,'nLitter',[nlitrmass_yr(i,m,1:iccp1)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_yr',timeStamp,'nSoil',[soilnmas_yr(i,m,1:iccp1)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_tot_yr',timeStamp,'bnf_tot',[bnf_tot_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_nat_yr',timeStamp,'bnf_nat',[bnf_nat_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_ant_yr',timeStamp,'bnf_ant',[bnf_ant_yr(i,m,:)])
@@ -5987,14 +5989,21 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'no_nitdenit_yr',timeStamp,'no',[no_nitdenit_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nitrif_yr',timeStamp,'nitrif',[nitrif_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'netnmineral_yr',timeStamp,'netnmineral',[netnmineral_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_nh4_yr',timeStamp,'nimmobil_nh4',[nimmobil_nh4_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nimmobil_no3_yr',timeStamp,'nimmobil_no3',[nimmobil_no3_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_litr_yr',timeStamp,'nmineral_litr',[nmineral_litr_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nmineral_humus_yr',timeStamp,'nmineral_humus',[nmineral_humus_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nuptake_yr',timeStamp,'nuptake',[nuptake_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'c2n_l_yr',timeStamp,'c2n_l',[c2n_l_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'ndemand_wp_npp_yr',timeStamp,'ndemand_npp',[ndemand_wp_npp_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_l_yr',timeStamp,'nlitr_l',[nlitr_l_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'no_denit_yr',timeStamp,'no_denit',[no_denit_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'n2o_denit_yr',timeStamp,'n2o_denit',[n2o_denit_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'n2_denit_yr',timeStamp,'n2',[n2_denit_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_yr',timeStamp,'nvol',[nvol_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_yr',timeStamp,'nleach',[nleach_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_yr',timeStamp,'nlitr', [nlitr_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nhumtrs_yr',timeStamp,'nhumtrs', [nhumtrs_yr(i,m,:)])
           end if ! Ncycle
 
           if (dofire .or. lnduseon) then
@@ -6141,11 +6150,13 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emc_yr_t' ,timeStamp,'fDeforestToAtmos',[luc_emc_yr_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrin_yr_t' ,timeStamp,'fDeforestToLitter',[lucltrin_yr_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocin_yr_t' ,timeStamp,'fDeforestToSoil',[lucsocin_yr_t(i,:)])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emcn_yr_t' ,timeStamp,'fDeforestToAtmosN',[luc_emcn_yr_t(i,:)])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrinn_yr_t' ,timeStamp,'fDeforestToLitterN',[lucltrinn_yr_t(i,:)])
-            call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocinn_yr_t' ,timeStamp,'fDeforestToSoilN',[lucsocinn_yr_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'luctot_yr_t' ,timeStamp,'fDeforestTotal', &
                                [lucsocin_yr_t(i,:) + lucltrin_yr_t(i,:) + luc_emc_yr_t(i,:)])
+            if (Ncycle_on) then
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'luc_emcn_yr_t' ,timeStamp,'fDeforestToAtmosN',[luc_emcn_yr_t(i,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'lucltrinn_yr_t' ,timeStamp,'fDeforestToLitterN',[lucltrinn_yr_t(i,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'lucsocinn_yr_t' ,timeStamp,'fDeforestToSoilN',[lucsocinn_yr_t(i,:)])
+            end if
           end if
         end if
       end if

@@ -656,7 +656,7 @@ module classicParams
   real :: denitswthrsh         !< soil wetness onset threshold for denitrification.
   real :: ntolerance           !< our tolerance for balancing N budget in g N/m2
   real :: nleach_coeff         !< coeff. for nitrogen leaching
-  real :: coeff_a              !< coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)
+  real, dimension(kk) :: coeff_a              !< coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)
   real :: coeff_p_nh4          !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
   real :: coeff_p_no3          !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
   real :: b_nh4                !< sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
