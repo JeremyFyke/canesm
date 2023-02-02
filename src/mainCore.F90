@@ -1,3 +1,4 @@
+!#define without_agcm_
 !> \file
 !> Time stepping driver for CLASSIC in stand-alone mode using specified boundary
 !! conditions and atmospheric forcing.
@@ -1492,12 +1493,14 @@ contains
 
     N = N + 1
 
+    #if defined without_agcm_
     !> atmosphericVarsCalc evaluates a series of derived atmospheric variables
 
     call atmosphericVarsCalc(VPDROW, TADPROW, PADRROW, RHOAROW, RHSIROW, & ! Formerly CLASSI
                              RPCPROW, TRPCROW, SPCPROW, TSPCROW, TAROW, QAROW, &
                              PREROW, RPREROW, SPREROW, PRESROW, &
                              IPCP, NLAT, 1, NLTEST)
+    #endif
 
     !> classGather performs the gather operation, gathering variables from their
     !> positions as mosaic tiles within the modelled areas to long vectors of mosaic tiles
