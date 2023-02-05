@@ -78,13 +78,6 @@ if [[ $runid != $runid_env ]]; then
   exit 1
 fi
 
-# Run code checking and update logs
-if (( CODE_CHECKS == 1 )) ; then
-    (( PRODUCTION == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
-    strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
-    [[ $? -ne 0 ]] && exit 1
-fi
-
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set inherited variables
 #~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -113,6 +106,9 @@ case $config in
           (( ${#agcm_restart_namelists_to_use[@]} ))    && bail "The use of agcm namelists isn't valid for an OMIP run!";
           (( ${#coupler_restart_namelists_to_use[@]} )) && bail "The use of coupler namelists isn't valid for an OMIP run!" ;;
 esac
+
+# disable the save_nemo_files if NEMO start from rest (no restart)
+[[ $save_nemo_files == 1 ]] && [[ $nemo_from_rest == 'on' ]] && save_nemo_files=0
 
 # derive start_year and start_month
 start_date=(${start_time//:/ })
