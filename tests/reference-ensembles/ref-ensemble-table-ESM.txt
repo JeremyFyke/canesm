@@ -9,5 +9,5 @@ fco2-REF        v510-pict       5999_m12        False       1850                
 4xco2-REF       v510-pict       5999_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-4xCO2
 1ppy-REF        v510-pict       5999_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-1ppy
 init-REF        v510-pict       5999_m12        False       0001                        0001                        0001_m01        0001_m12    CanESM-init
-maminit-REF     v510-pict       5999_m12        False       0001                        0001                        0001_m01        0001_m12    CanESM-dynMAM-init
+maminit-REF     v510-pict       5999_m12        False       0001                        0001                        0001_m01        0001_m12    CanESM-dynMAM71-init
 dcpp-REF        v510-pict       5999_m12        False       1958                        1958                        1958_m01        1958_m12    NEMO-AGCM-dcpp-assim
