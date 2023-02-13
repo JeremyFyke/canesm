@@ -27,7 +27,7 @@ Where RUNTYPE maps onto runmode/configs in the following manner:
     1ppy        :   NEMO-AGCM-1ppy              ESM
     dcpp        :   NEMO-AGCM-dcpp-assim        ESM
     init        :   CanESM-init                 ESM
-    maminit     :   CanESM-dynMAM-init          ESM
+    maminit     :   CanESM-dynMAM71-init        ESM
 
 and the two FLAGS options represent:
 
