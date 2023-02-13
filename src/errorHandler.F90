@@ -1,4 +1,3 @@
-!#define without_agcm_
 !> \file
 !> Prints the name of the subroutine and an error code when
 !! an error condition is encountered.
