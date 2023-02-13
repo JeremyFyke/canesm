@@ -44,7 +44,7 @@ contains
   !!     in this driver. We access the variables and parameters
   !!     through use statements for modules:
 
-  subroutine main_core_driver(NML, runyr, NDAY, ncount, IDAY, lastDOY, leapnow, N)
+  subroutine main_core_driver(nltest, NML, runyr, NDAY, ncount, IDAY, lastDOY, leapnow, N)
 
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, DELT, TFREZ
     use ctemStateVars,      only : vrot, vgat, c_switch, ctem_tile, tracer
@@ -62,6 +62,7 @@ contains
     implicit none
 
     ! Arguments
+    integer, intent(in) :: nltest  !< Number of grid cells being modelled for this run
     integer, intent(in) :: NML     !< Counter representing number of mosaic tiles on modelled domain that are land
     integer, intent(in) :: runyr   !< Year of the model run (counts up starting with readMetStartYear continously, even if metLoop > 1)
     integer, intent(in) :: NDAY    !< Number of short (physics) timesteps in one day. e.g., if physics timestep is 15 min this is 48.
@@ -86,7 +87,7 @@ contains
 
     associate( &
 
-    nltest            => nlat,                          & !< integer: Number of grid cells being modelled for this run
+    !nltest            => nlat,                          & !< integer: Number of grid cells being modelled for this run
     nmtest            => nmos,                          & !< integer: Number of mosaic tiles per grid cell being modelled for this run
     NTLD              => nmos,                          & !< integer: Number of mosaic tiles, read in from the initialization file
 
@@ -1492,12 +1493,14 @@ contains
 
     N = N + 1
 
+#if defined without_agcm_
     !> atmosphericVarsCalc evaluates a series of derived atmospheric variables
 
     call atmosphericVarsCalc(VPDROW, TADPROW, PADRROW, RHOAROW, RHSIROW, & ! Formerly CLASSI
                              RPCPROW, TRPCROW, SPCPROW, TSPCROW, TAROW, QAROW, &
                              PREROW, RPREROW, SPREROW, PRESROW, &
                              IPCP, NLAT, 1, NLTEST)
+#endif
 
     !> classGather performs the gather operation, gathering variables from their
     !> positions as mosaic tiles within the modelled areas to long vectors of mosaic tiles
@@ -1565,6 +1568,7 @@ contains
 
     !========================================================================
     
+#if defined without_agcm_
     !> energyWaterBalanceCheck does the initial calculations for the energy and water balance checks
 
     call energyWaterBalanceCheck(0, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3STP, & ! Formerly CLASSZ
@@ -1579,6 +1583,7 @@ contains
                                  HCPSGAT, THPGAT, DLZWGAT, TBARGAT, ZPNDGAT, TPNDGAT, &
                                  DELZ, FCS, FGS, FC, FG, &
                                  1, NML, ILG, IGND, N)
+#endif
 
     ! ctemg2 takes variables in the 'row' format (nlat, nmos, ...)
     ! and converts them to the 'gat' format (ilg, ...). At present
@@ -1887,6 +1892,7 @@ contains
 
     !========================================================================
 
+#if defined without_agcm_
     !> energyWaterBalanceCheck completes the energy and water balance checks for the current time step
 
     call energyWaterBalanceCheck(1, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3STP, & ! Formerly CLASSZ
@@ -1901,6 +1907,7 @@ contains
                                  HCPSGAT, THPGAT, DLZWGAT, TBARGAT, ZPNDGAT, TPNDGAT, &
                                  DELZ, FCS, FGS, FC, FG, &
                                  1, NML, ILG, IGND, N)
+#endif
 
     if (ctem_on) then
 
