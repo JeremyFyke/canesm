@@ -418,10 +418,10 @@ variables:
 		:row_bounds = "1 1" ;
 data:
 // Latitude
-lat = -15.4 ;
+lat = -15.437 ;
 
 // Longitude
-lon = 423.25 ;
+lon = 23.25 ;
 
 // land surface tile
 tile = 1 ;
