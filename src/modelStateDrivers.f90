@@ -42,7 +42,7 @@ module modelStateDrivers
   real(r8), dimension(:), allocatable :: OBSWETFTime      !< The time from the observed wetland distribution file
   real, dimension(:), allocatable :: OBSWETFFromFile      !< The array of observed wetland distribution from the OBSWETFFile
 
-  real, dimension(:), allocatable :: metTime              !< The time from the Met file
+  real(r8), dimension(:), allocatable :: metTime          !< The time from the Met file
   real, dimension(:), allocatable :: metFss               !< Incoming total shortwave radiation from metFile \f$[W m^{-2} ]\f$
   real, dimension(:), allocatable :: metfracFsf           !< Incoming diffuse fraction of total shortwave radiation from metFile \f$[ ]\f$
   real, dimension(:), allocatable :: metFdl               !< Incoming longwave radiation from metFile \f$[W m^{-2} ]\f$

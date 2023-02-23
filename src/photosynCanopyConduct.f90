@@ -614,14 +614,14 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
     do M = K1,K2
       do I = IL1,IL2
         do N = 1,IG
-          if (ISAND(I,N) /= - 3) then ! ONLY FOR NON-BEDROCK LAYERS
+          !if (ISAND(I,N) /= - 3) then ! ONLY FOR NON-BEDROCK LAYERS
             SM_FUNC2(I,N) = (1.0 - (1.0 - SM_FUNC(I,N)) ** SN(SORT(M)))
             SM_FUNC2(I,N) = SM_FUNC2(I,N) + (1.0 - SM_FUNC2(I,N)) &
                             * SMSCALE(SORT(M))
             AVE_SM_FUNC(I,M) = AVE_SM_FUNC(I,M) + SM_FUNC2(I,N) * RMAT(I,M,N)
             TOT_RMAT(I,M) = TOT_RMAT(I,M) + RMAT(I,M,N)
 
-          end if
+          !end if
         end do ! loop 535
 
         AVE_SM_FUNC(I,M) = AVE_SM_FUNC(I,M) / TOT_RMAT(I,M)
