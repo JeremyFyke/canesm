@@ -145,6 +145,8 @@ contains
         tcurm(i) = 0.0      !< temperature of current month
         srplscur(i) = 0.0   !< current month's water surplus
         defctcur(i) = 0.0   !< current month's water deficit
+        wet_dry_mon_index(i,:) = 0.
+        wet_dry_mon_index2(i,:) = 0.
         dry_season_length_curyr(i) = 0.   !< current year's maximum dry month length
 
         do month = 1,12
