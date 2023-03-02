@@ -15,6 +15,7 @@
   env_run_stop_year = 5550                ! The last year of the model run
   env_run_stop_month = 12                 ! Last month of the model run
   cpl_use_initial_conditions = .false.    ! If true, the coupler is initialized from initial conditions
+  write_history = .false.                 ! If true, write coupler fields at every coupler step
 /
 
 &comm_coupler_par
