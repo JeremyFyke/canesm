@@ -10,10 +10,10 @@
   ! These are set in cpl_prelude because they might change every resubmission
   env_model = "default"                   ! An identifying string for the model name
   env_start = "default"                   ! An identifying string for the model start date
-  env_run_start_year = 5550               ! The first year of the model run
-  env_run_start_month = 01                ! The first month of the model run
-  env_run_stop_year = 5550                ! The last year of the model run
-  env_run_stop_month = 12                 ! Last month of the model run
+  sim_start_year = 5550                   ! Start year of the simulation
+  sim_start_month = 01                    ! Start month of the simulation
+  sim_stop_year = 5550                    ! Stop year of the simulation
+  sim_stop_month = 12                     ! Stop month of the simulation
   cpl_use_initial_conditions = .false.    ! If true, the coupler is initialized from initial conditions
   write_history = .false.                 ! If true, write coupler fields at every coupler step
 /
