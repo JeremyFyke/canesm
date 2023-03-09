@@ -399,6 +399,7 @@ contains
         select case (ctempfts(j))
         case ('NdlEvgTr') !> needleleaf evergreen
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
+              twarmm(i) <= twarmmax(sort(j)) .and. &
               gdd5(i) >= gdd5lmt(sort(j)) .and. &
               aridity(i) <= aridmax(sort(j)) .and. &
               annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
@@ -419,6 +420,7 @@ contains
 
         case ('BdlDCoTr') !> broadleaf deciduous cold  (see note below 'BdlDDrTr' too)
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
+              twarmm(i) <= twarmmax(sort(j)) .and. &
               gdd5(i) >= gdd5lmt(sort(j)) .and. &
               tcoldm(i) >= tcoldmin (sort(j)) .and. &
               aridity(i) <= aridmax(sort(j)) .and. &
@@ -426,6 +428,7 @@ contains
 
         case ('BdlDDrTr') !> broadleaf deciduous dry
           if (tcoldm(i) >= tcoldmin(sort(j)) .and. &
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
               aridity(i) >= aridmin(sort(j)) .and. &
               dry_season_length(i) >= dryseasonmin(sort(j)) .and. &
               aridity(i) <= aridmax(sort(j)) .and. &

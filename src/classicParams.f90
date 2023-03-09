@@ -313,7 +313,6 @@ module classicParams
   ! Moved definitions in "readInParams" here and allocate via "allocateParamsCTEM".
   
   real, dimension(kk) :: mxmortge_compete
-  real, dimension(kk) :: maxage_compete
 
   ! allocate.f90 parameters: ----------
 
@@ -984,7 +983,6 @@ contains
         mxmortge_compete, &
         maxage, &
         maxage_peat, &
-        maxage_compete, &
         lfespany, &
         lfespany_peat, &
         drlsrtmx, &
@@ -1147,7 +1145,6 @@ contains
     ! NOTE: maxage has a peatland specific parameter set. This one below is 
     ! overwritten by the peatland one in mortality if a tile is a peatland!
     if (PFTCompetitionSwitch) then
-      maxage = maxage_compete
       mxmortge = mxmortge_compete
     end if
 

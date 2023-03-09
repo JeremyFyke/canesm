@@ -3183,7 +3183,7 @@
                 <units>T/F</units>
             </variant>
         </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>temperature of the warmest month</standardName>
             <longName>temperature of the warmest month</longName>
             <shortName>twarmm</shortName>
@@ -3195,7 +3195,7 @@
                 <units>C</units>
             </variant>
         </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>temperature of the coldest month</standardName>
             <longName>temperature of the coldest month</longName>
             <shortName>tcoldm</shortName>
@@ -3207,7 +3207,7 @@
                 <units>C</units>
             </variant>
         </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>growing degree days above 5 C</standardName>
             <longName>growing degree days above 5 C</longName>
             <shortName>gdd5</shortName>
@@ -3219,7 +3219,7 @@
                 <units>C</units>
             </variant>
         </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>aridity index, ratio of potential evaporation to precipitation</standardName>
             <longName>aridity index, ratio of potential evaporation to precipitation</longName>
             <shortName>aridity</shortName>
@@ -3231,7 +3231,7 @@
                 <units>C</units>
             </variant>
         </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>number of months in a year with surplus water</standardName>
             <longName>number of months in a year with surplus water</longName>
             <shortName>srplsmon</shortName>
@@ -3243,7 +3243,7 @@
                 <units>C</units>
             </variant>
         </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>number of months in a year with water deficit</standardName>
             <longName>number of months in a year with water deficit</longName>
             <shortName>defctmon</shortName>
@@ -3255,7 +3255,7 @@
                 <units>C</units>
             </variant>
         </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>annual water deficit (mm)</standardName>
             <longName>annual water deficit (mm)</longName>
             <shortName>anndefct</shortName>
@@ -3267,7 +3267,7 @@
                 <units>C</units>
             </variant>
         </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>annual water surplus (mm)</standardName>
             <longName>annual water surplus (mm)</longName>
             <shortName>annsrpls</shortName>
@@ -3279,7 +3279,7 @@
                 <units>C</units>
             </variant>
         </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>annual precipitation (mm)</standardName>
             <longName>annual precipitation (mm)</longName>
             <shortName>annpcp</shortName>
@@ -3291,7 +3291,7 @@
                 <units>C</units>
             </variant>
         </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>annual maximum dry month length (months)</standardName>
             <longName>annual maximum dry month length (months)</longName>
             <shortName>dry_season_length</shortName>
