@@ -530,6 +530,7 @@ module ctemStateVars
   end type veg_rot
 
   type (veg_rot),save,target :: vrot
+  !$omp threadprivate(vrot)
 
   !=================================================================================
   !> CTEM's 'gat' vars
@@ -892,6 +893,7 @@ module ctemStateVars
   end type veg_gat
 
   type (veg_gat), save, target :: vgat
+  !$omp threadprivate(vgat)
 
   !=================================================================================
   type tracersType
@@ -930,6 +932,7 @@ module ctemStateVars
   end type tracersType
 
   type (tracersType), save, target :: tracer
+  !$omp threadprivate(tracer)
 
   !=================================================================================
   !> CTEM's variables per tile
@@ -963,6 +966,7 @@ module ctemStateVars
   end type ctem_tile_level
 
   type (ctem_tile_level), save, target :: ctem_tile
+  !$omp threadprivate(ctem_tile)
 
   !=================================================================================
   !> CTEM's variables monthly averaged (per pft)
