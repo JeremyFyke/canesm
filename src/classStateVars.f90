@@ -67,7 +67,7 @@ module classStateVars
     real, dimension(ilg) :: maxAnnualActLyrGAT  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
     real, dimension(ilg) :: ZPNDGAT !< Depth of ponded water on surface [m]
     real, dimension(ilg) :: REFGAT  !<
-    real, dimension(ilg) :: BCSNGAT !<
+    real, dimension(ilg) :: BCSNGAT !< Black carbon mixing ratio \f$[kg m^{-3}]\f$
     real, dimension(ilg) :: AGIDGAT !< Optional user-specified value of ground near-infrared albedo to override CLASS-calculated value [ ]
     real, dimension(ilg) :: AGVDGAT !< Optional user-specified value of ground visible albedo to override CLASS-calculated value [ ]
     real, dimension(ilg) :: ALGDGAT !< Reference albedo for dry soil [ ]
@@ -121,7 +121,7 @@ module classStateVars
     real, dimension(ilg) :: FSGGAT  !<
     real, dimension(ilg) :: FLGGAT  !<
     real, dimension(ilg) :: GUSTGAT !<
-    real, dimension(ilg) :: DEPBGAT !<
+    real, dimension(ilg) :: DEPBGAT !< Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(ilg) :: GTBS    !<
     real, dimension(ilg) :: SFCUBS  !<
     real, dimension(ilg) :: SFCVBS  !<
@@ -446,7 +446,8 @@ module classStateVars
     real, dimension(nlat) :: PRENROW !<
     !real, dimension(nlat) :: CLDTROW !<
     real, dimension(nlat) :: GUSTROL !<
-    real, dimension(nlat) :: DEPBROW !<
+    real, dimension(nlat) :: DEPBROW !< Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$
+    real, dimension(nlat) :: BCSNROW !< Black carbon mixing ratio \f$[ kg m^{-3} ]\f$
     real, dimension(nlat) :: ALIRROW !<
     real, dimension(nlat) :: ALVSROW !<
     real, dimension(nlat) :: CDHROW  !<
@@ -540,7 +541,7 @@ module classStateVars
     real, dimension(nlat,nmos) :: WSNOROT !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
     real, dimension(nlat,nmos) :: ZPNDROT !< Depth of ponded water [m]
     real, dimension(nlat,nmos) :: REFROT  !<
-    real, dimension(nlat,nmos) :: BCSNROT !<
+    real, dimension(nlat,nmos) :: BCSNROT !< Black carbon mixing ratio \f$[kg m^{-3}]\f$
     real, dimension(nlat,nmos) :: AGIDROT !<
     real, dimension(nlat,nmos) :: AGVDROT !<
     real, dimension(nlat,nmos) :: ALGDROT !<
@@ -724,6 +725,8 @@ module classStateVars
     real, dimension(nlat,nmos) :: ROFACC_M              !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(nlat,nmos) :: ZSNACC_M              !< Depth of snow pack \f$[ m ]\f$
     real, dimension(nlat,nmos) :: SNOACC_M              !< Mass of snow pack \f$[kg m^{-2} ]\f$
+    real, dimension(nlat,nmos) :: FSNOACC_M              !< Fractional cover of snow pack \f$[fraction]\f$
+    real, dimension(nlat,nmos) :: BCSNACC_M             !< Black carbon mixing ratio \f$[kg m^{-3}]\f$ 
     real, dimension(nlat,nmos) :: OVRACC_M              !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
     real, dimension(nlat,nmos) :: ROFSACC_M              !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(nlat,nmos) :: ROFBACC_M              !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
@@ -776,10 +779,13 @@ module classStateVars
     real, dimension(nlat) :: RCAN_MO      !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
     real, dimension(nlat) :: SCAN_MO      !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
     real, dimension(nlat) :: SNOACC_MO    !< Mass of snow pack \f$[kg m^{-2} ]\f$
+    real, dimension(nlat) :: FSNOACC_MO    !< Fractional cover snow pack \f$[fraction]\f$
+    real, dimension(nlat) :: BCSNACC_MO    !< Black carbon mixing ratio \f$[kg m^{-3}]\f$
     real, dimension(nlat) :: WSNOACC_MO   !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
     real, dimension(nlat) :: ZSNACC_MO    !< Depth of snow pack \f$[ m ]\f$
     real, dimension(nlat) :: OVRACC_MO    !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
     real, dimension(nlat) :: ROFBACC_MO   !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, dimension(nlat) :: ROFNACC_MO   !< Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(nlat) :: ROFACC_MO    !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(nlat) :: PREACC_MO    !< Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$
     real, dimension(nlat) :: EVAPACC_MO   !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1}]\f$
@@ -871,6 +877,7 @@ contains
       class_out%ZSNACC_MO(I) = 0.
       class_out%OVRACC_MO(I) = 0.
       class_out%ROFBACC_MO(I) = 0.
+      class_out%ROFNACC_MO(I) = 0.
       class_out%ROFACC_MO(I) = 0.
       class_out%PREACC_MO(I) = 0.
       class_out%EVAPACC_MO(I) = 0.
@@ -936,6 +943,8 @@ contains
       class_out%FTABLE_MIN_yr(I) = 100000.
       class_out%ACTLYR_MAX_yr(I) = 0.
       class_out%FTABLE_MAX_yr(I) = 0.
+      class_out%FSNOACC_MO(I) = 0.
+      class_out%BCSNACC_MO(I) = 0.
 
       do J = 1,IGND
         class_out%THLQACC_YR(I,J) = 0.
@@ -975,6 +984,8 @@ contains
         class_rot%ROFACC_M(i,m) = 0.
         class_rot%ZSNACC_M(i,m) = 0.
         class_rot%SNOACC_M(i,m) = 0.
+        class_rot%FSNOACC_M(i,m) = 0.
+        class_rot%BCSNACC_M(i,m) = 0.
         class_rot%OVRACC_M(i,m) = 0.
         class_rot%ROFSACC_M(i,m) = 0.
         class_rot%ROFBACC_M(i,m) = 0.
@@ -1142,6 +1153,7 @@ contains
     class_rot%QGROW = 0.
     class_rot%ALVSROW = 0.
     class_rot%ALIRROW = 0.
+    class_rot%BCSNROW = 0.
     class_rot%SFCTROW = 0.
     class_rot%SFCUROW = 0.
     class_rot%SFCVROW = 0.
@@ -1412,6 +1424,7 @@ contains
     print *, 'UVROW ', class_rot%UVROW
     print *, 'PRENROW ', class_rot%PRENROW
     print *, 'DEPBROW ', class_rot%DEPBROW
+    print *, 'BCSNROW ', class_rot%BCSNROW
     print *, 'ALVSROW ', class_rot%ALVSROW
     print *, 'CDMROW ', class_rot%CDMROW
     print *, 'EFROW ', class_rot%EFROW

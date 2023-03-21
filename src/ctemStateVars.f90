@@ -119,6 +119,7 @@ module ctemStateVars
     character(350) :: metFilefracFsf        !< location of the incoming diffuse shortwave radiation meteorology file
     character(350) :: metFileFdl        !< location of the incoming longwave radiation meteorology file
     character(350) :: metFilePre        !< location of the precipitation meteorology file
+    character(350) :: metFileSnow       !< location of the snow meteorology file
     character(350) :: metFileTa         !< location of the air temperature meteorology file
     character(350) :: metFileQa         !< location of the specific humidity meteorology file
     character(350) :: metFileUv         !< location of the wind speed meteorology file
@@ -172,7 +173,8 @@ module ctemStateVars
     !< if islfd=2, flxsurfz is called for surface stability corrections
     !< and diasurf is called for screen-level diagnostic calculations.
 
-    integer :: ipcp     !< if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 c.
+    integer :: ipcp     !< If a metFileSnow is supplied, this option is *IGNORED*. 
+    !< if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 c.
     !< if ipcp=2, a linear partitioning of precipitation betweeen
     !< rainfall and snowfall is done between 0 c and 2 c.
     !< if ipcp=3, rainfall and snowfall are partitioned according to
@@ -230,6 +232,10 @@ module ctemStateVars
     integer :: isnoalb !< if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
     !< if it is set to 1, the new four-band routines are used.
     character(350) :: alb4BandParamsFile ! Look up table file for the 4-band albedo parameterization
+    character(350) :: blackCarbonFile    ! Black carbon concentration file for the 4-band albedo scheme BC parameterization.
+    logical :: blackCdepon          ! If true, include consideration of black carbon deposition in snow processes (4-band scheme)
+    logical :: blackCtransientDep   ! If true, allow time-varying black carbon deposition flux in snow processes (4-band scheme)
+    integer :: fixedYearBCDep       ! set the year to use for black carbon deposition flux if blackCtransientDep is false.
 
   end type ctem_switches
 
@@ -3084,6 +3090,7 @@ contains
     print *, 'metFileFss ', c_switch%metFileFss
     print *, 'metFilefracFsf ', c_switch%metFilefracFsf
     print *, 'metFileFdl ', c_switch%metFileFdl
+    print *, 'metFileSnow ', c_switch%metFileSnow
     print *, 'metFilePre ', c_switch%metFilePre
     print *, 'metFileTa ', c_switch%metFileTa
     print *, 'metFileQa ', c_switch%metFileQa

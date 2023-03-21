@@ -161,6 +161,7 @@ contains
     character(:), pointer :: metFilefracFsf     !< character(350): File name for the diffuse fraction of total shortwave radiation input file
     character(:), pointer :: metFileFdl
     character(:), pointer :: metFilePre
+    character(:), pointer :: metFileSnow   !< character(350): location of the snow meteorology file
     character(:), pointer :: metFileTa
     character(:), pointer :: metFileQa
     character(:), pointer :: metFileUv
@@ -190,6 +191,10 @@ contains
     integer, pointer :: IALG
     integer, pointer :: isnoalb
     character(:), pointer :: alb4BandParamsFile
+    character(:), pointer :: blackCarbonFile
+    logical, pointer :: blackCdepon
+    logical, pointer :: blackCtransientDep
+    integer, pointer :: fixedYearBCDep
 
     ! -------------
     ! Output switches
@@ -262,6 +267,7 @@ contains
         metFilefracFsf, &
         metFileFdl, &
         metFilePre, &
+        metFileSnow, &
         metFileTa, &
         metFileQa, &
         metFileUv, &
@@ -287,6 +293,10 @@ contains
         IALG, &
         isnoalb, &
         alb4BandParamsFile, &
+        blackCdepon, &
+        blackCtransientDep, &
+        blackCarbonFile, &
+        fixedYearBCDep, &
         output_directory, &
         xmlFile, &
         doperpftoutput, &
@@ -360,6 +370,7 @@ contains
     metFilefracFsf  => c_switch%metFilefracFsf
     metFileFdl      => c_switch%metFileFdl
     metFilePre      => c_switch%metFilePre
+    metFileSnow     => c_switch%metFileSnow
     metFileTa       => c_switch%metFileTa
     metFileQa       => c_switch%metFileQa
     metFileUv       => c_switch%metFileUv
@@ -381,6 +392,10 @@ contains
     IALG            => c_switch%IALG
     isnoalb         => c_switch%isnoalb
     alb4BandParamsFile => c_switch%alb4BandParamsFile
+    blackCarbonFile => c_switch% blackCarbonFile
+    blackCdepon     => c_switch%blackCdepon
+    blackCtransientDep => c_switch%blackCtransientDep
+    fixedYearBCDep => c_switch%fixedYearBCDep
     leap            => c_switch%leap
     jhhstd          => c_switch%jhhstd
     jhhendd         => c_switch%jhhendd

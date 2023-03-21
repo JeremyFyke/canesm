@@ -1239,39 +1239,6 @@ subroutine phenology (il1, il2, ilg, leapnow, tbar, thice, & ! In
 
         if (useTracer > 0) tracerColdLoss(i,j) = tracerGLeafMass(i,j) * (1.0 - exp( - coldlsrt(i,j)))
 
-        !> For NdlDcdTr & BdlDCoTr trees trigger leaf loss as a function of day length as well.
-        !! The idea is to get rid of leaves at a maximum rate by the time day length hits 9.5 hours
-        !! after summer solstice. The rationale is that even in the Cretaceous period
-        !! when atmos. CO2 was ~1000 ppm, there were deciduous trees that shed their leaves in polar
-        !! regions. Since it was so warm back then it wasn't the cold stress, it was day length that
-        !! gave deciduous trees their deciduous nature.
-
-        select case (pftkind)
-
-        case ('NdlDcdTr','BdlDCoTr','BdlDCoSh')
-
-          if (.not. befSummerSolstice(i)) then ! after summer solstice
-   
-             tempdaylgtloss = 0.15 * max(0., (1. - max(((daylngth(i) - 8.0) & !original
-                                           / (dayl_max(i) - 8.0)), 0.0))**1.0)
-             !tempdaylgtloss = 0.25 * max(0., (1. - max(((daylngth(i) - 8.0) & ! test JM April 14 2022
-             !                              / (dayl_max(i) - 8.0)), 0.0))**1.0)
-             daylgtloss(i,j)    = tempdaylgtloss * gleafmas(i,j)
-             daylgtloss_ns(i,j) = tempdaylgtloss * gleafmas_ns(i,j)
-             daylgtloss_s(i,j)  = tempdaylgtloss * gleafmas_s(i,j)
-
-          end if
-
-        case ('NdlEvgTr','BdlEvgTr','BdlDDrTr','CropC3  ','CropC4  ','GrassC3 ','GrassC4 ',&
-              'BdlEvgSh','Sedge   ')
-
-          ! other pfts, do nothing
-
-        case default
-          print * ,'Unknown CTEM PFT in phenology ',pftkind
-          call errorHandler('phenology', - 8)
-
-        end select
       end if
     end do ! loop 490
   end do ! loop 480

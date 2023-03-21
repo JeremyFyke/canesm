@@ -8,7 +8,7 @@ start: 2004
 end: 2013
 ZRFH: 3
 ZRFM: 3
-PFTs: "31 % C3Grass, 11 % BdlEvgSh, 9 % BdlDCoSh" # use same PFT naming convention as in run_parameters.txt/model code.
+PFTs: "0.31 C3Grass, 0.11 BdlEvgSh, 0.09 BdlDCoSh" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
 landscape_state: "undisturbed"

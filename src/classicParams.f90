@@ -151,8 +151,8 @@ module classicParams
   integer, parameter :: ignd = 20        !< Number of soil layers, set in the code
 
   ! Originally read in from the run parameters file now made static
-  integer, parameter :: ican = 5             !< Number of CLASS (physics) pfts, set in the code
-  integer, parameter :: icc = 12               !< Number of CTEM (biogeochemical) pfts, set in the code
+  integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code
+  integer, parameter :: icc = 9               !< Number of CTEM (biogeochemical) pfts, set in the code
   integer, parameter :: l2max = 3             !< Maximum number of level 2 CTEM PFTs, set in the code
 
   ! These are used for the model checks for these parameters
@@ -294,9 +294,13 @@ module classicParams
   real :: ICAPCWL             !< Interception capacity of canopy over bare ground for liquid water (unitless) 
 
   ! Four-band albedo information
-  real :: REFF0_LAND  ! "climatological" snow grain size, SSA = 60 m^2/kg
-  real :: ZSNMIN
-  real :: ZSNMAX2
+  real :: REFF0_LAND  ! "climatological" effective radius of fresh snow grain size, SSA = 60 m^2/kg
+  real :: ZSNMIN      ! The minimum depth of snowpack, below which the effective radius is kept constant\f$[m]\f$
+  real :: ZSNMAX1     ! A shallow homogeneous layer of snow at the top of the snowpack, 
+                      ! below which there is no transfer of BC between the layer and 
+                      ! underlying snow except for removal of BC by meltwater scavenging (m)
+  real :: ZSNMAX2     ! The maximum depth of the surface snow layer in parameterizations of snow grain size, 
+                      ! corresponding to a typical depth of solar penetration in snow (m)
 
   ! Dry surface layer (DSL) parameters: (G. Meyer, April 2021)
   real :: DSLinit    !< Fraction of the porosity that determines at which moisture value the DSL initiates
@@ -392,9 +396,9 @@ module classicParams
   ! FireMIP value: 1.0
 
   !> parameter m (mean) and b of logistic distribution used for \n
-  !> **Parmlght was increased to 0.8 to make it so areas with higher amounts of
-  !> lightning have higher lterm. The saturation is still the same, but the
-  !> increase is more gradual at low lightning density. JM
+  !! **Parmlght was increased to 0.8 to make it so areas with higher amounts of
+  !! lightning have higher lterm. The saturation is still the same, but the
+  !! increase is more gradual at low lightning density. JM
   real :: parmlght
   real :: parblght                    !< estimating fire likelihood due to lightning
   real :: reparea                     !< typical area representing ctem's fire parameterization (km2)
@@ -582,9 +586,9 @@ module classicParams
   real :: ratioch4                !< methane to carbon dioxide flux scaling factor.
 
   !> ratio of wetland to upland respiration\n
-  !> Use the heterotrophic respiration outputs for soil and litter as the ecosystem basis.  These were summed as "hetrores".
-  !> This respiration is for upland soils; we multiply by wtdryres as the ratio of wetland to upland respiration
-  !> based on literature measurements: Dalva et al. 1997 found 0.5 factor; Segers 1998 found a 0.4 factor. use 0.45 here (unitless)
+  !! Use the heterotrophic respiration outputs for soil and litter as the ecosystem basis.  These were summed as "hetrores".
+  !! This respiration is for upland soils; we multiply by wtdryres as the ratio of wetland to upland respiration
+  !! based on literature measurements: Dalva et al. 1997 found 0.5 factor; Segers 1998 found a 0.4 factor. use 0.45 here (unitless)
   real, dimension(3) :: wtdryres
   real :: lat_thrshld1   !< Northern zone for wetland determination (degrees North)
   real :: lat_thrshld2   !< Boundary with southern zone for wetland determination (degrees North)
@@ -840,6 +844,7 @@ contains
         ICAPCWL, &
         REFF0_LAND, &
         ZSNMIN, &
+        ZSNMAX1, &
         ZSNMAX2, &
         DSLinit, &
         DELTAZ, &
@@ -1188,7 +1193,6 @@ contains
 
   end function findPFTindexes
   !! @}
-
   !> \namespace classicparams
   !! This module holds CLASSIC globally accessible parameters
   !!

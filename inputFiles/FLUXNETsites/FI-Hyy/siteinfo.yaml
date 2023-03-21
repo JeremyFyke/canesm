@@ -12,7 +12,7 @@ PFTs: "0.99 NdlEvgTr, 0.01 BdlDCoTr" # use same PFT naming convention as in run_
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
 landscape_state: "harvested"
-doi: "	10.18140/FLX/1440158"
+doi: "10.18140/FLX/1440158"
 notes: "
 Boreal Forest - Finland
 

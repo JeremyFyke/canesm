@@ -1,12 +1,12 @@
 &classicPFTbasic
 
-! In this header, the basic numbers of PFTs is listed. Below this initial namelist is the parameters for each PFT.
+! In this header, the basic numbers of PFTs are listed. Below this initial namelist is the parameters for each PFT.
 
-! The three parameters below must not be set when the model is compiler in classicParams.f90 (near line 146)
-! Number of PFTs considered by the physics subroutines. This is just a test and must match the initialization file and classicParams.f90.
+! The three parameters below must set when the model is compiled in classicParams.f90 (look near line 146)
+! Number of PFTs considered by the physics subroutines. This is used as a test and must match the initialization file and classicParams.f90.
 testican = 5 ,
 
-! Number of CTEM level PFTs. This is just a test and must match the initialization file and classicParams.f90.
+! Number of CTEM level PFTs. This is used as a test and must match the initialization file and classicParams.f90.
 testicc = 12 ,
 
 ! Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs associated with a single CLASS PFT. This is just a test and must match classicParams.f90.
@@ -298,14 +298,8 @@ DELT = 1800.0,
   REFF0_LAND = 5.452563E-5,
 
   ZSNMIN=5.E-2,          !FLAG - JM adding in Jason Cole's Albedo.
+  ZSNMAX1=10.E-2,        !FLAG - JM adding in Jason Cole's Albedo.
   ZSNMAX2=25.E-2,        !FLAG - JM adding in Jason Cole's Albedo.
-
-  ! Only needed when BCCONC is turned on.
-  ! #  if defined (pla)
-  !REAL, PARAMETER :: ZSNMIN=5.E-2,ZSNMAX1=20.E-2,ZSNMAX2=25.E-2
-  ! #  else
-  ! REAL, PARAMETER :: ZSNMIN=5.E-2,ZSNMAX1=10.E-2,ZSNMAX2=25.E-2
-  ! #  endif
 
 ! Dry surface layer (DSL) parameters: (G. Meyer, Dec 2021)
   ! Fraction of the porosity that determines at which moisture value the DSL initiates (unitless)
