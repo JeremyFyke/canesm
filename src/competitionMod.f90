@@ -145,6 +145,8 @@ contains
         tcurm(i) = 0.0      !< temperature of current month
         srplscur(i) = 0.0   !< current month's water surplus
         defctcur(i) = 0.0   !< current month's water deficit
+        wet_dry_mon_index(i,:) = 0.
+        wet_dry_mon_index2(i,:) = 0.
         dry_season_length_curyr(i) = 0.   !< current year's maximum dry month length
 
         do month = 1,12
@@ -351,8 +353,8 @@ contains
     !                     pfts will decide if they are present in a grid cell or
     !                     not.
 
-    use classicParams,      only : zero, kk, icc, ican, tcoldmin, tcoldmax, twarmmax, &
-                                   gdd5lmt, aridlmt, dryseasonlmt, ctempfts, nol2pfts
+    use classicParams,      only : zero, kk, icc, ican, tcoldmin, tcoldmax, twarmmax, twarmmin, &
+                                   gdd5lmt, aridmin, aridmax, dryseasonmin, dryseasonmax, annsrplsmin, ctempfts, nol2pfts
 
     implicit none
 
@@ -397,26 +399,37 @@ contains
         select case (ctempfts(j))
         case ('NdlEvgTr') !> needleleaf evergreen
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
-              gdd5(i) >= gdd5lmt(sort(j)) ) pftexist(i,j) = .true.
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('NdlDcdTr') !> needleleaf deciduous
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
               twarmm(i) <= twarmmax(sort(j)) .and. &
-              gdd5(i) >= gdd5lmt(sort(j))) pftexist(i,j) = .true.
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('BdlEvgTr') !> broadleaf evergreen
           if (tcoldm(i) >= tcoldmin(sort(j)) .and. &
-              gdd5(i) >= gdd5lmt(sort(j))) pftexist(i,j) = .true.
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
+              dry_season_length(i) <= dryseasonmax(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('BdlDCoTr') !> broadleaf deciduous cold  (see note below 'BdlDDrTr' too)
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
               gdd5(i) >= gdd5lmt(sort(j)) .and. &
-              tcoldm(i) >= tcoldmin (sort(j))) pftexist(i,j) = .true.
+              tcoldm(i) >= tcoldmin (sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('BdlDDrTr') !> broadleaf deciduous dry
           if (tcoldm(i) >= tcoldmin(sort(j)) .and. &
-              aridity(i) >= aridlmt(sort(j)) .and. &
-              dry_season_length(i) >= dryseasonlmt(sort(j))) pftexist(i,j) = .true.
+              aridity(i) >= aridmin(sort(j)) .and. &
+              dry_season_length(i) >= dryseasonmin(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('CropC3  ')
           pftexist(i,j) = .true.
@@ -426,11 +439,15 @@ contains
 
         case ('GrassC3 ')
           !> if (tcoldm(i)<=tcoldmax(sort(j))) then
-          pftexist(i,j) = .true.
+          if ( aridity(i) <= aridmax(sort(j) )) then
+            pftexist(i,j) = .true.
+          end if
 
         case ('GrassC4 ')
-          !> if (tcoldm(i)>=tcoldmin(sort(j))) then
-          pftexist(i,j) = .true.
+          if ( twarmm(i) >= twarmmin(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j))) then
+            pftexist(i,j) = .true.
+          end if
 
         case ('BdlDCoSh')
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
@@ -513,7 +530,7 @@ contains
     use classicParams,       only : zero, kk, numcrops, numgrass, numtreepfts, &
                                     icc, ican, deltat, iccp1, seed, bio2sap, bioclimrt, &
                                     tolrance, crop, grass, numgrass, iccp2, ignd, icp1, &
-                                    nol2pfts, reindexPFTs
+                                    nol2pfts, reindexPFTs, minbare
     use disturbance_scheme,  only : burntobare
 
     use ctemStatevars, only : c_switch
@@ -621,7 +638,7 @@ contains
     real, dimension(nilg,icc - numcrops) :: m1
     real, dimension(nilg,icc - numcrops) :: term2, term3, term4, colterm, deathterm
     real, dimension(nilg,icc - numcrops) :: delfrac
-    real, dimension(nilg) :: cropfrac, vegfrac
+    real, dimension(nilg) :: cropfrac, vegfrac, cropfrac2, vegfrac2, vegfrac3
     real, dimension(nilg,icc) :: chngfrac
     real, dimension(nilg,icc) :: expnterm, mortterm
     real, dimension(nilg,icc) :: pglfmass
@@ -632,8 +649,8 @@ contains
     real, dimension(nilg,icc) :: pnblfmass
     real, dimension(nilg,icc) :: pnrotmass
     real, dimension(nilg,icc) :: pnstmmass
-    real, dimension(nilg,icc) :: pnh4_mass
-    real, dimension(nilg,icc) :: pno3_mass
+    real, dimension(nilg,iccp1) :: pnh4_mass
+    real, dimension(nilg,iccp1) :: pno3_mass
     real, dimension(nilg,icc) :: pfcancmx
     real, dimension(nilg) :: mincfrac
     real, dimension(nilg,icc) :: pbiomasvg, biomasvg
@@ -819,7 +836,10 @@ contains
       end do ! loop 170
 
       cropfrac(i) = 0.0
+      cropfrac2(i) = 0.0
       vegfrac(i) = 0.0
+      vegfrac2(i) = 0.0
+      vegfrac3(i) = 0.0
       temp(i) = 0.0
       t1(i) = 0
       mincfrac(i) = 0.0
@@ -837,6 +857,8 @@ contains
       nvgbiomas(i) = 0.0
       gavgnltms(i) = 0.0
       gavgsnms(i) = 0.0
+      gavgnh4ms(i) = 0.0
+      gavgno3ms(i) = 0.0
       pnltrmass(i,iccp1) = nlitrmass(i,iccp1)
       psonmass(i,iccp1) = soilnmas(i,iccp1)
       pnh4_mass(i,iccp1)  = nh4_mass(i,iccp1)
@@ -1030,7 +1052,7 @@ contains
 
         colterm(i,n) = usec(i,n) * (usefrac(i,n) ** a) ! colonization term
 
-        sum1 = cropfrac(i) + seed ! loop 420 -  minbare
+        sum1 = cropfrac(i)
         do k = 1,n - 1,1
           sum1 = sum1 + usefrac(i,k)
         end do ! loop 420
@@ -1072,27 +1094,22 @@ contains
 
     !> With the minimum seeding fraction prescription, especially for
     !! Lotka Volterra eqns the total veg fraction may exceed 1. to
-    !! prevent this we need to adjust fractional coverage of all non-crop
-    !! pfts that do not have the minimum fraction.
+    !! prevent this we need to adjust fractional coverage of all non-crop pfts.
 
     do i = il1,il2 ! loop 530
       vegfrac(i) = cropfrac(i)   ! total vegetation fraction
-      mincfrac(i) = cropfrac(i)  ! sum of mininum prescribed & crop fractions
     end do ! loop 530
 
     do n = 1,icc - numcrops ! loop 540
       do i = il1,il2 ! loop 541
         vegfrac(i) = vegfrac(i) + usefrac(i,n)
-        if (abs(usefrac(i,n) - seed) <= zero) then
-          mincfrac(i) = mincfrac(i) + usefrac(i,n)
-        end if
       end do ! loop 541
     end do ! loop 540
 
     do n = 1,icc - numcrops ! loop 550
       do i = il1,il2 ! loop 551
-        if (vegfrac(i) > 1.0 .and. abs(usefrac(i,n) - seed) > zero) then
-          term = (1. - mincfrac(i)) / (vegfrac(i) - mincfrac(i))
+        if (vegfrac(i) > 1.0) then
+          term = (1.-cropfrac(i)-minbare)/(vegfrac(i)-cropfrac(i))
           usefrac(i,n) = usefrac(i,n) * term
         end if
       end do ! loop 551
@@ -1443,11 +1460,44 @@ contains
               tracerSoilCMass(i,iccp1,k) = tracerSoilCMass(i,iccp1,k) * term
             end if
           end do
-          fcancmx(i,j) = 0.0 ! FLAG could this cause problems since it is 0 and not seed? JM May 27
+          fcancmx(i,j) = seed
 
         end if
       end do ! loop 691
     end do ! loop 690
+
+    !> With the minimum seeding fraction prescription, especially for
+    !! Lotka Volterra eqns the total veg fraction may exceed 1. to
+    !! prevent this we need to adjust fractional coverage of all non-crop pfts.
+    do j = 1,icc
+      do i = il1,il2
+        vegfrac2(i) = vegfrac2(i) + fcancmx(i,j)
+      end do
+      if (crop(j)) then
+        cropfrac2(i) = cropfrac2(i) + fcancmx(i,j)
+      end if
+    end do
+    do j = 1,icc
+      do i = il1,il2
+        if (vegfrac2(i) > 1.0) then
+          term = (1.-cropfrac2(i)-minbare)/(vegfrac2(i)-cropfrac2(i))
+          fcancmx(i,j) = fcancmx(i,j) * term
+        end if
+      end do
+    end do
+    !> Check again that total veg frac doesn't exceed 1.
+    do j = 1,icc
+      do i = il1,il2
+        vegfrac3(i) = vegfrac3(i) + fcancmx(i,j)
+      end do
+    end do
+    do i = il1,il2 ! loop 580
+      if (vegfrac3(i) > 1.0 + 1.e-5) then
+        write(6, * )'vegetation fraction in cell ',i,' greater than'
+        write(6, * )'1.0 and equal to ',vegfrac3(i)
+        call errorHandler('competition', - 6)
+      end if
+    end do ! loop 580
 
     !> Spread litter and soil c over all pfts and the barefrac
     do j = 1,icc ! loop 700

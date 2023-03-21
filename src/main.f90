@@ -302,6 +302,8 @@ contains
     mainModelLoop: do while (run_model)
 
       leapnow = .false.
+      ! Check if this year is a leap year, and if so adjust the monthdays, monthend and mmday values.
+      if (leap) call findLeapYears(iyear,leapnow,lastDOY)
 
       !
       !> Update the meteorological forcing data for current time step
@@ -336,9 +338,6 @@ contains
               end if 
             end do
           end do          
-  
-          ! Check if this year is a leap year, and if so adjust the monthdays, monthend and mmday values.
-          if (leap) call findLeapYears(iyear,leapnow,lastDOY)
   
           ! If needed, update values that were read in from the accessory input files (popd, wetlands, lightning...)
           if (ctem_on) then
@@ -457,7 +456,7 @@ contains
         if (doAnnualOutput) call ctem_annual_aw(lonLocalIndex, latLocalIndex, iday, runyr, nltest, nmtest, lastDOY)
         
       end if
-        
+
       ! Increment the consecDays if it is the end of the day. This  
       ! is used to create timestamps for the output files.
       if (NCOUNT == NDAY) consecDays = consecDays + 1.
@@ -499,7 +498,6 @@ contains
           metTimeIndex = 1
         end if
       end if
-
 
     end do mainModelLoop ! MAIN MODEL LOOP
 

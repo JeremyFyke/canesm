@@ -181,8 +181,8 @@ contains
                   pfcancmx, nfcancmx, gleafmas, gleafmas_ns, gleafmas_s, & ! In / Out
                   bleafmas, stemmass, stemmass_ns, stemmass_s, & ! In / Out
                   rootmass, rootmass_ns, rootmass_s, & ! In / Out
-                  litrmass, soilcmas, vgbiomas, gavgltms, & ! In / Out
-                  gavgscms, fcancmx, fcanmx, ngleafmas, ngleafmas_ns, & ! In / Out
+                  litrmass, soilcmas, vgbiomas, nvgbiomas, gavgltms, nlitrmass_g, & ! In / Out
+                  gavgscms, soilnmas_g, nh4_mass_g, no3_mass_g, fcancmx, fcanmx, ngleafmas, ngleafmas_ns, & ! In / Out
                   ngleafmas_s, nbleafmas, nstemmass, nstemmass_ns, & ! In / Out
                   nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, & ! In / Out
                   nlitrmass, soilnmas, nh4_mass, no3_mass, & ! In / Out
@@ -273,6 +273,7 @@ contains
     real, intent(inout) :: fcancmx(nilg,icc)    !< max. fractional coverages of ctem's 9 pfts.
     real, intent(inout) :: pfcancmx(nilg,icc)   !< previous max. fractional coverages of ctem's 9 pfts.
     real, intent(inout) :: vgbiomas(nilg)       !< grid averaged vegetation biomass, kg c/m2
+    real, intent(inout) :: nvgbiomas(nilg)       !< grid averaged vegetation biomass, kg c/m2
     real, intent(inout) :: soilnmas(nilg,iccp2) !< soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
     real, intent(inout) :: nlitrmass(nilg,iccp2) !< litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
     real, intent(inout) :: soilcmas(nilg,iccp2,ignd) !< soil c mass in kg c/m2, for the 9 pfts + bare
@@ -280,6 +281,10 @@ contains
 
     real, intent(inout) :: gavgltms(nilg)       !< grid averaged litter mass including the LUC product pool, kg c/m2
     real, intent(inout) :: gavgscms(nilg)       !< grid averaged soil c mass including the LUC product pool, kg c/m2
+    real, intent(inout) :: nlitrmass_g(nilg)
+    real, intent(inout) :: soilnmas_g(nilg)
+    real, intent(inout) :: nh4_mass_g(nilg)
+    real, intent(inout) :: no3_mass_g(nilg)
     real, intent(inout) :: nfcancmx(nilg,icc)   !< next max. fractional coverages of ctem's 9 pfts.
     real, intent(inout) :: fcanmx(nilg,icp1)    !< fractional coverages of class 4 pfts (these are found based on new fcancmxs)
     real, intent(inout) :: tracerGLeafMass(:,:)      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
@@ -367,10 +372,17 @@ contains
     real :: ntotdms1(nilg) !< total c mass (dead) litter after luc treatment
     real :: ntotdnms1(nilg) !< total N mass (dead) litter after luc treatment
     real :: pvgbioms(nilg) !< Vegetation biomass on entering subroutine
+    real :: pvgbiomsn(nilg) !< Vegetation biomass on entering subroutine
     real :: pgavltms(nilg) !< Litter mass on entering subroutine
     real :: pgavscms(nilg) !< Soil C mass on entering subroutine
     real :: pluclitpool(nilg) !< LUC paper pool on entering subroutine
     real :: plucscpool(nilg) !< LUC furniture pool on entering subroutine
+    real :: pgavltmsn(nilg)
+    real :: pgavscmsn(nilg)
+    real :: pgavnh4(nilg)
+    real :: pgavno3(nilg)
+    real :: pluclitpooln(nilg)
+    real :: plucscpooln(nilg)
     real :: redubmas2      !<
     real :: redunbmas2     !<
     real :: totdmas2(nilg) !< total c mass (dead) soil c
@@ -379,8 +391,6 @@ contains
     real :: totdno3mas2(nilg) !< total N mass (dead) no3
     real :: ntotdms2(nilg) !< total c mass (dead) soil c after luc treatment
     real :: ntotdnms2(nilg)   !< total N mass (dead) soil N after luc treatment
-    real :: ntotdnh4ms2(nilg) !< total NH4 mass (dead) soil NH4 after luc treatment
-    real :: ntotdno3ms2(nilg) !< total NO3 mass (dead) soil NO3 after luc treatment
     real :: ntotdnh4ms(nilg)  !<
     real :: ntotdno3ms(nilg)  !<
     real :: pftarrays(nilg,icc - numcrops) !<
@@ -513,15 +523,26 @@ contains
         end do ! loop 270
 
         pvgbioms(i) = vgbiomas(i)  ! store grid average quantities in
+        pvgbiomsn(i) = nvgbiomas(i)  ! store grid average quantities in
         pgavltms(i) = gavgltms(i)  ! temporary arrays
         pgavscms(i) = gavgscms(i)
         pluclitpool(i) = litrmass(i,iccp2,1)  ! LUC product pools are stored in first layer.
         plucscpool(i) = soilcmas(i,iccp2,1) ! LUC product pools are stored in first layer.
+        pgavltmsn(i) = nlitrmass_g(i)  ! temporary arrays
+        pgavscmsn(i) = soilnmas_g(i)
+        pgavnh4(i) = nh4_mass_g(i)
+        pgavno3(i) = no3_mass_g(i)
+        pluclitpooln(i) = nlitrmass(i,iccp2)  ! LUC product pools are stored in first layer.
+        plucscpooln(i) = soilnmas(i,iccp2) ! LUC product pools are stored in first layer.
 
         vgbiomas(i) = 0.0
+        nvgbiomas(i) = 0.0
         gavgltms(i) = 0.0
         gavgscms(i) = 0.0
-
+        nlitrmass_g(i) = 0.0
+        soilnmas_g(i) = 0.0
+        nh4_mass_g(i) = 0.0
+        no3_mass_g(i) = 0.0
 
         grsumcom(i) = 0.0          ! grid sum of combustion carbon for all
         grsumncom(i) = 0.0         ! grid sum of combustion nitrogen for all
@@ -577,9 +598,7 @@ contains
         ntotdnms2(i)   = 0.0       ! total N mass (dead) soil N
         ntotdnh4ms(i) = 0.0
         ntotdno3ms(i) = 0.0
-        ntotdnh4ms2(i) = 0.0
         ntotdnh4ms(i) = 0.0
-        ntotdno3ms2(i) = 0.0
         ntotdno3ms(i) = 0.0
 
         lucemcom(i) = 0.0
@@ -1163,6 +1182,18 @@ contains
         lucltrinn(i) = grdennpap(i)
         lucsocinn(i) = grdennfur(i)
 
+        ! If the entire grid cell is bare ground, add lucemcom to the litter C pool:
+        if (( 1 - barefrac(i) ) < zero ) then
+          do j = 1,icc
+            if (fcancmx(i,j) > zero) then
+              litrmass(i,j,1)=litrmass(i,j,1)+lucemcom(i)
+              if (Ncycle_on) nlitrmass(i,j) = nlitrmass(i,j) + lucemcomn(i)
+            end if
+          end do
+          lucemcom(i) = 0.0
+          lucemcomn(i) = 0.0
+        end if
+
         !> convert all land use change fluxes to u-mol CO2-C/m2.sec
         lucemcom(i) = lucemcom(i) * 963.62
         lucltrin(i) = lucltrin(i) * 963.62
@@ -1264,19 +1295,29 @@ contains
         do j = 1,icc
           vgbiomas(i) = vgbiomas(i) + fcancmx(i,j) * (gleafmas(i,j) + &
                         bleafmas(i,j) + stemmass(i,j) + rootmass(i,j))
+          nvgbiomas(i) = nvgbiomas(i) + fcancmx(i,j) * (ngleafmas(i,j) + &
+                        nbleafmas(i,j) + nstemmass(i,j) + nrootmass(i,j))
           do k = 1,ignd
             gavgltms(i)=gavgltms(i)+fcancmx(i,j)*litrmass(i,j,k)
             gavgscms(i)=gavgscms(i)+fcancmx(i,j)*soilcmas(i,j,k)
           end do
+          nlitrmass_g(i)=nlitrmass_g(i)+fcancmx(i,j)*nlitrmass(i,j)
+          soilnmas_g(i)=soilnmas_g(i)+fcancmx(i,j)*soilnmas(i,j)
+          nh4_mass_g(i)=nh4_mass_g(i)+fcancmx(i,j)*nh4_mass(i,j)
+          no3_mass_g(i)=no3_mass_g(i)+fcancmx(i,j)*no3_mass(i,j)
         end do ! loop 750
         do k = 1,ignd
           gavgltms(i)=gavgltms(i)+( barefrac(i)*litrmass(i,iccp1,k) )
           gavgscms(i)=gavgscms(i)+( barefrac(i)*soilcmas(i,iccp1,k) )
         end do
+        nlitrmass_g(i)=nlitrmass_g(i)+barefrac(i)*nlitrmass(i,iccp1)
+        soilnmas_g(i)=soilnmas_g(i)+barefrac(i)*soilnmas(i,iccp1)
+        nh4_mass_g(i)=nh4_mass_g(i)+barefrac(i)*nh4_mass(i,iccp1)
+        no3_mass_g(i)=no3_mass_g(i)+barefrac(i)*no3_mass(i,iccp1)
         !>
         !> just like total amount of carbon must balance,the grid averaged densities must also balance
         !>
-          if ( abs(pvgbioms(i) + pgavltms(i) + pgavscms(i) &
+        if ( abs(pvgbioms(i) + pgavltms(i) + pgavscms(i) &
                  + pluclitpool(i) + plucscpool(i) &
                  - vgbiomas(i) - gavgltms(i) - gavgscms(i) &
                  - litrmass(i,iccp2,1) - soilcmas(i,iccp2,1) &
@@ -1300,6 +1341,41 @@ contains
           write(6, * )'diff = ',abs((pvgbioms(i) + pgavltms(i) + pgavscms(i)) &
           - (vgbiomas(i) + gavgltms(i) + gavgscms(i) + grdencom(i)))
           write(6, * )'tolrance = ',tolrance
+          call errorHandler('luc', - 16)
+        end if
+        if ( abs(pvgbiomsn(i) + pgavltmsn(i) + pgavscmsn(i) &
+                  + pluclitpooln(i) + plucscpooln(i) + pgavnh4(i) + pgavno3(i) &
+                  - nvgbiomas(i) - nlitrmass_g(i) - soilnmas_g(i) - nh4_mass_g(i) - no3_mass_g(i) &
+                  - nlitrmass(i,iccp2) - soilnmas(i,iccp2) &
+                  - grdenncom(i)) > tolrance) then
+          write(6, * )'iday = ',iday
+          write(6, * )'at grid cell = ',i
+          write(6, * )'pbarefra(i) = ',pbarefra(i)
+          write(6, * )'barefrac(i) = ',barefrac(i)
+          write(6, * )'pfcancmx(i,j) = ',(pfcancmx(i,j),j = 1,icc)
+          write(6, * )'nfcancmx(i,j) = ',(nfcancmx(i,j),j = 1,icc)
+          write(6, * )'total nitrogen density does not balance after luc'
+          write(6, * )'pvgbiomsn(i) = ',pvgbiomsn(i)
+          write(6, * )'pgavltmsn(i) = ',pgavltmsn(i)
+          write(6, * )'pgavscmsn(i) = ',pgavscmsn(i)
+          write(6, * )'pluclitpooln(i) = ',pluclitpooln(i)
+          write(6, * )'plucscpooln(i) = ',plucscpooln(i)
+          write(6, * )'pgavnh4(i) = ',pgavnh4(i)
+          write(6, * )'pgavno3(i) = ',pgavno3(i)
+          write(6, * )'nvgbiomas(i) = ',nvgbiomas(i)
+          write(6, * )'nlitrmass_g(i) = ',nlitrmass_g(i)
+          write(6, * )'soilnmas_g(i) = ',soilnmas_g(i)
+          write(6, * )'nh4_mass_g(i) = ',nh4_mass_g(i)
+          write(6, * )'no3_mass_g(i) = ',no3_mass_g(i)
+          write(6, * )'nlitrmass(i,iccp2) = ',nlitrmass(i,iccp2)
+          write(6, * )'soilnmas(i,iccp2) = ',soilnmas(i,iccp2)
+          write(6, * )'grdenncom(i) = ',grdenncom(i)
+          write(6, * )'tolrance = ',tolrance
+          write(6, * )'diff = ',abs(pvgbiomsn(i) + pgavltmsn(i) + pgavscmsn(i) &
+          + pluclitpooln(i) + plucscpooln(i) + pgavnh4(i) + pgavno3(i) &
+          - nvgbiomas(i) - nlitrmass_g(i) - soilnmas_g(i) - nh4_mass_g(i) - no3_mass_g(i) &
+          - nlitrmass(i,iccp2) - soilnmas(i,iccp2) &
+          - grdenncom(i))
           call errorHandler('luc', - 16)
         end if
 
@@ -1326,7 +1402,7 @@ contains
   subroutine adjustLucFracs (i, onetile_perPFT, nfcancmxrow, &
                              bare_ground_frac, PFTCompetition)
 
-    use classicParams, only : nlat, nmos, icc, seed
+    use classicParams, only : nlat, nmos, icc
 
     implicit none
 
@@ -1349,7 +1425,7 @@ contains
     tot = 0.0
 
     if (PFTCompetition) then
-      min_val = seed
+      min_val = 0.
     else
       min_val = 0.
     end if
@@ -1398,7 +1474,7 @@ contains
 
   subroutine adjustFracsComp (il1, il2, nilg, iday, pfcancmx, yesfrac, delfrac, outdelfrac)
 
-    use classicParams, only : icc, crop, zero, seed
+    use classicParams, only : icc, crop, zero
 
     implicit none
 
@@ -1439,13 +1515,6 @@ contains
           fmy(i,j) = pfcancmx(i,j) + (real(iday - 1) * delfrac(i,j)) ! previous day
           chgcrop(i) = chgcrop(i) + (fmx(i,j) - fmy(i,j))
           cropfrac(i) = cropfrac(i) + fmx(i,j)
-        else
-          !> add the seed fracs to the cropfrac for use below since we can't take
-          !> area from a pft that only has a seed fraction.
-          if (yesfrac(i,j) == seed) then
-            cropfrac(i) = cropfrac(i) + seed
-          end if
-
         end if
       end do
     end do
@@ -1460,7 +1529,7 @@ contains
 
         !> Adjust the non-crop PFT fractions to find their proportional fraction that does not include crops.
         do j = 1,icc
-          if (.not. crop(j) .and. yesfrac(i,j) > seed) then
+          if (.not. crop(j)) then
 
             adjus_fracs(i,j) = yesfrac(i,j) / (1. - cropfrac(i))
             outdelfrac(i,j) = chgcrop(i) * adjus_fracs(i,j)

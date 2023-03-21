@@ -711,7 +711,7 @@ contains
                gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
                bleafmas, stemmass, stemmass_ns, stemmass_s, & ! In/Out
                rootmass, rootmass_ns, rootmass_s, litrmass, & ! In/Out
-               soilcmas, vgbiomas, gavgltms, gavgscms, & ! In/Out
+               soilcmas, vgbiomas, nvgbiomas, gavgltms, nlitrmass_g, gavgscms, soilnmas_g, nh4_mass_g, no3_mass_g, & ! In/Out
                fcancmx, fcanmx, ngleafmas, ngleafmas_ns, & ! In/Out
                ngleafmas_s, nbleafmas, nstemmass, nstemmass_ns, & ! In/Out
                nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
