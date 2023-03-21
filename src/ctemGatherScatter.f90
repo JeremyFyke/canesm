@@ -1187,7 +1187,7 @@ contains
         sandrow(ilmos(k),jlmos(k),l)     = sandgat(k,l)
         clayrow(ilmos(k),jlmos(k),l)     = claygat(k,l)
         orgmrow(ilmos(k),jlmos(k),l)     = orgmgat(k,l)
-        tbaraccrow_m(ilmos(k),jlmos(k),l) = tbaraccgat_m(k,l)
+        !tbaraccrow_m(ilmos(k),jlmos(k),l) = tbaraccgat_m(k,l)
         ! thlqaccrow_m(ilmos(k),jlmos(k),l)= thlqaccgat_m(k,l)
         ! thicaccrow_m(ilmos(k),jlmos(k),l)= thicaccgat_m(k,l)
       end do

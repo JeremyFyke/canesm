@@ -23,9 +23,10 @@ subroutine energyWaterBalanceCheck (ISTEP, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3ST
   !     *                         CHANGES IN HEAT AND WATER STORAGE OVER
   !     *                         CURRENT TIMESTEP.
   !
-  use generalUtils,   only : abandonCell
+  !use generalUtils,   only : abandonCell
   use classicParams,  only : DELT, TFREZ, HCPW, HCPICE, HCPSND, SPHW, &
                              SPHICE, SPHVEG, RHOW, RHOICE
+  use classStateVars, only : class_gat
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
 
@@ -312,15 +313,17 @@ subroutine energyWaterBalanceCheck (ISTEP, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3ST
       end do ! loop 250
       !
       if (ABS(CTVSTP(I) - QSUMV) > 1.0) then
+        write(6,*),'Longitude,Latitude:',class_gat%dlongat(i),class_gat%dlatgat(i)
         write(6,6441) N,CTVSTP(I),QSUMV
 6441    format(2X,'CANOPY ENERGY BALANCE  ',I8,2F20.8)
         write(6,6450) FSGV(I),FLGV(I),HFSC(I), &
               HEVC(I),HMFC(I),HTCC(I)
         write(6,6450) RCAN(I),SCAN(I),TCAN(I)
         ! CALL EXIT
-        call abandonCell
+        call errorHandler('energyWaterBalanceCheck', - 1)
       end if
       if (ABS(CTSSTP(I) - QSUMS) > 7.0) then
+        write(6,*),'Longitude,Latitude:',class_gat%dlongat(i),class_gat%dlatgat(i)
         write(6,6442) N,I,CTSSTP(I),QSUMS
 6442    format(2X,'SNOW ENERGY BALANCE  ',2I8,2F20.8)
         write(6,6450) FSGS(I),FLGS(I),HFSS(I), &
@@ -328,9 +331,10 @@ subroutine energyWaterBalanceCheck (ISTEP, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3ST
         write(6,6450) TSNOW(I),SNO(I),WSNOW(I)
         write(6,6451) FCS(I),FGS(I),FC(I),FG(I)
         ! CALL EXIT
-        call abandonCell
+        call errorHandler('energyWaterBalanceCheck', - 2)
       end if
       if (ABS(CT1STP(I) - QSUM1) > 5.0) then
+        write(6,*),'Longitude,Latitude:',class_gat%dlongat(i),class_gat%dlatgat(i)
         write(6,6443) N,I,CT1STP(I),QSUM1
         write(6,6450) FSGG(I),FLGG(I),HFSG(I), &
              HEVG(I),HMFG(I,1),HTC(I,1)
@@ -347,9 +351,10 @@ subroutine energyWaterBalanceCheck (ISTEP, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3ST
              DELZW(I,1),DELZW(I,2),DELZW(I,3)
 6443    format(2X,'LAYER 1 ENERGY BALANCE  ',2I8,2F20.8)
         ! CALL EXIT
-        call abandonCell
+        call errorHandler('energyWaterBalanceCheck', - 3)
       end if
       if (ABS(CT2STP(I) - QSUM2) > 5.0) then
+        write(6,*),'Longitude,Latitude:',class_gat%dlongat(i),class_gat%dlatgat(i)
         write(6,6444) N,I,CT2STP(I),QSUM2
 6444    format(2X,'LAYER 2 ENERGY BALANCE  ',2I8,2F20.8)
         write(6,6450) HMFG(I,2),HTC(I,2), &
@@ -362,9 +367,10 @@ subroutine energyWaterBalanceCheck (ISTEP, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3ST
              DELZW(I,2),HCPS(I,2),DELZW(I,3)
 6451    format(2X,7E20.6)
         ! CALL EXIT
-        call abandonCell
+        call errorHandler('energyWaterBalanceCheck', - 4)
       end if
       if (ABS(CT3STP(I) - QSUM3) > 10.0) then
+        write(6,*),'Longitude,Latitude:',class_gat%dlongat(i),class_gat%dlatgat(i)
         write(6,6445) N,I,CT3STP(I),QSUM3
 6445    format(2X,'LAYER 3 ENERGY BALANCE  ',2I8,2F20.8)
         write(6,6450) HMFG(I,3),HTC(I,3), &
@@ -372,14 +378,16 @@ subroutine energyWaterBalanceCheck (ISTEP, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3ST
         write(6,6450) THLIQ(I,3),THICE(I,3),HCPS(I,3), &
                        THPOR(I,3),DELZW(I,3)
         ! CALL EXIT
+        call errorHandler('energyWaterBalanceCheck', - 5)
       end if
       if (ABS(WTVSTP(I) - WSUMV) > 1.0E-3) then
         write(6,6446) N,WTVSTP(I),WSUMV
 6446    format(2X,'CANOPY WATER BALANCE  ',I8,2F20.8)
         ! CALL EXIT
-        call abandonCell
+        call errorHandler('energyWaterBalanceCheck', - 6)
       end if
       if (ABS(WTSSTP(I) - WSUMS) > 1.0E-2) then
+        write(6,*),'Longitude,Latitude:',class_gat%dlongat(i),class_gat%dlatgat(i)
         write(6,6447) N,I,WTSSTP(I),WSUMS
 6447    format(2X,'SNOW WATER BALANCE  ',2I8,2F20.8)
         write(6,6450) PCPN(I) * DELT,QFN(I) * DELT, &
@@ -387,9 +395,10 @@ subroutine energyWaterBalanceCheck (ISTEP, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3ST
         write(6,6450) SNO(I),WSNOW(I),TSNOW(I) - TFREZ
         write(6,6451) FCS(I),FGS(I),FC(I),FG(I)
         ! CALL EXIT
-        call abandonCell
+        call errorHandler('energyWaterBalanceCheck', - 7)
       end if
       if (ABS(WTGSTP(I) - WSUMG) > 1.0E-1) then
+        write(6,*),'Longitude,Latitude:',class_gat%dlongat(i),class_gat%dlatgat(i)
         write(6,6448) N,I,WTGSTP(I),WSUMG
 6448    format(2X,'GROUND WATER BALANCE  ',2I8,2F20.8)
         write(6,6450) PCPG(I) * DELT,QFG(I) * DELT, &
@@ -405,7 +414,7 @@ subroutine energyWaterBalanceCheck (ISTEP, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3ST
 6450    format(2X,7F15.6)
         write(6,6451) FCS(I),FGS(I),FC(I),FG(I)
         ! CALL EXIT
-        call abandonCell
+        call errorHandler('energyWaterBalanceCheck', - 8)
       end if
     end do ! loop 400
 

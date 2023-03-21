@@ -396,6 +396,7 @@ module classStateVars
   end type class_gather
 
   type (class_gather), save, target :: class_gat
+  !$omp threadprivate(class_gat)
 
   ! ================================================================================
   !> Physics variables in the 'rotated' (rot) structure
@@ -760,6 +761,7 @@ module classStateVars
   end type class_rotated
 
   type (class_rotated), save, target :: class_rot
+  !$omp threadprivate(class_rot)
 
   !=================================================================================
   !> CLASS's monthly and annual outputs

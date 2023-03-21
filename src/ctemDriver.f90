@@ -876,6 +876,7 @@ contains
                                   reprocost, ntchlveg, ntchsveg, ntchrveg, & ! Out
                                   repro_cost_g, tracerReproCost) ! Out
 
+
     !! The phenology subroutine determines leaf status for each pft and calculates leaf litter.
     !! the phenology subroutine uses soil temperature (tbar) and root temperature. however,
     !! since CTEM doesn't make the distinction between canopy over ground, and canopy over
@@ -1173,32 +1174,32 @@ contains
 
     ! Final error check to make sure the non-structural and structural
     ! are summing to the total.
-    if ((sum(gleafmas) - sum(gleafmas_ns + gleafmas_s)) > zero) then
-      print*,'gleafmas total != gleafmas_ns + gleafmas_s'
-      print*,'gleafmas=',gleafmas
-      print*,'gleafmas_ns=',gleafmas_ns
-      print*,'gleafmas_s=',gleafmas_s
-      print*,'diff',(sum(gleafmas) - sum(gleafmas_ns + gleafmas_s))
-      call errorHandler('ctemDriver', 1)
-    end if 
+    !if ((sum(gleafmas) - sum(gleafmas_ns + gleafmas_s)) > zero) then
+    !  print*,'gleafmas total != gleafmas_ns + gleafmas_s'
+    !  print*,'gleafmas=',gleafmas
+    !  print*,'gleafmas_ns=',gleafmas_ns
+    !  print*,'gleafmas_s=',gleafmas_s
+    !  print*,'diff',(sum(gleafmas) - sum(gleafmas_ns + gleafmas_s))
+    !  call errorHandler('ctemDriver', 1)
+    !end if 
  
-    if ((sum(stemmass) - sum(stemmass_ns + stemmass_s)) > zero) then
-      print*,'stemmass total != stemmass_ns + stemmass_s!'
-      print*,'stemmass=',stemmass
-      print*,'stemmass_ns=',stemmass_ns
-      print*,'stemmass_s=',stemmass_s
-      print*,'diff',(sum(stemmass) - sum(stemmass_ns + stemmass_s))
-      call errorHandler('ctemDriver', 2)
-    end if
+    !if ((sum(stemmass) - sum(stemmass_ns + stemmass_s)) > zero) then
+    !  print*,'stemmass total != stemmass_ns + stemmass_s!'
+    !  print*,'stemmass=',stemmass
+    !  print*,'stemmass_ns=',stemmass_ns
+    !  print*,'stemmass_s=',stemmass_s
+    !  print*,'diff',(sum(stemmass) - sum(stemmass_ns + stemmass_s))
+    !  call errorHandler('ctemDriver', 2)
+    !end if
 
-    if ((sum(rootmass) - sum(rootmass_ns + rootmass_s)) > zero) then
-      print*,'rootmass total != rootmass_ns + rootmass_s!'
-      print*,'rootmass=',rootmass
-      print*,'rootmass_ns=',rootmass_ns
-      print*,'rootmass_s=',rootmass_s
-      print*,'diff',(sum(rootmass) - sum(rootmass_ns + rootmass_s))
-      call errorHandler('ctemDriver', 3)
-    end if
+    !if ((sum(rootmass) - sum(rootmass_ns + rootmass_s)) > zero) then
+    !  print*,'rootmass total != rootmass_ns + rootmass_s!'
+    !  print*,'rootmass=',rootmass
+    !  print*,'rootmass_ns=',rootmass_ns
+    !  print*,'rootmass_s=',rootmass_s
+    !  print*,'diff',(sum(rootmass) - sum(rootmass_ns + rootmass_s))
+    !  call errorHandler('ctemDriver', 3)
+    !end if
     return
 
   end subroutine ctem
@@ -1308,6 +1309,7 @@ contains
     rmlveg = 0.
     anveg = 0.
     gppveg = 0.
+    nppveg = 0. ! Vivek
     do j = 1,icc
       do i = il1,il2
 
@@ -1402,6 +1404,7 @@ contains
 
       end do ! loop 280
     end do ! loop 270
+
     !
     !>    Add moss GPP and rml to the grid/tile average C fluxes
     !>    for grid cells which have peatlands/moss

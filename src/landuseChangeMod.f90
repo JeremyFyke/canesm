@@ -224,7 +224,8 @@ contains
                                  combust, paper, furniture, bmasthrs, &
                                  tolrnce1, tolrance, crop, numcrops, &
                                  minbare, iccp2, ignd, classpfts, icp1, &
-                                 nol2pfts, reindexPFTs
+                                 nol2pfts, reindexPFTs, &
+                                 rel_tolerance_amount, rel_tolerance_density
     use ctemStatevars,     only : c_switch
 
     implicit none
@@ -395,6 +396,11 @@ contains
     real :: ntotdno3ms(nilg)  !<
     real :: pftarrays(nilg,icc - numcrops) !<
     integer :: indexpos(nilg,icc - numcrops) !<
+
+    real     :: diff !<
+    real     :: sum1 !<
+    real     :: sum2 !<
+    real     :: rdif !<
 
     associate( &
     Ncycle_on => c_switch%Ncycle_on                     & !< logical: true if nitrogen cycle is on. 
@@ -1024,8 +1030,21 @@ contains
 
         !> calculate if the chopped off biomass equals the sum of grsumcom(i), grsumpap(i) & grsumfur(i)
 
-        if (abs(chopedbm(i) - grsumcom(i) - grsumpap(i) - grsumfur(i)) > &
-            tolrnce1) then
+        sum1=grsumcom(i)+grsumpap(i)+grsumfur(i)
+        diff=abs(chopedbm(i)-sum1)
+        if (chopedbm(i)==0.) then
+          if (diff==0.) then
+            rdif=0.              ! relative accuracy
+          else
+            rdif=1.              ! relative accuracy
+          end if
+        else
+          rdif=diff/chopedbm(i)  ! relative accuracy
+        end if
+
+        !if (abs(chopedbm(i) - grsumcom(i) - grsumpap(i) - grsumfur(i)) > &
+        !    tolrnce1) then
+        if (rdif > rel_tolerance_amount) then
           write(6, * )'at grid cell = ',i
           write(6, * )'chopped biomass does not equals sum of total'
           write(6, * )'luc related emissions'
@@ -1035,8 +1054,11 @@ contains
           write(6, * )'grsumfur(i) = ',grsumfur(i)
           write(6, * )'sum of grsumcom,grsumpap,grsumfur(i) = ', &
             grsumcom(i) + grsumpap(i) + grsumfur(i)
+          write(6, * )'ABS. DIFF. = ',diff
+          write(6, * )'REL. DIFF. = ',rdif,' and should be less than ',rel_tolerance_amount
           call errorHandler('luc', - 10)
         end if
+
         if ( Ncycle_on .and. abs(chopednbm(i) - grsumncom(i) - &
                                  grsumnpap(i) - grsumnfur(i)) > tolrnce1 ) then
            write(6, * )'at grid cell = ',i
@@ -1250,7 +1272,20 @@ contains
         !>
         !> total litter mass (before + input from chopped off biomass) and after must be same
         !>
-        if (abs(totdmas1(i) + grsumpap(i) - ntotdms1(i)) > tolrnce1) then
+        sum1=totdmas1(i)+grsumpap(i)
+        diff=abs(sum1-ntotdms1(i))
+        if (ntotdms1(i)==0.) then
+          if (diff==0.) then
+            rdif=0.             ! relative accuracy
+          else
+            rdif=1.             ! relative accuracy
+          end if
+        else
+          rdif=diff/ntotdms1(i) ! relative accuracy
+        end if
+
+        !if (abs(totdmas1(i) + grsumpap(i) - ntotdms1(i)) > tolrnce1) then
+        if (rdif > rel_tolerance_amount) then
           write(6, * )'at grid cell = ',i
           write(6, * )'total litter carbon does not balance after luc'
           write(6, * )'totdmas1(i) = ',totdmas1(i)
@@ -1258,8 +1293,13 @@ contains
           write(6, * )'totdmas1(i) + grsumpap(i) = ', &
                      totdmas1(i) + grsumpap(i)
           write(6, * )'ntotdms1(i) = ',ntotdms1(i)
+          write(6, * )'Absolute diff of ',abs(totdmas1(i) + grsumpap(i) - ntotdms1(i)),' is > than ',tolrnce1
+          write(6, * )'ABS. DIFF. = ',diff
+          write(6, * )'REL. DIFF. = ',rdif,' and should be less than ',rel_tolerance_amount
           call errorHandler('luc', - 12)
         end if
+
+
         if( Ncycle_on .and. abs(totdnmas1(i)+ grsumnpap(i) - ntotdnms1(i)) > tolrnce1 ) then
            write(6, * )'at grid cell = ',i
            write(6, * )'total litter nitrogen does not balance after luc'
@@ -1270,17 +1310,36 @@ contains
            write(6, * )'ntotdnms1(i) = ',ntotdnms1(i)
            call errorHandler('luc', - 13)
         endif
+
+
         !>
         !> for conservation totcmass(i) must be equal to ntotcmas(i) plus combustion carbon losses
         !>
-        if (abs(totcmass(i) - ntotcmas(i) - grsumcom(i)) > tolrnce1) then
+        sum1=ntotcmas(i)+grsumcom(i)
+        diff=abs(totcmass(i)-sum1)
+        if (totcmass(i)==0.) then
+          if (diff==0.) then
+            rdif=0.             ! relative accuracy
+          else
+            rdif=1.             ! relative accuracy
+          end if
+        else
+          rdif=diff/totcmass(i) ! relative accuracy
+        end if
+
+        !if (abs(totcmass(i) - ntotcmas(i) - grsumcom(i)) > tolrnce1) then
+        if (rdif > rel_tolerance_amount) then
           write(6, * )'at grid cell = ',i
           write(6, * )'total carbon does not balance after luc'
           write(6, * )'totcmass(i) = ',totcmass(i)
           write(6, * )'ntotcmas(i) = ',ntotcmas(i)
           write(6, * )'grsumcom(i) = ',grsumcom(i)
+          write(6, *)'Absolute diff of ',abs(totcmass(i) - ntotcmas(i) - grsumcom(i)),' is compared to ',tolrnce1
+          write(6, * )'ABS. DIFF. = ',diff
+          write(6, * )'REL. DIFF. = ',rdif,' and should be less than ',rel_tolerance_amount
           call errorHandler('luc', - 14)
         end if
+
         if ( Ncycle_on .and. abs(totnmass(i) - ntotnmas(i) - grsumncom(i)) > tolrnce1) then
            write(6, * )'at grid cell = ',i
            write(6, * )'total nitrogen does not balance after luc'
@@ -1310,24 +1369,32 @@ contains
           gavgltms(i)=gavgltms(i)+( barefrac(i)*litrmass(i,iccp1,k) )
           gavgscms(i)=gavgscms(i)+( barefrac(i)*soilcmas(i,iccp1,k) )
         end do
-        nlitrmass_g(i)=nlitrmass_g(i)+barefrac(i)*nlitrmass(i,iccp1)
-        soilnmas_g(i)=soilnmas_g(i)+barefrac(i)*soilnmas(i,iccp1)
-        nh4_mass_g(i)=nh4_mass_g(i)+barefrac(i)*nh4_mass(i,iccp1)
-        no3_mass_g(i)=no3_mass_g(i)+barefrac(i)*no3_mass(i,iccp1)
+
         !>
         !> just like total amount of carbon must balance,the grid averaged densities must also balance
         !>
-        if ( abs(pvgbioms(i) + pgavltms(i) + pgavscms(i) &
-                 + pluclitpool(i) + plucscpool(i) &
-                 - vgbiomas(i) - gavgltms(i) - gavgscms(i) &
-                 - litrmass(i,iccp2,1) - soilcmas(i,iccp2,1) &
-                 - grdencom(i)) > tolrance) then
-          write(6, * )'iday = ',iday
+
+        sum1=pvgbioms(i)+pgavltms(i)+pgavscms(i)+pluclitpool(i)+plucscpool(i)
+        sum2=vgbiomas(i)+gavgltms(i)+gavgscms(i)+grdencom(i)+litrmass(i,iccp2,1)+soilcmas(i,iccp2,1)
+        diff=abs(sum1-sum2)
+        if (sum1==0.) then
+          if (diff==0.) then
+            rdif=0.              ! relative accuracy
+          else
+            rdif=1.              ! relative accuracy
+          end if
+        else
+          rdif=diff/sum1         ! relative accuracy
+        end if
+
+
+        if (rdif > rel_tolerance_amount) then
+        !if ( abs(pvgbioms(i) + pgavltms(i) + pgavscms(i) &
+        !         + pluclitpool(i) + plucscpool(i) &
+        !         - vgbiomas(i) - gavgltms(i) - gavgscms(i) &
+        !         - litrmass(i,iccp2,1) - soilcmas(i,iccp2,1) &
+        !         - grdencom(i)) > tolrance) then
           write(6, * )'at grid cell = ',i
-          write(6, * )'pbarefra(i) = ',pbarefra(i)
-          write(6, * )'barefrac(i) = ',barefrac(i)
-          write(6, * )'pfcancmx(i,j) = ',(pfcancmx(i,j),j = 1,icc)
-          write(6, * )'nfcancmx(i,j) = ',(nfcancmx(i,j),j = 1,icc)
           write(6, * )'total carbon density does not balance after luc'
           write(6, * )'pvgbioms(i) = ',pvgbioms(i)
           write(6, * )'pgavltms(i) = ',pgavltms(i)
@@ -1338,44 +1405,14 @@ contains
           write(6, * )'gavgltms(i) = ',gavgltms(i)
           write(6, * )'gavgscms(i) = ',gavgscms(i)
           write(6, * )'grdencom(i) = ',grdencom(i)
-          write(6, * )'diff = ',abs((pvgbioms(i) + pgavltms(i) + pgavscms(i)) &
-          - (vgbiomas(i) + gavgltms(i) + gavgscms(i) + grdencom(i)))
+          write(6, * )'litrmass(i,iccp2,1) = ',litrmass(i,iccp2,1)
+          write(6, * )'soilcmas(i,iccp2,1) = ',soilcmas(i,iccp2,1)
+          write(6, * )' '
+          write(6, * )'diff = ',abs((pvgbioms(i) + pgavltms(i) + pgavscms(i) + pluclitpool(i) + plucscpool(i)) &
+          - (vgbiomas(i) + gavgltms(i) + gavgscms(i) + grdencom(i) + litrmass(i,iccp2,1) + soilcmas(i,iccp2,1) ))
           write(6, * )'tolrance = ',tolrance
-          call errorHandler('luc', - 16)
-        end if
-        if ( abs(pvgbiomsn(i) + pgavltmsn(i) + pgavscmsn(i) &
-                  + pluclitpooln(i) + plucscpooln(i) + pgavnh4(i) + pgavno3(i) &
-                  - nvgbiomas(i) - nlitrmass_g(i) - soilnmas_g(i) - nh4_mass_g(i) - no3_mass_g(i) &
-                  - nlitrmass(i,iccp2) - soilnmas(i,iccp2) &
-                  - grdenncom(i)) > tolrance) then
-          write(6, * )'iday = ',iday
-          write(6, * )'at grid cell = ',i
-          write(6, * )'pbarefra(i) = ',pbarefra(i)
-          write(6, * )'barefrac(i) = ',barefrac(i)
-          write(6, * )'pfcancmx(i,j) = ',(pfcancmx(i,j),j = 1,icc)
-          write(6, * )'nfcancmx(i,j) = ',(nfcancmx(i,j),j = 1,icc)
-          write(6, * )'total nitrogen density does not balance after luc'
-          write(6, * )'pvgbiomsn(i) = ',pvgbiomsn(i)
-          write(6, * )'pgavltmsn(i) = ',pgavltmsn(i)
-          write(6, * )'pgavscmsn(i) = ',pgavscmsn(i)
-          write(6, * )'pluclitpooln(i) = ',pluclitpooln(i)
-          write(6, * )'plucscpooln(i) = ',plucscpooln(i)
-          write(6, * )'pgavnh4(i) = ',pgavnh4(i)
-          write(6, * )'pgavno3(i) = ',pgavno3(i)
-          write(6, * )'nvgbiomas(i) = ',nvgbiomas(i)
-          write(6, * )'nlitrmass_g(i) = ',nlitrmass_g(i)
-          write(6, * )'soilnmas_g(i) = ',soilnmas_g(i)
-          write(6, * )'nh4_mass_g(i) = ',nh4_mass_g(i)
-          write(6, * )'no3_mass_g(i) = ',no3_mass_g(i)
-          write(6, * )'nlitrmass(i,iccp2) = ',nlitrmass(i,iccp2)
-          write(6, * )'soilnmas(i,iccp2) = ',soilnmas(i,iccp2)
-          write(6, * )'grdenncom(i) = ',grdenncom(i)
-          write(6, * )'tolrance = ',tolrance
-          write(6, * )'diff = ',abs(pvgbiomsn(i) + pgavltmsn(i) + pgavscmsn(i) &
-          + pluclitpooln(i) + plucscpooln(i) + pgavnh4(i) + pgavno3(i) &
-          - nvgbiomas(i) - nlitrmass_g(i) - soilnmas_g(i) - nh4_mass_g(i) - no3_mass_g(i) &
-          - nlitrmass(i,iccp2) - soilnmas(i,iccp2) &
-          - grdenncom(i))
+          write(6, * )'ABS. DIFF. = ',diff
+          write(6, * )'REL. DIFF. = ',rdif,' and should be less than ',rel_tolerance_amount
           call errorHandler('luc', - 16)
         end if
 

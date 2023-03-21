@@ -136,6 +136,11 @@ module classicParams
   ! passes, Dec 2020
   real, parameter  :: tolrance = 0.00025 !< our tolerance for balancing c budget in kg c/m2 in one day (differs when competition on or not)
 
+  ! Relative tolerances to work with 32-bit mode. It seems the tolerance of 0.5 Kg C for a whole grid cell
+  ! is too much for 32 bit to preserve. In addition, we need to a use a similar tolerance for denstities as wel.
+  real, parameter :: rel_tolerance_amount = 1.0E-04 
+  real, parameter :: rel_tolerance_density = 1.0E-06 
+
   ! YW May 12, 2015 in peatland the C balance gap reaches 0.00016.
   real, parameter  :: tolrnce1 = 0.5      !< kg c, tolerance of total c balance (FOR LUC)
 
@@ -145,23 +150,27 @@ module classicParams
   ! --------------------------------------------------------------
 
   ! Originally read from netcdf initialization now made static
+#if defined without_agcm_
   integer, parameter :: nlat = 1        !< Number of cells we are running, set in the code. Offline this always 1.
-  integer, parameter :: nmos = 1        !< Number of mosaic tiles, set in the code
-  integer, parameter :: ilg = nlat * nmos         !< nlat x nmos
-  integer, parameter :: ignd = 20        !< Number of soil layers, set in the code
+#else
+  integer, parameter :: nlat = 131      !< Size of latitude dimension when coupled to CanESM.
+#endif
+  integer, parameter :: nmos = 1           !< Number of mosaic tiles, set in the code
+  integer, parameter :: ilg = nlat * nmos  !< nlat x nmos
+  integer, parameter :: ignd = 20          !< Number of soil layers, set in the code
 
   ! Originally read in from the run parameters file now made static
   integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code
-  integer, parameter :: icc = 9               !< Number of CTEM (biogeochemical) pfts, set in the code
-  integer, parameter :: l2max = 3             !< Maximum number of level 2 CTEM PFTs, set in the code
+  integer, parameter :: icc = 9              !< Number of CTEM (biogeochemical) pfts, set in the code
+  integer, parameter :: l2max = 3            !< Maximum number of level 2 CTEM PFTs, set in the code
 
   ! These are used for the model checks for these parameters
   integer :: testnmos        !< Used to test the number of mosaic tiles, read in from the initialization file
   integer :: testignd        !< Used to test the number of soil layers, read in from the initialization file
   integer :: testican        !< Used to test the number of CLASS (physics) pfts, read in from the parameters namelist
-  integer :: test2ican        !< Used to test the number of CLASS (physics) pfts a second time, read from the initialization file  
+  integer :: test2ican       !< Used to test the number of CLASS (physics) pfts a second time, read from the initialization file  
   integer :: testicc         !< Used to test the number of CTEM (biogeochemical) pfts, read in from the parameters namelist
-  integer :: test2icc         !< Used to test the number of CTEM (biogeochemical) pfts a second time, read in from the initialization file
+  integer :: test2icc        !< Used to test the number of CTEM (biogeochemical) pfts a second time, read in from the initialization file
   integer :: testl2max       !< Used to test the maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs, read in from the parameters namelist
 
   ! ----
