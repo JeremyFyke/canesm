@@ -90,7 +90,7 @@ date_in_a=${override_restart_time:-$parent_branch_time} # Restart date in the pa
 runid_in_c=${override_restart_runid:-$parent_runid}     # Parent runid to be used as Coupler/NEMO restart
 date_in_c=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for Coupler/NEMO
 
-# optional local database to access files from another run on the same machine:
+# Optional local database to access files from another run on the same machine:
 # edit $USER of the input runid, if it comes from a different user.
 DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 
