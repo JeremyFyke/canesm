@@ -3014,19 +3014,19 @@ contains
     vgat%flutacc_gat(:) = 0.
     vgat%preacc_gat(:) = 0.
     ctem_tile%fsnowacc_t(:) = 0.0
+    ctem_tile%taaccgat_t(:) = 0.0
+    ctem_tile%vvaccgat_t(:) = 0.0
+    ctem_tile%uvaccgat_t(:) = 0.0
     ctem_tile%CFLUX_GAacc_t(:) = 0.0
     ctem_tile%USTARBS_GAacc_t(:) = 0.0
     ctem_tile%ROFBacc_t(:) = 0.0
-    ctem_tile%QFCacc_t(:,:) = 0.0
-    ctem_tile%tcanoaccgat_t(:) = 0.0
-    ctem_tile%tcansacc_t(:) = 0.0
-    ctem_tile%taaccgat_t(:) = 0.0
-    ctem_tile%uvaccgat_t(:) = 0.0
-    ctem_tile%vvaccgat_t(:) = 0.0
     vgat%altotacc_gat(:) = 0.0
     vgat%altotcount_ctm(:) = 0
+    ctem_tile%QFCacc_t(:,:) = 0.0
+    ctem_tile%tbaraccgat_t(:,:) = 0.0
     ctem_tile%thliqacc_t(:,:) = 0.0
     ctem_tile%thiceacc_t(:,:) = 0.0
+
     ctem_tile%ancgvgac_t(:,:) = 0.0
     ctem_tile%rmlcgvga_t(:,:) = 0.0
 

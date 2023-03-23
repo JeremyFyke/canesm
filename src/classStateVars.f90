@@ -660,7 +660,7 @@ module classStateVars
     real, dimension(nlat,nmos,ignd) :: TBARACC_M        !< Temperature of soil layers [K] (accumulated for means)
     real, dimension(nlat,nmos,ignd) :: THLQACC_M        !< Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
     real, dimension(nlat,nmos,ignd) :: THICACC_M        !< Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
-    real, dimension(nlat,nmos,ignd) :: tbaraccrow_m     !< Temperature of soil layers [K] (accumulated for CTEM)
+    !real, dimension(nlat,nmos,ignd) :: tbaraccrow_m     !< Temperature of soil layers [K] (accumulated for CTEM)
 
 
     ! These will be allocated the dimension: 'nlat,nmos,ican'
@@ -1002,8 +1002,6 @@ contains
           class_rot%TBARACC_M(I,M,J) = 0.
           class_rot%THLQACC_M(I,M,J) = 0.
           class_rot%THICACC_M(I,M,J) = 0.
-          class_rot%tbaraccrow_m(i,m,j)  = 0.0
-
         end do
       end do
     end do
@@ -1505,7 +1503,6 @@ contains
     print *, 'HMFGROT ', class_rot%HMFGROT
     print *, 'QFCROT ', class_rot%QFCROT
     print *, 'THLQACC_M ', class_rot%THLQACC_M
-    print *, 'tbaraccrow_m ', class_rot%tbaraccrow_m
     print *, 'ACVDROT ', class_rot%ACVDROT
     print *, 'HGTDROT ', class_rot%HGTDROT
     print *, 'PAMNROT ', class_rot%PAMNROT

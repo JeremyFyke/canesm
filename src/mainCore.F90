@@ -764,7 +764,6 @@ contains
     colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
     pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
-    tbaraccrow_m      => class_rot%tbaraccrow_m,        & !< real, dimension(:,:,:) : 
 
     gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) :! 
     gleafmas_NSrow    => vrot%gleafmas_ns,              & !< real, dimension(:,:,:) :
@@ -1394,7 +1393,9 @@ contains
 
     !    =================================================================================
 
+#if defined without_agcm_
     if (N == 0) then
+#endif
   
       ! This section should only execute the first time through the time loop.
   
@@ -1407,6 +1408,10 @@ contains
                           SANDROT, CLAYROT, ORGMROT, SOCIROT, DELZ, ZBOT, &
                           SDEPROT, ISNDROT, IGDRROT, &
                           NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow)
+
+#if !defined without_agcm_
+    if (N == 0) then
+#endif
                           
       ! Determine the active layer depth and depth to the frozen water table.
       ! Occurs once per day, usually, but need a value to start off run with.
@@ -1600,7 +1605,7 @@ contains
                 cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, &
                 rmlcgveggat, canresgat, sdepgat, ch4concgat, &
                 sandgat, claygat, orgmgat, &
-                anveggat, rmlveggat, tbaraccgat_t, prbfrhucgat, &
+                anveggat, rmlveggat, prbfrhucgat, &
                 extnprobgat, pfcancmxgat, nfcancmxgat, &
                 stemmassgat, stemmassgat_ns, stemmassgat_s, &
                 rootmassgat, rootmassgat_ns, rootmassgat_s, &
@@ -1685,7 +1690,7 @@ contains
                 cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, &
                 rmlcgvegrow, canresrow, SDEPROT, ch4concrow, &
                 SANDROT, CLAYROT, ORGMROT, &
-                anvegrow, rmlvegrow, tbaraccrow_m, prbfrhucrow, &
+                anvegrow, rmlvegrow, prbfrhucrow, &
                 extnprobrow, pfcancmxrow, nfcancmxrow, &
                 stemmassrow, stemmass_NSrow, stemmasssrow, rootmassrow, &
                 rootmass_NSrow, rootmasssrow, litrmassrow, gleafmasrow, &
@@ -2029,16 +2034,6 @@ contains
                   nvgbiomas_veggat, &! Out
                   fNnetlandveggat, redcoeff_vcmaxgat) ! Out
 
-        ! Reset mosaic accumulator arrays. These are scattered in ctems2 so we need
-        ! to reset here,prior to ctems2.
-        do i = 1,nml
-          vvaccgat_t(i) = 0.0  !
-          uvaccgat_t(i) = 0.0  !
-          do j = 1,ignd
-            tbaraccgat_t(i,j) = 0.0 !
-          end do
-        end do
-
         ! Once a year,calculate the 14C lost to decay if using the 14C tracer.
         if (useTracer == 2 .and. &
             iday == lastdoy .and. ncount == nday) call decay14C(1,nml)
@@ -2170,7 +2165,7 @@ contains
                 cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, &
                 rmlcgvegrow, canresrow, SDEPROT, ch4concrow, &
                 SANDROT, CLAYROT, ORGMROT, &
-                anvegrow, rmlvegrow, tbaraccrow_m, prbfrhucrow, &
+                anvegrow, rmlvegrow, prbfrhucrow, &
                 extnprobrow, pfcancmxrow, nfcancmxrow, &
                 stemmassrow, stemmass_NSrow, stemmasssrow, rootmassrow, &
                 rootmass_NSrow, rootmasssrow, litrmassrow, gleafmasrow, &
@@ -2266,7 +2261,7 @@ contains
                 cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, &
                 rmlcgveggat, canresgat, sdepgat, ch4concgat, &
                 sandgat, claygat, orgmgat, &
-                anveggat, rmlveggat, tbaraccgat_t, prbfrhucgat, &
+                anveggat, rmlveggat, prbfrhucgat, &
                 extnprobgat, pfcancmxgat, nfcancmxgat, &
                 stemmassgat, stemmassgat_ns, stemmassgat_s, &
                 rootmassgat, rootmassgat_ns, rootmassgat_s, &
