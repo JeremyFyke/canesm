@@ -1349,12 +1349,13 @@ kn(13:15) = 0.50, 0.50, 0.00,
     harvthrs(10:12)   = 0.0, 0.0, 0.0,
     harvthrs(13:15)   = 0.0, 0.0, 0.0,
 
-    !> CTEM can use user-specified specific leaf areas (SLA) if the following specified values are greater than zero
-    specsla(1:3)     = 0.0, 0.0, 0.0,   
-    specsla(4:6)    = 0.0, 0.0, 0.0,
-    specsla(7:9)   = 0.0, 0.0, 0.0,
-    specsla(10:12)   = 0.0, 0.0, 10.0,	
-    specsla(13:15)   = 8.0, 15.0, 0.0,	
+    !>Specific leaf areas (SLA; m2/kg C). These are the defined values. An option exists to leave these 
+    ! as 0 values and then the leaf life span is used to calculate the SLA (in ctemUtilities.f90:calcSLA)
+    specsla(1:3)     = 11.18, 25.00, 0.0,   
+    specsla(4:6)    = 20.41, 25.00, 25.00,
+    specsla(7:9)   = 18.90, 18.90, 0.0,
+    specsla(10:12)   = 25.00, 25.00, 10.00,	
+    specsla(13:15)   = 8.00, 15.00, 0.0,	
 
     !> Percentage of max. LAI that can be supported which is used as a threshold for determining leaf phenology status
     thrprcnt(1:3)     = 40.0, 40.0,  0.0,
