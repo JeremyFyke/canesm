@@ -476,10 +476,10 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
   !! @{
   !> Performs allocation of carbon gained by photosynthesis into plant structural pools
   !> @author Vivek Arora and Joe Melton
-  subroutine updatePoolsAllocateRepro (il1, il2, ilg, sort, ailcg, lfstatus, nppveg, PFTCompetition, & ! In
+  subroutine updatePoolsAllocateRepro (il1, il2, ilg, sort, ailcg, lfstatus, nppveg, & ! In
                                        pftexist, gppveg, rmsveg, rmrveg, rmlveg, fcancmx, iday, useTracer, & ! In
                                        tracerNPP, rmsTracer, rmrTracer, tracerRML, tracerGPP, leapnow, & ! In
-                                       lambda, afrleaf, afrstem, afrroot, gleafmas, gleafmas_ns, & ! In/Out
+                                       afrleaf, afrstem, afrroot, gleafmas, gleafmas_ns, & ! In/Out
                                        gleafmas_s, bleafmas, stemmass, stemmass_ns, stemmass_s, & ! In/Out
                                        rootmass, rootmass_ns, rootmass_s, lygleafmasmax, & ! In/Out
                                        lystemmassmax, lyrootmassmax, lmaxt, smaxt, rmaxt, & ! In/Out
@@ -501,7 +501,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     integer, intent(in) :: il1            !< il1=1
     integer, intent(in) :: il2            !< il2=ilg
     integer, intent(in) :: iday           !< day of year
-    logical, intent(in) :: PFTCompetition !< logical boolean telling if competition between pfts is on or not
     integer, intent(in) :: useTracer      !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
     !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
     !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
@@ -536,10 +535,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     real, intent(inout) :: afrleaf(ilg,icc)        !< allocation fraction for leaves
     real, intent(inout) :: afrstem(ilg,icc)        !< allocation fraction for stem
     real, intent(inout) :: afrroot(ilg,icc)        !< allocation fraction for root
-    real, intent(inout) :: lambda(ilg,icc)         !< Fraction of npp that is to be used for
-    !! horizontal expansion (lambda) during the next
-    !! day (i.e. this will be determining
-    !! the colonization rate in competition)
     real, intent(inout) :: gleafmas(ilg,icc)     !< green leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(inout) :: gleafmas_ns(ilg,icc)  !< non-structural green leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
     real, intent(inout) :: gleafmas_s(ilg,icc)   !< structural green leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
@@ -596,13 +591,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     rootns2s_stp(:,:) = 0.0
    
     convertUnits = deltat / 963.62
-
-    !>
-    !! Estimate fraction of npp that is to be used for horizontal
-    !! expansion (lambda) during the next day (i.e. this will be determining
-    !! the colonization rate in competition).
-    !!
-    if (PFTCompetition)  lambda = expansion(il1,il2,ilg,sort,ailcg,lfstatus,nppveg,pftexist)
 
     !> Maintenance respiration also reduces leaf, stem, and root biomass.
     !! when NPP for a given pft is positive then this is taken care by

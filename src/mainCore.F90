@@ -772,6 +772,8 @@ contains
     ! ROW vars:
 
     pftexistrow       => vrot%pftexist,                 & !< logical, dimension(:,:,:) : 
+    ccrow             => vrot%cc,                 & !< real, dimension(:,:,:) : 
+    mmrow             => vrot%mm,                 & !< real, dimension(:,:,:) : 
     colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) :
     colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
@@ -1631,7 +1633,7 @@ contains
                 afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                 burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
                 lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
-                faregat, gavgscmsgat, rmlvegaccgat, pftexistgat, &
+                faregat, gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
                 rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
                 gppveggat, nepveggat, nppveggat, vcmax0gat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
@@ -1712,7 +1714,7 @@ contains
                 afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                 burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
                 lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
-                FAREROT, gavgscmsrow, rmlvegaccrow, pftexistrow, &
+                FAREROT, gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
                 rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
                 gppvegrow, nepvegrow, nppvegrow, vcmax0row, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
@@ -2207,7 +2209,7 @@ contains
                 rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
                 vgbiomas_vegrow, &
                 gppvegrow, vcmax0row, nepvegrow, &
-                FCANROT, pftexistrow, &
+                FCANROT, pftexistrow, ccrow, mmrow, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                 emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                 emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
@@ -2304,7 +2306,7 @@ contains
                 rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
                 vgbiomas_veggat, &
                 gppveggat, vcmax0gat, nepveggat, &
-                fcangat, pftexistgat, &
+                fcangat, pftexistgat, ccgat, mmgat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                 emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                 emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
