@@ -870,7 +870,6 @@ module ctemStateVars
 
     real, dimension(ilg,icc) :: geremort !< growth efficiency related mortality (1/day)
     real, dimension(ilg,icc) :: intrmort !< intrinsic (age related) mortality (1/day)
-    real, dimension(ilg,icc) :: lambda   !< Used to determine the colonization rate
     real, dimension(ilg,icc) :: cc       !< colonization rate & mortality rate
     real, dimension(ilg,icc) :: mm       !< colonization rate & mortality rate
 
@@ -3678,7 +3677,6 @@ contains
     print *, 'defctcur ', vgat%defctcur
     print *, 'geremort ', vgat%geremort
     print *, 'intrmort ', vgat%intrmort
-    print *, 'lambda ', vgat%lambda
     print *, 'cc ', vgat%cc
     print *, 'mm ', vgat%mm
     print *, 'pftexist ', vgat%pftexist

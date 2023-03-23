@@ -3184,6 +3184,41 @@
             </variant>
         </variable>
         <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>mortality rate</standardName>
+            <longName>mortality rate</longName>
+            <shortName>mm</shortName>
+            <defaultUnits>day-1</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>mm_yr</nameInCode>
+                <units>day-1</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>mm_mo</nameInCode>
+                <units>day-1</units>
+            </variant>        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>colonization rate</standardName>
+            <longName>colonization rate</longName>
+            <shortName>cc</shortName>
+            <defaultUnits>day-1</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>cc_yr</nameInCode>
+                <units>day-1</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>cc_mo</nameInCode>
+                <units>day-1</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
             <standardName>temperature of the warmest month</standardName>
             <longName>temperature of the warmest month</longName>
             <shortName>twarmm</shortName>

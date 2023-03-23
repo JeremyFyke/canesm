@@ -941,7 +941,6 @@ contains
       grwtheffrow = ncGet3DVar(initid, 'grwtheff', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])      
       litrmassrow = ncGet4DVar(initid, 'litrmass', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
       soilcmasrow = ncGet4DVar(initid, 'soilcmas', start = [lonIndex,latIndex,1,1,1], count = [1,1,iccp2,ignd,nmos], format = [nlat,nmos,iccp2,ignd])
-      nppvegrow = ncGet3DVar(initid, 'nppveg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       flhrloss_nsrow = ncGet3DVar(initid, 'flhrloss_ns', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       flhrloss_srow = ncGet3DVar(initid, 'flhrloss_s', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
       stmhrlosrow = ncGet3DVar(initid, 'stmhrlos', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
@@ -1017,6 +1016,7 @@ contains
         annsrplsrow = ncGet1DVar(initid, 'annsrpls', start = [lonIndex,latIndex], count = [1,1])
         annpcprow = ncGet1DVar(initid, 'annpcp', start = [lonIndex,latIndex], count = [1,1])
         dry_season_lengthrow = ncGet1DVar(initid, 'dry_season_length', start = [lonIndex,latIndex], count = [1,1])
+        nppvegrow = ncGet3DVar(initid, 'nppveg', start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos], format = [nlat,nmos,icc])
 
       else if (PFTCompetition .and. .not. inibioclim) then ! set them to zero
 
@@ -1282,7 +1282,6 @@ contains
       call ncPut3DVar(rsid, 'lyrootmassmax', lyrootmassmaxrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_ns', rootmass_NSrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'rootmass_s', rootmasssrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
-      call ncPut3DVar(rsid, 'nppveg', nppvegrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       !call ncPut3DVar(rsid, 'flhrloss', flhrlossrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'flhrloss_ns', flhrloss_nsrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
       call ncPut3DVar(rsid, 'flhrloss_s', flhrloss_srow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
@@ -1365,6 +1364,7 @@ contains
         call ncPutVar(rsid, 'annsrpls', realValues = annsrpls, start = [lonIndex,latIndex], count = [1,1])
         call ncPutVar(rsid, 'annpcp', realValues = annpcp, start = [lonIndex,latIndex], count = [1,1])
         call ncPutVar(rsid, 'dry_season_length', realValues = dry_season_length, start = [lonIndex,latIndex], count = [1,1])
+        call ncPut3DVar(rsid, 'nppveg', nppvegrow,start = [lonIndex,latIndex,1,1], count = [1,1,icc,nmos])
 
       end if ! PFTCompetition
 
