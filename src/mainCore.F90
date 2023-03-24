@@ -1328,7 +1328,6 @@ contains
 
     geremortgat       => vgat%geremort,                 & !< real, dimension(:,:) : 
     intrmortgat       => vgat%intrmort,                 & !< real, dimension(:,:) : 
-    lambdagat         => vgat%lambda,                   & !< real, dimension(:,:) : 
     ccgat             => vgat%cc,                       & !< real, dimension(:,:) : 
     mmgat             => vgat%mm,                       & !< real, dimension(:,:) : 
 
@@ -1965,7 +1964,7 @@ contains
                   fcangat, alvsctmgat, alirctmgat, gavglaigat, &! In/Out
                   Cmossmasgat, litrmsmossgat, peatdepgat, peatSoilCgat, fcancmxgat, &! In/Out
                   geremortgat, intrmortgat, pstemmassgat, pgleafmassgat, &! In/Out
-                  tcurm, srpcuryr, dftcuryr, lambdagat, &! In/Out
+                  tcurm, srpcuryr, dftcuryr, &! In/Out
                   tmonth, anpcpcur, anpecur, gdd5cur, &! In/Out
                   surmncur, defmncur, srplscur, defctcur, &! In/Out
                   ariditygat, srplsmongat, defctmongat, anndefctgat, &! In/Out

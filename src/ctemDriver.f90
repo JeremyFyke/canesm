@@ -49,7 +49,7 @@ contains
                    fcanmx, alvisc, alnirc, gavglai, & ! In/ Out
                    Cmossmas, litrmsmoss, peatdep, peatSoilC, fcancmx, &! In/ Out
                    geremort, intrmort, pstemmass, pgleafmass, &! In/ Out
-                   tcurm, srpcuryr, dftcuryr, lambda, &! In/ Out
+                   tcurm, srpcuryr, dftcuryr, &! In/ Out
                    tmonth, anpcpcur, anpecur, gdd5cur, &! In/ Out
                    surmncur, defmncur, srplscur, defctcur, &! In/ Out
                    aridity, srplsmon, defctmon, anndefct, &! In/ Out
@@ -114,7 +114,7 @@ contains
     use classicParams,             only : kk, pi, zero, icp1, &
                                           iccp1, ican, nlat, &
                                           ignd, icc, nmos, l2max, grescoef, &
-                                          humicfac, laimin, laimax, lambdamax, &
+                                          humicfac, laimin, laimax, &
                                           crop, repro_fraction, &
                                           rmortmoss, humicfacmoss, GRAV, RHOW, RHOICE, &
                                           Fmax_leaf, min_ns2t_l, gleafmasmax, &
@@ -309,10 +309,6 @@ contains
     real, intent(inout) :: tracerMossLitrMass(:)   !< Tracer mass in moss litter, \f$kg C/m^2\f$
     real, dimension(ilg,icc), intent(inout) :: slai           !< storage/imaginary lai for phenology purposes
     real, dimension(ilg,icc), intent(inout) :: nppveg         !< NPP for individual pfts, (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-    real, dimension(ilg,icc), intent(inout) :: lambda         !< Fraction of npp that is to be used for
-    !! horizontal expansion (lambda) during the next
-    !! day (i.e. this will be determining
-    !! the colonization rate in competition)
     !
     !   outputs
     !
@@ -676,7 +672,7 @@ contains
         !! NPP estimates changes in fractional coverage of pfts
         call competition(iday, 1, il2, ilg, nppveg, dofire, leapnow, useTracer, & ! In
                          pftexist, geremort, intrmort, pgleafmass, rmatctem, & ! In
-                         grclarea, lambda, ailcg, lfstatus, burnvegf, sort, pstemmass, & ! In
+                         grclarea, ailcg, lfstatus, burnvegf, sort, pstemmass, & ! In
                          gleafmas, gleafmas_ns, gleafmas_s, bleafmas, & ! In/Out
                          stemmass, stemmass_ns, stemmass_s, & ! In/Out
                          rootmass, rootmass_ns, rootmass_s, & ! In/Out
