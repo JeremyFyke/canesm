@@ -1352,7 +1352,7 @@ kn(13:15) = 0.50, 0.50, 0.00,
     !>Specific leaf areas (SLA; m2/kg C). These are the defined values. An option exists to leave these 
     ! as 0 values and then the leaf life span is used to calculate the SLA (in ctemUtilities.f90:calcSLA)
     specsla(1:3)     = 11.18, 25.00, 0.0,   
-    specsla(4:6)    = 20.41, 25.00, 25.00,
+    specsla(4:6)    = 20.41, 20.00, 25.00,
     specsla(7:9)   = 18.90, 18.90, 0.0,
     specsla(10:12)   = 25.00, 25.00, 10.00,	
     specsla(13:15)   = 8.00, 15.00, 0.0,	
@@ -1466,7 +1466,7 @@ kn(13:15) = 0.50, 0.50, 0.00,
     !> No. of days for which some temperature has to remain below a given threshold for initiating a process, days
     coldlmt = 7 , 5,
 
-    !>1. -5 c threshold for initiating "leaf fall" mode for ndl dcd trees \n
+    !>1. -5 c threshold for initiating "leaf fall" mode for NdlDcdTr and BdlDCoSh \n
     !>2.  8 c threshold for initiating "harvest" mode for crops the array colddays(i,2) tracks days corresponding to these thresholds
     coldthrs = -5.0 , 8.0,
 
@@ -1654,7 +1654,7 @@ kn(13:15) = 0.50, 0.50, 0.00,
 
     ! leaf maintenance respiration coefficients
       rmlcoeff(1:3)   = 0.015, 0.021, 0.000,
-      rmlcoeff(4:6)   = 0.025, 0.015, 0.015,
+      rmlcoeff(4:6)   = 0.025, 0.013, 0.015,
       rmlcoeff(7:9)   = 0.015, 0.025, 0.000,
       rmlcoeff(10:12) = 0.013, 0.025,  0.015,
       rmlcoeff(13:15) = 0.025, 0.020,  0.000, 
