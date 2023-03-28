@@ -472,7 +472,7 @@ FARE = 1.0 ;
 
 // Annual maximum fractional coverage of modelled area (read in for CLASS only runs) (icp1)
 FCAN = 
-0.0, 0.0, 0.0, 0.45, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.22, 0.23, 0.0 ;
 
 // Vegetation growth index
 GRO = 0.0 ;
