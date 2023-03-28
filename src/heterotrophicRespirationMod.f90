@@ -328,7 +328,6 @@ contains
                           soCResPeatTracer) ! Out
 
     use classicParams, only :icc, ignd, tanhq10, dctmin, dcbaset, TFREZ
-    use generalUtils,  only : abandonCell
     use peatlandsMod,  only : peatStorage
     
     
@@ -392,7 +391,8 @@ contains
         else if (ewtable(i) > 0.0 .and. ewtable(i) <= 0.1) then ! below ground surface but in the moss layer
           lewtable(i) = 1
         else if (ewtable(i) > 999.) then 
-          call abandonCell('unitialized water table detected in hetresPeat')
+          write(6,*),'Uninitialized water table detected'
+          call errorHandler('soilCResPeat', - 8)
         else ! deeper in the soil column.
           do j = 1,ignd
             if (ewtable(i) < zbotw(i,j)) exit

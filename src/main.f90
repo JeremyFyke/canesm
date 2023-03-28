@@ -119,6 +119,7 @@ contains
     doMethane         => c_switch%doMethane,            & !< logical: 
     transientCH4      => c_switch%transientCH4,         & !< logical: 
     transientPOPD     => c_switch%transientPOPD,        & !< logical: 
+    blackCdepon       => c_switch%blackCdepon,          & !< logical: If true, include consideration of black carbon deposition in snow processes (4-band scheme) 
     transientOBSWETF  => c_switch%transientOBSWETF,     & !< logical: 
     transientFER      => c_switch%transientFER,         & !< logical:
     transientDEP      => c_switch%transientDEP,         & !< logical:
@@ -218,8 +219,11 @@ contains
     call read_initialstate(lonIndex, latIndex)
 
     !> If using the four band albedo parameterization, read in the look up table for the 
-    !! parameters.
-    if (isnoalb == 1) call getInput('FourBandAlbedo')
+    !! parameters. If black carbon deposition is desired, read in the BC deposition flux
+    if (isnoalb == 1) then
+      call getInput('FourBandAlbedo')
+      if (blackCdepon) call getInput('BlackCarbon',longitude,latitude)
+    end if
     
     if (ctem_on) then
       !> Read in the inputs for a run with biogeochemical component turned on
@@ -380,9 +384,11 @@ contains
       call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
                             NML, 1, NMTEST, NMTEST, NLAT, ILG, 1, NLTEST)
 
+      !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
+
       !> The call to main_core_driver is the same in both CLASSIC and CanAM.
       !> Changes to it and all common routines must be applicable to both models.
-      call main_core_driver(NML, runyr, NDAY, ncount, IDAY, lastDOY, leapnow, N)
+      call main_core_driver(nltest, NML, runyr, NDAY, ncount, IDAY, lastDOY, leapnow, N)
 
       if (ncount == nday) then
 

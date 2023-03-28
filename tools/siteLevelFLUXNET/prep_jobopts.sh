@@ -1,12 +1,11 @@
 # This script creates custom job options files for each fluxnet site in the inputFiles/FLUXNETsites directory
 
-# Comment this var out if you are not running this script on the HPC.
-on_HPC=true
-
 # Turn on Ncycle from command line.
 # usage:
 #  prep_jobopts.sh runfolder
 #  prep_jobopts.sh runfolder -ncycle on
+
+# Note: It is presently set to use the default shrub parameters file.
 
 if [[ ($# -ne 1) && ($# -ne 3)]]; then
   echo ' usage for prep_jobopts.sh:'
@@ -19,6 +18,17 @@ fi
 Ncycle_toggle="off"
 
 runfolder=$1
+
+# Check if we are on the HPC. Use the uname, which will start with ppp if on the
+# ECCC HPC. Otherwise, set false.
+systest=`uname -n`
+short=${systest:0:3}
+
+if [[ "$short" == "ppp" ]]; then
+  on_HPC=true
+else
+  on_HPC=false
+fi
 
 # Check if runfolder exists
 if [[ ! -d $runfolder ]]; then
@@ -103,8 +113,8 @@ for f in $inputs/*; do
     # Replace leap 
     sed -i "/leap/s| = \..*\, | = $leap_flag |" $jof
 
-    # Use the proper parameter template file
-    sed -i "/runparams_file/s|'.*'|'$rootdir/configurationFiles/template_run_parameters_shrubs.txt'|" $jof
+    # Use the proper default parameter file
+    sed -i "/runparams_file/s|'.*'|'$rootdir/configurationFiles/default_run_parameters_shrubs.txt'|" $jof
 
     # Use the proper output variable descriptor file
     sed -i "/xmlFile/s|'.*'|'$rootdir/configurationFiles/outputVariableDescriptors.xml'|" $jof
@@ -119,7 +129,6 @@ for f in $inputs/*; do
     sed -i "/metFileFss/s|'.*'|'$met_loc/metVar_sw.nc'| ; /metFileFdl/s|'.*'|'$met_loc/metVar_lw.nc'| ; /metFilePre/s|'.*'|'$met_loc/metVar_pr.nc'| ; /metFileTa/s|'.*'|'$met_loc/metVar_ta.nc'| ; /metFileQa/s|'.*'|'$met_loc/metVar_qa.nc'| ; /metFileUv/s|'.*'|'$met_loc/metVar_wi.nc'| ; /metFilePres/s|'.*'|'$met_loc/metVar_ap.nc'|" $jof
 
     # Use the proper CO2 file
-    
     if [ -n "$on_HPC" ] ; then
       sed -i "/CO2File/s|'.*'|'/space/hall5/sitestore/eccc/crd/ccrp/users/scrd530/classic_inputs/CO2/TRENDY_CO2_1700-2020_GCP2021.nc'|" $jof
     else
@@ -138,10 +147,8 @@ for f in $inputs/*; do
     # Replace Ncycle_on, fertilizeron, and depositionon
     sed -i "/Ncycle_on/s| = \..*\. | = $Ncycle | ; /fertilizeron/s| = \..*\. | = $fertilizer | ; /depositionon/s| = \..*\. | = $deposition |" $jof
 
-    # Replace runparams_file and xmlFile
-    sed -i "/runparams_file/s|'.*'|'$rootdir/configurationFiles/template_run_parameters_shrubs.txt'|" $jof
+    # Replace xmlFile
     sed -i "/xmlFile/s|'.*'|'$rootdir/configurationFiles/outputVariableDescriptors.xml'|" $jof
-    #sed -i "/xmlFile/s|'.*'|'/space/hall5/sitestore/eccc/crd/ccrp/users/rjs001/op_scripts/outputVariableDescriptors.xml'|" $jof
     
     # Replace output_directory
     sed -i "/output_director/s|'.*'|'$runfolder/outputFiles/$current/netCDF'|" $jof

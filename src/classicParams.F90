@@ -136,6 +136,11 @@ module classicParams
   ! passes, Dec 2020
   real, parameter  :: tolrance = 0.00025 !< our tolerance for balancing c budget in kg c/m2 in one day (differs when competition on or not)
 
+  ! Relative tolerances to work with 32-bit mode. It seems the tolerance of 0.5 Kg C for a whole grid cell
+  ! is too much for 32 bit to preserve. In addition, we need to a use a similar tolerance for denstities as wel.
+  real, parameter :: rel_tolerance_amount = 1.0E-04 
+  real, parameter :: rel_tolerance_density = 1.0E-06 
+
   ! YW May 12, 2015 in peatland the C balance gap reaches 0.00016.
   real, parameter  :: tolrnce1 = 0.5      !< kg c, tolerance of total c balance (FOR LUC)
 
@@ -145,23 +150,27 @@ module classicParams
   ! --------------------------------------------------------------
 
   ! Originally read from netcdf initialization now made static
+#if defined without_agcm_
   integer, parameter :: nlat = 1        !< Number of cells we are running, set in the code. Offline this always 1.
-  integer, parameter :: nmos = 1        !< Number of mosaic tiles, set in the code
-  integer, parameter :: ilg = nlat * nmos         !< nlat x nmos
-  integer, parameter :: ignd = 20        !< Number of soil layers, set in the code
+#else
+  integer, parameter :: nlat = 131      !< Size of latitude dimension when coupled to CanESM.
+#endif
+  integer, parameter :: nmos = 1           !< Number of mosaic tiles, set in the code
+  integer, parameter :: ilg = nlat * nmos  !< nlat x nmos
+  integer, parameter :: ignd = 20          !< Number of soil layers, set in the code
 
   ! Originally read in from the run parameters file now made static
   integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code
-  integer, parameter :: icc = 9               !< Number of CTEM (biogeochemical) pfts, set in the code
-  integer, parameter :: l2max = 3             !< Maximum number of level 2 CTEM PFTs, set in the code
+  integer, parameter :: icc = 9              !< Number of CTEM (biogeochemical) pfts, set in the code
+  integer, parameter :: l2max = 3            !< Maximum number of level 2 CTEM PFTs, set in the code
 
   ! These are used for the model checks for these parameters
   integer :: testnmos        !< Used to test the number of mosaic tiles, read in from the initialization file
   integer :: testignd        !< Used to test the number of soil layers, read in from the initialization file
   integer :: testican        !< Used to test the number of CLASS (physics) pfts, read in from the parameters namelist
-  integer :: test2ican        !< Used to test the number of CLASS (physics) pfts a second time, read from the initialization file  
+  integer :: test2ican       !< Used to test the number of CLASS (physics) pfts a second time, read from the initialization file  
   integer :: testicc         !< Used to test the number of CTEM (biogeochemical) pfts, read in from the parameters namelist
-  integer :: test2icc         !< Used to test the number of CTEM (biogeochemical) pfts a second time, read in from the initialization file
+  integer :: test2icc        !< Used to test the number of CTEM (biogeochemical) pfts a second time, read in from the initialization file
   integer :: testl2max       !< Used to test the maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs, read in from the parameters namelist
 
   ! ----
@@ -294,9 +303,13 @@ module classicParams
   real :: ICAPCWL             !< Interception capacity of canopy over bare ground for liquid water (unitless) 
 
   ! Four-band albedo information
-  real :: REFF0_LAND  ! "climatological" snow grain size, SSA = 60 m^2/kg
-  real :: ZSNMIN
-  real :: ZSNMAX2
+  real :: REFF0_LAND  ! "climatological" effective radius of fresh snow grain size, SSA = 60 m^2/kg
+  real :: ZSNMIN      ! The minimum depth of snowpack, below which the effective radius is kept constant\f$[m]\f$
+  real :: ZSNMAX1     ! A shallow homogeneous layer of snow at the top of the snowpack, 
+                      ! below which there is no transfer of BC between the layer and 
+                      ! underlying snow except for removal of BC by meltwater scavenging (m)
+  real :: ZSNMAX2     ! The maximum depth of the surface snow layer in parameterizations of snow grain size, 
+                      ! corresponding to a typical depth of solar penetration in snow (m)
 
   ! Dry surface layer (DSL) parameters: (G. Meyer, April 2021)
   real :: DSLinit    !< Fraction of the porosity that determines at which moisture value the DSL initiates
@@ -313,7 +326,6 @@ module classicParams
   ! Moved definitions in "readInParams" here and allocate via "allocateParamsCTEM".
   
   real, dimension(kk) :: mxmortge_compete
-  real, dimension(kk) :: maxage_compete
 
   ! allocate.f90 parameters: ----------
 
@@ -392,9 +404,9 @@ module classicParams
   ! FireMIP value: 1.0
 
   !> parameter m (mean) and b of logistic distribution used for \n
-  !> **Parmlght was increased to 0.8 to make it so areas with higher amounts of
-  !> lightning have higher lterm. The saturation is still the same, but the
-  !> increase is more gradual at low lightning density. JM
+  !! **Parmlght was increased to 0.8 to make it so areas with higher amounts of
+  !! lightning have higher lterm. The saturation is still the same, but the
+  !! increase is more gradual at low lightning density. JM
   real :: parmlght
   real :: parblght                    !< estimating fire likelihood due to lightning
   real :: reparea                     !< typical area representing ctem's fire parameterization (km2)
@@ -582,9 +594,9 @@ module classicParams
   real :: ratioch4                !< methane to carbon dioxide flux scaling factor.
 
   !> ratio of wetland to upland respiration\n
-  !> Use the heterotrophic respiration outputs for soil and litter as the ecosystem basis.  These were summed as "hetrores".
-  !> This respiration is for upland soils; we multiply by wtdryres as the ratio of wetland to upland respiration
-  !> based on literature measurements: Dalva et al. 1997 found 0.5 factor; Segers 1998 found a 0.4 factor. use 0.45 here (unitless)
+  !! Use the heterotrophic respiration outputs for soil and litter as the ecosystem basis.  These were summed as "hetrores".
+  !! This respiration is for upland soils; we multiply by wtdryres as the ratio of wetland to upland respiration
+  !! based on literature measurements: Dalva et al. 1997 found 0.5 factor; Segers 1998 found a 0.4 factor. use 0.45 here (unitless)
   real, dimension(3) :: wtdryres
   real :: lat_thrshld1   !< Northern zone for wetland determination (degrees North)
   real :: lat_thrshld2   !< Boundary with southern zone for wetland determination (degrees North)
@@ -840,6 +852,7 @@ contains
         ICAPCWL, &
         REFF0_LAND, &
         ZSNMIN, &
+        ZSNMAX1, &
         ZSNMAX2, &
         DSLinit, &
         DELTAZ, &
@@ -984,7 +997,6 @@ contains
         mxmortge_compete, &
         maxage, &
         maxage_peat, &
-        maxage_compete, &
         lfespany, &
         lfespany_peat, &
         drlsrtmx, &
@@ -1147,7 +1159,6 @@ contains
     ! NOTE: maxage has a peatland specific parameter set. This one below is 
     ! overwritten by the peatland one in mortality if a tile is a peatland!
     if (PFTCompetitionSwitch) then
-      maxage = maxage_compete
       mxmortge = mxmortge_compete
     end if
 
@@ -1188,7 +1199,6 @@ contains
 
   end function findPFTindexes
   !! @}
-
   !> \namespace classicparams
   !! This module holds CLASSIC globally accessible parameters
   !!

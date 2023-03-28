@@ -44,7 +44,7 @@ contains
   !!     in this driver. We access the variables and parameters
   !!     through use statements for modules:
 
-  subroutine main_core_driver(NML, runyr, NDAY, ncount, IDAY, lastDOY, leapnow, N)
+  subroutine main_core_driver(nltest, NML, runyr, NDAY, ncount, IDAY, lastDOY, leapnow, N)
 
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, DELT, TFREZ
     use ctemStateVars,      only : vrot, vgat, c_switch, ctem_tile, tracer
@@ -56,12 +56,13 @@ contains
     use ctemDriver,         only : ctem
     use tracerModule,       only : decay14C
     use applyAllometry,     only : allometry
-    use fourBandAlbedo,     only : fourBandDriver
+    use snowProcesses,      only : snowProcessesDriver
     use generalUtils,       only : findPermafrostVars
 
     implicit none
 
     ! Arguments
+    integer, intent(in) :: nltest  !< Number of grid cells being modelled for this run
     integer, intent(in) :: NML     !< Counter representing number of mosaic tiles on modelled domain that are land
     integer, intent(in) :: runyr   !< Year of the model run (counts up starting with readMetStartYear continously, even if metLoop > 1)
     integer, intent(in) :: NDAY    !< Number of short (physics) timesteps in one day. e.g., if physics timestep is 15 min this is 48.
@@ -86,7 +87,7 @@ contains
 
     associate( &
 
-    nltest            => nlat,                          & !< integer: Number of grid cells being modelled for this run
+    !nltest            => nlat,                          & !< integer: Number of grid cells being modelled for this run
     nmtest            => nmos,                          & !< integer: Number of mosaic tiles per grid cell being modelled for this run
     NTLD              => nmos,                          & !< integer: Number of mosaic tiles, read in from the initialization file
 
@@ -178,7 +179,7 @@ contains
     FSGGAT => class_gat%FSGGAT,                         & !< real, dimension(:) : 
     FLGGAT => class_gat%FLGGAT,                         & !< real, dimension(:) : 
     GUSTGAT => class_gat%GUSTGAT,                       & !< real, dimension(:) : 
-    DEPBGAT => class_gat%DEPBGAT,                       & !< real, dimension(:) : 
+    DEPBGAT => class_gat%DEPBGAT,                       & !< real, dimension(:) : Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$ 
     GTBS => class_gat%GTBS,                             & !< real, dimension(:) : 
     SFCUBS => class_gat%SFCUBS,                         & !< real, dimension(:) : 
     SFCVBS => class_gat%SFCVBS,                         & !< real, dimension(:) : 
@@ -492,7 +493,7 @@ contains
     FSGROL => class_rot%FSGROL,                         & !< real, dimension(:) : 
     FLGROL => class_rot%FLGROL,                         & !< real, dimension(:) : 
     GUSTROL => class_rot%GUSTROL,                       & !< real, dimension(:) : 
-    DEPBROW => class_rot%DEPBROW,                       & !< real, dimension(:) : 
+    DEPBROW => class_rot%DEPBROW,                       & !< real, dimension(:) : Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$
 
     ! These are allocated the dimension: 'nlat,nmos'
 
@@ -746,7 +747,8 @@ contains
                                                           !!          corresponding parameter calculated by class is overridden by
                                                           !!          a user-supplied input value. 
     isnoalb           => c_switch%isnoalb,              & !< integer: if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
-                                                          !!          if it is set to 1, the new four-band routines are used. 
+                                                          !!          if it is set to 1, the new four-band routines are used.
+    blackCdepon       => c_switch%blackCdepon,          & !< logical: If true, include consideration of black carbon deposition in snow processes (4-band scheme)  
     todfrac           => vgat%todfrac,                  & !< real, dimension(:,:)  :!(ilg,icc) 
     netrad_gat        => vgat%netrad_gat,               & !< real, dimension(:)    :!(ilg) 
     preacc_gat        => vgat%preacc_gat,               & !< real, dimension(:)    :!(ilg) 
@@ -770,6 +772,8 @@ contains
     ! ROW vars:
 
     pftexistrow       => vrot%pftexist,                 & !< logical, dimension(:,:,:) : 
+    ccrow             => vrot%cc,                 & !< real, dimension(:,:,:) : 
+    mmrow             => vrot%mm,                 & !< real, dimension(:,:,:) : 
     colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) :
     colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
     lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
@@ -1324,7 +1328,6 @@ contains
 
     geremortgat       => vgat%geremort,                 & !< real, dimension(:,:) : 
     intrmortgat       => vgat%intrmort,                 & !< real, dimension(:,:) : 
-    lambdagat         => vgat%lambda,                   & !< real, dimension(:,:) : 
     ccgat             => vgat%cc,                       & !< real, dimension(:,:) : 
     mmgat             => vgat%mm,                       & !< real, dimension(:,:) : 
 
@@ -1503,12 +1506,14 @@ contains
 
     N = N + 1
 
+#if defined without_agcm_
     !> atmosphericVarsCalc evaluates a series of derived atmospheric variables
 
     call atmosphericVarsCalc(VPDROW, TADPROW, PADRROW, RHOAROW, RHSIROW, & ! Formerly CLASSI
                              RPCPROW, TRPCROW, SPCPROW, TSPCROW, TAROW, QAROW, &
                              PREROW, RPREROW, SPREROW, PRESROW, &
                              IPCP, NLAT, 1, NLTEST)
+#endif
 
     !> classGather performs the gather operation, gathering variables from their
     !> positions as mosaic tiles within the modelled areas to long vectors of mosaic tiles
@@ -1561,14 +1566,12 @@ contains
                      GGEOROW, GUSTROL, REFROT, BCSNROT, DEPBROW, &
                      DLATROW, maxAnnualActLyrROT)
 
-    ! FLAG New for Jason's Albedo
-    ! Calculate snow fall flux in kg/m2/s
+    ! Calculate snow fall flux in kg/m2/s. This is used by the CanESM snow processes subroutines.
     if (isnoalb == 1) then
       do K = 1,NML
         PCSNGAT(K) = SPCPGAT(K) * RHSIGAT(K)  ! snowfall rate * density of fresh snow
       end do
     end if
-    ! End flag
 
     !    * INITIALIZATION OF DIAGNOSTIC VARIABLES SPLIT OUT OF classGather
     !    * FOR CONSISTENCY WITH GCM APPLICATIONS.
@@ -1576,6 +1579,7 @@ contains
 
     !========================================================================
     
+#if defined without_agcm_
     !> energyWaterBalanceCheck does the initial calculations for the energy and water balance checks
 
     call energyWaterBalanceCheck(0, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3STP, & ! Formerly CLASSZ
@@ -1590,6 +1594,7 @@ contains
                                  HCPSGAT, THPGAT, DLZWGAT, TBARGAT, ZPNDGAT, TPNDGAT, &
                                  DELZ, FCS, FGS, FC, FG, &
                                  1, NML, ILG, IGND, N)
+#endif
 
     ! ctemg2 takes variables in the 'row' format (nlat, nmos, ...)
     ! and converts them to the 'gat' format (ilg, ...). At present
@@ -1627,7 +1632,7 @@ contains
                 afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                 burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
                 lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
-                faregat, gavgscmsgat, rmlvegaccgat, pftexistgat, &
+                faregat, gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
                 rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
                 gppveggat, nepveggat, nppveggat, vcmax0gat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
@@ -1708,7 +1713,7 @@ contains
                 afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                 burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
                 lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
-                FAREROT, gavgscmsrow, rmlvegaccrow, pftexistrow, &
+                FAREROT, gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
                 rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
                 gppvegrow, nepvegrow, nppvegrow, vcmax0row, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
@@ -1897,6 +1902,7 @@ contains
 
     !========================================================================
 
+#if defined without_agcm_
     !> energyWaterBalanceCheck completes the energy and water balance checks for the current time step
 
     call energyWaterBalanceCheck(1, CTVSTP, CTSSTP, CT1STP, CT2STP, CT3STP, & ! Formerly CLASSZ
@@ -1911,6 +1917,7 @@ contains
                                  HCPSGAT, THPGAT, DLZWGAT, TBARGAT, ZPNDGAT, TPNDGAT, &
                                  DELZ, FCS, FGS, FC, FG, &
                                  1, NML, ILG, IGND, N)
+#endif
 
     if (ctem_on) then
 
@@ -1957,7 +1964,7 @@ contains
                   fcangat, alvsctmgat, alirctmgat, gavglaigat, &! In/Out
                   Cmossmasgat, litrmsmossgat, peatdepgat, peatSoilCgat, fcancmxgat, &! In/Out
                   geremortgat, intrmortgat, pstemmassgat, pgleafmassgat, &! In/Out
-                  tcurm, srpcuryr, dftcuryr, lambdagat, &! In/Out
+                  tcurm, srpcuryr, dftcuryr, &! In/Out
                   tmonth, anpcpcur, anpecur, gdd5cur, &! In/Out
                   surmncur, defmncur, srplscur, defctcur, &! In/Out
                   ariditygat, srplsmongat, defctmongat, anndefctgat, &! In/Out
@@ -2050,10 +2057,11 @@ contains
     end if  ! if (ctem_on)
 
     if (isnoalb == 1) then
-      call fourBandDriver(NML, SNOGAT, TSNOGAT, & ! in
-                          ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, & ! in
-                          ALBSGAT, RHOSGAT, & ! in/out
-                          TZSGAT, REFGAT) ! out
+      ! Calls the snow aging scheme from CanESM (from within the snowProcessesDriver)
+      call snowProcessesDriver(NML, SNOGAT, TSNOGAT, DEPBGAT, ROFNGAT, & ! in
+                              ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, blackCdepon, & ! in
+                              ALBSGAT, RHOSGAT, BCSNGAT, & ! in/out
+                              TZSGAT, REFGAT) ! out
     end if
 
     !> classScatter performs the scatter operation, scattering the variables from
@@ -2200,7 +2208,7 @@ contains
                 rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
                 vgbiomas_vegrow, &
                 gppvegrow, vcmax0row, nepvegrow, &
-                FCANROT, pftexistrow, &
+                FCANROT, pftexistrow, ccrow, mmrow, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                 emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                 emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
@@ -2297,7 +2305,7 @@ contains
                 rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
                 vgbiomas_veggat, &
                 gppveggat, vcmax0gat, nepveggat, &
-                fcangat, pftexistgat, &
+                fcangat, pftexistgat, ccgat, mmgat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                 emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                 emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &

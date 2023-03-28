@@ -1365,7 +1365,7 @@
                 <units>kg/m$^2$</units>
             </variant>
         </variable>
-        <variable id="64" includeBareGround="false" dormant="false">
+        <variable id="64" includeBareGround="false" dormant="true">
             <standardName>Carbon Mass in Leaves</standardName>
             <longName>Non-structural Carbon mass per unit area in leaves.</longName>
             <shortName>cLeaf_ns</shortName>
@@ -1407,7 +1407,7 @@
                 <units>kg/m$^2$</units>
             </variant>
         </variable>
-        <variable id="65" includeBareGround="false" dormant="false">
+        <variable id="65" includeBareGround="false" dormant="true">
             <standardName>Carbon Mass in Leaves</standardName>
             <longName>Structural Carbon mass per unit area in leaves.</longName>
             <shortName>cLeaf_s</shortName>
@@ -1455,7 +1455,7 @@
                 <units>kg/m$^2$</units>
             </variant>
         </variable>
-        <variable id="66" includeBareGround="false" dormant="false">
+        <variable id="66" includeBareGround="false" dormant="true">
             <standardName>Carbon flux from non-structural to structural Leaf pool</standardName>
             <longName>Leafns2s Flux</longName>
             <shortName>leafns2s</shortName>
@@ -1503,7 +1503,7 @@
                 <units>[g m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
         </variable>
-        <variable id="67" includeBareGround="false" dormant="false">
+        <variable id="67" includeBareGround="false" dormant="true">
             <standardName>Carbon flux from non-structural to structural Stem pool</standardName>
             <longName>Stemns2s Flux</longName>
             <shortName>stemns2s</shortName>
@@ -1551,7 +1551,7 @@
                 <units>[g m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
         </variable>
-        <variable id="68" includeBareGround="false" dormant="false">
+        <variable id="68" includeBareGround="false" dormant="true">
             <standardName>Carbon flux from non-structural to structural Root pool</standardName>
             <longName>Rootns2s Flux</longName>
             <shortName>rootns2s</shortName>
@@ -1599,7 +1599,7 @@
                 <units>[g m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
         </variable>
-        <variable id="69" includeBareGround="false" dormant="false">
+        <variable id="69" includeBareGround="false" dormant="true">
             <standardName>Reallocated non-structural carbon from stem to leaves during leafout period</standardName>
             <longName>reallocation_s2l flux</longName>
             <shortName>realloc_s2l</shortName>
@@ -1647,7 +1647,7 @@
                 <units>[g m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
         </variable>
-        <variable id="70" includeBareGround="false" dormant="false">
+        <variable id="70" includeBareGround="false" dormant="true">
             <standardName>Reallocated non-structural carbon from root to leaves during leafout period</standardName>
             <longName>reallocation_r2l flux</longName>
             <shortName>realloc_r2l</shortName>
@@ -1695,7 +1695,7 @@
                 <units>[g m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
         </variable>
-        <variable id="71" includeBareGround="false" dormant="false">
+        <variable id="71" includeBareGround="false" dormant="true">
             <standardName>Reallocated non-structural carbon from stem and root to leaves during leafout period</standardName>
             <longName>reallocation_sr2l flux</longName>
             <shortName>realloc_sr2l</shortName>
@@ -1803,7 +1803,7 @@
                 <units>kg/m$^2$</units>
             </variant>
         </variable>
-        <variable id="73" includeBareGround="false" dormant="false">
+        <variable id="73" includeBareGround="false" dormant="true">
             <standardName>Carbon Mass in Stem</standardName>
             <longName>Non-structural Carbon Mass in Stem including sapwood and hardwood.</longName>
             <shortName>cStem_ns</shortName>
@@ -1845,7 +1845,7 @@
                 <units>kg/m$^2$</units>
             </variant>
         </variable>
-        <variable id="74" includeBareGround="false" dormant="false">
+        <variable id="74" includeBareGround="false" dormant="true">
             <standardName>Carbon Mass in Stem</standardName>
             <longName>Structural Carbon Mass in Stem including sapwood and hardwood.</longName>
             <shortName>cStem_s</shortName>
@@ -1953,7 +1953,7 @@
                 <units>kg/m$^2$</units>
             </variant>
         </variable>
-        <variable id="76" includeBareGround="false" dormant="false">
+        <variable id="76" includeBareGround="false" dormant="true">
             <standardName>Carbon Mass in Roots</standardName>
             <longName>Non-structural Carbon mass per unit area in roots, including fine and coarse roots.</longName>
             <shortName>cRoot_ns</shortName>
@@ -1995,7 +1995,7 @@
                 <units>kg/m$^2$</units>
             </variant>
         </variable>
-        <variable id="77" includeBareGround="false" dormant="false">
+        <variable id="77" includeBareGround="false" dormant="true">
             <standardName>Carbon Mass in Roots</standardName>
             <longName>Structural Carbon mass per unit area in roots, including fine and coarse roots.</longName>
             <shortName>cRoot_s</shortName>
@@ -2487,7 +2487,7 @@
                 <units>kg m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="88" includeBareGround="true" dormant="false">
+        <variable id="88" includeBareGround="true" dormant="true">
             <standardName>Litter heterotrophic respiration</standardName>
             <longName>Carbon Mass Flux into Atmosphere due to Heterotrophic Respiration from Litter on Land</longName>
             <shortName>rhLitter</shortName>
@@ -2529,7 +2529,7 @@
                 <units>kg m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="89" includeBareGround="true" dormant="false">
+        <variable id="89" includeBareGround="true" dormant="true">
             <standardName>Soil heterotrophic respiration</standardName>
             <longName>Carbon Mass Flux into Atmosphere due to Heterotrophic Respiration from Soil on Land</longName>
             <shortName>rhSoil</shortName>
@@ -2921,7 +2921,7 @@
                 <units>kg CH$_4$ m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="115" includeBareGround="false" dormant="false">
+        <variable id="115" includeBareGround="false" dormant="true">
             <standardName>CO Flux into Atmosphere due to Fire</standardName>
             <longName>CO emissions (expressed as a CO mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireCO</shortName>
@@ -2933,7 +2933,7 @@
                 <units>kg CO m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="116" includeBareGround="false" dormant="false">
+        <variable id="116" includeBareGround="false" dormant="true">
             <standardName>BC Flux into Atmosphere due to Fire</standardName>
             <longName>Black carbon emissions (expressed as a BC mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireBC</shortName>
@@ -2945,7 +2945,7 @@
                 <units>kg BC m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="117" includeBareGround="false" dormant="false">
+        <variable id="117" includeBareGround="false" dormant="true">
             <standardName>OC Flux into Atmosphere due to Fire</standardName>
             <longName>Organic carbon emissions (expressed as a OC mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireOC</shortName>
@@ -2957,7 +2957,7 @@
                 <units>kg OC m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="118" includeBareGround="false" dormant="false">
+        <variable id="118" includeBareGround="false" dormant="true">
             <standardName>NOx Flux into Atmosphere due to Fire</standardName>
             <longName>NOx emissions (expressed as a NOx mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireNOX</shortName>
@@ -2975,7 +2975,7 @@
                 <units>kg NOx m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="119" includeBareGround="false" dormant="false">
+        <variable id="119" includeBareGround="false" dormant="true">
             <standardName>N2O Flux into Atmosphere due to Fire</standardName>
             <longName>N2O emissions (expressed as a N2O mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireN2O</shortName>
@@ -2993,7 +2993,7 @@
                 <units>kg N2O m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="120" includeBareGround="false" dormant="false">
+        <variable id="120" includeBareGround="false" dormant="true">
             <standardName>NH3 Flux into Atmosphere due to Fire</standardName>
             <longName>NH3 emissions (expressed as a NH3 mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireNH3</shortName>
@@ -3011,7 +3011,7 @@
                 <units>kg NH3 m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="121" includeBareGround="false" dormant="false">
+        <variable id="121" includeBareGround="false" dormant="true">
             <standardName>NMHC Flux into Atmosphere due to Fire</standardName>
             <longName>Non-methane hydrocarbon emissions (expressed as a NMHC mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireNMHC</shortName>
@@ -3181,6 +3181,41 @@
                 <outputForm>grid</outputForm>
                 <nameInCode>pftexistrow_mo_g</nameInCode>
                 <units>T/F</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>mortality rate</standardName>
+            <longName>mortality rate</longName>
+            <shortName>mm</shortName>
+            <defaultUnits>day-1</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>mm_yr</nameInCode>
+                <units>day-1</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>mm_mo</nameInCode>
+                <units>day-1</units>
+            </variant>        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>colonization rate</standardName>
+            <longName>colonization rate</longName>
+            <shortName>cc</shortName>
+            <defaultUnits>day-1</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>cc_yr</nameInCode>
+                <units>day-1</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>cc_mo</nameInCode>
+                <units>day-1</units>
             </variant>
         </variable>
         <variable id="125" includeBareGround="false" dormant="false">
@@ -4989,7 +5024,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="231" includeBareGround="false" dormant="false">
+        <variable id="231" includeBareGround="false" dormant="true">
             <standardName>passive ammonium uptake</standardName>
             <longName>Plant passive ammonium uptake</longName>
             <shortName>nuptake_p_nh4</shortName>
@@ -5037,7 +5072,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="232" includeBareGround="false" dormant="false">
+        <variable id="232" includeBareGround="false" dormant="true">
             <standardName>passive nitrate uptake</standardName>
             <longName>Plant passive nitrate uptake</longName>
             <shortName>nuptake_p_no3</shortName>
@@ -5085,7 +5120,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="233" includeBareGround="false" dormant="false">
+        <variable id="233" includeBareGround="false" dormant="true">
             <standardName>actual active ammonium uptake</standardName>
             <longName>Plant actual active ammonium uptake</longName>
             <shortName>nuptake_a_actl_nh4</shortName>
@@ -5133,7 +5168,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="234" includeBareGround="false" dormant="false">
+        <variable id="234" includeBareGround="false" dormant="true">
             <standardName>actual active nitrate uptake</standardName>
             <longName>Plant actual active nitrate uptake</longName>
             <shortName>nuptake_a_actl_no3</shortName>
@@ -6063,7 +6098,7 @@
                 <units>kg N m$^{-2} s${-1}$</units>
             </variant>
         </variable>
-        <variable id="256" includeBareGround="true" dormant="false">
+        <variable id="256" includeBareGround="true" dormant="true">
             <standardName>N mineralization from litter</standardName>
             <longName>N mineralization from litter to ammonium</longName>
             <shortName>nmineral_litr</shortName>
@@ -6105,7 +6140,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="257" includeBareGround="true" dormant="false">
+        <variable id="257" includeBareGround="true" dormant="true">
             <standardName>N mineralization from SOM</standardName>
             <longName>N mineralization from soil organic matter to ammonium</longName>
             <shortName>nmineral_humus</shortName>
@@ -6147,7 +6182,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="258" includeBareGround="true" dormant="false">
+        <variable id="258" includeBareGround="true" dormant="true">
             <standardName>NH4 immobilization</standardName>
             <longName>Nitrogen immobilization from ammonium to soil organic matter</longName>
             <shortName>nimmobil_nh4</shortName>
@@ -6189,7 +6224,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="259" includeBareGround="true" dormant="false">
+        <variable id="259" includeBareGround="true" dormant="true">
             <standardName>NO3 immobilization</standardName>
             <longName>Nitrogen immobilization from nitrate to soil organic matter</longName>
             <shortName>nimmobil_no3</shortName>

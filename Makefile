@@ -59,9 +59,9 @@
 
 # Object files
 OBJ = classicParams.o ctemStateVars.o classStateVars.o generalUtils.o peatlandsMod.o \
-	fileIOModule.o ctemUtilities.o calcLandSurfParams.o groundAlbedo.o mvidx.o fourBandAlbedo.o \
-	SNOW_ALBVAL2.o SNOW_TRANVAL2.o snowAlbedoTransmiss.o soilHeatFluxPrep.o waterInfiltrateUnsat.o \
-	canopyInterception.o waterFlowNonInfiltrate.o snowAging.o  energyBudgetPrep.o waterInfiltrateSat.o canopyAlbedoTransmiss.o \
+	fileIOModule.o ctemUtilities.o calcLandSurfParams.o groundAlbedo.o mvidx.o snowProcesses.o \
+	snowAlbedoTransmissMod.o soilHeatFluxPrep.o waterInfiltrateUnsat.o \
+	canopyInterception.o waterFlowNonInfiltrate.o energyBudgetPrep.o waterInfiltrateSat.o canopyAlbedoTransmiss.o \
 	classGatherScatter.o waterFlowInfiltrate.o snowSublimation.o energBalVegSolve.o waterCalcPrep.o methaneProcesses.o \
 	ctemGatherScatter.o applyAllometry.o photosynCanopyConduct.o canopyWaterUpdate.o \
 	atmosphericVarsCalc.o canopyPhaseChange.o iceSheetBalance.o waterUnderCanopy.o energBalNoVegSolve.o errorHandler.o classGrowthIndex.o \
@@ -107,9 +107,9 @@ ifeq ($(mode), parallel_intel)
 	# MPI wrapper to the default parallel Fortran compiler, which will be Intel after the SSM packages are loaded.
 	COMPILER = mpif90
         # Fortran Flags.
-	FFLAGS = -DPARALLEL $(R8) -O2 -mp1 -xCORE-AVX512 -align array64byte -static-intel -static-libgcc -traceback -module $(ODIR)
+	FFLAGS = -DPARALLEL -Dwithout_agcm_ $(R8) -O2 -mp1 -xCORE-AVX512 -align array64byte -static-intel -static-libgcc -traceback -module $(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = -DPARALLEL $(R8) -g -O0 -init=snan,arrays -static-intel -static-libgcc -traceback -fpe0 -module $(ODIR)
+		FFLAGS = -DPARALLEL -Dwithout_agcm_ $(R8) -g -O0 -init=snan,arrays -static-intel -static-libgcc -traceback -fpe0 -module $(ODIR)
 	endif
         # Library Flags.
 	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
@@ -120,9 +120,9 @@ else ifeq ($(mode), serial_intel)
 	#     . ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01
 	COMPILER = ifort
 	# Fortran Flags.
-	FFLAGS = $(R8) -g -O2 -mp1 -xCORE-AVX512 -align array64byte -static-intel -static-libgcc -traceback -module $(ODIR)
+	FFLAGS = -Dwithout_agcm_ $(R8) -g -O2 -mp1 -xCORE-AVX512 -align array64byte -static-intel -static-libgcc -traceback -module $(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = $(R8) -g -O0 -init=snan,arrays -static-intel -static-libgcc -traceback -fpe0 -module $(ODIR)
+		FFLAGS = -Dwithout_agcm_ $(R8) -g -O0 -init=snan,arrays -static-intel -static-libgcc -traceback -fpe0 -module $(ODIR)
 	endif
 	# Library Flags.
 	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
@@ -131,9 +131,9 @@ else ifeq ($(mode), serial_gnu)
 	COMPILER = gfortran
 	ODIR = objectFiles$(label)
 	# Fortran Flags.
-	FFLAGS = -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	FFLAGS = -Dwithout_agcm_ -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+		FFLAGS = -Dwithout_agcm_ -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
 	endif
 	# Include Flags.
 	IFLAGS = -I/usr/lib64/gfortran/modules
@@ -143,9 +143,9 @@ else ifeq ($(mode), parallel)
         # MPI wrapper to the default parallel Fortran compiler.
 	COMPILER = mpif90
         # Fortran Flags. The following is specific to the gfortran compiler.
-	FFLAGS = -DPARALLEL -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	FFLAGS = -DPARALLEL -Dwithout_agcm_ -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = -DPARALLEL -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+		FFLAGS = -DPARALLEL -Dwithout_agcm_ -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
 	endif
         # Include Flags.
 	IFLAGS = -I/para_netcdf_hdf-4.6.3/MPI/include
@@ -157,9 +157,9 @@ else
 	mode = serial
 	ODIR = objectFiles$(label)
 	# Fortran Flags.
-	FFLAGS = -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
+	FFLAGS = -Dwithout_agcm_ -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
 	ifeq ($(debug), on)
-		FFLAGS = -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
+		FFLAGS = -Dwithout_agcm_ -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
 	endif
 	# Include Flags.
 	IFLAGS = -I/usr/include

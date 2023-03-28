@@ -2,6 +2,12 @@
 
 The numbering here should use the same numbering as the main code for release versions but minor increments need not match up.
 
+
+## 1.0.8
+### Add in the Samoylov (Lena River Delta) (RU-Sam) site (Jan 13 2023)
+
+Adding in this site setup by Rose Lefebvre
+
 ## 1.0.7 
 
 ### Add in the Trail Valley Creek dwarf-shrub tundra site (CA-TVC) (Nov 21 2022)
