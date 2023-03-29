@@ -138,15 +138,15 @@ for f in ${runfolder[0]}/outputFiles/*; do
     namz="${namz:1}"
     filez="${filez:1}"
   else
-    filez=$f/csv
-    namz=$(basename ${runfolder[0]})
+    filez="'"$f/csv"'"
+    namz="'"$(basename ${runfolder[0]})"'"
   fi 
   sed -i "/model_data_path =/s|'.*'|$filez|" $ntb_current
   sed -i "/runnames =/s|'.*'|$namz|" $ntb_current
   #sed -i "/model_data_path =/s|'.*'|'$f/csv'|" $ntb_current
   #sed -i "/runnames =/s|'.*'|'$f/csv'|" $ntb_current
   sed -i "/site_name =/s|'.*'|'$current'|" $ntb_current
-  exit
+  # exit
   for v in "${vars_to_plot[@]}"; do
     sed -i "/var_to_plot =/s|'.*'|'$v'|" $ntb_current
     if [[ "$useContainer" == "true" ]]; then
@@ -162,4 +162,4 @@ if [[ "$useContainer" == "true" ]]; then
   singularity exec -B $container_root:$container_root $container tree -H "." -L 1 --noreport --charset utf-8 -P "*.html" -o $plots_dir/index.html
 else 
   tree -H "." -L 1 --noreport --charset utf-8 -o $plots_dir/index.html
-fi 
+fi
