@@ -280,7 +280,7 @@ subroutine phenology (il1, il2, ilg, leapnow, tbar, thice, & ! In
         !! of 0. This could be due to land use change or competition bringing a new PFT into
         !! a tile where it wasn't previously. If so, then follow the logic below to assign a value
         !! If the lfstatus is 
-        if (lfstatus(i,j) == 0) then
+        if (lfstatus(i,j) <= 0) then
           if (ailcg(i,j) <= zero) then
             lfstatus(i,j) = 4  ! no leaves
           else if (ailcg(i,j) > lfthrs(i,j)) then
