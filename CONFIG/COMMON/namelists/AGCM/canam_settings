@@ -91,11 +91,14 @@
 /
 
 ! Emission scenario modes:
-! The "em_aerosol_scn_mode" parameter determines the emissions to be used from sources
-! which **could** be transient in nature, as follows:
-!  em_aerosol_scn_mode =   -1     continuously update aerosol emissions time series from data in the file "lltrans"
-!                      = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "lltrans"
-!                      =    0     use AEROCOMM data which has repeated annual cycle
+! The "em_aerosol_*_scn_mode" parameters determines the emissions to be used from sources
+! which **could** be transient in nature.  For flexibility, there are 4 possible settings for this,
+! If only em_aerosol_scn_mode is set then all aerosols follow this setting.
+! If em_aerosol_bc_scn_mode, em_aerosol_oc_scn_mode or em_aerosol_sulf_scn_mode are set, they will
+! set the specific approach for the black carbon, organic carbon or sulfate aerosols.
+!  em_aerosol_*_scn_mode =   -1     continuously update aerosol emissions time series from data in the file "lltrans"
+!                        = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "lltrans"
+!                        =    0     use AEROCOMM data which has repeated annual cycle
 ! NOTE!!! For now, there must be a consistency between this switch and the cpp directive
 !         "transient_aerosol_emissions" in the cppdef_config.h file. That is, for em_aerosol_scn_mode=0,
 !         one must use "#undef transient_aerosol_emissions" and alternatively otherwise,
@@ -153,6 +156,10 @@
 !                   =  -N read the forcing data for the year ($year - N)
 &em_scenario_cfgs
   em_aerosol_scn_mode = 0
+  em_aerosol_bc_scn_mode = 0
+  em_aerosol_oc_scn_mode = 0
+  em_aerosol_sulf_scn_mode = 0
+  
   conc_ozone_scn_mode = 0
   em_co2_scn_mode = 0
 
