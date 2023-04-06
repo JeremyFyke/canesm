@@ -287,18 +287,6 @@ variables:
 		soilnmas:_FillValue = -999. ;
 		soilnmas:long_name = "Soil N mass" ;
 		soilnmas:units = "g N/m2" ;
-	double gleafmas(tile, icc, lat, lon) ;
-		gleafmas:_FillValue = -999. ;
-		gleafmas:units = "kgC/m2" ;
-		gleafmas:long_name = "Green leaf mass" ;
-	double stemmass(tile, icc, lat, lon) ;
-		stemmass:_FillValue = -999. ;
-		stemmass:units = "kgC/m2" ;
-		stemmass:long_name = "Stem mass" ;
-	double rootmass(tile, icc, lat, lon) ;
-		rootmass:_FillValue = -999. ;
-		rootmass:units = "kgC/m2" ;
-		rootmass:long_name = "Root mass" ;
 	int iccp1(iccp1) ;
 		iccp1:standard_name = "biogeochemical (CTEM) PFTs plus bareground" ;
 	float anndefct(lat, lon) ;
@@ -730,12 +718,6 @@ nlitrmass = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 		
 // Soil N mass
 soilnmas= 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-gleafmas = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-stemmass = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-rootmass = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // biogeochemical (CTEM) PFTs plus bareground (iccp1)
 iccp1 = 

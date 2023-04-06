@@ -213,18 +213,6 @@ variables:
 		bleafmas:_FillValue = -999. ;
 		bleafmas:units = "kgC/m2" ;
 		bleafmas:long_name = "Brown leaf mass" ;
-	double gleafmas(tile, icc, lat, lon) ;
-		gleafmas:_FillValue = -999. ;
-		gleafmas:units = "kgC/m2" ;
-		gleafmas:long_name = "Green leaf mass" ;
-	double stemmass(tile, icc, lat, lon) ;
-		stemmass:_FillValue = -999. ;
-		stemmass:units = "kgC/m2" ;
-		stemmass:long_name = "Stem mass" ;
-	double rootmass(tile, icc, lat, lon) ;
-		rootmass:_FillValue = -999. ;
-		rootmass:units = "kgC/m2" ;
-		rootmass:long_name = "Root mass" ;
 	double grwtheff(tile, icc, lat, lon) ;
 		grwtheff:_FillValue = -999. ;
 		grwtheff:units = "(kg C/m^2)/(m2/m2)" ;
@@ -619,18 +607,6 @@ dry_season_length = -99.0 ;
 // Brown leaf mass (icc)
 bleafmas = 
 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// Green leaf mass (icc)
-gleafmas = 
-0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// Stem mass (icc)
-stemmass = 
-8.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1 ;
-
-// Root mass (icc)
-rootmass = 
-1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5 ;
 
 // Growth efficiency. Change in biomass per year per unit max. LAI,for use in mortality subroutine (icc)
 grwtheff = 
