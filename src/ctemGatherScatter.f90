@@ -28,43 +28,21 @@ contains
                      stemmassgat, stemmassgat_ns, stemmassgat_s, &  ! Out
                      rootmassgat, rootmassgat_ns, rootmassgat_s, & ! Out
                      bleafmasgat, fcancmxgat, zbtwgat, & ! Out
-                     dlzwgat, sdepgat, grclarea, ailcggat, & ! Out
-                     ailcbgat, ailcgat, zolncgat, rmatcgat, & ! Out
-                     rmatctemgat, slaigat, bmasveggat, cmasvegcgat, & ! Out
-                     veghghtgat, rootdpthgat, alvsctmgat, alirctmgat, & ! Out
-                     paicgat, slaicgat, faregat, & ! Out
+                     dlzwgat, sdepgat, grclarea, & ! Out
                      ipeatlandgat, maxAnnualActLyrGAT, & ! Out
                      tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, & ! Out
                      tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, & ! Out
                      tracerMossCMassgat, tracerMossLitrMassgat, & ! Out
-                     twarmmgat, tcoldmgat, gdd5gat, & ! Out
-                     ariditygat, srplsmongat, defctmongat, anndefctgat, & ! Out
-                     annsrplsgat, annpcpgat, dry_season_lengthgat, & ! Out
-                     litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out
-                     pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
-                     pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
-                     lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! Out
                      ilmos, jlmos, nml, &! In
                      gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
                      stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
                      rootmassrow, rootmass_NSrow, rootmasssrow, &! In
                      bleafmasrow, fcancmxrow, zbtwrot, & ! In
                      dlzwrot, sdeprot, grclarearow, &! In
-                     ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
-                     rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
-                     cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
-                     alirctmrow, paicrow, slaicrow, FAREROT, &! In
                      ipeatlandrow, maxAnnualActLyrROT, &! In
                      tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &! In
                      tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &! In
-                     tracerMossCMassrot, tracerMossLitrMassrot, & ! In
-                     twarmmrow, tcoldmrow, gdd5row, & ! In
-                     aridityrow, srplsmonrow, defctmonrow, anndefctrow, & ! In
-                     annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
-                     litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
-                     pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
-                     pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow, & ! In
-                     lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow)! In
+                     tracerMossCMassrot, tracerMossLitrMassrot) ! In
 
     use classicParams, only : nlat, nmos, ilg, ignd, ican, icp1, icc, iccp2
 
@@ -85,22 +63,6 @@ contains
     real, intent(out) :: dlzwgat(ilg,ignd)
     real, intent(out) :: sdepgat(ilg)
     real, intent(out) :: grclarea(ilg)
-    real, intent(out) :: ailcggat(ilg,icc)
-    real, intent(out) :: ailcbgat(ilg,icc)
-    real, intent(out) :: ailcgat(ilg,ican)
-    real, intent(out) :: zolncgat(ilg,ican)
-    real, intent(out) :: rmatcgat(ilg,ican,ignd)
-    real, intent(out) :: faregat(ilg)
-    real, intent(out) :: rmatctemgat(ilg,icc,ignd)
-    real, intent(out) :: slaigat(ilg,icc)
-    real, intent(out) :: bmasveggat(ilg,icc)
-    real, intent(out) :: cmasvegcgat(ilg,ican)
-    real, intent(out) :: veghghtgat(ilg,icc)
-    real, intent(out) :: rootdpthgat(ilg,icc)
-    real, intent(out) :: alvsctmgat(ilg,ican)
-    real, intent(out) :: alirctmgat(ilg,ican)
-    real, intent(out) :: paicgat(ilg,ican)
-    real, intent(out) :: slaicgat(ilg,ican)
     real, intent(out) :: maxAnnualActLyrGAT(ilg)
     integer, intent(out) :: ipeatlandgat(ilg)
     real, intent(out) :: tracermossCMassgat(ilg)      !< Tracer mass in moss biomass, \f$kg C/m^2\f$
@@ -111,32 +73,6 @@ contains
     real, intent(out) :: tracerrootMassgat(ilg,icc)       !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
     real, intent(out) :: tracerlitrMassgat(ilg,iccp2,ignd)       !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
     real, intent(out) :: tracersoilCMassgat(ilg,iccp2,ignd)      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, intent(out) :: twarmmgat(ilg)
-    real, intent(out) :: tcoldmgat(ilg)
-    real, intent(out) :: gdd5gat(ilg)
-    real, intent(out) :: ariditygat(ilg)
-    real, intent(out) :: srplsmongat(ilg)
-    real, intent(out) :: defctmongat(ilg)
-    real, intent(out) :: anndefctgat(ilg)
-    real, intent(out) :: annsrplsgat(ilg)
-    real, intent(out) :: annpcpgat(ilg)
-    real, intent(out) :: dry_season_lengthgat(ilg)
-    real, intent(out) :: litrmsmossgat(ilg)
-    real, intent(out) :: Cmossmasgat(ilg)
-    real, intent(out) :: dmossgat(ilg)
-    real, intent(out) :: peatSoilCgat(ilg)
-    integer, intent(out) :: pandaysgat(ilg,icc)
-    integer, intent(out) :: lfstatusgat(ilg,icc)
-    real, intent(out) :: slopefracgat(ilg,8)
-    real, intent(out) :: pstemmassgat(ilg,icc)
-    real, intent(out) :: pgleafmassgat(ilg,icc)
-    real, intent(out)  :: soilcmasgat(ilg,iccp2,ignd)
-    real, intent(out)  :: litrmassgat(ilg,iccp2,ignd)
-    real, intent(out) :: grwtheffgat(ilg,icc)
-    real, intent(out) :: lygleafmasmaxgat(ilg,icc)
-    real, intent(out) :: lystemmassmaxgat(ilg,icc)
-    real, intent(out) :: lyrootmassmaxgat(ilg,icc)
-
     integer, intent(in) :: ilmos (ilg)
     integer, intent(in) :: jlmos  (ilg)
     integer, intent(in) :: nml
@@ -154,22 +90,6 @@ contains
     real, intent(in) :: zbtwrot(nlat,nmos,ignd)
     real, intent(in) :: dlzwrot(nlat,nmos,ignd)
     real, intent(in) :: sdeprot(nlat,nmos)
-    real, intent(in) :: ailcgrow(nlat,nmos,icc)
-    real, intent(in) :: ailcbrow(nlat,nmos,icc)
-    real, intent(in) :: ailcrow(nlat,nmos,ican)
-    real, intent(in) :: zolncrow(nlat,nmos,ican)
-    real, intent(in) :: rmatcrow(nlat,nmos,ican,ignd)
-    real, intent(in) :: FAREROT(nlat,nmos)
-    real, intent(in) :: rmatctemrow(nlat,nmos,icc,ignd)
-    real, intent(in) :: slairow(nlat,nmos,icc)
-    real, intent(in) :: bmasvegrow(nlat,nmos,icc)
-    real, intent(in) :: cmasvegcrow(nlat,nmos,ican)
-    real, intent(in) :: veghghtrow(nlat,nmos,icc)
-    real, intent(in) :: rootdpthrow(nlat,nmos,icc)
-    real, intent(in) :: alvsctmrow(nlat,nmos,ican)
-    real, intent(in) :: alirctmrow(nlat,nmos,ican)
-    real, intent(in) :: paicrow(nlat,nmos,ican)
-    real, intent(in) :: slaicrow(nlat,nmos,ican)
     real, intent(in) :: maxAnnualActLyrROT(nlat,nmos)
     integer, intent(in) ::  ipeatlandrow(nlat,nmos)
     real, intent(in) :: tracermossCMassrot(nlat,nmos)     !< Tracer mass in moss biomass, \f$kg C/m^2\f$
@@ -180,32 +100,6 @@ contains
     real, intent(in) :: tracerrootMassrot(nlat,nmos,icc)       !< Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$
     real, intent(in) :: tracerlitrMassrot(nlat,nmos,iccp2,ignd)       !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
     real, intent(in) :: tracersoilCMassrot(nlat,nmos,iccp2,ignd)      !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
-    real, intent(in)  :: twarmmrow(nlat,nmos)
-    real, intent(in)  :: tcoldmrow(nlat,nmos)
-    real, intent(in)  :: gdd5row(nlat,nmos)
-    real, intent(in)  :: aridityrow(nlat,nmos)
-    real, intent(in)  :: srplsmonrow(nlat,nmos)
-    real, intent(in)  :: defctmonrow(nlat,nmos)
-    real, intent(in)  :: anndefctrow(nlat,nmos)
-    real, intent(in)  :: annsrplsrow(nlat,nmos)
-    real, intent(in)  :: annpcprow(nlat,nmos)
-    real, intent(in)  :: dry_season_lengthrow(nlat,nmos)
-    real, intent(in)  :: litrmsmossrow(nlat,nmos)
-    real, intent(in)  :: Cmossmasrow(nlat,nmos)
-    real, intent(in)  :: dmossrow(nlat,nmos)
-    real, intent(in)  :: peatSoilCrow(nlat,nmos)
-    integer, intent(in) :: pandaysrow(nlat,nmos,icc)
-    integer, intent(in) :: lfstatusrow(nlat,nmos,icc)
-    real, intent(in)  :: slopefracrow(nlat,nmos,8)
-    real, intent(in)  :: pstemmassrow(nlat,nmos,icc)
-    real, intent(in)  :: pgleafmassrow(nlat,nmos,icc)
-    real, intent(in)  :: soilcmasrow(nlat,nmos,iccp2,ignd)
-    real, intent(in)  :: litrmassrow(nlat,nmos,iccp2,ignd)
-    real, intent(in) :: grwtheffrow(nlat,nmos,icc)
-    real, intent(in) :: lygleafmasmaxrow(nlat,nmos,icc)
-    real, intent(in) :: lystemmassmaxrow(nlat,nmos,icc)
-    real, intent(in) :: lyrootmassmaxrow(nlat,nmos,icc)
-
     real, intent(in) :: grclarearow(nlat)
 
     ! Local
@@ -215,29 +109,10 @@ contains
     do k = 1,nml ! loop 100
       grclarea(k) = grclarearow(ilmos(k))
       sdepgat(k) = sdeprot(ilmos(k),jlmos(k))
-      ipeatlandgat(k) = ipeatlandrow(ilmos(k),jlmos(k))
-      faregat(k) = FAREROT(ilmos(k),jlmos(k))
       maxAnnualActLyrGAT(k) = maxAnnualActLyrROT(ilmos(k),jlmos(k))
       tracerMossCMassgat(k) = tracerMossCMassrot(ilmos(k),jlmos(k))
       tracermossLitrMassgat(k) = tracermossLitrMassrot(ilmos(k),jlmos(k))
-      twarmmgat(k)    = twarmmrow(ilmos(k),jlmos(k))
-      tcoldmgat(k)    = tcoldmrow(ilmos(k),jlmos(k))
-      gdd5gat(k)      = gdd5row(ilmos(k),jlmos(k))
-      ariditygat(k)   = aridityrow(ilmos(k),jlmos(k))
-      srplsmongat(k)  = srplsmonrow(ilmos(k),jlmos(k))
-      defctmongat(k)  = defctmonrow(ilmos(k),jlmos(k))
-      anndefctgat(k)  = anndefctrow(ilmos(k),jlmos(k))
-      annsrplsgat(k)  = annsrplsrow(ilmos(k),jlmos(k))
-      annpcpgat(k)    = annpcprow(ilmos(k),jlmos(k))
-      dry_season_lengthgat(k) = dry_season_lengthrow(ilmos(k),jlmos(k))
-      litrmsmossgat(k) =  litrmsmossrow(ilmos(k),jlmos(k))
-      Cmossmasgat(k) = Cmossmasrow(ilmos(k),jlmos(k))
-      dmossgat(k) = dmossrow(ilmos(k),jlmos(k))
-      peatSoilCgat(k) = peatSoilCrow(ilmos(k),jlmos(k))
       ipeatlandgat(k) = ipeatlandrow(ilmos(k),jlmos(k))
-      do n = 1,8
-        slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
-      end do
     end do ! loop 100
 
     do l = 1,icc ! loop 101
@@ -253,38 +128,12 @@ contains
         rootmassgat_ns(k,l) = rootmass_NSrow(ilmos(k),jlmos(k),l)
         rootmassgat_s(k,l) = rootmasssrow(ilmos(k),jlmos(k),l)
         fcancmxgat(k,l)  = fcancmxrow(ilmos(k),jlmos(k),l)
-        ailcggat(k,l)    = ailcgrow(ilmos(k),jlmos(k),l)
-        ailcbgat(k,l)    = ailcbrow(ilmos(k),jlmos(k),l)
-        slaigat(k,l)     = slairow(ilmos(k),jlmos(k),l)
-        bmasveggat(k,l)  = bmasvegrow(ilmos(k),jlmos(k),l)
-        veghghtgat(k,l)  = veghghtrow(ilmos(k),jlmos(k),l)
-        rootdpthgat(k,l) = rootdpthrow(ilmos(k),jlmos(k),l)
         tracergLeafMassgat(k,l) = tracergLeafMassrot(ilmos(k),jlmos(k),l)
         tracerbLeafMassgat(k,l) = tracerbLeafMassrot(ilmos(k),jlmos(k),l)
         tracerStemMassgat(k,l) = tracerStemMassrot(ilmos(k),jlmos(k),l)
         tracerRootMassgat(k,l) = tracerRootMassrot(ilmos(k),jlmos(k),l)
-        pandaysgat(k,l)  = pandaysrow(ilmos(k),jlmos(k),l)
-        lfstatusgat(k,l) = lfstatusrow(ilmos(k),jlmos(k),l)
-        pstemmassgat(k,l) = pstemmassrow(ilmos(k),jlmos(k),l)
-        pgleafmassgat(k,l) = pgleafmassrow(ilmos(k),jlmos(k),l)
-        grwtheffgat(k,l) = grwtheffrow(ilmos(k),jlmos(k),l)
-        lygleafmasmaxgat(k,l) = lygleafmasmaxrow(ilmos(k),jlmos(k),l)
-        lystemmassmaxgat(k,l) = lystemmassmaxrow(ilmos(k),jlmos(k),l)
-        lyrootmassmaxgat(k,l) = lyrootmassmaxrow(ilmos(k),jlmos(k),l)
       end do
     end do ! loop 101
-
-    do l = 1,ican ! loop 201
-      do k = 1,nml
-        ailcgat(k,l)     = ailcrow(ilmos(k),jlmos(k),l)
-        zolncgat(k,l)    = zolncrow(ilmos(k),jlmos(k),l)
-        cmasvegcgat(k,l) = cmasvegcrow(ilmos(k),jlmos(k),l)
-        alvsctmgat(k,l)  = alvsctmrow(ilmos(k),jlmos(k),l)
-        alirctmgat(k,l)  = alirctmrow(ilmos(k),jlmos(k),l)
-        paicgat(k,l)     = paicrow(ilmos(k),jlmos(k),l)
-        slaicgat(k,l)    = slaicrow(ilmos(k),jlmos(k),l)
-      end do
-    end do ! loop 201
 
     do l = 1,ignd ! loop 250
       do k = 1,nml
@@ -293,29 +142,11 @@ contains
       end do
     end do ! loop 250
 
-    do l = 1,icc ! loop 280
-      do m = 1,ignd
-        do k = 1,nml
-          rmatctemgat(k,l,m) = rmatctemrow(ilmos(k),jlmos(k),l,m)
-        end do
-      end do
-    end do ! loop 280
-
-    do l = 1,ican ! loop 290
-      do m = 1,ignd
-        do k = 1,nml
-          rmatcgat(k,l,m) = rmatcrow(ilmos(k),jlmos(k),l,m)
-        end do
-      end do
-    end do ! loop 290
-
     do l = 1,iccp2
       do k = 1,nml
         do m = 1,ignd
           tracerSoilCMassgat(k,l,m) = tracerSoilCMassrot(ilmos(k),jlmos(k),l,m)
           tracerLitrMassgat(k,l,m) = tracerLitrMassrot(ilmos(k),jlmos(k),l,m)
-          litrmassgat(k,l,m) = litrmassrow(ilmos(k),jlmos(k),l,m)
-          soilcmasgat(k,l,m) = soilcmasrow(ilmos(k),jlmos(k),l,m)
         end do
       end do
     end do

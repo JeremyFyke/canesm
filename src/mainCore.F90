@@ -44,7 +44,7 @@ contains
   !!     in this driver. We access the variables and parameters
   !!     through use statements for modules:
 
-  subroutine main_core_driver(nltest, NML, runyr, NDAY, ncount, IDAY, lastDOY, leapnow, N)
+  subroutine main_core_driver(nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N)
 
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, DELT, TFREZ
     use ctemStateVars,      only : vrot, vgat, c_switch, ctem_tile, tracer
@@ -64,7 +64,6 @@ contains
     ! Arguments
     integer, intent(in) :: nltest  !< Number of grid cells being modelled for this run
     integer, intent(in) :: NML     !< Counter representing number of mosaic tiles on modelled domain that are land
-    integer, intent(in) :: runyr   !< Year of the model run (counts up starting with readMetStartYear continously, even if metLoop > 1)
     integer, intent(in) :: NDAY    !< Number of short (physics) timesteps in one day. e.g., if physics timestep is 15 min this is 48.
     integer, intent(in) :: NCOUNT  !< Counter for daily averaging
 
@@ -1393,9 +1392,7 @@ contains
 
     !    =================================================================================
 
-#if defined without_agcm_
     if (N == 0) then
-#endif
   
       ! This section should only execute the first time through the time loop.
   
@@ -1409,10 +1406,6 @@ contains
                           SDEPROT, ISNDROT, IGDRROT, &
                           NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow)
 
-#if !defined without_agcm_
-    if (N == 0) then
-#endif
-                          
       ! Determine the active layer depth and depth to the frozen water table.
       ! Occurs once per day, usually, but need a value to start off run with.
       call findPermafrostVars(nmtest, nltest, iday)
@@ -1435,43 +1428,21 @@ contains
                    stemmassgat, stemmassgat_ns, stemmassgat_s, &  ! Out
                    rootmassgat, rootmassgat_ns, rootmassgat_s, & ! Out
                    bleafmasgat, fcancmxgat, zbtwgat, & ! Out
-                   dlzwgat, sdepgat, grclarea, ailcggat, & ! Out
-                   ailcbgat, ailcgat, zolncgat, rmatcgat, & ! Out
-                   rmatctemgat, slaigat, bmasveggat, cmasvegcgat, & ! Out
-                   veghghtgat, rootdpthgat, alvsctmgat, alirctmgat, & ! Out
-                   paicgat, slaicgat, faregat, & ! Out
+                   dlzwgat, sdepgat, grclarea, & ! Out
                    ipeatlandgat, maxAnnualActLyrGAT, & ! Out
                    tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, & ! Out
                    tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, & ! Out
                    tracerMossCMassgat, tracerMossLitrMassgat, & ! Out                     
-                   twarmmgat, tcoldmgat, gdd5gat, & ! Out
-                   ariditygat, srplsmongat, defctmongat, anndefctgat, & ! Out
-                   annsrplsgat, annpcpgat, dry_season_lengthgat, & ! Out
-                   litrmsmossgat, Cmossmasgat, dmossgat, peatSoilCgat, & ! Out
-                   pandaysgat, lfstatusgat, slopefracgat, pstemmassgat, & ! Out
-                   pgleafmassgat,litrmassgat, soilcmasgat, grwtheffgat, & ! Out
-                   lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! Out
                    ilmos, jlmos, nml, &! In
                    gleafmasrow,  gleafmas_NSrow, gleafmassrow, & ! In
                    stemmassrow, stemmass_NSrow, stemmasssrow, & ! In
                    rootmassrow, rootmass_NSrow, rootmasssrow, &! In
                    bleafmasrow, fcancmxrow, zbtwrot, &! In 
                    dlzwrot, sdeprot, grclarearow, &! In
-                   ailcgrow, ailcbrow, ailcrow, zolncrow, &! In
-                   rmatcrow, rmatctemrow, slairow, bmasvegrow, &! In
-                   cmasvegcrow, veghghtrow, rootdpthrow, alvsctmrow, &! In
-                   alirctmrow, paicrow, slaicrow, FAREROT, &! In
                    ipeatlandrow, maxAnnualActLyrROT, &! In
                    tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &! In
                    tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &! In
-                   tracerMossCMassrot, tracerMossLitrMassrot, & ! In
-                   twarmmrow, tcoldmrow, gdd5row, & ! In
-                   aridityrow, srplsmonrow, defctmonrow, anndefctrow, & ! In
-                   annsrplsrow, annpcprow, dry_season_lengthrow, & ! In
-                   litrmsmossrow, Cmossmasrow, dmossrow, peatSoilCrow, & ! In
-                   pandaysrow, lfstatusrow, slopefracrow, pstemmassrow, & ! In
-                   pgleafmassrow, litrmassrow, soilcmasrow, grwtheffrow, &
-                   lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow)! In
+                   tracerMossCMassrot, tracerMossLitrMassrot) ! In
   
         !> Find mosaic tile (grid) average vegetation biomass, litter mass, and soil c mass.
         !! Set growth efficiency to some large number so that no growth related mortality
