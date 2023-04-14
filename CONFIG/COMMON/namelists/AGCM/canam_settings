@@ -156,9 +156,9 @@
 !                   =  -N read the forcing data for the year ($year - N)
 &em_scenario_cfgs
   em_aerosol_scn_mode = 0
-  em_aerosol_bc_scn_mode = 0
-  em_aerosol_oc_scn_mode = 0
-  em_aerosol_sulf_scn_mode = 0
+  em_aerosol_bc_scn_mode = 99999 
+  em_aerosol_oc_scn_mode = 99999
+  em_aerosol_sulf_scn_mode = 99999
   
   conc_ozone_scn_mode = 0
   em_co2_scn_mode = 0
