@@ -177,6 +177,18 @@
   vtau_offset_year=0
 
 /
+
+      !--- Set the lake relaxation parameters
+&relax_cslm_param
+      lake_param = 0
+      iperiod_lake_cor= 24 ! lake nudging/bc cycle [hr] - ie how often to read in the reference/bc data
+      lake_ref_year=2004 ! time stamp of repeated reference year of lake data (relax 2004, bc 1995)
+
+      tau_lake_sref=24.  ! lake skin-layer relaxation time scale [hr]
+      tau_lake_bref=24.  ! lake base-layer relaxation time scale [hr]
+      ithresh=0.05 ! ice threshold below which which reference temperature is set to tfrez
+      llak_max=0.  ! if llak_max > 0., llak=min(llak,llak_max).  unaltered otherwise
+/
 ! End Section 1
 !===============================================================================================
 
@@ -193,10 +205,14 @@
       pla = .false.                            ! Use Piecewise Lognormal Approximation (PLA) for aerosols (.true.) or bulk scheme (.false.)
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
-      cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
       agcm_classic = .false.                   ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
 
-      ! Affects physics connecting to dynamic core and other physics
+       ! Lake model options
+      cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
+      relax_lake = 0
+      cslm_mod = .false.
+
+     ! Affects physics connecting to dynamic core and other physics
       use_gem = .false.                        ! Is physics in GEM dynamical model (.true.)
 
       ! Affects GWD
