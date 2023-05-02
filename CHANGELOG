@@ -1,3 +1,11 @@
+- 2023-05-02: CanESM runs now store run source directories (typically on homeords) under a canesm_runs
+                subdirectory. Additionally, the data directories are now also stored under a canesm_runs
+                directory.
+
+- 2023-05-02: When the model fails, the scripting no longer creates a 'model_failures' directory, and instead
+                just always saves the stdout/stderr files. This was done to allow developers to keep old
+                failure outputs.
+
 - 2023-01-31: Alter maestro temporary file cleanup so there is a task for each loop and reduced
                 the default lage time to 0, so loops are cleaned up after they complete successfully,
                 saving their necessary output files.
