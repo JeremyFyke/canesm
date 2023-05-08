@@ -247,29 +247,29 @@ comp-ans-ESM-fco2-hist:
 #~~~~~~~~~~~~~~~~~~~~~
 # ESM-DCPP-ASSIM TEST
 #~~~~~~~~~~~~~~~~~~~~~
-.ESM-dcpp-assim_config_template: &ESM-dcpp-assim_config
+.ESM-dcpp-asm_config_template: &ESM-dcpp-asm_config
     variables:
-        IDENTIFIER: dcpp-assim
+        IDENTIFIER: dcpp-asm
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-dcpp-assim
         START_YEAR: 1958
         RESTART_RUNID: v510-pict
         RESTART_BRANCH_TIME: 5999_m12
 
-setup-ESM-dcpp-assim:
-    <<: *ESM-dcpp-assim_config
+setup-ESM-dcpp-asm:
+    <<: *ESM-dcpp-asm_config
     <<: *setup_definition
 
-build-ESM-dcpp-assim:
-    <<: *ESM-dcpp-assim_config
+build-ESM-dcpp-asm:
+    <<: *ESM-dcpp-asm_config
     <<: *build_definition
 
-run-ESM-dcpp-assim:
-    <<: *ESM-dcpp-assim_config
+run-ESM-dcpp-asm:
+    <<: *ESM-dcpp-asm_config
     <<: *run_definition
 
-comp-ans-ESM-dcpp-assim:
-    <<: *ESM-dcpp-assim_config
+comp-ans-ESM-dcpp-asm:
+    <<: *ESM-dcpp-asm_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~
