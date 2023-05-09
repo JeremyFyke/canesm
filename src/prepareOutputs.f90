@@ -911,6 +911,7 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'rofbacc_d',timeStamp,'mrrob', [ROFBACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ovracc_d',timeStamp,'mrros', [OVRACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'rofcacc_d',timeStamp,'mrroc', [ROFCACC(I)/REAL(NDAY)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'rofnacc_d',timeStamp,'mrron', [ROFNACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'zpndacc_d',timeStamp,'zpond', [ZPNDACC(I)/REAL(NDAY)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'snm_d' ,timeStamp,'snm', [HMFNACC(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'wtdacc_d',timeStamp,'wtd', [wtableACC(I)/REAL(NDAY)])
@@ -2773,6 +2774,8 @@ contains
                     [tltrstemrow(i,m,:) * convertkgC]) ! convert from umol CO2/m2/s to kgC/m2/s
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootlitr_d',timeStamp,'fRootLitter',&
                     [tltrrootrow(i,m,:) * convertkgC]) ! convert from umol CO2/m2/s to kgC/m2/s
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_d',timeStamp,'npp',[nppvegrow(i,m,:)])
+                    
                
 
                 !do k = 1,iccp2
@@ -4663,6 +4666,7 @@ contains
     re_alloc_sr2l_yr    =>ctem_yr%re_alloc_sr2l_yr,                & !< real, dimension(:,:,:) :
     vgbiomas_yr         =>ctem_yr%vgbiomas_yr,                     & !< real, dimension(:,:,:) :
     autores_yr          =>ctem_yr%autores_yr,                      & !< real, dimension(:,:,:) :
+    rmrveg_yr           =>ctem_yr%rmrveg_yr,                       & !< real, dimension(:,:,:) :
     totcmass_yr         =>ctem_yr%totcmass_yr,                     & !< real, dimension(:,:,:) :
     litrmass_yr         =>ctem_yr%litrmass_yr,                     & !< real, dimension(:,:,:,:) :
     soilcmas_yr         =>ctem_yr%soilcmas_yr,                     & !< real, dimension(:,:,:,:) :
@@ -4779,6 +4783,7 @@ contains
     re_alloc_sr2l_yr_t    =>ctem_tile_yr%re_alloc_sr2l_yr_t,       & !< real, dimension(:,:) :
     vgbiomas_yr_t         =>ctem_tile_yr%vgbiomas_yr_t,            & !< real, dimension(:,:) :
     autores_yr_t          =>ctem_tile_yr%autores_yr_t,             & !< real, dimension(:,:) :
+    rmrveg_yr_t           =>ctem_tile_yr%rmrveg_yr_t,              & !< real, dimension(:,:) :
     totcmass_yr_t         =>ctem_tile_yr%totcmass_yr_t,            & !< real, dimension(:,:) :
     litrmass_yr_t         =>ctem_tile_yr%litrmass_yr_t,            & !< real, dimension(:,:,:) :
     soilcmas_yr_t         =>ctem_tile_yr%soilcmas_yr_t,            & !< real, dimension(:,:,:) :
@@ -5075,6 +5080,7 @@ contains
     nbp_yr_g              =>ctem_grd_yr%nbp_yr_g,                  & !< real, dimension(:) :
     hetrores_yr_g         =>ctem_grd_yr%hetrores_yr_g,             & !< real, dimension(:) :
     autores_yr_g          =>ctem_grd_yr%autores_yr_g,              & !< real, dimension(:) :
+    rmrveg_yr_g           =>ctem_grd_yr%rmrveg_yr_g,               & !< real, dimension(:) :
     litres_yr_g           =>ctem_grd_yr%litres_yr_g,               & !< real, dimension(:,:) :
     soilcres_yr_g         =>ctem_grd_yr%soilcres_yr_g,             & !< real, dimension(:,:) :
     litrfall_yr_g         =>ctem_grd_yr%litrfall_yr_g,             & !< real, dimension(:) :
@@ -5207,6 +5213,7 @@ contains
         smfuncveg_yr(i,m,j) = smfuncveg_yr(i,m,j) + smfuncvegrow(i,m,j) * oneOverDPY
         hetrores_yr(i,m,j) = hetrores_yr(i,m,j) + hetroresvegrow(i,m,j) * oneOverDPY
         autores_yr(i,m,j) = autores_yr(i,m,j) + autoresvegrow(i,m,j) * oneOverDPY
+        rmrveg_yr(i,m,j) = rmrveg_yr(i,m,j) + rmrvegrow(i,m,j) * oneOverDPY
         do k = 1,ignd
           litres_yr(i,m,j,k) = litres_yr(i,m,j,k) + litresvegrow(i,m,j,k) * oneOverDPY
           soilcres_yr(i,m,j,k) = soilcres_yr(i,m,j,k) + soilcresvegrow(i,m,j,k) * oneOverDPY
@@ -5532,6 +5539,7 @@ contains
           smfuncveg_yr_t(i,m) = smfuncveg_yr_t(i,m) + smfuncveg_yr(i,m,j) * fcancmxrow(i,m,j)
           hetrores_yr_t(i,m) = hetrores_yr_t(i,m) + hetrores_yr(i,m,j) * fcancmxrow(i,m,j)
           autores_yr_t(i,m) = autores_yr_t(i,m) + autores_yr(i,m,j) * fcancmxrow(i,m,j)
+          rmrveg_yr_t(i,m) = rmrveg_yr_t(i,m) + rmrveg_yr(i,m,j) * fcancmxrow(i,m,j)
           litrfall_yr_t(i,m) = litrfall_yr_t(i,m) + litrfall_yr(i,m,j) * fcancmxrow(i,m,j)
           burnfrac_yr_t(i,m) = burnfrac_yr_t(i,m) + burnfrac_yr(i,m,j) * fcancmxrow(i,m,j)
           veghght_yr_t(i,m) = veghght_yr_t(i,m) + veghght_yr(i,m,j) * fcancmxrow(i,m,j)
@@ -5648,6 +5656,7 @@ contains
         emit_bc_yr_g(i) = emit_bc_yr_g(i) + emit_bc_yr_t(i,m) * FAREROT(i,m)
         hetrores_yr_g(i) = hetrores_yr_g(i) + hetrores_yr_t(i,m) * FAREROT(i,m)
         autores_yr_g(i) = autores_yr_g(i) + autores_yr_t(i,m) * FAREROT(i,m)
+        rmrveg_yr_g(i) = rmrveg_yr_g(i) + rmrveg_yr_t(i,m) * FAREROT(i,m)
         litrfall_yr_g(i) = litrfall_yr_g(i) + litrfall_yr_t(i,m) * FAREROT(i,m)
         burnfrac_yr_g(i) = burnfrac_yr_g(i) + burnfrac_yr_t(i,m) * FAREROT(i,m)
         smfuncveg_yr_g(i) = smfuncveg_yr_g(i) + smfuncveg_yr_t(i,m) * FAREROT(i,m)
@@ -5784,6 +5793,7 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'nbp_yr_g'     ,timeStamp,'nbp',[nbp_yr_g(i)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'hetrores_yr_g',timeStamp,'rh',[hetrores_yr_g(i)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'autores_yr_g' ,timeStamp,'ra',[autores_yr_g(i)])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'rmrveg_yr_g' ,timeStamp,'rmrveg',[rmrveg_yr_g(i)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_yr_g',timeStamp,'fVegLitter',[litrfall_yr_g(i)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'veghght_yr_g' ,timeStamp,'vegHeight',[veghght_yr_g(i)])
 
@@ -6079,6 +6089,7 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'nbp_yr_t'     ,timeStamp,'nbp',[nbp_yr_t(i,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'hetrores_yr_t',timeStamp,'rh',[hetrores_yr_t(i,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'autores_yr_t' ,timeStamp,'ra',[autores_yr_t(i,:)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'rmrveg_yr_t' ,timeStamp,'rmrveg',[rmrveg_yr_t(i,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_yr_t',timeStamp,'fVegLitter',[litrfall_yr_t(i,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'veghght_yr_t' ,timeStamp,'vegHeight',[veghght_yr_t(i,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetDyn_yr_t' ,timeStamp,'wetlandCH4dyn',[ch4WetDyn_yr_t(i,:)])

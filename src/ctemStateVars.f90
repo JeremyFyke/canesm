@@ -1433,6 +1433,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: re_alloc_sr2l_yr !<
     real, dimension(nlat,nmos,icc) :: vgbiomas_yr  !<
     real, dimension(nlat,nmos,icc) :: autores_yr   !<
+    real, dimension(nlat,nmos,icc) :: rmrveg_yr   !<
     real, dimension(nlat,nmos,iccp1) :: totcmass_yr !<
     real, dimension(nlat,nmos,iccp1) :: nh4_mass_yr     !<
     real, dimension(nlat,nmos,iccp1) :: no3_mass_yr     !<
@@ -1581,6 +1582,7 @@ module ctemStateVars
     real, dimension(nlat) :: nbp_yr_g      !<
     real, dimension(nlat) :: hetrores_yr_g !<
     real, dimension(nlat) :: autores_yr_g  !<
+    real, dimension(nlat) :: rmrveg_yr_g  !<
     real, dimension(nlat) :: litrfall_yr_g    !<
     real, dimension(nlat) :: vgbiomas_yr_g !<
     real, dimension(nlat) :: totcmass_yr_g !<
@@ -1712,6 +1714,7 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: re_alloc_sr2l_yr_t !<
     real, dimension(nlat,nmos) :: vgbiomas_yr_t !<
     real, dimension(nlat,nmos) :: autores_yr_t  !<
+    real, dimension(nlat,nmos) :: rmrveg_yr_t  !<
     real, dimension(nlat,nmos) :: totcmass_yr_t !<
     real, dimension(nlat,nmos) :: nh4_mass_yr_t    !<
     real, dimension(nlat,nmos) :: no3_mass_yr_t    !<
@@ -2618,6 +2621,7 @@ contains
       ctem_grd_yr%nbp_yr_g(i) = 0.0
       ctem_grd_yr%hetrores_yr_g(i) = 0.0
       ctem_grd_yr%autores_yr_g(i) = 0.0
+      ctem_grd_yr%rmrveg_yr_g(i) = 0.0
       ctem_grd_yr%litrfall_yr_g(i) = 0.0
       ctem_grd_yr%emit_co2_yr_g(i) = 0.0
       ctem_grd_yr%emit_co_yr_g(i) = 0.0
@@ -2753,6 +2757,7 @@ contains
         ctem_tile_yr%nbp_yr_t(i,m) = 0.0
         ctem_tile_yr%hetrores_yr_t(i,m) = 0.0
         ctem_tile_yr%autores_yr_t(i,m) = 0.0
+        ctem_tile_yr%rmrveg_yr_t(i,m) = 0.0
         ctem_tile_yr%litrfall_yr_t(i,m) = 0.0
         ctem_tile_yr%emit_co2_yr_t(i,m) = 0.0
         ctem_tile_yr%emit_co_yr_t(i,m) = 0.0
@@ -2886,6 +2891,7 @@ contains
           ctem_yr%nbp_yr(i,m,j) = 0.0
           ctem_yr%hetrores_yr(i,m,j) = 0.0
           ctem_yr%autores_yr(i,m,j) = 0.0
+          ctem_yr%rmrveg_yr(i,m,j) = 0.0
           ctem_yr%litrfall_yr(i,m,j) = 0.0
           ctem_yr%emit_co2_yr(i,m,j) = 0.0
           ctem_yr%emit_co_yr(i,m,j) = 0.0
@@ -4122,6 +4128,7 @@ contains
     print *, 're_alloc_sr2l_yr ', ctem_yr%re_alloc_sr2l_yr
     print *, 'vgbiomas_yr ', ctem_yr%vgbiomas_yr
     print *, 'autores_yr ', ctem_yr%autores_yr
+    print *, 'rmrveg_yr ', ctem_yr%rmrveg_yr
     print *, 'totcmass_yr ', ctem_yr%totcmass_yr
     print *, 'nh4_mass_yr ', ctem_yr%nh4_mass_yr
     print *, 'no3_mass_yr ', ctem_yr%no3_mass_yr
@@ -4280,6 +4287,7 @@ contains
     print *, 're_alloc_sr2l_yr_t ', ctem_tile_yr%re_alloc_sr2l_yr_t
     print *, 'vgbiomas_yr_t ', ctem_tile_yr%vgbiomas_yr_t
     print *, 'autores_yr_t ', ctem_tile_yr%autores_yr_t
+    print *, 'rmrveg_yr_t ', ctem_tile_yr%rmrveg_yr_t
     print *, 'totcmass_yr_t ', ctem_tile_yr%totcmass_yr_t
     print *, 'nh4_mass_yr_t ', ctem_tile_yr%nh4_mass_yr_t
     print *, 'no3_mass_yr_t ', ctem_tile_yr%no3_mass_yr_t
