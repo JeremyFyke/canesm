@@ -43,9 +43,13 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                NBS, ISNOALB, DAYL, DAYL_MAX, &
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
-                               iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_GA)
+                               iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_GA, &
+                               PSISAT, BI, DSL, DSLC, RB)  
 
   !
+  !     * SEP 16/20 - G.Meyer.    Pass additional variables to energyBudgetPrep, 
+  !     *                         energBalNoVegSolve and energBalVegSolve
+  !     *                         for DSL ground evaporation parameterization.
   !     * OCT 26/16 - D.VERSEGHY. ADD ZPOND TO energBalNoVegSolve CALLS.
   !     * AUG 30/16 - J.Melton    Replace ICTEMMOD with ctem_on (logical switch).
   !     * AUG 04/15 - M.LAZARE.   SPLIT FROOT INTO TWO ARRAYS, FOR CANOPY
@@ -393,6 +397,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: TRIRCS(ILG) !< Visible/near-IR transmissivity of vegetation over snow [ ]
   real, intent(in) :: RC    (ILG) !< Stomatal resistance of vegetation over bare ground \f$[s m^{-1} ]\f$
   real, intent(in) :: RCS   (ILG) !< Stomatal resistance of vegetation over snow \f$[s m^{-1} ]\f$
+  real, intent(in) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ ; moved here (GM, July2021)
   real, intent(in) :: FRAINC(ILG) !< Fractional coverage of canopy by liquid water over snow-free subarea [ ]
   real, intent(in) :: FSNOWC(ILG) !< Fractional coverage of canopy by frozen water over snow-free subarea [ ]
   real, intent(in) :: FRAICS(ILG) !< Fractional coverage of canopy by liquid water over snow-covered subarea [ ]
@@ -444,6 +449,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: FROOTS(ILG,IG) !< Fraction of total transpiration contributed by soil layer over snow-covered subarea  [  ]
   !
   integer, intent(in) :: ISAND (ILG,IG) !< Sand content flag
+  ! added these variables, as they're required for new DSL parameterization (G. Meyer, Sept2020)
+  real, intent(in) :: PSISAT(ILG,IG)   !< Soil moisture suction at saturation [m]
+  real, intent(in) :: BI    (ILG,IG)   !< Clapp and Hornberger empirical "b" parameter [ ]
+  real, intent(inout) :: DSL (ILG)     !< Thickness of dry surface layer 
+  real, intent(inout) :: DSLC (ILG)    !< Thickness of dry surface layer under canopy 
+
   !
   !     * CTEM-RELATED I/O FIELDS.
   !
@@ -483,7 +494,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real :: VA    (ILG), ZRSLDM(ILG), ZRSLDH(ILG), ZRSLFM(ILG), &
           ZRSLFH(ILG), ZDSLM (ILG), ZDSLH (ILG), TPOTA (ILG), &
           TVIRTA(ILG), CRIB  (ILG), CPHCHC(ILG), CPHCHG(ILG), &
-          HCPSCS(ILG), HCPSGS(ILG), CEVAP (ILG), &
+          HCPSCS(ILG), HCPSGS(ILG), CEVAP (ILG), CEVAPC (ILG), &
           TBAR1P(ILG), GSNOWC(ILG), GSNOWG(ILG), &
           GDENOM(ILG), GCOEFF(ILG), GCONST(ILG), &
           TSNBOT(ILG), GCOEFFS(ILG), GCONSTS(ILG), &
@@ -511,7 +522,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !
   real :: TSTEP (ILG), TVIRTC(ILG), TVIRTG(ILG), TVIRTS(ILG), &
           EVBETA(ILG), XEVAP (ILG), EVPWET(ILG), Q0SAT (ILG), &
-          RA    (ILG), RB    (ILG), RAGINV(ILG), RBINV (ILG), &
+          RA    (ILG), RAGINV(ILG), RBINV (ILG), &
           RBTINV(ILG), RBCINV(ILG), &
           TVRTAC(ILG), TPOTG (ILG), RESID (ILG), &
           TCANP (ILG), TRTOP (ILG), TRTOPG(ILG, NBS), QSTOR (ILG), &
@@ -519,8 +530,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
           LZZ0  (ILG), LZZ0T (ILG), FM    (ILG), FH    (ILG), &
           DCFLXM(ILG), CFLUXM(ILG), WZERO (ILG), XEVAPM(ILG), &
           WC    (ILG), DRAGIN(ILG), CFSENS(ILG), CFEVAP(ILG), &
-          QSGADD(ILG), CFLX  (ILG), &
-          FTEMPX(ILG), FVAPX (ILG), RIBX  (ILG)
+          QSGADD(ILG), CFLX  (ILG), TAU(ILG), &
+          FTEMPX(ILG), FVAPX (ILG), RIBX  (ILG), &
+          RSOIL(ILG), RSOILC(ILG)
   !
   integer  :: ITER  (ILG), NITER (ILG), JEVAP (ILG), &
               KF    (ILG), KF1   (ILG), KF2   (ILG), &
@@ -692,7 +704,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !! and DIASURFZ are called.
   !!
   !! A number of additional diagnostic variables are calculated as weighted averages over the four subareas.
-  !! For the most part, these calculations are straightforward; only the calculation of the porential
+  !! For the most part, these calculations are straightforward; only the calculation of the potential
   !! evapotranspiration \f$E_p\f$ (EVPPOT) involves some complexity. \f$E_p\f$ is defined as the evapotranspiration that
   !! would occur under ambient atmospheric conditions if the soil were completely saturated and the
   !! vegetation canopy were completely water-covered, i.e. if there were no surface resistances to evaporation:
@@ -721,6 +733,60 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !! efficiency parameter EVAPB is calculated as the ratio of the actual evapotranspiration to the potential
   !! evapotranspiration.
   !!
+  !! \f$\textbf{Evapotranspiration parameterization} \f$
+  !!
+  !! The following calculations are performed in the subroutines energyBudgetPrep.f90, energBalVegSolve.f90 , energBalVegSolve.f90, photosynCanopyConduct.f90, canopyInterception.f90
+  !! and canopyWaterUpdate.f90 and detailed descriptions can be found there. In  short,
+  !! evapotranspiration (ET) is the sum of \f$E_s\f$, \f$E_c\f$ and \f$T\f$. \f$E_s\f$ consists of \f$E\f$ originating from bare soil and from soil underneath the vegetation 
+  !! canopy. The potential evaporation rate from bare soil, \f$E(0)\f$ (\f$mm ~s^{-1}\f$), is calculated as 
+  !! \f$E(0)=\rho_a C_{DH} v_a(q(0)-q_a),\f$
+  !! where \f$\rho_a\f$ is the air density (\f$kg ~m^{-3}\f$), \f$C_{DH}\f$ the stability-dependent surface drag coefficient for heat (unitless), \f$v_a\f$ the 
+  !! wind speed at the reference height (\f$m ~s^{-1}\f$), \f$q(0)\f$ the specific humidity at the surface (\f$kg ~kg^{-1}\f$) and \f$q_a\f$ the specific humidity 
+  !! at the reference height (\f$kg ~kg^{-1}\f$). The saturated surface specific humidity, \f$q(0)_{sat}\f$ (\f$kg ~kg^{-1}\f$), \f$q_a\f$, and the surface evaporation 
+  !! efficiency (\f$\beta\f$; unitless) are used to determine \f$q(0)\f$ as
+  !! \f$q(0)=\beta q(0)_{sat}+(1-\beta)q_a.\f$
+  !! The surface evaporation rate is limited to a maximum value, \f$E(0)_{\max}\f$ (\f$mm ~s^{-1}\f$) determined by the water content of the top soil layer 
+  !! (\f$\theta_1; m^{3} ~m^{-3}\f$) and the depth of water ponded on the surface (\f$Z_p, m\f$) as
+  !! \f$E(0)_{max}=\rho_w\left[Z_p+(\theta_1-\theta_{min})\Delta Z_1\right]/\Delta t,\f$
+  !! with the density of water \f$\rho_w\f$ (\f$kg ~m^{-3}\f$), the depth of the top soil layer \f$\Delta Z_1\f$ (e.g. 0.10 m) and the time interval \f$\Delta t~(s)\f$. 
+  !! \f$\theta_{min}\f$ (\f$m^{3} ~m^{-3}\f$) is the residual soil liquid water content remaining after freezing or evaporation. This is set to 0.04 \f$m^{3} ~m^{-3}\f$ 
+  !! for mineral and fibric organic soils and 0.15 and 0.22 \f$m^{3} ~m^{-3}\f$ for hemic and sapric organic soils, respectively. Underneath the vegetation, the maximum 
+  !! surface evaporation rate, \f$E(0)_{\max,c}\f$ (\f$mm ~s^{-1}\f$), is determined as
+  !! \f$E(0)_{max,c}=\rho_w(\theta_1-\theta_{min})\Delta Z_1/\Delta t.\f$
+  !! The potential evaporation rate from soil under the vegetation, \f$E(0)_c\f$ (\f$mm ~s^{-1}\f$), is calculated as 
+  !! \f$E(0)_c=\frac{\rho_a}{r_{a,g}} (q(0)-q_{a,c}),\f$
+  !! where \f$q_{a,c}\f$ is the specific humidity of the canopy air (\f$kg ~kg^{-1}\f$) and \f$r_{a,g}\f$ (\f$s ~m^{-1}\f$) is the surface resistance, whose inverse is derived 
+  !! from Deardorff (1972) \cite Deardorff1972-ay as
+  !! \f$\frac{1}{r_{a, g}} = 1.9 \times 10^{-3} (T(0)_v - T_{ac, v})^{1/3},\f$
+  !! with the virtual potential temperature at the surface (\f$T(0)_v; K\f$) and of the canopy air (\f$T_{ac, v}; K\f$) and the constant 1.9 \f$\times 10^{-3}\f$ in 
+  !! \f$m ~s^{-1} ~K^{-1/3}\f$. The evapotranspiration rate from the vegetation (\f$ET_{c}; mm ~s^{-1}\f$), i.e., the sum of \f$E_c\f$ and \f$T\f$, which is equivalent to 
+  !! the latent heat flux from the vegetation canopy divided by the latent heat of vaporization, is calculated as
+  !! \f$\text{ET}_{c} = \rho_a \frac{q_c-q_{a,c}}{r_b + r_c},\f$
+  !! where \f$q_c\f$ is the saturated specific humidity at the canopy temperature (\f$kg ~kg^{-1}\f$), \f$r_b\f$ the leaf boundary layer resistance (\f$s ~m^{-1}\f$) and 
+  !! \f$r_c\f$ the stomatal resistance (\f$s ~m^{-1}\f$). The relative contributions from \f$E\f$ or \f$T\f$ differ depending on the circumstances in the model. If there 
+  !! is snow on the canopy, ET\f$_{c}\f$ is limited to the intercepted snow amount and is in the form of \f$E_c\f$ through sublimation. If instead, the canopy has 
+  !! liquid water upon it, the calculated ET\f$_{c}\f$ is first drawn from the amount of liquid water stored on the canopy (\f$W_l; kg ~m^{-2}\f$). If that amount is 
+  !! insufficient to satisfy the calculated ET\f$_{c}\f$, \f$T\f$ is possible after checking there is enough soil water available in the root zone.
+  !! \f$E_c\f$ is then set to \f$W_l\f$ and the remainder of ET\f$_{c}\f$ is allocated to \f$T\f$. Thus, \f$T\f$ only occurs, when there is no water available on the 
+  !! canopy and enough soil water is available, i.e., the liquid water content (\f$\theta_l; m^{3} ~m^{-3}\f$) exceeds \f$\theta_{min}\f$ for the respective soil layer.
+  !! Based on Bonan (1996) \cite Bonan1996-as  and McNaughton and Van Den Hurk (1995) \cite McNaughton1995 , the inverse of \f$r_b\f$ is calculated as
+  !! \f$1/r_b = v_{ac}^{1/2} \sigma f_i \gamma_i \text{PAI}^{1/2} /0.75 [1 - \exp(-0.75 \text{PAI}^{1/2})]\f$
+  !! with the wind speed in the canopy air space \f$v_{ac}\f$, the fractional coverage of each PFT \f$f_i\f$, the PFT-dependent parameter describing leaf dimension 
+  !! \f$\gamma_i\f$ (unitless), and the plant area index (PAI). 
+  !! By default, CLASSIC uses Leuning(1995)'s \cite Leuning1995-ab stomatal conductance (\f$g_c; mol ~CO_{2}~ m^{-2}~ s^{-1}\f$) formulation (details in Arora (2003) 
+  !! \cite Arora2003-3b7 and Melton et al. (2016) \cite Melton2016-zx ) and \f$g_c\f$ is calculated as
+  !! \f$g_c = m \frac{G_{canopy, net}~p}{(c_s - \Gamma)}\frac{1}{(1 + \text{VPD}/V_o)} + b~\text{LAI},\f$
+  !! where \f$G_{canopy, net}\f$ is the net canopy photosynthesis rate (\f$mol ~CO_{2} ~m^{-2} ~s^{-1}\f$), \f$p\f$ is the surface atmospheric pressure (Pa) 
+  !! and \f$\Gamma\f$ is the CO\f$_{2}\f$ compensation point (Pa). The parameter \f$m\f$ (unitless) is 9.0 for needle-leaf trees, 12.0 for other \f$C_3\f$ plants and 
+  !! 6.0 for \f$C_4\f$ plants, \f$b\f$ is set to 0.01 mol \f$m^{-2} ~s^{-1}\f$ for \f$C_3\f$ and 0.04 mol \f$m^{-2} ~s^{-1}\f$ for \f$C_4\f$ plants. The parameter \f$V_o\f$ 
+  !! has values of 2000 Pa for trees and shrubs and 1500 Pa for crops and grasses. The partial pressure of CO\f$_{2}\f$ at the leaf surface, \f$c_s\f$ (Pa), depends 
+  !! on the atmospheric CO\f$_{2}\f$ partial pressure \f$c_{ap}\f$ (Pa), \f$G_{canopy, net}\f$ and the aerodynamic conductance \f$g_b\f$ (\f$mol ~CO_{2}~ m^{-2}~ s^{-1}\f$) and is 
+  !! defined as
+  !! \f$c_s = c_{ap} - \frac{1.37~G_{canopy, net}~p}{g_b}.\f$
+  !! The units of \f$g_c\f$ and \f$g_b\f$ can be converted from \f$mol ~CO_{2} ~m^{-2} ~s^{-1}\f$ to \f$m ~s^{-1}\f$ using
+  !! \f$g_c (\text{m s^{-1}}) = 0.0224 \frac{T_c}{T_f} \frac{p_0}{p} g_\mathrm{c} (mol ~CO_{2}~ m^{-2} ~s^{-1}),\f$
+  !! with the standard atmospheric pressure \f$p_0\f$ = 101 325 Pa and the freezing temperature \f$T_f\f$ = 273.16 K.
+  !!
   do I = IL1,IL2 ! loop 50
     VA(I) = MAX(VMIN,VMOD(I))
     FCOR(I) = 2.0 * 7.29E-5 * SIN(RADJ(I))
@@ -730,6 +796,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
     if (ZPOND(I) < 1.0E-8) ZPOND(I) = 0.0
     QG(I) = 0.0
     CFLUX_GA(I) = 0.0
+    CFLUX(I) = 0.0  !initialize to 0 (GM, July2021)
   end do ! loop 50
   !
   do J = 1, ICTEM ! loop 51
@@ -818,7 +885,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                          FC, FCS, DELZ, DELZW, ZBOTW, &
                          ISAND, ipeatland, ILG, IL1, IL2, JL, IG, &
                          FVEG, TCSATU, TCSATF, FTEMP, FTEMPX, FVAP, &
-                         FVAPX, RIB, RIBX)
+                         FVAPX, RIB, RIBX, &
+                         CFLUX, PSISAT, BI, DSL, DSLC, CEVAPC, TAU, &  
+                         RSOIL, RSOILC)   
   !
   !     * DEFINE NUMBER OF PIXELS OF EACH LAND SURFACE SUBAREA
   !     * (CANOPY-COVERED, CANOPY-AND-SNOW-COVERED, BARE SOIL, AND
@@ -915,7 +984,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           NOL2PFTS, CFLUXCS, ANCSVEG, RMLCSVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancsmoss, rmlcsmoss, iday, pdd, REDCOEFF_VCMAX, &
-                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CS)
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CS, &
+                          CEVAPC, RSOILC)	
 
     call snowTempUpdate(GSNOWC, TSNOCS, WSNOCS, RHOSCS, QMELTC, & ! Formerly TSPOST
                         GZROCS, TSNBOT, HTCS, HMFN, &
@@ -1090,7 +1160,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                             DCFLXM, CFLUXM, WZERO, TRTOPG, AC, BC, &
                             LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
                             ipeatland, co2conc, pressg, coszs, Cmossmas, dmoss, &
-                            angsmoss, rmlgsmoss, iday, DAYL, pdd)
+                            angsmoss, rmlgsmoss, iday, DAYL, pdd, RSOIL)
     !
     call snowTempUpdate(GSNOWG, TSNOGS, WSNOGS, RHOSGS, QMELTG, & ! Formerly TSPOST
                         GZROGS, TSNBOT, HTCS, HMFN, &
@@ -1274,7 +1344,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           NOL2PFTS, CFLUXCG, ANCGVEG, RMLCGVEG, &
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancmoss, rmlcmoss, iday, pdd, REDCOEFF_VCMAX, &
-                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CG)
+                          GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CG, &
+                          CEVAPC, RSOILC)
 
     !
     !  * CALCULATE GRID AVERAGED VCMAX0 USING VALUES FROM CANOPY/SNOW AND CANOPY/GROUND
@@ -1448,7 +1519,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                             DCFLXM, CFLUXM, WZERO, TRTOPG, AC, BC, &
                             LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
                             ipeatland, co2conc, pressg, coszs, Cmossmas, dmoss, &
-                            angmoss, rmlgmoss, iday, DAYL, pdd)
+                            angmoss, rmlgmoss, iday, DAYL, pdd, RSOIL)
     !
     call soilHeatFluxCleanup(TBARG, G12G, G23G, TPONDG, GZEROG, QFREZG, GCONST, & ! Formerly TNPOST
                              GCOEFF, TBAR, TCTOPG, TCBOTG, HCPG, ZPOND, TSURX, &

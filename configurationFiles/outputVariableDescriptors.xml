@@ -2791,7 +2791,7 @@
     <group type="land_fire">
         <variable id="110" includeBareGround="false" dormant="false">
             <standardName>Carbon Mass Flux into Atmosphere due to CO2 Emission from Fire</standardName>
-            <longName>CO2 emissions (expressed as a CO2 mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model, but excluding any CO2 flux from fire included in fLuc (CO2 Flux to Atmosphere from Land Use Change)</longName>
+            <longName>CO2 emissions (expressed as a C mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFire</shortName>
             <defaultUnits>kg m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
@@ -2873,29 +2873,9 @@
                 <units>fraction</units>
             </variant>
         </variable>
-        <variable id="112" includeBareGround="false" dormant="false">
-            <standardName>Carbon Mass in Products of Land-Use Change</standardName>
-            <longName>Carbon mass per unit area in that has been removed from the environment through land use change.</longName>
-            <shortName>cProduct</shortName>
-            <defaultUnits>kg m$^{-2}$</defaultUnits>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>cProduct_yr_g</nameInCode>
-                <units>kg m$^{-2}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>cProduct_mo_g</nameInCode>
-                <units>kg C m$^{-2}$</units>
-            </variant>
-        </variable>
-    </group>
-    <group type="fire">
         <variable id="114" includeBareGround="false" dormant="false">
             <standardName>Carbon Mass Flux into Atmosphere due to CH4 Emission from Fire</standardName>
-            <longName>CH4 emissions (expressed as a CH4 mass flux per unit area) from natural fires and human ignition fires as calculated by the    fire module of the dynamic vegetation model</longName>
+            <longName>CH4 emissions (expressed as a CH4 mass flux per unit area) from natural fires and human ignition fires as calculated by the    fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireCH4</shortName>
             <defaultUnits>kg CH$_4$ m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
@@ -2943,7 +2923,7 @@
         </variable>
         <variable id="115" includeBareGround="false" dormant="false">
             <standardName>CO Flux into Atmosphere due to Fire</standardName>
-            <longName>CO emissions (expressed as a CO mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model</longName>
+            <longName>CO emissions (expressed as a CO mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireCO</shortName>
             <defaultUnits>kg CO m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
@@ -2955,7 +2935,7 @@
         </variable>
         <variable id="116" includeBareGround="false" dormant="false">
             <standardName>BC Flux into Atmosphere due to Fire</standardName>
-            <longName>Black carbon emissions (expressed as a BC mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model</longName>
+            <longName>Black carbon emissions (expressed as a BC mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireBC</shortName>
             <defaultUnits>kg BC m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
@@ -2967,7 +2947,7 @@
         </variable>
         <variable id="117" includeBareGround="false" dormant="false">
             <standardName>OC Flux into Atmosphere due to Fire</standardName>
-            <longName>Organic carbon emissions (expressed as a OC mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model</longName>
+            <longName>Organic carbon emissions (expressed as a OC mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireOC</shortName>
             <defaultUnits>kg OC m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
@@ -3033,7 +3013,7 @@
         </variable>
         <variable id="121" includeBareGround="false" dormant="false">
             <standardName>NMHC Flux into Atmosphere due to Fire</standardName>
-            <longName>Non-methane hydrocarbon emissions (expressed as a NMHC mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model</longName>
+            <longName>Non-methane hydrocarbon emissions (expressed as a NMHC mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireNMHC</shortName>
             <defaultUnits>kg NMHC m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
@@ -3045,6 +3025,24 @@
         </variable>
     </group>
     <group type="land">
+        <variable id="112" includeBareGround="false" dormant="false">
+            <standardName>Carbon Mass in Products of Land-Use Change</standardName>
+            <longName>Carbon mass per unit area in that has been removed from the environment through land use change.</longName>
+            <shortName>cProduct</shortName>
+            <defaultUnits>kg m$^{-2}$</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>cProduct_yr_g</nameInCode>
+                <units>kg m$^{-2}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>cProduct_mo_g</nameInCode>
+                <units>kg C m$^{-2}$</units>
+            </variant>
+        </variable>
         <variable id="120" includeBareGround="false" dormant="false">
             <standardName>Deforested biomass that goes into atmosphere as a result of anthropogenic land use change</standardName>
             <longName>When land use change results in deforestation of natural vegetation (trees or grasslands) then natural biomass is removed.</longName>
@@ -3165,192 +3163,6 @@
                 <units>kg m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="124" includeBareGround="false" dormant="false">
-            <standardName>Boolean for existance of Vegetation/Land Cover Category based on bioclimatic indices (1 is exist, 0 is not)</standardName>
-            <longName>Boolean for existance of Vegetation/Land Cover Category based on bioclimatic indices</longName>
-            <shortName>landCoverExist</shortName>
-            <defaultUnits>T/F</defaultUnits>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_yr_g</nameInCode>
-                <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_mo_g</nameInCode>
-                <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_yr_g</nameInCode>
-                <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_mo_g</nameInCode>
-                <units>T/F</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-        </variable>
-        <variable id="125" includeBareGround="false" dormant="true">
-            <standardName>Tracer of leaf carbon</standardName>
-            <longName>Tracer of leaf carbon (can be simple tracer, 13C or 14C)</longName>
-            <shortName>cLeafTracer</shortName>
-            <defaultUnits>Depends on tracer</defaultUnits>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>lucltrinn_yr_g</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>lucltrinn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>lucltrinn_mo_g</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>pft</outputForm>
-                <nameInCode>tracerGLeafMass</nameInCode>
-                <units>Depends on tracer</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>lucltrinn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>lucltrinn_yr_g</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>lucltrinn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>lucltrinn_mo_g</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>pft</outputForm>
-                <nameInCode>tracerGLeafMass</nameInCode>
-                <units>Depends on tracer</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>lucltrinn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-        </variable>
-        <variable id="126" includeBareGround="true" dormant="true">
-            <standardName>Tracer of soil C</standardName>
-            <longName>Tracer of soil carbon (can be simple tracer, 14C or 13C)</longName>
-            <shortName>cSoilTracer</shortName>
-            <defaultUnits>Depends on tracer</defaultUnits>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>lucsocinn_yr_g</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>lucsocinn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>lucsocinn_mo_g</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>lucsocinn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>layer</outputForm>
-                <nameInCode>tracerSoilCMass</nameInCode>
-                <units>Depends on tracer</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>lucsocinn_yr_g</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>lucsocinn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>lucsocinn_mo_g</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>lucsocinn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>layer</outputForm>
-                <nameInCode>tracerSoilCMass</nameInCode>
-                <units>Depends on tracer</units>
-            </variant>
-        </variable>
     </group>
     <group type="PFTCompetition">
         <variable id="124" includeBareGround="false" dormant="false">
@@ -3365,46 +3177,130 @@
                 <units>T/F</units>
             </variant>
             <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>pftexistrow_mo_g</nameInCode>
                 <units>T/F</units>
             </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the warmest month</standardName>
+            <longName>temperature of the warmest month</longName>
+            <shortName>twarmm</shortName>
+            <defaultUnits>C</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_yr_g</nameInCode>
-                <units>T/F</units>
+                <nameInCode>twarmm_yr_g</nameInCode>
+                <units>C</units>
             </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>temperature of the coldest month</standardName>
+            <longName>temperature of the coldest month</longName>
+            <shortName>tcoldm</shortName>
+            <defaultUnits>C</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_yr_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
-                <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
-                <nameInCode>pftexistrow_mo_g</nameInCode>
-                <units>T/F</units>
+                <nameInCode>tcoldm_yr_g</nameInCode>
+                <units>C</units>
             </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>growing degree days above 5 C</standardName>
+            <longName>growing degree days above 5 C</longName>
+            <shortName>gdd5</shortName>
+            <defaultUnits>C</defaultUnits>
             <variant>
-                <timeFrequency>monthly</timeFrequency>
-                <outputForm>tile</outputForm>
-                <nameInCode>luc_emcn_mo_t</nameInCode>
-                <units>kg N m$^{-2}$ s$^{-1}$</units>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>gdd5_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>aridity index, ratio of potential evaporation to precipitation</standardName>
+            <longName>aridity index, ratio of potential evaporation to precipitation</longName>
+            <shortName>aridity</shortName>
+            <defaultUnits>ratio</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>aridity_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>number of months in a year with surplus water</standardName>
+            <longName>number of months in a year with surplus water</longName>
+            <shortName>srplsmon</shortName>
+            <defaultUnits>month</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>srplsmon_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>number of months in a year with water deficit</standardName>
+            <longName>number of months in a year with water deficit</longName>
+            <shortName>defctmon</shortName>
+            <defaultUnits>month</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>defctmon_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>annual water deficit (mm)</standardName>
+            <longName>annual water deficit (mm)</longName>
+            <shortName>anndefct</shortName>
+            <defaultUnits>mm</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>anndefct_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>annual water surplus (mm)</standardName>
+            <longName>annual water surplus (mm)</longName>
+            <shortName>annsrpls</shortName>
+            <defaultUnits>mm</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>annsrpls_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>annual precipitation (mm)</standardName>
+            <longName>annual precipitation (mm)</longName>
+            <shortName>annpcp</shortName>
+            <defaultUnits>mm</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>annpcp_yr_g</nameInCode>
+                <units>C</units>
+            </variant>
+        </variable>
+        <variable id="125" includeBareGround="false" dormant="false">
+            <standardName>annual maximum dry month length (months)</standardName>
+            <longName>annual maximum dry month length (months)</longName>
+            <shortName>dry_season_length</shortName>
+            <defaultUnits>month</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>dry_season_length_yr_g</nameInCode>
+                <units>C</units>
             </variant>
         </variable>
     </group>
@@ -4275,7 +4171,7 @@
             <standardName>N2 loss</standardName>
             <longName>Nitrogen gas loss through denitrification</longName>
             <shortName>n2</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4317,7 +4213,7 @@
             <standardName>Ammonia volatilization</standardName>
             <longName>Ammonia volatilization from ammonium pool</longName>
             <shortName>nvol</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4359,7 +4255,7 @@
             <standardName>Nitrogen leaching</standardName>
             <longName>Nitrogen leaching from nitrate pool</longName>
             <shortName>nleach</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4401,7 +4297,7 @@
             <standardName>Ammonium deposition</standardName>
             <longName>Ammonium deposition</longName>
             <shortName>ndep_nh4</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4443,7 +4339,7 @@
             <standardName>Nitrate deposition</standardName>
             <longName>Nitrate deposition</longName>
             <shortName>ndep_no3</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4485,7 +4381,7 @@
             <standardName>N fertilizer</standardName>
             <longName>Nitrogen fertilizer</longName>
             <shortName>nfer_nh4</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -4550,6 +4446,12 @@
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>ngleafmas_mo_g</nameInCode>
+                <units>kg N m$^{-2}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>ngleafmas_mo</nameInCode>
                 <units>kg N m$^{-2}$</units>
             </variant>
             <variant>
@@ -5049,7 +4951,7 @@
             <standardName>Nitrogen demand</standardName>
             <longName>Total vegetation NPP-based nitrogen demand</longName>
             <shortName>ndemand_npp</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5091,7 +4993,7 @@
             <standardName>passive ammonium uptake</standardName>
             <longName>Plant passive ammonium uptake</longName>
             <shortName>nuptake_p_nh4</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5139,7 +5041,7 @@
             <standardName>passive nitrate uptake</standardName>
             <longName>Plant passive nitrate uptake</longName>
             <shortName>nuptake_p_no3</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5187,7 +5089,7 @@
             <standardName>actual active ammonium uptake</standardName>
             <longName>Plant actual active ammonium uptake</longName>
             <shortName>nuptake_a_actl_nh4</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5235,7 +5137,7 @@
             <standardName>actual active nitrate uptake</standardName>
             <longName>Plant actual active nitrate uptake</longName>
             <shortName>nuptake_a_actl_no3</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5283,7 +5185,7 @@
             <standardName>nitrogen allocation to leaves</standardName>
             <longName>nitrogen allocation to leaves</longName>
             <shortName>nalloc_l</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5325,7 +5227,7 @@
             <standardName>nitrogen allocation to stem</standardName>
             <longName>nitrogen allocation to stem</longName>
             <shortName>nalloc_s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5367,7 +5269,7 @@
             <standardName>nitrogen allocation to root</standardName>
             <longName>nitrogen allocation to root</longName>
             <shortName>nalloc_r</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5409,7 +5311,7 @@
             <standardName>resorped N from leaves allocated to stem</standardName>
             <longName>resorped N from leaves allocated to stem</longName>
             <shortName>nresorped_s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5451,7 +5353,7 @@
             <standardName>resorped N from leaves allocated to root</standardName>
             <longName>resorped N from leaves allocated to root</longName>
             <shortName>nresorped_r</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5493,7 +5395,7 @@
             <standardName>reallocated N from S to L</standardName>
             <longName>reallocated N from S to L during leaf out period</longName>
             <shortName>nre_alloc_s2l</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5535,7 +5437,7 @@
             <standardName>reallocated N from R to L</standardName>
             <longName>reallocated N from R to L during leaf out period</longName>
             <shortName>nre_alloc_r2l</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5577,7 +5479,7 @@
             <standardName>N flux from nsn to s L pool</standardName>
             <longName>nitrogen flux from non-structural to structural leaf pool</longName>
             <shortName>nleafns2s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5619,7 +5521,7 @@
             <standardName>N flux from nsn to s S pool</standardName>
             <longName>nitrogen flux from non-structural to structural stem pool</longName>
             <shortName>nstemns2s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5661,7 +5563,7 @@
             <standardName>N flux from nsn to s R pool</standardName>
             <longName>nitrogen flux from non-structural to structural root pool</longName>
             <shortName>nrootns2s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5699,11 +5601,11 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="245" includeBareGround="false" dormant="true">
+        <variable id="245" includeBareGround="false" dormant="false">
             <standardName>leaf N litterfall</standardName>
             <longName>leaf N litterfall</longName>
             <shortName>nlitr_l</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5745,7 +5647,7 @@
             <standardName>stem N litterfall</standardName>
             <longName>stem N litterfall</longName>
             <shortName>nlitr_s</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5787,7 +5689,7 @@
             <standardName>root N litterfall</standardName>
             <longName>root N litterfall</longName>
             <shortName>nlitr_r</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -5829,42 +5731,42 @@
             <standardName>N flux from ngleafmas to nbleafmas</standardName>
             <longName>N flux from ngleafmas to nbleafmas</longName>
             <shortName>gl2bl_grass_nflux</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>gl2bl_grass_nflux_yr_g</nameInCode>
-                <units>g N m$^{-2}$ yr$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>gl2bl_grass_nflux_yr_t</nameInCode>
-                <units>g N m$^{-2}$ yr$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>gl2bl_grass_nflux_mo_g</nameInCode>
-                <units>g N m$^{-2}$ mo$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>gl2bl_grass_nflux_mo_t</nameInCode>
-                <units>g N m$^{-2}$ mo$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>gl2bl_grass_nflux_d_g</nameInCode>
-                <units>g N m$^{-2}$ d$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>gl2bl_grass_nflux_d_t</nameInCode>
-                <units>g N m$^{-2}$ d$^{-1}$</units>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
         <variable id="249" includeBareGround="false" dormant="false">
@@ -6537,7 +6439,7 @@
             <standardName>total N litterfall</standardName>
             <longName>total N litterfall</longName>
             <shortName>nlitr</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -6567,7 +6469,7 @@
             <standardName>Total plant nitrogen uptake</standardName>
             <longName>Total active+passive NH4+NO3 plant nitrogen uptake</longName>
             <shortName>nuptake</shortName>
-            <defaultUnits>g N m$^{-2} d$^{-1}$</defaultUnits>
+            <defaultUnits>kg N m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>

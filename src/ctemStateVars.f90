@@ -60,6 +60,10 @@ module ctemStateVars
     character(350) :: CO2File   !< Location of the netcdf file containing atmospheric \f$CO_2\f$ values
     integer :: fixedYearCO2     !< set the year to use for atmospheric \f$CO_2\f$ if transientCO2 is false. (ppmv)
 
+    logical :: useStaticPeatDep !< True will keep the peat depth at the sdep value. This is used for spinup to ensure
+                                !! that the disequilibrium between the peatland and the driving climate, time period 
+                                !! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+                                !! of the model to spinup.
     logical :: doMethane        !< Setting to true will enable wetland CH4 and soil uptake of CH4 subroutines and also require the
                                 !! [CH4] input file.
     logical :: transientCH4     !< use \f$CH_4\f$ time series, if false, fixedYearCH4 is used
@@ -115,6 +119,7 @@ module ctemStateVars
     character(350) :: metFilefracFsf        !< location of the incoming diffuse shortwave radiation meteorology file
     character(350) :: metFileFdl        !< location of the incoming longwave radiation meteorology file
     character(350) :: metFilePre        !< location of the precipitation meteorology file
+    character(350) :: metFileSnow       !< location of the snow meteorology file
     character(350) :: metFileTa         !< location of the air temperature meteorology file
     character(350) :: metFileQa         !< location of the specific humidity meteorology file
     character(350) :: metFileUv         !< location of the wind speed meteorology file
@@ -168,7 +173,8 @@ module ctemStateVars
     !< if islfd=2, flxsurfz is called for surface stability corrections
     !< and diasurf is called for screen-level diagnostic calculations.
 
-    integer :: ipcp     !< if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 c.
+    integer :: ipcp     !< If a metFileSnow is supplied, this option is *IGNORED*. 
+    !< if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 c.
     !< if ipcp=2, a linear partitioning of precipitation betweeen
     !< rainfall and snowfall is done between 0 c and 2 c.
     !< if ipcp=3, rainfall and snowfall are partitioned according to
@@ -226,6 +232,10 @@ module ctemStateVars
     integer :: isnoalb !< if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
     !< if it is set to 1, the new four-band routines are used.
     character(350) :: alb4BandParamsFile ! Look up table file for the 4-band albedo parameterization
+    character(350) :: blackCarbonFile    ! Black carbon concentration file for the 4-band albedo scheme BC parameterization.
+    logical :: blackCdepon          ! If true, include consideration of black carbon deposition in snow processes (4-band scheme)
+    logical :: blackCtransientDep   ! If true, allow time-varying black carbon deposition flux in snow processes (4-band scheme)
+    integer :: fixedYearBCDep       ! set the year to use for black carbon deposition flux if blackCtransientDep is false.
 
   end type ctem_switches
 
@@ -449,16 +459,16 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: uvaccrow_m            !<
     real, dimension(nlat,nmos) :: vvaccrow_m            !<
     real, dimension(nlat,nmos) :: qevpacc_m_save        !<
-    real, dimension(nlat,nmos) :: twarmm                !< temperature of the warmest month(c)
-    real, dimension(nlat,nmos) :: tcoldm                !< temperature of the coldest month(c)
-    real, dimension(nlat,nmos) :: gdd5                  !< growing degree days above 5 c
-    real, dimension(nlat,nmos) :: aridity               !< aridity index, ratio of potential evaporation to precipitation
-    real, dimension(nlat,nmos) :: srplsmon              !< number of months in a year with surplus water i.e. precipitation more than potential evaporation
-    real, dimension(nlat,nmos) :: defctmon              !< number of months in a year with water deficit i.e. precipitation less than potential evaporation
-    real, dimension(nlat,nmos) :: anndefct              !< annual water deficit(mm)
-    real, dimension(nlat,nmos) :: annsrpls              !< annual water surplus(mm)
-    real, dimension(nlat,nmos) :: annpcp                !< annual precipitation(mm)
-    real, dimension(nlat,nmos) :: dry_season_length     !< length of dry season(months)
+    real, dimension(nlat) :: twarmm                !< temperature of the warmest month(c)
+    real, dimension(nlat) :: tcoldm                !< temperature of the coldest month(c)
+    real, dimension(nlat) :: gdd5                  !< growing degree days above 5 c
+    real, dimension(nlat) :: aridity               !< aridity index, ratio of potential evaporation to precipitation
+    real, dimension(nlat) :: srplsmon              !< number of months in a year with surplus water i.e. precipitation more than potential evaporation
+    real, dimension(nlat) :: defctmon              !< number of months in a year with water deficit i.e. precipitation less than potential evaporation
+    real, dimension(nlat) :: anndefct              !< annual water deficit(mm)
+    real, dimension(nlat) :: annsrpls              !< annual water surplus(mm)
+    real, dimension(nlat) :: annpcp                !< annual precipitation(mm)
+    real, dimension(nlat) :: dry_season_length     !< length of dry season(months)
 
     integer, dimension(nlat,nmos) :: ipeatland !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
     real, dimension(nlat,nmos) :: litrmsmoss
@@ -2043,16 +2053,6 @@ contains
     vrot%annsrpls = 0.0
     vrot%annpcp = 0.0
     vrot%dry_season_length = 0.0
-    vrot%twarmm = 0.0
-    vrot%tcoldm = 0.0
-    vrot%gdd5 = 0.0
-    vrot%aridity = 0.0
-    vrot%srplsmon = 0.0
-    vrot%defctmon = 0.0
-    vrot%anndefct = 0.0
-    vrot%annsrpls = 0.0
-    vrot%annpcp = 0.0
-    vrot%dry_season_length = 0.0
 
   end subroutine initRowVarsBioGeoChem
   !! @}
@@ -3094,6 +3094,7 @@ contains
     print *, 'metFileFss ', c_switch%metFileFss
     print *, 'metFilefracFsf ', c_switch%metFilefracFsf
     print *, 'metFileFdl ', c_switch%metFileFdl
+    print *, 'metFileSnow ', c_switch%metFileSnow
     print *, 'metFilePre ', c_switch%metFilePre
     print *, 'metFileTa ', c_switch%metFileTa
     print *, 'metFileQa ', c_switch%metFileQa

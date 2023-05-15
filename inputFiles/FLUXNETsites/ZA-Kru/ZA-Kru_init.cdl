@@ -421,7 +421,7 @@ data:
 lat = -25.0 ;
 
 // Longitude
-lon = 231.5 ;
+lon = 31.4969 ;
 
 // land surface tile
 tile = 1 ;

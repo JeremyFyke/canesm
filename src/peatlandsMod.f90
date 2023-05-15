@@ -130,6 +130,7 @@ contains
 
         !>    phenology water factor on mosses, grow when temperature > mossMinTemp
         !!    and snowpack < mossMaxSnow
+        
         if (zsnow(i) <= mossMaxSnow .or. tsurf (i) >= mossMinTemp) then
 
           !> Find the light level (parm) at the ground surface for moss photosynthesis,
@@ -379,11 +380,12 @@ end subroutine updateMossC
         
         ! The permeable thickness of the soil layer just above the peat is set to the 
         ! difference between the peat depth and the bottom of the layer above.
-        dlzwgat(i,botlyr) = peatdepgat(i) - zbot(botlyr-1)
+        dlzwgat(i,botlyr) = peatdepgat(i) - zbot(botlyr-1)  
         
         ! NOTE: The soil permeable depth is just the peat depth as we assume that the 
-        ! total soil column in peatlands is peat.
-        sdepgat(i) = peatdepgat(i)
+        ! total soil column in peatlands is peat. If useStaticPeatDep is true then this
+        ! will just set sdepgat to itself, since peatdepgat was set to sdepgat up in ctemDriver.
+        sdepgat(i) = peatdepgat(i)  
       end if
     end do
 

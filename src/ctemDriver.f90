@@ -30,7 +30,7 @@ contains
                    ipeatland, anmoss, rmlmoss, gppmoss, & ! In
                    wtable, maxAnnualActLyr, & ! In
                    PFTCompetition, dofire, lnduseon, inibioclim, & ! In
-                   leapnow, useTracer, tracerCO2, & ! In
+                   leapnow, useTracer, tracerCO2, useStaticPeatDep, & ! In
                    pfcancmx, nfcancmx, & ! In/Out
                    Ncycle_on, CFLUX_GA, soilpH, & ! In
                    USTARBS_GA, nfertil, ndeposit, & !In
@@ -127,7 +127,7 @@ contains
     use competitionScheme,         only : bioclim, existence, competition, expansion
     use disturbance_scheme,        only : disturbance
     use heterotrophicRespirationMod, only : heterotrophicRespiration, updatePoolsHetResp
-    use peatlandsMod,              only : peatDayEnd, peatDepth, updateMossC
+    use peatlandsMod,              only : peatDayEnd, peatDepth, updateMossC, peatStorage
     use ctemUtilities,             only : genSortIndex
     use autotrophicRespiration,    only : mainres
     use balanceCarbon,             only : balcar, prepBalanceC
@@ -196,10 +196,14 @@ contains
     real, dimension(ilg), intent(in) :: maxAnnualActLyr     !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
     real, intent(in) :: tracerCO2(:)       !< Tracer CO2 value read in from tracerCO2File, units vary (simple: ppm, 14C \f$\Delta ^{14}C\f$)
     integer, intent(in) :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
-    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
-    !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
-    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
-    !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
+                                      !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
+                                      !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+                                      !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+                                      !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
+    logical, intent(in) :: useStaticPeatDep  !< True will keep the peat depth at the sdep value. This is used for spinup to ensure
+                                              !! that the disequilibrium between the peatland and the driving climate, time period 
+                                              !! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+                                              !! of the model to spinup.
 
     real, dimension(ilg), intent(in) :: CFLUX_GA       !< aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
     real, dimension(ilg), intent(in) :: USTARBS_GA     !< friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
@@ -433,7 +437,7 @@ contains
     real, intent(inout) :: nrootmass_s(ilg,icc)     !< structural root nitrogen mass for individual PFTs (\f$g N/m^2\f)
     real, intent(inout) :: nlitrmass(ilg,iccp2)     !< litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
     real, intent(inout) :: soilnmas(ilg,iccp2)      !< soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
-    real, intent(inout) :: nvgbiomas_veg(ilg,icc)   !< vegetation nitrogen for each PFT, \f$g N m^{-2}\f$
+    real, intent(out) :: nvgbiomas_veg(ilg,icc)   !< vegetation nitrogen for each PFT, \f$g N m^{-2}\f$
     real,intent(out), dimension(ilg,iccp1) :: bnf_tot          !< total biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: bnf_free         !< free-living biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(inout), dimension(ilg,icc) :: bnf_nat          !< natural symbiotic biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
@@ -607,13 +611,15 @@ contains
        no3_mass_g(i) = 0.0
        do j = 1,icc
            vgbiomas_veg(i,j) = 0.0
+           nvgbiomas_veg(i,j) = 0.0
        end do
     end do
 
     !> Calculate grid averaged nitrogen pool sizes for competition:
     do i = il1,il2
       do j = 1,icc
-        nvgbiomas(i) = nvgbiomas(i) + nvgbiomas_veg(i,j) * fcancmx(i,j)
+        nvgbiomas(i) = nvgbiomas(i) + fcancmx(i,j) * (ngleafmas(i,j) + nbleafmas(i,j) + &
+          nrootmass(i,j) + nstemmass(i,j))
         nlitrmass_g(i) = nlitrmass_g(i) + nlitrmass(i,j) * fcancmx(i,j)
         soilnmas_g(i) = soilnmas_g(i) + soilnmas(i,j) * fcancmx(i,j)
         nh4_mass_g(i) = nh4_mass_g(i) + nh4_mass(i,j) * fcancmx(i,j)
@@ -671,7 +677,9 @@ contains
         call competition(iday, 1, il2, ilg, nppveg, dofire, leapnow, useTracer, & ! In
                          pftexist, geremort, intrmort, pgleafmass, rmatctem, & ! In
                          grclarea, lambda, burnvegf, sort, pstemmass, & ! In
-                         gleafmas, bleafmas, stemmass, rootmass, & ! In/Out
+                         gleafmas, gleafmas_ns, gleafmas_s, bleafmas, & ! In/Out
+                         stemmass, stemmass_ns, stemmass_s, & ! In/Out
+                         rootmass, rootmass_ns, rootmass_s, & ! In/Out
                          litrmass, soilcmas, fcancmx, fcanmx, & ! In/Out
                          tracerGLeafMass, tracerBLeafMass, tracerStemMass, tracerRootMass, & ! In/Out
                          tracerLitrMass, tracerSoilCMass, & ! In/Out
@@ -703,7 +711,7 @@ contains
                gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
                bleafmas, stemmass, stemmass_ns, stemmass_s, & ! In/Out
                rootmass, rootmass_ns, rootmass_s, litrmass, & ! In/Out
-               soilcmas, vgbiomas, gavgltms, gavgscms, & ! In/Out
+               soilcmas, vgbiomas, nvgbiomas, gavgltms, nlitrmass_g, gavgscms, soilnmas_g, nh4_mass_g, no3_mass_g, & ! In/Out
                fcancmx, fcanmx, ngleafmas, ngleafmas_ns, & ! In/Out
                ngleafmas_s, nbleafmas, nstemmass, nstemmass_ns, & ! In/Out
                nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
@@ -1091,9 +1099,33 @@ contains
       end do
     end do
 
-    !> At the end of the day, find the depth of the peat, 
+    !> At the end of the day, find the depth of the peat (can be dynamic or static), 
     do i = il1,il2
-      if (ipeatland(i) == 1 .or. ipeatland(i) == 2) peatdep(i) = peatDepth(peatSoilC(i)) ! only bogs and fens
+      if (ipeatland(i) == 1 .or. ipeatland(i) == 2) then
+        if (.not. useStaticPeatDep) then
+          ! Dynamically determine the peat depth based upon the amount of peat soil C
+          peatdep(i) = peatDepth(peatSoilC(i)) ! only bogs and fen
+        else 
+
+          ! First remove the peatSoilC value (since it has been changed during the timestep) from
+          ! the grid average soil C mass (used for carbon balance):
+          gavgscms(i) = gavgscms(i) - peatSoilC(i)
+
+          ! Don't allow the peat depth to dynamically change during the run. This is used for the purpose
+          ! of spinup to ensure that the disequilibrium between the peatland and the driving climate, time period 
+          ! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+          ! of the model to spinup. 
+          peatdep(i) = soildpth(i)
+
+          ! Also ensure the peatSoilC remains based upon this peat depth.
+          peatSoilC(i) = peatStorage(peatdep(i))
+
+          ! Now redefine the grid average soil C mass using the defined peatSoilC. The changed value is
+          ! used as the previous value for the next day so must be corrected to the constant peatSoilC value.
+          gavgscms(i) = gavgscms(i) + peatSoilC(i)
+          
+        end if 
+      end if 
     end do
 
     !> then update the degree days for moss photosynthesis and the peat bottom layer depth

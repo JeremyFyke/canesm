@@ -556,7 +556,7 @@ dmoss = 0.0 ;
 
 // PFT fractional coverage per grid cell (icc)
 fcancmx = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.45, 0.0, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.22, 0.0, 0.0, 0.23, 0.0 ;
 
 // Area of grid cell
 grclarea = 100.0 ;

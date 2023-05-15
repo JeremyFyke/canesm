@@ -12,6 +12,7 @@ module classicParams
 
   ! Change History:
 
+  ! April 2021 - GM - Add in new parameters for dry surface layer (DSL) parameterization (DSLinit, DELTAZ, PSIAIR)
   ! Sep 2018 - EC - Relocate variables defined in "readInParams" to the main module and allocate them
   !                 in "allocateParamsCTEM". Cray compiler doesn't currently support namelists using
   !                 dynamic arrays dimensioned by a parameter specified in the main module.
@@ -146,7 +147,7 @@ module classicParams
 
   !> Logical switch for using constant allocation factors (default value is false)
   logical :: consallo = .false.
-
+  
   ! --------------------------------------------------------------
 
   ! Originally read from netcdf initialization now made static
@@ -160,8 +161,16 @@ module classicParams
   integer, parameter :: ignd = 20          !< Number of soil layers, set in the code
 
   ! Originally read in from the run parameters file now made static
+#if defined without_agcm_  
+  ! Presently the offline benchmarking suite (CBC) is set up with 12 PFTs. If you wish to 
+  ! run offline with 9 PFTs (or any other variation), change the numbers below.
+  integer, parameter :: ican = 5             !< Number of CLASS (physics) pfts, set in the code
+  integer, parameter :: icc = 12             !< Number of CTEM (biogeochemical) pfts, set in the code
+#else
+  ! CanESM runs with a default of 9 PFTs
   integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code
   integer, parameter :: icc = 9              !< Number of CTEM (biogeochemical) pfts, set in the code
+#endif
   integer, parameter :: l2max = 3            !< Maximum number of level 2 CTEM PFTs, set in the code
 
   ! These are used for the model checks for these parameters
@@ -300,11 +309,21 @@ module classicParams
   real :: buriedGrassPondLim  !< Buried grass under snow ponding limit (m)
   real :: treePondLim         !< Treed area ponding limit (m)  
   real :: grassPondLim        !< Grass area ponding  limit (m)  
+  real :: ICAPCWL             !< Interception capacity of canopy over bare ground for liquid water (unitless) 
 
   ! Four-band albedo information
-  real :: REFF0_LAND  ! "climatological" snow grain size, SSA = 60 m^2/kg
-  real :: ZSNMIN
-  real :: ZSNMAX2
+  real :: REFF0_LAND  ! "climatological" effective radius of fresh snow grain size, SSA = 60 m^2/kg
+  real :: ZSNMIN      ! The minimum depth of snowpack, below which the effective radius is kept constant\f$[m]\f$
+  real :: ZSNMAX1     ! A shallow homogeneous layer of snow at the top of the snowpack, 
+                      ! below which there is no transfer of BC between the layer and 
+                      ! underlying snow except for removal of BC by meltwater scavenging (m)
+  real :: ZSNMAX2     ! The maximum depth of the surface snow layer in parameterizations of snow grain size, 
+                      ! corresponding to a typical depth of solar penetration in snow (m)
+
+  ! Dry surface layer (DSL) parameters: (G. Meyer, April 2021)
+  real :: DSLinit    !< Fraction of the porosity that determines at which moisture value the DSL initiates
+  real :: DELTAZ     !< Maximum DSL thickness (m) from Swenson and Lawrence (2014)
+  real :: PSIAIR     !< Air dry matric potential (m)
 
   ! ----------------------
   ! ----------------------
@@ -314,16 +333,9 @@ module classicParams
   real, dimension(kk) :: kn               !< Canopy light/nitrogen extinction coefficient
 
   ! Moved definitions in "readInParams" here and allocate via "allocateParamsCTEM".
-
-  real, dimension(kk) :: omega_compete
-  real, dimension(kk) :: epsilonl_compete
-  real, dimension(kk) :: epsilons_compete
-  real, dimension(kk) :: epsilonr_compete
-  real, dimension(kk) :: bsrtstem_compete
-  real, dimension(kk) :: bsrtroot_compete
+  
   real, dimension(kk) :: mxmortge_compete
   real, dimension(kk) :: maxage_compete
-  real, dimension(kk) :: drlsrtmx_compete
 
   ! allocate.f90 parameters: ----------
 
@@ -369,9 +381,13 @@ module classicParams
   real, dimension(kk) :: tcoldmin         !< minimum coldest month temperature
   real, dimension(kk) :: tcoldmax         !< maximum coldest month temperature
   real, dimension(kk) :: twarmmax         !< maximum warmest month temperature
+  real, dimension(kk) :: twarmmin         !< minimum warmest month temperature
   real, dimension(kk) :: gdd5lmt          !< minimum gdd above 5 c required to exist
-  real, dimension(kk) :: aridlmt          !< aridity index limit for broadleaf drought/dry deciduous trees
-  real, dimension(kk) :: dryseasonlmt     !< minimum length of dry season for PFT to exist
+  real, dimension(kk) :: aridmin          !< aridity index minimum
+  real, dimension(kk) :: aridmax          !< aridity index maximum
+  real, dimension(kk) :: dryseasonmin     !< minimum length of dry season for PFT to exist
+  real, dimension(kk) :: dryseasonmax     !< maximum length of dry season for PFT to exist
+  real, dimension(kk) :: annsrplsmin      !< minimum annual water surplus
   real, dimension(kk) :: bio2sap          !< multiplying factor for converting biomass density to sapling density
                                                       !! smaller numbers give faster colonization rates.
   real :: bioclimrt                                   !< mortality rate (1/year) for pfts that no longer exist within their pre-defined bioclimatic range
@@ -398,9 +414,9 @@ module classicParams
   ! FireMIP value: 1.0
 
   !> parameter m (mean) and b of logistic distribution used for \n
-  !> **Parmlght was increased to 0.8 to make it so areas with higher amounts of
-  !> lightning have higher lterm. The saturation is still the same, but the
-  !> increase is more gradual at low lightning density. JM
+  !! **Parmlght was increased to 0.8 to make it so areas with higher amounts of
+  !! lightning have higher lterm. The saturation is still the same, but the
+  !! increase is more gradual at low lightning density. JM
   real :: parmlght
   real :: parblght                    !< estimating fire likelihood due to lightning
   real :: reparea                     !< typical area representing ctem's fire parameterization (km2)
@@ -588,9 +604,9 @@ module classicParams
   real :: ratioch4                !< methane to carbon dioxide flux scaling factor.
 
   !> ratio of wetland to upland respiration\n
-  !> Use the heterotrophic respiration outputs for soil and litter as the ecosystem basis.  These were summed as "hetrores".
-  !> This respiration is for upland soils; we multiply by wtdryres as the ratio of wetland to upland respiration
-  !> based on literature measurements: Dalva et al. 1997 found 0.5 factor; Segers 1998 found a 0.4 factor. use 0.45 here (unitless)
+  !! Use the heterotrophic respiration outputs for soil and litter as the ecosystem basis.  These were summed as "hetrores".
+  !! This respiration is for upland soils; we multiply by wtdryres as the ratio of wetland to upland respiration
+  !! based on literature measurements: Dalva et al. 1997 found 0.5 factor; Segers 1998 found a 0.4 factor. use 0.45 here (unitless)
   real, dimension(3) :: wtdryres
   real :: lat_thrshld1   !< Northern zone for wetland determination (degrees North)
   real :: lat_thrshld2   !< Boundary with southern zone for wetland determination (degrees North)
@@ -662,7 +678,7 @@ module classicParams
   real :: denitswthrsh         !< soil wetness onset threshold for denitrification.
   real :: ntolerance           !< our tolerance for balancing N budget in g N/m2
   real :: nleach_coeff         !< coeff. for nitrogen leaching
-  real :: coeff_a              !< coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)
+  real, dimension(kk) :: coeff_a              !< coeff. for active nitrogen uptake, following Wania et al. (2012), (\f$g N/g rootC day\f$)
   real :: coeff_p_nh4          !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
   real :: coeff_p_no3          !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
   real :: b_nh4                !< sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
@@ -843,21 +859,22 @@ contains
         buriedGrassPondLim, &
         treePondLim, &
         grassPondLim, &
+        ICAPCWL, &
         REFF0_LAND, &
         ZSNMIN, &
+        ZSNMAX1, &
         ZSNMAX2, &
+        DSLinit, &
+        DELTAZ, &
+        PSIAIR, &
         modelpft, &
         classpfts, &
         ctempfts, &
         kn, &
         omega, &
-        omega_compete, &
         epsilonl, &
-        epsilonl_compete, &
         epsilons, &
-        epsilons_compete, &
         epsilonr, &
-        epsilonr_compete, &
         rtsrmin, &
         rtsrmin_peat, &
         aldrlfon, &
@@ -876,9 +893,13 @@ contains
         tcoldmin, &
         tcoldmax, &
         twarmmax, &
+        twarmmin, &
         gdd5lmt, &
-        aridlmt, &
-        dryseasonlmt, &
+        aridmin, &
+        aridmax, &
+        dryseasonmin, &
+        dryseasonmax, &
+        annsrplsmin, &
         bio2sap, &
         bioclimrt, &
         grescoef, &
@@ -938,9 +959,7 @@ contains
         furniture, &
         bmasthrs, &
         bsrtstem, &
-        bsrtstem_compete, &
         bsrtroot, &
-        bsrtroot_compete, &
         minlvfr, &
         mossMaxSnow, &
         mossMinTemp, &
@@ -992,7 +1011,6 @@ contains
         lfespany, &
         lfespany_peat, &
         drlsrtmx, &
-        drlsrtmx_compete, &
         colda, &
         coldlmt, &
         coldthrs, &
@@ -1152,15 +1170,8 @@ contains
     ! NOTE: maxage has a peatland specific parameter set. This one below is 
     ! overwritten by the peatland one in mortality if a tile is a peatland!
     if (PFTCompetitionSwitch) then
-      omega = omega_compete
-      epsilonl = epsilonl_compete
-      epsilons = epsilons_compete
-      epsilonr = epsilonr_compete
-      bsrtstem = bsrtstem_compete
-      bsrtroot = bsrtroot_compete
-      mxmortge = mxmortge_compete
       maxage = maxage_compete
-      drlsrtmx = drlsrtmx_compete
+      mxmortge = mxmortge_compete
     end if
 
     ! Determine the efoldfact parameter which is calculated from eftime.
@@ -1200,7 +1211,6 @@ contains
 
   end function findPFTindexes
   !! @}
-
   !> \namespace classicparams
   !! This module holds CLASSIC globally accessible parameters
   !!
