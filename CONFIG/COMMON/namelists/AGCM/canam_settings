@@ -454,15 +454,15 @@ AEXT%TP(4)%STICK=0.1
 ! ----------------- Planetary bouyndary layer -------------------------------
 &pbl_diag_init
    !--- List of initialization values to allocate arrays for boundary layer diagnostics
-   iz_pbl_state  = 8       ! Dimension of the array z_pbl_state which prescribes heights to
-                           ! evaluate boundary layer state variables
-   iz_pbl_gust   = 7       ! Dimension of the array z_pbl_wust which prescribes heights to
-                           ! evaluate wind gusts in the boundary layer
+   iz_pbl_thermo_state     = 8       ! Dimension of the array z_pbl_thermo_state which prescribes heights to
+                                     ! evaluate thermodynamic boundary layer state variables
+   iz_pbl_momentum_state   = 7       ! Dimension of the array z_pbl_momentum_state which prescribes heights to
+                                     ! evaluate momentum boundary layer state variables
 /
 &pbl_diag_param
    !--- Parameters for planetary boundary layer diagnostics
-   z_pbl_state = 2,10,50,100,150,200,250,300  ! Predefined heights (m) to evaluate state variables in the planetary boundary layer.
-   z_pbl_gust  = 10,50,100,150,200,250,300    ! Predefined heights (m) to evaluate wind gusts.
+   z_pbl_thermo_state    = 2,10,50,100,150,200,250,300  ! Predefined heights (m) to evaluate thermodynamic state variables in the planetary boundary layer.
+   z_pbl_momentum_state  = 10,50,100,150,200,250,300    ! Predefined heights (m) to evaluate momentum state variables in the planetary boundary layer.
 /
 
 &pbl_diag_switches
