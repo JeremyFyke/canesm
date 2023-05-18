@@ -406,6 +406,7 @@ AEXT%TP(4)%STICK=0.1
     xtrals            = .false.       ! Switch to turn on cloud microphysics diagnostics
     xtradust          = .true.        ! Switch to turn on dust diagnostics
     aodpth            = .true.        ! Switch to turn on aerosol optical depth diagnostics
+    aodpth_masked     = .false.       ! Switch to turn on cleak-sky and daytime masked dust and total aerosol optical depth diagnostics
     canam_mach        = .false.       ! Switch to turn on diagnostics for MACH code
 
     !--- Switches to control diagnostics from radiative transfer routine
