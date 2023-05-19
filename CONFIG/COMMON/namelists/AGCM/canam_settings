@@ -452,23 +452,13 @@ AEXT%TP(4)%STICK=0.1
 ! Initialization of and parameters for instantaneous radiative forcing could go here
 
 ! ----------------- Planetary bouyndary layer -------------------------------
-&pbl_diag_init
-   !--- List of initialization values to allocate arrays for boundary layer diagnostics
-   iz_pbl_thermo_state     = 8       ! Dimension of the array z_pbl_thermo_state which prescribes heights to
-                                     ! evaluate thermodynamic boundary layer state variables
-   iz_pbl_momentum_state   = 7       ! Dimension of the array z_pbl_momentum_state which prescribes heights to
-                                     ! evaluate momentum boundary layer state variables
-/
-&pbl_diag_param
-   !--- Parameters for planetary boundary layer diagnostics
-   z_pbl_thermo_state    = 2,10,50,100,150,200,250,300  ! Predefined heights (m) to evaluate thermodynamic state variables in the planetary boundary layer.
-   z_pbl_momentum_state  = 10,50,100,150,200,250,300    ! Predefined heights (m) to evaluate momentum state variables in the planetary boundary layer.
-/
-
-&pbl_diag_switches
+&pbl_diag_options
    !--- Switches to control further subbranching of boundary layer diagnostics
    switch_pbl_state_heights   = .false.       ! Switch to calculate state variables on predefined heights (z_pbl_state)
    switch_pbl_wind_gust       = .false.       ! Switch to estimate wind gusts on predefined heights (z_pbl_gust)
+   !--- Diagnostic height levels for planetary boundary layer state variables (maximum of 20)
+   z_pbl_thermo_state    = 2,10,50,100,150,200,250,300  ! Predefined heights (m) to evaluate thermodynamic state variables in the planetary boundary layer.
+   z_pbl_momentum_state  = 10,50,100,150,200,250,300    ! Predefined heights (m) to evaluate momentum state variables in the planetary boundary layer.
 /
 
 ! ----------------- COSP ----------------------------------------------------
