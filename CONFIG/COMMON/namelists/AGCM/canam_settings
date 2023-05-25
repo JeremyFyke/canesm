@@ -91,11 +91,14 @@
 /
 
 ! Emission scenario modes:
-! The "em_aerosol_scn_mode" parameter determines the emissions to be used from sources
-! which **could** be transient in nature, as follows:
-!  em_aerosol_scn_mode =   -1     continuously update aerosol emissions time series from data in the file "lltrans"
-!                      = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "lltrans"
-!                      =    0     use AEROCOMM data which has repeated annual cycle
+! The "em_aerosol_*_scn_mode" parameters determines the emissions to be used from sources
+! which **could** be transient in nature.  For flexibility, there are 4 possible settings for this,
+! If only em_aerosol_scn_mode is set then all aerosols follow this setting.
+! If em_aerosol_bc_scn_mode, em_aerosol_oc_scn_mode or em_aerosol_sulf_scn_mode are set, they will
+! set the specific approach for the black carbon, organic carbon or sulfate aerosols.
+!  em_aerosol_*_scn_mode =   -1     continuously update aerosol emissions time series from data in the file "lltrans"
+!                        = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100 in the file "lltrans"
+!                        =    0     use AEROCOMM data which has repeated annual cycle
 ! NOTE!!! For now, there must be a consistency between this switch and the cpp directive
 !         "transient_aerosol_emissions" in the cppdef_config.h file. That is, for em_aerosol_scn_mode=0,
 !         one must use "#undef transient_aerosol_emissions" and alternatively otherwise,
@@ -153,6 +156,10 @@
 !                   =  -N read the forcing data for the year ($year - N)
 &em_scenario_cfgs
   em_aerosol_scn_mode = 0
+  em_aerosol_bc_scn_mode = 99999 
+  em_aerosol_oc_scn_mode = 99999
+  em_aerosol_sulf_scn_mode = 99999
+  
   conc_ozone_scn_mode = 0
   em_co2_scn_mode = 0
 
@@ -177,6 +184,18 @@
   vtau_offset_year=0
 
 /
+
+      !--- Set the lake relaxation parameters
+&relax_cslm_param
+      lake_param = 0
+      iperiod_lake_cor= 24 ! lake nudging/bc cycle [hr] - ie how often to read in the reference/bc data
+      lake_ref_year=2004 ! time stamp of repeated reference year of lake data (relax 2004, bc 1995)
+
+      tau_lake_sref=24.  ! lake skin-layer relaxation time scale [hr]
+      tau_lake_bref=24.  ! lake base-layer relaxation time scale [hr]
+      ithresh=0.05 ! ice threshold below which which reference temperature is set to tfrez
+      llak_max=0.  ! if llak_max > 0., llak=min(llak,llak_max).  unaltered otherwise
+/
 ! End Section 1
 !===============================================================================================
 
@@ -193,10 +212,14 @@
       pla = .false.                            ! Use Piecewise Lognormal Approximation (PLA) for aerosols (.true.) or bulk scheme (.false.)
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
-      cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
       agcm_classic = .false.                   ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
 
-      ! Affects physics connecting to dynamic core and other physics
+       ! Lake model options
+      cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
+      relax_lake = 0
+      cslm_mod = .false.
+
+     ! Affects physics connecting to dynamic core and other physics
       use_gem = .false.                        ! Is physics in GEM dynamical model (.true.)
 
       ! Affects GWD
@@ -399,6 +422,7 @@ AEXT%TP(4)%STICK=0.1
     xtrals            = .false.       ! Switch to turn on cloud microphysics diagnostics
     xtradust          = .true.        ! Switch to turn on dust diagnostics
     aodpth            = .true.        ! Switch to turn on aerosol optical depth diagnostics
+    aodpth_masked     = .false.       ! Switch to turn on cleak-sky and daytime masked dust and total aerosol optical depth diagnostics
     canam_mach        = .false.       ! Switch to turn on diagnostics for MACH code
 
     !--- Switches to control diagnostics from radiative transfer routine
@@ -452,23 +476,13 @@ AEXT%TP(4)%STICK=0.1
 ! Initialization of and parameters for instantaneous radiative forcing could go here
 
 ! ----------------- Planetary bouyndary layer -------------------------------
-&pbl_diag_init
-   !--- List of initialization values to allocate arrays for boundary layer diagnostics
-   iz_pbl_state  = 8       ! Dimension of the array z_pbl_state which prescribes heights to
-                           ! evaluate boundary layer state variables
-   iz_pbl_gust   = 7       ! Dimension of the array z_pbl_wust which prescribes heights to
-                           ! evaluate wind gusts in the boundary layer
-/
-&pbl_diag_param
-   !--- Parameters for planetary boundary layer diagnostics
-   z_pbl_state = 2,10,50,100,150,200,250,300  ! Predefined heights (m) to evaluate state variables in the planetary boundary layer.
-   z_pbl_gust  = 10,50,100,150,200,250,300    ! Predefined heights (m) to evaluate wind gusts.
-/
-
-&pbl_diag_switches
+&pbl_diag_options
    !--- Switches to control further subbranching of boundary layer diagnostics
    switch_pbl_state_heights   = .false.       ! Switch to calculate state variables on predefined heights (z_pbl_state)
    switch_pbl_wind_gust       = .false.       ! Switch to estimate wind gusts on predefined heights (z_pbl_gust)
+   !--- Diagnostic height levels for planetary boundary layer state variables (maximum of 20)
+   z_pbl_thermo_state    = 2,10,50,100,150,200,250,300  ! Predefined heights (m) to evaluate thermodynamic state variables in the planetary boundary layer.
+   z_pbl_momentum_state  = 10,50,100,150,200,250,300    ! Predefined heights (m) to evaluate momentum state variables in the planetary boundary layer.
 /
 
 ! ----------------- COSP ----------------------------------------------------
