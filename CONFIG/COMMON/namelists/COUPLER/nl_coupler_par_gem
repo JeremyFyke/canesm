@@ -12,7 +12,7 @@
   env_start = "default"                   ! An identifying string for the model start date
   sim_start_year  = 5550                  ! Start year of the simulation
   sim_start_month = 01                    ! Start month of the simulation
-  sim_start_day   = 01                    ! Start day of the simulation 
+  sim_start_day   = 01                    ! Start day of the simulation
   sim_start_hour  = 00                    ! Start hour of the simulation
   sim_start_min   = 00                    ! Start minute of the simulation
   sim_stop_year  = 5551                   ! Stop year of the simulation
@@ -57,7 +57,7 @@
     !           Coupler Var Name , CCC Name , Grid Identifier, Var Use, Interpolation Method , Normalization Method, Use Src Mask, Use Dest Mask
     !
     ! Regrid reference:http://www.earthsystemmodeling.org/esmf_releases/last_built/esmpy_doc/html/RegridMethod.html
-    !   NOTES: 
+    !   NOTES:
     !       - Var Use describes how this variable is used within CanCPL:
     !           - 'send_to_cpl'  : component sends during main communication step
     !           - 'rcv_from_cpl' : component receives during main communication step
@@ -117,6 +117,8 @@
     ! GENERAL ATM VARS THAT CANCPL NEEDS TO KNOW ABOUT
     atm_var_list(47) = "FLND_atm_yin",  "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false.
     atm_var_list(48) = "FLND_atm_yang", "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false.
+    atm_var_list(49) = "GMSK_atm_yin",  "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false.
+    atm_var_list(50) = "GMSK_atm_yang", "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false.
 
     ! OCN 2 CPL (no regridding required)
     ocn_var_list(1)= "O_SSTSST", "NEMO", "Ocean Surface Temp",                  "K",        273.15, "ocn", "send_to_cpl", "", "", .false., .false.
