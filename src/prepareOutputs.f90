@@ -147,7 +147,6 @@ contains
     SCANROT => class_rot%SCANROT,                       & !< real, dimension(:,:) : Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
     RCANROT => class_rot%RCANROT,                       & !< real, dimension(:,:) : Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
     SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
-    BCSNROT => class_rot%BCSNROT,                       & !< real, dimension(:,:) : !< Black carbon mixing ratio \f$[kg m^{-3}]\f$ 
     WSNOROT => class_rot%WSNOROT,                       & !< real, dimension(:,:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
     TCANROT=> class_rot%TCANROT,                        & !< real, dimension(:,:) : Vegetation canopy temperature [K] 
     TSNOROT=> class_rot%TSNOROT,                        & !< real, dimension(:,:) : Snowpack temperature [K] 
@@ -665,7 +664,7 @@ contains
     THICROT=> class_rot%THICROT,                        & !< real, dimension(:,:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     THLQROT=> class_rot%THLQROT,                        & !< real, dimension(:,:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     SNOROT => class_rot%SNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
-    BCSNROT => class_rot%BCSNROT,                       & !< Black carbon mixing ratio \f$[kg m^{-3}]\f$ 
+    BCSNROW => class_rot%BCSNROW,                       & !< Black carbon mixing ratio \f$[kg m^{-3}]\f$ 
     FSNOROT => class_rot%FSNOROT,                         & !< real, dimension(:,:) : Mass of snow pack \f$[kg m^{-2}]\f$ 
     HFSROT => class_rot%HFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ 
     QEVPROT => class_rot%QEVPROT,                       & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ 
@@ -761,6 +760,7 @@ contains
         end if
 
         PREACC_M(I,M) = PREACC_M(I,M) + PREROW(I)
+        BCSNACC_M(I,M) = BCSNACC_M(I,M) + BCSNROW(I)
         GTACC_M(I,M) = GTACC_M(I,M) + GTROT(I,M)
         QEVPACC_M(I,M) = QEVPACC_M(I,M) + QEVPROT(I,M)
         EVAPACC_M(I,M) = EVAPACC_M(I,M) + QFSROT(I,M)
@@ -786,7 +786,6 @@ contains
           RHOSACC_M(I,M) = RHOSACC_M(I,M) + RHOSROT(I,M)
           TSNOACC_M(I,M) = TSNOACC_M(I,M) + TSNOROT(I,M)
           WSNOACC_M(I,M) = WSNOACC_M(I,M) + WSNOROT(I,M)
-          BCSNACC_M(I,M) = BCSNACC_M(I,M) + BCSNROT(I,M)
         end if
         if (TCANROT(I,M) > 0.5) then
           TCANACC_M(I,M) = TCANACC_M(I,M) + TCANROT(I,M)
@@ -1198,7 +1197,7 @@ contains
     groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:): Heat flux at soil surface \f$[W m^{-2} ]\f$ 
     SCANROT         => class_rot%SCANROT,               & !< real, dimension(:,:): Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$ 
     RCANROT         => class_rot%RCANROT,               & !< real, dimension(:,:): Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$ 
-    BCSNROT         => class_rot%BCSNROT,               & !< real, dimension(:,:): 
+    BCSNROW         => class_rot%BCSNROW,               & !< real, dimension(:,:): 
     SNOROT          => class_rot%SNOROT,                & !< real, dimension(:,:): 
     FSNOROT          => class_rot%FSNOROT,              & !< real, dimension(:,:): 
     WSNOROT         => class_rot%WSNOROT,               & !< real, dimension(:,:): 
@@ -1298,7 +1297,7 @@ contains
       RCAN_MO(I) = RCAN_MO(I) + RCANROT(I,M) * FAREROT(I,M)
       FSNOACC_MO(I) = FSNOACC_MO(I) + FSNOROT(I,M) * FAREROT(I,M)
       if (RHOSROT(I,M) > 0.0) ZSNACC_MO(I) = &
-                                  ZSNACC_MO(I) + SNOROT(I,M)/RHOSROT(I,M) * FAREROT(I,M)
+         ZSNACC_MO(I) + SNOROT(I,M)/RHOSROT(I,M) * FAREROT(I,M)
 
       TAACC_MO(I) = TAACC_MO(I) + TAROW(I) * FAREROT(I,M)
       ACTLYR_MO(I) = ACTLYR_MO(I) + ACTLYR(I,M) * FAREROT(I,M)
@@ -1312,7 +1311,7 @@ contains
 
       if (SNOROT(I,M) > 0.0) then
         WSNOACC_MO(I) = WSNOACC_MO(I) + WSNOROT(I,M) * FAREROT(I,M)
-        BCSNACC_MO(I) = BCSNACC_MO(I) + BCSNROT(I,M) * FAREROT(I,M)
+        BCSNACC_MO(I) = BCSNACC_MO(I) + BCSNROW(I) * FAREROT(I,M)
       end if
 
       if (TCANROT(I,M) > 0.5) then
@@ -1435,7 +1434,6 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'qe_mo'     ,timeStamp,'hfls', [QE_MO])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'hfg_mo'    ,timeStamp,'hfg', [groundHeatFlux_MO])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'snoacc_mo' ,timeStamp,'snw', [SNOACC_MO(I)])
-        call writeOutput1D(lonLocalIndex,latLocalIndex,'fsnoacc_mo' ,timeStamp,'snc', [FSNOACC_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'wsnoacc_mo',timeStamp,'wsnw', [WSNOACC_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'taacc_mo'  ,timeStamp,'tas', [TAACC_MO(I)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'groundevap',timeStamp,'evspsblsoi', [GROUNDEVAP(I)])
