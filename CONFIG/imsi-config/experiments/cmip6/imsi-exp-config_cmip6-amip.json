@@ -4,33 +4,11 @@
             "experiment_id": "amip",
             "activity_id": "CMIP",
             "mip_era": "CMIP6",    
-            "inherits_from": "cmip6-piControl",
+            "inherits_from": "cmip6-historical",
             "start_year": "2003",
             "end_year":"2008",
             "components": {
                 "CanAM": {
-                    "config_dir" : "atm/CanAM50_T63L48",
-                    "namelists" : {
-                        "INLINE_DIAG_NL": {}, 
-                        "modl.dat": {
-                            "CTEM_PARAMS" : {
-                                "lndcvrmod" : "12345"
-                            },
-                            "em_scenario_cfgs" : {
-                                "em_aerosol_scn_mode" : -1,
-                                "conc_ozone_scn_mode" : -1,
-                                "em_co2_scn_mode" : -185001,   
-                                "ghg_co2_scn_mode" : -1,
-                                "ghg_ch4_scn_mode" : -1,
-                                "ghg_n2o_scn_mode" : -1,
-                                "ghg_f11_scn_mode" : -1,
-                                "ghg_f12_scn_mode" : -1,
-                                "ghg_f113_scn_mode" : 0,
-                                "ghg_f114_scn_mode" : 0,
-                                "vtau_scn_mode" : -1
-                            }
-                        }
-                    },
                     "cpp_defs" : {
                         "cppdef_config.h" :{
                             "replace" :{
@@ -46,26 +24,7 @@
                                 "#define _PAR_LNDCVRMOD           1850":"#define _PAR_LNDCVRMOD           12345"
                             }
                         }
-                    },
-                    "input_files" : {
-                        "ALBTABLE":"nasa_albedo_lookup_table_v3", 
-                        "CHEM":"ipemi_cl_128_64_duemi_orilai_l10_suz0",
-                        "CTEM_AN_FILE":"ctem_an_file_for_cmip6_sep_2017_129_64",
-                        "EMCO2S":"zero_emissions",
-                        "EM_CO2":"zero_emissions",
-                        "GHG_SCENARIO" : "mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip_scenariomip_uom-message-globiom-ssp245-1-2-0_gr1-gmnhsh_0000-2500_v1",
-                        "HISTOZ_RAD" : "cmip6_radozone_ccmi-histo-ssp245-1-0_1850_2100_c1-0_t63/cmip6_radozone_ccmi-histo-ssp245-1-0_1850_2100_c1-0_t63_{year}",
-                        "LAKES":"gcm3.5_128x64_v5_lake_parameters_v2",
-                        "LNDCVR18502100":"uva_cmip6_luh_v2h_land_cover_1850_2100_linear_128_64_hist_ssp2-4.5_feb_2019_{year}",
-                        "OXI":"iphoxlp_cmam-961v_128_64",
-                        "SNOWRTLUT":"snow_rt_lut2",
-                        "SOLVAR":"solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1",
-                        "SPFILT":"hoskfilt_r_12_n61_t63_tst",
-                        "TARGET":"uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian",
-                        "TRANS":"slcf_em_input4mips_message-globiom-ssp245_1850_2100_v3_{year}",
-                        "TROPC":"trop_clim_ms_z_t63_monthly",
-                        "VTAU":"cmip_canesm_strat_aerosol_radiation_185001-250012_v3.0.1_v1_{year}"
-                    }              
+                    }          
                 },
                 "CanCPL": {
                     "config_dir" : "cpl/CanCPL50_T63_ORCA1",
@@ -76,10 +35,6 @@
                             }
                         }
                     },     
-                    "cpp_defs" : {
-                        "cppdef_config.h" :{},
-                        "cppdef_sizes.h" :{}
-                    },
                     "input_files" : {
                         "coupler_specified_bc_file_gt.nc" :"td_pcmdi-amip-1-1-6-v1/td_pcmdi-amip-1-1-6-v1-inf99_186912-201812_gp_128_64_gt.nc",
                         "coupler_specified_bc_file_sic.nc" : "td_orap5-piomas-v1_186912-201812_gp_128_64_sic.nc",
