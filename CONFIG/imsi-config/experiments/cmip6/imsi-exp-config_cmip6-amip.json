@@ -48,8 +48,6 @@
                         }
                     },
                     "input_files" : {
-                        "OLDRS":"ncs_oldrs_picontrol_24092021",
-                        "OLDTS":"ncs_oldts_picontrol_24092021",
                         "ALBTABLE":"nasa_albedo_lookup_table_v3", 
                         "CHEM":"ipemi_cl_128_64_duemi_orilai_l10_suz0",
                         "CTEM_AN_FILE":"ctem_an_file_for_cmip6_sep_2017_129_64",
@@ -73,7 +71,9 @@
                     "config_dir" : "cpl/CanCPL50_T63_ORCA1",
                     "namelists" : {
                         "nl_coupler_par":{
-                            "couple_serial" : ".true."
+                            "comm_coupler_par" : {
+                                "couple_serial" : ".true."
+                            }
                         }
                     },     
                     "cpp_defs" : {
@@ -81,7 +81,6 @@
                         "cppdef_sizes.h" :{}
                     },
                     "input_files" : {
-                        "cpl_restart.nc":"ncs_cpl_restart_picontrol_24092021.nc",
                         "coupler_specified_bc_file_gt.nc" :"td_pcmdi-amip-1-1-6-v1/td_pcmdi-amip-1-1-6-v1-inf99_186912-201812_gp_128_64_gt.nc",
                         "coupler_specified_bc_file_sic.nc" : "td_orap5-piomas-v1_186912-201812_gp_128_64_sic.nc",
                         "coupler_specified_bc_file_sicn.nc" : "td_pcmdi-amip-1-1-6-v1-inf99_186912-201812_gp_128_64_sicn.nc"
