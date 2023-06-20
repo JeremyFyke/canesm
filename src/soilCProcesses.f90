@@ -27,7 +27,7 @@ contains
                         litter, soilC) ! In/Out
 
     use classicParams, only : icc, ilg, ignd, iccp2, iccp1, zero, tolrance, deltat, &
-                                cryodiffus, biodiffus, kterm, abszero
+                                cryodiffus, biodiffus, kterm
 
     implicit none
 
@@ -158,6 +158,7 @@ contains
               kactlyr = actlyr(i) * kterm
               bturblyr = 0.1
               kbturblyr = 0.3
+              turblyrbot = 1
 
               if (actlyr(i) <= 1.) then !> Cryoturbation is assumed to act only if the present active layer is shallower than one metre. FLAG
                 ! Cryoturbation is dominant so set the diffusion coefficient to the cryoturbation values
@@ -170,6 +171,7 @@ contains
                 do l = 1,botlyr
                   if (depthinter(l) <= actlyr(i)) then ! shallow so vigorous cryoturb.
                     effectiveD(l) = diffus * real(spinfast)
+                    turblyrbot = l  ! deepest layer in which turbation occurs
                   else if (depthinter(l) > actlyr(i) .and. depthinter(l) <= kactlyr) then ! linear reduction in diffusion coef.
                     effectiveD(l) = diffus * (1. - (depthinter(l) - actlyr(i)) &
                                     / ((kterm - 1.) * actlyr(i))) * real(spinfast)
@@ -182,6 +184,7 @@ contains
                 do l = 1,botlyr
                   if (depthinter(l) <= bturblyr) then ! shallow so vigorous bioturb.
                     effectiveD(l) = diffus * real(spinfast)
+                    turblyrbot = l  ! deepest layer in which turbation occurs
                   else if (depthinter(l) > bturblyr .and. depthinter(l) <= kbturblyr) then ! linear reduction in diffusion coef.
                     effectiveD(l) = diffus * (1. - (depthinter(l) - bturblyr) &
                                     / (kbturblyr - bturblyr)) * real(spinfast)
@@ -244,11 +247,9 @@ contains
 
               !> (positive amount means we lost some C, negative we gained.)
               amount = psoilc - asoilc
-              ! soilC(i,j,1:botlyr - 2) = soilC(i,j,1:botlyr - 2) + amount/real(botlyr - 2)
               soilC(i,j,1:turblyrbot) = soilC(i,j,1:turblyrbot) + amount/real(turblyrbot)
 
               amount = plit - alit
-              ! litter(i,j,1:botlyr - 2) = litter(i,j,1:botlyr - 2) + amount/real(botlyr - 2)
               litter(i,j,1:turblyrbot) = litter(i,j,1:turblyrbot) + amount/real(turblyrbot)
 
             end if ! test if any soil c present
