@@ -9,6 +9,7 @@
             "end_year":"2008",
             "parent_runid" : "p2-amip-ru01",
             "parent_branch_time" : "2002_m12",
+            "model_config" : "AMIP",
             "components": {
                 "CanAM": {
                     "cpp_defs" : {

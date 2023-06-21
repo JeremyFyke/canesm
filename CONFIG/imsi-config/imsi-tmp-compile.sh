@@ -91,7 +91,7 @@ source config/shell_parameters
 [[ -z "$CanCPL_EXEC" ]]              && { echo "CanCPL_EXEC must be defined! Check you confi/environment files"; exit 1; }
 [[ -z "$CanAM_EXEC" ]]              && { echo "CanAM_EXEC must be defined! Check you confi/environment files"; exit 1; }
 
-CONFIG=ESM
+CONFIG=${model_config}
 #=========================
 # Set inherited variables
 #=========================
