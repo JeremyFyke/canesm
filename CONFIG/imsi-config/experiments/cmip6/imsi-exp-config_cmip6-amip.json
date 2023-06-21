@@ -7,6 +7,8 @@
             "inherits_from": "cmip6-historical",
             "start_year": "2003",
             "end_year":"2008",
+            "parent_runid" : "p2-amip-ru01",
+            "parent_branch_time" : "2002_m12",
             "components": {
                 "CanAM": {
                     "cpp_defs" : {
@@ -18,16 +20,10 @@
                                 "!#undef coupler_specified_bc_file coupler_specified_bc_file" : "#define coupler_specified_bc_file coupler_specified_bc_file",
                                 "#define use_NEMO" : "undef use_NEMO"
                             }
-                        },
-                        "cppdef_sizes.h" :{
-                            "replace" :{
-                                "#define _PAR_LNDCVRMOD           1850":"#define _PAR_LNDCVRMOD           12345"
-                            }
                         }
-                    }          
+                    }       
                 },
                 "CanCPL": {
-                    "config_dir" : "cpl/CanCPL50_T63_ORCA1",
                     "namelists" : {
                         "nl_coupler_par":{
                             "comm_coupler_par" : {
@@ -36,7 +32,7 @@
                         }
                     },     
                     "input_files" : {
-                        "coupler_specified_bc_file_gt.nc" :"td_pcmdi-amip-1-1-6-v1/td_pcmdi-amip-1-1-6-v1-inf99_186912-201812_gp_128_64_gt.nc",
+                        "coupler_specified_bc_file_gt.nc" :"td_pcmdi-amip-1-1-6-v1-inf99_186912-201812_gp_128_64_gt.nc",
                         "coupler_specified_bc_file_sic.nc" : "td_orap5-piomas-v1_186912-201812_gp_128_64_sic.nc",
                         "coupler_specified_bc_file_sicn.nc" : "td_pcmdi-amip-1-1-6-v1-inf99_186912-201812_gp_128_64_sicn.nc"
                     }
