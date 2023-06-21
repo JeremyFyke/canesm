@@ -3,7 +3,8 @@
         "cmip6-piControl":{
             "experiment_id": "piControl",
             "activity_id": "CMIP",
-            "mip_era": "CMIP6",    
+            "mip_era": "CMIP6",
+            "model_config" : "ESM",    
             "inherits_from": "",
             "start_year": "1000",
             "end_year":"1010",

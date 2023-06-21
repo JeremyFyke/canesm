@@ -10,7 +10,6 @@
             "repository_tag": "v5.0.9",
             "model_run_script" : "imsi_run_canesm.sh",
             "diagnostic_run_script" : "imsi_diag_canesm.sh",
-            "model_config" : "ESM",
             "components": {
                 "CanAM": {
                     "exec" : "canam.exe",
