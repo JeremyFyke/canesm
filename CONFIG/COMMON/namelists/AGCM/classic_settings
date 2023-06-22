@@ -489,12 +489,21 @@ DELT = 1800.0,
 ! CLASSB parameters: 
 
   ! Look up tables for wet (w) and dry (d) visible (v) and NIR (n) soil albedos based on soil colour index 
-  ALWV(1:10)  = 0.25,0.23,0.21,0.20,0.19,0.18,0.17,0.16,0.15,0.14,
-  ALWV(11:20) = 0.13,0.12,0.11,0.10,0.09,0.08,0.07,0.06,0.05,0.04,
+  !ALWV(1:10)  = 0.25,0.23,0.21,0.20,0.19,0.18,0.17,0.16,0.15,0.14,
+  !ALWV(11:20) = 0.13,0.12,0.11,0.10,0.09,0.08,0.07,0.06,0.05,0.04,
+
+  ALWV(1:10)  = 0.24,0.22,0.20,0.19,0.18,0.17,0.16,0.15,0.14,0.13,
+  ALWV(11:20) = 0.12,0.11,0.10,0.09,0.08,0.07,0.06,0.05,0.04,0.03,
+
   ALWN(1:10)  = 0.50,0.46,0.42,0.40,0.38,0.36,0.34,0.32,0.30,0.28,
   ALWN(11:20) = 0.26,0.24,0.22,0.20,0.18,0.16,0.14,0.12,0.10,0.08,
-  ALDV(1:10)  = 0.36,0.34,0.32,0.31,0.30,0.29,0.28,0.27,0.26,0.25,
-  ALDV(11:20) = 0.24,0.23,0.22,0.20,0.18,0.16,0.14,0.12,0.10,0.08,
+
+  !ALDV(1:10)  = 0.36,0.34,0.32,0.31,0.30,0.29,0.28,0.27,0.26,0.25,
+  !ALDV(11:20) = 0.24,0.23,0.22,0.20,0.18,0.16,0.14,0.12,0.10,0.08,
+
+  ALDV(1:10)  = 0.31,0.29,0.27,0.26,0.25,0.24,0.23,0.22,0.21,0.20,
+  ALDV(11:20) = 0.19,0.18,0.17,0.15,0.13,0.11,0.09,0.07,0.05,0.03,
+
   ALDN(1:10)  = 0.61,0.57,0.53,0.51,0.49,0.48,0.45,0.43,0.41,0.39,
   ALDN(11:20) = 0.37,0.35,0.33,0.31,0.29,0.27,0.25,0.23,0.21,0.16,
 
@@ -1641,10 +1650,10 @@ kn(10:12)  =0.46, 0.44, 0.00,
     ! exponent for soil moisture stress. for sn equal to 1, photosynthesis decreases linearly with soil moisture, and of course non-linearly
     ! for values higher than 1. when sn is about 10, photosynthesis does not start decreasing until soil moisture is about half way between
     ! wilting point and field capacity.
-      sn(1:3)   = 2, 2, 0,
-      sn(4:6)   = 4, 2, 2,
-      sn(7:9)   = 2, 2, 0,
-      sn(10:12) = 2, 2, 0,
+      sn(1:3)   = 4, 4, 0,
+      sn(4:6)   = 7, 4, 4,
+      sn(7:9)   = 4, 4, 0,
+      sn(10:12) = 4, 4, 0,
 
     ! additional constrain of soil moisture stress on photosynthesis.
     ! this can be used to simulate the effect of irrigation for crops.
@@ -1655,8 +1664,10 @@ kn(10:12)  =0.46, 0.44, 0.00,
 
     ! max. photosynthetic rate, mol co2 m^-2 s^-1 values are mainly derived
     ! from \cite alton2017-pd which doesn't include c4.  
+    ! vmax(4:6)   = 35.0e-06, 57.0e-06, 40.0e-06,
+
       vmax(1:3)   = 42.0e-06, 47.0e-06, 0.00e-06,
-      vmax(4:6)   = 35.0e-06, 57.0e-06, 40.0e-06,
+      vmax(4:6)   = 40.0e-06, 57.0e-06, 40.0e-06,
       vmax(7:9)   = 55.0e-06, 40.0e-06, 0.00e-06,
       vmax(10:12) = 55.0e-06, 15.0e-06, 0.00e-06,
 
