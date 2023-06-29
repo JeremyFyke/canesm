@@ -299,6 +299,14 @@
       ap_csigma = 0.2           ! Large-scale variance in statistical cloud scheme in statcld5.f
       ap_scale_cvsg = 3.0E-3    ! Convective variance in statistical cloud scheme in statcld5.f
       ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
+
+      ! Gravity Wave
+      ap_gwd_fcrit = 0.22  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
+      ap_gwd_gphil = 1.0   ! topographic sharpness parameter (gwdfl17) \f$[]\f$
+      ap_gwd_cdblk2d = 1.0 ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
+      ap_gwd_cdblk3d = 0.5 ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
+
+
 /
 
 ! Parameters for CTEM
