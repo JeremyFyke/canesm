@@ -546,6 +546,12 @@
                 <nameInCode>actlyr_mo</nameInCode>
                 <units>m</units>
             </variant>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>actlyr_d</nameInCode>
+                <units>m</units>
+            </variant>
         </variable>
         <variable id="18" includeBareGround="false" dormant="false">
             <standardName>Maximum Active Layer Depth</standardName>
@@ -697,6 +703,18 @@
             <shortName>tcs</shortName>
             <defaultUnits>$^\circ$C</defaultUnits>
             <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>tcanacc_mo</nameInCode>
+                <units>$^\circ$C</units>
+            </variant>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>tcanacc_d</nameInCode>
+                <units>$^\circ$C</units>
+            </variant>
+            <variant>
                 <timeFrequency>halfhourly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>tcs_hh</nameInCode>
@@ -784,6 +802,12 @@
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>tsurf_mo</nameInCode>
+                <units>K</units>
+            </variant>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>tsurfacc_d</nameInCode>
                 <units>K</units>
             </variant>
             <variant>
