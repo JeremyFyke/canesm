@@ -749,6 +749,7 @@ contains
     isnoalb           => c_switch%isnoalb,              & !< integer: if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
                                                           !!          if it is set to 1, the new four-band routines are used.
     blackCdepon       => c_switch%blackCdepon,          & !< logical: If true, include consideration of black carbon deposition in snow processes (4-band scheme)  
+    KsatScalaron      => c_switch%KsatScalaron,         & !< logical: If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT)
     todfrac           => vgat%todfrac,                  & !< real, dimension(:,:)  :!(ilg,icc) 
     netrad_gat        => vgat%netrad_gat,               & !< real, dimension(:)    :!(ilg) 
     preacc_gat        => vgat%preacc_gat,               & !< real, dimension(:)    :!(ilg) 
@@ -1419,7 +1420,8 @@ contains
                           ALGWVROT, ALGWNROT, ALGDVROT, ALGDNROT, &
                           SANDROT, CLAYROT, ORGMROT, SOCIROT, DELZ, ZBOT, &
                           SDEPROT, ISNDROT, IGDRROT, &
-                          NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow)
+                          NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow, &
+                          KsatScalaron)
 
 #if !defined without_agcm_
     if (N == 0) then

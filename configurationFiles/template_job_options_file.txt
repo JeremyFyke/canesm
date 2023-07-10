@@ -187,6 +187,9 @@
             blackCarbonFile = '/space/hall5/sitestore/eccc/crd/ccrp/users/lbw001/data/bc_CanESM5/', ! Black carbon deposition flux file. If isnoalb = 0, this can be left empty.
             fixedYearBCDep = 1850 ,  ! set the year to use for black carbon deposition flux if blackCtransientDep is false.
 
+    ! Saturated soil hydraulic conductivity (Ksat) scalar for reduction with depth
+        KsatScalaron = .true. ,  ! If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT)
+
  ! Iteration scheme
     ! ITC, ITCG and ITG are switches to choose the iteration scheme to be used in calculating the canopy or ground surface temperature
     ! respectively.  if the switch is set to 1, a bisection method is used; if to 2, the newton-raphson method is used. (Note: Recently
