@@ -10,17 +10,19 @@
   ! These are set in cpl_prelude because they might change every resubmission
   env_model = "default"                   ! An identifying string for the model name
   env_start = "default"                   ! An identifying string for the model start date
-  sim_start_year  = 5550                  ! Start year of the simulation
-  sim_start_month = 01                    ! Start month of the simulation
-  sim_start_day   = 01                    ! Start day of the simulation
-  sim_start_hour  = 00                    ! Start hour of the simulation
-  sim_start_min   = 00                    ! Start minute of the simulation
-  sim_stop_year  = 5551                   ! Stop year of the simulation
-  sim_stop_month = 01                     ! Stop month of the simulation
-  sim_stop_day   = 01                     ! Stop day of the simulation
-  sim_stop_hour  = 00                     ! Stop hour of the simulation
-  sim_stop_min   = 00                     ! Stop minute of simulation
-  cpl_use_initial_conditions = .true.     ! If true, the coupler is initialized from initial conditions
+  sim_start_year = 2003
+  sim_start_month = 01
+  sim_start_day = 01
+  sim_start_hour = 0
+  sim_start_min = 0
+  sim_stop_year = 2004
+  sim_stop_month = 01
+  sim_stop_day = 01
+  sim_stop_hour = 0
+  sim_stop_min = 0
+  cpl_use_initial_conditions = .true.       ! If true, the coupler is initialized from initial conditions
+  write_history = .true.                    ! If true, write coupler fields every step
+  yyg_correction_type = "goddard_weighting" ! When using gem (see use_gem), 'goddard_weighting' or 'full_seam_ones' are supported
 /
 
 &comm_coupler_par
