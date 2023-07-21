@@ -317,7 +317,8 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
             ! Exp dist Ksat
             ! x =  max(0.01,exp(3.5(y+0.2)))
 
-            SCALAR = MAX(0.01, EXP((((ZBOTW(I,M,J) - (DELZW(I,M,J) * 0.5)) * (-1.0)) + 0.2) * 3.5)) 
+            SCALAR = MAX(0.01, EXP((((ZBOTW(I,M,J) - (DELZW(I,M,J) * 0.5)) * (-1.0)) + 0.2) * 3.5))
+            ! SCALAR = MAX(0.05, EXP((((ZBOTW(I,M,J) - (DELZW(I,M,J) * 0.5)) * (-1.0)) + 0.2) * 1.5)) ! test a modified scalar (G.M.)
             GRKSAT(I,M,J) = 7.0556E-6 * (EXP(0.0352 * SAND(I,M,J) - 2.035)) * SCALAR
           else
             GRKSAT(I,M,J) = 7.0556E-6 * (EXP(0.0352 * SAND(I,M,J) - 2.035))
