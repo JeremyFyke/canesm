@@ -211,6 +211,7 @@
       use_tke = .false.                        ! Use TKE boundary layer scheme (.true.) or standard boundary layer scheme (.false.)
       pla = .false.                            ! Use Piecewise Lognormal Approximation (PLA) for aerosols (.true.) or bulk scheme (.false.)
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
+      pam_step_factor = 1                      ! PAM time-step skipping factor
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
       agcm_classic = .false.                   ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
 
