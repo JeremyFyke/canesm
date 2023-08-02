@@ -59,7 +59,7 @@
     !           Coupler Var Name , CCC Name , Grid Identifier, Var Use, Interpolation Method , Normalization Method, Use Src Mask, Use Dest Mask
     !
     ! Regrid reference:http://www.earthsystemmodeling.org/esmf_releases/last_built/esmpy_doc/html/RegridMethod.html
-    !   NOTES:
+    !   NOTES: 
     !       - Var Use describes how this variable is used within CanCPL:
     !           - 'send_to_cpl'  : component sends during main communication step
     !           - 'rcv_from_cpl' : component receives during main communication step
@@ -75,8 +75,6 @@
     atm_var_list(6)  = "UFSI_atm_yang", "UFSI", "Zonal Atm-Ice Wind Stress",                                "N m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
     atm_var_list(7)  = "VFSI_atm_yin",  "VFSI", "Meridional Atm-Ice Wind Stress",                           "N m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
     atm_var_list(8)  = "VFSI_atm_yang", "VFSI", "Meridional Atm-Ice Wind Stress",                           "N m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(9)  = "RIVO_atm_yin",  "RIVO", "Land Surface Runoff to Ocean",                             "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(10) = "RIVO_atm_yang", "RIVO", "Land Surface Runoff to Ocean",                             "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
     atm_var_list(11) = "FSGO_atm_yin",  "FSGO", "Solar Flux Over Ocean",                                    "W m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
     atm_var_list(12) = "FSGO_atm_yang", "FSGO", "Solar Flux Over Ocean",                                    "W m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
     atm_var_list(13) = "FSGI_atm_yin",  "FSGI", "Solar Flux Over Sea Ice",                                  "W m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
@@ -101,8 +99,6 @@
     atm_var_list(32) = "BEGI_atm_yang", "BEGI", "Total heat flux over sea ice",                             "W m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
     atm_var_list(33) = "SLIM_atm_yin",  "SLIM", "Non-solar sensitivity to temp over sea ice (dQns/dT)",     "W m-2 K-1",    0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
     atm_var_list(34) = "SLIM_atm_yang", "SLIM", "Non-solar sensitivity to temp over sea ice (dQns/dT)",     "W m-2 K-1",    0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(35) = "GTICE_atm_yin", " GTI", "Sea Ice Surface Temperature (from ATM)",                   "K",            273.15, "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(36) = "GTICE_atm_yang"," GTI", "Sea Ice Surface Temperature (from ATM)",                   "K",            273.15, "atm_yang", "send_to_cpl", "", "", .false., .false.
 
     ! CPL 2 ATM (regrid from ocn grid -> atm grid before sending)
     atm_var_list(37) = "GT_atm_yin",        "  GT", "Ground Temperature",   "K",            273.15, "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
