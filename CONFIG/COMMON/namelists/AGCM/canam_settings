@@ -156,10 +156,10 @@
 !                   =  -N read the forcing data for the year ($year - N)
 &em_scenario_cfgs
   em_aerosol_scn_mode = 0
-  em_aerosol_bc_scn_mode = 99999 
+  em_aerosol_bc_scn_mode = 99999
   em_aerosol_oc_scn_mode = 99999
   em_aerosol_sulf_scn_mode = 99999
-  
+
   conc_ozone_scn_mode = 0
   em_co2_scn_mode = 0
 
@@ -336,7 +336,7 @@
       ap_seaice_cons = 0.3054645  ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
       ap_seaice_coni = 2.25       ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
 
-      ! Aerosolds
+      ! Aerosols
       ap_aero_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
 
 /
