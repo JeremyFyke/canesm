@@ -3095,6 +3095,78 @@
                 <units>kg NMHC m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
+        <variable id="120" includeBareGround="false" dormant="false">
+            <standardName>bterm</standardName>
+            <longName>biomass fire probability term</longName>
+            <shortName>bterm</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>bterm_yr_g</nameInCode>
+                <units>-</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>bterm_mo_g</nameInCode>
+                <units>-</units>
+            </variant>
+        </variable>
+        <variable id="121" includeBareGround="false" dormant="false">
+            <standardName>mterm</standardName>
+            <longName>moisture fire probability term</longName>
+            <shortName>mterm</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>mterm_yr_g</nameInCode>
+                <units>-</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>mterm_mo_g</nameInCode>
+                <units>-</units>
+            </variant>
+        </variable>
+        <variable id="122" includeBareGround="false" dormant="false">
+            <standardName>lterm</standardName>
+            <longName>lightning fire probability term</longName>
+            <shortName>lterm</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>lterm_yr_g</nameInCode>
+                <units>-</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>lterm_mo_g</nameInCode>
+                <units>-</units>
+            </variant>
+        </variable>
+        <variable id="123" includeBareGround="false" dormant="false">
+            <standardName>smfuncveg</standardName>
+            <longName>soil moisture dependence on fire spread rate</longName>
+            <shortName>smfuncveg</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>smfuncveg_yr_g</nameInCode>
+                <units>-</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>smfuncveg_mo_g</nameInCode>
+                <units>-</units>
+            </variant>
+        </variable>
     </group>
     <group type="land">
         <variable id="130" includeBareGround="false" dormant="false">
