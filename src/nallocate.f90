@@ -9,7 +9,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
                      ndemandveg_l_npp, ndemandveg_s_npp, ndemandveg_r_npp, & ! In
                      ndemandveg_wp_npp, nuptakeveg_nh4, & ! In
                      nuptakeveg_no3, gleafmas, rootmass_ns, & ! In
-                     re_alloc_sr2l, c2nveg_l, c2nveg_s, c2nveg_r, leafns2s, & ! In
+                     re_alloc_sr2l, leafns2s, & ! In
                      stemns2s, rootns2s, tbar, isand, & ! In
                      ngleafmas, ngleafmas_ns, ngleafmas_s, nstemmass, nstemmass_ns, & ! In/Out
                      nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, nleafns2sveg, & ! In/Out
@@ -22,7 +22,6 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
   use classicParams, only : ilg, ignd, icc, iccp1, ntolerance, ctempfts, &
                             deltat, nresorp_coeff, min_ns2t_l, min_ns2t_s, &
                             min_ns2t_r, zero, c2n_lmin, c2n_smin, c2n_rmin, &
-                            c2n_lmax, c2n_smax, c2n_rmax, &
                             Fmax_leaf_N, Fmax_stem_N, Fmax_root_N, r_bnf_s, b_bnf, max_frac_bnf, C_cost_bnf_s
 
   implicit none
@@ -45,9 +44,6 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
   real,intent(in),dimension(ilg,icc) :: re_alloc_sr2l        !< carbon from stem and root allocated to leaf during leaf onset for each PFT, \f$g C m^{-2} day^{-1}\f$
   real,intent(in),dimension(ilg,icc) :: ailcg                !< green lai
   real,intent(in),dimension(ilg,icc) :: lfthrs               !< threshold lai to determine leaf status 
-  real,intent(in),dimension(ilg,icc) :: c2nveg_l             !< simulated C:N ratio for leaf, \f$g C g N^{-1}\f$ 
-  real,intent(in),dimension(ilg,icc) :: c2nveg_s             !< simulated C:N ratio for stem, \f$g C g N^{-1}\f$
-  real,intent(in),dimension(ilg,icc) :: c2nveg_r             !< simulated C:N ratio for root, \f$g C g N^{-1}\f$
   real,intent(in),dimension(ilg,icc) :: leafns2s             !< carbon flux from non-structural to structural leaf carbon, \f$umol CO2 m^{-2} sec^{-1}\f$ 
   real,intent(in),dimension(ilg,icc) :: stemns2s             !< carbon flux from non-structural to structural stem carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
   real,intent(in),dimension(ilg,icc) :: rootns2s             !< carbon flux from non-structural to structural root carbon, \f$umol CO2 m^{-2} sec^{-1}\f$
@@ -325,16 +321,14 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
      !! (see equation 14 in Asaadi and Arora (2021); https://doi.org/10.5194/bg-2020-147)
      !! \f$ R_{L2R} = r_LLF_L\frac{N_{R,NS}}{N_{R,NS}+N_{S,NS}} \f$
      !! \f$ R_{L2S} = r_LLF_L\frac{N_{S,NS}}{N_{R,NS}+N_{S,NS}} \f$
-     if (lfstatus(i,j) == 3 .and. tltrleaf(i,j) > 0.0 .and. &
-         gleafmas(i,j) > 0.0 .and. ngleafmas(i,j) > 0.0) then
+     if (tltrleaf(i,j) > 0.0 .and. & !lfstatus(i,j) == 3 .and. 
+         gleafmas(i,j) > 0.0) then !.and. ngleafmas(i,j) > 0.0
 
         select case (pftkind)
 
         case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh')
 
-          if (gleafmas(i,j) < zero) then
-            gleafltr_fr = ((deltat / 963.62) * tltrleaf(i,j)) &
-                            /gleafmas(i,j)
+            gleafltr_fr = min((deltat/963.62) * tltrleaf(i,j) / ((deltat/963.62) * tltrleaf(i,j) + gleafmas(i,j)), 1.0)
 
             ngleafmas_resorped = nresorp_coeff(sort(j)) * gleafltr_fr &
                                * ngleafmas(i,j)
@@ -358,7 +352,6 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
                   nresorpedveg_r(i,j) = ngleafmas_resorped * 0.25
                end if
             end if
-          end if
 
         case ('NdlEvgTr','BdlEvgTr','CropC3  ','CropC4  ',&
               'GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh')
@@ -381,60 +374,62 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
      pftkind = ctempfts(j)
      do i = il1,il2
 
-        if (lfstatus(i,j) == 1 .and. ailcg(i,j) < lfthrs(i,j) .and. &
+        if (&!lfstatus(i,j) == 1 .and. ailcg(i,j) < lfthrs(i,j) .and. &
             re_alloc_sr2l(i,j) > zero .and. gleafmas(i,j) > zero) then
 
-            nre_allocveg_sr2l(i,j) = re_alloc_sr2l(i,j) / c2nveg_l(i,j)
+            nre_allocveg_sr2l(i,j) = re_alloc_sr2l(i,j) / c2n_lmin(sort(j)) * 5.0
 
             select case (pftkind)
 
             case ('NdlDcdTr','BdlDCoTr','BdlDDrTr','BdlDCoSh') ! for dcd trees
 
-              if (nstemmass(i,j) > 0.0 .and. nrootmass(i,j) > 0.0) then
-                  nstemns2t = nstemmass_ns(i,j) / nstemmass(i,j)
-                  nrootns2t = nrootmass_ns(i,j) / nrootmass(i,j)
+              if (nstemmass_ns(i,j) > 0.0 .or. nrootmass_ns(i,j) > 0.0) then
+                  ! nstemns2t = nstemmass_ns(i,j) / nstemmass(i,j)
+                  ! nrootns2t = nrootmass_ns(i,j) / nrootmass(i,j)
 
                   !if (nstemns2t < 1.0 .and. nrootns2t < 1.0) then
-                      temp_reallocation_onset = nstemmass_ns(i,j) + nrootmass_ns(i,j)
-                      if (temp_reallocation_onset > 0.0) then
+                     temp_reallocation_onset = nstemmass_ns(i,j) + nrootmass_ns(i,j)
+                     !if (temp_reallocation_onset > 0.0) then
                         ns_s2sr = nstemmass_ns(i,j) / temp_reallocation_onset
                         ns_r2sr = nrootmass_ns(i,j) / temp_reallocation_onset
-                        temp_reallocation_onset = 0.0
-                      end if
+                        !temp_reallocation_onset = 0.0
+                     !end if
 
-                      if (nstemns2t > min_ns2t_s(sort(j)) &
-                          .and. nrootns2t > min_ns2t_r(sort(j)) &
-                          .and. nre_allocveg_sr2l(i,j) * ns_s2sr <= nstemmass_ns(i,j) &
-                          .and. nre_allocveg_sr2l(i,j) * ns_r2sr <= nrootmass_ns(i,j)) then
+                     !  if (nstemns2t > min_ns2t_s(sort(j)) &
+                     !      .and. nrootns2t > min_ns2t_r(sort(j)) &
+                     !      .and. nre_allocveg_sr2l(i,j) * ns_s2sr <= nstemmass_ns(i,j) &
+                     !      .and. nre_allocveg_sr2l(i,j) * ns_r2sr <= nrootmass_ns(i,j)) then
 
-                          nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j) * ns_s2sr
-                          nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j) * ns_r2sr
+                          nre_allocveg_s2l(i,j) = min(nre_allocveg_sr2l(i,j) * ns_s2sr, nstemmass_ns(i,j))
+                          nre_allocveg_r2l(i,j) = min(nre_allocveg_sr2l(i,j) * ns_r2sr, nrootmass_ns(i,j))
 
-                      else if (nstemns2t > min_ns2t_s(sort(j)) &
-                          .and. nrootns2t <= min_ns2t_r(sort(j)) &
-                          .and. nre_allocveg_sr2l(i,j) <= nstemmass_ns(i,j)) then
+                     !  else if (nstemns2t > min_ns2t_s(sort(j)) &
+                     !      .and. nrootns2t <= min_ns2t_r(sort(j)) &
+                     !      .and. nre_allocveg_sr2l(i,j) <= nstemmass_ns(i,j)) then
 
-                          nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)
-                          nre_allocveg_r2l(i,j) = 0.0
+                     !      nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)
+                     !      nre_allocveg_r2l(i,j) = 0.0
 
-                      else if (nstemns2t <= min_ns2t_s(sort(j)) &
-                          .and. nrootns2t > min_ns2t_r(sort(j)) &
-                          .and. nre_allocveg_sr2l(i,j) <= nrootmass_ns(i,j)) then
+                     !  else if (nstemns2t <= min_ns2t_s(sort(j)) &
+                     !      .and. nrootns2t > min_ns2t_r(sort(j)) &
+                     !      .and. nre_allocveg_sr2l(i,j) <= nrootmass_ns(i,j)) then
 
-                          nre_allocveg_s2l(i,j) = 0.0
-                          nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
+                     !      nre_allocveg_s2l(i,j) = 0.0
+                     !      nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
 
-                      else if (nstemns2t <= min_ns2t_s(sort(j)) &
-                          .and. nrootns2t <= min_ns2t_r(sort(j))) then
+                     !  else if (nstemns2t <= min_ns2t_s(sort(j)) &
+                     !      .and. nrootns2t <= min_ns2t_r(sort(j))) then
 
-                          nre_allocveg_s2l(i,j) = 0.0
-                          nre_allocveg_r2l(i,j) = 0.0
+                     !      nre_allocveg_s2l(i,j) = 0.0
+                     !      nre_allocveg_r2l(i,j) = 0.0
 
-                      end if
+                     !  end if
 
                       nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
 
                   !end if
+              else
+               nre_allocveg_sr2l(i,j) = 0.0
               end if
 
             case ('GrassC3 ','GrassC4 ','Sedge   ') ! for grasses

@@ -18,7 +18,7 @@ import sys
 # to go in the commit
 # 3. then performs the commit after prompting for the commit message
 # Set the upper directory for the flux sites.
-dir_path = str(sys.argv[1])
+dir_path = '/home/skg001/CLASSIC/inputFiles/FLUXNETsites'#str(sys.argv[1])
 
 # Point to the nc_to_cdl.py script that is included in
 # the CLASSIC repo, if you haven't moved it, this should work.

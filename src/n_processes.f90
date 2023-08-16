@@ -704,8 +704,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
                  ndemandveg_s_npp, ndemandveg_r_npp, ndemandveg_wp_npp, & ! In
                  nuptakeveg_nh4, & ! In
                  nuptakeveg_no3, gleafmas, rootmass_ns, & ! In
-                 re_alloc_sr2l, c2nveg_l, c2nveg_s, & ! In
-                 c2nveg_r, leafns2s, stemns2s, rootns2s, tbar, isand, & ! In
+                 re_alloc_sr2l, leafns2s, stemns2s, rootns2s, tbar, isand, & ! In
                  ngleafmas, ngleafmas_ns, ngleafmas_s, & ! In/Out
                  nstemmass, nstemmass_ns, nstemmass_s, nrootmass, nrootmass_ns, & ! In/Out
                  nrootmass_s, nleafns2sveg, nstemns2sveg, nrootns2sveg, & ! In/Out
@@ -1015,7 +1014,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
            call errorHandler('nprocesses', - 14)
         end select
 
-        redcoeff_vcmax(i,j) = max(0.,min(1.,exp(-k_redcoeff_vcmax * wexsc2n_wp(i,j))))
+        redcoeff_vcmax(i,j) = 0.0!max(0.,min(1.,exp(-k_redcoeff_vcmax * wexsc2n_wp(i,j))))
         temp3 = 0.0
      end do ! loop 220
   end do ! loop 230

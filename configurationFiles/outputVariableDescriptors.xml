@@ -1636,6 +1636,12 @@
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>re_alloc_s2l_yr</nameInCode>
+                <units>[g m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>re_alloc_s2l_yr_t</nameInCode>
                 <units>[g m$^{-2}$ s$^{-1}$ ]</units>
@@ -1680,6 +1686,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>re_alloc_r2l_yr_g</nameInCode>
+                <units>[g m$^{-2}$ s$^{-1}$ ]</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>re_alloc_r2l_yr</nameInCode>
                 <units>[g m$^{-2}$ s$^{-1}$ ]</units>
             </variant>
             <variant>
@@ -8103,7 +8115,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="219" includeBareGround="false" dormant="true">
+        <variable id="219" includeBareGround="false" dormant="false">
             <standardName>Nitrogen mass in leaves</standardName>
             <longName>Non-structural Nitrogen mass in leaves</longName>
             <shortName>nLeaf_ns</shortName>
@@ -8112,6 +8124,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>ngleafmas_NS_yr_g</nameInCode>
+                <units>kg N m$^{-2}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>ngleafmas_NS_yr</nameInCode>
                 <units>kg N m$^{-2}$</units>
             </variant>
             <variant>
@@ -8145,7 +8163,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="220" includeBareGround="false" dormant="true">
+        <variable id="220" includeBareGround="false" dormant="false">
             <standardName>Nitrogen mass in leaves</standardName>
             <longName>Structural Nitrogen mass in leaves</longName>
             <shortName>nLeaf_s</shortName>
@@ -8154,6 +8172,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>ngleafmass_yr_g</nameInCode>
+                <units>kg N m$^{-2}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>ngleafmass_yr</nameInCode>
                 <units>kg N m$^{-2}$</units>
             </variant>
             <variant>
@@ -8277,7 +8301,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="223" includeBareGround="false" dormant="true">
+        <variable id="223" includeBareGround="false" dormant="false">
             <standardName>Non-structural Nitrogen mass in Stem</standardName>
             <longName>Non-structural Nitrogen mass in Stem</longName>
             <shortName>nStem_ns</shortName>
@@ -8286,6 +8310,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nstemmass_NS_yr_g</nameInCode>
+                <units>kg N m$^{-2}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nstemmass_NS_yr</nameInCode>
                 <units>kg N m$^{-2}$</units>
             </variant>
             <variant>
@@ -8319,7 +8349,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="224" includeBareGround="false" dormant="true">
+        <variable id="224" includeBareGround="false" dormant="false">
             <standardName>Structural Nitrogen mass in Stem</standardName>
             <longName>Structural Nitrogen mass in Stem</longName>
             <shortName>nStem_s</shortName>
@@ -8328,6 +8358,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nstemmasss_yr_g</nameInCode>
+                <units>kg N m$^{-2}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nstemmasss_yr</nameInCode>
                 <units>kg N m$^{-2}$</units>
             </variant>
             <variant>
@@ -8409,7 +8445,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="226" includeBareGround="false" dormant="true">
+        <variable id="226" includeBareGround="false" dormant="false">
             <standardName>Non-structural Nitrogen mass in Roots</standardName>
             <longName>Non-structural Nitrogen mass in Roots</longName>
             <shortName>nRoot_ns</shortName>
@@ -8418,6 +8454,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nrootmass_NS_yr_g</nameInCode>
+                <units>kg N m$^{-2}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nrootmass_NS_yr</nameInCode>
                 <units>kg N m$^{-2}$</units>
             </variant>
             <variant>
@@ -8451,7 +8493,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="227" includeBareGround="false" dormant="true">
+        <variable id="227" includeBareGround="false" dormant="false">
             <standardName>Structural Nitrogen mass in Roots</standardName>
             <longName>Structural Nitrogen mass in Roots</longName>
             <shortName>nRoot_s</shortName>
@@ -8460,6 +8502,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nrootmasss_yr_g</nameInCode>
+                <units>kg N m$^{-2}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nrootmasss_yr</nameInCode>
                 <units>kg N m$^{-2}$</units>
             </variant>
             <variant>
@@ -8937,7 +8985,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="238" includeBareGround="false" dormant="true">
+        <variable id="238" includeBareGround="false" dormant="false">
             <standardName>resorped N from leaves allocated to stem</standardName>
             <longName>resorped N from leaves allocated to stem</longName>
             <shortName>nresorped_s</shortName>
@@ -8946,6 +8994,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nresorped_s_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nresorped_s_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -8979,7 +9033,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="239" includeBareGround="false" dormant="true">
+        <variable id="239" includeBareGround="false" dormant="false">
             <standardName>resorped N from leaves allocated to root</standardName>
             <longName>resorped N from leaves allocated to root</longName>
             <shortName>nresorped_r</shortName>
@@ -8988,6 +9042,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nresorped_r_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nresorped_r_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -9021,7 +9081,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="240" includeBareGround="false" dormant="true">
+        <variable id="240" includeBareGround="false" dormant="false">
             <standardName>reallocated N from S to L</standardName>
             <longName>reallocated N from S to L during leaf out period</longName>
             <shortName>nre_alloc_s2l</shortName>
@@ -9030,6 +9090,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nre_alloc_s2l_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nre_alloc_s2l_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -9063,7 +9129,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="241" includeBareGround="false" dormant="true">
+        <variable id="241" includeBareGround="false" dormant="false">
             <standardName>reallocated N from R to L</standardName>
             <longName>reallocated N from R to L during leaf out period</longName>
             <shortName>nre_alloc_r2l</shortName>
@@ -9072,6 +9138,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nre_alloc_r2l_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nre_alloc_r2l_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -9240,6 +9312,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nlitr_l_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nlitr_l_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -10074,6 +10152,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nlitr_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nlitr_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
