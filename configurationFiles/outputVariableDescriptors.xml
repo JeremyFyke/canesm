@@ -1402,6 +1402,12 @@
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>gleafmas_NS_yr</nameInCode>
+                <units>kg/m$^2$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>gleafmas_NS_yr_t</nameInCode>
                 <units>kg/m$^2$</units>
@@ -1440,6 +1446,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>gleafmass_yr_g</nameInCode>
+                <units>kg/m$^2$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>gleafmass_yr</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
@@ -1852,6 +1864,12 @@
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>stemmass_NS_yr</nameInCode>
+                <units>kg/m$^2$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>stemmass_NS_yr_t</nameInCode>
                 <units>kg/m$^2$</units>
@@ -1890,6 +1908,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>stemmasss_yr_g</nameInCode>
+                <units>kg/m$^2$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>stemmasss_yr</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
@@ -2002,6 +2026,12 @@
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>rootmass_NS_yr</nameInCode>
+                <units>kg/m$^2$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>rootmass_NS_yr_t</nameInCode>
                 <units>kg/m$^2$</units>
@@ -2040,6 +2070,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>rootmasss_yr_g</nameInCode>
+                <units>kg/m$^2$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>rootmasss_yr</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
@@ -8115,7 +8151,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="219" includeBareGround="false" dormant="false">
+        <variable id="219" includeBareGround="false" dormant="true">
             <standardName>Nitrogen mass in leaves</standardName>
             <longName>Non-structural Nitrogen mass in leaves</longName>
             <shortName>nLeaf_ns</shortName>
@@ -8163,7 +8199,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="220" includeBareGround="false" dormant="false">
+        <variable id="220" includeBareGround="false" dormant="true">
             <standardName>Nitrogen mass in leaves</standardName>
             <longName>Structural Nitrogen mass in leaves</longName>
             <shortName>nLeaf_s</shortName>
@@ -8301,7 +8337,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="223" includeBareGround="false" dormant="false">
+        <variable id="223" includeBareGround="false" dormant="true">
             <standardName>Non-structural Nitrogen mass in Stem</standardName>
             <longName>Non-structural Nitrogen mass in Stem</longName>
             <shortName>nStem_ns</shortName>
@@ -8349,7 +8385,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="224" includeBareGround="false" dormant="false">
+        <variable id="224" includeBareGround="false" dormant="true">
             <standardName>Structural Nitrogen mass in Stem</standardName>
             <longName>Structural Nitrogen mass in Stem</longName>
             <shortName>nStem_s</shortName>
@@ -8445,7 +8481,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="226" includeBareGround="false" dormant="false">
+        <variable id="226" includeBareGround="false" dormant="true">
             <standardName>Non-structural Nitrogen mass in Roots</standardName>
             <longName>Non-structural Nitrogen mass in Roots</longName>
             <shortName>nRoot_ns</shortName>
@@ -8493,7 +8529,7 @@
                 <units>kg N m$^{-2}$</units>
             </variant>
         </variable>
-        <variable id="227" includeBareGround="false" dormant="false">
+        <variable id="227" includeBareGround="false" dormant="true">
             <standardName>Structural Nitrogen mass in Roots</standardName>
             <longName>Structural Nitrogen mass in Roots</longName>
             <shortName>nRoot_s</shortName>

@@ -1014,7 +1014,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
            call errorHandler('nprocesses', - 14)
         end select
 
-        redcoeff_vcmax(i,j) = 0.0!max(0.,min(1.,exp(-k_redcoeff_vcmax * wexsc2n_wp(i,j))))
+        redcoeff_vcmax(i,j) = max(0.,min(1.,exp(-k_redcoeff_vcmax * wexsc2n_wp(i,j))))
         temp3 = 0.0
      end do ! loop 220
   end do ! loop 230
