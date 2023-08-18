@@ -2953,7 +2953,7 @@ contains
     use classStateVars, only : class_rot
     use ctemStateVars,  only : ctem_tile_mo, vrot, ctem_grd_mo, c_switch, &
                                resetMonthEnd, ctem_mo, tracer
-    use classicParams,  only : icc, iccp1, nmon, mmday, monthend, monthdays, iccp2, ignd, convertkgN, convertg2kg
+    use classicParams,  only : icc, iccp1, nmon, mmday, monthend, monthdays, iccp2, ignd, convertkgN, convertg2kg, convertkgC
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -3026,6 +3026,9 @@ contains
     rootdpth_mo           =>ctem_mo%rootdpth_mo,                   & !< real, dimension(:,:,:) :
     litrfallveg_mo        =>ctem_mo%litrfallveg_mo,                & !< real, dimension(:,:,:) :
     humiftrsveg_mo        =>ctem_mo%humiftrsveg_mo,                & !< real, dimension(:,:,:) :
+    tltrleaf_mo           =>ctem_mo%tltrleaf_mo,                   & !< real, dimension(:,:,:) :
+    tltrstem_mo           =>ctem_mo%tltrstem_mo,                   & !< real, dimension(:,:,:) :
+    tltrroot_mo           =>ctem_mo%tltrroot_mo,                   & !< real, dimension(:,:,:) :
     npp_mo                =>ctem_mo%npp_mo,                        & !< real, dimension(:,:,:) :
     gpp_mo                =>ctem_mo%gpp_mo,                        & !< real, dimension(:,:,:) :
     vcmax0_mo             =>ctem_mo%vcmax0_mo,                     & !< real, dimension(:,:,:) :
@@ -3144,6 +3147,10 @@ contains
     rootmasss_mo_t        =>ctem_tile_mo%rootmasss_mo_t,           & !< real, dimension(:,:) :
     litrfall_mo_t         =>ctem_tile_mo%litrfall_mo_t,            & !< real, dimension(:,:) :
     humiftrs_mo_t         =>ctem_tile_mo%humiftrs_mo_t,            & !< real, dimension(:,:) :
+    tltrleaf_mo_t         =>ctem_tile_mo%tltrleaf_mo_t,            & !< real, dimension(:,:) :
+    tltrstem_mo_t         =>ctem_tile_mo%tltrstem_mo_t,            & !< real, dimension(:,:) :
+    tltrroot_mo_t         =>ctem_tile_mo%tltrroot_mo_t,            & !< real, dimension(:,:) :
+
     npp_mo_t              =>ctem_tile_mo%npp_mo_t,                 & !< real, dimension(:,:) :
     gpp_mo_t              =>ctem_tile_mo%gpp_mo_t,                 & !< real, dimension(:,:) :
     vcmax0_mo_t           =>ctem_tile_mo%vcmax0_mo_t,              & !< real, dimension(:,:) :
@@ -3355,6 +3362,9 @@ contains
     vvaccrow_m        => vrot%vvaccrow_m,                          & !< real, dimension(:,:) :
     litrfallvegrow    => vrot%litrfallveg,                         & !< real, dimension(:,:,:) :
     humiftrsvegrow    => vrot%humiftrsveg,                         & !< real, dimension(:,:,:,:) :
+    tltrleafrow       => vrot%tltrleaf,                            & !< real, dimension(:,:,:) :
+    tltrstemrow       => vrot%tltrstem,                            & !< real, dimension(:,:,:) :
+    tltrrootrow       => vrot%tltrroot,                            & !< real, dimension(:,:,:) :
 
     tracerGLeafMassrot   => tracer%gLeafMassrot,                   & !< real, dimension(:,:,:) : Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
     tracerBLeafMassrot   => tracer%bLeafMassrot,                   & !< real, dimension(:,:,:) : Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$
@@ -3447,6 +3457,10 @@ contains
     soilnmas_mo_g       =>ctem_grd_mo%soilnmas_mo_g,               & !< real, dimension(:) :
     litrfall_mo_g       =>ctem_grd_mo%litrfall_mo_g,               & !< real, dimension(:) :
     humiftrs_mo_g       =>ctem_grd_mo%humiftrs_mo_g,               & !< real, dimension(:) :
+    tltrleaf_mo_g       =>ctem_grd_mo%tltrleaf_mo_g,               & !< real, dimension(:) :
+    tltrstem_mo_g       =>ctem_grd_mo%tltrstem_mo_g,               & !< real, dimension(:) :
+    tltrroot_mo_g       =>ctem_grd_mo%tltrroot_mo_g,               & !< real, dimension(:) :
+
     npp_mo_g            =>ctem_grd_mo%npp_mo_g,                    & !< real, dimension(:) :
     gpp_mo_g            =>ctem_grd_mo%gpp_mo_g,                    & !< real, dimension(:) :
     vcmax0_mo_g         =>ctem_grd_mo%vcmax0_mo_g,                 & !< real, dimension(:) :
@@ -3586,6 +3600,10 @@ contains
         ! NOTE: This NBP does not include LUC product pool contributions since they are
         ! not per PFT but rather per tile
         litrfallveg_mo(i,m,j) = litrfallveg_mo(i,m,j) + litrfallvegrow(i,m,j) * oneOverDPM
+        tltrleaf_mo(i,m,j) = tltrleaf_mo(i,m,j) + tltrleafrow(i,m,j) * oneOverDPM * convertkgC ! convert from umol CO2/m2/s to kgC/m2/s
+        tltrstem_mo(i,m,j) = tltrstem_mo(i,m,j) + tltrstemrow(i,m,j) * oneOverDPM * convertkgC ! convert from umol CO2/m2/s to kgC/m2/s
+        tltrroot_mo(i,m,j) = tltrroot_mo(i,m,j) + tltrrootrow(i,m,j) * oneOverDPM * convertkgC ! convert from umol CO2/m2/s to kgC/m2/s
+
         nbp_mo(i,m,j) = nbp_mo(i,m,j) + nbpvegrow(i,m,j) * oneOverDPM
         hetrores_mo(i,m,j) = hetrores_mo(i,m,j) + hetroresvegrow(i,m,j) * oneOverDPM
         autores_mo(i,m,j) = autores_mo(i,m,j) + autoresvegrow(i,m,j) * oneOverDPM
@@ -3982,6 +4000,10 @@ contains
             litrfall_mo_t(i,m) = litrfall_mo_t(i,m) + litrfallveg_mo(i,m,j) * fcancmxrow(i,m,j)
             humiftrs_mo_t(i,m) = humiftrs_mo_t(i,m) + humiftrsveg_mo(i,m,j) * fcancmxrow(i,m,j)
             vcmax0_mo_t(i,m) = vcmax0_mo_t(i,m) + vcmax0_mo(i,m,j) * fcancmxrow(i,m,j)
+            tltrleaf_mo_t(i,m) = tltrleaf_mo_t(i,m) + tltrleaf_mo(i,m,j) * fcancmxrow(i,m,j)
+            tltrstem_mo_t(i,m) = tltrstem_mo_t(i,m) + tltrstem_mo(i,m,j) * fcancmxrow(i,m,j)
+            tltrroot_mo_t(i,m) = tltrroot_mo_t(i,m) + tltrroot_mo(i,m,j) * fcancmxrow(i,m,j)
+
             if (Ncycle_on) then
                 bnf_free_mo_t(i,m) = bnf_free_mo_t(i,m) + bnf_free_mo(i,m,j) * fcancmxrow(i,m,j)
                 bnf_ant_mo_t(i,m) = bnf_ant_mo_t(i,m) + bnf_ant_mo(i,m,j) * fcancmxrow(i,m,j)
@@ -4148,6 +4170,9 @@ contains
           litrfall_mo_g(i) = litrfall_mo_g(i) + litrfall_mo_t(i,m) * FAREROT(i,m)
           humiftrs_mo_g(i) = humiftrs_mo_g(i) + humiftrs_mo_t(i,m) * FAREROT(i,m)
           vcmax0_mo_g(i) = vcmax0_mo_g(i) + vcmax0_mo_t(i,m) * FAREROT(i,m)
+          tltrleaf_mo_g(i) = tltrleaf_mo_g(i) + tltrleaf_mo_t(i,m) * FAREROT(i,m)
+          tltrstem_mo_g(i) = tltrstem_mo_g(i) + tltrstem_mo_t(i,m) * FAREROT(i,m)
+          tltrroot_mo_g(i) = tltrroot_mo_g(i) + tltrroot_mo_t(i,m) * FAREROT(i,m)
           if (Ncycle_on) then
             bnf_tot_mo_g(i) = bnf_tot_mo_g(i) + bnf_tot_mo_t(i,m) * FAREROT(i,m)
             bnf_free_mo_g(i) = bnf_free_mo_g(i) + bnf_free_mo_t(i,m) * FAREROT(i,m)
@@ -4226,6 +4251,9 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'soilres_mo_g' ,timeStamp,'rSoil',[soilres_mo_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_mo_g' ,timeStamp,'fVegLitter',[litrfall_mo_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'humiftrs_mo_g' ,timeStamp,'fLitterSoil',[humiftrs_mo_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'leaflitr_mo_g' ,timeStamp,'fLeafLitter',[tltrleaf_mo_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'stemlitr_mo_g' ,timeStamp,'fStemLitter',[tltrstem_mo_g(i)])
+        call writeOutput1D(lonLocalIndex,latLocalIndex,'rootlitr_mo_g' ,timeStamp,'fRootLitter',[tltrroot_mo_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4WetDyn_mo_g' ,timeStamp,'wetlandCH4dyn',[ch4WetDyn_mo_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'wetfdyn_mo_g' ,timeStamp,'wetlandFrac',[wetfdyn_mo_g(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ch4soills_mo_g' ,timeStamp,'soilCH4cons',[ch4soills_mo_g(i)])
@@ -4402,6 +4430,9 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'soilres_mo' ,timeStamp,'rSoil',[soilres_mo(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfallveg_mo' ,timeStamp,'fVegLitter',[litrfallveg_mo(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'humiftrsveg_mo' ,timeStamp,'fLitterSoil',[humiftrsveg_mo(i,m,1:iccp1)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'leaflitr_mo' ,timeStamp,'fLeafLitter',[tltrleaf_mo(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'stemlitr_mo' ,timeStamp,'fStemLitter',[tltrstem_mo(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'rootlitr_mo' ,timeStamp,'fRootLitter',[tltrroot_mo(i,m,:)])
 
             ! Make the bulk litter and soil C pool and respiration temporary variables:
             do k = 1,iccp1
@@ -4491,6 +4522,9 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'soilres_mo_t' ,timeStamp,'rSoil',[soilres_mo_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_mo_t' ,timeStamp,'fVegLitter',[litrfall_mo_t(i,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'humiftrs_mo_t' ,timeStamp,'fLitterSoil',[humiftrs_mo_t(i,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'leaflitr_mo_t' ,timeStamp,'fLeafLitter',[tltrleaf_mo_t(i,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'stemlitr_mo_t' ,timeStamp,'fStemLitter',[tltrstem_mo_t(i,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'rootlitr_mo_t' ,timeStamp,'fRootLitter',[tltrroot_mo_t(i,:)])
             !call writeOutput1D(lonLocalIndex,latLocalIndex,'leafmass_mo_t',timeStamp,'cLeaf',[leafmass_mo_t(i,:)])
 
             ! Make the bulk litter and soil C pool and respiration temporary variables:
