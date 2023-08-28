@@ -1225,6 +1225,30 @@
                 <units>m</units>
             </variant>
         </variable>
+        <variable id="55" includeBareGround="false" dormant="false">
+            <standardName>surface snow area fraction</standardName>
+            <longName>fractional snow cover on the land portion of the grid cell</longName>
+            <shortName>snc</shortName>
+            <defaultUnits>fraction</defaultUnits>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>fsnoacc_mo</nameInCode>
+                <units>fraction</units>
+            </variant>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>fsnoacc_d</nameInCode>
+                <units>fraction</units>
+            </variant>
+            <variant>
+                <timeFrequency>halfhourly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>fsno_hh</nameInCode>
+                <units>fraction</units>
+            </variant>
+        </variable>
     </group>
     <group type="ctem">
         <variable id="60" includeBareGround="false" dormant="false">
