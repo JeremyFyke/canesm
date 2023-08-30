@@ -1666,6 +1666,12 @@
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>re_alloc_s2l_yr</nameInCode>
+                <units>g m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>re_alloc_s2l_yr_t</nameInCode>
                 <units>g m$^{-2}$ s$^{-1}$</units>
@@ -1704,6 +1710,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>re_alloc_r2l_yr_g</nameInCode>
+                <units>g m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>re_alloc_r2l_yr</nameInCode>
                 <units>g m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -5421,7 +5433,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="238" includeBareGround="false" dormant="true">
+        <variable id="238" includeBareGround="false" dormant="false">
             <standardName>resorped N from leaves allocated to stem</standardName>
             <longName>resorped N from leaves allocated to stem</longName>
             <shortName>nresorped_s</shortName>
@@ -5430,6 +5442,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nresorped_s_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nresorped_s_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -5463,7 +5481,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="239" includeBareGround="false" dormant="true">
+        <variable id="239" includeBareGround="false" dormant="false">
             <standardName>resorped N from leaves allocated to root</standardName>
             <longName>resorped N from leaves allocated to root</longName>
             <shortName>nresorped_r</shortName>
@@ -5472,6 +5490,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nresorped_r_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nresorped_r_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -5505,7 +5529,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="240" includeBareGround="false" dormant="true">
+        <variable id="240" includeBareGround="false" dormant="false">
             <standardName>reallocated N from S to L</standardName>
             <longName>reallocated N from S to L during leaf out period</longName>
             <shortName>nre_alloc_s2l</shortName>
@@ -5514,6 +5538,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nre_alloc_s2l_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nre_alloc_s2l_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -5547,7 +5577,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="241" includeBareGround="false" dormant="true">
+        <variable id="241" includeBareGround="false" dormant="false">
             <standardName>reallocated N from R to L</standardName>
             <longName>reallocated N from R to L during leaf out period</longName>
             <shortName>nre_alloc_r2l</shortName>
@@ -5556,6 +5586,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nre_alloc_r2l_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nre_alloc_r2l_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -5724,6 +5760,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nlitr_l_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nlitr_l_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -6558,6 +6600,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nlitr_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nlitr_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>

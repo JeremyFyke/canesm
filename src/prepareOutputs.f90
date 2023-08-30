@@ -6046,13 +6046,13 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr',timeStamp,'cVeg',[vgbiomas_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_yr',timeStamp,'cLeaf',[gleafmas_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_NS_yr',timeStamp,'cLeaf_ns',[gleafmas_NS_yr(i,m,:)])
-          !call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_yr',timeStamp,'cLeaf_s',[gleafmass_yr(i,m,:)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmass_yr',timeStamp,'cLeaf_s',[gleafmass_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_yr',timeStamp,'cStem',[stemmass_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_NS_yr',timeStamp,'cStem_ns',[stemmass_NS_yr(i,m,:)])
-          !call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmasss_yr',timeStamp,'cStem_s',[stemmasss_yr(i,m,:)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmasss_yr',timeStamp,'cStem_s',[stemmasss_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_yr',timeStamp,'cRoot',[rootmass_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_NS_yr',timeStamp,'cRoot_ns',[rootmass_NS_yr(i,m,:)])
-          !call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_yr',timeStamp,'cRoot_s',[rootmasss_yr(i,m,:)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmasss_yr',timeStamp,'cRoot_s',[rootmasss_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'totcmass_yr',timeStamp,'cLand',[totcmass_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'npp_yr'     ,timeStamp,'npp',[npp_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'gpp_yr'     ,timeStamp,'gpp',[gpp_yr(i,m,:)])
@@ -6064,6 +6064,8 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'autores_yr' ,timeStamp,'ra',[autores_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'litrfall_yr',timeStamp,'fVegLitter',[litrfall_yr(i,m,:)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'veghght_yr' ,timeStamp,'vegHeight',[veghght_yr(i,m,:)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_s2l_yr',timeStamp,'realloc_s2l',[re_alloc_s2l_yr(i,m,:)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'re_alloc_r2l_yr',timeStamp,'realloc_r2l',[re_alloc_r2l_yr(i,m,:)])
 
           ! For FireMIP calc the low vs high cover.
           coverLow = 0.
@@ -6100,9 +6102,15 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_yr',timeStamp,'nh4',[nh4_mass_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'no3_mass_yr',timeStamp,'no3',[no3_mass_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_yr',timeStamp,'nLeaf',[ngleafmas_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_NS_yr',timeStamp,'nLeaf_ns',[ngleafmas_NS_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmass_yr',timeStamp,'nLeaf_s',[ngleafmass_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_yr',timeStamp,'nbLeaf',[nbleafmas_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_yr',timeStamp,'nStem',[nstemmass_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmass_NS_yr',timeStamp,'nStem_ns',[nstemmass_NS_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nstemmasss_yr',timeStamp,'nStem_s',[nstemmasss_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_yr',timeStamp,'nRoot',[nrootmass_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmass_NS_yr',timeStamp,'nRoot_ns',[nrootmass_NS_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nrootmasss_yr',timeStamp,'nRoot_s',[nrootmasss_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_yr',timeStamp,'nLitter',[nlitrmass_yr(i,m,1:iccp1)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_yr',timeStamp,'nSoil',[soilnmas_yr(i,m,1:iccp1)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_tot_yr',timeStamp,'bnf_tot',[bnf_tot_yr(i,m,:)])
@@ -6132,6 +6140,10 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_yr',timeStamp,'nleach',[nleach_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_yr',timeStamp,'nlitr', [nlitr_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nhumtrs_yr',timeStamp,'nhumtrs', [nhumtrs_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nresorped_s_yr',timeStamp,'nresorped_s',[nresorped_s_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nresorped_r_yr',timeStamp,'nresorped_r',[nresorped_r_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nre_alloc_s2l_yr',timeStamp,'nre_alloc_s2l',[nre_alloc_s2l_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'nre_alloc_r2l_yr',timeStamp,'nre_alloc_r2l',[nre_alloc_r2l_yr(i,m,:)])
           end if ! Ncycle
 
           if (dofire .or. lnduseon) then
