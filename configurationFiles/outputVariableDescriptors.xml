@@ -1666,6 +1666,12 @@
             </variant>
             <variant>
                 <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>re_alloc_s2l_yr</nameInCode>
+                <units>g m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
                 <nameInCode>re_alloc_s2l_yr_t</nameInCode>
                 <units>g m$^{-2}$ s$^{-1}$</units>
@@ -1704,6 +1710,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>re_alloc_r2l_yr_g</nameInCode>
+                <units>g m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>re_alloc_r2l_yr</nameInCode>
                 <units>g m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -2835,6 +2847,24 @@
             <shortName>fLeafLitter</shortName>
             <defaultUnits>kg m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>leaflitr_mo_g</nameInCode>
+                <units>kg m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>leaflitr_mo</nameInCode>
+                <units>kg m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>tile</outputForm>
+                <nameInCode>leaflitr_mo_t</nameInCode>
+                <units>kg m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>pft</outputForm>
                 <nameInCode>leaflitr_d</nameInCode>
@@ -2847,6 +2877,24 @@
             <shortName>fStemLitter</shortName>
             <defaultUnits>kg m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>stemlitr_mo_g</nameInCode>
+                <units>kg m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>stemlitr_mo</nameInCode>
+                <units>kg m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>tile</outputForm>
+                <nameInCode>stemlitr_mo_t</nameInCode>
+                <units>kg m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>pft</outputForm>
                 <nameInCode>stemlitr_d</nameInCode>
@@ -2858,6 +2906,24 @@
             <longName>Total Carbon Mass Flux from Root to Litter</longName>
             <shortName>fRootLitter</shortName>
             <defaultUnits>kg m$^{-2}$ s$^{-1}$</defaultUnits>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>rootlitr_mo_g</nameInCode>
+                <units>kg m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>rootlitr_mo</nameInCode>
+                <units>kg m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>tile</outputForm>
+                <nameInCode>rootlitr_mo_t</nameInCode>
+                <units>kg m$^{-2}$ s$^{-1}$</units>
+            </variant>
             <variant>
                 <timeFrequency>daily</timeFrequency>
                 <outputForm>pft</outputForm>
@@ -3117,6 +3183,78 @@
                 <outputForm>grid</outputForm>
                 <nameInCode>emit_nmhc_mo_g</nameInCode>
                 <units>kg NMHC m$^{-2}$ s$^{-1}$</units>
+            </variant>
+        </variable>
+        <variable id="120" includeBareGround="false" dormant="false">
+            <standardName>bterm</standardName>
+            <longName>biomass fire probability term</longName>
+            <shortName>bterm</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>bterm_yr_g</nameInCode>
+                <units>-</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>bterm_mo_g</nameInCode>
+                <units>-</units>
+            </variant>
+        </variable>
+        <variable id="121" includeBareGround="false" dormant="false">
+            <standardName>mterm</standardName>
+            <longName>moisture fire probability term</longName>
+            <shortName>mterm</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>mterm_yr_g</nameInCode>
+                <units>-</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>mterm_mo_g</nameInCode>
+                <units>-</units>
+            </variant>
+        </variable>
+        <variable id="122" includeBareGround="false" dormant="false">
+            <standardName>lterm</standardName>
+            <longName>lightning fire probability term</longName>
+            <shortName>lterm</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>lterm_yr_g</nameInCode>
+                <units>-</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>lterm_mo_g</nameInCode>
+                <units>-</units>
+            </variant>
+        </variable>
+        <variable id="123" includeBareGround="false" dormant="false">
+            <standardName>smfuncveg</standardName>
+            <longName>soil moisture dependence on fire spread rate</longName>
+            <shortName>smfuncveg</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>smfuncveg_yr_g</nameInCode>
+                <units>-</units>
+            </variant>
+            <variant>
+                <timeFrequency>monthly</timeFrequency>
+                <outputForm>grid</outputForm>
+                <nameInCode>smfuncveg_mo_g</nameInCode>
+                <units>-</units>
             </variant>
         </variable>
     </group>
@@ -5295,7 +5433,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="238" includeBareGround="false" dormant="true">
+        <variable id="238" includeBareGround="false" dormant="false">
             <standardName>resorped N from leaves allocated to stem</standardName>
             <longName>resorped N from leaves allocated to stem</longName>
             <shortName>nresorped_s</shortName>
@@ -5304,6 +5442,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nresorped_s_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nresorped_s_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -5337,7 +5481,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="239" includeBareGround="false" dormant="true">
+        <variable id="239" includeBareGround="false" dormant="false">
             <standardName>resorped N from leaves allocated to root</standardName>
             <longName>resorped N from leaves allocated to root</longName>
             <shortName>nresorped_r</shortName>
@@ -5346,6 +5490,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nresorped_r_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nresorped_r_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -5379,7 +5529,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="240" includeBareGround="false" dormant="true">
+        <variable id="240" includeBareGround="false" dormant="false">
             <standardName>reallocated N from S to L</standardName>
             <longName>reallocated N from S to L during leaf out period</longName>
             <shortName>nre_alloc_s2l</shortName>
@@ -5388,6 +5538,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nre_alloc_s2l_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nre_alloc_s2l_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -5421,7 +5577,7 @@
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-        <variable id="241" includeBareGround="false" dormant="true">
+        <variable id="241" includeBareGround="false" dormant="false">
             <standardName>reallocated N from R to L</standardName>
             <longName>reallocated N from R to L during leaf out period</longName>
             <shortName>nre_alloc_r2l</shortName>
@@ -5430,6 +5586,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nre_alloc_r2l_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nre_alloc_r2l_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -5598,6 +5760,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nlitr_l_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nlitr_l_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>
@@ -6432,6 +6600,12 @@
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>nlitr_yr_g</nameInCode>
+                <units>kg N m$^{-2}$ s$^{-1}$</units>
+            </variant>
+            <variant>
+                <timeFrequency>annually</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>nlitr_yr</nameInCode>
                 <units>kg N m$^{-2}$ s$^{-1}$</units>
             </variant>
             <variant>

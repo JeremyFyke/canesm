@@ -1000,6 +1000,9 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: rootdpth_mo   !<
     real, dimension(nlat,nmos,icc) :: litrfallveg_mo !<
     real, dimension(nlat,nmos,iccp2) :: humiftrsveg_mo !<
+    real, dimension(nlat,nmos,icc) :: tltrleaf_mo !<
+    real, dimension(nlat,nmos,icc) :: tltrstem_mo !<
+    real, dimension(nlat,nmos,icc) :: tltrroot_mo !<
     real, dimension(nlat,nmos,icc) :: npp_mo        !<
     real, dimension(nlat,nmos,icc) :: gpp_mo        !<
     real, dimension(nlat,nmos,icc) :: vcmax0_mo     !<
@@ -1146,6 +1149,9 @@ module ctemStateVars
 
     real, dimension(nlat) :: litrfall_mo_g !<
     real, dimension(nlat) :: humiftrs_mo_g !<
+    real, dimension(nlat) :: tltrleaf_mo_g !<
+    real, dimension(nlat) :: tltrstem_mo_g !<
+    real, dimension(nlat) :: tltrroot_mo_g !<
     real, dimension(nlat) :: npp_mo_g      !<
     real, dimension(nlat) :: gpp_mo_g      !<
     real, dimension(nlat) :: vcmax0_mo_g   !<
@@ -1277,6 +1283,10 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: rootmasss_mo_t   !<
     real, dimension(nlat,nmos) :: litrfall_mo_t !<
     real, dimension(nlat,nmos) :: humiftrs_mo_t !<
+    real, dimension(nlat,nmos) :: tltrleaf_mo_t !<
+    real, dimension(nlat,nmos) :: tltrstem_mo_t !<
+    real, dimension(nlat,nmos) :: tltrroot_mo_t !<
+
     real, dimension(nlat,nmos) :: npp_mo_t      !<
     real, dimension(nlat,nmos) :: gpp_mo_t      !<
     real, dimension(nlat,nmos) :: vcmax0_mo_t      !<
@@ -2227,6 +2237,9 @@ contains
       ctem_grd_mo%soilcres_mo_g(i,1:ignd)=0.0
       ctem_grd_mo%litrfall_mo_g(i) = 0.0
       ctem_grd_mo%humiftrs_mo_g(i) = 0.0
+      ctem_grd_mo%tltrleaf_mo_g(i) = 0.0
+      ctem_grd_mo%tltrstem_mo_g(i) = 0.0
+      ctem_grd_mo%tltrroot_mo_g(i) = 0.0
       ctem_grd_mo%emit_co2_mo_g(i) = 0.0
       ctem_grd_mo%emit_co_mo_g(i) = 0.0
       ctem_grd_mo%emit_ch4_mo_g(i) = 0.0
@@ -2332,6 +2345,9 @@ contains
         ctem_tile_mo%soilcres_mo_t(i,m,1:ignd)=0.0
         ctem_tile_mo%litrfall_mo_t(i,m) = 0.0
         ctem_tile_mo%humiftrs_mo_t(i,m) = 0.0
+        ctem_tile_mo%tltrleaf_mo_t(i,m) = 0.0
+        ctem_tile_mo%tltrstem_mo_t(i,m) = 0.0
+        ctem_tile_mo%tltrroot_mo_t(i,m) = 0.0
         ctem_tile_mo%emit_co2_mo_t(i,m) = 0.0
         ctem_tile_mo%emit_co_mo_t(i,m) = 0.0
         ctem_tile_mo%emit_ch4_mo_t(i,m) = 0.0
@@ -2436,6 +2452,9 @@ contains
           ctem_mo%soilcres_mo(i,m,j,1:ignd)=0.0
           ctem_mo%litrfallveg_mo(i,m,j) = 0.0
           ctem_mo%humiftrsveg_mo(i,m,j) = 0.0
+          ctem_mo%tltrleaf_mo(i,m,j) = 0.0
+          ctem_mo%tltrstem_mo(i,m,j) = 0.0
+          ctem_mo%tltrroot_mo(i,m,j) = 0.0
           ctem_mo%emit_co2_mo(i,m,j) = 0.0
           ctem_mo%emit_co_mo(i,m,j) = 0.0
           ctem_mo%emit_ch4_mo(i,m,j) = 0.0
@@ -3749,6 +3768,9 @@ contains
     print *, 'rootdpth_mo ', ctem_mo%rootdpth_mo
     print *, 'litrfallveg_mo ', ctem_mo%litrfallveg_mo
     print *, 'humiftrsveg_mo ', ctem_mo%humiftrsveg_mo
+    print *, 'tltrleaf_mo ', ctem_mo%tltrleaf_mo
+    print *, 'tltrstem_mo ', ctem_mo%tltrstem_mo
+    print *, 'tltrroot_mo ', ctem_mo%tltrroot_mo
     print *, 'npp_mo ', ctem_mo%npp_mo
     print *, 'gpp_mo ', ctem_mo%gpp_mo
     print *, 'vcmax0_mo ', ctem_mo%vcmax0_mo
@@ -3880,6 +3902,9 @@ contains
     print *, 'nvgbiomas_mo_g ', ctem_grd_mo%nvgbiomas_mo_g
     print *, 'litrfall_mo_g ', ctem_grd_mo%litrfall_mo_g
     print *, 'humiftrs_mo_g ', ctem_grd_mo%humiftrs_mo_g
+    print *, 'tltrleaf_mo_g ', ctem_grd_mo%tltrleaf_mo_g
+    print *, 'tltrstem_mo_g ', ctem_grd_mo%tltrstem_mo_g
+    print *, 'tltrroot_mo_g ', ctem_grd_mo%tltrroot_mo_g
     print *, 'npp_mo_g ', ctem_grd_mo%npp_mo_g
     print *, 'gpp_mo_g ', ctem_grd_mo%gpp_mo_g
     print *, 'vcmax0_mo_g ', ctem_grd_mo%vcmax0_mo_g
@@ -3993,6 +4018,9 @@ contains
     print *, 'rootmasss_mo_t ', ctem_tile_mo%rootmasss_mo_t
     print *, 'litrfall_mo_t ', ctem_tile_mo%litrfall_mo_t
     print *, 'humiftrs_mo_t ', ctem_tile_mo%humiftrs_mo_t
+    print *, 'tltrleaf_mo_t ', ctem_tile_mo%tltrleaf_mo_t
+    print *, 'tltrstem_mo_t ', ctem_tile_mo%tltrstem_mo_t
+    print *, 'tltrroot_mo_t ', ctem_tile_mo%tltrroot_mo_t
     print *, 'npp_mo_t ', ctem_tile_mo%npp_mo_t
     print *, 'gpp_mo_t ', ctem_tile_mo%gpp_mo_t
     print *, 'vcmax0_mo_t ', ctem_tile_mo%vcmax0_mo_t
