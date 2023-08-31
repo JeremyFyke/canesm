@@ -475,30 +475,30 @@ kn(13:15) = 0.50, 0.50, 0.00,
 
     !> minimum coldest month temperature for PFT to exist
     tcoldmin(1:3)     =  -999.9, -999.9,   0.0,
-    tcoldmin(4:6)     =  0.0,    -40.0,    10.0,
+    tcoldmin(4:6)     =  1.0,    -33.0,    15.0,
     tcoldmin(7:9)     =  -999.9, -999.9,   0.0,
     tcoldmin(10:12)   =  -999.9, -999.9,-999.9,
     tcoldmin(13:15)   =  -999.9, -999.9,   0.0,
 
     !> maximum coldest month temperature for PFT to exist
-    tcoldmax(1:3)     =  -3.0,   -28.0,   0.0,
-    tcoldmax(4:6)     =  999.9,  10.0,  900.0,
+    tcoldmax(1:3)     =  -2.0,   -27.0,   0.0,
+    tcoldmax(4:6)     =  999.9,  17.0,  900.0,
     tcoldmax(7:9)     =  999.9,  999.9,   0.0,
     tcoldmax(10:12)   =  999.9,  999.9, 999.9,
-    tcoldmax(13:15)   =  -3.0,   -28.0,   0.0,
+    tcoldmax(13:15)   =  -2.0,   -27.0,   0.0,
 
     !> maximum warmest month temperature for PFT to exist
-    twarmmax(1:3)     =  99.9,  18.0,  0.0,
-    twarmmax(4:6)     =  99.9,  99.9, 99.9,
+    twarmmax(1:3)     =  28.0,  19.0,  0.0,
+    twarmmax(4:6)     =  99.9,  30.0, 99.9,
     twarmmax(7:9)     =  99.9,  99.9,  0.0,
     twarmmax(10:12)   =  99.9,  99.9, 99.9,
-    twarmmax(13:15)   =  99.9,  18.0,  0.0,
+    twarmmax(13:15)   =  28.0,  19.0,  0.0,
 
     !> minimum warmest month temperature for PFT to exist
     twarmmin(1:3)     =  99.9,  99.0,  0.0,
     twarmmin(4:6)     =  99.9,  99.9,  99.9,
     twarmmin(7:9)     =  99.9,  99.9,  0.0,
-    twarmmin(10:12)   =  99.9,  21.0,  0.0,
+    twarmmin(10:12)   =  99.9,  20.0,  0.0,
     twarmmin(13:15)   =  99.9,  99.0,  0.0,
     
     !> minimum gdd above 5 c required for PFT to exist
@@ -510,9 +510,9 @@ kn(13:15) = 0.50, 0.50, 0.00,
 
     !> aridity index minimum for PFT to exist
     aridmin(1:3)     = 9.9,  9.9,  0.0,
-    aridmin(4:6)     = 9.9,  9.9,  0.9,
+    aridmin(4:6)     = 9.9,  9.9,  0.5,
     aridmin(7:9)     = 9.9,  9.9,  0.0,
-    aridmin(10:12)   = 9.9,  0.7,  9.9,
+    aridmin(10:12)   = 9.9,  9.9,  9.9,
     aridmin(13:15)   = 9.9,  9.9,   0.0,
 
     !> aridity index maximum for PFT to exist
@@ -524,32 +524,49 @@ kn(13:15) = 0.50, 0.50, 0.00,
 
     !> minimum length of dry season for PFT to exist
     dryseasonmin(1:3)   = 99.9,  99.9,    0.0,
-    dryseasonmin(4:6)   = 99.9,  99.9,    5.5,
+    dryseasonmin(4:6)   = 99.9,  99.9,    5.0,
     dryseasonmin(7:9)   = 99.9,  99.9,    0.0,
     dryseasonmin(10:12) = 99.9,  99.9,    0.0,
     dryseasonmin(13:15) = 99.9,  99.9,    0.0,
 
     !> maximum length of dry season for PFT to exist
     dryseasonmax(1:3)   = 99.9,  99.9,    0.0,
-    dryseasonmax(4:6)   = 7.0,   99.9,    99.9,
+    dryseasonmax(4:6)   = 8.0,   99.9,    99.9,
     dryseasonmax(7:9)   = 99.9,  99.9,    0.0,
     dryseasonmax(10:12) = 99.9,  99.9,    0.0,
     dryseasonmax(13:15) = 99.9,  99.9,    0.0,
 
     !> minimum annual water surplus for PFT to exist
-    annsrplsmin(1:3)   = 200.0, 200.0,   0.0,
-    annsrplsmin(4:6)   = 200.0, 200.0,   200.0,
+    annsrplsmin(1:3)   = 150.0, 150.0,   0.0,
+    annsrplsmin(4:6)   = 150.0, 150.0,   150.0,
     annsrplsmin(7:9)   = -99.9, -99.9,   0.0,
     annsrplsmin(10:12) = -99.9, -99.9,    0.0,
-    annsrplsmin(13:15) = 200.0, 200.0,   0.0,
+    annsrplsmin(13:15) = 150.0, 150.0,   0.0,
 
     !> multiplying factor for converting biomass density to sapling density
     ! smaller numbers give faster colonization rates.
-    bio2sap(1:3)     = 0.30, 0.12, 0.00,
-    bio2sap(4:6)     = 0.15, 0.14, 0.25,
+    bio2sap(1:3)     = 0.30, 0.10, 0.00,
+    bio2sap(4:6)     = 0.10, 0.14, 0.30,
     bio2sap(7:9)     = 0.00, 0.00, 0.00,
     bio2sap(10:12)   = 0.10, 0.10, 0.00,
-    bio2sap(13:15)   = 0.30, 0.12, 0.00,
+    bio2sap(13:15)   = 0.30, 0.10, 0.00,
+
+    !> Minimum lai below which a pft doesn't expand
+    laimin(1:3)     = 1.0,   0.25,  0.0,
+    laimin(4:6)    = 1.5,   1.5,  1.5,
+    laimin(7:9)   = 1.0,   1.0,  0.0,
+    laimin(10:12)   = 0.5, 0.5, 0.0,
+    laimin(13:15)   = 1.0,   0.25,  0.0,
+
+    !> Maximum lai above which a pft always expands and lambdamax fraction of npp is used for expansion
+    laimax(1:3)     = 4.0, 2.0, 0.0,
+    laimax(4:6)    = 6.0, 6.0, 6.0,
+    laimax(7:9)   = 8.0, 8.0, 0.0,
+    laimax(10:12)   = 3.0, 3.0, 0.0,
+    laimax(13:15)   =  4.0, 2.0, 0.0,
+
+    !< Max. fraction of npp that is allocated for reproduction/colonization
+    lambdamax      = 0.10,
 
     !< mortality rate (1/year) for pfts that no longer exist within their pre-defined bioclimatic range
     bioclimrt = 0.25,
@@ -573,23 +590,6 @@ kn(13:15) = 0.50, 0.50, 0.00,
     !> Humification factor - used for transferring carbon from litter into soil c pool. This is the
     !! value used for bare ground or LUC pools.
     humicfac_bg = 0.45,
-
-    !> Minimum lai below which a pft doesn't expand
-    laimin(1:3)     = 1.0,   0.25,  0.0,
-    laimin(4:6)    = 1.5,   1.5,  1.5,
-    laimin(7:9)   = 1.0,   1.0,  0.0,
-    laimin(10:12)   = 0.5, 0.5, 0.0,
-    laimin(13:15)   = 1.0,   0.25,  0.0,
-
-    !> Maximum lai above which a pft always expands and lambdamax fraction of npp is used for expansion
-    laimax(1:3)     = 4.0, 2.0, 0.0,
-    laimax(4:6)    = 6.0, 6.0, 6.0,
-    laimax(7:9)   = 8.0, 8.0, 0.0,
-    laimax(10:12)   = 3.0, 3.0, 0.0,
-    laimax(13:15)   =  4.0, 2.0, 0.0,
-
-    !< Max. fraction of npp that is allocated for reproduction/colonization
-    lambdamax      = 0.10,
 
     !< Fraction of NPP that is used to create reproductive tissues
     repro_fraction = 0.10,
