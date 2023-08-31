@@ -299,13 +299,13 @@ DELT = 1800.0,
 
 ! Dry surface layer (DSL) parameters: (G. Meyer, Dec 2021)
   ! Fraction of the porosity that determines at which moisture value the DSL initiates (unitless)
-  ! DSLinit = 0.8   
+  DSLinit = 0.8   
    ! Maximum DSL thickness (m) following Swenson and Lawrence (2014)
-  ! DELTAZ = 0.015 
+  DELTAZ = 0.015 
   ! If you do not want to use the DSL parameterization and replicate results using the original CEVAP
   ! formulation, set DSLinit and DELTAZ = 0.0
-  DSLinit = 0.0
-  DELTAZ = 0.0
+  ! DSLinit = 0.0
+  ! DELTAZ = 0.0
   !air dry matric potential (m)
   PSIAIR = 1E4    
 
@@ -744,7 +744,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
     lwrlthrs      = 0.25,
 
     !< higher cloud-to-ground lightning threshold for fire likelihood flashes/km^2.year ! FireMIP value: 1.0
-    hgrlthrs      = 10.0,
+    hgrlthrs      = 12.0,
 
     !>parameter m (mean) and b of logistic distribution used for \n
     !>**Parmlght was increased to 0.8 to make it so areas with higher amounts of
