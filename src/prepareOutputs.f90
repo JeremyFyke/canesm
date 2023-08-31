@@ -1941,7 +1941,6 @@ contains
     real, dimension(nltest,icc) :: afrleaf_g  !<
     real, dimension(nltest,icc) :: afrstem_g  !<
     real, dimension(nltest,icc) :: afrroot_g  !<
-    real, dimension(nltest,icc) :: lfstatus_g !<
     real, dimension(nltest,icc) :: rmlvegrow_g !<
     real, dimension(nltest,icc) :: anvegrow_g !<
     real, dimension(nltest,ignd) :: rmatctem_g !<
@@ -2364,7 +2363,7 @@ contains
     gleafmas_ns_t(:,:) = 0.0 ; gleafmas_s_t(:,:) = 0.0 ; emit_co2_t(:,:) = 0.0
     smfuncveg_t(:,:) = 0.0
     stemmass_ns_t(:,:) = 0.0 ; stemmass_s_t(:,:) = 0.0 ; emit_ch4_g(:) = 0.0
-    rootmass_ns_t(:,:) = 0.0 ; rootmass_s_t(:,:) = 0.0 ; anvegrow_g = 0.0 ; laimaxg_t = 0.0 ; lfstatus_g = 0.0 ; 
+    rootmass_ns_t(:,:) = 0.0 ; rootmass_s_t(:,:) = 0.0 ; anvegrow_g = 0.0 ; laimaxg_t = 0.0 ;
 
     !> Aggregate to the tile avg vars:
     do i = 1,nltest
@@ -2803,6 +2802,7 @@ contains
                 print*,'Per PFT and per tile outputs together not implemented yet'
             else
                 m = 1
+                call writeOutput1D(lonLocalIndex,latLocalIndex,'lfstatus_d',timeStamp,'lfstatus',[real(lfstatusrow(i,m,:))])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'gleafmas_d',timeStamp,'cLeaf',[gleafmasrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'stemmass_d',timeStamp,'cStem',[stemmassrow(i,m,:)])
                 call writeOutput1D(lonLocalIndex,latLocalIndex,'rootmass_d',timeStamp,'cRoot',[rootmassrow(i,m,:)])
@@ -2833,6 +2833,12 @@ contains
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_d',timeStamp,'nh4',[nh4_massrow(i,m,:)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitrmass_d',timeStamp,'nLitter',[nlitrmassrow(i,m,1:iccp1)])
                   call writeOutput1D(lonLocalIndex,latLocalIndex,'soilnmas_d',timeStamp,'nSoil',[soilnmasrow(i,m,1:iccp1)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nlitr_l_d' ,timeStamp,'nlitr_l', [nlitrveg_lrow(i,m,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nresorped_s_d' ,timeStamp,'nresorped_s', [nresorpedveg_srow(i,m,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'nresorped_r_d' ,timeStamp,'nresorped_r', [nresorpedveg_rrow(i,m,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_nat_d',timeStamp,'bnf_nat',[bnfnatrow(i,m,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_ant_d',timeStamp,'bnf_ant',[bnfantrow(i,m,:)])
+                  call writeOutput1D(lonLocalIndex,latLocalIndex,'bnf_free_d',timeStamp,'bnf_free',[bnffreerow(i,m,:)])
                 end if ! Ncycle_on
             end if
 
@@ -3011,6 +3017,8 @@ contains
     FAREROT => class_rot%FAREROT,                                  & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area
 
     pftexistrow           => vrot%pftexist,                        & !< logical, dimension(:,:,:) :
+    ccrow           => vrot%cc,                        & !< real, dimension(:,:,:) :
+    mmrow           => vrot%mm,                        & !< real, dimension(:,:,:) :
     fcancmxrow            => vrot%fcancmx,                         & !< real, dimension(:,:,:) :
     laimaxg_mo            =>ctem_mo%laimaxg_mo,                    & !< real, dimension(:,:,:) :
     stemmass_mo           =>ctem_mo%stemmass_mo,                   & !< real, dimension(:,:,:) :
@@ -3028,6 +3036,8 @@ contains
     tltrleaf_mo           =>ctem_mo%tltrleaf_mo,                   & !< real, dimension(:,:,:) :
     tltrstem_mo           =>ctem_mo%tltrstem_mo,                   & !< real, dimension(:,:,:) :
     tltrroot_mo           =>ctem_mo%tltrroot_mo,                   & !< real, dimension(:,:,:) :
+    cc_mo                 =>ctem_mo%cc_mo,                        & !< real, dimension(:,:,:) :
+    mm_mo                 =>ctem_mo%mm_mo,                        & !< real, dimension(:,:,:) :
     npp_mo                =>ctem_mo%npp_mo,                        & !< real, dimension(:,:,:) :
     gpp_mo                =>ctem_mo%gpp_mo,                        & !< real, dimension(:,:,:) :
     vcmax0_mo             =>ctem_mo%vcmax0_mo,                     & !< real, dimension(:,:,:) :
@@ -3587,6 +3597,8 @@ contains
           laimaxg_mo(i,m,j) = ailcgrow(i,m,j)
         end if
 
+        cc_mo(i,m,j) = cc_mo(i,m,j) + ccrow(i,m,j) * oneOverDPM
+        mm_mo(i,m,j) = mm_mo(i,m,j) + mmrow(i,m,j) * oneOverDPM
         npp_mo(i,m,j) = npp_mo(i,m,j) + nppvegrow(i,m,j) * oneOverDPM
         gpp_mo(i,m,j) = gpp_mo(i,m,j) + gppvegrow(i,m,j) * oneOverDPM
         leafns2s_mo(i,m,j) = leafns2s_mo(i,m,j) + leafns2srow(i,m,j) * oneOverDPM
@@ -4400,11 +4412,16 @@ contains
         end if
 
         if (PFTCompetition) then
+          m = 1
           pftExist = 0.0
           do j = 1,icc
             if (pftexistrow(i,1,j)) pftExist(j) = 1.0
           end do
           call writeOutput1D(lonLocalIndex,latLocalIndex,'pftexistrow_mo_g' ,timeStamp,'landCoverExist',[pftExist]) ! flag only set up for one tile !
+          if (doperpftoutput) then
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'cc_mo' ,timeStamp,'cc',[cc_mo(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'mm_mo' ,timeStamp,'mm',[mm_mo(i,m,:)])
+          end if
         end if
 
         if (doperpftoutput) then
@@ -4446,6 +4463,7 @@ contains
             call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_mo',timeStamp,'rhSoil',[bulkSoilResp_mo])
 
             call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_mo',timeStamp,'vcmax0',[vcmax0_mo(i,m,:)])
+
             if (Ncycle_on) then
               call writeOutput1D(lonLocalIndex,latLocalIndex,'ngleafmas_mo',timeStamp,'nLeaf',[ngleafmas_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nbleafmas_mo',timeStamp,'nbLeaf',[nbleafmas_mo(i,m,:)])
@@ -4474,6 +4492,8 @@ contains
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nvol_mo',timeStamp,'nvol',[nvol_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'nleach_mo',timeStamp,'nleach',[nleach_mo(i,m,:)])
               call writeOutput1D(lonLocalIndex,latLocalIndex,'appl_fert_mo',timeStamp,'nfer_nh4',[appl_fert_mo(i,m,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nresorped_s_mo',timeStamp,'nresorped_s',[nresorped_s_mo(i,m,:)])
+              call writeOutput1D(lonLocalIndex,latLocalIndex,'nresorped_r_mo',timeStamp,'nresorped_r',[nresorped_r_mo(i,m,:)])
             end if ! Ncycle_on
 
             if (dofire .or. lnduseon) then
@@ -4736,6 +4756,8 @@ contains
     rootmass_yr         =>ctem_yr%rootmass_yr,                     & !< real, dimension(:,:,:) :
     rootmass_NS_yr       =>ctem_yr%rootmass_NS_yr,                 & !< real, dimension(:,:,:) :
     rootmasss_yr        =>ctem_yr%rootmasss_yr,                    & !< real, dimension(:,:,:) :
+    cc_yr               =>ctem_yr%cc_yr,                           & !< real, dimension(:,:) :
+    mm_yr               =>ctem_yr%mm_yr,                           & !< real, dimension(:,:) :
     npp_yr              =>ctem_yr%npp_yr,                          & !< real, dimension(:,:,:) :
     gpp_yr              =>ctem_yr%gpp_yr,                          & !< real, dimension(:,:,:) :
     vcmax0_yr           =>ctem_yr%vcmax0_yr,                       & !< real, dimension(:,:,:) :
@@ -4969,6 +4991,8 @@ contains
     fNnetland_yr_t      =>ctem_tile_yr%fNnetland_yr_t,             & !< real, dimension(:,:) :
 
     pftexistrow       => vrot%pftexist,                            & !< logical, dimension(:,:,:) :
+    ccrow       => vrot%cc,                            & !< real, dimension(:,:,:) :
+    mmrow       => vrot%mm,                            & !< real, dimension(:,:,:) :
     twarmmrow         => vrot%twarmm,                              & !< real, dimension(:,:) :
     tcoldmrow         => vrot%tcoldm,                              & !< real, dimension(:,:) :
     gdd5row         => vrot%gdd5,                              & !< real, dimension(:,:) :
@@ -5261,6 +5285,8 @@ contains
         if (ailcgrow(i,m,j) > laimaxg_yr(i,m,j)) then
           laimaxg_yr(i,m,j) = ailcgrow(i,m,j)
         end if
+        cc_yr(i,m,j) = cc_yr(i,m,j) + ccrow(i,m,j) * oneOverDPY
+        mm_yr(i,m,j) = mm_yr(i,m,j) + mmrow(i,m,j) * oneOverDPY
         npp_yr(i,m,j) = npp_yr(i,m,j) + nppvegrow(i,m,j) * oneOverDPY
         gpp_yr(i,m,j) = gpp_yr(i,m,j) + gppvegrow(i,m,j) * oneOverDPY
         vcmax0_yr(i,m,j) = vcmax0_yr(i,m,j) + vcmax0row(i,m,j) * oneOverDPY
@@ -5985,6 +6011,10 @@ contains
           end do
           call writeOutput1D(lonLocalIndex,latLocalIndex,'pftexistrow_yr_g' ,timeStamp,'landCoverExist',[pftExist])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'fcancmxrow_yr_g' ,timeStamp,'landCoverFrac',[fcancmxNoSeed(1:icc),1 - sumfare])
+          if (doperpftoutput) then
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'cc_yr' ,timeStamp,'cc',[cc_yr(i,m,:)])
+            call writeOutput1D(lonLocalIndex,latLocalIndex,'mm_yr' ,timeStamp,'mm',[mm_yr(i,m,:)])
+          end if  
         end do
         call writeOutput1D(lonLocalIndex,latLocalIndex,'twarmm_yr_g' ,timeStamp,'twarmm', [twarmmrow(i)])
         call writeOutput1D(lonLocalIndex,latLocalIndex,'tcoldm_yr_g' ,timeStamp,'tcoldm', [tcoldmrow(i)])
@@ -6097,6 +6127,7 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'soilcres_yr',timeStamp,'rhSoil',[bulkSoilResp_yr])
         
           call writeOutput1D(lonLocalIndex,latLocalIndex,'vcmax0_yr'  ,timeStamp,'vcmax0',[vcmax0_yr(i,m,:)])
+
           if (Ncycle_on) then
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nvgbiomas_yr',timeStamp,'nVeg',[nvgbiomas_yr(i,m,:)])
             call writeOutput1D(lonLocalIndex,latLocalIndex,'nh4_mass_yr',timeStamp,'nh4',[nh4_mass_yr(i,m,:)])
