@@ -6,11 +6,11 @@
             "mip_era": "CMIP6",
             "model_config" : "ESM",    
             "inherits_from": "",
-            "start_year": "1000",
-            "end_year":"1010",
-            "parent_runid" : "p2-pictrl-imsi",
-            "parent_branch_time" : "5549_m12",
-            "supported_models": ["canesm50_p2", "canesm50_p1"],            
+            "start_year": "6000",
+            "end_year":"6010",
+            "parent_runid" : "v510-pict",
+            "parent_branch_time" : "5999_m12",
+            "supported_models": ["canesm51_p1"],            
             "components": {}
         }
     }
