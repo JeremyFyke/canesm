@@ -9,13 +9,13 @@
                 "FFLAGS":{
                     "DEFAULT" : ["-traceback", "-fpp", "-D_IMPI_=4", "-Qoption,link,--noinhibit-exec", "-list", 
                                  "-convert big_endian", "-threads", "-DIntelFTN"],
-                    "64BIT_REAL" : ["-r8"],
-                    "64BIT_INT" : ["-i8"],
-                    "64BIT" : ["-r8 -i8"],
+                    "64BIT_REAL" : ["-r8 -mcmodel=medium -shared-intel"],
+                    "64BIT_INT" : ["-i8 -mcmodel=medium -shared-intel"],
+                    "64BIT" : ["-r8 -i8 -mcmodel=medium -shared-intel"],
                     "OPENMP" : ["-qopenmp"],
                     "OPT"  : ["-O2 -mp1 -align array64byte"],
                     "REPRO" : ["-O2 -fp-model precise"],
-                    "DEBUG" : ["-O0 -g -traceback"],
+                    "DEBUG" : ["-O0 -g"],
                     "FLOAT_CONTROL" : ["-mp1 -fp-model strict"],
                     "MOD" : ["-module"],
                     "CPP" : ["-fpp"],
@@ -79,15 +79,15 @@
                             "APPEND": {
                                 "DEFAULT" : ["-qmkl"],
                                 "OPT"  : [""],
-                                "NETCDF" : ["-I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2021.3.0-serial-static_rhel-8-amd64-64/include"],
-                                "INCLUDE_ESMF" : ["-I/home/ncs001/ords/canesm_testing/esmf_lib/mod -I/home/ncs001/ords/canesm_testing/esmf_lib/include"]
+                                "NETCDF" : ["-I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-serial-static_rhel-8-amd64-64/include"],
+                                "INCLUDE_ESMF" : ["-I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/include"]
                             }
                         },
                         "LDFLAGS" :{  
                             "DEFAULT" : ["-qmkl"], 
                             "APPEND":{     
                                 "ESMF" : ["-L/home/ncs001/ords/canesm_testing/esmf_lib/lib -lesmf"],
-                                "NETCDF" : ["-L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2021.3.0-serial-static_rhel-8-amd64-64/lib -lnetcdff  -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm"]
+                                "NETCDF" : ["-L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-serial-static_rhel-8-amd64-64/lib -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm"]
                             }
                         }
                     },
