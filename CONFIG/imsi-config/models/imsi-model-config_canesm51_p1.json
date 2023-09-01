@@ -13,7 +13,7 @@
             "components": {
                 "CanAM": {
                     "exec" : "canam.exe",
-                    "config" : "CanAM50_T63L48",
+                    "config" : "CanAM51_T63L48",
                     "config_dir" : "atm/CanAM50_T63L48",
                     "resources" : {
                         "mpiprocs" : 32,
