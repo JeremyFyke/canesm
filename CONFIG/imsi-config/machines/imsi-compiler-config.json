@@ -84,9 +84,9 @@
                             }
                         },
                         "LDFLAGS" :{  
-                            "DEFAULT" : ["-qmkl"], 
+                            "DEFAULT" : ["-mkl"], 
                             "APPEND":{     
-                                "ESMF" : ["-L/home/ncs001/ords/canesm_testing/esmf_lib/lib -lesmf"],
+                                "ESMF" : ["-L/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib -lesmf"],
                                 "NETCDF" : ["-L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-serial-static_rhel-8-amd64-64/lib -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm"]
                             }
                         }

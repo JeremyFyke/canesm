@@ -88,14 +88,14 @@
                     "I_MPI_PIN_DOMAIN" : "auto:scatter" ,
                     "F_UFMTENDIAN" : "big",
                     "OMP_STACKSIZE" : "1G",
-                    "LD_LIBRARY_PATH" :"${LD_LIBRARY_PATH}:/home/ncs001/ords/canesm_testing_robert/esmf_lib/lib/"
+                    "LD_LIBRARY_PATH" :"${LD_LIBRARY_PATH}:/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib/"
                 }
             },
             "environment_commands" :{
                 "all": {
                     "ulimit" : "-all -s unlimited || :",
-                    ". ssmuse-sh -x /fs/ssm/main/opt/intelcomp/inteloneapi-2021.4.0" : "",
-                    ". ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2021.3.0/01" : "" 
+                    ". ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl" : "",
+                    ". ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01" : "" 
                 }
             },
             "canam_rtd_staging_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam",
