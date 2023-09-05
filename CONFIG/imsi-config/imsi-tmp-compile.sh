@@ -159,7 +159,7 @@ fi
 #==================================
 # Setup the compilation environment
 #==================================
-compilation_env_file=${PWD}/config/computational_environment
+compilation_env_file=${WRK_DIR}/config/computational_environment
 source $compilation_env_file
 
 #===========================
@@ -244,7 +244,7 @@ if (( compile_atmos == 1 )) ; then
 
     # compile and place into background
     (   cd $AGCM_build_dir;                                                     \
-        make agcm32bit=on                                                       \                                \
+        make agcm32bit=on                                                       \                                
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template                      \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
     ) &
