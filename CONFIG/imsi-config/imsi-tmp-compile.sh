@@ -244,8 +244,7 @@ if (( compile_atmos == 1 )) ; then
 
     # compile and place into background
     (   cd $AGCM_build_dir;                                                     \
-        make agcm32bit=on                                                       \                                
-             MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template                      \
+        make AGCM_32BIT=1 MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template         \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
     ) &
 fi
