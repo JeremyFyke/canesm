@@ -13,6 +13,3 @@
 [submodule "CCCma_tools"]
 	path = CCCma_tools
 	url = ../CCCma_tools.git
-[submodule "CLASSIC"]
-	path = CLASSIC
-	url = ../CLASSIC.git
