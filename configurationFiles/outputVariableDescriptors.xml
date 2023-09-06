@@ -3083,11 +3083,7 @@
                 <units>kg CH$_4$ m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
-<<<<<<< HEAD
         <variable id="113" includeBareGround="false" dormant="false">
-=======
-        <variable id="115" includeBareGround="false" dormant="true">
->>>>>>> develop
             <standardName>CO Flux into Atmosphere due to Fire</standardName>
             <longName>CO emissions (expressed as a CO mass flux per unit area) from natural fires and human ignition fires as calculated by the fire module of the dynamic vegetation model (includes LUC fires)</longName>
             <shortName>fFireCO</shortName>
