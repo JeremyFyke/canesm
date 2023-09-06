@@ -65,8 +65,8 @@
                 },
                 "CanCPL": {
                     "exec" : "cancpl.exe",
-                    "config" : "CanCPL50_T63_ORCA1",
-                    "config_dir" : "cpl/CanCPL50_T63_ORCA1",
+                    "config" : "CanCPL51_T63_ORCA1",
+                    "config_dir" : "cpl/CanCPL51_T63_ORCA1",
                     "resources" : {
                         "mpiprocs" : 1,
                         "ompthreads" : 1

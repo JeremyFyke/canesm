@@ -41,7 +41,7 @@ rm -rf OLDRS OLDTS
 # Unpack restart files from restart bundled directories:
 cp -Lr AGCMRS_IN/agcmrs_OLDRS OLDRS
 cp -Lr AGCMRS_IN/agcmrs_OLDTS OLDTS
-cp -Lr CPLRS_IN/cpl_restart.nc cpl_restart.nc
+cp -Lr CPLRS_IN/cplrs_cpl_restart.nc cpl_restart.nc
 cp -Lr NEMORS_IN/*restart*.nc .
 
 # Update nemo namelists to recognize the restart input prefix?
