@@ -101,7 +101,7 @@
             "canam_rtd_staging_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam",
             "cannemo_rtd_staging_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/cannemo",
             "input_file_database" : "/space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db",
-            "scratch_dir" : "/space/hall6/sitestore/eccc/crd/ccrn_tmp/${USER}",
+            "scratch_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/${USER}",
             "storage_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/users/${USER}",
             "batch_commands" : {
                 "scheduler" : "pbs",

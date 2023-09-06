@@ -23,11 +23,13 @@ Usage='
              restart and use it for the run. Must be used multiple times if multiple namelists are
              desired.
 '
+if [ -z "$agcm_restart_identifier" ]; then 
+    agcm_restart_identifier=agcmrs
+fi
+
 config_file="config/shell_parameters" # unless user specifies this file assume it is present in calling directory
 call_dir=$(pwd)
 access_log_file="${call_dir}/.save_restarts_$$_access.log"
-
-config=${model_config} 
 
 #~~~~~~~~~~~~~~~
 # Parse Options
@@ -60,6 +62,12 @@ for arg in "$@"; do
 done
 [[ -z $config_file ]] && { echo "save_restart_files needs to know the config file"; exit 1;}
 source ${config_file}
+
+config=${model_config} 
+echo
+echo config: $config
+echo 
+
 # get useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
