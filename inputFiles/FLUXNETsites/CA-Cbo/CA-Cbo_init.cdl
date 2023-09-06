@@ -263,10 +263,6 @@ variables:
 		nbleafmas:_FillValue = -999. ;
 		nbleafmas:units = "g N/m2" ;
 		nbleafmas:long_name = "Brown leaf nitrogen mass" ;
-	double ngleafmas(tile, icc, lat, lon) ;
-		ngleafmas:_FillValue = -999. ;
-		ngleafmas:units = "g N/m2" ;
-		ngleafmas:long_name = "Green leaf nitrogen mass" ;
 	double ngleafmas_ns(tile, icc, lat, lon) ;
 		ngleafmas_ns:_FillValue = -999. ;
 		ngleafmas_ns:units = "g N/m2" ;
@@ -287,18 +283,6 @@ variables:
 		soilnmas:_FillValue = -999. ;
 		soilnmas:long_name = "Soil N mass" ;
 		soilnmas:units = "g N/m2" ;
-	double gleafmas(tile, icc, lat, lon) ;
-		gleafmas:_FillValue = -999. ;
-		gleafmas:units = "kgC/m2" ;
-		gleafmas:long_name = "Green leaf mass" ;
-	double stemmass(tile, icc, lat, lon) ;
-		stemmass:_FillValue = -999. ;
-		stemmass:units = "kgC/m2" ;
-		stemmass:long_name = "Stem mass" ;
-	double rootmass(tile, icc, lat, lon) ;
-		rootmass:_FillValue = -999. ;
-		rootmass:units = "kgC/m2" ;
-		rootmass:long_name = "Root mass" ;
 	int iccp1(iccp1) ;
 		iccp1:standard_name = "biogeochemical (CTEM) PFTs plus bareground" ;
 	float anndefct(lat, lon) ;
@@ -712,9 +696,6 @@ lygleafmasmax =  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Brown leaf nitrogen mass
 nbleafmas =  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-		
-// Green leaf nitrogen mass
-ngleafmas = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Non-structural green leaf nitrogen mass
 ngleafmas_ns = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
@@ -730,12 +711,6 @@ nlitrmass = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 		
 // Soil N mass
 soilnmas= 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-gleafmas = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-stemmass = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-rootmass = 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // biogeochemical (CTEM) PFTs plus bareground (iccp1)
 iccp1 = 
@@ -839,7 +814,7 @@ rothrlos =
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // soil pH
-soilpH = 0.0 ;
+soilpH = 6.0823 ;
 
 // Number of months in a year with surplus water i.e. precipitation more than potential evaporation (PFTCompetition variable)
 srplsmon = -99.0 ;

@@ -634,7 +634,7 @@ no3_mass =
 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // soil pH
-soilpH = 5.733333110809326 ;
+soilpH = 5.58 ;
 
 // non-structural root nitrogen mass (icc)
 nrootmass_ns = 
