@@ -1,5 +1,6 @@
 # MKMF template 
 #==============
+FFLAGS += $(FFLAGS_DEFAULT)
 
 # Get the defined compiler options from imsi
 include compilation_template

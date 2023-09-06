@@ -77,8 +77,8 @@
                         "LD" : "mpif90",
                         "FFLAGS":{
                             "APPEND": {
-                                "DEFAULT" : ["-qmkl"],
-                                "OPT"  : [""],
+                                "DEFAULT" : ["-qmkl", "-static-intel", "-assume buffered_stdout,protect_parens"],
+                                "OPT"  : ["-O2 -mp1 -xCORE-AVX512 -align array64byte"],
                                 "NETCDF" : ["-I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-serial-static_rhel-8-amd64-64/include"],
                                 "INCLUDE_ESMF" : ["-I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/include"]
                             }
