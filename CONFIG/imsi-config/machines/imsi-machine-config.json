@@ -88,7 +88,17 @@
                     "I_MPI_PIN_DOMAIN" : "auto:scatter" ,
                     "F_UFMTENDIAN" : "big",
                     "OMP_STACKSIZE" : "1G",
-                    "LD_LIBRARY_PATH" :"${LD_LIBRARY_PATH}:/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib/"
+                    "LD_LIBRARY_PATH" :"${LD_LIBRARY_PATH}:/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib/",
+                    "FORT_BUFFERED" : "TRUE",
+                    "BUFFERED" : "yes",
+                    "KMP_AFFINITY" : "compact",
+                    "PMI_MMAP_SYNC_WAIT_TIME" : "180",
+                    "PMI_CONNECT_RETRIES" : "100",
+                    "MPICH_VERSION_DISPLAY" : "1",
+                    "MPICH_ENV_DISPLAY" : "1",
+                    "MPICH_CPUMASK_DISPLAY" : "1",
+                    "MPICH_RANK_REORDER_DISPLAY" : "1",
+                    "MPICH_GNI_MAX_EAGER_MSG_SIZE" : "131072"
                 }
             },
             "environment_commands" :{
