@@ -9,7 +9,7 @@
                 "FFLAGS":{
                     "DEFAULT" : ["-traceback", "-fpp", "-D_IMPI_=4", "-Qoption,link,--noinhibit-exec", "-list", 
                                  "-convert big_endian", "-threads", "-DIntelFTN"],
-                    "DEFAULT_NEMO" : ["-traceback", ",-fpp", "-D_IMPI_=4", 
+                    "DEFAULT_NEMO" : ["-traceback", "-fpp", "-D_IMPI_=4", 
                                       "-Qoption,link,--noinhibit-exec", "-list", "-convert big_endian", "-threads",
                                       "-DIntelFTN", "-qmkl", "-r8", "-O2", "-mp1", "-align array64byte"],
                     "64BIT_REAL" : ["-r8 -mcmodel=medium -shared-intel"],
