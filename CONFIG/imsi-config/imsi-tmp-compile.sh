@@ -284,7 +284,7 @@ function make_to_fcm_template () {
     source tmp_compilation_template_bash
     rm tmp_compilation_template_bash
 
-    [ -z ${FFLAGS_NEMO+x} ] && ( echo "make to_fcm: Input file $1 does not contain FFLAGS_NEMO, but these are required" ; exit 1 )
+    [ -z ${FFLAGS_DEFAULT_NEMO+x} ] && ( echo "make to_fcm: Input file $1 does not contain FFLAGS_NEMO, but these are required" ; exit 1 )
 
     touch $2
     [ -f "$2" ] || ( echo "make to_fcm:  Could not create output file $2" ; exit 1 )
@@ -293,8 +293,8 @@ cat > $2 << EOM
 %NCDF_INC           ${FFLAGS_NETCDF} 
 %NCDF_LIB           ${LDFLAGS_NETCDF}
 %FC                 ${FC}
-%FCFLAGS            -free ${FFLAGS_NEMO} 
-%FFLAGS             -fixed ${FFLAGS_NEMO} 
+%FCFLAGS            -free ${FFLAGS_DEFAULT_NEMO} 
+%FFLAGS             -fixed ${FFLAGS_DEFAULT_NEMO} 
 %LD                 ${LD}
 %LDFLAGS            ${LDFLAGS_DEFAULT}
 %FPPFLAGS           -P -C

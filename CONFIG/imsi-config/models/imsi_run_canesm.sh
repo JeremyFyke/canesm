@@ -108,6 +108,9 @@ if (( ${time_step} == ${nemo_end_step} )) ; then
      mv NEWRS OLDRS
      release  OLDTS
      mv NEWTS OLDTS
+
+     rm -f cplrs_cpl_restart.nc
+     cp -rp cpl_restart_out.nc cplrs_cpl_restart.nc
      
     # copy the output files back
     source ${WRK_DIR}/config/imsi_directory_packing.sh
