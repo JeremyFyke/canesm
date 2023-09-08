@@ -98,7 +98,8 @@
                     "MPICH_ENV_DISPLAY" : "1",
                     "MPICH_CPUMASK_DISPLAY" : "1",
                     "MPICH_RANK_REORDER_DISPLAY" : "1",
-                    "MPICH_GNI_MAX_EAGER_MSG_SIZE" : "131072"
+                    "MPICH_GNI_MAX_EAGER_MSG_SIZE" : "131072",
+                    "CCC_TMPFSDIR" : "${PBSTMPFSDIR}"
                 }
             },
             "environment_commands" :{
