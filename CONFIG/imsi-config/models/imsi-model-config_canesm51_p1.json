@@ -52,7 +52,7 @@
                         "OUT3HR": "OUT3HR[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
                         "OUTEND": "OUTEND[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
                         "OUTCTM": "OUTCTM[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
-                        "AGCMRS": "OLDRS OLDTS ${CanAM_EXEC} agcm.final.state ${CanAM_NAMELISTS} modl.dat canam_settings"
+                        "AGCMRS": "agcmrs_OLDRS agcmrs_OLDTS ${CanAM_EXEC} agcm.final.state ${CanAM_NAMELISTS} modl.dat canam_settings"
                     },
                     "output_files" : {
                         "OUTGCM" : "${model}gcm",
@@ -83,7 +83,7 @@
                     },
                     "input_files" : {"CPLRS_IN":"mc_${runid}_${LAST_YEAR}_m12_cplrs"},
                     "directory_packing":{
-                        "CPLRS" : "cpl_restart_out.nc nl_coupler_par ${CanCPL_EXEC}"
+                        "CPLRS" : "cplrs_cpl_restart.nc nl_coupler_par ${CanCPL_EXEC}"
                     },
                     "output_files" : {"CPLRS" : "${model_rs}cplrs"} 
                 },

@@ -104,13 +104,13 @@ if (( ${time_step} == ${nemo_end_step} )) ; then
 
     # Move the AGCM RS names around. Should make this (or rather lack of it) more consistent across components.
     # A reasonable restart name would have kfinal in it, making this uncessary.
-     release  OLDRS
-     mv NEWRS OLDRS
-     release  OLDTS
-     mv NEWTS OLDTS
+     release  agcmrs_OLDRS
+     mv NEWRS agcmrs_OLDRS
+     release  agcmrs_OLDTS
+     mv NEWTS agcmrs_OLDTS
 
      rm -f cplrs_cpl_restart.nc
-     cp -rp cpl_restart_out.nc cplrs_cpl_restart.nc
+     mv cpl_restart_out.nc cplrs_cpl_restart.nc
      
     # copy the output files back
     source ${WRK_DIR}/config/imsi_directory_packing.sh
