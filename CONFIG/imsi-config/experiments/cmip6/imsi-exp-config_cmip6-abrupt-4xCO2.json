@@ -8,9 +8,11 @@
             "components": {
                 "CanAM": {
                     "namelists" : {
+                        "canam_settings": {
                             "phys_options" : {
                                 "co2_mult" : "4.0"
                             }              
+                        }
                     }
                 }    
             }
