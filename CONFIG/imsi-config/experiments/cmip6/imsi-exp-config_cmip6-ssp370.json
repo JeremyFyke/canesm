@@ -12,7 +12,7 @@
                     "input_files" : {
                         "GHG_SCENARIO" : "mole_fraction_in_air_input4mips_ghgconcentrations_scenariomip_uom-aim-ssp370-1-2-0_gr1-gmnhsh_2015-2500_v2",
                         "HISTOZ_RAD" : "cmip6_radozone_ccmi-ssp370-1-0_2015_2100_c1-0_t63_${year}",
-                        "LNDCVR18502100":"uva_cmip6_luh_v2f_land_cover_2015_2100_linear_128_64_ssp3-7.0_sep_2018/uva_cmip6_luh_v2f_land_cover_2015_2100_linear_128_64_ssp3-7.0_sep_2018_${year}",
+                        "LNDCVR18502100":"uva_cmip6_luh_v2f_land_cover_2015_2100_linear_128_64_ssp3-7.0_sep_2018",
                         "SOLVAR":"solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1_v2",
                         "TRANS":"slcf_em_input4mips_aim-ssp370_1850_2100_v3_${year}",
                         "VTAU":"cmip_canesm_strat_aerosol_radiation_201501-250012_v3.0.1_v1_${year}"
