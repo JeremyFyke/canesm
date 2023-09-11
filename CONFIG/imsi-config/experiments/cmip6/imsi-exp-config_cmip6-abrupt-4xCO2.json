@@ -7,13 +7,12 @@
             "end_year":"1919",
             "components": {
                 "CanAM": {
-                    "cpp_defs" : {
-                        "cppdef_config.h" :{
-                            "add" : {},
-                            "replace" :{"#undef co2_x4":"#define co2_x4"}
-                        }
-                    }              
-                }
+                    "namelists" : {
+                            "phys_options" : {
+                                "co2_mult" : "4.0"
+                            }              
+                    }
+                }    
             }
         }
     }
