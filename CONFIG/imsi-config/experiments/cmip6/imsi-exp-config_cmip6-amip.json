@@ -12,17 +12,21 @@
             "model_config" : "AMIP",
             "components": {
                 "CanAM": {
-                    "cpp_defs" : {
-                        "cppdef_config.h" :{
-                            "replace" :{
-                                "#undef with_solvar":"#define with_solvar",
-                                "#define biogeochem": "undef biogeochem",
-                                "#define coupler_specified_bc 0":"#define coupler_specified_bc 3",
-                                "!#undef coupler_specified_bc_file coupler_specified_bc_file" : "#define coupler_specified_bc_file coupler_specified_bc_file",
-                                "#define use_NEMO" : "undef use_NEMO"
+                    "namelists" : {
+                        "modl.dat" : {
+                            "INGCM" : {
+                                "ksteps" : "96"
+                            },
+                            "agcm_options" : {
+                                "biogeochem" : ".false."
+                            }            
+                        },
+                        "canam_settings": {
+                            "freq_cfgs" : {
+                                "isbeg" : "96"
                             }
                         }
-                    }       
+                    }      
                 },
                 "CanCPL": {
                     "namelists" : {
