@@ -83,7 +83,7 @@
                     },
                     "input_files" : {"CPLRS_IN":"mc_${runid}_${LAST_YEAR}_m12_cplrs"},
                     "directory_packing":{
-                        "CPLRS" : "cplrs_cpl_restart.nc nl_coupler_par ${CanCPL_EXEC}"
+                        "CPLRS" : "cplrs_cpl_restart.nc nl_coupler_par cplrs_atm_grid.nc cplrs_ocn_grid.nc ${CanCPL_EXEC}"
                     },
                     "output_files" : {"CPLRS" : "${model_rs}cplrs"} 
                 },

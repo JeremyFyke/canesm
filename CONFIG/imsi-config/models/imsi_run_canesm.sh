@@ -42,6 +42,7 @@ rm -rf OLDRS OLDTS
 cp -Lr AGCMRS_IN/agcmrs_OLDRS OLDRS
 cp -Lr AGCMRS_IN/agcmrs_OLDTS OLDTS
 cp -Lr CPLRS_IN/cplrs_cpl_restart.nc cpl_restart.nc
+cp -Lr CPLRS_IN/cplrs*grid* .
 cp -Lr NEMORS_IN/*restart*.nc .
 
 # Update nemo namelists to recognize the restart input prefix?
@@ -111,7 +112,9 @@ if (( ${time_step} == ${nemo_end_step} )) ; then
 
      rm -f cplrs_cpl_restart.nc
      mv cpl_restart_out.nc cplrs_cpl_restart.nc
-     
+     cp -f cpl_atm_grid.nc cplrs_atm_grid.nc || :
+     cp -f cpl_ocn_grid.nc cplrs_ocn_grid.nc || :
+    
     # copy the output files back
     source ${WRK_DIR}/config/imsi_directory_packing.sh
 

@@ -7,8 +7,8 @@
             "inherits_from": "cmip6-historical",
             "start_year": "2003",
             "end_year":"2008",
-            "parent_runid" : "p2-amip-ru01",
-            "parent_branch_time" : "2002_m12",
+            "parent_runid" : "restart-canesm5d1rc1-01",
+            "parent_branch_time" : "0001_m12",
             "model_config" : "AMIP",
             "components": {
                 "CanAM": {
