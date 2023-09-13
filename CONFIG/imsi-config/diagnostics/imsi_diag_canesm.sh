@@ -74,6 +74,9 @@ mkdir canam_split
 (cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk    
 )
 
+# cleanup
+source clean_run_files.sh
+
 next_year=$(( $DIAG_YEAR + 1 ))
 completed_year=$(( $CURRENT_YEAR - 1 ))
 sed -i "s/DIAG_YEAR=.*/DIAG_YEAR=${next_year}/" ${WRK_DIR}/config/.simulation.time.state
