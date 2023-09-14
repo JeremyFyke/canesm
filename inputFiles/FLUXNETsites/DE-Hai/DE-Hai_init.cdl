@@ -144,85 +144,6 @@ variables:
 		ZPND:_FillValue = -999. ;
 		ZPND:units = "m" ;
 		ZPND:long_name = "Depth of ponded water on surface" ;
-<<<<<<< HEAD
-	double bleafmas(tile, icc, lat, lon) ;
-		bleafmas:_FillValue = -999. ;
-		bleafmas:units = "kgC/m2" ;
-		bleafmas:long_name = "Brown leaf mass" ;
-	double dmoss(tile, lat, lon) ;
-		dmoss:_FillValue = -999. ;
-		dmoss:units = "m" ;
-		dmoss:long_name = "Depth of living moss" ;
-	double fcancmx(tile, icc, lat, lon) ;
-		fcancmx:_FillValue = -999. ;
-		fcancmx:units = "-" ;
-		fcancmx:long_name = "PFT fractional coverage per grid cell" ;
-	double grclarea(lat, lon) ;
-		grclarea:_FillValue = -999. ;
-		grclarea:units = "km2" ;
-		grclarea:long_name = "Area of grid cell" ;
-	int ic(ic) ;
-		ic:standard_name = "physics (CLASS) PFTs" ;
-	int iccp2(iccp2) ;
-		iccp2:standard_name = "biogeochemical (CTEM) PFTs plus bareground and land use change product pools" ;
-	int icctem(icctem) ;
-		icctem:standard_name = "biogeochemical (CTEM) PFTs" ;
-	int icp1(icp1) ;
-		icp1:standard_name = "physics (CLASS) PFTs plus bareground" ;
-	double ipeatland(tile, lat, lon) ;
-		ipeatland:_FillValue = -999. ;
-		ipeatland:units = "-" ;
-		ipeatland:long_name = "Peatland flag: 0 = not a peatland, 1= bog, 2 = fen" ;
-	double lat(lat) ;
-		lat:_FillValue = NaN ;
-		lat:standard_name = "Latitude" ;
-		lat:units = "degrees_north" ;
-		lat:axis = "Y" ;
-	int layer(layer) ;
-		layer:standard_name = "ground layers" ;
-	double lfstatus(tile, icc, lat, lon) ;
-		lfstatus:_FillValue = -999. ;
-		lfstatus:units = "-" ;
-		lfstatus:long_name = "Leaf status, see Phenology" ;
-	double litrmass(tile, layer, iccp2, lat, lon) ;
-		litrmass:_FillValue = -999. ;
-		litrmass:units = "kgC/m2" ;
-		litrmass:long_name = "Litter mass per soil layer" ;
-	double litrmsmoss(tile, lat, lon) ;
-		litrmsmoss:_FillValue = -999. ;
-		litrmsmoss:units = "kgC/m2" ;
-		litrmsmoss:long_name = "Moss litter mass" ;
-	double lon(lon) ;
-		lon:_FillValue = NaN ;
-		lon:standard_name = "Longitude" ;
-		lon:units = "degrees_east" ;
-		lon:axis = "X" ;
-	double nmtest(lat, lon) ;
-		nmtest:_FillValue = -999. ;
-		nmtest:units = "-" ;
-		nmtest:long_name = "Number of tiles in each grid cell" ;
-	double pandays(tile, icc, lat, lon) ;
-		pandays:_FillValue = -999. ;
-		pandays:units = "-" ;
-		pandays:long_name = "Days with +ve new photosynthesis, see Phenology" ;
-	int slope(slope) ;
-		slope:standard_name = "wetland slope fractions for 0.025, 0.05, 0.1, 0.15, 0.20, 0.25, 0.3 and 0.35 percent slope threshold" ;
-	double slopefrac(tile, slope, lat, lon) ;
-		slopefrac:_FillValue = -999. ;
-		slopefrac:units = "-" ;
-		slopefrac:long_name = "Slope-based fraction for dynamic wetlands" ;
-	double soilcmas(tile, layer, iccp2, lat, lon) ;
-		soilcmas:_FillValue = -999. ;
-		soilcmas:units = "kgC/m2" ;
-		soilcmas:long_name = "Soil C mass per soil layer" ;
-	int tile(tile) ;
-		tile:standard_name = "land surface tile" ;
-	double maxAnnualActLyr(tile, lat, lon) ;
-		maxAnnualActLyr:_FillValue = -999. ;
-		maxAnnualActLyr:long_name = "Active layer thickness maximum over the e-folding period specified by parameter eftime" ;
-		maxAnnualActLyr:units = "m" ;
-=======
->>>>>>> version1.5-pre-release
 	float anndefct(lat, lon) ;
 		anndefct:_FillValue = -999.f ;
 		anndefct:units = "mm" ;
@@ -718,21 +639,18 @@ flhrloss_s =
 // Growing degree days above 5 C (PFTCompetition variable)
 gdd5 = 0 ;
 
-<<<<<<< HEAD
-=======
 // Green leaf mass (icctem)
 gleafmas = 
-0.0306911, 0.0, 0.000146183, 0.0, 1.59745e-05, 0.0, 0.0, 0.048532658188706196, 2.68272e-05 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
 
 // Non-structural green leaf mass (icc)
 gleafmas_ns = 
-0.00306911, 0.0, 0.00415928649575742, 2.905119647992529e-20, 1.5974500000000003e-06, 0.0, 0.0, 6.287949143629947e-05, 0.012431114590720172, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 2.905119647992529e-20, 0.0, 0.0, 0.0, 6.287949143629947e-05, 0.0, 0.0, 0.0, 0.0 ;
 
 // Structural green leaf mass (icc)
 gleafmas_s = 
-0.02762199, 0.0, 0.03743357846181678, 0.0, 1.4377050000000002e-05, 0.0, 0.0, 0.0015621425701876485, 0.11188003131648154, 0.0, 0.0, 0.0 ;
+0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0015621425701876485, 0.0, 0.0, 0.0, 0.0 ;
 
->>>>>>> version1.5-pre-release
 // Area of grid cell
 grclarea = 100.0 ;
 
@@ -799,139 +717,10 @@ litrmsmoss = 0.0 ;
 // Longitude
 lon = 10.45 ;
 
-<<<<<<< HEAD
-// Number of tiles in each grid cell
-nmtest = 1.0 ;
-
-// Days with +ve new photosynthesis, see Phenology (icc)
-pandays = 
-0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// wetland slope fractions for 0.025, 0.05, 0.1, 0.15, 0.20, 0.25, 0.3 and 0.35 percent slope threshold (slope)
-slope = 
-1, 2, 3, 4, 5, 6, 7, 8 ;
-
-// Slope-based fraction for dynamic wetlands (slope)
-slopefrac = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// Soil C mass per soil layer (layer, iccp2)
-soilcmas = 
-0.0, 0.0, 0.0, 3.451859495437089, 0.0, 0.0, 0.0, 9.177037955168016, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.25466179327756844, 0.0, 0.0, 0.0, 2.4687486829398835, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.10735962685161443, 0.0, 0.0, 0.0, 1.067745532917486, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.045654339669672604, 0.0, 0.0, 0.0, 0.4626631862015701, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.019437311445808177, 0.0, 0.0, 0.0, 0.20171954658313446, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.004433642538567894, 0.0, 0.0, 0.0, 0.04904596263134852, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// land surface tile
-tile = 1 ;
-
-// Active layer thickness maximum over the e-folding period specified by parameter eftime
-maxAnnualActLyr = 61.34836356563825 ;
-
-// Annual water deficit (PFTCompetition variable)
-anndefct = 99.0 ;
-
-// Annual precipitation (PFTCompetition variable)
-annpcp = -99.0 ;
-
-// Annual water surplus (PFTCompetition variable)
-annsrpls = -99.0 ;
-
-// Aridity index, ratio of potential evaporation to precipitation (PFTCompetition variable)
-aridity = 99.0 ;
-
-// Aerodynamic conductance, canopy over ground
-cfluxcg = 0.06480436178775166 ;
-
-// Aerodynamic conductance, canopy over snow
-cfluxcs = 0.08693372584808158 ;
-
-// Intercellular CO2, single/sunlit leaf, canopy over ground (icc)
-co2i1cg = 
-0.0, 0.0, 0.0, 36.761042352804765, 0.0, 0.0, 0.0, 37.401436476097274, 0.0, 0.0, 0.0, 0.0 ;
-
-// Intercellular CO2, shaded leaf, canopy over ground (icc)
-co2i2cg = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// Intercellular CO2, single/sunlit leaf, canopy over snow (icc)
-co2i1cs = 
-0.0, 0.0, 0.0, 37.40178106073297, 0.0, 0.0, 0.0, 38.09633502059822, 0.0, 0.0, 0.0, 0.0 ;
-
-// Intercellular CO2, shaded leaf, canopy over snow (icc)
-co2i2cs = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// Land-atmosphere CO2 flux from previous time step, +ve up, NBP is +ve down, used in CanESM only
-fcol = 0.0 ;
-
-// Cold days counters for NDL DCD TREES (days below temperature threshold for leaf fall)
-colddays_leaffall = 0.0 ;
-
-// Cold days counters for CROPS (days below temperature threshold for harvest)
-colddays_harvest = 5.0 ;
-
-// Number of months in a year with water deficit i.e. precipitation less than potential evaporation (PFTCompetition variable)
-defctmon = -99.0 ;
-
-// Length of dry season (PFTCompetition variable)
-dry_season_length = -99.0 ;
-
-// Fall and harvest loss rate for dcd trees and crops (non structural) (icc)
-flhrloss_ns = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// Fall and harvest loss rate for dcd trees and crops (structural) (icc)
-flhrloss_s = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-// Fractional land cover. Excludes lakes, glaciers, and icesheets
-FLND = 1.0 ;
-
-// Growing degree days above 5 C (PFTCompetition variable)
-gdd5 = 0 ;
-
-// Non-structural green leaf mass (icc)
-gleafmas_ns = 
-0.0, 0.0, 0.0, 2.905119647992529e-20, 0.0, 0.0, 0.0, 6.287949143629947e-05, 0.0, 0.0, 0.0, 0.0 ;
-
-// Structural green leaf mass (icc)
-gleafmas_s = 
-0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0015621425701876485, 0.0, 0.0, 0.0, 0.0 ;
-
-// Growth efficiency. Change in biomass per year per unit max. LAI,for use in mortality subroutine (icc)
-grwtheff = 
-100.0, 100.0, 100.0, 20.468334007217706, 100.0, 100.0, 100.0, 0.0, 100.0, 100.0, 100.0, 100.0 ;
-
-=======
->>>>>>> version1.5-pre-release
 // last year maximum of the green leaf mass for each PFT (icc)
 lygleafmasmax = 
 0.0, 0.0, 0.0, 0.1301376074552536, 0.0, 0.0, 0.0, 0.12655054032802582, 0.0, 0.0, 0.0, 0.0 ;
 
-<<<<<<< HEAD
-// last year maximum of the stem mass for each PFT (icc)
-lystemmassmax = 
-0.0, 0.0, 0.0, 3.235988140106201, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ;
-
-=======
->>>>>>> version1.5-pre-release
 // last year maximum of the root mass for each PFT (icc)
 lyrootmassmax = 
 0.0, 0.0, 0.0, 1.3061556816101074, 0.0, 0.0, 0.0, 2.6609883308410645, 0.0, 0.0, 0.0, 0.0 ;
