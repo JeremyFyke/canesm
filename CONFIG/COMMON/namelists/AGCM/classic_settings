@@ -86,7 +86,7 @@
               fixedYearOBSWETF = -9999 ,    ! set the year to use for observed wetland fraction if transientOBSWETF is false.
 
     !Fire switches
-        dofire = .false. ,               ! If true the fire disturbance parameterization is turned on.
+        dofire = .true. ,               ! If true the fire disturbance parameterization is turned on.
 
             transientPOPD = .false. ,    ! Read in time varying population density from POPDFile or if set to false then use only the year of fixedYearPOPD.
             POPDFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/population/global/T63/popd_trendyv10_1700_2020_t63_chunked.nc' ,
@@ -967,7 +967,8 @@ kn(10:12)  =0.46, 0.44, 0.00,
 ! disturbance parameters: ------------
 
     !< min. and max. vegetation biomass thresholds to initiate fire, \f$kg c/m^2\f$
-    bmasthrs_fire = 0.4, 1.2,
+    !< bmasthrs_fire = 0.4, 1.2,
+    bmasthrs_fire = 0.5, 1.3,
 
     !< extinction moisture content for estimating vegetation fire likeliness due to soil moisture
     extnmois_veg  = 0.3,
@@ -979,7 +980,8 @@ kn(10:12)  =0.46, 0.44, 0.00,
     lwrlthrs      = 0.25,
 
     !< higher cloud-to-ground lightning threshold for fire likelihood flashes/km^2.year ! FireMIP value: 1.0
-    hgrlthrs      = 10.0,
+    !< hgrlthrs      = 10.0,
+    hgrlthrs      = 12.0,
 
     !>parameter m (mean) and b of logistic distribution used for \n
     !>**Parmlght was increased to 0.8 to make it so areas with higher amounts of
@@ -989,7 +991,8 @@ kn(10:12)  =0.46, 0.44, 0.00,
     parblght    = 0.1,    !< estimating fire likelihood due to lightning
 
     !< typical area representing ctem's fire parameterization (km2) ! FireMIP value: 300.0
-    reparea     = 500.0,
+    !< reparea     = 500.0,
+    reparea     = 1000.0,
 
     !< threshold of population density (people/km2) [Kloster et al., biogeosci. 2010]
     popdthrshld = 300.0,
