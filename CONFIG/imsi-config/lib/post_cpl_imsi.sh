@@ -1,0 +1,6 @@
+# Deal with creating a new restart
+rm -f cplrs_cpl_restart.nc
+mv cpl_restart_out.nc cplrs_cpl_restart.nc
+
+cp -f cpl_atm_grid.nc cplrs_atm_grid.nc || :
+cp -f cpl_ocn_grid.nc cplrs_ocn_grid.nc || :

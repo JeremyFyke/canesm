@@ -52,7 +52,7 @@
                         "OUT3HR": "OUT3HR[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
                         "OUTEND": "OUTEND[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
                         "OUTCTM": "OUTCTM[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
-                        "AGCMRS": "agcmrs_OLDRS agcmrs_OLDTS ${CanAM_EXEC} agcm.final.state ${CanAM_NAMELISTS} modl.dat canam_settings"
+                        "AGCMRS": "agcmrs_OLDRS agcmrs_OLDTS agcmrs_${CanAM_EXEC} agcmrs_agcm.final.state agcmrs_modl.dat agcmrs_canam_settings"
                     },
                     "output_files" : {
                         "OUTGCM" : "${model}gcm",

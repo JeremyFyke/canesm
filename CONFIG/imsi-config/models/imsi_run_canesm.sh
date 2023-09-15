@@ -21,7 +21,6 @@ set -x
 [[ -z "${CanAM_EXEC}" ]]            && ( echo "CanAM_EXEC must be defined"; exit 1 )
 [[ -z "${CanCPL_EXEC}" ]]           && ( echo "CanAM_CPL must be defined"; exit 1 )
 
-
 # Get useful CanESM shell functions. Is it still worth constructing an external environment file?
 # Could be defined in configs if we can figure out internal references.
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
@@ -33,44 +32,13 @@ export LAST_YEAR=$(echo $LAST_YEAR | awk '{printf "%04d",$1}')
 
 source ${WRK_DIR}/config/imsi_get_input_files.sh
 
-# Clean the working directory of any existing restart files
-rm -rf *restart*.nc
-rm -rf cpl_restart.nc
-rm -rf OLDRS OLDTS
+# Do model specific actions
+source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
+source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
 
-# Unpack restart files from restart bundled directories:
-cp -Lr AGCMRS_IN/agcmrs_OLDRS OLDRS
-cp -Lr AGCMRS_IN/agcmrs_OLDTS OLDTS
-cp -Lr CPLRS_IN/cplrs_cpl_restart.nc cpl_restart.nc
-cp -Lr CPLRS_IN/cplrs*grid* .
-cp -Lr NEMORS_IN/*restart*.nc .
-
-# Update nemo namelists to recognize the restart input prefix?
-# Untiled pattern
-nemo_rs_files=`ls -1 *[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_restart.nc 2>/dev/null` || nemo_rs_files=""
-
-if [ -z "$nemo_rs_files" ] ; then 
-    # Tiled pattern
-    nemo_rs_files=`ls -1 *[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_restart_[0-9][0-9][0-9][0-9].nc`
-    [ -z "$nemo_rs_files" ] && bail "Could not find valid nemo restart file pattern"
+if [ "${model_config}" = "ESM" ] ; then
+   source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
 fi
-
-# This is the part including runid and end step, but not including the restart name or tile or .nc
-nemo_restart_prefix=`echo $nemo_rs_files | cut -d' ' -f1 | cut -d'_' -f1-2`
-
-# Now update the namelists to reflect this named restart
-sed -i "s/.*cn_ocerst_in.*=.*/cn_ocerst_in=${nemo_restart_prefix}_restart/" namelist
-sed -i "s/.*cn_icerst_in.*=.*/cn_icerst_in=${nemo_restart_prefix}_restart_ice/" namelist_ice
-sed -i "s/.*cn_trcrst_in.*=.*/cn_trcrst_in=${nemo_restart_prefix}_restart_trc/" namelist_top
-
-# update counters
-# Consider re-implementing as an imsi utility
-echo "Update counters: $runid"
-update_agcm_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 agcm_timestep=900 namelist_file=modl.dat
-update_coupler_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 runid=$runid namelist_file=nl_coupler_par
-#if [[ $CONFIG == "ESM" ]]; then
-    update_nemo_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 nemo_timestep=3600 ref_date=${START_YEAR}-01-01 namelist_file=namelist
-#fi
 
 # Run the model
 # Create output files
@@ -82,12 +50,7 @@ done
 
 # First, weak attempt at programatic construction. More like just a copy from machine_config, but can be improved.
 # To improve it, programatically fill in things like size of each component.
-source  ${WRK_DIR}/config/imsi-model-run.sh
-echo "Finished run for ${CURRENT_YEAR}"
-
-# check things completed as expected and resubmit for the next chunk if necessary
-time_step=$(cat time.step)
-nemo_end_step=`get_namelist_var nn_itend namelist`
+${WRK_DIR}/config/imsi-model-run.sh && model_status=$? || model_status=$?
 
 # This is the CCCma output naming convention (suboptimal)
 run_prefix="mc_${runid}_"
@@ -95,25 +58,25 @@ mon=01
 mon_rs=12
 tail_suffix="_"
 
-  # model/restart names
-  model=$( printf "%s%04d_m%02d%s" $run_prefix $CURRENT_YEAR $mon $tail_suffix )
-  model_rs=$( printf "%s%04d_m%02d%s" $run_prefix $CURRENT_YEAR $mon_rs $tail_suffix )
-  echo model=$model
-  echo model_rs=$model_rs
+# model/restart names
+model=$( printf "%s%04d_m%02d%s" $run_prefix $CURRENT_YEAR $mon $tail_suffix )
+model_rs=$( printf "%s%04d_m%02d%s" $run_prefix $CURRENT_YEAR $mon_rs $tail_suffix )
+echo model=$model
+echo model_rs=$model_rs
 
-if (( ${time_step} == ${nemo_end_step} )) ; then
+# check things completed as expected and resubmit for the next chunk if necessary
+if (( ${model_status} == 0 )) ; then
+
+    echo "Finished run for ${CURRENT_YEAR}"
 
     # Move the AGCM RS names around. Should make this (or rather lack of it) more consistent across components.
-    # A reasonable restart name would have kfinal in it, making this uncessary.
-     release  agcmrs_OLDRS
-     mv NEWRS agcmrs_OLDRS
-     release  agcmrs_OLDTS
-     mv NEWTS agcmrs_OLDTS
-
-     rm -f cplrs_cpl_restart.nc
-     mv cpl_restart_out.nc cplrs_cpl_restart.nc
-     cp -f cpl_atm_grid.nc cplrs_atm_grid.nc || :
-     cp -f cpl_ocn_grid.nc cplrs_ocn_grid.nc || :
+    # A reasonable restart name would have kfinal in it, making this uncessary.  
+    source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
+    source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
+    
+    if [ "${model_config}" = "ESM" ] ; then
+        source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
+    fi
     
     # copy the output files back
     source ${WRK_DIR}/config/imsi_directory_packing.sh
@@ -138,8 +101,7 @@ if (( ${time_step} == ${nemo_end_step} )) ; then
     fi
 
 else
-    bail "IT LOOKS LIKE THE MODEL CRASHED AND DIDN'T PROPERLY COMPLETE!"
-    
+    bail "IT LOOKS LIKE THE MODEL CRASHED AND DIDN'T PROPERLY COMPLETE!"   
 fi
 
 next_year=$(( $CURRENT_YEAR + 1 ))
