@@ -2,19 +2,19 @@
     "shell_config_description" : ["A list of key=value pairs, where key is a variable to be defined in shell parameters and",
                                   "value is a unique variable (key) within the imsi config. So basically a mapping."],
     "shell_config" : {
-        "runid" : "{runid}",
-        "parent_runid" : "{parent_runid}",
-        "parent_branch_time" : "{parent_branch_time}",
-        "model_config" : "{model_config}",
-        "WRK_DIR" :"{work_dir}",
-        "EXEC_STORAGE_DIR" : "{work_dir}/bin",
-        "CANESM_SRC_ROOT" : "{source_path}",
-        "RUNPATH" : "{storage_dir}/{runid}/output",
-        "DATAPATH_DB" : "{storage_dir}/{runid}/output/database_{runid}.db:{input_file_database}",
-        "PATH" : "$CANESM_SRC_ROOT/CCCma_tools/scripts/subproc/:$CANESM_SRC_ROOT/CCCma_tools/scripts/comm:$EXEC_STORAGE_DIR:$WRK_DIR/bin/bin_diag:$CANESM_SRC_ROOT/CanDIAG/diag4:$PATH" ,
-        "MPI_EXEC" : "{mpi_exec}",
-        "start_time" : "{start_year}:01",
-        "canam_rtd_staging_dir" : "{canam_rtd_staging_dir}",
-        "cannemo_rtd_staging_dir" : "{cannemo_rtd_staging_dir}"
+        "runid" : "{{runid}}",
+        "parent_runid" : "{{parent_runid}}",
+        "parent_branch_time" : "{{parent_branch_time}}",
+        "model_config" : "{{model_config}}",
+        "WRK_DIR" :"{{work_dir}}",
+        "EXEC_STORAGE_DIR" : "{{work_dir}}/bin",
+        "CANESM_SRC_ROOT" : "{{source_path}}",
+        "RUNPATH" : "{{storage_dir}}/{{runid}}/output",
+        "DATAPATH_DB" : "{{storage_dir}}/{{runid}}/output/database_{{runid}}.db:{{input_file_database}}",
+        "PATH" : "${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:${EXEC_STORAGE_DIR}:$WRK_DIR/bin/bin_diag:${CANESM_SRC_ROOT}/CanDIAG/diag4:${PATH}" ,
+        "MPI_EXEC" : "{{mpi_exec}}",
+        "start_time" : "{{start_year}}:01",
+        "canam_rtd_staging_dir" : "{{canam_rtd_staging_dir}}",
+        "cannemo_rtd_staging_dir" : "{{cannemo_rtd_staging_dir}}"
     }
 }
