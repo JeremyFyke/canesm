@@ -146,7 +146,8 @@
                         "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{}
                     },
                     "input_files" : {
-                        "NEMORS_IN":"mc_${runid}_${LAST_YEAR}_m12_nemors",
+                        "NEMORS_IN":"mc_${runid}_${LAST_YEAR}_m12_nemors na",
+                        "NEMORS_IN_tiled":"mc_${runid}_${LAST_YEAR}_m12_nemors_tiled na",
                         "ahmcoef":"nemo_3.4_orca1_ahmcoef", 
                         "bathy_meter.nc":"nemo_3.4_orca1_bathy_meter_050308_ukmo_mod.nc",
                         "bathy.orca.nc":"uncs_orca1_bathy.orca.nc",
