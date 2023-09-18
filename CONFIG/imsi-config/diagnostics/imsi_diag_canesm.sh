@@ -49,20 +49,20 @@ export cwd=$PWD
 mkdir nemo_rebuild
 
 echo "Run nemo_rebuild:"
-( cd nemo_rebuild ; ${MPI_EXEC} -n 1 source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh )
+( cd nemo_rebuild ; source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh )
 
 echo "Run gcmpak:"
 mkdir gcmpak
 
-( cd gcmpak ; ${MPI_EXEC} -n 1  ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmpak.sh )
+( cd gcmpak ;  ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmpak.sh )
 
 echo "Run nemo RTD:"
 mkdir nemo_rtd
-(cd nemo_rtd ; ${MPI_EXEC} -n 1 source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_runtime_diag.sh )
+(cd nemo_rtd ;  source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_runtime_diag.sh )
 
 echo "Run rtdiag74:"
 mkdir canam_rtd
-(cd canam_rtd ;  ${MPI_EXEC} -n 1 ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh )
+(cd canam_rtd ; ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh )
 
 echo "Run AGCM monthly diagnostics"
 mkdir canam_diag
