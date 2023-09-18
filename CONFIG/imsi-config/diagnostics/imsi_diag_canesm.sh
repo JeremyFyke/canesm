@@ -74,6 +74,11 @@ mkdir canam_split
 (cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk    
 )
 
+echo "Run OGCM monthly diagnostics"
+mkdir ocean_diag
+(cd ocean_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/ocean_diag.tsk    
+)
+
 # cleanup
 source clean_run_files.sh
 
