@@ -56,7 +56,7 @@
         },
 
         "nemo_diagnostics" : {
-            "output_level" : 1,
+            "output_level" : 0,
             "with_rbld_nemo" :  1,
             "canesm_nemo_rbld_save_hist": "1",
             "canesm_nemo_rbld1st_save_hist" : "0",

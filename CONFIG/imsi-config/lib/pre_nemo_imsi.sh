@@ -1,11 +1,16 @@
 # Cleanup old restarts
 
 # Move new restarts out of archive
-if [ -s NEMORS_IN_tiled ]; then
+if [ -d NEMORS_IN_tiled ]; then
  rm -rf NEMORS_IN
- mv NEMORS_IN_tiled NEMORS_IN
+ cp -Lr NEMORS_IN_tiled/*restart*.nc .
+elif [ -d NEMORS_IN ]; then
+ cp -Lr NEMORS_IN/*restart*.nc .
+else
+ echo "NEMO restart not available at $PWD"
+ exit 1
 fi
-cp -Lr NEMORS_IN/*restart*.nc .
+
 
 # Update nemo namelists to recognize the restart input prefix?
 # Untiled pattern

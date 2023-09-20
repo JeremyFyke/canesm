@@ -208,6 +208,7 @@
                         "1d_icemod" : "${model}1d_icemod",
                         "1d_diaptr" : "${model}1d_diaptr",
                         "mesh_mask" : "${model}mesh_mask",
+                        "${model}scalar_ar6.nc" : "${model}scalar_ar6.nc",
                         "tiled_nemors" : "${model_rs}tiled_nemors"
                     }
                 }
