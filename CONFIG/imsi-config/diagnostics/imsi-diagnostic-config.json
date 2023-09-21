@@ -175,7 +175,10 @@
                 "nemo_rbld_hist_file_suffix_list" : ["grid_T", "grid_U", "grid_V", "grid_W", "icemod", "ptrc_T", "diad_T", "grid_T_ar6", "grid_U_ar6", "grid_V_ar6", 
                                                      "grid_W_ar6", "grid_T_ar6", "grid_U_ar6", "grid_V_ar6", "icemod", "diaptr", "grid_T_ar6", "grid_T_ar6"
                                                     ],
-                "nemo_rbld_hist_file_freq_list" : ["1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1d", "1d", "1d", "1d", "1d", "1y", "3h"]
+                "nemo_rbld_hist_file_freq_list" : ["1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1d", "1d", "1d", "1d", "1d", "1y", "3h"],
+                "nemo_diag_file_suffix_list" : ["1m_grid_t", "1m_grid_u", "1m_grid_v", "1m_grid_w",
+                                                "1m_icemod", "1m_ptrc_t", "1m_diad_t"],
+                "nemo_diag_file_1y_suffix_list": []
             }
 
         }
