@@ -31,7 +31,7 @@ Navigate to your scratch space and setup a new piControl run as follows:
 .. code-block:: bash
     
     cd $SCRATCH
-    imsi setup --repo=git@gitlab.com:cccma/canesm.git --ver=v5.0_cp4c --exp=cmip6-piControl --model=canesm50_p2 --runid=imsi-test
+    imsi setup --repo=git@gitlab.com:cccma/canesm.git --ver=v5.1_cp4c --exp=cmip6-piControl --model=canesm51_p1 --runid=imsi-test
 
 
 Change into the run directory and build the executables:
