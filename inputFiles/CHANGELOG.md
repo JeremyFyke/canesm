@@ -2,6 +2,10 @@
 
 The numbering here should use the same numbering as the main code for release versions but minor increments need not match up.
 
+## 1.0.10
+
+Add new N cycle variables to init-files
+
 ## 1.0.9 
 
 ### Correct vegetation composition and soil textures at some sites
