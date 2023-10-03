@@ -188,7 +188,7 @@
             fixedYearBCDep = 1850 ,  ! set the year to use for black carbon deposition flux if blackCtransientDep is false.
 
     ! Saturated soil hydraulic conductivity (Ksat) scalar for reduction with depth
-        KsatScalaron = .true. ,  ! If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT)
+        KsatScalaron = .false. ,  ! If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT) in soilProperties.f90
 
  ! Iteration scheme
     ! ITC, ITCG and ITG are switches to choose the iteration scheme to be used in calculating the canopy or ground surface temperature
