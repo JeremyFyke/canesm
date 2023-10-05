@@ -38,6 +38,7 @@ source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
 
 if [ "${model_config}" = "ESM" ] ; then
    source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
+   nemo_end_step=`get_namelist_var nn_itend namelist` # this is required by directory packing below to know the RS to use
 fi
 
 # Run the model
@@ -69,8 +70,6 @@ if (( ${model_status} == 0 )) ; then
 
     echo "Finished run for ${CURRENT_YEAR}"
 
-    # Move the AGCM RS names around. Should make this (or rather lack of it) more consistent across components.
-    # A reasonable restart name would have kfinal in it, making this uncessary.  
     source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
     source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
     
