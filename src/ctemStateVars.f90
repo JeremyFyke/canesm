@@ -236,6 +236,7 @@ module ctemStateVars
     logical :: blackCdepon          ! If true, include consideration of black carbon deposition in snow processes (4-band scheme)
     logical :: blackCtransientDep   ! If true, allow time-varying black carbon deposition flux in snow processes (4-band scheme)
     integer :: fixedYearBCDep       ! set the year to use for black carbon deposition flux if blackCtransientDep is false.
+    logical :: KsatScalaron         ! If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT)
 
   end type ctem_switches
 
@@ -3171,6 +3172,7 @@ contains
     print *, 'IALG ', c_switch%IALG
     print *, 'isnoalb ', c_switch%isnoalb
     print *, 'alb4BandParamsFile ', c_switch%alb4BandParamsFile
+    print *, 'KsatScalaron ', c_switch%KsatScalaron
 
     print *, 'pftexist ', vrot%pftexist
     print *, 'lfstatus ', vrot%lfstatus
