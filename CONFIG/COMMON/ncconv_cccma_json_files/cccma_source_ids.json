@@ -101,8 +101,8 @@
         "institution_id":[
             "CCCma"
         ],
-        "label":"CanESM5.1",
-        "label_extended":"CanESM5.1",
+        "label":"CanESM5.2",
+        "label_extended":"CanESM5.2",
         "license_info":{
             "exceptions_contact":"@ec.gc.ca <- f.cccma.info-info.ccmac.f",
             "history":"",
@@ -124,8 +124,8 @@
                 "native_nominal_resolution":"500 km"
             },
             "land":{
-                "description":"",
-                "native_nominal_resolution":""
+                "description":"CLASSIC1.5",
+                "native_nominal_resolution":"500 km"
             },
             "landIce":{
                 "description":"specified ice sheets",
@@ -144,7 +144,7 @@
                 "native_nominal_resolution":"100 km"
             }
         },
-        "release_year":"2022",
+        "release_year":"2023",
         "source_id":"CanESM5-2"
     }
 }
