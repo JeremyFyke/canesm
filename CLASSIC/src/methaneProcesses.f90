@@ -5,7 +5,7 @@ module methaneProcesses
   implicit none
 
   ! Subroutines
-  public :: wetland_methane
+  public :: wetlandMethane
   public :: soil_ch4uptake
 
 contains
@@ -165,13 +165,13 @@ contains
   !> @}
   ! ------------------------------------------------------------------
 
-  !> \ingroup methaneprocesses_wetland_methane
+  !> \ingroup methaneprocesses_wetlandMethane
   !! @{
   !> Prognostic determination of wetland fractional coverage and emission of wetland methane subroutine
   !> @author B. Amiro, J. Melton, V. Arora
-  subroutine wetland_methane (hetrores, il1, il2, ilg, wetfrac, &       ! inputs
-                              thliqg, currlat, sand, slopefrac, ta, &   ! inputs
-                              ch4WetSpec, wetfdyn, ch4WetDyn)         ! outputs
+  subroutine wetlandMethane (hetrores, il1, il2, ilg, wetfrac, &       ! inputs
+                             thliqg, currlat, sand, slopefrac, ta, &   ! inputs
+                             ch4WetSpec, wetfdyn, ch4WetDyn)           ! outputs
 
     !     20  Feb   2019 - Update code to allow namelist of params. Remove no CH4 flux if soils are
     !     J. Melton        frozen condition.
@@ -301,7 +301,7 @@ contains
     end do
 
     return
-  end subroutine wetland_methane
+  end subroutine wetlandMethane
   !! @}
   !> \namespace methaneprocesses
   !! Methane subroutines for wetland areal determination and methane emission and upland (oxic) soils methane uptake

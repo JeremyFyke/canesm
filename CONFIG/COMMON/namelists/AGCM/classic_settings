@@ -1,47 +1,30 @@
+! This file contains settings for CLASSIC in two sections, and is a concatenation of the 
+! standalone CLASSIC "job options" and "run parameters" files.
+!
+! Section 1 (Job Options)
+! =======================
+! Contains settings that define the options and switches used for CanESM/CLASSIC.
+! 
+! *** NB: Since CanESM reads a separate set of input files, all settings related to netCDF I/O have been removed 
+!         with the following exceptions:
+!
+! - The fire related settings "transientPOPD" and "fixedyearPOPD" are used in conjunction with the population density input file.
+! - The land use switch "lnduseon" should always be set to true for CanESM but settings to use a transient or fixed year land cover
+!   are set elsewhere (i.e. in the canam_settings file).
+! - The nitrogen cycle related settings are used in conjunction with the deposition/fertilizer input files.
+! - The settings ZRFH, ZRFM, ZBLD and IPCP are commented out as these are set elsewhere (i.e. CanAM routines surface.F90/sfcproc_land.F90)
+! - The snow albedo switch "isnoalb" should always be set to 1 for CanESM.
+!
+! Section 2 (Parameters)
+! ======================
+! Set parameters that are used by CLASSIC.
+!
+! The classicPFTbasic namelist is not used for CanESM but is retained for information purposes with the settings commented out. 
+
+!===============================================================================================
+! Section 1 (Job Options)
+
 &joboptions
-
-! Model grid description
-    projectedGrid = .false. ! True if you have a projected lon lat grid, false if not. Projected grids
-                            ! can only have regions referenced by the indexes, not coordinates, when 
-                            ! running a sub-region
-
-! Meteorological options:
-    readMetStartYear = 1850  ! First year of meteorological forcing to read in from the met file
-    readMetEndYear = 1870    ! Last year of meteorological forcing to read in from the met file
-    metLoop = 8 ,            ! no. of times to cycle over the read-in meteorology
-    leap = .false. ,         ! True if your meteorological forcing includes leap years. Note: If you intend to turn on 
-                             ! fire and leap is true, you need to ensure your lightning file (LGHTFile) has leap days.
-
-    allLocalTime = .false.,  !< If your gridded meteorology is relative to Greenwich then set this 
-                             !! to false. If the meteorology is all in local time set it to true. To
-                             !! determine which, look at your shortwave radiation. As you move through time 
-                             !! do you see the sun move across longitudes (allLocalTime = .false.) or across 
-                             !! latitudes (allLocalTime = .true.). It seems reanalysis (e.g. CRU-based or MERRA)
-                             !! will generally be false while climate model outputs (e.g. those from ISIMIP3 or 
-                             !! GSWP3) are generally true. This won't be used for site-level simulations 
-                             !! since your met will be coming into the model on a 30 min timestep.
-
-    ! Meteorological forcing files. 
-    ! For site-level simulations as long as you provide meteorology on the same timestep as the model physics (typically 
-    ! 30 minutes) your meteorology will be used as is. If you have no diffuse shortwave radiation file use 'NIL'.
-      metFileFss = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/tswrf_crujra.v2.2.5d_1700_2020.nc',        !< location of the incoming total shortwave radiation meteorology file
-      metFilefracFsf = '',        !< location of the incoming diffuse fraction of total shortwave radiation meteorology file (if none set empty like '')
-      metFileFdl = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/dlwrf_crujra.v2.2.5d_1700_2020.nc',        !< location of the incoming longwave radiation meteorology file
-      metFilePre = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/pre_crujra.v2.2.5d_1700_2020.nc',        !< location of the precipitation meteorology file
-      metFileTa = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/tmp_crujra.v2.2.5d_1700_2020.nc'         !< location of the air temperature meteorology file
-      metFileQa = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/spfh_crujra.v2.2.5d_1700_2020.nc',         !< location of the specific humidity meteorology file
-      metFileUv = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/wind_crujra.v2.2.5d_1700_2020.nc',         !< location of the wind speed meteorology file
-      metFilePres = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/meteorology/global/T63/CRUJRAv2.2.5d/pres_crujra.v2.2.5d_1700_2020.nc',       !< location of the atmospheric pressure meteorology file
-
-
-! Initialization and restart files
-    init_file = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/initfiles/global/initFile_CLASSIC_v1.0.nc' ,     !< location of the model initialization file
-    rs_file_to_overwrite = 'rsFile.nc' ,      ! location of the existing netcdf file that will be 
-                                              ! **overwritten** for the restart file typically here you
-                                              !  will just copy the init_file and rename it so it can be
-                                              ! overwritten.
-! Namelist of model parameters
-    runparams_file = 'configurationFiles/template_run_parameters.txt' ,    ! location of the namelist file containing the model parameters
 
 ! CTEM (biogeochemistry) switches:
  ctem_on = .true. ,     ! set this to true for using ctem simulated dynamic lai and canopy mass, else class simulated specified
@@ -57,44 +40,16 @@
                             !               tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.                         
                             ! useTracer = 2 [Not implemented yet] means the tracer is 14C and will then call a 14C decay scheme. 
                             ! useTracer = 3 [Not implemented yet] means the tracer is 13C and will then call a 13C fractionation scheme. 
-        tracerCO2file = 'inputFiles/tracerCO2.nc'  ! Tracer CO2 file, this file needs to be correctly chosen for the useTracer option. It uses the transientCO2 
-                            ! and fixedYearCO2 switches to determine how it is read in.
-
-    !CO2 switches:
-        transientCO2 = .false. , ! Read in time varying CO2 concentration from CO2File or if set to false then use only the year of fixedYearCO2 value
-        CO2File = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/CO2/TRENDY_CO2_1700-2020_GCP2021.nc' ,
-        fixedYearCO2 = 1850 ,   ! If transientCO2 = .true., this is ignored.
 
     !CH4 switches:
     
-        doMethane = .false., ! If set to .true., a methane file should be specified below.
-
-          ! Read in of atmospheric methane concentration for soil CH4 uptake. 
-          transientCH4 = .true. , ! Read in time varying CH4 concentration from CH4File or if set to false then use only the year of fixedYearCH4 value
-          CH4File = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/CH4/CH4_1700_2020_for_GCP_2021.nc',
-          fixedYearCH4 = 1850 ,   !If transientCH4 = .true., this is ignored.
-
-          ! Wetland switches:
-              ! If you wish to read in and use observed wetland fractions, there are two options. If you wish time
-              ! evolving wetland fractions set transientOBSWETF to true and give a OBSWETFFile. If you wish to use
-              ! a single year of that file set transientOBSWETF to false, give a OBSWETFFile, and set fixedYearOBSWETF
-              ! to some valid year. If you wish to use only dynamically determined wetland fractions set transientOBSWETF
-              ! to false and set fixedYearOBSWETF to -9999. The slope fractions in the init_file will then be used to
-              ! dynamically determine wetland extent.
-              transientOBSWETF = .false. ,  ! use observed wetland fraction time series, otherwise use fixedYearOBSWETF
-              OBSWETFFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/wetland/global/T63/gcp-ch4_wetlands_1838-2017_t63_final_daily.nc',             ! Location of the netcdf file containing observed wetland fraction
-              fixedYearOBSWETF = -9999 ,    ! set the year to use for observed wetland fraction if transientOBSWETF is false.
+        doMethane = .false., 
 
     !Fire switches
-        dofire = .false. ,               ! If true the fire disturbance parameterization is turned on.
+        dofire = .true. ,               ! If true the fire disturbance parameterization is turned on.
 
-            transientPOPD = .false. ,    ! Read in time varying population density from POPDFile or if set to false then use only the year of fixedYearPOPD.
-            POPDFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/population/global/T63/popd_trendyv10_1700_2020_t63_chunked.nc' ,
+            transientPOPD = .false. ,   ! Read in time varying population density or if set to false then use only the year of fixedYearPOPD.
             fixedYearPOPD = 1850 ,      ! If transientPOPD = .true., this is ignored.
-
-            transientLGHT= .false.      !use lightning strike time series, otherwise use fixedYearLGHT
-            LGHTFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/lightning/global/T63/lisotd_1995_2014_climtlgl_lghtng_as_ts_1700_2050_chunked.nc' , ! Location of the netcdf file containing lightning strike values
-            fixedYearLGHT = 1850 ,    ! set the year to use for lightning strikes if transientLGHT is false.
 
     ! Competition switches:
         PFTCompetition = .false. ,      ! If true, competition between PFTs for space on a grid cell is implimented
@@ -105,28 +60,19 @@
                                         ! (while setting all pools to zero)
 
     ! Land Use switches:
-        ! If you wish to use your own PFT fractional covers (specified in the init_file), set fixedYearLUC to -9999, otherwise set it
-        ! to the year of land cover you want to use. If you wish to have transient land cover changes, set
-        ! lnduseon to true, it will update the fractional coverages from LUCFile. When lnduseon is false it is
-        ! not updated beyond the initial read in of landcover for fixedYearLUC, or if -9999 then the LUCFile is
-        ! not used at all.
         lnduseon = .true. ,
-        LUCFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/landcover/global/T63/LUH_HYDE_TRENDY_2021_v10_based_crop_landcover_9_CTEM_fractions_1700_2021_T63.nc'
-        fixedYearLUC = 1850 ,
 
     ! Nitrogen cycle switches:
         Ncycle_on = .false. ,  !< set this to true to run all the subroutines associated with nitrogen cycle.
   
        ! Fertilizer:
           fertilizeron = .true. ,
-          transientFER = .false. ,  ! Read in time varying N fertilizer from FERFile or if set to false then use only the year of fixedYearFER.
-          FERFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/nitrogen/global/T63/t63_NMIP_N_fertilizer_1700_2020.nc',
+          transientFER = .false. ,  ! Read in time varying N fertilizer or if set to false then use only the year of fixedYearFER.
           fixedYearFER = 1850 ,
        
        ! Deposition:
           depositionon = .true. ,
-          transientDEP = .false. ,  ! Read in time varying N deposition from DEPFile or if set to false then use only the year of fixedYearDEP.
-          DEPFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/nitrogen/global/T63/t63_1700_2020_input4MIPs_hist_plus_ssp585_nitrogen_deposition.nc',
+          transientDEP = .false. ,  ! Read in time varying N deposition or if set to false then use only the year of fixedYearDEP.
           fixedYearDEP = 1850 ,
 
 ! Physics switches:
@@ -139,10 +85,10 @@
                   !most atmospheric models the bottom is assumed to lie at the local surface roughness length, 
                   ! i.e. where the horizontal wind speed is zero; for such simulations IZREF is set to 2. For 
                   ! all other cases, including sites using field data, it should be set to 1.
-    ZRFH = 40.0,  ! The reference heights at which the energy variables (air temperature and specific humidity) are provided. When 
+   !ZRFH = 40.0,  ! The reference heights at which the energy variables (air temperature and specific humidity) are provided. When 
                   ! using field data this is the measurement height. 
-    ZRFM = 40.0,  ! The reference heights at which the momentum variables (wind speed) are provided. When using field data this is the measurement height. 
-    ZBLD = 50.0,  ! The atmospheric blending height.  Technically this variable depends on the length scale of the
+   !ZRFM = 40.0,  ! The reference heights at which the momentum variables (wind speed) are provided. When using field data this is the measurement height. 
+   !ZBLD = 50.0,  ! The atmospheric blending height.  Technically this variable depends on the length scale of the
                   ! patches of roughness elements on the land surface, but this is difficult to ascertain.  Usually it is assigned a value of 50 m.
     ISLFD = 0 ,   ! This switch indicates which surface layer flux stability
                   ! correction and screen-level diagnostic subroutines are to be
@@ -157,7 +103,7 @@
                   ! model with staggered vertical thermodynamic and momentum
                   ! levels, ISLFD must be set to 2, since FLXSURFZ allows inputs
                   ! on staggered levels and DRCOEF does not.)
-    IPCP = 4 ,    ! if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 C. if ipcp=2, a linear partitioning of precipitation between
+   !IPCP = 4 ,    ! if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 C. if ipcp=2, a linear partitioning of precipitation between
                   ! rainfall and snowfall is done between 0 C and 2 C. if ipcp=3, rainfall and snowfall are partitioned according to
                   ! a polynomial curve between 0 C and 6 C.
     IWF = 0 ,     ! if iwf=0, only overland flow and baseflow are modelled, and the ground surface slope is not modelled. if iwf=n (0<n<4),
@@ -165,7 +111,6 @@
     isnoalb = 1 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used. 
                   ! if it is set to 1, the new four-band routines are used. 
                   ! At present, the four band algorithm is NOT recommended to be used offline.
-    alb4BandParamsFile = '/space/hall3/sitestore/eccc/crd/ccrp/scrd530/classic_inputs/albedo_lookup/classic4BandAlbedoLookUpFile.nc',  ! Look up table file for the 4-band albedo parameterization (if isnoalb = 0 set empty like '')
 
  ! Iteration scheme
     ! ITC, ITCG and ITG are switches to choose the iteration scheme to be used in calculating the canopy or ground surface temperature
@@ -187,56 +132,13 @@
     IALS = 0 ,  ! Snow albedo
     IALG = 0 ,  ! Soil albedo
 
-! Output options:
-
-    output_directory = 'outputFiles' ,        !< Directory where the output netcdfs will be placed
-    xmlFile = 'configurationFiles/outputVariableDescriptors.xml' ,  !< location of the xml file that outlines the possible netcdf output files
-
-    doperpftoutput = .false. ,   ! Switch for making extra output files that are at the per PFT level
-    dopertileoutput = .false. , ! Switch for making extra output files that are at the per tile level
-
-    ! NOTE: the half hourly and daily output files will work for leap years OR metloop > 1 but not both of those
-    ! options. The monthly and annual output files can handle both. 
-    
-    dohhoutput = .false. ,      ! Switch for making half hourly output files 
-    JHHSTD = 166 ,                ! day of the year to start writing the half-hourly output
-    JHHENDD = 185 ,             ! day of the year to stop writing the half-hourly output
-    JHHSTY = 1901 ,             ! simulation year (iyear) to start writing the half-hourly output
-                                ! **If metLoop > 1, this must equal readMetStartYear**
-                                ! **If leap = true, this must equal readMetStartYear (for metLoop = 1 as well)**
-    JHHENDY = 1901 ,            ! simulation year (iyear) to stop writing the half-hourly output
-
-    dodayoutput = .false. ,     ! Switch for making daily output files 
-    JDSTD = 20 ,                ! day of the year to start writing the daily output
-    JDENDD = 30 ,               ! day of the year to stop writing the daily output (NOTE: if you have leap = .true.,
-                                ! and you want all days written, this needs to be 366 to get the final day of the year written!)
-    JDSTY = 1902 ,              ! simulation year (iyear) to start writing the daily output
-                                ! **If metLoop > 1, this must equal readMetStartYear**
-                                ! **If leap = true, this must equal readMetStartYear (for metLoop = 1 as well)**
-    JDENDY = 1903 ,             ! simulation year (iyear) to stop writing the daily output
-
-    domonthoutput = .true. ,    ! Switch for making monthly output files 
-    JMOSTY = 1860 ,             ! Year to start writing out the monthly output files. 
-                                ! **If metLoop > 1, this must equal readMetStartYear**
-    
-    doAnnualOutput = .true. ,   ! Switch for making annual output files 
-
-    doChecksums = .false.,      ! checksums can be generated if you wish to ensure you are making no
-                                ! functional changes to the model results. See the CLASSIC documentation and
-                                ! the regression_testing tool.
-    
-    Comment = ' test '          ! Comment about the run that will be written to the output netcdfs
-
  /
 
-&canesm_options
+! End Section 1
+!===============================================================================================
 
-! Running CanESM
-    agcm_classic_on = .true. ! True if running CLASSIC within CanESM.
-
-/
-
-This area can be used for comments about the run.
+!===============================================================================================
+! Section 2 (Parameters)
 
 &classicPFTbasic
 
@@ -244,13 +146,13 @@ This area can be used for comments about the run.
 
 ! The three parameters below must not be set when the model is compiler in classicParams.f90 (near line 146)
 ! Number of PFTs considered by the physics subroutines. This is just a test and must match the initialization file and classicParams.f90.
-testican = 4 ,    
+!testican = 4 ,    
 
 ! Number of CTEM level PFTs. This is just a test and must match the initialization file and classicParams.f90.
-testicc = 9 ,           
+!testicc = 9 ,           
 
 ! Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs associated with a single CLASS PFT. This is just a test and must match classicParams.f90.
-testl2max = 3 ,         
+!testl2max = 3 ,         
 
 /
 
@@ -967,7 +869,8 @@ kn(10:12)  =0.46, 0.44, 0.00,
 ! disturbance parameters: ------------
 
     !< min. and max. vegetation biomass thresholds to initiate fire, \f$kg c/m^2\f$
-    bmasthrs_fire = 0.4, 1.2,
+    !< bmasthrs_fire = 0.4, 1.2,
+    bmasthrs_fire = 0.5, 1.3,
 
     !< extinction moisture content for estimating vegetation fire likeliness due to soil moisture
     extnmois_veg  = 0.3,
@@ -979,7 +882,8 @@ kn(10:12)  =0.46, 0.44, 0.00,
     lwrlthrs      = 0.25,
 
     !< higher cloud-to-ground lightning threshold for fire likelihood flashes/km^2.year ! FireMIP value: 1.0
-    hgrlthrs      = 10.0,
+    !< hgrlthrs      = 10.0,
+    hgrlthrs      = 12.0,
 
     !>parameter m (mean) and b of logistic distribution used for \n
     !>**Parmlght was increased to 0.8 to make it so areas with higher amounts of
@@ -989,7 +893,8 @@ kn(10:12)  =0.46, 0.44, 0.00,
     parblght    = 0.1,    !< estimating fire likelihood due to lightning
 
     !< typical area representing ctem's fire parameterization (km2) ! FireMIP value: 300.0
-    reparea     = 500.0,
+    !< reparea     = 500.0,
+    reparea     = 1000.0,
 
     !< threshold of population density (people/km2) [Kloster et al., biogeosci. 2010]
     popdthrshld = 300.0,
@@ -1705,3 +1610,6 @@ kn(10:12)  =0.46, 0.44, 0.00,
     ! equivalent co2 fertilization effect that model actually gives without any photosynthesis down-regulation
       gamma_m = 0.95,
 /
+
+! End Section 2
+!===============================================================================================
