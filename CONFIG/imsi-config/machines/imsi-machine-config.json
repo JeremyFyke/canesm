@@ -148,7 +148,8 @@
                              "intel/2020.1.217",
                              "openmpi/4.0.3", 
                              "netcdf-fortran-mpi/4.5.2",
-                             "esmf/8.0.1"
+                             "esmf/8.0.1",
+                             "cdo/2.0.5"
                             ],
                     "unload": []
                 },
