@@ -11,7 +11,8 @@ flag="prod"
 
 for i in *-$runid_suffix; do 
    echo "Checking ${i}" 
-   exp=`basename $i ${runid_suffix} | cut -d'-' -f1`
+   exp=`basename $i ${runid_suffix}`
+   exp="${exp%-}" # strip trailing "-"
    if [ "${exp}" == "omip" ] ; then
         ogcm_final=${answers_dir}/${exp}.${flag}.*.final.state
         cdate=`basename $ogcm_final | cut -d'.' -f3`
