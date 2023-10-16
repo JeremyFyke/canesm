@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<variableSet type="CLASS" version="1.2" created="2023/6/21">
+<variableSet type="CLASS" version="1.2" created="2023/9/11">
     <group type="class">
         <variable id="0" includeBareGround="false" dormant="false">
             <standardName>Net Shortwave Surface Radiation</standardName>
@@ -243,7 +243,7 @@
         </variable>
         <variable id="7" includeBareGround="false" dormant="false">
             <standardName>Precipitation</standardName>
-            <longName>Preciptiation, includes both solid and liquid phases</longName>
+            <longName>Precipitation, includes both solid and liquid phases</longName>
             <shortName>pr</shortName>
             <defaultUnits>kg m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
@@ -2949,6 +2949,18 @@
                 <units>kg m$^{-2}$ s$^{-1}$</units>
             </variant>
         </variable>
+        <variable id="104" includeBareGround="false" dormant="false">
+            <standardName>Leaf status or mode</standardName>
+            <longName>Leaf status (1-max. growth, 2-normal growth, 3-fall for deciduous species or harvest for crops, 4-no leaves/dormant)</longName>
+            <shortName>lfstatus</shortName>
+            <defaultUnits>-</defaultUnits>
+            <variant>
+                <timeFrequency>daily</timeFrequency>
+                <outputForm>pft</outputForm>
+                <nameInCode>lfstatus_d</nameInCode>
+                <units>-</units>
+            </variant>
+        </variable>
     </group>
     <group type="land_fire">
         <variable id="110" includeBareGround="false" dormant="false">
@@ -3541,35 +3553,36 @@
             <standardName>mortality rate</standardName>
             <longName>mortality rate</longName>
             <shortName>mm</shortName>
-            <defaultUnits>day-1</defaultUnits>
+            <defaultUnits>day$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>pft</outputForm>
                 <nameInCode>mm_yr</nameInCode>
-                <units>day-1</units>
+                <units>day$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>pft</outputForm>
                 <nameInCode>mm_mo</nameInCode>
-                <units>day-1</units>
-            </variant>        </variable>
+                <units>day$^{-1}$</units>
+            </variant>       
+        </variable>
         <variable id="162" includeBareGround="false" dormant="false">
             <standardName>colonization rate</standardName>
             <longName>colonization rate</longName>
             <shortName>cc</shortName>
-            <defaultUnits>day-1</defaultUnits>
+            <defaultUnits>day$^{-1}$</defaultUnits>
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>pft</outputForm>
                 <nameInCode>cc_yr</nameInCode>
-                <units>day-1</units>
+                <units>day$^{-1}$</units>
             </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>pft</outputForm>
                 <nameInCode>cc_mo</nameInCode>
-                <units>day-1</units>
+                <units>day$^{-1}$</units>
             </variant>
         </variable>
     </group>

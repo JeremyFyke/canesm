@@ -70,8 +70,8 @@ contains
     real :: termr                                       !< temp var
     real :: amount                                      !< temp var
     real :: botthick                                    !< temp var
-    real :: bturblyr                                    !< temp var
-    real :: kbturblyr                                   !< temp var
+    real :: bturblyr                                    !< depth to which bioturbation is vigorous and diffusion coefficient is not reduced [m]
+    real :: kbturblyr                                   !< depth of deepest layer where bioturbation occurs [m]
     real :: soilCchange(ilg,iccp1,ignd)
     real :: litterchange(ilg,iccp1,ignd)
     real :: diffus                                      !< diffusion coefficient used (either cryodiffus or biodiffus)
