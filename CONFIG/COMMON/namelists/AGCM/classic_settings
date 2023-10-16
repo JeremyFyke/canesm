@@ -43,7 +43,7 @@
 
     !CH4 switches:
     
-        doMethane = .false., 
+        doMethane = .true., 
 
     !Fire switches
         dofire = .true. ,               ! If true the fire disturbance parameterization is turned on.
