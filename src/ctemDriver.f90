@@ -135,7 +135,7 @@ contains
     use turnoverMod,               only : turnoverStemRoot, updatePoolsTurnover
     use applyAllometry,            only : allometry
     use tracerModule,              only : prepTracer, doTracerBalance, checkTracerBalance
-    use methaneProcesses,          only : soil_ch4uptake, wetland_methane
+    use methaneProcesses,          only : soil_ch4uptake, wetlandMethane
     use soilCProcesses,            only : turbation
     use allocateCarbon,            only : allocate, updatePoolsAllocateRepro
 
@@ -837,10 +837,10 @@ contains
     if (doMethane) then 
       
       !> Find CH4 wetland area (if not prescribed) and emissions:
-      call  wetland_methane(hetrores, il1, il2, ilg, & ! In
-                          wetfrac, thliq, currlat, sand, &   ! In
-                          slopefrac, ta, & ! In
-                          ch4WetSpec, wetfdyn, ch4WetDyn) ! Out
+      call  wetlandMethane(hetrores, il1, il2, ilg, & ! In
+                           wetfrac, thliq, currlat, sand, &   ! In
+                           slopefrac, ta, & ! In
+                           ch4WetSpec, wetfdyn, ch4WetDyn) ! Out
 
       !> Calculate the methane that is oxidized by the soil sink
       call soil_ch4uptake(il1, il2, ilmos, ilg, tbar, & ! In

@@ -1,4 +1,3 @@
-
 !> \file
 !! Assigns thermal and hydraulic properties to soil layers based on sand/clay content, or soil type.
 !! Also calculates permeable thickness of soil layers, and wet and dry surface albedo for mineral soils.
@@ -311,18 +310,24 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
           THLMIN(I,M,J) = 0.04
           BI    (I,M,J) = 0.159 * CLAY(I,M,J) + 2.91
           PSISAT(I,M,J) = 0.01 * EXP( - 0.0302 * SAND(I,M,J) + 4.33)
-          if (KsatScalaron) then
-            !This is a newer exp. dist. with a scalar of 0.01 below about 1m
 
+          if (KsatScalaron) then
+#if defined without_agcm_
             ! Exp dist Ksat
+            !This is a newer exp. dist. with a scalar of 0.01 below about 1m
             ! x =  max(0.01,exp(3.5(y+0.2)))
 
             SCALAR = MAX(0.01, EXP((((ZBOTW(I,M,J) - (DELZW(I,M,J) * 0.5)) * (-1.0)) + 0.2) * 3.5))
             ! SCALAR = MAX(0.05, EXP((((ZBOTW(I,M,J) - (DELZW(I,M,J) * 0.5)) * (-1.0)) + 0.2) * 1.5)) ! test a modified scalar (G.M.)
             GRKSAT(I,M,J) = 7.0556E-6 * (EXP(0.0352 * SAND(I,M,J) - 2.035)) * SCALAR
+#else
+            SCALAR = MAX(0.020,EXP((((ZBOTW(I,M,J)-(DELZW(I,M,J)*0.5))*-1.0)+0.231)*3.0)) 
+            GRKSAT(I,M,J)=(7.0556E-6*(EXP(0.0352*SAND(I,M,J) - 2.035))) * SCALAR
+#endif
           else
             GRKSAT(I,M,J) = 7.0556E-6 * (EXP(0.0352 * SAND(I,M,J) - 2.035))
           end if
+
           THLRAT(I,M,J) = 0.5 ** (1.0 / (2.0 * BI(I,M,J) + 3.0))
           VSAND = SAND(I,M,J) / (RHOSOL * 100.0)
           VORG = ORGM(I,M,J) / (RHOOM * 100.0)
@@ -353,6 +358,6 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
       end do
     end do
   end do ! loop 300
-  !
+
   return
 end subroutine soilProperties
