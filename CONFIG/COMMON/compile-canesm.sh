@@ -182,6 +182,8 @@ if (( CODE_CHECKS == 1 )) ; then
     [[ $? -ne 0 ]] && exit 1
 fi
 
+nb_error=0
+
 #===========================
 # Compile Desired Components
 #===========================
@@ -242,13 +244,13 @@ if (( compile_diags == 1 )) ; then
         # compile
         ( make COMPILER_TEMPLATE=${make_template} \
             -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1                    \
-              && echo '  CanDIAG:Compilation Succeed' || echo '  CanDIAG:Compilation failed' ) & 
+            && echo '  CanDIAG:Compilation Succeed' || ( echo '  CanDIAG:Compilation failed' ; nb_error+=1 ) ) & 
 
     else
         echo "Using CanDIAG Reference Library..."
         # clean existing links/dirs and swallow warnings about no arguments
         ( make clean 2>&1                    \
-              && echo '  CanDIAG:Compilation Succeed' || echo '  CanDIAG:Compilation failed'
+              && echo '  CanDIAG:Compilation Succeed' || ( echo '  CanDIAG:Compilation failed' ; nb_error+=1 ) 
         ln -s ${CANDIAG_REF_PATH}/build/bin bin ) & 
     fi
     cd $WRK_DIR
@@ -270,7 +272,7 @@ if (( compile_atmos == 1 )) ; then
         $MAKE_CMD agcm32bit=$agcm32bit                                          \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
-             && echo '  CanAM:Compilation Suceed' || echo '  CanAM:Compilation failed'
+             && echo '  CanAM:Compilation Suceed' || (echo '  CanAM:Compilation failed' ; nb_error+=1 )
     ) &
 fi
 
@@ -289,7 +291,7 @@ if (( compile_cpl == 1 )) ; then
     (   cd $CPL_build_dir;                                                      \
         $MAKE_CMD MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}     \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
-             && echo '  CanCPL:Compilation Suceed' || echo '  CanCPL:Compilation failed'
+             && echo '  CanCPL:Compilation Suceed' || ( echo '  CanCPL:Compilation failed' ; nb_error+=1 )
     ) &
 fi
 
@@ -297,7 +299,7 @@ fi
 # Compile CanNEMO
 #-----------------
 if (( compile_nemo == 1 )) ; then
-    echo "Compiling CanNEMO..."
+    (( nemo_use_xios_server == 1 )) && echo "Compiling CanNEMO+XIOS..." || echo "Compiling CanNEMO..."
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${canesm_src}/CanNEMO
@@ -314,7 +316,7 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=(    nemo_env=${nemo_env} )
     nemo_opts+=( util_env=${UTIL_ENV} )
     nemo_opts+=( util_arch=make.template.${COMPILER} )
-    nemo_opts+=( xios_comp_np=8 xios_arch=$xios_arch )
+    nemo_opts+=( xios_comp_np=8 xios_arch=$xios_arch xios_comp=$nemo_use_xios_server )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
@@ -323,12 +325,17 @@ if (( compile_nemo == 1 )) ; then
     # compile nemo executable
     echo 'build-nemo '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
     build-nemo -s "move" "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 && 
-    echo '  CanNEMO:Compilation Suceed' || echo '  CanNEMO:Compilation failed' & 
+    echo '  CanNEMO:Compilation Suceed' || ( echo '  CanNEMO:Compilation failed' ; nb_error+=1 ) & 
 fi
 
 wait
-echo "Compiling ALL - DONE!"
-echo "Check for compilation errors in .compile-canesm-*$$.log !"
+if (( nb_error == 0  )); then
+    echo "Compiling ALL - DONE!" 
+    echo "Check for compilation logs in .compile-canesm-*$$.log !"
+else
+    echo "Compiling ALL - FAILED!" 
+    echo "Check for compilation errors in .compile-canesm-*$$.log !"
+fi
 
 #================================================
 # Store Executables (ocean done within build-nemo)
