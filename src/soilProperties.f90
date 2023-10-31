@@ -18,7 +18,8 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
                              grksmoss, hcpmoss, THPORG, THRORG, THMORG, BORG, &
                              PSISORG, GRKSORG, TCICE, TCSAND, TCCLAY, TCOM, &
                              RHOSOL, RHOOM, HCPICE, HCPOM, HCPSND, HCPCLY, &
-                             ALWV, ALWN, ALDV, ALDN
+                             ALWV, ALWN, ALDV, ALDN, &
+                             MIN_KSAT_FRAC, ADD_2_DEPTH, EXP_DECAY_PARM
 
   implicit none
   !
@@ -312,21 +313,13 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
           PSISAT(I,M,J) = 0.01 * EXP( - 0.0302 * SAND(I,M,J) + 4.33)
 
           if (KsatScalaron) then
-#if defined without_agcm_
-            ! Exp dist Ksat
-            !This is a newer exp. dist. with a scalar of 0.01 below about 1m
-            ! x =  max(0.01,exp(3.5(y+0.2)))
-
-            SCALAR = MAX(0.01, EXP((((ZBOTW(I,M,J) - (DELZW(I,M,J) * 0.5)) * (-1.0)) + 0.2) * 3.5))
-            ! SCALAR = MAX(0.05, EXP((((ZBOTW(I,M,J) - (DELZW(I,M,J) * 0.5)) * (-1.0)) + 0.2) * 1.5)) ! test a modified scalar (G.M.)
-            GRKSAT(I,M,J) = 7.0556E-6 * (EXP(0.0352 * SAND(I,M,J) - 2.035)) * SCALAR
-#else
-            SCALAR = MAX(0.020,EXP((((ZBOTW(I,M,J)-(DELZW(I,M,J)*0.5))*-1.0)+0.231)*3.0)) 
-            GRKSAT(I,M,J)=(7.0556E-6*(EXP(0.0352*SAND(I,M,J) - 2.035))) * SCALAR
-#endif
+            ! Exponential distribution Ksat with a scalar of MIN_KSAT_FRAC below about 1m
+            ! x =  max(MIN_KSAT_FRAC,exp(EXP_DECAY_PARM(y+ADD_2_DEPTH)))
+            SCALAR = MAX(MIN_KSAT_FRAC,EXP((((ZBOTW(I,M,J)-(DELZW(I,M,J)*0.5))*-1.0)+ADD_2_DEPTH)*EXP_DECAY_PARM))
           else
-            GRKSAT(I,M,J) = 7.0556E-6 * (EXP(0.0352 * SAND(I,M,J) - 2.035))
+            SCALAR = 1.0
           end if
+          GRKSAT(I,M,J) = (7.0556E-6 * EXP(0.0352 * SAND(I,M,J) - 2.035)) * SCALAR
 
           THLRAT(I,M,J) = 0.5 ** (1.0 / (2.0 * BI(I,M,J) + 3.0))
           VSAND = SAND(I,M,J) / (RHOSOL * 100.0)

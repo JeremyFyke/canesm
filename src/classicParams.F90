@@ -288,6 +288,10 @@ module classicParams
   real, dimension(soilcolrinds)  :: ALDV !< Lookup tables for dry visible soil albedos based on soil colour index
   real, dimension(soilcolrinds)  :: ALDN !< Lookup tables for dry NIR soil albedos based on soil colour index
 
+  real :: MIN_KSAT_FRAC   !< Parameters for computing the exponential distribution scalar 
+  real :: ADD_2_DEPTH     !< for saturated hydraulic conductivity (GRKSAT).
+  real :: EXP_DECAY_PARM  !<  
+
   ! DRCOEF parameters: ----------------------
   ! FLAG has some but poorly documented COMBAK
 
@@ -852,6 +856,9 @@ contains
         ALWN, &
         ALDV, &
         ALDN, &
+        MIN_KSAT_FRAC, &
+        ADD_2_DEPTH, &
+        EXP_DECAY_PARM, &
         WSNCAP, &
         nonSoilPondLim, &
         bareSoilPondLim, &
