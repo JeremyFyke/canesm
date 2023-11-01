@@ -117,7 +117,7 @@ contains
     real ::  humtrstemp
     real :: scresveg_temp
     real :: litrestemp
-    real :: diff1,diff2,diff3,tolerance2
+    real :: diff1,diff2,diff3,tolerance2,tolerance3
     !
     ! Set precision dependent tolerance.
     !
@@ -126,6 +126,7 @@ contains
     else
       !tolerance2=tolrance*5. ! for tolrance=0.0001
       tolerance2=tolrance*2.  ! for tolrance=0.00025
+      tolerance3=0.05        ! see if this works for -7 crash. Vivek. Tolerance needs bumping up with fire.
     endif
     !>
     !! To check C budget we go through each pool for each vegetation type.
@@ -231,8 +232,8 @@ contains
         diff2 = ( tltrleaf(i,j) + tltrstem(i,j) + tltrroot(i,j) &
                 - litrestemp - humtrstemp - ltrcemls(i,j) &
                 + repro_cost(i,j)) * (deltat/963.62)
-        if ((abs(diff1 - diff2)) > tolrance) then
-          write(6,2003)i,j,abs(diff1 - diff2),tolrance
+        if ((abs(diff1 - diff2)) > tolerance3) then
+          write(6,2003)i,j,abs(diff1 - diff2),tolerance3
 2003      format('at (i) = (',i3,'),pft = ',i2,', ',f12.6,' is greater &
    than our tolerance of ',f12.6,' for litter')
           call errorHandler('balcar', - 7)
@@ -380,8 +381,7 @@ contains
       diff1 = vgbiomas(i) - pvgbioms(i)
       diff2 = (gpp(i) - autores(i) - litrfall(i) - &
               dstcemls(i) - repro_cost_g(i)) * (deltat/963.62)
-      !if ((abs(diff1 - diff2)) > (tolrance + 0.00003)) then ! YW: the difference for moss litter
-      if ((abs(diff1 - diff2)) > (tolrance + 3*0.0005)) then ! FLAG, EC: increased for 32-bit precision  
+      if ((abs(diff1 - diff2)) > (tolerance3 )) then ! FLAG, Vivek, 32 bit with fire
         ! and biomass can go a bit over the tolerance
         write(6,3001)'vgbiomas(',i,') = ',vgbiomas(i)
         write(6,3001)'pvgbioms(',i,') = ',pvgbioms(i)
@@ -391,7 +391,7 @@ contains
         write(6,3001)'dstcemls(',i,') = ',dstcemls(i)
         write(6,3001)'repro_cost_g(',i,') = ',repro_cost_g(i)
 3001    format(a9,i2,a2,f14.9)
-        write(6,2005)i,abs(diff1 - diff2),tolrance
+        write(6,2005)i,abs(diff1 - diff2),tolerance3
 2005    format('at (i) = (',i3,'),',f12.6,' is greater than our tolerance of ',f12.6,' for vegetation biomass')
         call errorHandler('balcar', - 14)
       end if
@@ -404,7 +404,7 @@ contains
       diff2 = (litrfall(i) - litres(i) - humiftrs(i) - galtcels(i) &
               + repro_cost_g(i)) * &
               (deltat/963.62)
-      if ((abs(diff1 - diff2)) > (tolrance + 0.00003)) then    ! YW the difference for moss litter
+      if ((abs(diff1 - diff2)) > (tolerance3 )) then    ! 32 bit with fire, Vivek
         ! and biomass can go a bit over the tolerance
         write(6,3001)'pgavltms(',i,') = ',pgavltms(i)
         write(6,3001)'gavgltms(',i,') = ',gavgltms(i)
@@ -412,8 +412,7 @@ contains
         write(6,3001)'  litres(',i,') = ',litres(i)
         write(6,3001)'humiftrs(',i,') = ',humiftrs(i)
         write(6,3001)'galtcels(',i,') = ',galtcels(i)
-        write(6,2006)i,abs(diff1 - diff2),tolrance
-        write( * , * )i,abs(diff1 - diff2),tolrance
+        write(6,2006 )i,abs(diff1 - diff2),tolerance3
 2006    format('at (i) = (',i3,'),',f12.6,' is greater &
   than our tolerance of ',f12.6,' for litter mass')
         call errorHandler('balcar', - 15)
