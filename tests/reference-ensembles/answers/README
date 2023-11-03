@@ -15,27 +15,27 @@ Where RUNTYPE maps onto runmode/configs in the following manner:
     RUNTYPE         RUNMODE                     CONFIG
     omip        :   OMIP                        OMIP
     adev        :   CanAM-Dev-2003-2008         AMIP
-    mam-adev    :   CanAM-MAM-Dev-2003-2008     AMIP 
+    mam-adev    :   CanAM-MAM-Dev-2003-2008     AMIP
     pict        :   NEMO-AGCM-pi                ESM
     pifree      :   NEMO-AGCM-relaxed-co2       ESM
     pirlx       :   NEMO-AGCM-pi-free-co2       ESM
     hist        :   NEMO-AGCM-hist              ESM
     ssp         :   NEMO-AGCM-ssp585            ESM
     rco2        :   NEMO-AGCM-hist-relaxed-co2  ESM
-    fco2        :   NEMO-AGCM-hist-free-co2     ESM 
+    fco2        :   NEMO-AGCM-hist-free-co2     ESM
     4xco2       :   NEMO-AGCM-4xCO2             ESM
     1ppy        :   NEMO-AGCM-1ppy              ESM
     dcpp        :   NEMO-AGCM-dcpp-assim        ESM
     init        :   CanESM-init                 ESM
-    maminit     :   CanESM-dynMAM71-init        ESM
+    maminit     :   CanESM-dynMAM-init          ESM
 
 and the two FLAGS options represent:
 
     prod    -> the default flags used for production simulations
     repro   -> more conservative flags that limit the amount of optimization the compiler might do,
-                thereby improving reproducibility 
+                thereby improving reproducibility
 
-Note that the CanAM-PAM runmode CAN be ran as part of the AMIP DECK+ ensemble, but there are currently 
+Note that the CanAM-PAM runmode CAN be ran as part of the AMIP DECK+ ensemble, but there are currently
 three issues:
     1. the PAM run leaves ~1TB of data on disk
     2. the year test takes 8+ hours to complete and
@@ -43,7 +43,7 @@ three issues:
 As such, users should not run this runmode in their default tests. However, during the review process,
 developers may be asked to confirm that this runmode still works
 
-For specifics on what restarts were used to produce these runs, see the reference ensemble tables. 
+For specifics on what restarts were used to produce these runs, see the reference ensemble tables.
 
 ***********************************************************
 * For information on how to launch your own deck+ ensemble
