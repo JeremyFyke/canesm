@@ -79,6 +79,40 @@ mkdir ocean_diag
 (cd ocean_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/ocean_diag.tsk    
 )
 
+echo "Run netcdf conversion"
+#--- first populate an experiment table for this run
+# TODO: think on a better place to contain this
+cp ${exp_table_template} $ncconv_exptab
+
+# branch time in parent
+BTIP_year=$(strip_leading_zeros ${parent_branch_time%_*})
+BTIP_mnth=$(strip_leading_zeros ${parent_branch_time#*_m})
+if (( BTIP_mnth == 12 )); then 
+    tmp_yr=$((BTIP_yr+1))
+    tmp_yr=$(printf '%04d' "$tmp_yr") # pad to four digits
+    branch_time_in_parent=${tmp_yr}:01:01:00
+else
+    tmp_yr=$(printf '%04d' "$BTIP_yr") # pad to four digits
+    tmp_mnth=$((BTIP_mnth+1))
+    tmp_mnth=$(printf '%02d' "$tmp_mnth") # pad to two digits
+    branch_time_in_parent=${tmp_yr}:${tmp_mnth}:01:00
+fi
+
+# branch time in child
+BTIC_array=( ${run_start_date//-/ } )
+branch_time_in_child=${BTIC_array[0]}:${BTIC_array[1]}:${BTIC_array[2]}:00
+
+# set up entry and populate
+NEW_ENTRY="| $runid | $activity_id | $source_id | $experiment_id | $subexperiment_id "
+NEW_ENTRY=${NEW_ENTRY}"| $variant_label | | $parent_runid | $branch_time_in_parent "
+NEW_ENTRY=${NEW_ENTRY}"| $branch_time_in_child | ${run_start_time/:/m}:${run_stop_time/:/m} | $USER | ${compute_system} | | |"
+echo $NEW_ENTRY >> $ncconv_exptab
+
+#-- run the conversion!
+mkdir ncconv
+( cd ncconv;\
+  source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/wrap_up_loop/netcdf_conv.tsk )
+
 # cleanup
 source clean_run_files.sh
 

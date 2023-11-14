@@ -18,8 +18,8 @@
             "with_del_nc" :  0 ,
             "pycmor_env" : "py2_cmor_v1",
             "ncconv_cmmt" : "",
-            "ncconv_exptab_repo" : "git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git",
-            "ncconv_exptab" : "${CCRNSRC}/cmip6_experiments/cmip6_experiment.txt",
+            "ncconv_exptab_repo" : "",
+            "ncconv_exptab" : "cmip6_experiments/cmip6_experiment.txt",
             "ncconv_exptab_cmmt" : "master",
             "ncconv_tabs2conv" : "",
             "keep_vartab_pairs" :  ""
