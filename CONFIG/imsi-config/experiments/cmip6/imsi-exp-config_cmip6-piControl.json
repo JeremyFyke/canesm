@@ -2,6 +2,7 @@
     "experiments" : {
         "cmip6-piControl":{
             "experiment_id": "piControl",
+            "subexperiment_id" : "none", 
             "activity_id": "CMIP",
             "mip_era": "CMIP6",
             "model_config" : "ESM",    

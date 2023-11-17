@@ -66,47 +66,72 @@ mkdir canam_rtd
 
 echo "Run AGCM monthly diagnostics"
 mkdir canam_diag
-(cd canam_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/agcm_diag.tsk    
+(cd canam_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/agcm_diag.tsk
 )
 
 echo "Run AGCM file splitting"
 mkdir canam_split
-(cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk    
+(cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk
 )
 
 echo "Run OGCM monthly diagnostics"
 mkdir ocean_diag
-(cd ocean_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/ocean_diag.tsk    
+(cd ocean_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/ocean_diag.tsk
 )
 
 echo "Run netcdf conversion"
-#--- first populate an experiment table for this run
-# TODO: think on a better place to contain this
-cp ${exp_table_template} $ncconv_exptab
+#-- get the run conversion tables if not already created
+run_netcdf_conv_config_dir=${WRK_DIR}/config/netcdf_conv
+if ! is_directory ${run_netcdf_conv_config_dir}; then
+    # define run specific locations
+	run_variable_table_dir=${run_netcdf_conv_config_dir}/variable_tables
+	run_cmor_table_dir=${run_netcdf_conv_config_dir}/cmor_tables
+	run_source_cv_dir=${run_netcdf_conv_config_dir}/source_cv_tables
 
-# branch time in parent
-BTIP_year=$(strip_leading_zeros ${parent_branch_time%_*})
-BTIP_mnth=$(strip_leading_zeros ${parent_branch_time#*_m})
-if (( BTIP_mnth == 12 )); then 
-    tmp_yr=$((BTIP_yr+1))
-    tmp_yr=$(printf '%04d' "$tmp_yr") # pad to four digits
-    branch_time_in_parent=${tmp_yr}:01:01:00
-else
-    tmp_yr=$(printf '%04d' "$BTIP_yr") # pad to four digits
-    tmp_mnth=$((BTIP_mnth+1))
-    tmp_mnth=$(printf '%02d' "$tmp_mnth") # pad to two digits
-    branch_time_in_parent=${tmp_yr}:${tmp_mnth}:01:00
+    # define source locations
+    ncconv_dir=${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv
+    variable_table_dir=${ncconv_dir}/tables/variable_tables
+    cmor_table_dir=${ncconv_dir}/cmor_tools/cmip6-cmor-tables/Tables
+    source_cv_dir=${ncconv_dir}/cmor_tools/CMIP6_CVs
+
+    mkdir -p $run_netcdf_conv_config_dir
+	mkdir -p $run_variable_table_dir
+	mkdir -p $run_cmor_table_dir
+    mkdir -p $run_source_cv_dir
+    cp -r $variable_table_dir/* $run_variable_table_dir
+    cp -r $cmor_table_dir/* $run_cmor_table_dir
+    cp -r $source_cv_dir/* $run_source_cv_dir
 fi
 
-# branch time in child
-BTIC_array=( ${run_start_date//-/ } )
-branch_time_in_child=${BTIC_array[0]}:${BTIC_array[1]}:${BTIC_array[2]}:00
+#--- populate an experiment table for this run
+if ! is_file $ncconv_exptab; then
+    mkdir -p $(dirname $ncconv_exptab)
+    cp ${ncconv_exptab_template} $ncconv_exptab
 
-# set up entry and populate
-NEW_ENTRY="| $runid | $activity_id | $source_id | $experiment_id | $subexperiment_id "
-NEW_ENTRY=${NEW_ENTRY}"| $variant_label | | $parent_runid | $branch_time_in_parent "
-NEW_ENTRY=${NEW_ENTRY}"| $branch_time_in_child | ${run_start_time/:/m}:${run_stop_time/:/m} | $USER | ${compute_system} | | |"
-echo $NEW_ENTRY >> $ncconv_exptab
+    # branch time in parent
+    BTIP_year=$(strip_leading_zeros ${parent_branch_time%_*})
+    BTIP_mnth=$(strip_leading_zeros ${parent_branch_time#*_m})
+    if (( BTIP_mnth == 12 )); then 
+        tmp_yr=$((BTIP_year+1))
+        tmp_yr=$(printf '%04d' "$tmp_yr") # pad to four digits
+        branch_time_in_parent=${tmp_yr}:01:01:00
+    else
+        tmp_yr=$(printf '%04d' "$BTIP_yr") # pad to four digits
+        tmp_mnth=$((BTIP_mnth+1))
+        tmp_mnth=$(printf '%02d' "$tmp_mnth") # pad to two digits
+        branch_time_in_parent=${tmp_yr}:${tmp_mnth}:01:00
+    fi
+
+    # branch time in child
+    BTIC_array=( ${run_start_time//:/ } )
+    branch_time_in_child=${BTIC_array[0]}:${BTIC_array[1]}:01:00
+
+    # set up entry and populate
+    NEW_ENTRY="| $runid | $activity_id | $source_id | $experiment_id | $subexperiment_id "
+    NEW_ENTRY=${NEW_ENTRY}"| $variant_label | | $parent_runid | $branch_time_in_parent "
+    NEW_ENTRY=${NEW_ENTRY}"| $branch_time_in_child | ${run_start_time/:/m}:${run_stop_time/:/m} | $USER | ${compute_system} | | |"
+    echo $NEW_ENTRY >> $ncconv_exptab
+fi
 
 #-- run the conversion!
 mkdir ncconv

@@ -19,8 +19,9 @@
             "pycmor_env" : "py2_cmor_v1",
             "ncconv_cmmt" : "",
             "ncconv_exptab_repo" : "",
-            "ncconv_exptab" : "cmip6_experiments/cmip6_experiment.txt",
-            "ncconv_exptab_cmmt" : "master",
+            "ncconv_exptab" : "${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt",
+            "ncconv_exptab_cmmt" : "",
+            "ncconv_exptab_template": "${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt",
             "ncconv_tabs2conv" : "",
             "keep_vartab_pairs" :  ""
         },

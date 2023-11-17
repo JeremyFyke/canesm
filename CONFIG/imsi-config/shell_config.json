@@ -14,7 +14,14 @@
         "PATH" : "${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:${EXEC_STORAGE_DIR}:$WRK_DIR/bin/bin_diag:${CANESM_SRC_ROOT}/CanDIAG/diag4:${PATH}" ,
         "MPI_EXEC" : "{{mpi_exec}}",
         "start_time" : "{{start_year}}:01",
+        "run_start_time" : "{{start_year}}:01",
+        "run_stop_time"  : "{{end_year}}:12",
         "canam_rtd_staging_dir" : "{{canam_rtd_staging_dir}}",
-        "cannemo_rtd_staging_dir" : "{{cannemo_rtd_staging_dir}}"
+        "cannemo_rtd_staging_dir" : "{{cannemo_rtd_staging_dir}}",
+        "source_id"  : "{{source_id}}",
+        "variant_id" : "{{variant_id}}",
+        "activity_id"   : "{{activity_id}}",
+        "experiment_id" : "{{experiment_id}}",
+        "subexperiment_id" : "{{subexperiment_id}}"
     }
 }
