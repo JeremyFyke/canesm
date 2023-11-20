@@ -82,6 +82,7 @@ mkdir ocean_diag
 echo "Run netcdf conversion"
 #-- get the run conversion tables if not already created
 run_netcdf_conv_config_dir=${WRK_DIR}/config/netcdf_conv
+ncconv_dir=${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv
 if ! is_directory ${run_netcdf_conv_config_dir}; then
     # define run specific locations
 	run_variable_table_dir=${run_netcdf_conv_config_dir}/variable_tables
@@ -89,7 +90,6 @@ if ! is_directory ${run_netcdf_conv_config_dir}; then
 	run_source_cv_dir=${run_netcdf_conv_config_dir}/source_cv_tables
 
     # define source locations
-    ncconv_dir=${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv
     variable_table_dir=${ncconv_dir}/tables/variable_tables
     cmor_table_dir=${ncconv_dir}/cmor_tools/cmip6-cmor-tables/Tables
     source_cv_dir=${ncconv_dir}/cmor_tools/CMIP6_CVs
@@ -105,31 +105,15 @@ fi
 
 #--- populate an experiment table for this run
 if ! is_file $ncconv_exptab; then
+    # first populate a blank table
     mkdir -p $(dirname $ncconv_exptab)
     cp ${ncconv_exptab_template} $ncconv_exptab
 
-    # branch time in parent
-    BTIP_year=$(strip_leading_zeros ${parent_branch_time%_*})
-    BTIP_mnth=$(strip_leading_zeros ${parent_branch_time#*_m})
-    if (( BTIP_mnth == 12 )); then 
-        tmp_yr=$((BTIP_year+1))
-        tmp_yr=$(printf '%04d' "$tmp_yr") # pad to four digits
-        branch_time_in_parent=${tmp_yr}:01:01:00
-    else
-        tmp_yr=$(printf '%04d' "$BTIP_yr") # pad to four digits
-        tmp_mnth=$((BTIP_mnth+1))
-        tmp_mnth=$(printf '%02d' "$tmp_mnth") # pad to two digits
-        branch_time_in_parent=${tmp_yr}:${tmp_mnth}:01:00
-    fi
-
-    # branch time in child
-    BTIC_array=( ${run_start_time//:/ } )
-    branch_time_in_child=${BTIC_array[0]}:${BTIC_array[1]}:01:00
-
-    # set up entry and populate
-    NEW_ENTRY="| $runid | $activity_id | $source_id | $experiment_id | $subexperiment_id "
-    NEW_ENTRY=${NEW_ENTRY}"| $variant_label | | $parent_runid | $branch_time_in_parent "
-    NEW_ENTRY=${NEW_ENTRY}"| $branch_time_in_child | ${run_start_time/:/m}:${run_stop_time/:/m} | $USER | ${compute_system} | | |"
+    # produce the entry for this run and inject it into the table
+    NEW_ENTRY=$(${ncconv_dir}/tools/create_experiment_entry runid=$runid run_start=$run_start_time run_stop=$run_stop_time\
+                                                variant_label=$variant_label parent_runid=$parent_runid parent_branch_time=$parent_branch_time\
+                                                source_id=$source_id experiment_id=$experiment_id activity_id=$activity_id\
+                                                subexperiment_id=${subexperiment_id})
     echo $NEW_ENTRY >> $ncconv_exptab
 fi
 
