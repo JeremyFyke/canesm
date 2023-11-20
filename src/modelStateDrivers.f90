@@ -1651,6 +1651,7 @@ contains
         ! We read in only the suggested year
         i = 1 ! offline nlat is always 1 so just set
         popdinrow(i,:) = ncGet1DVar(popid,trim(popVarName),start = [lonloc,latloc,arrindex], count = [1,1,1])
+        where(popdinrow < 0) popdinrow = 0
 
       end if
 
@@ -2212,6 +2213,7 @@ contains
       else
         i = 1 ! offline nlat is always 1 so just set
         popdinrow(i,:) = POPDFromFile(arrindex)
+        where(popdinrow < 0) popdinrow = 0
       end if
 
     case ('LUC')
