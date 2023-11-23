@@ -49,7 +49,8 @@ contains
 
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
                                    c_switch
-    use ctemStateVars,      only : veg_rot, veg_gat, ctem_tile_level, tracersType
+    use ctemStateVars,      only : veg_rot, veg_gat, ctem_tile_level, tracersType, &
+                                   resetMosaicAccum
     use classStateVars,     only : class_gather, class_rotated, class_moyr_output
     use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
     use classGatherScatter, only : classGather, classScatter
@@ -886,10 +887,18 @@ contains
   
       ! This section should only execute the first time through the time loop.
   
+#if defined without_agcm_
+      !NOTE: This is called outside of CLASSIC by the AGCM driver.
       !> Assign soil thermal and hydraulic properties on the basis of the
       !! textural information read in for each of the soil layers.
-      call soilProperties(class_rot, class_gat, &
+      call soilProperties(THPROT, THRROT, THMROT, BIROT, PSISROT, GRKSROT, & ! Formerly CLASSB
+                          THRAROT, HCPSROT, TCSROT, THFCROT, THLWROT, PSIWROT, &
+                          DLZWROT, ZBTWROT, &
+                          ALGWVROT, ALGWNROT, ALGDVROT, ALGDNROT, &
+                          SANDROT, CLAYROT, ORGMROT, SOCIROT, DELZ, ZBOT, &
+                          SDEPROT, ISNDROT, IGDRROT, &
                           NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow)! Formerly CLASSB
+#endif
 
       ! Determine the active layer depth and depth to the frozen water table.
       ! Occurs once per day, usually, but need a value to start off run with.
@@ -902,6 +911,7 @@ contains
       !if (ctem_on) then
   
         call ctemInit(class_rot, vrot, vgat, ctem_tile, nltest, nmtest)
+        call resetMosaicAccum(vgat, ctem_tile, ilg, ignd)
   
       !end if   ! if (ctem_on)
 
@@ -1896,12 +1906,12 @@ contains
                   tracerMossCMassrot, tracerMossLitrMassrot)
       
       !> Accumulate variables not already accumulated but which are required by CTEM.
-      call accumulateForCTEM(class_gat, class_rot, vgat, ctem_tile, nml, ILMOS)
+      call accumulateForCTEM(class_gat, vgat, ctem_tile, nml)
 
       if (ncount == nday) then
 
         ! Find daily averages of accumulated variables for CTEM
-        call dayEndCTEMPreparation(vgat, ctem_tile, nml, nday, ILMOS)
+        call dayEndCTEMPreparation(vgat, ctem_tile, nml, nday)
 
         ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
         ! and uses daily accumulated values of variables simulated by CLASS.
@@ -2011,12 +2021,15 @@ contains
                   nmineralveg_litrgat, &! Out
                   nmineralveg_humusgat, netnmineralveg_gat, nimmobilveg_nh4gat, &! Out
                   nimmobilveg_no3gat, &! Out
-                  nvgbiomas_veggat, &! Out
+                  nvgbiomas_veggat, &! InOut
                   fNnetlandveggat, redcoeff_vcmaxgat) ! Out
 
         ! Once a year,calculate the 14C lost to decay if using the 14C tracer.
         if (useTracer == 2 .and. &
             iday == lastdoy .and. ncount == nday) call decay14C(1, nml, tracer)
+
+        ! Reset mosaic accumulator arrays.
+        call resetMosaicAccum(vgat, ctem_tile, ilg, ignd)
 
       end if  ! if (ncount==nday)
       
@@ -2329,6 +2342,9 @@ contains
       end do ! loop 420
     end do ! loop 430
 
+    ! Determine the active layer depth and depth to the frozen water table.
+    ! This only occurs once per day since they don't change rapidly.
+    if (ncount == nday) call findPermafrostVars(nmtest, nltest, iday, class_rot, class_gat)
 
     end associate
   return 

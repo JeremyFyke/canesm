@@ -498,6 +498,10 @@ contains
 
     ! only perform the rest of the subroutine if any luc is actually taking
     ! place,otherwise exit.
+    lucltrin  = 0.0
+    lucltrinn = 0.0
+    lucsocin  = 0.0
+    lucsocinn = 0.0
     do i = il1,il2
       if (luctkplc(i)) then
 
@@ -591,11 +595,7 @@ contains
         ntotdno3ms(i) = 0.0
 
         lucemcom(i) = 0.0
-        lucltrin(i) = 0.0
-        lucsocin(i) = 0.0
         lucemcomn(i) = 0.0
-        lucltrinn(i) = 0.0
-        lucsocinn(i) = 0.0
 
         bareiord(i) = 0
         chopedbm(i) = 0.0

@@ -153,10 +153,10 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   real(r8), intent(out)   :: TBARCS(ILG,IG) !< Subarea temperatures of soil layers [C]
   real(r8), intent(out)   :: TBARGS(ILG,IG) !< Subarea temperatures of soil layers [C]
 
-  real, intent(inout) :: THLIQC(ILG,IG) !< Liquid water content of soil layers under vegetation \f$[m^3 m^{-3}]\f$
-  real, intent(inout) :: THLIQG(ILG,IG) !< Liquid water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
-  real, intent(inout) :: THICEC(ILG,IG) !< Frozen water content of soil layers under vegetation \f$[m^3 m^{-3}]\f$
-  real, intent(inout) :: THICEG(ILG,IG) !< Frozen water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
+  real, intent(out)   :: THLIQC(ILG,IG) !< Liquid water content of soil layers under vegetation \f$[m^3 m^{-3}]\f$
+  real, intent(out)   :: THLIQG(ILG,IG) !< Liquid water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
+  real, intent(out)   :: THICEC(ILG,IG) !< Frozen water content of soil layers under vegetation \f$[m^3 m^{-3}]\f$
+  real, intent(out)   :: THICEG(ILG,IG) !< Frozen water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
   real, intent(out)   :: HCPC  (ILG,IG) !< Heat capacity of soil layers under vegetation \f$[J m^{-3} K^{-1}] (C_g)\f$
   real, intent(inout) :: HCPG  (ILG,IG) !< Heat capacity of soil layers in bare areas \f$[J m^{-3} K^{1}] (Cg)\f$
   real, intent(inout) :: TCTOPC(ILG,IG) !< Thermal conductivity of soil at top of layer in canopy-covered subareas

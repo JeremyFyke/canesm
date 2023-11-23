@@ -2515,6 +2515,7 @@ contains
 
     associate( &
     FSSROW => class_rot%FSSROW,      & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
+    FSGROL => class_rot%FSGROL,      & !< real, dimension(:,:) : Total shortwave radiation (tile version of FDLROW) \f$[W m^{-2} ]\f$
     fracFSFROW => class_rot%fracFSFROW, & !< real, dimension(:) : Diffuse fraction of total shortwave radiation (if provided) \f$[ ]\f$ 
     FDLROW => class_rot%FDLROW,      & !< real, dimension(:) : Downwelling longwave sky radiation \f$[W m^{-2} ]\f$ 
     FDLROT => class_rot%FDLROT,      & !< real, dimension(:,:) : Downwelling longwave sky radiation (tile version of FDLROW) \f$[W m^{-2} ]\f$ 
@@ -2618,6 +2619,7 @@ contains
     i = 1 ! always 1 offline
 
     FDLROT(I,:) = FDLROW(I)
+    FSGROL(I,:) = FSSROW(I)
     FSVHROW(I,:) = 0.5 * FSSROW(I)
     FSIHROW(I,:) = 0.5 * FSSROW(I)
     TAROW(I) = TAROW(I) + TFREZ

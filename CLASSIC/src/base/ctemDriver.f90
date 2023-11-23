@@ -298,6 +298,7 @@ contains
     real, dimension(ilg), intent(inout) :: litrmsmoss       !< moss litter C pool (kgC/m2)
     real, dimension(ilg), intent(inout) :: peatdep          !< peat depth (m)
     real, intent(inout) :: peatSoilC(ilg)              !< Peat soil C pool (kgC/m2)
+    real, dimension(ilg, icc), intent(inout) :: lmaxt, smaxt, rmaxt  !< vars to find previous year C pool max
 
     real, intent(inout) :: tracerGLeafMass(:,:)      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
     real, intent(inout) :: tracerBLeafMass(:,:)      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
@@ -361,19 +362,19 @@ contains
     real, dimension(ilg,icc), intent(out) :: autoresveg     !< PFT level autotrophic respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, dimension(ilg,icc), intent(out) :: litrfallveg    !<
     real, dimension(ilg,icc), intent(out) :: roottemp       !< root temperature, k
-    real, dimension(ilg,icc), intent(out) :: emit_co2       !< carbon dioxide emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_co        !< carbon monoxide emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_ch4       !< methane emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_nmhc      !< non-methane hydrocarbons emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_nh3       !< ammonia emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_co2       !< carbon dioxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_co        !< carbon monoxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_ch4       !< methane emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_nmhc      !< non-methane hydrocarbons emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_nh3       !< ammonia emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(inout) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: bterm_veg      !< biomass term for fire probabilty calc
     real, dimension(ilg), intent(out) :: lterm              !< lightning term for fire probabilty calc
     real, dimension(ilg,icc), intent(out) :: mterm_veg      !< moisture term for fire probabilty calc
@@ -563,7 +564,6 @@ contains
     real :: lygleafmasmax(ilg,icc)!< last year maximum of the gleafmas
     real :: lystemmassmax(ilg,icc)!< last year maximum of the stemmass
     real :: lyrootmassmax(ilg,icc)!< last year maximum of the rootmass
-    real :: lmaxt(ilg,icc), smaxt(ilg,icc), rmaxt(ilg,icc)  !<temp vars to find previous year C pool max
     real :: ccost_nuptake(ilg,icc)!< carbon cost associated to active nitrogen uptake (\f$kg C/m^2\f$)
     real :: lfthrs(ilg,icc)       !< threshold lai for finding leaf status
 
@@ -1028,7 +1028,7 @@ contains
                                       tracerLitrMass, tracerSoilCMass) ! In/Out
 
     !> If there is a peat tile, update the moss carbon pool for npp and litterfall.
-    if (any((ipeatland) > 0)) call updateMossC(Cmossmas,nppmosstep,litrfallmoss)
+    if (any((ipeatland) > 0)) call updateMossC(Cmossmas,nppmosstep,litrfallmoss, il2)
 
     !> Prepare for the carbon balance check. Calculate total litter fall from each
     !! component (leaves, stem, and root) from all causes (normal turnover, drought
