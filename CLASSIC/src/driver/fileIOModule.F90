@@ -761,7 +761,7 @@ contains
   !> Checks for errors in the NetCDF access process
   subroutine checkNC (ncStatus, tag)
     
-    use generalUtils, only : abandonCell
+    use generalUtils, only : run_model
     
     implicit none
     integer, intent(in)         :: ncStatus !< Status variable
@@ -777,7 +777,7 @@ contains
     if (ncStatus /= nf90_noerr) then
       print*,'netCDF error with tag ', trim(message), ' : ', trim(nf90_strerror(ncStatus))
       print*,'Stopping the run for this cell'
-      call abandonCell
+      run_model = .false.
     end if
     
   end subroutine checkNC

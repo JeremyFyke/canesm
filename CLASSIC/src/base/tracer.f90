@@ -54,10 +54,12 @@ contains
   !!
   !> @author Joe Melton
   subroutine prepTracer (il1, il2, ilg, tracerCO2, & ! In
-                         tracerValue) ! Out
+                         stemmass, rootmass, litrmass, gleafmas, bleafmas, soilcmas, ipeatland, & ! In
+                         tracerValue, & ! Out
+                         tracerStemMass, tracerRootMass, tracerLitrMass, & ! InOut
+                         tracerGLeafMass, tracerBLeafMass, tracerSoilCMass)  ! InOut
 
-    use classicParams, only : icc, deltat, iccp2, zero, grass, ignd, nlat
-    use ctemStateVars, only : tracer, c_switch, vgat
+    use classicParams, only : icc, iccp2, ignd, zero, tolrance
 
     implicit none
 
@@ -65,32 +67,24 @@ contains
     integer, intent(in) :: il2 !< other variables: il2=ilg
     integer, intent(in) :: ilg !< number of grid cells in this latitude band.
 
+    integer, dimension(ilg), intent(in) :: ipeatland        !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
     real, intent(out) :: tracerValue(ilg) !< Temporary variable containing the tracer CO2 value to be used. Units vary.
     real, intent(in) :: tracerCO2(:)      !< Tracer CO2 value read in from tracerCO2File, units vary (simple: ppm, 14C \f$\Delta ^{14}C\f$)
+    real, dimension(ilg,icc), intent(in) :: stemmass     !< stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, dimension(ilg,icc), intent(in) :: rootmass     !< root mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, dimension(ilg,iccp2,ignd), intent(in) :: litrmass   !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
+    real, dimension(ilg,icc), intent(in) :: gleafmas     !< green leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, dimension(ilg,icc), intent(in) :: bleafmas     !< brown leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, dimension(ilg,iccp2,ignd), intent(in) :: soilcmas   !< soil carbon mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
+    real, intent(inout) :: tracerGLeafMass(:,:)      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
+    real, intent(inout) :: tracerBLeafMass(:,:)      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
+    real, intent(inout) :: tracerStemMass(:,:)       !< Tracer mass in the stem for each of the CTEM pfts, \f$tracer C units/m^2\f$
+    real, intent(inout) :: tracerRootMass(:,:)       !< Tracer mass in the roots for each of the CTEM pfts, \f$tracer C units/m^2\f$
+    real, intent(inout) :: tracerLitrMass(:,:,:)     !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$tracer C units/m^2\f$
+    real, intent(inout) :: tracerSoilCMass(:,:,:)    !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
 
     ! Local
     integer :: i, j, k
-
-    ! Associate names with variables defined in derived types.
-    associate( &
-    tracerGLeafMass   => tracer%gLeafMassgat,           & !< real(:,:): Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
-    tracerBLeafMass   => tracer%bLeafMassgat,           & !< real(:,:): Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
-    tracerStemMass    => tracer%stemMassgat,            & !< real(:,:): Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$ 
-    tracerRootMass    => tracer%rootMassgat,            & !< real(:,:): Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$ 
-    tracerLitrMass    => tracer%litrMassgat,            & !< real(:,:,:): Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
-    tracerSoilCMass   => tracer%soilCMassgat,           & !< real(:,:,:): Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
-    tracerMossCMass   => tracer%mossCMassgat,           & !< real(:): Tracer mass in moss biomass, \f$kg C/m^2\f$ 
-    tracerMossLitrMass => tracer%mossLitrMassgat,       & !< real(:): Tracer mass in moss litter, \f$kg C/m^2\f$ 
-    gleafmas          => vgat%gleafmas,                 & !< real(:,:): Green leaf mass for each of the CTEM PFTs, \f$kg c/m^2\f$ 
-    bleafmas          => vgat%bleafmas,                 & !< real(:,:): Brown leaf mass for each of the CTEM PFTs, \f$kg c/m^2\f$ 
-    stemmass          => vgat%stemmass,                 & !< real(:,:): Stem mass for each of the CTEM PFTs, \f$kg c/m^2\f$ 
-    rootmass          => vgat%rootmass,                 & !< real(:,:): Root mass for each of the CTEM PFTs, \f$kg c/m^2\f$ 
-    litrmass          => vgat%litrmass,                 & !< real(:,:,:): Litter mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$ 
-    soilcmas          => vgat%soilcmas,                 & !< real(:,:,:): Soil carbon mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$ 
-    Cmossmas          => vgat%Cmossmas,                 & !< real(:): C in moss biomass, \f$kg C/m^2\f$ 
-    litrmsmoss        => vgat%litrmsmoss,               & !< real(:): moss litter mass, \f$kg C/m^2\f$ 
-    ipeatland        => vgat%ipeatland                  & !< integer(:): Peatland flag: 0 = not a peatland, 1= bog, 2 = fen 
-    )
 
     ! ---------
 
@@ -123,7 +117,7 @@ contains
 
     end do ! i
 
-    end associate
+    return
   end subroutine prepTracer
   !! @}
   ! -------------------------------------------------------
@@ -141,15 +135,16 @@ contains
   !! \cite Koven2013-dd we adjust for that faster equilbration by
   !! increasing the decay in the soil C tracer pool by spinfast.
   !> @author Joe Melton
-  subroutine decay14C (il1, il2)
+  subroutine decay14C (il1, il2, tracer)
 
-    use ctemStateVars, only : c_switch, iccp2, icc, tracer, ignd
-    use classicParams, only : lambda14C
+    use ctemStateVars, only : tracersType
+    use classicParams, only : iccp2, icc, nlat, nmos, ignd, ilg, c_switch, lambda14C
 
     implicit none
 
     integer, intent(in) :: il1 !< other variables: il1=1
     integer, intent(in) :: il2 !< other variables: il2=ilg
+    type(tracersType(nlat, nmos, ignd, ilg)), intent(inout) :: tracer
 
     integer  :: i, j, k    ! counters
     real :: dfac    !< decay constant. \f$y^{-1}\f$
@@ -197,7 +192,7 @@ contains
   !! @{ 13C tracer -- NOT IMPLEMENTED YET.
   subroutine fractionate13C
 
-    use ctemStateVars,only : c_switch
+    use classicParams, only : c_switch
 
     implicit none
 
@@ -240,7 +235,8 @@ contains
   !! @author Joe Melton
   function convertTracerUnits (tracerco2conc)
 
-    use ctemStateVars, only : c_switch, tracer, nlat, nmos
+    use classicParams, only : nlat, nmos, c_switch
+    use ctemStateVars, only : tracersType
 
     implicit none
 
@@ -292,39 +288,36 @@ contains
   !! notes of updateSimpleTracer. checkTracerBalance uses the
   !! same tolerance for comparisions as balcar.
   !! @author Joe Melton
-  subroutine checkTracerBalance (il1, il2)
+  subroutine checkTracerBalance (il1, il2, useTracer, &
+                                 stemmass, rootmass, litrmass, gleafmas, bleafmas, soilcmas, & tracerGLeafMass, tracerStemMass, tracerRootMass, & 
+                                 tracerLitrMass, tracerBLeafMass, tracerSoilCMass)
 
-    use classicParams, only : icc, iccp2, ignd, tolrance
-    use ctemStateVars, only : tracer, vgat, c_switch
+    use classicParams, only : icc, iccp2, ilg, ignd, tolrance
 
     implicit none
 
     integer, intent(in) :: il1 !< other variables: il1=1
     integer, intent(in) :: il2 !< other variables: il2=ilg
+    
+    real, dimension(ilg,icc), intent(in) :: stemmass     !< stem mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, dimension(ilg,icc), intent(in) :: rootmass     !< root mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, dimension(ilg,iccp2,ignd), intent(in) :: litrmass   !< litter mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
+    real, dimension(ilg,icc), intent(in) :: gleafmas     !< green leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, dimension(ilg,icc), intent(in) :: bleafmas     !< brown leaf mass for each of the ctem pfts, \f$(kg C/m^2)\f$
+    real, dimension(ilg,iccp2,ignd), intent(in) :: soilcmas   !< soil carbon mass for each of the ctem pfts + bare + LUC product pools, \f$(kg C/m^2)\f$
+    real, intent(in) :: tracerGLeafMass(:,:)      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
+    real, intent(in) :: tracerBLeafMass(:,:)      !< Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
+    real, intent(in) :: tracerStemMass(:,:)       !< Tracer mass in the stem for each of the CTEM pfts, \f$tracer C units/m^2\f$
+    real, intent(in) :: tracerRootMass(:,:)       !< Tracer mass in the roots for each of the CTEM pfts, \f$tracer C units/m^2\f$
+    real, intent(in) :: tracerLitrMass(:,:,:)     !< Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$tracer C units/m^2\f$
+    real, intent(in) :: tracerSoilCMass(:,:,:)    !< Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$
+    integer, intent(in) :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
+    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
+    !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+    !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
 
     integer :: i, j, k
-
-    associate( &
-    tracerGLeafMass   => tracer%gLeafMassgat,           & !< real(:,:): Tracer mass in the green leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
-    tracerBLeafMass   => tracer%bLeafMassgat,           & !< real(:,:): Tracer mass in the brown leaf pool for each of the CTEM pfts, \f$kg c/m^2\f$ 
-    tracerStemMass    => tracer%stemMassgat,            & !< real(:,:): Tracer mass in the stem for each of the CTEM pfts, \f$kg c/m^2\f$ 
-    tracerRootMass    => tracer%rootMassgat,            & !< real(:,:): Tracer mass in the roots for each of the CTEM pfts, \f$kg c/m^2\f$ 
-    tracerLitrMass    => tracer%litrMassgat,            & !< real(:,:,:): Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
-    tracerSoilCMass   => tracer%soilCMassgat,           & !< real(:,:,:): Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
-    tracerMossCMass   => tracer%mossCMassgat,           & !< real(:): Tracer mass in moss biomass, \f$kg C/m^2\f$ 
-    tracerMossLitrMass => tracer%mossLitrMassgat,       & !< real(:): Tracer mass in moss litter, \f$kg C/m^2\f$ 
-    gleafmas          => vgat%gleafmas,                 & !< real(:,:): Green leaf mass for each of the CTEM PFTs, \f$kg c/m^2\f$ 
-    bleafmas          => vgat%bleafmas,                 & !< real(:,:): Brown leaf mass for each of the CTEM PFTs, \f$kg c/m^2\f$ 
-    stemmass          => vgat%stemmass,                 & !< real(:,:): Stem mass for each of the CTEM PFTs, \f$kg c/m^2\f$ 
-    rootmass          => vgat%rootmass,                 & !< real(:,:): Root mass for each of the CTEM PFTs, \f$kg c/m^2\f$ 
-    litrmass          => vgat%litrmass,                 & !< real(:,:,:): Litter mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$ 
-    soilcmas          => vgat%soilcmas,                 & !< real(:,:,:): Soil carbon mass for each of the CTEM PFTs + bare + LUC product pools, \f$kg c/m^2\f$ 
-    useTracer         => c_switch%useTracer             & !< integer: useTracer = 0, the tracer code is not used.
-                                                          !!          useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
-                                                          !!                        tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
-                                                          !!          useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
-                                                          !!          useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme. 
-    )
 
     ! ---------
 
@@ -392,7 +385,7 @@ contains
       end do
     end do
 
-    end associate
+    return
   end subroutine checkTracerBalance
   !! @}
   ! -------------------------------------------------------

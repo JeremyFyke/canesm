@@ -14,7 +14,9 @@ subroutine errorHandler (name, n) ! based on xit
   !     * For CLASSIC offline, the routine "abandonCell" is called.
   !     * In coupled mode, the termination is handled via the routine "xit".
 
-  use generalUtils, only : abandonCell
+#if defined without_agcm_
+  use generalUtils, only : run_model
+#endif
 
   implicit none
 
@@ -44,7 +46,7 @@ subroutine errorHandler (name, n) ! based on xit
   length = len_trim(name)
   if (n >= 0) write(6,6010) dash(1:8), name(1:length), dash(1:81-length),n
   if (n < 0)  write(6,6010) star(1:8), name(1:length), star(1:81-length),n
-  call abandonCell
+  run_model = .false.
 #else
   ! FLAG: Temporary if-block to bypass the call to xit in coupled mode for specific cases. 
   !       Remove if-block when resolved and just keep the call to xit.

@@ -95,9 +95,8 @@ contains
 
   subroutine readOptions(input_unit)
 
-    use ctemStateVars, only : c_switch
     use classicParams, only : runParamsFile, PFTCompetitionSwitch, &
-                              zbldJobOpt, zrfhJobOpt, zrfmJobOpt
+                              zbldJobOpt, zrfhJobOpt, zrfmJobOpt, c_switch
     implicit none
 
     integer :: input_unit 

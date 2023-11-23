@@ -1,5 +1,6 @@
 !> \file
-!! Contains CLASSIC globally accessible parameters
+!! Contains CLASSIC globally accessible parameters, and
+!! c_switch (ctem_switches) - Switches for running the model, read from the joboptions file
 !! @author J. Melton
 !!
 module classicParams
@@ -127,8 +128,6 @@ module classicParams
   real, parameter :: c2dom   = 450.0    !< gc / kg dry organic matter conversion factor from carbon to dry organic matter value is from Li et al. 2012 biogeosci
   real, parameter :: wtCH4   = 16.044   !< Molar mass of CH4 (\f$g mol^{-1}\f$)
 
-  integer, parameter :: nbs = 4         !< Number of modelled shortwave radiation wavelength bands COMBAK Can be read in from the init file when I have the new snow albedo scheme fully implemented. Leave here for now.
-
   integer, parameter :: soilcolrinds = 20 !< Number of soil colour index classes used (Affects ALWV, ALDV, ALWN, ALDN)
 
   ! Vivek increased tolrance  from 0.0001 to 0.00025 so that litter imbalance (now that we have litter in multiple soil layers)
@@ -152,12 +151,17 @@ module classicParams
   ! Originally read from netcdf initialization now made static
 #if defined without_agcm_
   integer, parameter :: nlat = 1        !< Number of cells we are running, set in the code. Offline this always 1.
-#else
-  integer, parameter :: nlat = 131      !< Size of latitude dimension when coupled to CanESM.
-#endif
   integer, parameter :: nmos = 1           !< Number of mosaic tiles, set in the code
   integer, parameter :: ilg = nlat * nmos  !< nlat x nmos
   integer, parameter :: ignd = 20          !< Number of soil layers, set in the code
+  integer, parameter :: nbs = 4         !< Number of modelled shortwave radiation wavelength bands COMBAK Can be read in from the init file when I have the new snow albedo scheme fully implemented. Leave here for now.
+#else
+  integer :: nlat      !< Size of latitude dimension when coupled to CanESM.
+  integer :: nmos      !< Number of mosaic tiles, set in the code
+  integer :: ilg       !< nlat x nmos
+  integer :: ignd      !< Number of soil layers, set in the code
+  integer :: nbs       !< Number of modelled shortwave radiation wavelength bands
+#endif
 
   ! Originally read in from the run parameters file now made static
   integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code
@@ -695,7 +699,206 @@ module classicParams
   real, dimension(ican) :: RSMN, QA50, VPDA, VPDB, PSGA, PSGB ! These are temporary variables storing these parameters until they are
                                                               ! transfered into their ROT structure in read_initialstate
   !! @}
+  !=================================================================================
 
+  !> Switches for running the model, read from the joboptions file
+  type ctem_switches
+
+    logical :: agcm_classic_on  !< True if running CLASSIC within CanESM.
+    logical :: projectedGrid    !< True if you have a projected lon lat grid, false if not. Projected grids can only have
+    !! regions referenced by the indexes, not coordinates, when running a sub-region
+    logical :: ctem_on          !< True if this run includes the biogeochemistry parameterizations (CTEM)
+    logical :: Ncycle_on        !< True if this run includes Nitrogen Cycle processes
+    integer :: metLoop          !< no. of times the meteorological data is to be looped over. this
+    !< option is useful to equilibrate CTEM's C pools
+    logical :: leap             !< set to true if the meteorological file includes leap years
+
+    integer :: spinfast         !< set this to a number >1 (up to ~10) to spin up soil carbon pool faster, set to 1
+    !< for final production simulations
+    integer :: useTracer        !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
+    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
+    !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+    !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
+    character(350) :: tracerCO2file !< Tracer CO2 file, this file needs to be correctly chosen for the useTracer option. It uses the transientCO2
+    !! and fixedYearCO2 switches to determine how it is read in.
+    integer :: readMetStartYear !< First year of meteorological forcing to read in from the met file
+    integer :: readMetEndYear   !< Last year of meteorological forcing to read in from the met file
+
+    logical :: transientCO2     !< use \f$CO_2\f$ time series, if false, fixedYearCO2 is used
+    character(350) :: CO2File   !< Location of the netcdf file containing atmospheric \f$CO_2\f$ values
+    integer :: fixedYearCO2     !< set the year to use for atmospheric \f$CO_2\f$ if transientCO2 is false. (ppmv)
+
+    logical :: doMethane        !< Setting to true will enable wetland CH4 and soil uptake of CH4 subroutines and also require the
+                                !! [CH4] input file.
+    logical :: transientCH4     !< use \f$CH_4\f$ time series, if false, fixedYearCH4 is used
+    character(350) :: CH4File   !< Location of the netcdf file containing atmospheric \f$CH_4\f$ values
+    integer :: fixedYearCH4     !< set the year to use for atmospheric \f$CH_4\f$ if transientCH4 is false. (ppmv)
+
+    logical :: dofire           !< boolean, if true allow fire disturbance, if false no fire occurs.
+    logical :: transientPOPD    !< if set true use time series of population density data to calculate
+    !< fire extinguishing probability and probability of fire due to human causes, false use
+    !< value from single year (fixedYearPOPD)
+    character(350) :: POPDFile  !< Location of the netcdf file containing population density values
+    integer :: fixedYearPOPD    !< set the year to use for population density values if transientPOPD is false. (\f$people/km^2\f$)
+
+    logical :: transientLGHT    !< use lightning strike time series, otherwise use fixedYearLGHT
+    character(350) :: LGHTFile  !< Location of the netcdf file containing lightning strike values
+    integer :: fixedYearLGHT    !< set the year to use for lightning strikes if transientLGHT is false.
+
+    logical :: PFTCompetition   !< logical boolean telling if competition between pfts is on or not
+    logical :: start_bare       !< set this to true if competition is on, and if you wish to start from bare ground.
+    !< if this is set to false, the init file info will be used to set up the run.
+    !< NOTE: This still keeps the crop fractions (while setting all pools to zero)
+    logical :: inibioclim       !< switch telling if bioclimatic parameters are being initialized
+    !< from scratch (false) or being initialized from some spun up
+    !< values(true).
+
+    logical :: lnduseon         !< If true then the land cover is read in from LUCFile and changes annually
+    character(350) :: LUCFile   !< Location of the netcdf file containing land use change information
+    integer :: fixedYearLUC     !< Set the year to use for land cover if lnduseon is false. If set to -9999,
+    !< we use the PFT distribution found in the initialization file. Any other year
+    !< we search for that year in the LUCFile
+
+    logical :: fertilizeron     !< If true then fertilizer is read in from FERFile and changes annually
+    character(350) :: FERFile   !< Location of the netcdf file containing fertilizer information
+    integer :: fixedYearFER     !< Set the year to use for fertilizer if fertilizeron is false.
+    logical :: transientFER     !< use fertilizertime series, if false, fixedYearFER is used
+
+    logical :: depositionon     !< If true then deposition is read in from DEPFile and changes annually
+    character(350) :: DEPFile   !< Location of the netcdf file containing deposition information
+    integer :: fixedYearDEP     !< Set the year to use for deposition if depositionon is false.
+    logical :: transientDEP     !< use depositiontime series, if false, fixedYearDEP is used
+
+    logical :: transientOBSWETF    !< use observed wetland fraction time series, otherwise use fixedYearOBSWETF
+    character(350) :: OBSWETFFile  !< Location of the netcdf file containing observed wetland fraction
+    integer :: fixedYearOBSWETF    !< set the year to use for observed wetland fraction if transientOBSWETF is false.
+
+    logical :: allLocalTime     !< If your gridded meteorology is relative to Greenwich then set this 
+                                !! to false. If the meteorology is all in local time set it to true. To
+                                !! determine which, look at your shortwave radiation. As you move through time 
+                                !! do you see the sun move across longitudes (allLocalTime = .false.) or across 
+                                !! latitudes (allLocalTime = .true.). It seems reanalysis will generally be false 
+                                !! while climate model outputs are generally true.
+    character(350) :: metFileFss        !< location of the incoming total shortwave radiation meteorology file
+    character(350) :: metFilefracFsf        !< location of the incoming diffuse shortwave radiation meteorology file
+    character(350) :: metFileFdl        !< location of the incoming longwave radiation meteorology file
+    character(350) :: metFilePre        !< location of the precipitation meteorology file
+    character(350) :: metFileTa         !< location of the air temperature meteorology file
+    character(350) :: metFileQa         !< location of the specific humidity meteorology file
+    character(350) :: metFileUv         !< location of the wind speed meteorology file
+    character(350) :: metFilePres       !< location of the atmospheric pressure meteorology file
+    character(350) :: init_file         !< location of the netcdf initialization file
+    character(350) :: rs_file_to_overwrite !< location of the netcdf file that will be written for the restart file
+    character(350) :: runparams_file    !< location of the namelist file containing the model parameters
+    character(350) :: Comment           !< Comment about the run that will be written to the output netcdfs
+
+    character(350) :: output_directory  !< Directory where the output netcdfs will be placed
+    character(350) :: xmlFile           !< location of the xml file that outlines the possible netcdf output files
+
+    logical :: doperpftoutput           !< Switch for making extra output files that are at the per PFT level
+    logical :: dopertileoutput          !< Switch for making extra output files that are at the per tile level
+    logical :: doChecksums              !< Switch for doing checksum calculations for the run
+
+    logical :: doAnnualOutput           !< Switch for making annual output files
+    logical :: doMonthOutput            !< Switch for making monthly output files
+    integer :: jmosty                   !< Year to start writing out the monthly output files. If you want to write monthly outputs right
+    !< from the start then put in a negative number (like -9999)
+
+    logical :: doDayOutput              !< Switch for making daily output files
+    integer :: jdstd                    !< day of the year to start writing the daily output
+    integer :: jdendd                   !< day of the year to stop writing the daily output
+    integer :: jdsty                    !< simulation year (iyear) to start writing the daily output
+    integer :: jdendy                   !< simulation year (iyear) to stop writing the daily output
+
+    logical :: doHhOutput               !< Switch for making half hourly output files
+    integer :: jhhstd                   !< day of the year to start writing the half-hourly output
+    integer :: jhhendd                  !< day of the year to stop writing the half-hourly output
+    integer :: jhhsty                   !< simulation year (iyear) to start writing the half-hourly output
+    integer :: jhhendy                  !< simulation year (iyear) to stop writing the half-hourly output
+
+    ! Physics switches:
+
+    integer :: idisp    !< if idisp=0, vegetation displacement heights are ignored,
+    !< because the atmospheric model considers these to be part
+    !< of the "terrain".
+    !< if idisp=1, vegetation displacement heights are calculated.
+
+    integer :: izref    !< if izref=1, the bottom of the atmospheric model is taken
+    !< to lie at the ground surface.
+    !< if izref=2, the bottom of the atmospheric model is taken
+    !< to lie at the local roughness height.
+
+    integer :: islfd    !< if islfd=0, drcoef is called for surface stability corrections
+    !< and the original gcm set of screen-level diagnostic calculations
+    !< is done.
+    !< if islfd=1, drcoef is called for surface stability corrections
+    !< and sldiag is called for screen-level diagnostic calculations.
+    !< if islfd=2, flxsurfz is called for surface stability corrections
+    !< and diasurf is called for screen-level diagnostic calculations.
+
+    integer :: ipcp     !< if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 c.
+    !< if ipcp=2, a linear partitioning of precipitation betweeen
+    !< rainfall and snowfall is done between 0 c and 2 c.
+    !< if ipcp=3, rainfall and snowfall are partitioned according to
+    !< a polynomial curve between 0 c and 6 c.
+
+    integer :: iwf     !< if iwf=0, only overland flow and baseflow are modelled, and
+    !< the ground surface slope is not modelled.
+    !< if iwf=n (0<n<4), the watflood calculations of overland flow
+    !< and interflow are performed; interflow is drawn from the top
+    !< n soil layers.
+
+    integer :: ITC !< itc, itcg and itg are switches to choose the iteration scheme to
+    !< be used in calculating the canopy or ground surface temperature
+    !< respectively.  if the switch is set to 1, a bisection method is
+    !< used; if to 2, the newton-raphson method is used.
+    integer :: ITCG !< itc, itcg and itg are switches to choose the iteration scheme to
+    !< be used in calculating the canopy or ground surface temperature
+    !< respectively.  if the switch is set to 1, a bisection method is
+    !< used; if to 2, the newton-raphson method is used.
+    integer :: ITG !< itc, itcg and itg are switches to choose the iteration scheme to
+    !< be used in calculating the canopy or ground surface temperature
+    !< respectively.  if the switch is set to 1, a bisection method is
+    !< used; if to 2, the newton-raphson method is used.
+
+    integer :: IPAI !< if ipai, ihgt, ialc, ials and ialg are zero, the values of
+    !< plant area index, vegetation height, canopy albedo, snow albedo
+    !< and soil albedo respectively calculated by class are used.
+    !< if any of these switches is set to 1, the value of the
+    !< corresponding parameter calculated by class is overridden by
+    !< a user-supplied input value.
+    integer :: IHGT !< if ipai, ihgt, ialc, ials and ialg are zero, the values of
+    !< plant area index, vegetation height, canopy albedo, snow albedo
+    !< and soil albedo respectively calculated by class are used.
+    !< if any of these switches is set to 1, the value of the
+    !< corresponding parameter calculated by class is overridden by
+    !< a user-supplied input value.
+    integer :: IALC !< if ipai, ihgt, ialc, ials and ialg are zero, the values of
+    !< plant area index, vegetation height, canopy albedo, snow albedo
+    !< and soil albedo respectively calculated by class are used.
+    !< if any of these switches is set to 1, the value of the
+    !< corresponding parameter calculated by class is overridden by
+    !< a user-supplied input value.
+    integer :: IALS !< if ipai, ihgt, ialc, ials and ialg are zero, the values of
+    !< plant area index, vegetation height, canopy albedo, snow albedo
+    !< and soil albedo respectively calculated by class are used.
+    !< if any of these switches is set to 1, the value of the
+    !< corresponding parameter calculated by class is overridden by
+    !< a user-supplied input value.
+    integer :: IALG !< if ipai, ihgt, ialc, ials and ialg are zero, the values of
+    !< plant area index, vegetation height, canopy albedo, snow albedo
+    !< and soil albedo respectively calculated by class are used.
+    !< if any of these switches is set to 1, the value of the
+    !< corresponding parameter calculated by class is overridden by
+    !< a user-supplied input value.
+    integer :: isnoalb !< if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
+    !< if it is set to 1, the new four-band routines are used.
+    character(350) :: alb4BandParamsFile ! Look up table file for the 4-band albedo parameterization
+
+  end type ctem_switches
+
+  type (ctem_switches), save, target :: c_switch
   ! --------------------------------------------------------------------------
 
 contains

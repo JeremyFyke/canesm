@@ -89,10 +89,8 @@ contains
                               frltrglf, frltrblf, frco2stm, frltrstm, frco2rt, frltrrt, &
                               frltrbrn, emif_co2, emif_co, emif_ch4, emif_nmhc, emif_h2, &
                               emif_nox, emif_n2o, emif_nh3, emif_pm25, emif_tpm, emif_tc, emif_oc, emif_bc, &
-                              grass, extnmois_veg, extnmois_duff, iccp1, nol2pfts
+                              grass, extnmois_veg, extnmois_duff, iccp1, nol2pfts, c_switch
 
-    use ctemStatevars, only : c_switch
- 
     implicit none
 
     integer, intent(in) :: ilg !<

@@ -107,8 +107,8 @@ contains
 
   subroutine read_modelsetup
 
-    use ctemStateVars, only : c_switch
-    use classicParams, only : nmos, testnmos, nlat, ignd, testignd, ilg, zero, ican, test2ican, icc, test2icc  ! These are set in this subroutine !
+    use classicParams, only : nmos, testnmos, nlat, ignd, testignd, ilg, zero, ican, c_switch, &
+                              test2ican, icc, test2icc  ! These are set in this subroutine !
     use outputManager, only : writeStaticVars
     use readJobOpts,   only : myDomain
 
@@ -561,22 +561,28 @@ contains
   !> Reads in the model initial conditions for both physics and biogeochemistry (if CTEM on)
   !> @author Joe Melton
 
-  subroutine read_initialstate (lonIndex,latIndex)
+  subroutine read_initialstate (lonIndex, latIndex, class_gat, class_rot, vrot, vgat, tracer)
 
     ! J. Melton
     ! Nov 2016
 
-    use ctemStateVars,  only : c_switch, vrot, vgat, tracer
-    use classStateVars, only : class_rot, class_gat
-    use classicParams,  only : icc, iccp1, iccp2, nmos, ignd, icp1, nlat, ican, pi, crop, TFREZ, &
-                               RSMN, QA50, VPDA, VPDB, PSGA, PSGB, &
+    use ctemStateVars,  only : veg_rot, veg_gat, tracersType
+    use classStateVars, only : class_rotated, class_gather
+    use classicParams,  only : icc, iccp1, iccp2, nmos, ignd, icp1, nlat, ican, ilg, nbs, pi, &
+                               crop, TFREZ, RSMN, QA50, VPDA, VPDB, PSGA, PSGB, &
                                albdif_lut, albdir_lut, trandif_lut, trandir_lut, &
-                               nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, zero
+                               nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, zero, c_switch
+    use generalUtils,   only : abandonCell
 
     implicit none
 
     ! arguments
     integer, intent(in) :: lonIndex, latIndex
+    type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
+    type(veg_gat(ilg, ignd)),                   intent(inout) :: vgat
+    type(tracersType(nlat, nmos, ignd, ilg)),   intent(inout) :: tracer
 
     ! local variables
 
@@ -879,6 +885,7 @@ contains
         do m = 1,nmos
           if (FAREROT(i,m) > 1.0) then
             print * ,'FAREROT > 1',FAREROT(I,M)
+            call abandonCell(class_rot, 'read_initialstate')
             call errorHandler('read_initialstate', - 1)
           end if
         end do
@@ -1165,16 +1172,19 @@ contains
   !! influences. This overwrites a pre-existing netcdf file.
   !> @author Joe Melton
 
-  subroutine write_restart (lonIndex, latIndex)
+  subroutine write_restart (lonIndex, latIndex, vrot, tracer, class_rot)
 
-    use ctemStateVars,  only : c_switch, vrot, tracer
-    use classStateVars, only : class_rot
-    use classicParams,  only : icc, nmos, ignd, icp1, modelpft, iccp2, TFREZ, iccp1
+    use ctemStateVars,  only : veg_rot, tracersType
+    use classStateVars, only : class_rotated
+    use classicParams,  only : icc, nmos, nlat, ignd, ilg, nbs, icp1, iccp2, TFREZ, iccp1, c_switch
 
     implicit none
 
     ! arguments
     integer, intent(in) :: lonIndex, latIndex
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
+    type(tracersType(nlat, nmos, ignd, ilg)),   intent(inout) :: tracer
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     ! local
     integer :: k,m
@@ -1425,17 +1435,19 @@ contains
   !! as well as the input values into memory.
   !> @author Joe Melton, Ed Chan
 
-  subroutine getInput (inputRequested, longitude, latitude, projLonInd, projLatInd)
+  subroutine getInput (vrot, tracer, inputRequested, longitude, latitude, projLonInd, projLatInd)
 
     use fileIOModule
     use generalUtils,  only : findLeapYears
-    use ctemStateVars, only : c_switch, vrot, tracer
-    use classicParams, only : icc, nmos, nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, &
-                              albdif_lut, albdir_lut, trandif_lut, trandir_lut
+    use ctemStateVars, only : veg_rot, tracersType
+    use classicParams, only : icc, nmos, nlat, ignd, ilg, nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, &
+                              albdif_lut, albdir_lut, trandif_lut, trandir_lut, c_switch
     use tracerModule, only : convertTracerUnits
 
     implicit none
 
+    type(veg_rot(nlat, nmos, ignd)),          intent(inout) :: vrot
+    type(tracersType(nlat, nmos, ignd, ilg)), intent(inout) :: tracer
     character( * ), intent(in) :: inputRequested
     real, intent(in), optional :: longitude
     real, intent(in), optional :: latitude
@@ -2110,15 +2122,20 @@ contains
   !> Update the input field variable based on the present model timestep
   !> @author Joe Melton, Ed Chan
 
-  subroutine updateInput (inputRequested, yearNeeded, imonth, iday, dom)
+  subroutine updateInput (vrot, vgat, tracer, class_rot, inputRequested, yearNeeded, imonth, iday, dom)
 
-    use ctemStateVars, only : vrot, c_switch, vgat, tracer
-    use classicParams, only : nmos, testnmos
-    use generalUtils,  only : abandonCell
-    use tracerModule, only : convertTracerUnits
+    use ctemStateVars,  only : veg_rot, veg_gat, tracersType
+    use classStateVars, only : class_rotated
+    use classicParams,  only : nmos, nlat, ilg, ignd, nbs, testnmos, c_switch
+    use generalUtils,   only : abandonCell
+    use tracerModule,   only : convertTracerUnits
 
     implicit none
 
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
+    type(veg_gat(ilg, ignd)),                   intent(inout) :: vgat
+    type(tracersType(nlat, nmos, ignd, ilg)),   intent(inout) :: tracer
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
     character( * ), intent(in) :: inputRequested
     integer, intent(in) :: yearNeeded
     integer, intent(in), optional :: imonth
@@ -2157,7 +2174,7 @@ contains
       arrindex = fndloc(CO2Time,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
-        call abandonCell('updateInput says: The CO2 file does not contain requested year: '//seqstring)
+        call abandonCell(class_rot, 'updateInput says: The CO2 file does not contain requested year: '//seqstring)
       else
         i = 1 ! offline nlat is always 1 so just set
         co2concrow(i,:) = CO2FromFile(arrindex)
@@ -2170,7 +2187,7 @@ contains
 
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
-        call abandonCell('updateInput says: The tracerCO2 file does not contain requested year: '//seqstring)
+        call abandonCell(class_rot, 'updateInput says: The tracerCO2 file does not contain requested year: '//seqstring)
       else
         i = 1 ! offline nlat is always 1 so just set
         tracerco2conc(i,:) = tracerCO2FromFile(arrindex)
@@ -2185,7 +2202,7 @@ contains
       arrindex = fndloc(CH4Time,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
-        call abandonCell('updateInput says: The CH4 file does not contain requested year: '//seqstring)
+        call abandonCell(class_rot, 'updateInput says: The CH4 file does not contain requested year: '//seqstring)
       else
         i = 1 ! offline nlat is always 1 so just set
         ch4concrow(i,:) = CH4FromFile(arrindex)
@@ -2197,7 +2214,7 @@ contains
       arrindex = fndloc(POPDTime,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
-        call abandonCell('updateInput says: The POPD file does not contain requested year: '//seqstring)
+        call abandonCell(class_rot, 'updateInput says: The POPD file does not contain requested year: '//seqstring)
       else
         i = 1 ! offline nlat is always 1 so just set
         popdinrow(i,:) = POPDFromFile(arrindex)
@@ -2209,7 +2226,7 @@ contains
       arrindex = fndloc(LUCTime,yearNeeded,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
-        call abandonCell('updateInput says: The LUC file does not contain requested year: '//seqstring)
+        call abandonCell(class_rot, 'updateInput says: The LUC file does not contain requested year: '//seqstring)
       else
         i = 1 ! offline nlat is always 1 so just set
         m = 1 ! FLAG this is set up only for 1 tile at PRESENT ! JM
@@ -2223,7 +2240,7 @@ contains
         arrindex = fndloc(FERTime,yearNeeded,1)
         if (arrindex == 0) then
           write (seqstring,'(I0)') yearNeeded
-          call abandonCell('updateInput says: The FER file does not contain requested year: '//seqstring)
+          call abandonCell(class_rot, 'updateInput says: The FER file does not contain requested year: '//seqstring)
         else
           i = 1 ! offline nlat is always 1 so just set
           nfertilrow(:,i) = FERFromFile(arrindex)
@@ -2235,7 +2252,7 @@ contains
         arrindex = fndloc(DEPTime,yearNeeded,1)
         if (arrindex == 0) then
           write (seqstring,'(I0)') yearNeeded
-          call abandonCell('updateInput says: The DEP file does not contain requested year: '//seqstring)
+          call abandonCell(class_rot, 'updateInput says: The DEP file does not contain requested year: '//seqstring)
         else
           i = 1 ! offline nlat is always 1 so just set
           ndepositrow(:,i) = DEPFromFile(arrindex)
@@ -2257,7 +2274,7 @@ contains
       arrindex = fndloc(LGHTTime,LGHTTimeNow,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') LGHTTimeNow
-        call abandonCell('updateInput says: The LGHT file does not contain requested time: '//seqstring)
+        call abandonCell(class_rot, 'updateInput says: The LGHT file does not contain requested time: '//seqstring)
       else
         lightng(1) = LGHTFromFile(arrindex)
         ! Since lighning is the same for all tiles, and nlat is always 1 offline, then we
@@ -2282,7 +2299,7 @@ contains
       arrindex = fndloc(OBSWETFTime,OBSWTimeNow,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') yearNeeded
-        call abandonCell('updateInput says: The OBSWETF file does not contain requested year: '//seqstring)
+        call abandonCell(class_rot, 'updateInput says: The OBSWETF file does not contain requested year: '//seqstring)
       else
         wetfrac_presgat(1) = OBSWETFFromFile(arrindex)
 
@@ -2313,8 +2330,7 @@ contains
   subroutine getMet (longitude, latitude, nday, projLonInd, projLatInd)
 
     use fileIOModule
-    use classicParams, only : delt
-    use ctemStateVars, only : c_switch
+    use classicParams, only : delt, c_switch
     use generalUtils,  only : parseTimeStamp, closeEnough
     use readJobOpts,   only : myDomain
 
@@ -2474,11 +2490,11 @@ contains
   !! instantaneous variables. This also sets iyear to the present year of MET being read in.
   !> @author Joe Melton
 
-  subroutine updateMet (metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone)
+  subroutine updateMet (metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone, class_rot)
 
-    use classicParams,  only : delt,tfrez
-    use classStateVars, only : class_rot
-    use generalUtils,   only : parseTimeStamp,abandonCell
+    use classicParams,  only : nlat, nmos, ignd, nbs, delt, tfrez
+    use classStateVars, only : class_rotated
+    use generalUtils,   only : parseTimeStamp, abandonCell
     use outputManager,  only : stepct
 
     implicit none
@@ -2490,6 +2506,7 @@ contains
     integer, intent(out) :: ihour               !< Present hour of simulation
     integer, intent(out) :: imin                !< Present minute of simulation
     logical, intent(out) :: metDone             !< Switch signalling end of met data
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
     
     integer :: i, numsteps, stepPerHour
     real, dimension(5) :: theTime
@@ -2528,7 +2545,7 @@ contains
         stepct = 0
       else if (nint(24. / (delt / 3600.)) * lastDOY /= stepct) then
         print*,'Year ',laststepyr,'has only ',stepct,'timesteps instead of expected ', nint(24. / (delt / 3600.)) * lastDOY
-        call abandonCell('updateMet says: Check your met file')
+        call abandonCell(class_rot, 'updateMet says: Check your met file')
       else
         stepct = 0
       end if 
@@ -2573,14 +2590,14 @@ contains
     ! Sanity check the values read in. This is in C so > 100 or < -100 is unreasonable.
     if (TAROW(i) > 100. .or. TAROW(i) < -100.) then
       print*,'TAROW as read in by updateMet is unreasonable: ',TAROW(i)
-      call abandonCell('updateMet says: Check your met file')
+      call abandonCell(class_rot, 'updateMet says: Check your met file')
     end if 
 
     ! Sanity check the values read in. This is mm/s so > 100 mm/s or a negative value is unreasonable.
     ! World record is apparently 38mm in 1 min.
     if (PREROW(i) > 100. .or. PREROW(i) < 0.) then
       print*,'PREROW as read in by updateMet is unreasonable: ',PREROW(i)
-      call abandonCell('updateMet says: Check your met file')
+      call abandonCell(class_rot, 'updateMet says: Check your met file')
     end if 
 
     !> If the end of the timeseries is reached, change the metDone switch to true.

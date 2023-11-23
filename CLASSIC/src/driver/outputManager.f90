@@ -5,7 +5,7 @@
 !ignoreLint(1000)
 module outputManager
 
-  use ctemStateVars, only : c_switch
+  use classicParams, only : c_switch
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
 
@@ -338,8 +338,7 @@ contains
   subroutine createNetCDF (fileName, id, outputForm, descriptor, timeFreq, units, nameInCode)
 
     use fileIOModule
-    use ctemStateVars,     only : c_switch
-    use classicParams,     only : ignd,icc,nmos,iccp1
+    use classicParams,     only : ignd,icc, nmos, iccp1, c_switch
     use readJobOpts,       only : myDomain
 
     implicit none
@@ -581,9 +580,8 @@ contains
   subroutine determineTime (timeFreq)
 
     use fileIOModule
-    use ctemStateVars,     only : c_switch
-    use generalUtils,       only : findLeapYears
-    use classicParams,        only : monthend,DELT
+    use generalUtils,  only : findLeapYears
+    use classicParams, only : monthend, DELT, c_switch
 
     implicit none
 

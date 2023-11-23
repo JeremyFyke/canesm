@@ -27,7 +27,7 @@ contains
   !-----------------------------------------------------------------------------------------------------------------------------------------------------
   !> The loadoutputDescriptor function parses the XML file using the startfunc, datafunc and endfunc for starting tags, data tags and end tags, respectively.
   subroutine loadoutputDescriptor
-    use ctemStateVars, only : c_switch
+    use classicParams, only : c_switch
     implicit none
     logical              :: fileExists
     associate( &

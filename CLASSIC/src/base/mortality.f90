@@ -50,9 +50,7 @@ contains
     !                     vegetation dies due to reduced growth efficiency
     !                     or due to aging (the intrinsic mortality)
     !
-    use classicParams, only : icc, kk, zero, mxmortge, kmort1, maxage, maxage_peat
-
-    use ctemStatevars, only : c_switch
+    use classicParams, only : icc, kk, zero, mxmortge, kmort1, maxage, maxage_peat, c_switch
 
     implicit none
 
@@ -285,9 +283,7 @@ contains
                                    tracerLitrMass, & ! In/Out
                                    tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass) ! In/Out
 
-    use classicParams, only : ican, nol2pfts, classpfts, ignd, icc, reindexPFTs
-
-    use ctemStatevars, only : c_switch
+    use classicParams, only : ican, nol2pfts, classpfts, ignd, icc, reindexPFTs, c_switch
 
     implicit none
 

@@ -44,12 +44,14 @@ contains
   !!     in this driver. We access the variables and parameters
   !!     through use statements for modules:
 
-  subroutine main_core_driver(nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N)
+  subroutine main_core_driver(class_gat, class_rot, vrot, vgat, ctem_tile, tracer, &
+                              nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N)
 
-    use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, DELT, TFREZ
-    use ctemStateVars,      only : vrot, vgat, c_switch, ctem_tile, tracer
-    use classStateVars,     only : class_gat, class_rot, initDiagnosticVars, class_out
-    use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
+    use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
+                                   c_switch
+    use ctemStateVars,      only : veg_rot, veg_gat, ctem_tile_level, tracersType
+    use classStateVars,     only : class_gather, class_rotated, class_moyr_output
+    use generalUtils,       only : findDaylength, findLeapYears, findCloudiness, abandonCell
     use classGatherScatter, only : classGather, classScatter
     use ctemGatherScatter,  only : ctems2, ctemg1, ctemg2
     use ctemUtilities,      only : dayEndCTEMPreparation, accumulateForCTEM, ctemInit
@@ -72,6 +74,12 @@ contains
     logical, intent(in) :: leapnow !< Leap year flag
     integer, intent(inout) :: N    !< Time loop counter
 
+    type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
+    type(veg_gat(ilg, ignd)),                   intent(inout) :: vgat
+    type(tracersType(nlat, nmos, ignd, ilg)),   intent(inout) :: tracer
+    type(ctem_tile_level(ilg, ignd)),           intent(inout) :: ctem_tile
 
     ! Local variables
     integer :: NMW     !< Counter representing number of mosaic tiles on modelled domain that are lakes
@@ -81,6 +89,7 @@ contains
     integer :: NLANDG  !< Number of modelled areas that contain subareas of bare ground
     integer :: NLANDI  !< Number of modelled areas that are ice sheets
     integer :: I, J, K, L, M
+    type (class_moyr_output(nlat, ignd)) :: class_out
 
     !    =================================================================================
 
@@ -1408,7 +1417,7 @@ contains
 
       ! Determine the active layer depth and depth to the frozen water table.
       ! Occurs once per day, usually, but need a value to start off run with.
-      call findPermafrostVars(nmtest, nltest, iday)
+      call findPermafrostVars(nmtest, nltest, iday, class_rot, class_gat)
   
       ! ctem initializations. FLAG: EC - CLASS only runs won't work properly w/o 
       !                             at least some of what is included in the if-block.
@@ -1416,7 +1425,7 @@ contains
       !                             Should review what can be skipped when running CLASS only.
       !if (ctem_on) then
   
-        call ctemInit(nltest, nmtest)
+        call ctemInit(class_rot, vrot, vgat, ctem_tile, nltest, nmtest)
   
         ! ctemg1 converts variables from the 'row' format (nlat, nmos, ...)
         ! to the 'gat' format (ilg, ...) which is what the model calculations
@@ -1540,7 +1549,7 @@ contains
 
     !    * INITIALIZATION OF DIAGNOSTIC VARIABLES SPLIT OUT OF classGather
     !    * FOR CONSISTENCY WITH GCM APPLICATIONS.
-    call initDiagnosticVars(nml, ilg)
+    call class_gat%initDiagnosticVars(nml, ilg)
 
     !========================================================================
     
@@ -1557,7 +1566,7 @@ contains
                                  QFCGAT, ROFGAT, WTRGGAT, CMAIGAT, RCANGAT, SCANGAT, &
                                  TCANGAT, SNOGAT, WSNOGAT, TSNOGAT, THLQGAT, THICGAT, &
                                  HCPSGAT, THPGAT, DLZWGAT, TBARGAT, ZPNDGAT, TPNDGAT, &
-                                 DELZ, FCS, FGS, FC, FG, &
+                                 DELZ, FCS, FGS, FC, FG, DLONGAT, DLATGAT, &
                                  1, NML, ILG, IGND, N)
 #endif
 
@@ -1861,7 +1870,7 @@ contains
                            THPGAT, THRGAT, THMGAT, BIGAT, PSISGAT, GRKSGAT, &
                            THRAGAT, THFCGAT, DRNGAT, HCPSGAT, DELZ, &
                            DLZWGAT, ZBTWGAT, XSLPGAT, GRKFGAT, WFSFGAT, WFCIGAT, &
-                           ISNDGAT, IGDRGAT, &
+                           ISNDGAT, IGDRGAT, DLONGAT, DLATGAT, &
                            IWF, ILG, 1, NML, N, &
                            JLAT, ICAN, IGND, IGND + 1, IGND + 2, &
                            NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI)
@@ -1881,28 +1890,28 @@ contains
                                  QFCGAT, ROFGAT, WTRGGAT, CMAIGAT, RCANGAT, SCANGAT, &
                                  TCANGAT, SNOGAT, WSNOGAT, TSNOGAT, THLQGAT, THICGAT, &
                                  HCPSGAT, THPGAT, DLZWGAT, TBARGAT, ZPNDGAT, TPNDGAT, &
-                                 DELZ, FCS, FGS, FC, FG, &
+                                 DELZ, FCS, FGS, FC, FG, DLONGAT, DLATGAT, &
                                  1, NML, ILG, IGND, N)
 #endif
 
     if (ctem_on) then
 
       !> Accumulate variables not already accumulated but which are required by CTEM.
-      call accumulateForCTEM(nml,ILMOS)
+      call accumulateForCTEM(class_gat, class_rot, vgat, ctem_tile, nml, ILMOS)
 
       if (ncount == nday) then
 
         ! Find daily averages of accumulated variables for CTEM
-        call dayEndCTEMPreparation(nml, nday, ILMOS)
+        call dayEndCTEMPreparation(vgat, ctem_tile, nml, nday, ILMOS)
 
         ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
         ! and uses daily accumulated values of variables simulated by CLASS.
         call ctem(fsnowacc_t, sandgat, ILMOS, & ! In
                   ilg, 1, nml, iday, radjgat, &! In
-                  taaccgat_t, dlzwgat, ancgvgac_t, rmlcgvga_t, & ! In
+                  taaccgat_t, ancgvgac_t, rmlcgvga_t, & ! In
                   zbtwgat, doMethane, & ! In
                   uvaccgat_t, vvaccgat_t, lightng, tbaraccgat_t, &! In
-                  sdepgat, spinfast, todfrac, & ! In
+                  spinfast, todfrac, & ! In
                   netrad_gat, preacc_gat, PSISGAT, &! In
                   grclarea, popdingat, isndgat, &! In
                   wetfrac_presgat, slopefracgat, BIGAT, &! In
@@ -1915,7 +1924,8 @@ contains
                   pfcancmxgat, nfcancmxgat, & ! In
                   Ncycle_on, CFLUX_GAacc_t, soilpHgat, & ! In
                   USTARBS_GAacc_t, nfertilgat, ndepositgat, & ! In
-                  ROFBacc_t, QFCacc_t, co2concgat, daylgat, dayl_maxgat, & ! In
+                  ROFBacc_t, QFCacc_t, co2concgat, daylgat, dayl_maxgat, ZBOT, & ! In
+                  dlzwgat, sdepgat, pddgat, & ! In/Out
                   stemmassgat, stemmassgat_ns, stemmassgat_s, & ! In/Out
                   rootmassgat, rootmassgat_ns, rootmassgat_s, litrmassgat, & ! In/Out
                   gleafmasgat, gleafmasgat_ns, gleafmasgat_s, & ! In/Out
@@ -2007,7 +2017,7 @@ contains
 
         ! Once a year,calculate the 14C lost to decay if using the 14C tracer.
         if (useTracer == 2 .and. &
-            iday == lastdoy .and. ncount == nday) call decay14C(1,nml)
+            iday == lastdoy .and. ncount == nday) call decay14C(1, nml, tracer)
 
       end if  ! if (ncount==nday)
     end if  ! if (ctem_on)
