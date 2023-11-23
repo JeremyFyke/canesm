@@ -27,7 +27,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                               THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, &
                               THLRAT, THFC, XDRAIN, HCPS, DELZ, &
                               DELZW, ZBOTW, XSLOPE, GRKFAC, WFSURF, WFCINT, &
-                              ISAND, IGDR, &
+                              ISAND, IGDR, DLON, DLAT, &
                               IWF, ILG, IL1, IL2, N, &
                               JL, IC, IG, IGP1, IGP2, &
                               NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI)
@@ -333,6 +333,9 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   integer, intent(in) :: ISAND(ILG,IG) !< Sand content flag
   integer, intent(in) :: IGDR  (ILG)   !< Index of soil layer in which bedrock is encountered
   !
+  real, intent(in) :: DLON(ILG)        !< Grid longitude [degrees]
+  real, intent(in) :: DLAT(IG)       !< Grid latitude [degrees]
+  !
   !     * INTERNAL WORK ARRAYS USED THROUGHOUT waterBudgetDriver.
   !
   real :: TBARWC(ILG,IG), TBARWG(ILG,IG), TBRWCS(ILG,IG), TBRWGS(ILG,IG), &
@@ -548,7 +551,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                           RACS, SNCS, ZPNDCS, ZPOND, THLQCS, THICCS, &
                           THLIQC, THICEC, ZSNOCS, RHOSCS, XSNOCS, SNO, &
                           WSNOCS, WSNOW, FCS, FGS, FCS, BAL, THPOR, THLMIN, &
-                          DELZW, ISAND, IG, ILG, IL1, IL2, JL, N)
+                          DELZW, ISAND, DLON, DLAT, IG, ILG, IL1, IL2, JL, N)
     call snowAging(ALBSCS, RHOSCS, ZSNOCS, HCPSCS, & ! Formerly SNOALBW
                    TSNOCS, FCS, SPCCS, RALB, WSNOCS, RHOMAX, &
                    ISAND, ILG, IG, IL1, IL2, JL)
@@ -616,7 +619,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                           RACS, SNCS, ZPNDGS, ZPOND, THLQGS, THICGS, &
                           THLIQG, THICEG, ZSNOGS, RHOSGS, XSNOGS, SNO, &
                           WSNOGS, WSNOW, FCS, FGS, FGS, BAL, THPOR, THLMIN, &
-                          DELZW, ISAND, IG, ILG, IL1, IL2, JL, N)
+                          DELZW, ISAND, DLON, DLAT, IG, ILG, IL1, IL2, JL, N)
     call snowAging(ALBSGS, RHOSGS, ZSNOGS, HCPSGS, & ! Formerly SNOALBW
                    TSNOGS, FGS, SPCGS, RALB, WSNOGS, RHOMAX, &
                    ISAND, ILG, IG, IL1, IL2, JL)
@@ -683,7 +686,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                           RAC, SNC, ZPONDC, ZPOND, THLQCO, THICCO, &
                           THLIQC, THICEC, ZSNOWC, RHOSC, XSNOWC, SNO, &
                           ZERO, ZERO, FCS, FGS, FC, BAL, THPOR, THLMIN, &
-                          DELZW, ISAND, IG, ILG, IL1, IL2, JL, N)
+                          DELZW, ISAND, DLON, DLAT, IG, ILG, IL1, IL2, JL, N)
     !
   end if
   !
@@ -744,7 +747,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                           RAC, SNC, ZPONDG, ZPOND, THLQGO, THICGO, &
                           THLIQG, THICEG, ZSNOWG, RHOSG, XSNOWG, SNO, &
                           ZERO, ZERO, FCS, FGS, FG, BAL, THPOR, THLMIN, &
-                          DELZW, ISAND, IG, ILG, IL1, IL2, JL, N)
+                          DELZW, ISAND, DLON, DLAT, IG, ILG, IL1, IL2, JL, N)
     !
   end if
   !>

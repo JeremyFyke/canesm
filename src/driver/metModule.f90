@@ -38,8 +38,7 @@ contains
 
   subroutine disaggMet (longitude, latitude,arrayDOYs) ! longitude, latitude
 
-    use classicParams, only : delt
-    use ctemStateVars, only : c_switch
+    use classicParams, only : delt, c_switch
 
     implicit none
 
@@ -408,8 +407,7 @@ contains
   !> Diurnal distribution over the entire timespan
   subroutine diurnalDistribution (shortWave, latitude, arrayDOYs)
 
-    use classicParams, only : delt
-    use ctemStateVars, only : c_switch
+    use classicParams, only : delt, c_switch
 
     implicit none
 
@@ -647,7 +645,7 @@ contains
   !! Also trims the met arrays to remove the two extra days added for the interpolations
   subroutine timeShift (timeZoneOffset, vcount, vcountPlus)
 
-    use ctemStateVars, only : c_switch
+    use classicParams, only : c_switch
 
     implicit none
 

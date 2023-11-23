@@ -511,10 +511,8 @@ contains
     use classicParams,       only : zero, kk, numcrops, numgrass, numtreepfts, &
                                     icc, ican, deltat, iccp1, seed, bio2sap, bioclimrt, &
                                     tolrance, crop, grass, numgrass, iccp2, ignd, icp1, &
-                                    nol2pfts, reindexPFTs
+                                    nol2pfts, reindexPFTs, c_switch
     use disturbance_scheme,  only : burntobare
-
-    use ctemStatevars, only : c_switch
 
     implicit none
 

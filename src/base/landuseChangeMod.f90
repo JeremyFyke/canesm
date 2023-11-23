@@ -20,7 +20,7 @@ contains
   !> Initializes and checks over the PFT fractional cover.
   !> @author Joe Melton
 
-  subroutine initializeLandCover
+  subroutine initializeLandCover(vrot, class_rot)
     !
     !    6   Oct  2017  - Rewrote now to only initialize and not read in the LUC since that
     !     J. Melton       is now done via netcdfs files. Also removed onetile_perPFT since we
@@ -47,13 +47,16 @@ contains
     !     J. Melton       fraction when we add in seed fractions.
     !
 
-    use classicParams,   only : nmos, nlat, icc, ican, icp1, seed, crop, numcrops, minbare, &
-                                modelpft, l2max, nol2pfts, reindexPFTs
-    use ctemStateVars,   only : c_switch, vrot
-    use classStateVars,  only : class_rot
+    use classicParams,   only : nmos, nlat, ilg, ignd, icc, ican, icp1, seed, crop, &
+                                numcrops, minbare, reindexPFTs, c_switch
+    use ctemStateVars,   only : veg_rot
+    use classStateVars,  only : class_rotated
 
     implicit none
 
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
+    
     ! local variables:
     real, dimension(nlat,nmos) :: barfm  !< bare fraction, used in competition runs to ensure that the bare ground fraction is at least seed.
     integer, dimension(1) :: bigpft
@@ -224,9 +227,8 @@ contains
                                  combust, paper, furniture, bmasthrs, &
                                  tolrnce1, tolrance, crop, numcrops, &
                                  minbare, iccp2, ignd, classpfts, icp1, &
-                                 nol2pfts, reindexPFTs, &
-                                 rel_tolerance_amount, rel_tolerance_density
-    use ctemStatevars,     only : c_switch
+                                 reindexPFTs, &
+                                 rel_tolerance_amount, rel_tolerance_density, c_switch
 
     implicit none
 

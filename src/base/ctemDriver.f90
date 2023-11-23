@@ -18,10 +18,10 @@ contains
   !! @{
   subroutine ctem (fsnow, sand, ilmos, & ! In
                    ilg, il1, il2, iday, radj, & ! In
-                   ta, delzw, ancgveg, rmlcgveg, & ! In
+                   ta, ancgveg, rmlcgveg, & ! In
                    zbotw, doMethane, & ! In
                    uwind, vwind, lightng, tbar, & ! In
-                   soildpth, spinfast, todfrac, & ! In
+                   spinfast, todfrac, & ! In
                    netrad, precip, psisat, & ! In
                    grclarea, popdin, isand, & ! In
                    wetfrac, slopefrac, bi, & ! In
@@ -34,7 +34,8 @@ contains
                    pfcancmx, nfcancmx, & ! In/Out
                    Ncycle_on, CFLUX_GA, soilpH, & ! In
                    USTARBS_GA, nfertil, ndeposit, & !In
-                   ROFB, QFC, co2conc, dayl, dayl_max, & ! In
+                   ROFB, QFC, co2conc, dayl, dayl_max, zbot, & ! In
+                   delzw, soildpth, pdd, & ! In/ Out
                    stemmass, stemmass_ns, stemmass_s, & ! In/ Out
                    rootmass, rootmass_ns, rootmass_s, litrmass, & ! In/ Out
                    gleafmas, gleafmas_ns, gleafmas_s, & ! In/ Out
@@ -169,9 +170,7 @@ contains
     real, dimension(ilg,ignd), intent(in) :: bi             !< Brooks and Corey/Clapp and Hornberger b term
     real, dimension(ilg,ignd), intent(in) :: thpor          !< Soil total porosity \f$(cm^3 cm^{-3})\f$ - daily average
     real, dimension(ilg), intent(in) :: ta                  !< air temp, K
-    real, dimension(ilg,ignd), intent(in) :: delzw          !< thicknesses of the soil layers
     real, dimension(ilg,ignd), intent(in) :: zbotw          !< bottom of soil layers
-    real, dimension(ilg), intent(in) :: soildpth            !< soil depth (m)
     real, dimension(ilg,ignd), intent(in) :: thliq          !< liquid mois. content of soil layers
     real, dimension(ilg,ignd), intent(in) :: thice          !< Frozen soil moisture content
     real, dimension(ilg), intent(in) ::  grclarea           !< area of the grid cell, \f$km^2\f$
@@ -207,8 +206,13 @@ contains
     real, dimension(ilg,ignd), intent(in) :: QFC       !< water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
     real, dimension(ilg), intent(in) :: co2conc        !< ATMOS. CO2 CONC. IN PPM
 
+    real, dimension(ilg), intent(in) :: zbot           !< Bottom of soil layers (m)
     !
     !     updates
+    !
+    real, dimension(ilg,ignd), intent(inout) :: delzw  !< thicknesses of the soil layers
+    real, dimension(ilg), intent(inout) :: soildpth    !< soil depth (m)
+    real, dimension(ilg), intent(inout) :: pdd         !< Peatland degree days above 0 deg C
     !
     logical, intent(inout) :: pftexist(ilg,icc)             !< True if PFT is present in tile.
     logical, intent(inout) :: inibioclim                    !< switch telling if bioclimatic parameters are being initialized from scratch (false)
@@ -636,8 +640,12 @@ contains
     sort = genSortIndex()
 
     !> Set up the tracer for today
-    if (useTracer > 0) call prepTracer(il1,il2,ilg,tracerCO2, & ! In
-        &                              tracerValue) ! Out
+    if (useTracer > 0) call prepTracer(il1, il2, ilg, tracerCO2, & ! In
+                                       stemmass, rootmass, litrmass, gleafmas, bleafmas, &
+                                       soilcmas, ipeatland, & ! In
+                                       tracerValue, & ! Out
+                                       tracerStemMass, tracerRootMass, tracerLitrMass, & ! InOut
+                                       tracerGLeafMass, tracerBLeafMass, tracerSoilCMass) ! InOut
 
     if (PFTCompetition) then
 
@@ -1066,7 +1074,10 @@ contains
 
       !> Check for mass balance for the tracer if the tracer is being used and
       !! doTracerBalance is true.
-      if (useTracer > 0 .and. doTracerBalance) call checkTracerBalance(il1, il2)
+      if (useTracer > 0 .and. doTracerBalance) &
+         call checkTracerBalance(il1, il2, useTracer, &
+                                 stemmass, rootmass, litrmass, gleafmas, bleafmas, soilcmas, & tracerGLeafMass, tracerStemMass, tracerRootMass, & 
+                                 tracerLitrMass, tracerBLeafMass, tracerSoilCMass)
 
     end if
 
@@ -1097,7 +1108,7 @@ contains
     end do
 
     !> then update the degree days for moss photosynthesis and the peat bottom layer depth
-    call peatDayEnd(il2)
+    call peatDayEnd(ta, ipeatland, delzw, peatdep, soildpth, zbot, pdd, il2)
 
     !> Now that the model has passed all the caculations, processes, fluxes, and pools associated with the
     !! Carbon cycle, the "n_processes" subroutine is called to start off the entire Nitrogen cycle.

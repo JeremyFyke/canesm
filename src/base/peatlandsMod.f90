@@ -336,40 +336,34 @@ end subroutine updateMossC
   !! @{
   !> At the end of the day update the degree days for moss photosynthesis and the peat bottom layer depth
   !> @author Yuanqiao Wu
-  subroutine peatDayEnd (nml)
+  subroutine peatDayEnd (ta, ipeatland, delzw, peatdep, soildpth, zbot, pdd, nml)
 
-    use ctemStateVars, only : ctem_tile, vgat
-    use classStateVars, only : class_gat
-    use classicParams, only : ignd, TFREZ
+    use classicParams,  only : ignd, ilg, TFREZ
 
     implicit none
 
     integer, intent(in) :: nml
-
+    integer, dimension(ilg),   intent(in) :: ipeatland      !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
+    real, dimension(ilg),      intent(in) :: ta             !< air temp, K
+    real, dimension(ilg),      intent(in) :: peatdep        !< peat depth (m)
+    real, dimension(ilg),      intent(in) :: zbot           !< Bottom of soil layers (m)
+    real, dimension(ilg,ignd), intent(inout) :: delzw       !< thicknesses of the soil layers
+    real, dimension(ilg),      intent(inout) :: soildpth    !< soil depth (m)
+    real, dimension(ilg),      intent(inout) :: pdd         !< Peatland degree days above 0 deg C
     integer :: i, k
     integer :: botlyr
 
-    associate( &
-    taaccgat_t       => ctem_tile%taaccgat_t,           & !< real, dimension(:)    : Daily mean air temperature [K] 
-    pddgat           => vgat%pdd,                       & !< real, dimension(:)    : peatland degree days above 0 deg C. 
-    ipeatlandgat     => vgat%ipeatland,                 & !< integer, dimension(:) : peatland flag, 0 = not peatland, 1 = bog, 2 = fen 
-    dlzwgat          => class_gat%dlzwgat,              & !< real, dimension(:,:)  : Permeable thickness of soil layer [m] 
-    peatdepgat       => vgat%peatdep,                   & !< real, dimension(:)    : Depth of peat column [m] 
-    sdepgat          => vgat%sdepgat,                   & !< real, dimension(:)    : Depth to bedrock in the soil profile [m] 
-    zbot             => class_gat%zbot                  & !< real, dimension(:)    : Bottom of soil layers (m) 
-    )
-
     !> Calculate degree days for mossPht Vmax seasonality (only once per day)
     do i = 1,nml
-      if (taaccgat_t(i) > tfrez) then
-        pddgat(i) = pddgat(i) + taaccgat_t(i) - tfrez
+      if (ta(i) > tfrez) then
+        pdd(i) = pdd(i) + ta(i) - tfrez
       end if
 
       !> Update peatland bottom layer depth for fens and bogs 
-      if (ipeatlandgat(i) == 1 .or. ipeatlandgat(i) == 2) then
+      if (ipeatland(i) == 1 .or. ipeatland(i) == 2) then
         botlyr = 1
         do k = 1,ignd
-          if (peatdepgat(i) < zbot(k)) exit
+          if (peatdep(i) < zbot(k)) exit
           botlyr = k
         end do
         
@@ -379,15 +373,15 @@ end subroutine updateMossC
         
         ! The permeable thickness of the soil layer just above the peat is set to the 
         ! difference between the peat depth and the bottom of the layer above.
-        dlzwgat(i,botlyr) = peatdepgat(i) - zbot(botlyr-1)
+        delzw(i,botlyr) = peatdep(i) - zbot(botlyr-1)
         
         ! NOTE: The soil permeable depth is just the peat depth as we assume that the 
         ! total soil column in peatlands is peat.
-        sdepgat(i) = peatdepgat(i)
+        soildpth(i) = peatdep(i)
       end if
     end do
 
-    end associate
+    return
   end subroutine peatDayEnd
 
   ! ---------------------------------------------------------------------------------------------------

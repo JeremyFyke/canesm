@@ -7,7 +7,7 @@ subroutine checkWaterBudget (ISFC, PCPR, EVAP, RUNOFF, WLOST, RAICAN, SNOCAN, & 
                              RAICNI, SNOCNI, ZPOND, ZPONDI, THLIQ, THICE, &
                              THLIQI, THICEI, ZSNOW, RHOSNO, XSNOW, SNOWI, &
                              WSNOW, WSNOWI, FCS, FGS, FI, BAL, THPOR, THLMIN, &
-                             DELZW, ISAND, IG, ILG, IL1, IL2, JL, N)
+                             DELZW, ISAND, DLON, DLAT, IG, ILG, IL1, IL2, JL, N)
 
   !     * APR 28/10 - B.DUGAS.    INTRODUCE SEPARATE ACCURACY LIMITS
   !     *                         FOR BAL AND FOR THE OTHER CHECKS.
@@ -60,7 +60,6 @@ subroutine checkWaterBudget (ISFC, PCPR, EVAP, RUNOFF, WLOST, RAICAN, SNOCAN, & 
   !     *                         LEVEL ADOPTED IS DESIGNATED BY "ACCLMT".
   !
   use classicParams,       only : DELT, RHOW, RHOICE
-  use classStateVars,      only : class_gat
 
   implicit none
   !
@@ -134,6 +133,9 @@ subroutine checkWaterBudget (ISFC, PCPR, EVAP, RUNOFF, WLOST, RAICAN, SNOCAN, & 
   real, intent(in) :: DELZW (ILG,IG)   !< Permeable depth of soil layer [m]
   !
   integer, intent(in) :: ISAND (ILG,IG)
+  !
+  real, intent(in) :: DLON(ILG)        !< Grid longitude [degrees]
+  real, intent(in) :: DLAT(IG)       !< Grid latitude [degrees]
   !
   !      ACCLMT=3.0*DELT/3.1536E7
   ACCLMT = 1.0E-3
@@ -341,7 +343,7 @@ subroutine checkWaterBudget (ISFC, PCPR, EVAP, RUNOFF, WLOST, RAICAN, SNOCAN, & 
 
   if (IPTBAD /= 0) then
     write(6,6450) IPTBAD,JL,N,ISFC,BAL(IPTBAD)
-    write(6,*),'Longitude,Latitude:',class_gat%dlongat(iptbad),class_gat%dlatgat(iptbad)
+    write(6,*),'Longitude,Latitude:', DLON(iptbad), DLAT(iptbad)
     write(6,*),'PCPR, EVAP, RUNOFF, WLOST, RAICAN(0-1), SNOCAN(0-1), ZPOND(1-0)' 
     write(6,6460) PCPR(IPTBAD) * DELT,EVAP(IPTBAD) * RHOW * DELT, &
          RUNOFF(IPTBAD) * RHOW,WLOST(IPTBAD), &

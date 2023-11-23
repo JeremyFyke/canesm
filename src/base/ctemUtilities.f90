@@ -68,10 +68,10 @@ contains
   !! @{
   !> Prepare the CTEM input (physics) variables at the end of the day.
   !! @author V.Arora, J. Melton
-  subroutine dayEndCTEMPreparation (nml, nday, ILMOS)
+  subroutine dayEndCTEMPreparation (vgat, ctem_tile, nml, nday, ILMOS)
 
-    use classicParams, only : icc, ignd
-    use ctemStateVars, only : vgat, ctem_tile
+    use classicParams, only : icc, ignd, ilg, nlat, nmos
+    use ctemStateVars, only : veg_gat, ctem_tile_level
 
     implicit none
 
@@ -79,6 +79,9 @@ contains
     integer, intent(in) :: nday      !< Number of short (physics) timesteps in one day. e.g., if physics timestep is 15 min this is 48.
     integer, intent(in)  :: ILMOS(:) !< Index of grid cell corresponding to current element
                                      !< of gathered vector of land surface variables [ ]
+    type(veg_gat(ilg, ignd)),         intent(inout) :: vgat
+    type(ctem_tile_level(ilg, ignd)), intent(inout) :: ctem_tile
+    
     integer :: i, j
     real :: fsstar_gat
     real :: flstar_gat
@@ -167,17 +170,22 @@ contains
   !! @{
   !> Accumulate the CTEM input (physics) variables at the end of each physics timestep
   !! @author V.Arora, J. Melton
-  subroutine accumulateForCTEM (nml, ILMOS)
+  subroutine accumulateForCTEM (class_gat, class_rot, vgat, ctem_tile, nml, ILMOS)
 
-    use classicParams,  only : icc, ignd, DELT, SBC
-    use classStateVars, only : class_gat, class_rot
-    use ctemStateVars,  only : vgat, ctem_tile
+    use classicParams,  only : icc, ignd, ilg, nlat, nmos, nbs, DELT, SBC
+    use classStateVars, only : class_gather, class_rotated
+    use ctemStateVars,  only : veg_gat, ctem_tile_level
 
     implicit none
 
     integer, intent(in) :: nml       !< Counter representing number of mosaic tiles on modelled domain that are land
     integer, intent(in)  :: ILMOS(:) !< Index of grid cell corresponding to current element
                                      !< of gathered vector of land surface variables [ ]
+    type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(veg_gat(ilg, ignd)),                   intent(inout) :: vgat
+    type(ctem_tile_level(ilg, ignd)),           intent(inout) :: ctem_tile
+    
     integer :: i, j
 
     associate( &
@@ -303,11 +311,11 @@ contains
   !> Find mosaic tile (grid) average vegetation biomass, litter mass, and soil c mass.
   !! Also initialize additional variables which are used by CTEM (biogeochemical processes).
   !! @author V.Arora, J. Melton, A. Asaadi
-  subroutine ctemInit (nltest, nmtest)
+  subroutine ctemInit (class_rot, vrot, vgat, ctem_tile, nltest, nmtest)
 
-    use classicParams,  only : icc, ilg, ignd, iccp1
-    use ctemStateVars,  only : vrot, ctem_tile, vgat
-    use classStateVars, only : class_rot
+    use classicParams,  only : icc, ilg, ignd, iccp1, nlat, nmos, nbs
+    use ctemStateVars,  only : veg_rot, ctem_tile_level, veg_gat
+    use classStateVars, only : class_rotated
     use generalUtils,   only : findDaylength
     use peatlandsMod,   only : peatStorage, peatDepth
 
@@ -315,6 +323,10 @@ contains
 
     integer, intent(in) :: nltest
     integer, intent(in) :: nmtest
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
+    type(veg_gat(ilg, ignd)),                   intent(inout) :: vgat
+    type(ctem_tile_level(ilg, ignd)),           intent(inout) :: ctem_tile
     integer :: i, m, j, k
 
     associate( &

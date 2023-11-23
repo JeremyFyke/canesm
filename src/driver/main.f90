@@ -21,17 +21,18 @@ contains
 
     use mainCore,           only : main_core_driver
 
-    use classicParams,      only : nlat, nmos, ilg, nmon, monthend, DELT, zbldJobOpt, zrfhJobOpt, zrfmJobOpt
+    use classicParams,      only : c_switch, nlat, nmos, ilg, ignd, nbs, nmon, monthend, DELT, &
+                                   zbldJobOpt, zrfhJobOpt, zrfmJobOpt
     use landuseChange,      only : initializeLandCover
-    use ctemStateVars,      only : vrot, vgat, c_switch, initRowVarsBioGeoChem, resetMonthEnd, &
-                                   resetYearEnd, resetMosaicAccum
-    use classStateVars,     only : class_gat, class_rot, resetAccVars, resetClassMon, resetClassYr,initRowVarsPhysics
+    use ctemStateVars,      only : veg_rot, veg_gat, ctem_tile_level, tracersType, resetMosaicAccum 
+    use ctemOutputVars,     only : resetMonthEnd, resetYearEnd
+    use classStateVars,     only : class_gather, class_rotated, class_moyr_output
     use classGatherScatter, only : classGatherPrep
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
                                    ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
     use modelStateDrivers,  only : read_initialstate, write_restart, deallocInput, getMet, updateMet, getInput, updateInput
     use generalUtils,       only : run_model, findPermafrostVars, initRandomSeed, checksumCalc, makeDOYArray, &
-                                   findDaylength, findLeapYears, findCloudiness
+                                   findDaylength, findLeapYears, findCloudiness, abandonCell
     use metDisaggModule,    only : disaggMet
     use outputManager,      only : consecDays
 
@@ -66,6 +67,14 @@ contains
 
     integer, allocatable :: arrayDOYs(:) !< Array of the number of days in each year from met start to met end year.
 
+  ! CLASSIC state variables
+    type(class_gather(ilg, ignd, nbs))         :: class_gat
+    type(class_rotated(nlat, nmos, ignd, nbs)) :: class_rot
+    type (class_moyr_output(nlat, ignd))       :: class_out
+    type(veg_rot(nlat, nmos, ignd))            :: vrot
+    type(veg_gat(ilg, ignd))                   :: vgat
+    type(tracersType(nlat, nmos, ignd, ilg))   :: tracer
+    type(ctem_tile_level(ilg, ignd))           :: ctem_tile
     !    ================================================================================= 
 
     associate( &
@@ -207,45 +216,45 @@ contains
 
 
     !> Reset variables in preparation for the run
-    call initRowVarsBioGeoChem
-    call initRowVarsPhysics
-    call resetAccVars(nlat, nmos)
-    call resetMosaicAccum
+    call vrot%initRowVarsBioGeoChem()
+    call class_rot%initRowVarsPhysics(nmos, nlat)
+    call class_rot%resetAccVars()
+    call resetMosaicAccum(vgat, ctem_tile, ilg, ignd)
 
     !> Read in the model initial state. 
-    call read_initialstate(lonIndex, latIndex)
+    call read_initialstate(lonIndex, latIndex, class_gat, class_rot, vrot, vgat, tracer)
 
     !> If using the four band albedo parameterization, read in the look up table for the 
     !! parameters.
-    if (isnoalb == 1) call getInput('FourBandAlbedo')
+    if (isnoalb == 1) call getInput(vrot, tracer, 'FourBandAlbedo')
     
     if (ctem_on) then
       !> Read in the inputs for a run with biogeochemical component turned on
-      call getInput('CO2') ! CO2 atmospheric concentration
-      if (doMethane) call getInput('CH4') ! CH4 atmospheric concentration
-      if (useTracer > 0) call getInput('tracerCO2',longitude,latitude) ! tracer atmospheric values
+      call getInput(vrot, tracer, 'CO2') ! CO2 atmospheric concentration
+      if (doMethane) call getInput(vrot, tracer, 'CH4') ! CH4 atmospheric concentration
+      if (useTracer > 0) call getInput(vrot, tracer, 'tracerCO2', longitude, latitude) ! tracer atmospheric values
       if (.not. projectedGrid) then
         ! regular lon/lat grid
-        if (dofire) call getInput('POPD',longitude,latitude) ! Population density
-        if (dofire) call getInput('LGHT',longitude,latitude) ! Cloud-to-ground lightning frequency
-        if (doMethane .and. transientOBSWETF .or. fixedYearOBSWETF /= - 9999) call getInput('OBSWETF',longitude,latitude) ! Observed wetland distribution
-        if (lnduseon .or. (fixedYearLUC /= - 9999)) call getInput('LUC',longitude,latitude) ! Land use change
+        if (dofire) call getInput(vrot, tracer, 'POPD', longitude, latitude) ! Population density
+        if (dofire) call getInput(vrot, tracer, 'LGHT', longitude, latitude) ! Cloud-to-ground lightning frequency
+        if (doMethane .and. transientOBSWETF .or. fixedYearOBSWETF /= - 9999) call getInput(vrot, tracer, 'OBSWETF', longitude, latitude) ! Observed wetland distribution
+        if (lnduseon .or. (fixedYearLUC /= - 9999)) call getInput(vrot, tracer, 'LUC', longitude, latitude) ! Land use change
       else
         ! Projected grids use the lon and lat indexes, not the actual coordinates
-        if (dofire) call getInput('POPD',longitude,latitude,projLonInd = lonIndex,projLatInd = latIndex) ! Population density
-        if (dofire) call getInput('LGHT',longitude,latitude,projLonInd = lonIndex,projLatInd = latIndex) ! Cloud-to-ground lightning frequency
+        if (dofire) call getInput(vrot, tracer, 'POPD', longitude, latitude, projLonInd = lonIndex, projLatInd = latIndex) ! Population density
+        if (dofire) call getInput(vrot, tracer, 'LGHT', longitude, latitude, projLonInd = lonIndex, projLatInd = latIndex) ! Cloud-to-ground lightning frequency
         if (doMethane .and. transientOBSWETF .or. fixedYearOBSWETF /= - 9999) &
-            call getInput('OBSWETF',longitude,latitude,projLonInd = lonIndex,projLatInd = latIndex) ! Observed wetland distribution
+            call getInput(vrot, tracer, 'OBSWETF', longitude, latitude,projLonInd = lonIndex, projLatInd = latIndex) ! Observed wetland distribution
         if (lnduseon .or. (fixedYearLUC /= - 9999)) &
-            call getInput('LUC',longitude,latitude,projLonInd = lonIndex,projLatInd = latIndex) ! Land use change
+            call getInput(vrot, tracer, 'LUC', longitude, latitude, projLonInd = lonIndex, projLatInd = latIndex) ! Land use change
       end if
       !> Regardless of whether lnduseon or not, we need to check the land cover that was read in
       !! and assign the CLASS PFTs as they are not read in when ctem_on.
-      call initializeLandCover
+      call initializeLandCover(vrot, class_rot)
 
       if (Ncycle_on) then
-        if (fertilizeron .or. (fixedYearFER .ne. -9999)) call getInput('FER',longitude,latitude) ! Fertilizer
-        if (depositionon .or. (fixedYearDEP .ne. -9999)) call getInput('DEP',longitude,latitude) ! Deposition
+        if (fertilizeron .or. (fixedYearFER .ne. -9999)) call getInput(vrot, tracer, 'FER', longitude, latitude) ! Fertilizer
+        if (depositionon .or. (fixedYearDEP .ne. -9999)) call getInput(vrot, tracer, 'DEP', longitude, latitude) ! Deposition
       end if
 
     end if
@@ -281,8 +290,8 @@ contains
     call disaggMet(longitude, latitude, arrayDOYs)
 
     ! Initialize accumulated array for monthly & yearly outputs
-    call resetClassMon(nltest)
-    call resetClassYr(nltest)
+    call class_out%resetClassMon(nltest, ignd)
+    call class_out%resetClassYr(nltest, ignd)
     if (ctem_on) then
       call resetMonthEnd(nltest, nmtest)
       call resetYearEnd(nltest, nmtest)
@@ -306,7 +315,7 @@ contains
       !
       !> Update the meteorological forcing data for current time step
       !
-      call updateMet(metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone)
+      call updateMet(metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone, class_rot)
 
       ! Check if we are on the first timestep of the day
       if (ihour == 0 .and. imin == 0) then
@@ -315,11 +324,12 @@ contains
         daylrow = findDaylength(real(iday),radjrow(1)) ! following rest of code, radjrow is always given index of 1 offline.
         
         ! Update the lightning if fire is on and transientLGHT is true
-        if (dofire .and. ctem_on) call updateInput('LGHT',runyr,imonth = imonth,iday = iday,dom = DOM)
+        if (dofire .and. ctem_on) call updateInput(vrot, vgat, tracer, class_rot, 'LGHT', runyr, &
+                                                   imonth = imonth, iday = iday,dom = DOM)
   
         ! Update the wetland fractions if we are using read-in wetland fractions
         if (ctem_on .and. doMethane .and. (transientOBSWETF .or. fixedYearOBSWETF /= - 9999)) then
-          call updateInput('OBSWETF',runyr,imonth = imonth,iday = iday,dom = DOM)
+          call updateInput(vrot, vgat, tracer, class_rot, 'OBSWETF', runyr, imonth = imonth, iday = iday, dom = DOM)
         end if
   
         ! Check if this is the first day of the year
@@ -331,20 +341,20 @@ contains
           ! If needed, update values that were read in from the accessory input files (popd, wetlands, lightning...)
           if (ctem_on) then
   
-            if (transientCO2) call updateInput('CO2',runyr)
-            if (useTracer > 0 .and. transientCO2) call updateInput('tracerCO2',runyr)
-            if (doMethane .and. transientCH4) call updateInput('CH4',runyr)
-            if (dofire .and. transientPOPD) call updateInput('POPD',runyr)
+            if (transientCO2) call updateInput(vrot, vgat, tracer, class_rot, 'CO2', runyr)
+            if (useTracer > 0 .and. transientCO2) call updateInput(vrot, vgat, tracer, class_rot, 'tracerCO2', runyr)
+            if (doMethane .and. transientCH4) call updateInput(vrot, vgat, tracer, class_rot, 'CH4', runyr)
+            if (dofire .and. transientPOPD) call updateInput(vrot, vgat, tracer, class_rot, 'POPD', runyr)
             if (lnduseon) then
-              call updateInput('LUC',runyr)
-            else ! If landuse change is not on, then set the next years landcover to be
+              call updateInput(vrot, vgat, tracer, class_rot, 'LUC', runyr)
+            else ! If landuse change is not on, then set the next years landcov, class_roter to be
               ! the same as this years.
               nfcancmxrow = pfcancmxrow
             end if
   
             if (Ncycle_on) then
-                if (fertilizeron .and. transientFER) call updateInput('FER',runyr)
-                if (depositionon .and. transientDEP) call updateInput('DEP',runyr)
+                if (fertilizeron .and. transientFER) call updateInput(vrot, vgat, tracer, class_rot, 'FER', runyr)
+                if (depositionon .and. transientDEP) call updateInput(vrot, vgat, tracer, class_rot, 'DEP', runyr)
             end if
   
             ! Reset the peatland degree days counter (JM:FLAG is this ok for S. Hemi to be Jan 1?)
@@ -363,7 +373,7 @@ contains
       !> is at the horizon, and 0.10 when it is at the zenith). These calculations are
       !> done in findCloudiness
   
-      call findCloudiness(nltest, imin, ihour, iday, lastDOY)
+      call findCloudiness(nltest, imin, ihour, iday, lastDOY, class_rot)
 
       !> classGatherPrep assigns values to vectors governing the gather-scatter operations
       call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
@@ -371,18 +381,19 @@ contains
 
       !> The call to main_core_driver is the same in both CLASSIC and CanAM.
       !> Changes to it and all common routines must be applicable to both models.
-      call main_core_driver(nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N)
+      call main_core_driver(class_gat, class_rot, vrot, vgat, ctem_tile, tracer, &
+                            nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N)
 
       if (ncount == nday) then
 
         DOM = DOM + 1 ! increment the day of month counter
 
         ! Reset mosaic accumulator arrays.
-        if (ctem_on) call resetMosaicAccum
+        if (ctem_on) call resetMosaicAccum(vgat, ctem_tile, ilg, ignd)
 
         ! Determine the active layer depth and depth to the frozen water table.
         ! This only occurs once per day since they don't change rapidly.
-        call findPermafrostVars(nmtest, nltest, iday)
+        call findPermafrostVars(nmtest, nltest, iday, class_rot, class_gat)
 
       end if ! ncount eq nday
 
@@ -394,7 +405,8 @@ contains
           (runyr <= jhhendy) .and. &
           (iday >= jhhstd) .and. &
           (iday <= jhhendd) ) call class_hh_w(lonLocalIndex, latLocalIndex, nltest, &
-                                              nmtest, ncount, nday, iday, runyr)
+                                              nmtest, ncount, nday, iday, runyr,    &
+                                              class_rot, class_gat, vrot)
 
       ! Daily physics outputs
       if (doDayOutput .and. &
@@ -402,7 +414,7 @@ contains
           (runyr <= jdendy) .and. &
           (iday  >= jdstd) .and. &
           (iday  <= jdendd))  call class_daily_aw(lonLocalIndex, latLocalIndex, iday, nltest, nmtest, &
-                                                  ncount, nday, lastDOY, runyr)
+                                                  ncount, nday, lastDOY, runyr, class_rot)
 
       do NT = 1,NMON
         if ((IDAY == monthend(NT + 1)) .and. (NCOUNT == NDAY)) then
@@ -412,18 +424,19 @@ contains
       end do
 
       ! Monthly physics outputs
-      if (doMonthOutput .and. (runyr >= jmosty)) call class_monthly_aw(lonLocalIndex, &
+      if (doMonthOutput .and. (runyr >= jmosty)) call class_monthly_aw(lonLocalIndex,       &
                                                         latLocalIndex, IDAY, runyr, NCOUNT, &
-                                                        NDAY, nltest, nmtest, lastDOY)
+                                                        NDAY, nltest, nmtest, lastDOY,      &
+                                                        class_out, class_rot)
 
       ! Annual physics outputs
       if (doAnnualOutput) call class_annual_aw(lonLocalIndex, latLocalIndex, IDAY, runyr, NCOUNT, NDAY, &
-                                              nltest, nmtest, lastDOY)
+                                              nltest, nmtest, lastDOY, class_out, class_rot)
 
       if (ctem_on .and. (ncount == nday)) then
 
         ! Convert units in preparation for output:
-        call convertUnitsCTEM(nltest,nmtest)
+        call convertUnitsCTEM(nltest, nmtest, vrot)
 
         ! Daily outputs from biogeochem (CTEM)
         if (doDayOutput .and. &
@@ -432,15 +445,17 @@ contains
             (iday   >= jdstd) .and. &
             (iday   <= jdendd)) call ctem_daily_aw(lonLocalIndex, latLocalIndex, nltest, &
                                                   nmtest, iday, ncount, nday, &
-                                                  runyr, grclarea, ipeatlandrow)
+                                                  runyr, class_rot, vrot)
 
         ! Monthly biogeochem outputs
         if (doMonthOutput .and. &
             (runyr >= jmosty)) call ctem_monthly_aw(lonLocalIndex, latLocalIndex, nltest, &
-                                                    nmtest, iday, runyr, nday, lastDOY)
+                                                    nmtest, iday, runyr, nday, lastDOY,   &
+                                                    class_rot, vrot, tracer)
 
         ! Annual biogeochem outputs
-        if (doAnnualOutput) call ctem_annual_aw(lonLocalIndex, latLocalIndex, iday, runyr, nltest, nmtest, lastDOY)
+        if (doAnnualOutput) call ctem_annual_aw(lonLocalIndex, latLocalIndex, iday, runyr, nltest, &
+                                                nmtest, lastDOY, class_rot, vrot, vgat)
         
       end if
         
@@ -454,7 +469,7 @@ contains
         write( * , * )'IYEAR = ',IYEAR,'runyr = ',runyr,'Loop count = ',lopcount,'/',metLoop
 
         ! Write to the restart file
-        call write_restart(lonIndex,latIndex)
+        call write_restart(lonIndex, latIndex, vrot, tracer, class_rot)
 
         ! Increment the runyr
         runyr = runyr + 1
@@ -480,6 +495,10 @@ contains
           !> The lopcount is reached so the run must be over
           run_model = .false.
         else
+          if (.not. run_model) then
+             ! The errorHandler has been called to run_model=.false., therefore abort run
+             call abandonCell(class_rot, "ABORT IN MAIN")
+          end if
           !> Loop again so reset the metTimeIndex
           lopcount = lopcount + 1
           metTimeIndex = 1
@@ -490,7 +509,7 @@ contains
     end do mainModelLoop ! MAIN MODEL LOOP
 
     ! If we've enabled checksums, now is the time to calculate them.
-    if (c_switch%doChecksums) call checksumCalc(lonIndex, latIndex)
+    if (c_switch%doChecksums) call checksumCalc(vrot, class_rot, lonIndex, latIndex)
 
     ! deallocate arrays used for input files
     call deallocInput

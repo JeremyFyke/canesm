@@ -85,14 +85,15 @@ contains
   !! written to and won't disrupt the MPI processes (as stop does)
   !! @author Joe Melton and Ed Wisernig
   !!
-  subroutine abandonCell (errmsg)
+  subroutine abandonCell (class_rot, errmsg)
 
-    use classStateVars, only : class_rot
-    use ctemStateVars, only : c_switch
+    use classStateVars, only : class_rotated
+    use classicParams,  only : nlat, nmos, ignd, nbs, c_switch
 
     implicit none
 
-    character( * ), intent(in), optional :: errmsg
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(in) :: class_rot
+    character( * ),                   optional, intent(in) :: errmsg
 
     associate( &
     DLATROW         => class_rot%DLATROW,               & !< real, dimension(:) : 
@@ -319,10 +320,10 @@ contains
   !> the fractional cloudiness then follows from XDIFFUS as usual. 
   !! @author Diana Verseghy, Joe Melton
   !!
-  subroutine findCloudiness (nltest, imin, ihour, iday, lastDOY)
+  subroutine findCloudiness (nltest, imin, ihour, iday, lastDOY, class_rot)
 
-    use classicParams, only : pi
-    use classStateVars, only : class_rot
+    use classicParams,  only : nlat, nmos, ignd, nbs, pi
+    use classStateVars, only : class_rotated
 
     implicit none
 
@@ -331,6 +332,7 @@ contains
     integer, intent(in) :: ihour
     integer, intent(in) :: iday
     integer, intent(in) :: lastDOY
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     integer :: i
     real :: day
@@ -426,16 +428,18 @@ contains
   !> Finds the active layer depth and depth to the frozen water table.
   !! @author Joe Melton
   !!
-  subroutine findPermafrostVars (nmtest, nltest, iday)
+  subroutine findPermafrostVars (nmtest, nltest, iday, class_rot, class_gat)
 
-    use classicParams, only : ignd, tfrez, eftime, efoldfact
-    use classStateVars, only : class_rot, class_gat
+    use classicParams,  only : nlat, nmos, ilg, ignd, nbs, tfrez, eftime, efoldfact
+    use classStateVars, only : class_rotated, class_gather
 
     implicit none
 
     integer, intent(in) :: nmtest
     integer, intent(in) :: nltest
     integer, intent(in) :: iday
+    type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     integer :: i, j, m
 
@@ -556,17 +560,19 @@ contains
   !! compared against the checksum from a previous run.
   !! @author M. Fortier
   !!
-  subroutine checksumCalc (lonIndex, latIndex)
+  subroutine checksumCalc (vrot, class_rot, lonIndex, latIndex)
 
-    use ctemStateVars,  only : c_switch, vrot
-    use classStateVars, only : class_rot
-    use classicParams,  only : icc, nmos, ignd, icp1, modelpft, TFREZ
+    use ctemStateVars,  only : veg_rot
+    use classStateVars, only : class_rotated
+    use classicParams,  only : c_switch, icc, nmos, nlat, ilg, ignd, icp1, nbs
 
     implicit none
 
     ! arguments
     integer, intent(in) :: lonIndex       !< Index of the longitude of this cell
     integer, intent(in) :: latIndex       !< Index of the latitude of this cell
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     ! local variables for this subroutine
     integer                             :: checksum, k !, PFTCover_size

@@ -24,12 +24,13 @@ contains
   !> @{
   !> Prepares and writes the CLASS (physics) half hourly file
   !! @author J. Melton
-  subroutine class_hh_w (lonLocalIndex, latLocalIndex, nltest, nmtest, ncount, nday, iday, realyr)
+  subroutine class_hh_w (lonLocalIndex, latLocalIndex, nltest, nmtest, ncount, nday, iday, realyr, &
+                         class_rot, class_gat, vrot)
 
-    use classStateVars, only : class_rot, class_gat, initRowVarsPhysics
-    use ctemStateVars, only : c_switch, vrot
-    use classicParams, only : ignd, icc, SBC, TFREZ, convertkgC
-    use outputManager, only : writeOutput1D, consecDays
+    use classStateVars, only : class_rotated, class_gather
+    use ctemStateVars,  only : veg_rot
+    use classicParams,  only : c_switch, ilg, nlat, nmos, ignd, nbs, icc, SBC, TFREZ, convertkgC
+    use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
 
@@ -41,6 +42,9 @@ contains
     integer, intent(in) :: nday
     integer, intent(in) :: iday
     integer, intent(in) :: realyr
+    type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
 
     ! local variables
     real, dimension(1) :: timeStamp
@@ -246,7 +250,7 @@ contains
     ! Calculate grid cell average diagnostic fields.
 
     ! First set all to zero
-    call initRowVarsPhysics
+    call class_rot%initRowVarsPhysics(nmos, nlat)
 
     do I = 1,NLTEST
       do M = 1,NMTEST
@@ -566,10 +570,11 @@ contains
   !! The pointer to the daily data structures (in classStateVars) keeps the data between calls.
   !! @author J. Melton
 
-  subroutine class_daily_aw (lonLocalIndex, latLocalIndex, iday, nltest, nmtest, ncount, nday, lastDOY, realyr)
+  subroutine class_daily_aw (lonLocalIndex, latLocalIndex, iday, nltest, nmtest, ncount, nday, &
+                             lastDOY, realyr, class_rot)
 
-    use classStateVars, only : class_rot, resetAccVars
-    use classicParams,  only : ignd, sbc, delt, TFREZ
+    use classStateVars, only : class_rotated
+    use classicParams,  only : nlat, nmos, ignd, nbs, sbc, delt, TFREZ
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -583,6 +588,7 @@ contains
     integer, intent(in) :: nday
     integer, intent(in) :: lastDOY
     integer, intent(in) :: realyr
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     ! local variables
     integer :: i, m, j, k
@@ -1076,7 +1082,7 @@ contains
       ! ! 808                 CONTINUE
 
       ! RESET ACCUMULATOR ARRAYS (*_M).
-      call resetAccVars(nltest, nmtest)
+      call class_rot%resetAccVars()
 
     end if ! IF (NCOUNT==NDAY)
 
@@ -1093,10 +1099,11 @@ contains
   !! The pointer to the monthly data structures (in classStateVars) keeps the data between calls.
   !! @author J. Melton
 
-  subroutine class_monthly_aw (lonLocalIndex, latLocalIndex, IDAY, realyr, NCOUNT, NDAY, nltest, nmtest, lastDOY)
+  subroutine class_monthly_aw (lonLocalIndex, latLocalIndex, IDAY, realyr, NCOUNT, &
+                               NDAY, nltest, nmtest, lastDOY, class_out, class_rot)
 
-    use classStateVars, only : class_out, resetClassMon, class_rot
-    use classicParams,  only : nmon, monthend, nmos, ignd, SBC, DELT, TFREZ
+    use classStateVars, only : class_moyr_output, class_rotated
+    use classicParams,  only : nmon, monthend, nlat, nmos, ignd, nbs, SBC, DELT, TFREZ
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -1110,6 +1117,8 @@ contains
     integer, intent(in) :: lastDOY
     integer, intent(in) :: nltest
     integer, intent(in) :: nmtest
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type (class_moyr_output(nlat, ignd)),       intent(inout) :: class_out
 
     ! local
     real :: ALTOT_MO
@@ -1382,7 +1391,7 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_min_mo',timeStamp,'ftablemin', [FTABLE_MIN_MO(I)])
         ! tovere
 
-        call resetClassMon(nltest)
+        call class_out%resetClassMon(nltest, ignd)
 
       end if ! if (IDAY==monthend(NT+1).AND.NCOUNT==NDAY)
     end do ! NMON
@@ -1401,10 +1410,10 @@ contains
   !! @author J. Melton
 
   subroutine class_annual_aw (lonLocalIndex, latLocalIndex, IDAY, realyr, NCOUNT, NDAY, &
-                              nltest, nmtest, lastDOY)
+                              nltest, nmtest, lastDOY, class_out, class_rot)
 
-    use classStateVars, only : class_out, resetClassYr, class_rot
-    use classicParams,  only : nmon, monthend, nmos, ignd, SBC, DELT
+    use classStateVars, only : class_moyr_output, class_rotated
+    use classicParams,  only : nmon, monthend, nmos, nlat, ignd, nbs, SBC, DELT
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -1418,6 +1427,8 @@ contains
     integer, intent(in) :: nltest
     integer, intent(in) :: nmtest
     integer, intent(in) :: lastDOY
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type (class_moyr_output(nlat, ignd)),       intent(inout) :: class_out
 
     ! local
     integer :: i, m, j
@@ -1593,7 +1604,7 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thicacc_yr',timeStamp,'mrsfl', [THICACC_YR(I,:)])
 
       !> ADD INITIALIZTION FOR YEARLY ACCUMULATED ARRAYS
-      call resetClassYr(nltest)
+      call class_out%resetClassYr(nltest, ignd)
 
     end if !> IDAY==365/366 .AND. NDAY
 
@@ -1606,15 +1617,17 @@ contains
   !> \ingroup prepareoutputs_convertUnitsCTEM
   !! @{
   !> Do some unit conversions for CTEM (biogeochemical processes) so they are ready to be written out
-  subroutine convertUnitsCTEM (nltest, nmtest)
+  subroutine convertUnitsCTEM (nltest, nmtest, vrot)
 
-    use classicParams, only : icc, ignd, iccp1, wtCH4, convertkgC, convertkgN, iccp2
-    use ctemStateVars, only : vrot, c_switch
+    use classicParams, only : nlat, nmos, icc, ignd, iccp1, iccp2, c_switch,  &
+                              wtCH4, convertkgC, convertkgN
+    use ctemStateVars, only : veg_rot
 
     implicit none
 
     integer, intent(in) :: nltest   ! number of grid cells (offline = 1)
     integer, intent(in) :: nmtest   ! number of tiles per cell
+    type(veg_rot(nlat, nmos, ignd)), intent(inout) :: vrot
 
     integer :: i, m, j, k
 
@@ -1741,13 +1754,15 @@ contains
   !> Accumulate and write the daily biogeochemical outputs
   !! @author J. Melton
 
-  subroutine ctem_daily_aw (lonLocalIndex, latLocalIndex, nltest, nmtest, iday, ncount, nday, realyr, grclarea, ipeatlandrow)
+  subroutine ctem_daily_aw (lonLocalIndex, latLocalIndex, nltest, nmtest, iday, ncount, nday, &
+                            realyr, class_rot, vrot)
 
     ! J. Melton Feb 2016.
 
-    use classStateVars, only : class_rot
-    use ctemStateVars,  only : vrot, c_switch !, resetdaily, ctem_grd ctem_tile,
-    use classicParams,  only : icc, ignd, nmos, iccp1, wtCH4, seed, convertkgC, iccp2, convertg2kg, convertkgN
+    use classStateVars, only : class_rotated
+    use ctemStateVars,  only : veg_rot
+    use classicParams,  only : icc, iccp2, ignd, nlat, nmos, nbs, iccp1, c_switch, &
+                               wtCH4, seed, convertkgC, convertg2kg, convertkgN
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -1760,8 +1775,8 @@ contains
     integer, intent(in) :: ncount
     integer, intent(in) :: nday
     integer, intent(in) :: realyr
-    real, intent(in), dimension(:) :: grclarea ! use pointer FLAG
-    integer, intent(in), dimension(:,:) :: ipeatlandrow ! use pointer FLAG
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
 
     ! local vars
     real, dimension(nltest) :: gpp_g      !<
@@ -2851,14 +2866,16 @@ contains
   !! The pointer to the monthly data structures (in ctemStateVars) keeps the data between calls.
   !! @author J. Melton
 
-  subroutine ctem_monthly_aw (lonLocalIndex, latLocalIndex, nltest, nmtest, iday, realyr, nday, lastDOY)
+  subroutine ctem_monthly_aw (lonLocalIndex, latLocalIndex, nltest, nmtest, iday, &
+                              realyr, nday, lastDOY, class_rot, vrot, tracer)
 
     ! J. Melton Feb 2016.
 
-    use classStateVars, only : class_rot
-    use ctemStateVars,  only : ctem_tile_mo, vrot, ctem_grd_mo, c_switch, &
-                               resetMonthEnd, ctem_mo, tracer
-    use classicParams,  only : icc, iccp1, nmon, mmday, monthend, monthdays, seed, iccp2, ignd, convertkgN, convertg2kg
+    use classStateVars, only : class_rotated
+    use ctemStateVars,  only : veg_rot, tracersType
+    use ctemOutputVars, only : ctem_tile_mo, ctem_grd_mo, ctem_mo, resetMonthEnd                           
+    use classicParams,  only : icc, iccp1, nmon, mmday, iccp2, ignd, ilg, nlat, nmos, nbs, c_switch, &
+                               monthend, monthdays, seed, convertkgN, convertg2kg
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -2871,6 +2888,9 @@ contains
     integer, intent(in) :: realyr
     integer, intent(in) :: nday
     integer, intent(in) :: lastDOY
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
+    type(tracersType(nlat, nmos, ignd, ilg)),   intent(inout) :: tracer
 
     ! local
     integer :: i, m, j, nt, k
@@ -4525,12 +4545,14 @@ contains
   !! The pointer to the annual data structures (in ctemStateVars) keeps the data between calls.
   !! @author J. Melton
 
-  subroutine ctem_annual_aw (lonLocalIndex, latLocalIndex, iday, realyr, nltest, nmtest, lastDOY)
+  subroutine ctem_annual_aw (lonLocalIndex, latLocalIndex, iday, realyr, nltest, nmtest, lastDOY, &
+                             class_rot, vrot, vgat)
 
-    use classStateVars, only : class_rot
-    use ctemStateVars,  only : ctem_tile_yr, vrot, ctem_grd_yr, c_switch, ctem_yr, &
-                               resetYearEnd, vgat
-    use classicParams,  only : icc, iccp1, seed, iccp2, ignd, nlat, nmos, convertkgN, convertg2kg
+    use classStateVars, only : class_rotated
+    use ctemStateVars,  only : veg_rot, veg_gat
+    use ctemOutputVars, only : ctem_tile_yr, ctem_grd_yr, ctem_yr, resetYearEnd
+    use classicParams,  only : icc, iccp1, seed, iccp2, ignd, nlat, nmos, ilg, nbs, c_switch, &
+                               convertkgN, convertg2kg
     use outputManager,  only : writeOutput1D, consecDays
 
     implicit none
@@ -4542,6 +4564,9 @@ contains
     integer, intent(in) :: iday
     integer, intent(in) :: realyr
     integer, intent(in) :: lastDOY
+    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
+    type(veg_gat(ilg, ignd)),                   intent(inout) :: vgat
 
     ! local
     integer :: i, m, j, nt, k
