@@ -22,6 +22,7 @@
             "ncconv_exptab" : "${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt",
             "ncconv_exptab_cmmt" : "",
             "ncconv_exptab_template": "${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt",
+            "ncconv_user_table": "${CANESM_SRC_ROOT}/CONFIG/COMMON/ncconv_cccma_json_files/cp4c_user_input.json",
             "ncconv_tabs2conv" : "",
             "keep_vartab_pairs" :  ""
         },
