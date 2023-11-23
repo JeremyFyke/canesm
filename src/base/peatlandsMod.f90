@@ -320,13 +320,18 @@ contains
   !! @{
   !> At the end of the day update the moss carbon pool
   !> @author Joe Melton 
-  subroutine updateMossC(Cmossmas,nppmosstep,litrfallmoss)
+  subroutine updateMossC(Cmossmas,nppmosstep,litrfallmoss,nml)
+
+    use classicParams,  only : ilg
+
+    implicit none
   
-  real, intent(in) :: nppmosstep(:) !< moss npp \f$(kg C/m^2/timestep)\f$
-  real, intent(in) :: litrfallmoss(:) !< moss litter fall \f$(kg C/m^2/timestep)\f$
-  real, intent(inout) :: Cmossmas(:) !< C in moss biomass, \f$kg C/m^2\f$
+    integer, intent(in) :: nml
+    real, intent(in)    :: nppmosstep(ilg) !< moss npp \f$(kg C/m^2/timestep)\f$
+    real, intent(in)    :: litrfallmoss(ilg) !< moss litter fall \f$(kg C/m^2/timestep)\f$
+    real, intent(inout) :: Cmossmas(ilg) !< C in moss biomass, \f$kg C/m^2\f$
   
-  Cmossmas = Cmossmas + nppmosstep - litrfallmoss
+    Cmossmas(1:nml) = Cmossmas(1:nml) + nppmosstep(1:nml) - litrfallmoss(1:nml)
   
 end subroutine updateMossC
 !! @}

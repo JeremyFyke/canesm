@@ -819,6 +819,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                          ISAND, ipeatland, ILG, IL1, IL2, JL, IG, &
                          FVEG, TCSATU, TCSATF, FTEMP, FTEMPX, FVAP, &
                          FVAPX, RIB, RIBX)
+
+  ! Initializations
+  SFCUBS = 0.0 ; SFCVBS = 0.0 ; USTARBS = 0.0 ; GTBS = 0.0
   !
   !     * DEFINE NUMBER OF PIXELS OF EACH LAND SURFACE SUBAREA
   !     * (CANOPY-COVERED, CANOPY-AND-SNOW-COVERED, BARE SOIL, AND

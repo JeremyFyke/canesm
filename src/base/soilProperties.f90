@@ -3,14 +3,17 @@
 !! Also calculates permeable thickness of soil layers, and wet and dry surface albedo for mineral soils.
 !! @author D. Verseghy, M. Lazare, V. Fortin, Y. Wu, J. Melton
 !!
-subroutine soilProperties (class_rot, class_gat, NL, NM, IL1, IL2, IM, IG, ipeatland)! Formerly CLASSB
+subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Formerly CLASSB
+                           THLRAT, HCPS, TCS, THFC, THLW, PSIWLT, &
+                           DELZW, ZBOTW, ALGWV, ALGWN, ALGDV, ALGDN, &
+                           SAND, CLAY, ORGM, SOCI, DELZ, ZBOT, SDEPTH, &
+                           ISAND, IGDR, NL, NM, IL1, IL2, IM, IG, ipeatland)! Formerly CLASSB
   !
   use classicParams,  only : thpmoss, thrmoss, thmmoss, bmoss, psismoss, &
                              grksmoss, hcpmoss, THPORG, THRORG, THMORG, BORG, &
                              PSISORG, GRKSORG, TCICE, TCSAND, TCCLAY, TCOM, &
                              RHOSOL, RHOOM, HCPICE, HCPOM, HCPSND, HCPCLY, &
-                             ALWV, ALWN, ALDV, ALDN, ilg, nbs, ignd, nlat, nmos
-  use classStateVars, only : class_gather, class_rotated
+                             ALWV, ALWN, ALDV, ALDN
 
   implicit none
   !
@@ -18,11 +21,40 @@ subroutine soilProperties (class_rot, class_gat, NL, NM, IL1, IL2, IM, IG, ipeat
   !
   integer, intent(in) :: NL, NM, IL1, IL2, IM, IG
   !
+  !     * OUTPUT ARRAYS.
+  !
+  real, intent(out) :: THPOR (NL,NM,IG) !< Pore volume \f$[m^3 m^{-3} ] ( \theta_p)\f$
+  real, intent(out) :: THLRET(NL,NM,IG) !< Liquid water retention capacity for organic soil \f$[m^3 m^{-3} ] (\theta_{ret} )\f$
+  real, intent(out) :: THLMIN(NL,NM,IG) !< Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ] (\theta_{min} )\f$
+  real, intent(out) :: BI    (NL,NM,IG) !< Clapp and Hornberger empirical parameter [ ] (b)
+  real, intent(out) :: PSISAT(NL,NM,IG) !< Soil moisture suction at saturation [m] \f$(\Psi_{sat} )\f$
+  real, intent(out) :: GRKSAT(NL,NM,IG) !< Hydraulic conductivity of soil at saturation \f$[m s^{-1} ] (K_{sat} )\f$
+  real, intent(out) :: THLRAT(NL,NM,IG) !< Fractional saturation of soil at half the saturated hydraulic conductivity [ ] \f$(f_{inf} )\f$
+  real, intent(out) :: HCPS  (NL,NM,IG) !< Volumetric heat capacity of soil matter \f$[J m^{-3} K^{-1} ] (C_g)\f$
+  real, intent(out) :: TCS   (NL,NM,IG) !< Thermal conductivity of soil \f$[W m^{-1} K^{-1} ] (\tau_g)\f$
+  real, intent(out) :: THFC  (NL,NM,IG) !< Field capacity \f$[m^3 m^{-3} ] (\theta_{fc} )\f$
+  real, intent(out) :: THLW  (NL,NM,IG) !< Soil water content at wilting point, \f$[m^3 m^{-3} ] (\theta_{wilt})\f$
+  real, intent(out) :: PSIWLT(NL,NM,IG) !< Soil moisture suction at wilting point [m] \f$(\Psi_{wilt} )\f$
+  real, intent(out) :: DELZW (NL,NM,IG) !< Thickness of permeable part of soil layer [m]
+  real, intent(out) :: ZBOTW (NL,NM,IG) !< Depth of bottom of permeable part of soil layer [m]
+  real, intent(out) :: ALGWV (NL,NM)    !< Visible albedo of wet soil for modelled area  [  ]
+  real, intent(out) :: ALGWN (NL,NM)    !< Near-IR albedo of wet soil for modelled area  [  ]
+  real, intent(out) :: ALGDV (NL,NM)    !< Visible albedo of dry soil for modelled area  [  ]
+  real, intent(out) :: ALGDN (NL,NM)    !< Near-IR albedo of dry soil for modelled area  [  ]
+  !
+  integer, intent(out) :: ISAND (NL,NM,IG) !< Sand content flag
+  integer, intent(out) :: IGDR  (NL,NM) !< Index of soil layer in which bedrock is encountered
+  !
   !     * INPUT ARRAYS.
   !
   integer, intent(in) :: ipeatland(nl,nm)  !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
-  type(class_gather(ilg, ignd, nbs)),     intent(in)    :: class_gat
-  type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+  real, intent(in) :: SAND  (NL,NM,IG) !< Percent sand content of soil layer [percent] \f$(X_{sand} )\f$
+  real, intent(in) :: CLAY  (NL,NM,IG) !< Percent clay content of soil layer [percent] \f$(X_{clay} )\f$
+  real, intent(in) :: ORGM  (NL,NM,IG) !< Percent organic matter content of soil layer [percent]
+  real, intent(in) :: DELZ  (IG)       !< Thickness of soil layer [m]
+  real, intent(in) :: ZBOT  (IG)       !< Depth of bottom of soil layer [m]
+  real, intent(in) :: SDEPTH(NL,NM)    !< Permeable depth of soil column (depth to bedrock) [m] \f$(z_b)\f$
+  real, intent(in) :: SOCI  (NL,NM)    !< Soil colour index
   !
   !     * TEMPORARY VARIABLES.
   !
@@ -32,36 +64,6 @@ subroutine soilProperties (class_rot, class_gat, NL, NM, IL1, IL2, IM, IG, ipeat
   !
   !---------------------------------------------------------------------
   !
-  associate( &
-
-    THPOR   => class_rot%THPROT,                       & !< real, dimension(:,:,:) : 
-    THLRET  => class_rot%THRROT,                       & !< real, dimension(:,:,:) : 
-    THLMIN  => class_rot%THMROT,                       & !< real, dimension(:,:,:) : Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$ 
-    BI      => class_rot%BIROT,                        & !< real, dimension(:,:,:) : 
-    PSISAT  => class_rot%PSISROT,                      & !< real, dimension(:,:,:) : 
-    GRKSAT  => class_rot%GRKSROT,                      & !< real, dimension(:,:,:) : 
-    THLRAT  => class_rot%THRAROT,                      & !< real, dimension(:,:,:) : 
-    HCPS    => class_rot%HCPSROT,                      & !< real, dimension(:,:,:) : 
-    TCS     => class_rot%TCSROT,                       & !< real, dimension(:,:,:) : 
-    THFC    => class_rot%THFCROT,                      & !< real, dimension(:,:,:) : 
-    THLW    => class_rot%THLWROT,                      & !< real, dimension(:,:,:) : 
-    PSIWLT  => class_rot%PSIWROT,                      & !< real, dimension(:,:,:) : 
-    DELZW   => class_rot%DLZWROT,                      & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
-    ZBOTW   => class_rot%ZBTWROT,                      & !< real, dimension(:,:,:) : 
-    ALGWV   => class_rot%ALGWVROT,                     & !< real, dimension(:,:) : 
-    ALGWN   => class_rot%ALGWNROT,                     & !< real, dimension(:,:) : 
-    ALGDV   => class_rot%ALGDVROT,                     & !< real, dimension(:,:) : 
-    ALGDN   => class_rot%ALGDNROT,                     & !< real, dimension(:,:) : 
-    SAND    => class_rot%SANDROT,                      & !< real, dimension(:,:,:) : Percentage sand content of soil 
-    CLAY    => class_rot%CLAYROT,                      & !< real, dimension(:,:,:) : Percentage clay content of soil 
-    ORGM    => class_rot%ORGMROT,                      & !< real, dimension(:,:,:) : Percentage organic matter content of soil 
-    SOCI    => class_rot%SOCIROT,                      & !< real, dimension(:,:) : 
-    DELZ    => class_gat%DELZ,                         & !< real, dimension(ignd) : 
-    ZBOT    => class_gat%ZBOT,                         & !< real, dimension(ignd) : 
-    SDEPTH  => class_rot%SDEPROT,                      & !< real, dimension(:,:) : Depth to bedrock in the soil profile 
-    ISAND   => class_rot%ISNDROT,                      & !< integer, dimension(:,:,:) : 
-    IGDR    => class_rot%IGDRROT                       & !< integer, dimension(:,:) : 
-  )
   !>
   !! In the first section of code, two integer flags are evaluated: IGDR, the index of the soil layer in which the
   !! bottom of the soil permeable depth, \f$z_b\f$ , occurs; and ISAND, the value of the SAND variable for each soil
@@ -341,7 +343,5 @@ subroutine soilProperties (class_rot, class_gat, NL, NM, IL1, IL2, IM, IG, ipeat
     end do
   end do ! loop 300
   
-  end associate
-
   return
 end subroutine soilProperties

@@ -219,7 +219,6 @@ contains
     call vrot%initRowVarsBioGeoChem()
     call class_rot%initRowVarsPhysics(nmos, nlat)
     call class_rot%resetAccVars()
-    call resetMosaicAccum(vgat, ctem_tile, ilg, ignd)
 
     !> Read in the model initial state. 
     call read_initialstate(lonIndex, latIndex, class_gat, class_rot, vrot, vgat, tracer)
@@ -387,13 +386,6 @@ contains
       if (ncount == nday) then
 
         DOM = DOM + 1 ! increment the day of month counter
-
-        ! Reset mosaic accumulator arrays.
-        if (ctem_on) call resetMosaicAccum(vgat, ctem_tile, ilg, ignd)
-
-        ! Determine the active layer depth and depth to the frozen water table.
-        ! This only occurs once per day since they don't change rapidly.
-        call findPermafrostVars(nmtest, nltest, iday, class_rot, class_gat)
 
       end if ! ncount eq nday
 
