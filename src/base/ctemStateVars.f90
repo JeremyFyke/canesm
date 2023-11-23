@@ -676,10 +676,7 @@ module ctemStateVars
     real, dimension(ilg)    :: sdepgat !(ilg)        !<
     !     real, dimension(ilg,ignd)  :: rgmgat !(ilg,ignd)    !<
     real, dimension(ilg,ignd)  :: sandgat !(ilg,ignd)   !<
-    real, dimension(ilg,ignd)  :: claygat !(ilg,ignd)   !<
-    real, dimension(ilg,ignd)  :: orgmgat !(ilg,ignd)   !<
     real, dimension(ilg)    :: xdiffusgat !(ilg)
-    real, dimension(ilg)    :: faregat !(ilg)
 
     real, dimension(ilg,icc) :: lygleafmasmax       !< last year maximum of the gleafmas
     real, dimension(ilg,icc) :: lystemmassmax       !< last year maximum of the stemmass
@@ -1701,10 +1698,7 @@ contains
     print *, 'preacc_gat ', vgat%preacc_gat
     print *, 'sdepgat ', vgat%sdepgat
     print *, 'sandgat ', vgat%sandgat
-    print *, 'claygat ', vgat%claygat
-    print *, 'orgmgat ', vgat%orgmgat
     print *, 'xdiffusgat ', vgat%xdiffusgat
-    print *, 'faregat ', vgat%faregat
     print *, 'lygleafmasmax ', vgat%lygleafmasmax
     print *, 'lystemmassmax ', vgat%lystemmassmax
     print *, 'lyrootmassmax ', vgat%lyrootmassmax

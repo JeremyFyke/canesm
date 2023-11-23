@@ -28,7 +28,7 @@ contains
                           HGTDGAT, ACVDGAT, ACIDGAT, TSFSGAT, WSNOGAT, &
                           THPGAT, THRGAT, THMGAT, BIGAT, PSISGAT, &
                           GRKSGAT, THRAGAT, HCPSGAT, TCSGAT, IGDRGAT, &
-                          THFCGAT, THLWGAT, PSIWGAT, DLZWGAT, ZBTWGAT, &
+                          THFCGAT, THLWGAT, PSIWGAT, DLZWGAT, &
                           VMODGAT, ZSNLGAT, ZPLGGAT, ZPLSGAT, TACGAT, &
                           QACGAT, DRNGAT, XSLPGAT, GRKFGAT, WFSFGAT, &
                           WFCIGAT, ALGWVGAT, ALGWNGAT, ALGDVGAT, &
@@ -41,7 +41,7 @@ contains
                           VPDGAT, TADPGAT, RHOAGAT, RPCPGAT, TRPCGAT, &
                           SPCPGAT, TSPCGAT, RHSIGAT, FCLOGAT, DLONGAT, &
                           GGEOGAT, GUSTGAT, REFGAT, BCSNGAT, DEPBGAT, &
-                          DLATGAT, maxAnnualActLyrGAT, ILMOS, JLMOS, &
+                          DLATGAT, ILMOS, JLMOS, &
                           NML, NL, NT, NM, ILG, IG, IC, ICP1, NBS, &
                           TBARROT, THLQROT, THICROT, TPNDROT, ZPNDROT, &
                           TBASROT, ALBSROT, TSNOROT, RHOSROT, SNOROT, &
@@ -52,7 +52,7 @@ contains
                           HGTDROT, ACVDROT, ACIDROT, TSFSROT, WSNOROT, &
                           THPROT, THRROT, THMROT, BIROT, PSISROT, &
                           GRKSROT, THRAROT, HCPSROT, TCSROT, IGDRROT, &
-                          THFCROT, THLWROT, PSIWROT, DLZWROT, ZBTWROT, &
+                          THFCROT, THLWROT, PSIWROT, DLZWROT, &
                           VMODL, ZSNLROT, ZPLGROT, ZPLSROT, TACROT, &
                           QACROT, DRNROT, XSLPROT, GRKFROT, WFSFROT, &
                           WFCIROT, ALGWVROT, ALGWNROT, ALGDVROT, &
@@ -65,7 +65,7 @@ contains
                           VPDROW, TADPROW, RHOAROW, RPCPROW, TRPCROW, &
                           SPCPROW, TSPCROW, RHSIROW, FCLOROW, DLONROW, &
                           GGEOROW, GUSTROL, REFROT, BCSNROT, DEPBROW, &
-                          DLATROW, maxAnnualActLyrROT)
+                          DLATROW)
 
     !
     !     * DEC 23/16 - M.LAZARE.  PROMOTE DIMENSIONS OF WSNOROT, ASVDROT,
@@ -148,7 +148,6 @@ contains
     real, intent(in) :: WSNOROT(NL,NM)   !< Liquid water content of snow pack \f$[kg m^{-2}]\f$
     real, intent(in) :: REFROT(NL,NM)    !< Snow grain size (for ISNOALB=1 option)
     real, intent(in) :: BCSNROT(NL,NM)   !< Black carbon mixing ratio (for ISNOALB=1 option)  [kg m-3]
-    real, intent(in) :: maxAnnualActLyrROT(NL,NT)  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
     !
     real(r8), intent(out)   :: TBARGAT(ILG,IG)
 
@@ -158,8 +157,7 @@ contains
                            SNOGAT(ILG), TCANGAT(ILG), RCANGAT(ILG), &
                            SCANGAT(ILG), GROGAT(ILG), CMAIGAT(ILG), &
                            TSFSGAT(ILG,4), TACGAT(ILG), QACGAT(ILG), &
-                           WSNOGAT(ILG), REFGAT(ILG), BCSNGAT(ILG), &
-                           maxAnnualActLyrGAT(ILG)
+                           WSNOGAT(ILG), REFGAT(ILG), BCSNGAT(ILG)
     !
     !     * GATHER-SCATTER INDEX ARRAYS.
     !
@@ -253,7 +251,6 @@ contains
     real, intent(in) :: PSIWROT(NL,NT,IG)    !< Soil moisture suction at wilting point
     !! [m]
     real, intent(in) :: DLZWROT(NL,NT,IG)    !< Permeable thickness of soil layer [m]
-    real, intent(in) :: ZBTWROT(NL,NT,IG)    !< Depth to permeable bottom of soil layer [m]
     real, intent(in) :: DRNROT (NL,NT)       !< Drainage index at bottom of soil profile [ ]
     real, intent(in) :: XSLPROT(NL,NT)       !< Surface slope (used when running MESH code) [degrees]
     real, intent(in) :: GRKFROT(NL,NT)       !< WATROF parameter used when running MESH code [ ]
@@ -289,7 +286,7 @@ contains
                          BIGAT  (ILG,IG), PSISGAT(ILG,IG), GRKSGAT(ILG,IG), &
                          THRAGAT(ILG,IG), HCPSGAT(ILG,IG), &
                          TCSGAT (ILG,IG), THFCGAT(ILG,IG), THLWGAT(ILG,IG), &
-                         PSIWGAT(ILG,IG), DLZWGAT(ILG,IG), ZBTWGAT(ILG,IG), &
+                         PSIWGAT(ILG,IG), DLZWGAT(ILG,IG), &
                          DRNGAT (ILG), XSLPGAT(ILG), GRKFGAT(ILG), &
                          WFSFGAT(ILG), WFCIGAT(ILG), ALGWVGAT(ILG), &
                          ALGWNGAT(ILG), ALGDVGAT(ILG), ALGDNGAT(ILG), &
@@ -384,7 +381,6 @@ contains
       SNOGAT (K) = SNOROT (ILMOS(K),JLMOS(K))
       REFGAT (K) = REFROT (ILMOS(K),JLMOS(K))
       BCSNGAT(K) = BCSNROT(ILMOS(K),JLMOS(K))
-      maxAnnualActLyrGAT(k) = maxAnnualActLyrROT(ILMOS(K),JLMOS(K))
       WSNOGAT(K) = WSNOROT(ILMOS(K),JLMOS(K))
       TCANGAT(K) = TCANROT(ILMOS(K),JLMOS(K))
       RCANGAT(K) = RCANROT(ILMOS(K),JLMOS(K))
@@ -467,7 +463,6 @@ contains
         THLWGAT(K,L) = THLWROT(ILMOS(K),JLMOS(K),L)
         PSIWGAT(K,L) = PSIWROT(ILMOS(K),JLMOS(K),L)
         DLZWGAT(K,L) = DLZWROT(ILMOS(K),JLMOS(K),L)
-        ZBTWGAT(K,L) = ZBTWROT(ILMOS(K),JLMOS(K),L)
         ISNDGAT(K,L) = ISNDROT(ILMOS(K),JLMOS(K),L)
       end do ! loop 200
     end do ! loop 250
