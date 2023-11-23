@@ -73,20 +73,20 @@ contains
     real, intent(in)    :: zbotw(ilg,ignd)       !< bottom of soil layers
     real, intent(in)    :: maxAnnualActLyr(ilg)  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
     integer, intent(in) :: ipeatland(ilg)        !< Peatland flag, non-peatlands are 0.
-    real, intent(inout) :: rmatctem(ilg,icc,ignd)!< fraction of live roots in each soil layer for each of ctem's 9 pfts
-    real, intent(inout) :: slai(ilg,icc)         !< storage or imaginary lai for phenology purposes
-    real, intent(inout) :: cmasvegc(ilg,ican)    !< total canopy mass for each of the 4 class pfts. recall that class requires canopy
+    real, intent(out) :: rmatctem(ilg,icc,ignd)!< fraction of live roots in each soil layer for each of ctem's 9 pfts
+    real, intent(out) :: slai(ilg,icc)         !< storage or imaginary lai for phenology purposes
+    real, intent(out) :: cmasvegc(ilg,ican)    !< total canopy mass for each of the 4 class pfts. recall that class requires canopy
                                                   !! mass as an input, and this is now provided by ctem. kg/m2.
-    real, intent(inout) :: ailcg(ilg,icc)        !< green lai for ctem's 9 pfts
-    real, intent(inout) :: ailcb(ilg,icc)        !< brown lai for ctem's 9 pfts. for now we assume only grasses can have brown leaves.
-    real, intent(inout) :: ailc(ilg,ican)        !< lai to be used by class
-    real, intent(inout) :: paic(ilg,ican)        !< plant area index for class' 4 pfts. this is the sum of leaf area index and stem area index.
-    real, intent(inout) :: rmatc(ilg,ican,ignd)  !< fraction of live roots in each soil layer for each of the class' 4 pfts
-    real, intent(inout) :: alvisc(ilg,ican)      !< albedo for 4 class pfts simulated by ctem, visible
-    real, intent(inout) :: alnirc(ilg,ican)      !< albedo for 4 class pfts simulated by ctem, near ir
-    real, intent(inout) :: slaic(ilg,ican)       !< storage lai. this will be used as min. lai that class sees
+    real, intent(out) :: ailcg(ilg,icc)        !< green lai for ctem's 9 pfts
+    real, intent(out) :: ailcb(ilg,icc)        !< brown lai for ctem's 9 pfts. for now we assume only grasses can have brown leaves.
+    real, intent(out) :: ailc(ilg,ican)        !< lai to be used by class
+    real, intent(out) :: paic(ilg,ican)        !< plant area index for class' 4 pfts. this is the sum of leaf area index and stem area index.
+    real, intent(out) :: rmatc(ilg,ican,ignd)  !< fraction of live roots in each soil layer for each of the class' 4 pfts
+    real, intent(out) :: alvisc(ilg,ican)      !< albedo for 4 class pfts simulated by ctem, visible
+    real, intent(out) :: alnirc(ilg,ican)      !< albedo for 4 class pfts simulated by ctem, near ir
+    real, intent(out) :: slaic(ilg,ican)       !< storage lai. this will be used as min. lai that class sees
                                                   !! so that it doesn't blow up in its stomatal conductance calculations.
-    real, intent(inout) :: veghght(ilg,icc)      !< vegetation height (meters)
+    real, intent(out) :: veghght(ilg,icc)      !< vegetation height (meters)
     real, intent(inout) :: rootdpth(ilg,icc)     !< 99% soil rooting depth (meters) both veghght & rootdpth can be used as diagnostics
                                                  !! to see how vegetation grows above and below ground, respectively.
     real, intent(out) :: bmasveg(ilg,icc)        !< total (gleaf + stem + root) biomass for each ctem pft, kg c/m2
