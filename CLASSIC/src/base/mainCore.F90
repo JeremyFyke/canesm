@@ -51,7 +51,7 @@ contains
                                    c_switch
     use ctemStateVars,      only : veg_rot, veg_gat, ctem_tile_level, tracersType, &
                                    resetMosaicAccum
-    use classStateVars,     only : class_gather, class_rotated, class_moyr_output
+    use classStateVars,     only : class_gather, class_rotated, class_moyr_output, initDiagnosticVars
     use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
     use classGatherScatter, only : classGather, classScatter
     use ctemGatherScatter,  only : ctems2, ctemg1, ctemg2
@@ -1047,7 +1047,7 @@ contains
 
     !    * INITIALIZATION OF DIAGNOSTIC VARIABLES SPLIT OUT OF classGather
     !    * FOR CONSISTENCY WITH GCM APPLICATIONS.
-    call class_gat%initDiagnosticVars(nml, ignd)
+    call initDiagnosticVars(class_gat, nml, ignd, ilg, nbs)
 
     !========================================================================
     

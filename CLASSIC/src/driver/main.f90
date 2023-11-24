@@ -24,9 +24,11 @@ contains
     use classicParams,      only : c_switch, nlat, nmos, ilg, ignd, nbs, nmon, monthend, DELT, &
                                    zbldJobOpt, zrfhJobOpt, zrfmJobOpt
     use landuseChange,      only : initializeLandCover
-    use ctemStateVars,      only : veg_rot, veg_gat, ctem_tile_level, tracersType, resetMosaicAccum 
+    use ctemStateVars,      only : veg_rot, veg_gat, ctem_tile_level, tracersType, &
+                                   initRowVarsBioGeoChem, resetMosaicAccum 
     use ctemOutputVars,     only : resetMonthEnd, resetYearEnd
-    use classStateVars,     only : class_gather, class_rotated, class_moyr_output
+    use classStateVars,     only : class_gather, class_rotated, class_moyr_output, &
+                                   initRowVarsPhysics, resetAccVars, resetClassMon, resetClassYr
     use classGatherScatter, only : classGatherPrep
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
                                    ctem_daily_aw, class_annual_aw, class_hh_w, class_daily_aw, convertUnitsCTEM
@@ -216,9 +218,9 @@ contains
 
 
     !> Reset variables in preparation for the run
-    call vrot%initRowVarsBioGeoChem()
-    call class_rot%initRowVarsPhysics(nmos, nlat)
-    call class_rot%resetAccVars()
+    call initRowVarsBioGeoChem(vrot, nlat, nmos, ignd)
+    call initRowVarsPhysics(class_rot, nmos, nlat, ignd, nbs)
+    call resetAccVars(class_rot, nlat, nmos, ignd, nbs)
 
     !> Read in the model initial state. 
     call read_initialstate(lonIndex, latIndex, class_gat, class_rot, vrot, vgat, tracer)
@@ -289,8 +291,8 @@ contains
     call disaggMet(longitude, latitude, arrayDOYs)
 
     ! Initialize accumulated array for monthly & yearly outputs
-    call class_out%resetClassMon(nltest, ignd)
-    call class_out%resetClassYr(nltest, ignd)
+    call resetClassMon(class_out, nltest, ignd)
+    call resetClassYr(class_out, nltest, ignd)
     if (ctem_on) then
       call resetMonthEnd(nltest, nmtest)
       call resetYearEnd(nltest, nmtest)

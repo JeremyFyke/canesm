@@ -27,7 +27,7 @@ contains
   subroutine class_hh_w (lonLocalIndex, latLocalIndex, nltest, nmtest, ncount, nday, iday, realyr, &
                          class_rot, class_gat, vrot)
 
-    use classStateVars, only : class_rotated, class_gather
+    use classStateVars, only : class_rotated, class_gather, initRowVarsPhysics
     use ctemStateVars,  only : veg_rot
     use classicParams,  only : c_switch, ilg, nlat, nmos, ignd, nbs, icc, SBC, TFREZ, convertkgC
     use outputManager,  only : writeOutput1D, consecDays
@@ -250,7 +250,7 @@ contains
     ! Calculate grid cell average diagnostic fields.
 
     ! First set all to zero
-    call class_rot%initRowVarsPhysics(nmos, nlat)
+    call initRowVarsPhysics(class_rot, nmos, nlat, ignd, nbs)
 
     do I = 1,NLTEST
       do M = 1,NMTEST
@@ -573,7 +573,7 @@ contains
   subroutine class_daily_aw (lonLocalIndex, latLocalIndex, iday, nltest, nmtest, ncount, nday, &
                              lastDOY, realyr, class_rot)
 
-    use classStateVars, only : class_rotated
+    use classStateVars, only : class_rotated, resetAccVars
     use classicParams,  only : nlat, nmos, ignd, nbs, sbc, delt, TFREZ
     use outputManager,  only : writeOutput1D, consecDays
 
@@ -1082,7 +1082,7 @@ contains
       ! ! 808                 CONTINUE
 
       ! RESET ACCUMULATOR ARRAYS (*_M).
-      call class_rot%resetAccVars()
+      call resetAccVars(class_rot, nlat, nmos, ignd, nbs)
 
     end if ! IF (NCOUNT==NDAY)
 
@@ -1102,7 +1102,7 @@ contains
   subroutine class_monthly_aw (lonLocalIndex, latLocalIndex, IDAY, realyr, NCOUNT, &
                                NDAY, nltest, nmtest, lastDOY, class_out, class_rot)
 
-    use classStateVars, only : class_moyr_output, class_rotated
+    use classStateVars, only : class_moyr_output, class_rotated, resetClassMon
     use classicParams,  only : nmon, monthend, nlat, nmos, ignd, nbs, SBC, DELT, TFREZ
     use outputManager,  only : writeOutput1D, consecDays
 
@@ -1391,7 +1391,7 @@ contains
         call writeOutput1D(lonLocalIndex,latLocalIndex,'ftable_min_mo',timeStamp,'ftablemin', [FTABLE_MIN_MO(I)])
         ! tovere
 
-        call class_out%resetClassMon(nltest, ignd)
+        call resetClassMon(class_out, nltest, ignd)
 
       end if ! if (IDAY==monthend(NT+1).AND.NCOUNT==NDAY)
     end do ! NMON
@@ -1412,7 +1412,7 @@ contains
   subroutine class_annual_aw (lonLocalIndex, latLocalIndex, IDAY, realyr, NCOUNT, NDAY, &
                               nltest, nmtest, lastDOY, class_out, class_rot)
 
-    use classStateVars, only : class_moyr_output, class_rotated
+    use classStateVars, only : class_moyr_output, class_rotated, resetClassYr
     use classicParams,  only : nmon, monthend, nmos, nlat, ignd, nbs, SBC, DELT
     use outputManager,  only : writeOutput1D, consecDays
 
@@ -1604,7 +1604,7 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'thicacc_yr',timeStamp,'mrsfl', [THICACC_YR(I,:)])
 
       !> ADD INITIALIZTION FOR YEARLY ACCUMULATED ARRAYS
-      call class_out%resetClassYr(nltest, ignd)
+      call resetClassYr(class_out, nltest, ignd)
 
     end if !> IDAY==365/366 .AND. NDAY
 
