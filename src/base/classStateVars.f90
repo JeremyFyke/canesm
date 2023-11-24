@@ -30,6 +30,11 @@ module classStateVars
 
   implicit none
 
+  public :: resetClassMon
+  public :: resetClassYr
+  public :: resetAccVars
+  public :: initDiagnosticVars
+  public :: initRowVarsPhysics
   public :: classdump
 
   !=================================================================================
@@ -383,9 +388,6 @@ module classStateVars
     ! These will be allocated the dimension: 'ilg,6,50'
     integer, dimension(ilg,6,50) :: ITCTGAT !< Counter of number of iterations required to solve surface energy balance for the elements of the four subareas
 
-    contains
-      procedure :: initDiagnosticVars
-     
   end type class_gather
 
   ! ================================================================================
@@ -748,10 +750,6 @@ module classStateVars
     real, dimension(nlat,nmos) :: FLUTACC_M             !< Upwelling longwave radiation from surface \f$[W m^{-2} ]\f$
     real, dimension(nlat,nmos) :: ZPNDACC_M             !< Depth of ponded water [m]
 
-    contains
-      procedure :: initRowVarsPhysics
-      procedure :: resetAccVars
-     
   end type class_rotated
 
   !=================================================================================
@@ -831,10 +829,6 @@ module classStateVars
     real, dimension(nlat,ignd) :: THLQACC_YR !< Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
     real, dimension(nlat,ignd) :: THICACC_YR !< Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
     
-    contains
-       procedure :: resetClassMon
-       procedure :: resetClassYr
-
   end type class_moyr_output
 
   !=================================================================================
@@ -844,56 +838,56 @@ contains
   !> \ingroup classstatevars_resetClassMon
   !! @{
   !> Resets the CLASS (physics) monthly variables in preparation for the next month
-  subroutine resetClassMon(self, nltest, ignd)
+  subroutine resetClassMon(class_out, nlat, ignd)
 
     implicit none
 
-    integer, intent(in) :: nltest
+    integer, intent(in) :: nlat
     integer, intent(in) :: ignd
-    class(class_moyr_output(*, *)), intent(inout) :: self
+    class(class_moyr_output(nlat, ignd)), intent(inout) :: class_out
 
     integer :: i, j
 
-    do i = 1,nltest
-      self%ALVSACC_MO(I) = 0.
-      self%ALIRACC_MO(I) = 0.
-      self%FLUTACC_MO(I) = 0.
-      self%FSINACC_MO(I) = 0.
-      self%FLINACC_MO(I) = 0.
-      self%HFSACC_MO(I) = 0.
-      self%QEVPACC_MO(I) = 0.
-      self%groundHeatFlux_MO(I) = 0.
-      self%TRANSPACC_MO(I) = 0.
-      self%SCAN_MO(I) = 0.
-      self%RCAN_MO(I) = 0.
-      self%SNOACC_MO(I) = 0.
-      self%WSNOACC_MO(I) = 0.
-      self%ZSNACC_MO(I) = 0.
-      self%OVRACC_MO(I) = 0.
-      self%ROFBACC_MO(I) = 0.
-      self%ROFACC_MO(I) = 0.
-      self%PREACC_MO(I) = 0.
-      self%EVAPACC_MO(I) = 0.
-      self%TAACC_MO(I) = 0.
-      self%ACTLYR_MO(I) = 0.
-      self%FTABLE_MO(I) = 0.
-      self%ACTLYR_MIN_MO(I) = 100000.
-      self%FTABLE_MIN_MO(I) = 100000.
-      self%ACTLYR_MAX_MO(I) = 0.
-      self%FTABLE_MAX_MO(I) = 0.
-      self%CANOPYEVAP(I) = 0.
-      self%GROUNDEVAP(I) = 0.
-      self%EVSPSBL_MO(I) = 0.
-      self%ALTOTACC_MO(I) = 0.
-      self%ALSNOACC_MO(I) = 0.
-      self%altotcntr_m(i) = 0
-      self%MRSO_MO(i) = 0.
+    do i = 1, nlat
+      class_out%ALVSACC_MO(I) = 0.
+      class_out%ALIRACC_MO(I) = 0.
+      class_out%FLUTACC_MO(I) = 0.
+      class_out%FSINACC_MO(I) = 0.
+      class_out%FLINACC_MO(I) = 0.
+      class_out%HFSACC_MO(I) = 0.
+      class_out%QEVPACC_MO(I) = 0.
+      class_out%groundHeatFlux_MO(I) = 0.
+      class_out%TRANSPACC_MO(I) = 0.
+      class_out%SCAN_MO(I) = 0.
+      class_out%RCAN_MO(I) = 0.
+      class_out%SNOACC_MO(I) = 0.
+      class_out%WSNOACC_MO(I) = 0.
+      class_out%ZSNACC_MO(I) = 0.
+      class_out%OVRACC_MO(I) = 0.
+      class_out%ROFBACC_MO(I) = 0.
+      class_out%ROFACC_MO(I) = 0.
+      class_out%PREACC_MO(I) = 0.
+      class_out%EVAPACC_MO(I) = 0.
+      class_out%TAACC_MO(I) = 0.
+      class_out%ACTLYR_MO(I) = 0.
+      class_out%FTABLE_MO(I) = 0.
+      class_out%ACTLYR_MIN_MO(I) = 100000.
+      class_out%FTABLE_MIN_MO(I) = 100000.
+      class_out%ACTLYR_MAX_MO(I) = 0.
+      class_out%FTABLE_MAX_MO(I) = 0.
+      class_out%CANOPYEVAP(I) = 0.
+      class_out%GROUNDEVAP(I) = 0.
+      class_out%EVSPSBL_MO(I) = 0.
+      class_out%ALTOTACC_MO(I) = 0.
+      class_out%ALSNOACC_MO(I) = 0.
+      class_out%altotcntr_m(i) = 0
+      class_out%MRSO_MO(i) = 0.
 
       do J = 1,IGND
-        self%TBARACC_MO(I,J) = 0.
-        self%THLQACC_MO(I,J) = 0.
-        self%THICACC_MO(I,J) = 0.
-        self%MRSOL_MO(i,j) = 0.
+        class_out%TBARACC_MO(I,J) = 0.
+        class_out%THLQACC_MO(I,J) = 0.
+        class_out%THICACC_MO(I,J) = 0.
+        class_out%MRSOL_MO(i,j) = 0.
       end do
     end do
 
@@ -904,41 +898,41 @@ contains
   !> \ingroup classstatevars_resetClassYr
   !! @{
   !> Resets the CLASS (physics) annual variables in preparation for the next year
-  subroutine resetClassYr(self, nltest, ignd)
+  subroutine resetClassYr(class_out, nlat, ignd)
 
     implicit none
 
-    integer, intent(in) :: nltest
+    integer, intent(in) :: nlat
     integer, intent(in) :: ignd
-    class(class_moyr_output(*, *)), intent(inout) :: self
+    class(class_moyr_output(nlat, ignd)), intent(inout) :: class_out
 
     integer :: i, j
 
-    do i = 1,nltest
-      self%ALVSACC_YR(I) = 0.
-      self%ALIRACC_YR(I) = 0.
-      self%FLUTACC_YR(I) = 0.
-      self%FSINACC_YR(I) = 0.
-      self%FLINACC_YR(I) = 0.
-      self%HFSACC_YR(I) = 0.
-      self%QEVPACC_YR(I) = 0.
-      self%ROFACC_YR(I) = 0.
-      self%PREACC_YR(I) = 0.
-      self%EVAPACC_YR(I) = 0.
-      self%TRANSPACC_YR(I) = 0.
-      self%TAACC_YR(I) = 0.
-      self%ALTOTACC_YR(I) = 0.
-      self%altotcntr_yr(i) = 0
-      self%ACTLYR_yr(I) = 0.
-      self%FTABLE_yr(I) = 0.
-      self%ACTLYR_MIN_yr(I) = 100000.
-      self%FTABLE_MIN_yr(I) = 100000.
-      self%ACTLYR_MAX_yr(I) = 0.
-      self%FTABLE_MAX_yr(I) = 0.
+    do i = 1, nlat
+      class_out%ALVSACC_YR(I) = 0.
+      class_out%ALIRACC_YR(I) = 0.
+      class_out%FLUTACC_YR(I) = 0.
+      class_out%FSINACC_YR(I) = 0.
+      class_out%FLINACC_YR(I) = 0.
+      class_out%HFSACC_YR(I) = 0.
+      class_out%QEVPACC_YR(I) = 0.
+      class_out%ROFACC_YR(I) = 0.
+      class_out%PREACC_YR(I) = 0.
+      class_out%EVAPACC_YR(I) = 0.
+      class_out%TRANSPACC_YR(I) = 0.
+      class_out%TAACC_YR(I) = 0.
+      class_out%ALTOTACC_YR(I) = 0.
+      class_out%altotcntr_yr(i) = 0
+      class_out%ACTLYR_yr(I) = 0.
+      class_out%FTABLE_yr(I) = 0.
+      class_out%ACTLYR_MIN_yr(I) = 100000.
+      class_out%FTABLE_MIN_yr(I) = 100000.
+      class_out%ACTLYR_MAX_yr(I) = 0.
+      class_out%FTABLE_MAX_yr(I) = 0.
 
       do J = 1,IGND
-        self%THLQACC_YR(I,J) = 0.
-        self%THICACC_YR(I,J) = 0.
+        class_out%THLQACC_YR(I,J) = 0.
+        class_out%THICACC_YR(I,J) = 0.
       end do
     end do
 
@@ -949,55 +943,59 @@ contains
   !> \ingroup classstatevars_resetAccVars
   !! @{
   !> Resets the CLASS (physics) aggregation variables in preparation for the next period
-  subroutine resetAccVars(self)
+  subroutine resetAccVars(class_rot, nlat, nmos, ignd, nbs)
 
     implicit none
 
-    class(class_rotated(*, *, *, *)), intent(inout) :: self
+    integer, intent(in) :: nmos
+    integer, intent(in) :: nlat
+    integer, intent(in) :: ignd
+    integer, intent(in) :: nbs
+    class(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
-    self%altotcntr_d = 0
+    class_rot%altotcntr_d = 0
 
-    self%PREACC_M = 0.
-    self%GTACC_M = 0.
-    self%QEVPACC_M = 0.
-    self%HFSACC_M = 0.
-    self%HMFNACC_M = 0.
-    self%ROFACC_M = 0.
-    self%ZSNACC_M = 0.
-    self%SNOACC_M = 0.
-    self%OVRACC_M = 0.
-    self%ROFSACC_M = 0.
-    self%ROFBACC_M = 0.
-    self%ROFCACC_M = 0.
-    self%ROFNACC_M = 0.
-    self%wtableACC_M = 0.
-    self%ALVSACC_M = 0.
-    self%ALIRACC_M = 0.
-    self%RHOSACC_M = 0.
-    self%TSNOACC_M = 0.
-    self%WSNOACC_M = 0.
-    self%TCANACC_M = 0.
-    self%RCANACC_M = 0.
-    self%SCANACC_M = 0.
-    self%GROACC_M = 0.
-    self%FSINACC_M = 0.
-    self%FLINACC_M = 0.
-    self%TAACC_M = 0.
-    self%UVACC_M = 0.
-    self%PRESACC_M = 0.
-    self%QAACC_M = 0.
-    self%ALTOTACC_M = 0.
-    self%ALSNOACC_M = 0.
-    self%EVAPACC_M = 0.
-    self%GROUNDEVAP_M = 0.
-    self%CANOPYEVAP_M = 0.
-    self%TRANSPACC_M = 0.
-    self%ZPNDACC_M = 0.
-    self%FLUTACC_M = 0.
+    class_rot%PREACC_M = 0.
+    class_rot%GTACC_M = 0.
+    class_rot%QEVPACC_M = 0.
+    class_rot%HFSACC_M = 0.
+    class_rot%HMFNACC_M = 0.
+    class_rot%ROFACC_M = 0.
+    class_rot%ZSNACC_M = 0.
+    class_rot%SNOACC_M = 0.
+    class_rot%OVRACC_M = 0.
+    class_rot%ROFSACC_M = 0.
+    class_rot%ROFBACC_M = 0.
+    class_rot%ROFCACC_M = 0.
+    class_rot%ROFNACC_M = 0.
+    class_rot%wtableACC_M = 0.
+    class_rot%ALVSACC_M = 0.
+    class_rot%ALIRACC_M = 0.
+    class_rot%RHOSACC_M = 0.
+    class_rot%TSNOACC_M = 0.
+    class_rot%WSNOACC_M = 0.
+    class_rot%TCANACC_M = 0.
+    class_rot%RCANACC_M = 0.
+    class_rot%SCANACC_M = 0.
+    class_rot%GROACC_M = 0.
+    class_rot%FSINACC_M = 0.
+    class_rot%FLINACC_M = 0.
+    class_rot%TAACC_M = 0.
+    class_rot%UVACC_M = 0.
+    class_rot%PRESACC_M = 0.
+    class_rot%QAACC_M = 0.
+    class_rot%ALTOTACC_M = 0.
+    class_rot%ALSNOACC_M = 0.
+    class_rot%EVAPACC_M = 0.
+    class_rot%GROUNDEVAP_M = 0.
+    class_rot%CANOPYEVAP_M = 0.
+    class_rot%TRANSPACC_M = 0.
+    class_rot%ZPNDACC_M = 0.
+    class_rot%FLUTACC_M = 0.
 
-    self%TBARACC_M = 0.
-    self%THLQACC_M = 0.
-    self%THICACC_M = 0.
+    class_rot%TBARACC_M = 0.
+    class_rot%THLQACC_M = 0.
+    class_rot%THICACC_M = 0.
 
   end subroutine resetAccVars
   !! @}
@@ -1005,13 +1003,15 @@ contains
   !> \ingroup classstatevars_initDiagnosticVars
   !! @{
   !> Initialization of diagnostic variables split out of classGather for consistency with gcm applications.
-  subroutine initDiagnosticVars (self, nml, ignd)
+  subroutine initDiagnosticVars (class_gat, nml, ignd, ilg, nbs)
 
     implicit none
 
     integer, intent(in) :: nml
     integer, intent(in) :: ignd
-    class(class_gather(*, *, *)), intent(inout) :: self
+    integer, intent(in) :: ilg
+    integer, intent(in) :: nbs
+    class(class_gather(ilg, ignd, nbs)), intent(inout) :: class_gat
 
     integer :: k, m, l
 
@@ -1019,80 +1019,80 @@ contains
     !    * FOR CONSISTENCY WITH GCM APPLICATIONS.
 
     do K = 1,nml ! loop 330
-      self%CDHGAT (K) = 0.0
-      self%CDMGAT (K) = 0.0
-      self%HFSGAT (K) = 0.0
-      self%TFXGAT (K) = 0.0
-      self%QEVPGAT(K) = 0.0
-      self%QFSGAT (K) = 0.0
-      self%QFXGAT (K) = 0.0
-      self%PETGAT (K) = 0.0
-      self%GAGAT  (K) = 0.0
-      self%EFGAT  (K) = 0.0
-      self%GTGAT  (K) = 0.0
-      self%QGGAT  (K) = 0.0
-      self%ALVSGAT(K) = 0.0
-      self%ALIRGAT(K) = 0.0
-      self%SFCTGAT(K) = 0.0
-      self%SFCUGAT(K) = 0.0
-      self%SFCVGAT(K) = 0.0
-      self%SFCQGAT(K) = 0.0
-      self%SFRHGAT(K) = 0.0
-      self%FSNOGAT(K) = 0.0
-      self%FSGVGAT(K) = 0.0
-      self%FSGSGAT(K) = 0.0
-      self%FSGGGAT(K) = 0.0
-      self%FLGVGAT(K) = 0.0
-      self%FLGSGAT(K) = 0.0
-      self%FLGGGAT(K) = 0.0
-      self%HFSCGAT(K) = 0.0
-      self%HFSSGAT(K) = 0.0
-      self%HFSGGAT(K) = 0.0
-      self%HEVCGAT(K) = 0.0
-      self%HEVSGAT(K) = 0.0
-      self%HEVGGAT(K) = 0.0
-      self%HMFCGAT(K) = 0.0
-      self%HMFNGAT(K) = 0.0
-      self%HTCCGAT(K) = 0.0
-      self%HTCSGAT(K) = 0.0
-      self%PCFCGAT(K) = 0.0
-      self%PCLCGAT(K) = 0.0
-      self%PCPNGAT(K) = 0.0
-      self%PCPGGAT(K) = 0.0
-      self%QFGGAT (K) = 0.0
-      self%QFNGAT (K) = 0.0
-      self%QFCFGAT(K) = 0.0
-      self%QFCLGAT(K) = 0.0
-      self%ROFGAT (K) = 0.0
-      self%ROFOGAT(K) = 0.0
-      self%ROFSGAT(K) = 0.0
-      self%ROFBGAT(K) = 0.0
-      self%TROFGAT(K) = 0.0
-      self%TROOGAT(K) = 0.0
-      self%TROSGAT(K) = 0.0
-      self%TROBGAT(K) = 0.0
-      self%ROFCGAT(K) = 0.0
-      self%ROFNGAT(K) = 0.0
-      self%ROVGGAT(K) = 0.0
-      self%WTRCGAT(K) = 0.0
-      self%WTRSGAT(K) = 0.0
-      self%WTRGGAT(K) = 0.0
-      self%DRGAT  (K) = 0.0
+      class_gat%CDHGAT (K) = 0.0
+      class_gat%CDMGAT (K) = 0.0
+      class_gat%HFSGAT (K) = 0.0
+      class_gat%TFXGAT (K) = 0.0
+      class_gat%QEVPGAT(K) = 0.0
+      class_gat%QFSGAT (K) = 0.0
+      class_gat%QFXGAT (K) = 0.0
+      class_gat%PETGAT (K) = 0.0
+      class_gat%GAGAT  (K) = 0.0
+      class_gat%EFGAT  (K) = 0.0
+      class_gat%GTGAT  (K) = 0.0
+      class_gat%QGGAT  (K) = 0.0
+      class_gat%ALVSGAT(K) = 0.0
+      class_gat%ALIRGAT(K) = 0.0
+      class_gat%SFCTGAT(K) = 0.0
+      class_gat%SFCUGAT(K) = 0.0
+      class_gat%SFCVGAT(K) = 0.0
+      class_gat%SFCQGAT(K) = 0.0
+      class_gat%SFRHGAT(K) = 0.0
+      class_gat%FSNOGAT(K) = 0.0
+      class_gat%FSGVGAT(K) = 0.0
+      class_gat%FSGSGAT(K) = 0.0
+      class_gat%FSGGGAT(K) = 0.0
+      class_gat%FLGVGAT(K) = 0.0
+      class_gat%FLGSGAT(K) = 0.0
+      class_gat%FLGGGAT(K) = 0.0
+      class_gat%HFSCGAT(K) = 0.0
+      class_gat%HFSSGAT(K) = 0.0
+      class_gat%HFSGGAT(K) = 0.0
+      class_gat%HEVCGAT(K) = 0.0
+      class_gat%HEVSGAT(K) = 0.0
+      class_gat%HEVGGAT(K) = 0.0
+      class_gat%HMFCGAT(K) = 0.0
+      class_gat%HMFNGAT(K) = 0.0
+      class_gat%HTCCGAT(K) = 0.0
+      class_gat%HTCSGAT(K) = 0.0
+      class_gat%PCFCGAT(K) = 0.0
+      class_gat%PCLCGAT(K) = 0.0
+      class_gat%PCPNGAT(K) = 0.0
+      class_gat%PCPGGAT(K) = 0.0
+      class_gat%QFGGAT (K) = 0.0
+      class_gat%QFNGAT (K) = 0.0
+      class_gat%QFCFGAT(K) = 0.0
+      class_gat%QFCLGAT(K) = 0.0
+      class_gat%ROFGAT (K) = 0.0
+      class_gat%ROFOGAT(K) = 0.0
+      class_gat%ROFSGAT(K) = 0.0
+      class_gat%ROFBGAT(K) = 0.0
+      class_gat%TROFGAT(K) = 0.0
+      class_gat%TROOGAT(K) = 0.0
+      class_gat%TROSGAT(K) = 0.0
+      class_gat%TROBGAT(K) = 0.0
+      class_gat%ROFCGAT(K) = 0.0
+      class_gat%ROFNGAT(K) = 0.0
+      class_gat%ROVGGAT(K) = 0.0
+      class_gat%WTRCGAT(K) = 0.0
+      class_gat%WTRSGAT(K) = 0.0
+      class_gat%WTRGGAT(K) = 0.0
+      class_gat%DRGAT  (K) = 0.0
     end do ! loop 330
 
     do L = 1,IGND ! loop 334
       do K = 1,nml ! loop 332
-        self%HMFGGAT(K,L) = 0.0
-        self%HTCGAT (K,L) = 0.0
-        self%QFCGAT (K,L) = 0.0
-        self%GFLXGAT(K,L) = 0.0
+        class_gat%HMFGGAT(K,L) = 0.0
+        class_gat%HTCGAT (K,L) = 0.0
+        class_gat%QFCGAT (K,L) = 0.0
+        class_gat%GFLXGAT(K,L) = 0.0
       end do ! loop 332
     end do ! loop 334
 
     do M = 1,50 ! loop 340
       do L = 1,6 ! loop 338
         do K = 1,NML ! loop 336
-          self%ITCTGAT(K,L,M) = 0
+          class_gat%ITCTGAT(K,L,M) = 0
         end do ! loop 336
       end do ! loop 338
     end do ! loop 340
@@ -1103,101 +1103,103 @@ contains
   !> \ingroup classstatevars_initRowVarsPhysics
   !! @{
   !> Initialization of diagnostic variables split out of classGather for consistency with gcm applications.
-  subroutine initRowVarsPhysics(self, nmos, nlat)
+  subroutine initRowVarsPhysics(class_rot, nmos, nlat, ignd, nbs)
 
     implicit none
 
     integer, intent(in) :: nmos
     integer, intent(in) :: nlat
-    class(class_rotated(*, *, *, *)), intent(inout) :: self
+    integer, intent(in) :: ignd
+    integer, intent(in) :: nbs
+    class(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     integer :: i,m
 
     ! These are nml variables.
-    self%CDHROW = 0.
-    self%CDMROW = 0.
-    self%HFSROW = 0.
-    self%TFXROW = 0.
-    self%QEVPROW = 0.
-    self%QFSROW = 0.
-    self%QFXROW = 0.
-    self%PETROW = 0.
-    self%GAROW = 0.
-    self%EFROW = 0.
-    self%GTROW = 0.
-    self%QGROW = 0.
-    self%ALVSROW = 0.
-    self%ALIRROW = 0.
-    self%SFCTROW = 0.
-    self%SFCUROW = 0.
-    self%SFCVROW = 0.
-    self%SFCQROW = 0.
-    self%SFRHROW = 0.
-    self%SNOROW = 0.
-    self%FSNOROW = 0.
-    self%FSGVROW = 0.
-    self%FSGSROW = 0.
-    self%FSGGROW = 0.
-    self%FLGVROW = 0.
-    self%FLGSROW = 0.
-    self%FLGGROW = 0.
-    self%HFSCROW = 0.
-    self%HFSSROW = 0.
-    self%HFSGROW = 0.
-    self%HEVCROW = 0.
-    self%HEVSROW = 0.
-    self%HEVGROW = 0.
-    self%HMFCROW = 0.
-    self%HMFNROW = 0.
-    self%HTCCROW = 0.
-    self%HTCSROW = 0.
-    self%PCFCROW = 0.
-    self%PCLCROW = 0.
-    self%PCPNROW = 0.
-    self%PCPGROW = 0.
-    self%QFGROW = 0.
-    self%QFNROW = 0.
-    self%QFCLROW = 0.
-    self%QFCFROW = 0.
-    self%ROFROW = 0.
-    self%ROFOROW = 0.
-    self%ROFSROW = 0.
-    self%ROFBROW = 0.
-    self%ROFCROW = 0.
-    self%ROFNROW = 0.
-    self%ROVGROW = 0.
-    self%RHOSROW = 0.
-    self%WTRCROW = 0.
-    self%WTRSROW = 0.
-    self%WTRGROW = 0.
-    self%DRROW = 0.
-    self%TCANROW = 0.
-    self%SCANROW = 0.
-    self%RCANROW = 0.
-    self%TSNOROW = 0.
-    self%WSNOROW = 0.
-    self%TPNDROW = 0.
-    self%ZPNDROW = 0.
+    class_rot%CDHROW = 0.
+    class_rot%CDMROW = 0.
+    class_rot%HFSROW = 0.
+    class_rot%TFXROW = 0.
+    class_rot%QEVPROW = 0.
+    class_rot%QFSROW = 0.
+    class_rot%QFXROW = 0.
+    class_rot%PETROW = 0.
+    class_rot%GAROW = 0.
+    class_rot%EFROW = 0.
+    class_rot%GTROW = 0.
+    class_rot%QGROW = 0.
+    class_rot%ALVSROW = 0.
+    class_rot%ALIRROW = 0.
+    class_rot%SFCTROW = 0.
+    class_rot%SFCUROW = 0.
+    class_rot%SFCVROW = 0.
+    class_rot%SFCQROW = 0.
+    class_rot%SFRHROW = 0.
+    class_rot%SNOROW = 0.
+    class_rot%FSNOROW = 0.
+    class_rot%FSGVROW = 0.
+    class_rot%FSGSROW = 0.
+    class_rot%FSGGROW = 0.
+    class_rot%FLGVROW = 0.
+    class_rot%FLGSROW = 0.
+    class_rot%FLGGROW = 0.
+    class_rot%HFSCROW = 0.
+    class_rot%HFSSROW = 0.
+    class_rot%HFSGROW = 0.
+    class_rot%HEVCROW = 0.
+    class_rot%HEVSROW = 0.
+    class_rot%HEVGROW = 0.
+    class_rot%HMFCROW = 0.
+    class_rot%HMFNROW = 0.
+    class_rot%HTCCROW = 0.
+    class_rot%HTCSROW = 0.
+    class_rot%PCFCROW = 0.
+    class_rot%PCLCROW = 0.
+    class_rot%PCPNROW = 0.
+    class_rot%PCPGROW = 0.
+    class_rot%QFGROW = 0.
+    class_rot%QFNROW = 0.
+    class_rot%QFCLROW = 0.
+    class_rot%QFCFROW = 0.
+    class_rot%ROFROW = 0.
+    class_rot%ROFOROW = 0.
+    class_rot%ROFSROW = 0.
+    class_rot%ROFBROW = 0.
+    class_rot%ROFCROW = 0.
+    class_rot%ROFNROW = 0.
+    class_rot%ROVGROW = 0.
+    class_rot%RHOSROW = 0.
+    class_rot%WTRCROW = 0.
+    class_rot%WTRSROW = 0.
+    class_rot%WTRGROW = 0.
+    class_rot%DRROW = 0.
+    class_rot%TCANROW = 0.
+    class_rot%SCANROW = 0.
+    class_rot%RCANROW = 0.
+    class_rot%TSNOROW = 0.
+    class_rot%WSNOROW = 0.
+    class_rot%TPNDROW = 0.
+    class_rot%ZPNDROW = 0.
 
-    self%ILMOROW = 0.
-    self%UEROW = 0.
-    self%HBLROW = 0.
+    class_rot%ILMOROW = 0.
+    class_rot%UEROW = 0.
+    class_rot%HBLROW = 0.
 
     ! These are nml,ignd
-    self%HMFGROW = 0.
-    self%HTCROW = 0.
-    self%QFCROW = 0.
-    self%GFLXROW = 0.
-    self%TBARROW = 0.
-    self%THALROW = 0.
-    self%THICROW = 0.
-    self%THLQROW = 0.
+    class_rot%HMFGROW = 0.
+    class_rot%HTCROW = 0.
+    class_rot%QFCROW = 0.
+    class_rot%GFLXROW = 0.
+    class_rot%TBARROW = 0.
+    class_rot%THALROW = 0.
+    class_rot%THICROW = 0.
+    class_rot%THLQROW = 0.
 
     ! Initialize to 0 for the start of a run.
     do m = 1,nmos
       do i = 1,nlat
-        if (self%FAREROT(i,m) > 0) then
-          self%actLyrThisYrROT(i,m) = 0.
+        if (class_rot%FAREROT(i,m) > 0) then
+          class_rot%actLyrThisYrROT(i,m) = 0.
         end if
       end do
     end do
