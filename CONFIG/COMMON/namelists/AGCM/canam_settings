@@ -321,6 +321,7 @@
       ! Land module
       ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f
       ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
+      
       ! Vertical diffusion
       ap_vrtdf_rkxmin = 0.1           ! background vertical diffusivity of tracers in vrtdf22.f
       ap_vrtdf_rkmn = 0.1             ! background vertical diffusivity of momentum in vrtdf22.f
