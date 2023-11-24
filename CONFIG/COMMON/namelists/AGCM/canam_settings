@@ -331,6 +331,10 @@
       ap_vrtdf_almc_min_ocean = 600.0 ! Asymptotic cloudy mixing length over ocean in vrtdf22.f
       ap_vrtdf_riinf = 0.25           ! Asymptotic flux Richardson number for stability cut-off (vrtdf22) \f$[]\f$
       ap_vrtdf_prandtl_max = 3.0      ! Maximum Prandtl number (vrtdf22) \f$[]\f$
+      ap_vrtdftke_c0 = 5.88           ! Proportionality factor to relate surface Reynolds stresses to surface-layer TKE (vrtdftke) \f$[]\f$
+      ap_vrtdftke_an2min = 5e-6       ! (vrtdftke) \f$[]\f$
+      ap_vrtdftke_tkefmin = 10        ! Minimal TKE-value (vrtdftke) \f$[m^{2} s^{-2}]\f$
+
 
       ! Sea-ice module
       ap_seaice_cons = 0.3054645  ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
