@@ -84,23 +84,9 @@ echo "Run netcdf conversion"
 run_netcdf_conv_config_dir=${WRK_DIR}/config/netcdf_conv
 ncconv_dir=${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv
 if ! is_directory ${run_netcdf_conv_config_dir}; then
-    # define run specific locations
-	run_variable_table_dir=${run_netcdf_conv_config_dir}/variable_tables
-	run_cmor_table_dir=${run_netcdf_conv_config_dir}/cmor_tables
-	run_source_cv_dir=${run_netcdf_conv_config_dir}/source_cv_tables
-
-    # define source locations
-    variable_table_dir=${ncconv_dir}/tables/variable_tables
-    cmor_table_dir=${ncconv_dir}/cmor_tools/cmip6-cmor-tables/Tables
-    source_cv_dir=${ncconv_dir}/cmor_tools/CMIP6_CVs
-
-    mkdir -p $run_netcdf_conv_config_dir
-	mkdir -p $run_variable_table_dir
-	mkdir -p $run_cmor_table_dir
-    mkdir -p $run_source_cv_dir
-    cp -r $variable_table_dir/* $run_variable_table_dir
-    cp -r $cmor_table_dir/* $run_cmor_table_dir
-    cp -r $source_cv_dir/* $run_source_cv_dir
+    ${ncconv_dir}/tools/config_conversion_tables ncconv_dir=$ncconv_dir dest_dir=$run_netcdf_conv_config_dir\
+                                                 runid=$runid source_id=$source_id exp_id=$experiment_id\
+                                                 activity_id=$activity_id subexp_id=$subexperiment_id
 fi
 
 #--- populate an experiment table for this run
@@ -130,7 +116,7 @@ completed_year=$(( $CURRENT_YEAR - 1 ))
 sed -i "s/DIAG_YEAR=.*/DIAG_YEAR=${next_year}/" ${WRK_DIR}/config/.simulation.time.state
 sed -i "s/DIAG_RESUBMIT=.*/DIAG_RESUBMIT=FALSE/" ${WRK_DIR}/config/.simulation.time.state
 
-# and will resubmit themselves until they are as close as possible to model time.                                                                                         
+# and will resubmit themselves until they are as close as possible to model time.
 if [ "$next_year" -le "$END_YEAR" ] && [ "$next_year" -lt "$completed_year" ]; then
     echo "Resubmitting diagnostics for $NEXT_YEAR"
     sed -i "s/DIAG_RESUBMIT=.*/DIAG_RESUBMIT=TRUE/" ${WRK_DIR}/config/.simulation.time.state
