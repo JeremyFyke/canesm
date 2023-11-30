@@ -20,7 +20,7 @@ information on the system and its rationale see [README.md](README.md) and
 
 1. **Call ``setup-canesm``**:
 
-    **In the directory you want the "run directory" created and setup**, call `setup-canesm``
+    **In the directory you want the "run directory" created and setup**, call `setup-canesm`
     specifying at a minimum the runid and version of the code to use (see `setup-canesm -h` for
     additional information) and the high level configuration:
 
