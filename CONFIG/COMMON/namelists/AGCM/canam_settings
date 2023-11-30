@@ -574,7 +574,7 @@ AEXT%TP(4)%STICK=0.1
 
 ! MODIS
 ! By default the MODIS simulator is turned off
-  Lmodis_sim=.false.
+  Lmodis_sim=.true.
   Lcltmodis=.true.        ! Total cloud fraction
   Lclwmodis=.true.        ! Water cloud fraction
   Lclimodis=.true.        ! Ice cloud fraction
@@ -597,7 +597,7 @@ AEXT%TP(4)%STICK=0.1
   Lcrlmodis=.true.        ! Tau-liquid particle radius histogram
 
   Llcdncmodis=.true.      ! Liquid cloud droplet number concentration
-  Lsimplereffmodis=.true. ! How to compute effective radii in the MODIS simulator
+  Lsimplereffmodis=.false. ! How to compute effective radii in the MODIS simulator
   Ltwotaumodis=.true.     ! How optical thicknesses are passed to the MODIS simulator
 
 ! CERES simulator
