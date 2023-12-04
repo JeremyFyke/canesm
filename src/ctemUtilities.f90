@@ -125,8 +125,10 @@ contains
       flinacc_gat(i) = flinacc_gat(i)/real(nday)
       flutacc_gat(i) = flutacc_gat(i)/real(nday)
 
-      if (altotcount_ctm(ilmos(i)) > 0) then
-        altotacc_gat(i) = altotacc_gat(i)/real(altotcount_ctm(ilmos(i)))
+      !if (altotcount_ctm(ilmos(i)) > 0) then
+      !  altotacc_gat(i) = altotacc_gat(i)/real(altotcount_ctm(ilmos(i)))
+      if (altotcount_ctm(i) > 0) then
+        altotacc_gat(i) = altotacc_gat(i)/real(altotcount_ctm(i))
       else
         altotacc_gat(i) = 0.
       end if
@@ -185,6 +187,7 @@ contains
     integer, intent(in)  :: ILMOS(:) !< Index of grid cell corresponding to current element
                                      !< of gathered vector of land surface variables [ ]
     integer :: i, j
+    real :: fssgat
 
     associate( &
     anmossac_t        => ctem_tile%anmossac_t,          & !< real(:): 
@@ -227,7 +230,7 @@ contains
     FSVHGAT => class_gat%FSVHGAT,                       & !< real(:): Visible radiation incident on horizontal surface \f$[W m^{-2} ]\f$ 
     ALIRGAT => class_gat%ALIRGAT,                       & !< real(:): Diagnosed total near-infrared albedo of land surface [ ] 
     ALVSGAT => class_gat%ALVSGAT,                       & !< real(:): Diagnosed total visible albedo of land surface [ ] 
-    FSSROW => class_rot%FSSROW,                         & !< real(:): Shortwave radiation \f$[W m^{-2} ]\f$ 
+    !FSSROW => class_rot%FSSROW,                         & !< real(:): Shortwave radiation \f$[W m^{-2} ]\f$ 
     GTGAT => class_gat%GTGAT,                           & !< real(:): Diagnosed effective surface black-body temperature [K] 
     FDLGAT => class_gat%FDLGAT,                         & !< real(:): Downwelling longwave radiation at bottom of atmosphere (i.e. incident on modelled land surface elements \f$[W m^{-2} ]\f$ 
     PREGAT => class_gat%PREGAT,                         & !< real(:): Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
@@ -256,7 +259,9 @@ contains
 
     do i = 1,nml
 
-      fsinacc_gat(i) = fsinacc_gat(i) + FSSROW(ilmos(I)) 
+      !fsinacc_gat(i) = fsinacc_gat(i) + FSSROW(ilmos(I)) 
+      fssgat = fsvhgat(i) + fsihgat(i)  ! total shortwave radiation
+      fsinacc_gat(i) = fsinacc_gat(i) + fssgat 
       flinacc_gat(i) = flinacc_gat(i) + fdlgat(i)
       flutacc_gat(i) = flutacc_gat(i) + sbc * gtgat(i) ** 4
       preacc_gat(i) = preacc_gat(i) + pregat(i) * delt
@@ -267,10 +272,16 @@ contains
       CFLUX_GAacc_t(i) = CFLUX_GAacc_t(i) + CFLUX_GAgat(i)
       USTARBS_GAacc_t(i) = USTARBS_GAacc_t(i) + USTARBS_GA(i)
       ROFBacc_t(i) = ROFBacc_t(i) + ROFBGAT(i)
-      if (FSSROW(ilmos(I)) > 0.) then
-        altotacc_gat(i) = altotacc_gat(i) + (FSSROW(ilmos(I)) - &
+      !if (FSSROW(ilmos(I)) > 0.) then
+      !  altotacc_gat(i) = altotacc_gat(i) + (FSSROW(ilmos(I)) - &
+      !                    (FSGVGAT(I) + FSGSGAT(I) + FSGGGAT(I))) &
+      !                    /FSSROW(ilmos(I))
+      !  altotcount_ctm = altotcount_ctm + 1
+      !end if
+      if (fssgat > 0.) then
+        altotacc_gat(i) = altotacc_gat(i) + (fssgat - &
                           (FSGVGAT(I) + FSGSGAT(I) + FSGGGAT(I))) &
-                          /FSSROW(ilmos(I))
+                          /fssgat
         altotcount_ctm = altotcount_ctm + 1
       end if
 
