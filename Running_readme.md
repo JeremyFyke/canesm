@@ -1,10 +1,10 @@
-# Running CanESM/CanAM from version control
+# Running CanESM and its components from version control
 
 ### NB: These instructions only apply to ECCC's machines. No other machines are supported.
 
 ## Introduction
 
-This document describes the five basic steps required to run CanESM5/CanAM from Version Control. If this is
+This document describes the five basic steps required to run CanESM or its components from Version Control. If this is
 your first run, see the section "One time setup" below. For instructions on how to modify the code see 
 [Developing\_readme.md](Developing_readme.md). For more
 information on the system and its rationale see [README.md](README.md) and
