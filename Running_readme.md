@@ -252,7 +252,13 @@ above, to do this:
     mserver_initSCI
     ```
     
-    and following the on-screen prompts. Then execute
+    and following the on-screen prompts, **noting that**:
+    
+      - for `Enter a machine where you will run your maestro server [default maestro5]:` **enter** **`maestro5-u2`**
+      - for `Host to use for hcron. Use full name, such as example. [default hcron-dev1.science.gc.ca]`: **enter** **`hcron-dev5.science.gc.ca`** to target U2 `hcron` servers
+      - if you complaints about a "Preference file not found" in reference to a `.maestrorc` file,  don't worry about it - these are inconsequential
+    
+    Then execute
    
     ```
     mserver
