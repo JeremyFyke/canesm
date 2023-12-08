@@ -366,67 +366,66 @@
 ! NOTE: SI-UNITS ARE REQUIRED.
 
 ! INTERNALLY MIXED AEROSOL
-AINT%ISEC=3
-AINT%RADB=0.008E-06
-AINT%DPST=1.61734342
-AINT%PSIM=2.,2.,2.
-AINT%STICK=1.
+    aint%isec=3
+    aint%radb=0.008E-06
+    aint%dpst=1.61734342
+    aint%psim=2.,2.,2.
+    aint%stick=1.
 
-! FIRST INTERNALLY MIXED AEROSOL TYPE
-AINT%TP(1)%NAME='ORGCARB'
-AINT%TP(1)%DENS=1400.
-AINT%TP(1)%KAPPA=0.2
+    ! first internally mixed aerosol type
+    aint%tp(1)%name='ORGCOMP'
+    aint%tp(1)%dens=1400.
+    aint%tp(1)%kappa=0.2
 
-! SECOND INTERNALLY MIXED AEROSOL TYPE
-AINT%TP(2)%NAME='BLCCARB'
-AINT%TP(2)%DENS=1700.
-AINT%TP(2)%KAPPA=0.
+    ! second internally mixed aerosol type
+    aint%tp(2)%name='BLKCARB'
+    aint%tp(2)%dens=1700.
+    aint%tp(2)%kappa=0.
 
-! THIRD INTERNALLY MIXED AEROSOL TYPE
-AINT%TP(3)%NAME='(NH4)2SO4'
-AINT%TP(3)%DENS=1769.
-AINT%TP(3)%KAPPA=0.61
-AINT%TP(3)%MOLW=.132133
+    ! third internally mixed aerosol type
+    aint%tp(3)%name='SULFCOMP'
+    aint%tp(3)%dens=1769.
+    aint%tp(3)%kappa=0.61
 
-! FIRST EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(1)%NAME='SEASALT'
-AEXT%TP(1)%ISEC=2
-AEXT%TP(1)%RADB=0.017E-06
-AEXT%TP(1)%DPST=2.80000000
-AEXT%TP(1)%PSIM=2.,2.
-AEXT%TP(1)%DENS=2165.
-AEXT%TP(1)%KAPPA=1.28
-AEXT%TP(1)%STICK=1.
+    ! first externally mixed aerosol type
+    aext%tp(1)%name='SEASALT'
+    aext%tp(1)%isec=2
+    aext%tp(1)%radb=0.017E-06
+    aext%tp(1)%dpst=2.80000000
+    aext%tp(1)%psim=2.,2.
+    aext%tp(1)%dens=2165.
+    aext%tp(1)%kappa=1.28
+    aext%tp(1)%stick=1.
 
-! SECOND EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(2)%NAME='MINDUST'
-AEXT%TP(2)%ISEC=2
-AEXT%TP(2)%RADB=0.05E-06
-AEXT%TP(2)%DPST=2.80000000
-AEXT%TP(2)%PSIM=2.,2.
-AEXT%TP(2)%DENS=2650.
-AEXT%TP(2)%KAPPA=0.05
-AEXT%TP(2)%STICK=1.
+    ! second externally mixed aerosol type
+    aext%tp(2)%name='MINDUST'
+    aext%tp(2)%isec=2
+    aext%tp(2)%radb=0.05E-06
+    aext%tp(2)%dpst=2.80000000
+    aext%tp(2)%psim=2.,2.
+    aext%tp(2)%dens=2650.
+    aext%tp(2)%kappa=0.05
+    aext%tp(2)%stick=1.
 
-! THIRD EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(3)%NAME='BLCCARB'
-AEXT%TP(3)%ISEC=1
-AEXT%TP(3)%RADB=0.008E-06
-AEXT%TP(3)%DPST=4.85203026 !2.80000000
-AEXT%TP(3)%PSIM=2.
-AEXT%TP(3)%DENS=1700.
-AEXT%TP(3)%KAPPA=0.
-AEXT%TP(3)%STICK=0.1
+    ! third externally mixed aerosol type
+    aext%tp(3)%name='BLKCARB'
+    aext%tp(3)%isec=1
+    aext%tp(3)%radb=0.008E-06
+    aext%tp(3)%dpst=4.85203026 !2.80000000
+    aext%tp(3)%psim=2.
+    aext%tp(3)%dens=1700.
+    aext%tp(3)%kappa=0.
+    aext%tp(3)%stick=0.1
 
-! FOURTH EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(4)%NAME='ORGCARB'
-AEXT%TP(4)%ISEC=1
-AEXT%TP(4)%RADB=0.008E-06
-AEXT%TP(4)%DPST=4.85203026
-AEXT%TP(4)%PSIM=2.
-AEXT%TP(4)%DENS=1400.
-AEXT%TP(4)%KAPPA=0.
-AEXT%TP(4)%STICK=0.1
+    ! fourth externally mixed aerosol type
+    aext%tp(4)%name='ORGCOMP'
+    aext%tp(4)%isec=1
+    aext%tp(4)%radb=0.008E-06
+    aext%tp(4)%dpst=4.85203026
+    aext%tp(4)%psim=2.
+    aext%tp(4)%dens=1400.
+    aext%tp(4)%kappa=0.
+    aext%tp(4)%stick=0.1
 /
 ! End Section 2
 !===============================================================================================
