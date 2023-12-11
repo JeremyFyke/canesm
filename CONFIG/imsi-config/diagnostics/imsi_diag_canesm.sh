@@ -84,7 +84,12 @@ echo "Run netcdf conversion"
 run_netcdf_conv_config_dir=${WRK_DIR}/config/netcdf_conv
 ncconv_dir=${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv
 if ! is_directory ${run_netcdf_conv_config_dir}; then
-    ${ncconv_dir}/tools/config_conversion_tables ncconv_dir=$ncconv_dir dest_dir=$run_netcdf_conv_config_dir\
+    # build up flag string
+    flags="-a $CANESM_SRC_ROOT/CONFIG/COMMON/ncconv_cccma_json_files "
+    is_defined $ncconv_override_license && flags="$flags -l $ncconv_override_license "
+
+    # get and config tables
+    ${ncconv_dir}/tools/config_conversion_tables $flags ncconv_dir=$ncconv_dir dest_dir=$run_netcdf_conv_config_dir\
                                                  runid=$runid source_id=$source_id exp_id=$experiment_id\
                                                  activity_id=$activity_id subexp_id=$subexperiment_id
 fi
