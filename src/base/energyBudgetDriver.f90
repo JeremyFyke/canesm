@@ -18,7 +18,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                HFSC, HFSS, HFSG, HEVC, HEVS, HEVG, HMFC, HMFN, &
                                HTCC, HTCS, HTC, QFCF, QFCL, DRAG, WTABLE, ILMO, &
                                UE, HBL, TAC, QAC, ZREFM, ZREFH, ZDIAGM, ZDIAGH, &
-                               VPD, TADP, RHOAIR, QSWINV, QSWINI, QLWIN, UWIND, VWIND, &
+                               TADP, RHOAIR, QSWINV, QSWINI, QLWIN, UWIND, VWIND, &
                                TA, QA, PADRY, FC, FG, FCS, FGS, RBCOEF, &
                                FSVF, FSVFS, PRESSG, VMOD, ALVSCN, ALIRCN, ALVSG, ALIRG, &
                                ALVSCS, ALIRCS, ALVSSN, ALIRSN, ALVSGC, ALIRGC, ALVSSC, ALIRSC, &
@@ -354,7 +354,6 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: ZREFH (ILG) !< Reference height associated with forcing air temperature and humidity [m]
   real, intent(in) :: ZDIAGM(ILG) !< User-specified height associated with diagnosed anemometer-level wind speed [m]
   real, intent(in) :: ZDIAGH(ILG) !< User-specified height associated with diagnosed screen-level variables [m]
-  real, intent(in) :: VPD   (ILG) !< Vapour pressure deficit [mb]
   real, intent(in) :: TADP  (ILG) !< Dew point temperature of air [K]
   real, intent(in) :: RHOAIR(ILG) !< Density of air \f$[kg m^{-3} ] (\rho_a)\f$
   real, intent(in) :: QSWINV(ILG) !< Visible radiation incident on horizontal surface \f$[W m^{-2} ]\f$
@@ -391,12 +390,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: TRIRCN(ILG) !< Visible/near-IR transmissivity of vegetation over bare ground [ ]
   real, intent(in) :: TRVSCS(ILG) !< Visible/near-IR transmissivity of vegetation over snow [ ]
   real, intent(in) :: TRIRCS(ILG) !< Visible/near-IR transmissivity of vegetation over snow [ ]
-  real, intent(in) :: RC    (ILG) !< Stomatal resistance of vegetation over bare ground \f$[s m^{-1} ]\f$
-  real, intent(in) :: RCS   (ILG) !< Stomatal resistance of vegetation over snow \f$[s m^{-1} ]\f$
-  real, intent(in) :: FRAINC(ILG) !< Fractional coverage of canopy by liquid water over snow-free subarea [ ]
-  real, intent(in) :: FSNOWC(ILG) !< Fractional coverage of canopy by frozen water over snow-free subarea [ ]
-  real, intent(in) :: FRAICS(ILG) !< Fractional coverage of canopy by liquid water over snow-covered subarea [ ]
-  real, intent(in) :: FSNOCS(ILG) !< Fractional coverage of canopy by frozen water over snow-covered subarea [ ]
+  real, intent(inout) :: RC    (ILG) !< Stomatal resistance of vegetation over bare ground \f$[s m^{-1} ]\f$
+  real, intent(inout) :: RCS   (ILG) !< Stomatal resistance of vegetation over snow \f$[s m^{-1} ]\f$
+  real, intent(inout) :: FRAINC(ILG) !< Fractional coverage of canopy by liquid water over snow-free subarea [ ]
+  real, intent(inout) :: FSNOWC(ILG) !< Fractional coverage of canopy by frozen water over snow-free subarea [ ]
+  real, intent(inout) :: FRAICS(ILG) !< Fractional coverage of canopy by liquid water over snow-covered subarea [ ]
+  real, intent(inout) :: FSNOCS(ILG) !< Fractional coverage of canopy by frozen water over snow-covered subarea [ ]
   real, intent(in) :: CMASSC(ILG) !< Mass of canopy over bare ground \f$[kg m^{-2} ]\f$
   real, intent(in) :: CMASCS(ILG) !< Mass of canopy over snow \f$[kg m^{-2} ]\f$
   real, intent(in) :: DISP  (ILG) !< Displacement height of vegetation over bare ground [m] (d)
@@ -440,8 +439,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: DELZ  (IG)     !< Overall thickness of soil layer [m]
   real, intent(in) :: DELZW (ILG,IG) !< Permeable thickness of soil layer [m]
   real, intent(in) :: ZBOTW (ILG,IG) !< Depth to permeable bottom of soil layer [m]
-  real, intent(in) :: FROOT (ILG,IG) !< Fraction of total transpiration contributed by soil layer over snow-free subarea  [  ]
-  real, intent(in) :: FROOTS(ILG,IG) !< Fraction of total transpiration contributed by soil layer over snow-covered subarea  [  ]
+  real, intent(inout) :: FROOT (ILG,IG) !< Fraction of total transpiration contributed by soil layer over snow-free subarea  [  ]
+  real, intent(inout) :: FROOTS(ILG,IG) !< Fraction of total transpiration contributed by soil layer over snow-covered subarea  [  ]
   !
   integer, intent(in) :: ISAND (ILG,IG) !< Sand content flag
   !
@@ -462,13 +461,13 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: SLAI(ILG,ICTEM)    !< STORAGE LAI. SEE PHTSYN SUBROUTINE FOR MORE DETAILS.
   real, intent(in) :: RMATCTEM(ILG,ICTEM,IG) !< FRACTION OF ROOTS IN EACH SOIL LAYER FOR EACH OF CTEM's 8 PFTs
   real, intent(in) :: FCANCMX(ILG,ICTEM) !< MAX. FRACTIONAL COVERAGE OF CTEM PFTs
-  real, intent(out) :: ANCSVEG(ILG,ICTEM) !< NET PHOTOSYNTHETIC RATE FOR CTEM's 8 PFTs FOR CANOPY OVER SNOW SUBAREA
-  real, intent(out) :: ANCGVEG(ILG,ICTEM) !< NET PHOTOSYNTHETIC RATE FOR CTEM's 8 PFTs FOR CANOPY OVER GROUND SUBAREA
-  real, intent(out) :: RMLCSVEG(ILG,ICTEM)!< LEAF RESPIRATION RATE FOR CTEM's 8 PFTs FOR CANOPY OVER SNOW SUBAREA
-  real, intent(out) :: RMLCGVEG(ILG,ICTEM)!< LEAF RESPIRATION RATE FOR CTEM's 8 PFTs FOR CANOPY OVER GROUND SUBAREA
+  real, intent(inout) :: ANCSVEG(ILG,ICTEM) !< NET PHOTOSYNTHETIC RATE FOR CTEM's 8 PFTs FOR CANOPY OVER SNOW SUBAREA
+  real, intent(inout) :: ANCGVEG(ILG,ICTEM) !< NET PHOTOSYNTHETIC RATE FOR CTEM's 8 PFTs FOR CANOPY OVER GROUND SUBAREA
+  real, intent(inout) :: RMLCSVEG(ILG,ICTEM)!< LEAF RESPIRATION RATE FOR CTEM's 8 PFTs FOR CANOPY OVER SNOW SUBAREA
+  real, intent(inout) :: RMLCGVEG(ILG,ICTEM)!< LEAF RESPIRATION RATE FOR CTEM's 8 PFTs FOR CANOPY OVER GROUND SUBAREA
 
-  real, intent(in) :: CFLUXCG(ILG)
-  real, intent(in) :: CFLUXCS(ILG)
+  real, intent(inout) :: CFLUXCG(ILG)
+  real, intent(inout) :: CFLUXCS(ILG)
   real, intent(out) :: CFLUX_GA(ILG) !< grid averaged CFLUX
   !
   integer, intent(in) :: ICTEM               !< 8 (CTEM's PLANT FUNCTIONAL TYPES)
@@ -512,7 +511,6 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real :: TSTEP (ILG), TVIRTC(ILG), TVIRTG(ILG), TVIRTS(ILG), &
           EVBETA(ILG), XEVAP (ILG), EVPWET(ILG), Q0SAT (ILG), &
           RA    (ILG), RB    (ILG), RAGINV(ILG), RBINV (ILG), &
-          RBTINV(ILG), RBCINV(ILG), &
           TVRTAC(ILG), TPOTG (ILG), RESID (ILG), &
           TCANP (ILG), TRTOP (ILG), TRTOPG(ILG, NBS), QSTOR (ILG), &
           AC    (ILG), BC    (ILG), &
@@ -530,7 +528,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   integer, intent(in) :: ipeatland(ilg)  !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
   integer, intent(in) :: iday
   real, intent(in) :: Cmossmas(ilg), dmoss(ilg), pdd(ilg)
-  real, intent(out) :: ancsmoss(ilg), angsmoss(ilg), &
+  real, intent(inout) :: ancsmoss(ilg), angsmoss(ilg), &
                          ancmoss(ilg), angmoss(ilg), &
                          rmlcsmoss(ilg), rmlgsmoss(ilg), &
                          rmlcmoss(ilg), rmlgmoss(ilg)
@@ -544,7 +542,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !
   !     * TEMPORARY VARIABLES.
   !
-  real :: THTOT, CA, CB, WACSAT, QACSAT, RATIOM, RATIOH, FACTM, FACTH
+  real :: THTOT, WACSAT, QACSAT, RATIOM, RATIOH, FACTM, FACTH
   real :: VCMAX0_CS(ILG,ICTEM), VCMAX0_CG(ILG,ICTEM)                  !< Vcmax over canopy/snow and canopy/ground subareas
   !
   !----------------------------------------------------------------------
@@ -813,13 +811,13 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                          HFSC, HFSS, HFSG, HEVC, HEVS, HEVG, &
                          HMFC, HMFN, QFCF, QFCL, EVPPOT, ACOND, &
                          DRAG, THLIQ, THICE, TBAR, ZPOND, TPOND, &
-                         THPOR, THLMIN, THLRET, THFC, HCPS, TCS, &
+                         THPOR, THLMIN, THLRET, HCPS, TCS, &
                          TA, RHOSNO, TSNOW, ZSNOW, WSNOW, TCAN, &
                          FC, FCS, DELZ, DELZW, ZBOTW, &
                          ISAND, ipeatland, ILG, IL1, IL2, JL, IG, &
                          FVEG, TCSATU, TCSATF, FTEMP, FTEMPX, FVAP, &
                          FVAPX, RIB, RIBX)
-
+                         
   ! Initializations
   SFCUBS = 0.0 ; SFCVBS = 0.0 ; USTARBS = 0.0 ; GTBS = 0.0
   !
@@ -906,8 +904,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           RHOSCS, ZSNOW, IWATER, IEVAP, ITERCT, &
                           ISLFD, ITC, ITCG, ILG, IL1, IL2, JL, N, &
                           TSTEP, TVIRTC, TVIRTG, EVBETA, XEVAP, EVPWET, Q0SAT, &
-                          RA, RB, RAGINV, RBINV, RBTINV, RBCINV, TVRTAC, TPOTG, &
-                          RESID, TCANP, &
+                          RA, RB, RAGINV, RBINV, TVRTAC, TPOTG, RESID, TCANP, &
                           WZERO, XEVAPM, DCFLXM, WC, DRAGIN, CFLUXM, CFLX, IEVAPC, &
                           TRTOP, QSTOR, CFSENS, CFEVAP, QSGADD, AC, BC, &
                           LZZ0, LZZ0T, FM, FH, ITER, NITER, KF1, KF2, &
@@ -1092,7 +1089,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                             TSTEP, TVIRTS, EVBETA, Q0SAT, RESID, &
                             DCFLXM, CFLUXM, WZERO, TRTOPG, AC, BC, &
                             LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
-                            ipeatland, co2conc, pressg, coszs, Cmossmas, dmoss, &
+                            ipeatland, co2conc, pressg, Cmossmas, dmoss, &
                             angsmoss, rmlgsmoss, iday, DAYL, pdd)
     !
     call snowTempUpdate(GSNOWG, TSNOGS, WSNOGS, RHOSGS, QMELTG, & ! Formerly TSPOST
@@ -1265,8 +1262,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           ZERO, ZERO, IWATER, IEVAP, ITERCT, &
                           ISLFD, ITC, ITCG, ILG, IL1, IL2, JL, N, &
                           TSTEP, TVIRTC, TVIRTG, EVBETA, XEVAP, EVPWET, Q0SAT, &
-                          RA, RB, RAGINV, RBINV, RBTINV, RBCINV, TVRTAC, TPOTG, &
-                          RESID, TCANP, &
+                          RA, RB, RAGINV, RBINV, TVRTAC, TPOTG, RESID, TCANP, &
                           WZERO, XEVAPM, DCFLXM, WC, DRAGIN, CFLUXM, CFLX, IEVAPC, &
                           TRTOP, QSTOR, CFSENS, CFEVAP, QSGADD, AC, BC, &
                           LZZ0, LZZ0T, FM, FH, ITER, NITER, KF1, KF2, &
@@ -1450,7 +1446,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                             TSTEP, TVIRTS, EVBETA, Q0SAT, RESID, &
                             DCFLXM, CFLUXM, WZERO, TRTOPG, AC, BC, &
                             LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
-                            ipeatland, co2conc, pressg, coszs, Cmossmas, dmoss, &
+                            ipeatland, co2conc, pressg, Cmossmas, dmoss, &
                             angmoss, rmlgmoss, iday, DAYL, pdd)
     !
     call soilHeatFluxCleanup(TBARG, G12G, G23G, TPONDG, GZEROG, QFREZG, GCONST, & ! Formerly TNPOST

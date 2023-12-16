@@ -47,7 +47,7 @@ contains
     real, dimension(ilg), intent(in) :: Cmossmas    !< unit kg moss C updated in ctem
     real, dimension(ilg), intent(in) :: dmoss       !< unit m, depth of living moss. assume = 2 cm
                                                     !! can be related to mmoss as a variable
-    real, dimension(ilg), intent(inout) :: pdd(ilg) !< peatland degree days above 0 deg C.
+    real, dimension(ilg), intent(in) :: pdd(ilg) !< peatland degree days above 0 deg C.
     integer, dimension(ilg), intent(out) ::  ievapmoss   !< Value is 0 is no evaporation from moss, 1 otherwise
     real, dimension(ilg), intent(out) :: anmoss     !< net photosynthesis (umol CO2/m2/s)
     real, dimension(ilg), intent(out) :: rmlmoss    !< moss autotrophic respiration (umol CO2/m2/s)
@@ -333,7 +333,7 @@ contains
   
     Cmossmas(1:nml) = Cmossmas(1:nml) + nppmosstep(1:nml) - litrfallmoss(1:nml)
   
-end subroutine updateMossC
+ end subroutine updateMossC
 !! @}
 ! ---------------------------------------------------------------------------------------------------
   

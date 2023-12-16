@@ -1136,7 +1136,7 @@ contains
                             HFSCGAT, HFSSGAT, HFSGGAT, HEVCGAT, HEVSGAT, HEVGGAT, HMFCGAT, HMFNGAT, &
                             HTCCGAT, HTCSGAT, HTCGAT, QFCFGAT, QFCLGAT, DRGAT, wtableGAT, ILMOGAT, &
                             UEGAT, HBLGAT, TACGAT, QACGAT, ZRFMGAT, ZRFHGAT, ZDMGAT, ZDHGAT, &
-                            VPDGAT, TADPGAT, RHOAGAT, FSVHGAT, FSIHGAT, FDLGAT, ULGAT, VLGAT, &
+                            TADPGAT, RHOAGAT, FSVHGAT, FSIHGAT, FDLGAT, ULGAT, VLGAT, &
                             TAGAT, QAGAT, PADRGAT, FC, FG, FCS, FGS, RBCOEF, &
                             FSVF, FSVFS, PRESGAT, VMODGAT, ALVSCN, ALIRCN, ALVSG, ALIRG, &
                             ALVSCS, ALIRCS, ALVSSN, ALIRSN, ALVSGC, ALIRGC, ALVSSC, ALIRSC, &
@@ -1189,10 +1189,9 @@ contains
                            TCTOPC, TCBOTC, TCTOPG, TCBOTG, FROOT, FROOTS, &
                            THPGAT, THRGAT, THMGAT, BIGAT, PSISGAT, GRKSGAT, &
                            THRAGAT, THFCGAT, DRNGAT, HCPSGAT, DELZ, &
-                           DLZWGAT, ZBTWGAT, XSLPGAT, GRKFGAT, WFSFGAT, WFCIGAT, &
-                           ISNDGAT, IGDRGAT, DLONGAT, DLATGAT, &
+                           DLZWGAT, ZBTWGAT, ISNDGAT, IGDRGAT, DLONGAT, DLATGAT, &
                            IWF, ILG, 1, NML, N, &
-                           JLAT, ICAN, IGND, IGND + 1, IGND + 2, &
+                           JLAT, IGND, IGND + 1, IGND + 2, &
                            NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI)
 
     !========================================================================

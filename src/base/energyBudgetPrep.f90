@@ -22,7 +22,7 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
                              HFSC, HFSS, HFSG, HEVC, HEVS, HEVG, &
                              HMFC, HMFN, QFCF, QFCL, EVPPOT, ACOND, &
                              DRAG, THLIQ, THICE, TBAR, ZPOND, TPOND, &
-                             THPOR, THLMIN, THLRET, THFC, HCPS, TCS, &
+                             THPOR, THLMIN, THLRET, HCPS, TCS, &
                              TA, RHOSNO, TSNOW, ZSNOW, WSNOW, TCAN, &
                              FC, FCS, DELZ, DELZW, ZBOTW, &
                              ISAND, ipeatland, ILG, IL1, IL2, JL, IG, &
@@ -289,7 +289,6 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   real, intent(in) :: THLMIN(ILG,IG)   !< Residual soil liquid water content
   !< remaining after freezing or evaporation \f$[m^3 m^{-3}]\f$
   real, intent(in) :: THLRET(ILG,IG)   !< Liquid water retention capacity for organic soil \f$[m^3 m^{-3}] (\theta_{ret})\f$
-  real, intent(in) :: THFC  (ILG,IG)   !< Field capacity \f$[m^3 m^{-3}] (theta_{fc})\f$
   real, intent(in) :: HCPS  (ILG,IG)   !< Heat capacity of soil material \f$[J m^{-3} K^{-1}] (C_m)\f$
   real, intent(in) :: TCS   (ILG,IG)   !< Thermal conductivity of soil particles \f$[W m^{-1} K^{-1}] (\theta_s)\f$
   real, intent(in) :: DELZW(ILG,IG)    !< Permeable thickness of soil layer \f$[m] (\Delta z_w)\f$
@@ -307,7 +306,7 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !     * TEMPORARY VARIABLES.
   !
   real :: SATRAT, THLSAT, THISAT, TCDRY, TCKAPU, TCKAPF, TCRATU, TCRATF, &
-          TCSOLU, TCSOLF, TCSOIL, TSUM1, TSUM2, ZSUM
+          TCSOLU, TCSOLF, TCSOIL
   integer :: IWTABL(ILG)
   !
   !----------------------------------------------------------------------

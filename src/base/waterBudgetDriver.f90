@@ -26,10 +26,9 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                               TCTOPC, TCBOTC, TCTOPG, TCBOTG, FROOT, FROOTS, &
                               THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, &
                               THLRAT, THFC, XDRAIN, HCPS, DELZ, &
-                              DELZW, ZBOTW, XSLOPE, GRKFAC, WFSURF, WFCINT, &
-                              ISAND, IGDR, DLON, DLAT, &
+                              DELZW, ZBOTW, ISAND, IGDR, DLON, DLAT, &
                               IWF, ILG, IL1, IL2, N, &
-                              JL, IC, IG, IGP1, IGP2, &
+                              JL, IG, IGP1, IGP2, &
                               NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI)
   !
   !     * AUG 04/15 - M.LAZARE.   SPLIT FROOT INTO TWO ARRAYS, FOR CANOPY
@@ -130,7 +129,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   !     * INTEGER CONSTANTS.
   !
   integer, intent(in) :: IWF   !< Flag governing lateral soil water flow calculations
-  integer, intent(in) :: ILG, IL1, IL2, JL, IC, IG, IGP1, IGP2, N
+  integer, intent(in) :: ILG, IL1, IL2, JL, IG, IGP1, IGP2, N
   integer, intent(in) :: NLANDCS   !< Number of modelled areas that contain subareas of canopy over snow
   integer, intent(in) :: NLANDGS   !< Number of modelled areas that contain subareas of snow
   integer, intent(in) :: NLANDC    !< Number of modelled areas that contain subareas of canopy over bare ground
@@ -164,22 +163,22 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   !
   !     * DIAGNOSTIC ARRAYS.
   !
-  real, intent(in) :: PCFC  (ILG)  !< Frozen precipitation intercepted by vegetation
+  real, intent(out) :: PCFC  (ILG)  !< Frozen precipitation intercepted by vegetation
   !< \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: PCLC  (ILG)  !< Liquid precipitation intercepted by vegetation
+  real, intent(out) :: PCLC  (ILG)  !< Liquid precipitation intercepted by vegetation
   !< \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: PCPN  (ILG)  !< Precipitation incident on snow pack
+  real, intent(out) :: PCPN  (ILG)  !< Precipitation incident on snow pack
   !< \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(inout) :: PCPG  (ILG)  !< Precipitation incident on ground \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: QFCF  (ILG)  !< Sublimation from frozen water on vegetation
+  real, intent(out) :: PCPG  (ILG)  !< Precipitation incident on ground \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(inout) :: QFCF  (ILG)  !< Sublimation from frozen water on vegetation
   !< \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: QFCL  (ILG)  !< Evaporation from liquid water on vegetation
+  real, intent(inout) :: QFCL  (ILG)  !< Evaporation from liquid water on vegetation
   !< \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: QFN   (ILG)  !< Sublimation from snow pack \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: QFG   (ILG)  !< Evaporation from ground \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: HMFC  (ILG)  !< Diagnosed energy associated with phase change
+  real, intent(out) :: QFN   (ILG)  !< Sublimation from snow pack \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(out) :: QFG   (ILG)  !< Evaporation from ground \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(inout) :: HMFC  (ILG)  !< Diagnosed energy associated with phase change
   !< of water on vegetation \f$[W m^{-2}]\f$
-  real, intent(in) :: HMFN  (ILG)  !< Diagnosed energy associated with phase change
+  real, intent(inout) :: HMFN  (ILG)  !< Diagnosed energy associated with phase change
   !< of water in snow pack \f$[W m^{-2}]\f$
   real, intent(inout) :: HTCC  (ILG)  !< Diagnosed internal energy change of vegetation
   !< canopy due to conduction and/or change in mass \f$[W m^{-2}]\f$
@@ -190,9 +189,9 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real, intent(inout) :: ROFN  (ILG)  !< Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1}]\f$
   real, intent(inout) :: ROVG  (ILG)  !< Liquid/frozen water runoff from vegetation to
   !< ground surface \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: WTRS  (ILG)  !< Diagnosed residual water transferred into or
+  real, intent(inout) :: WTRS  (ILG)  !< Diagnosed residual water transferred into or
   !< out of the snow pack \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: WTRG  (ILG)  !< Diagnosed residual water transferred into or
+  real, intent(inout) :: WTRG  (ILG)  !< Diagnosed residual water transferred into or
   !< out of the soil \f$[kg m^{-2} s^{-1}]\f$
   real, intent(inout) :: OVRFLW(ILG)  !< Overland flow from top of soil column
   !\f$[m or kg m^{-2} s^{-1}]\f$
@@ -201,14 +200,14 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real, intent(inout) :: BASFLW(ILG)  !< Base flow from bottom of soil column
   !< \f$[m or kg m^{-2} s^{-1}]\f$
   real, intent(inout) :: TOVRFL(ILG)  !< Temperature of overland flow from top of soil column [K]
-  real, intent(in) :: TSUBFL(ILG)  !< Temperature of interflow from sides of soil column [K]
-  real, intent(in) :: TBASFL(ILG)  !< Temperature of base flow from bottom of soil column [K]
+  real, intent(out) :: TSUBFL(ILG)  !< Temperature of interflow from sides of soil column [K]
+  real, intent(out) :: TBASFL(ILG)  !< Temperature of base flow from bottom of soil column [K]
   real, intent(inout) :: EVAP  (ILG)  !< Diagnosed total surface water vapour flux over modelled area \f$[kg m^{-2} s^{-1}]\f$
   real, intent(inout) :: QFLUX (ILG)  !< Product of surface drag coefficient, wind speed and surface-air specific humidity difference \f$[m s^{-1}]\f$
   real, intent(in) :: RHOAIR (ILG) !< Density of air \f$[kg m^{-3}]\f$
   !
-  real, intent(in) :: QFC  (ILG,IG) !< Water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: HMFG (ILG,IG) !< Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2}]\f$
+  real, intent(out) :: QFC  (ILG,IG) !< Water removed from soil layers by transpiration \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(out) :: HMFG (ILG,IG) !< Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2}]\f$
   real, intent(inout) :: HTC  (ILG,IG) !< Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2}]\f$
   !
   !     * I/O FIELDS PASSED THROUGH CLASS.
@@ -224,10 +223,10 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real, intent(in) :: PCPR  (ILG)  !< Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$
   real, intent(in) :: TA    (ILG)  !< Air temperature at reference height [K]
   !
-  real(r8), intent(in) :: TBARC(ILG,IG)  !< Subarea temperatures of soil layers [C]
-  real(r8), intent(in) :: TBARG(ILG,IG)  !< Subarea temperatures of soil layers [C]
-  real(r8), intent(in) :: TBARCS(ILG,IG) !< Subarea temperatures of soil layers [C]
-  real(r8), intent(in) :: TBARGS(ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(inout) :: TBARC(ILG,IG)  !< Subarea temperatures of soil layers [C]
+  real(r8), intent(inout) :: TBARG(ILG,IG)  !< Subarea temperatures of soil layers [C]
+  real(r8), intent(inout) :: TBARCS(ILG,IG) !< Subarea temperatures of soil layers [C]
+  real(r8), intent(inout) :: TBARGS(ILG,IG) !< Subarea temperatures of soil layers [C]
   !
   real, intent(in) :: THLIQC(ILG,IG)   !< Liquid water content of soil layers under vegetation \f$[m^3 m^{-3}]\f$
   real, intent(in) :: THLIQG(ILG,IG)   !< Liquid water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
@@ -248,43 +247,43 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real, intent(in) :: FCS   (ILG) !< Subarea fractional coverage of modelled area [ ]
   real, intent(in) :: FGS   (ILG) !< Subarea fractional coverage of modelled area [ ]
   !
-  real, intent(in) :: TPONDC(ILG) !< Subarea temperature of surface ponded water [C]
-  real, intent(in) :: TPONDG(ILG) !< Subarea temperature of surface ponded water [C]
-  real, intent(in) :: TPNDCS(ILG) !< Subarea temperature of surface ponded water [C]
-  real, intent(in) :: TPNDGS(ILG) !< Subarea temperature of surface ponded water [C]
+  real, intent(inout) :: TPONDC(ILG) !< Subarea temperature of surface ponded water [C]
+  real, intent(inout) :: TPONDG(ILG) !< Subarea temperature of surface ponded water [C]
+  real, intent(inout) :: TPNDCS(ILG) !< Subarea temperature of surface ponded water [C]
+  real, intent(inout) :: TPNDGS(ILG) !< Subarea temperature of surface ponded water [C]
   !
-  real, intent(in) :: EVAPC (ILG)  !< Evaporation from vegetation over ground \f$[m s^{-1}]\f$
-  real, intent(in) :: EVAPCG(ILG)  !< Evaporation from ground under vegetation \f$[m s^{-1}]\f$
-  real, intent(in) :: EVAPG (ILG)  !< Evaporation from bare ground \f$[m s^{-1}]\f$
-  real, intent(in) :: EVAPCS(ILG)  !< Evaporation from vegetation over snow \f$[m s^{-1}]\f$
-  real, intent(in) :: EVPCSG(ILG)  !< Evaporation from snow under vegetation \f$[m s^{-1}]\f$
-  real, intent(in) :: EVAPGS(ILG)  !< Evaporation from snow on bare ground \f$[m s^{-1}]\f$
-  real, intent(in) :: QFREZC(ILG)  !< Heat sink to be used for freezing water on ground under canopy \f$[W m^{-2}]\f$
-  real, intent(in) :: QFREZG(ILG)  !< Heat sink to be used for freezing water on bare ground \f$[W m^{-2}]\f$
-  real, intent(in) :: QMELTC(ILG)  !< Heat to be used for melting snow under canopy \f$[W m^{-2}]\f$
-  real, intent(in) :: QMELTG(ILG)  !< Heat to be used for melting snow on bare ground \f$[W m^{-2}]\f$
-  real, intent(in) :: RAICAN(ILG)  !< Intercepted liquid water stored on canopy over ground \f$[kg m^{-2}]\f$
-  real, intent(in) :: SNOCAN(ILG)  !< Intercepted frozen water stored on canopy over ground \f$[kg m^{-2}]\f$
-  real, intent(in) :: RAICNS(ILG)  !< Intercepted liquid water stored on canopy over snow \f$[kg m^{-2}]\f$
-  real, intent(in) :: SNOCNS(ILG)  !< Intercepted frozen water stored on canopy over snow \f$[kg m^{-2}]\f$
+  real, intent(inout) :: EVAPC (ILG)  !< Evaporation from vegetation over ground \f$[m s^{-1}]\f$
+  real, intent(inout) :: EVAPCG(ILG)  !< Evaporation from ground under vegetation \f$[m s^{-1}]\f$
+  real, intent(inout) :: EVAPG (ILG)  !< Evaporation from bare ground \f$[m s^{-1}]\f$
+  real, intent(inout) :: EVAPCS(ILG)  !< Evaporation from vegetation over snow \f$[m s^{-1}]\f$
+  real, intent(inout) :: EVPCSG(ILG)  !< Evaporation from snow under vegetation \f$[m s^{-1}]\f$
+  real, intent(inout) :: EVAPGS(ILG)  !< Evaporation from snow on bare ground \f$[m s^{-1}]\f$
+  real, intent(inout) :: QFREZC(ILG)  !< Heat sink to be used for freezing water on ground under canopy \f$[W m^{-2}]\f$
+  real, intent(inout) :: QFREZG(ILG)  !< Heat sink to be used for freezing water on bare ground \f$[W m^{-2}]\f$
+  real, intent(inout) :: QMELTC(ILG)  !< Heat to be used for melting snow under canopy \f$[W m^{-2}]\f$
+  real, intent(inout) :: QMELTG(ILG)  !< Heat to be used for melting snow on bare ground \f$[W m^{-2}]\f$
+  real, intent(inout) :: RAICAN(ILG)  !< Intercepted liquid water stored on canopy over ground \f$[kg m^{-2}]\f$
+  real, intent(inout) :: SNOCAN(ILG)  !< Intercepted frozen water stored on canopy over ground \f$[kg m^{-2}]\f$
+  real, intent(inout) :: RAICNS(ILG)  !< Intercepted liquid water stored on canopy over snow \f$[kg m^{-2}]\f$
+  real, intent(inout) :: SNOCNS(ILG)  !< Intercepted frozen water stored on canopy over snow \f$[kg m^{-2}]\f$
   real, intent(in) :: FSVF  (ILG)  !< Sky view factor of ground under vegetation canopy [ ]
   real, intent(in) :: FSVFS (ILG)  !< Sky view factor of snow under vegetation canopy [ ]
   real, intent(in) :: CWLCAP(ILG)  !< Storage capacity of canopy over bare ground for liquid water \f$[kg m^{-2}]\f$
   real, intent(in) :: CWFCAP(ILG)  !< Storage capacity of canopy over bare ground for frozen water \f$[kg m^{-2}]\f$
   real, intent(in) :: CWLCPS(ILG)  !< Storage capacity of canopy over snow for liquid water \f$[kg m^{-2}]\f$
   real, intent(in) :: CWFCPS(ILG)  !< Storage capacity of canopy over snow for frozen water \f$[kg m^{-2}]\f$
-  real, intent(in) :: TCANO (ILG)  !< Temperature of canopy over ground [K]
-  real, intent(in) :: TCANS (ILG)  !< Temperature of canopy over snow [K]
-  real, intent(in) :: CHCAP (ILG)  !< Heat capacity of canopy over bare ground \f$[J m^{-2} K^{-1}] \f$
-  real, intent(in) :: CHCAPS(ILG)  !< Heat capacity of canopy over snow \f$[J m^{-2} K^{-1}] \f$
+  real, intent(inout) :: TCANO (ILG)  !< Temperature of canopy over ground [K]
+  real, intent(inout) :: TCANS (ILG)  !< Temperature of canopy over snow [K]
+  real, intent(inout) :: CHCAP (ILG)  !< Heat capacity of canopy over bare ground \f$[J m^{-2} K^{-1}] \f$
+  real, intent(inout) :: CHCAPS(ILG)  !< Heat capacity of canopy over snow \f$[J m^{-2} K^{-1}] \f$
   real, intent(in) :: CMASSC(ILG)  !< Mass of canopy over bare ground \f$[kg m^{-2}]\f$
   real, intent(in) :: CMASCS(ILG)  !< Mass of canopy over snow \f$[kg m^{-2}]\f$
   real, intent(inout) :: ZSNOW (ILG)  !< Depth of snow pack [m]
   real, intent(in) :: RHOSNI(ILG)  !< Density of fresh snow \f$[kg m^{-3}]\f$
-  real, intent(in) :: GZEROC(ILG)  !< Subarea heat flux at soil surface \f$[W m^{-2}]\f$
-  real, intent(in) :: GZEROG(ILG)  !< Subarea heat flux at soil surface \f$[W m^{-2}]\f$
-  real, intent(in) :: GZROCS(ILG)  !< Subarea heat flux at soil surface \f$[W m^{-2}]\f$
-  real, intent(in) :: GZROGS(ILG)  !< Subarea heat flux at soil surface \f$[W m^{-2}]\f$
+  real, intent(inout) :: GZEROC(ILG)  !< Subarea heat flux at soil surface \f$[W m^{-2}]\f$
+  real, intent(inout) :: GZEROG(ILG)  !< Subarea heat flux at soil surface \f$[W m^{-2}]\f$
+  real, intent(inout) :: GZROCS(ILG)  !< Subarea heat flux at soil surface \f$[W m^{-2}]\f$
+  real, intent(inout) :: GZROGS(ILG)  !< Subarea heat flux at soil surface \f$[W m^{-2}]\f$
   !
   real, intent(in) :: G12C  (ILG)  !< Subarea heat flux between first and second soil layers \f$[W m^{-2}]\f$
   real, intent(in) :: G12G  (ILG)  !< Subarea heat flux between first and second soil layers \f$[W m^{-2}]\f$
@@ -296,12 +295,12 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real, intent(in) :: G23CS (ILG)  !< Subarea heat flux between second and third soil layers \f$[W m^{-2}]\f$
   real, intent(in) :: G23GS (ILG)  !< Subarea heat flux between second and third soil layers \f$[W m^{-2}]\f$
   !
-  real, intent(in) :: TSNOCS(ILG)  !< Temperature of snow pack under vegetation [K]
-  real, intent(in) :: TSNOGS(ILG)  !< Temperature of snow pack in bare areas [K]
-  real, intent(in) :: WSNOCS(ILG)  !< Liquid water content of snow pack under vegetation \f$[kg m^{-2}]\f$
-  real, intent(in) :: WSNOGS(ILG)  !< Liquid water content of snow pack in bare areas \f$[kg m^{-2}]\f$
-  real, intent(in) :: RHOSCS(ILG)  !< Density of snow under vegetation \f$[kg m^{-3}]\f$
-  real, intent(in) :: RHOSGS(ILG)  !< Density of snow in bare areas \f$[kg m^{-3}]\f$
+  real, intent(inout) :: TSNOCS(ILG)  !< Temperature of snow pack under vegetation [K]
+  real, intent(inout) :: TSNOGS(ILG)  !< Temperature of snow pack in bare areas [K]
+  real, intent(inout) :: WSNOCS(ILG)  !< Liquid water content of snow pack under vegetation \f$[kg m^{-2}]\f$
+  real, intent(inout) :: WSNOGS(ILG)  !< Liquid water content of snow pack in bare areas \f$[kg m^{-2}]\f$
+  real, intent(inout) :: RHOSCS(ILG)  !< Density of snow under vegetation \f$[kg m^{-3}]\f$
+  real, intent(inout) :: RHOSGS(ILG)  !< Density of snow in bare areas \f$[kg m^{-3}]\f$
   real, intent(in) :: ZPLIMC(ILG)  !< Subarea maximum ponding depth [m]
   real, intent(in) :: ZPLIMG(ILG)  !< Subarea maximum ponding depth [m]
   real, intent(in) :: ZPLMCS(ILG)  !< Subarea maximum ponding depth [m]
@@ -324,17 +323,13 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real :: DELZZ (ILG,IG)   !< Permeable thickness of soil layer [m]
   real, intent(in) :: ZBOTW (ILG,IG)   !< Depth to permeable bottom of soil layer [m]
   real, intent(in) :: XDRAIN(ILG)      !< Drainage index at bottom of soil profile [ ]
-  real, intent(in) :: XSLOPE(ILG)      !< Surface slope (used when running MESH code) [degrees]
-  real, intent(in) :: GRKFAC(ILG)      !< WATROF parameter used when running MESH code [ ]
-  real, intent(in) :: WFSURF(ILG)      !< WATROF parameter used when running MESH code [ ]
-  real, intent(in) :: WFCINT(ILG)      !< WATROF parameter used when running MESH code [ ]
   real, intent(in) :: DELZ  (IG)       !< Overall thickness of soil layer [m]
   !
   integer, intent(in) :: ISAND(ILG,IG) !< Sand content flag
   integer, intent(in) :: IGDR  (ILG)   !< Index of soil layer in which bedrock is encountered
   !
   real, intent(in) :: DLON(ILG)        !< Grid longitude [degrees]
-  real, intent(in) :: DLAT(IG)       !< Grid latitude [degrees]
+  real, intent(in) :: DLAT(IG)         !< Grid latitude [degrees]
   !
   !     * INTERNAL WORK ARRAYS USED THROUGHOUT waterBudgetDriver.
   !
@@ -389,7 +384,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
           THIDUM(ILG,IG), TDUMW (ILG,IG)
   !
   real :: TRMDR (ILG), ZF    (ILG), FMAX  (ILG), TUSED (ILG), &
-          RDUMMY(ILG), WEXCES(ILG), FDTBND(ILG), WADD  (ILG), &
+          RDUMMY(ILG), WEXCES(ILG), WADD  (ILG), &
           TADD  (ILG), WADJ  (ILG), TIMPND(ILG), DZF   (ILG), &
           DTFLOW(ILG), THLNLZ(ILG), THLQLZ(ILG), DZDISP(ILG), &
           WDISP (ILG), WABS  (ILG), ZMOVE (ILG), TBOT  (ILG)
@@ -404,11 +399,6 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   real :: EVLOST(ILG), RLOST (ILG), RHOMAX(ILG)
   !
   integer              :: IROOT (ILG)
-  !
-  !     * INTERNAL WORK ARRAYS FOR WATROF.
-  !
-  real :: THCRIT(ILG,IG), DODRN (ILG), DOVER (ILG), &
-          DIDRN (ILG,IG), DIDRNMX(ILG,IG)
   !
   !     * INTERNAL WORK ARRAYS FOR checkWaterBudget.
   !
@@ -480,7 +470,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                      EVAPC, EVAPCG, EVAPG, EVAPCS, EVPCSG, EVAPGS, &
                      RPCP, TRPCP, SPCP, TSPCP, RHOSNI, ZPOND, &
                      ZSNOW, ALBSNO, WSNOCS, WSNOGS, RHOSCS, RHOSGS, &
-                     THPOR, HCPS, GRKSAT, ISAND, DELZW, DELZ, &
+                     THPOR, GRKSAT, DELZW, DELZ, &
                      ILG, IL1, IL2, JL, IG, IGP1, &
                      NLANDCS, NLANDGS, NLANDC, NLANDG, RADD, SADD)
   !
@@ -526,7 +516,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                              DELZX, ZBOTX, FDT, TFDT, PSIF, THLINF, GRKINF, &
                              THLMAX, THTEST, ZRMDR, FDUMMY, TDUMMY, THLDUM, &
                              THIDUM, TDUMW, TRMDR, ZF, FMAX, TUSED, RDUMMY, &
-                             ZERO, WEXCES, FDTBND, WADD, TADD, WADJ, TIMPND, &
+                             ZERO, WEXCES, WADD, TADD, WADJ, TIMPND, &
                              DZF, DTFLOW, THLNLZ, THLQLZ, DZDISP, WDISP, WABS, &
                              THPOR, THLRET, THLMIN, BI, PSISAT, GRKSCS, &
                              THLRAT, THFC, DELZW, ZBOTW, XDRAIN, DELZ, ISAND, &
@@ -539,7 +529,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                                 DT, WEXCES, THLMAX, THTEST, THPOR, THLRET, THLMIN, &
                                 BI, PSISAT, GRKSCS, THFC, DELZW, XDRAIN, ISAND, &
                                 IZERO, IGRN, IGRD, IGDR, &
-                                IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
+                                IG, IGP1, ILG, IL1, IL2, JL, N)
     call waterUpdates(TBARCS, THLQCS, THICCS, HCPCS, TPNDCS, ZPNDCS, & ! Formerly TMCALC
                       TSNOCS, ZSNOCS, ALBSCS, RHOSCS, HCPSCS, TBASCS, &
                       OVRFLW, TOVRFL, RUNFCS, TRNFCS, HMFG, HTC, HTCS, &
@@ -594,7 +584,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                              DELZX, ZBOTX, FDT, TFDT, PSIF, THLINF, GRKINF, &
                              THLMAX, THTEST, ZRMDR, FDUMMY, TDUMMY, THLDUM, &
                              THIDUM, TDUMW, TRMDR, ZF, FMAX, TUSED, RDUMMY, &
-                             ZERO, WEXCES, FDTBND, WADD, TADD, WADJ, TIMPND, &
+                             ZERO, WEXCES, WADD, TADD, WADJ, TIMPND, &
                              DZF, DTFLOW, THLNLZ, THLQLZ, DZDISP, WDISP, WABS, &
                              THPOR, THLRET, THLMIN, BI, PSISAT, GRKSGS, &
                              THLRAT, THFC, DELZW, ZBOTW, XDRAIN, DELZ, ISAND, &
@@ -607,7 +597,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                                 DT, WEXCES, THLMAX, THTEST, THPOR, THLRET, THLMIN, &
                                 BI, PSISAT, GRKSGS, THFC, DELZW, XDRAIN, ISAND, &
                                 IZERO, IGRN, IGRD, IGDR, &
-                                IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
+                                IG, IGP1, ILG, IL1, IL2, JL, N)
     call waterUpdates(TBARGS, THLQGS, THICGS, HCPGS, TPNDGS, ZPNDGS, & ! Formerly TMCALC
                       TSNOGS, ZSNOGS, ALBSGS, RHOSGS, HCPSGS, TBASGS, &
                       OVRFLW, TOVRFL, RUNFGS, TRNFGS, HMFG, HTC, HTCS, &
@@ -661,7 +651,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                              DELZX, ZBOTX, FDT, TFDT, PSIF, THLINF, GRKINF, &
                              THLMAX, THTEST, ZRMDR, FDUMMY, TDUMMY, THLDUM, &
                              THIDUM, TDUMW, TRMDR, ZF, FMAX, TUSED, RDUMMY, &
-                             ZERO, WEXCES, FDTBND, WADD, TADD, WADJ, TIMPND, &
+                             ZERO, WEXCES, WADD, TADD, WADJ, TIMPND, &
                              DZF, DTFLOW, THLNLZ, THLQLZ, DZDISP, WDISP, WABS, &
                              THPOR, THLRET, THLMIN, BI, PSISAT, GRKSC, &
                              THLRAT, THFC, DELZW, ZBOTW, XDRAIN, DELZ, ISAND, &
@@ -674,7 +664,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                                 DT, WEXCES, THLMAX, THTEST, THPOR, THLRET, THLMIN, &
                                 BI, PSISAT, GRKSC, THFC, DELZW, XDRAIN, ISAND, &
                                 IZERO, IGRN, IGRD, IGDR, &
-                                IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
+                                IG, IGP1, ILG, IL1, IL2, JL, N)
     call waterUpdates(TBARC, THLQCO, THICCO, HCPCO, TPONDC, ZPONDC, & ! Formerly TMCALC
                       TSNOWC, ZSNOWC, ALBSC, RHOSC, HCPSC, TBASC, &
                       OVRFLW, TOVRFL, RUNFC, TRUNFC, HMFG, HTC, HTCS, &
@@ -722,7 +712,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                              DELZX, ZBOTX, FDT, TFDT, PSIF, THLINF, GRKINF, &
                              THLMAX, THTEST, ZRMDR, FDUMMY, TDUMMY, THLDUM, &
                              THIDUM, TDUMW, TRMDR, ZF, FMAX, TUSED, RDUMMY, &
-                             ZERO, WEXCES, FDTBND, WADD, TADD, WADJ, TIMPND, &
+                             ZERO, WEXCES, WADD, TADD, WADJ, TIMPND, &
                              DZF, DTFLOW, THLNLZ, THLQLZ, DZDISP, WDISP, WABS, &
                              THPOR, THLRET, THLMIN, BI, PSISAT, GRKSG, &
                              THLRAT, THFC, DELZW, ZBOTW, XDRAIN, DELZ, ISAND, &
@@ -735,7 +725,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                                 DT, WEXCES, THLMAX, THTEST, THPOR, THLRET, THLMIN, &
                                 BI, PSISAT, GRKSG, THFC, DELZW, XDRAIN, ISAND, &
                                 IZERO, IGRN, IGRD, IGDR, &
-                                IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
+                                IG, IGP1, ILG, IL1, IL2, JL, N)
     call waterUpdates(TBARG, THLQGO, THICGO, HCPGO, TPONDG, ZPONDG, & ! Formerly TMCALC
                       TSNOWG, ZSNOWG, ALBSG, RHOSG, HCPSG, TBASG, &
                       OVRFLW, TOVRFL, RUNFG, TRUNFG, HMFG, HTC, HTCS, &

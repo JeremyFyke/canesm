@@ -17,8 +17,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                              IWATER, IEVAP, ITERCT, &
                              ISLFD, ITC, ITCG, ILG, IL1, IL2, JL, N, &
                              TSTEP, TVIRTC, TVIRTG, EVBETA, XEVAP, EVPWET, Q0SAT, &
-                             RA, RB, RAGINV, RBINV, RBTINV, RBCINV, TVRTAC, &
-                             TPOTG, RESID, &
+                             RA, RB, RAGINV, RBINV, TVRTAC, TPOTG, RESID, &
                              TCANO, WZERO, XEVAPM, DCFLXM, WC, DRAGIN, CFLUXM, CFLX, &
                              IEVAPC, TRTOP, QSTOR, CFSENS, CFEVAP, QSGADD, A, B, &
                              LZZ0, LZZ0T, FM, FH, ITER, NITER, KF1, KF2, &
@@ -193,19 +192,19 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real, intent(out)   :: QMELTG(ILG) !< Heat available for melting snow or freezing water on the underlying surface \f$[W m^{-2} ]\f$
   real, intent(inout) :: RAICAN(ILG) !< Intercepted liquid water stored on vegetation canopy \f$[kg m^{-2} ]\f$
   real, intent(inout) :: SNOCAN(ILG) !< Intercepted frozen water stored on vegetation canopy \f$[kg m^{-2} ]\f$
-  real, intent(in)    :: CDH   (ILG) !< Surface drag coefficient for heat [ ]
-  real, intent(in)    :: CDM   (ILG) !< Surface drag coefficient for momentum [ ]
-  real, intent(in)    :: RIB   (ILG) !< Bulk Richardson number at surface [ ]
+  real, intent(inout) :: CDH   (ILG) !< Surface drag coefficient for heat [ ]
+  real, intent(inout) :: CDM   (ILG) !< Surface drag coefficient for momentum [ ]
+  real, intent(inout) :: RIB   (ILG) !< Bulk Richardson number at surface [ ]
   real, intent(inout) :: TAC   (ILG) !< Temperature of air within vegetation canopy \f$[K] (T_{ac} )\f$
   real, intent(inout) :: QAC   (ILG) !< Specific humidity of air within vegetation canopy space \f$[kg kg^{-1} ] (q_{ac} )\f$
-  real, intent(in)    :: CFLUX (ILG) !< Product of surface drag coefficient and wind speed \f$[m s^{-1} ]\f$
-  real, intent(in)    :: FTEMP (ILG) !< Product of surface-air temperature gradient,
+  real, intent(inout) :: CFLUX (ILG) !< Product of surface drag coefficient and wind speed \f$[m s^{-1} ]\f$
+  real, intent(inout) :: FTEMP (ILG) !< Product of surface-air temperature gradient,
   !< drag coefficient and wind speed \f$[K m s^{-1} ]\f$
-  real, intent(in)    :: FVAP  (ILG) !< Product of surface-air humidity gradient, drag coefficient
+  real, intent(inout) :: FVAP  (ILG) !< Product of surface-air humidity gradient, drag coefficient
   !< and wind speed \f$[kg kg^{-1} m s^{-1} ]\f$
-  real, intent(in)    :: ILMO  (ILG) !< Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$
-  real, intent(in)    :: UE    (ILG) !< Friction velocity of air \f$[m s^{-1} ]\f$
-  real, intent(in)    :: H     (ILG) !< Height of the atmospheric boundary layer [m]
+  real, intent(inout) :: ILMO  (ILG) !< Inverse of Monin-Obukhov roughness length \f$(m^{-1} ]\f$
+  real, intent(inout) :: UE    (ILG) !< Friction velocity of air \f$[m s^{-1} ]\f$
+  real, intent(inout) :: H     (ILG) !< Height of the atmospheric boundary layer [m]
   real, intent(inout) :: QFCF  (ILG) !< Sublimation from frozen water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
   real, intent(inout) :: QFCL  (ILG) !< Evaporation from liquid water on vegetation \f$[kg m^{-2} s^{-1} ]\f$
   real, intent(inout) :: HTCC  (ILG) !< Internal energy change of canopy due to changes in temperature and/or mass \f$[W m^{-2} ]\f$
@@ -278,10 +277,9 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   integer, intent(in)  :: ipeatland(ilg)!<
   integer :: ievapmoss(ilg)!<
   integer, intent(in) :: iday          !<
-  real :: thmin(ilg,ig)    !<
   real, intent(in) :: Cmossmas(ilg)    !<
   real, intent(in) :: dmoss(ilg)       !<
-  real, intent(inout) :: pdd(ilg)         !<
+  real, intent(in) :: pdd(ilg)         !<
 
   !
   !     * ARRAYS FOR CTEM.
@@ -331,7 +329,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real, intent(inout) :: TSTEP (ILG), TVIRTC(ILG), TVIRTG(ILG), &
                          EVBETA(ILG), XEVAP (ILG), EVPWET(ILG), Q0SAT (ILG), &
                          RA    (ILG), RB    (ILG), RAGINV(ILG), RBINV (ILG), &
-                         RBTINV(ILG), RBCINV(ILG), TVRTAC(ILG), &
+                         TVRTAC(ILG), &
                          TPOTG (ILG), RESID (ILG), TCANO (ILG), &
                          TRTOP (ILG), QSTOR (ILG), A     (ILG), B     (ILG), &
                          LZZ0  (ILG), LZZ0T (ILG), &
@@ -350,7 +348,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real :: qswnvg(ilg), &
           QSWNIG, QSWNIC, HFREZ, HCONV, &
           RCONV, HCOOL, HMELT, SCONV, HWARM, WCAN, DQ0DT, &
-          DRDT0, QEVAPT, BOWEN, DCFLUX, DXEVAP, TCANT, QEVAPCT, &
+          DRDT0, QEVAPT, BOWEN, DCFLUX, DXEVAP, TCANT, &
           TZEROT, YEVAP, RAGCO, EZERO, WTRANSP, WTEST
   !
   !     * NITROGEN CYCLE RELATED VARIABLES

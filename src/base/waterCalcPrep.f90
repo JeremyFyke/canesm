@@ -32,7 +32,7 @@ subroutine waterCalcPrep (THLQCO, THLQGO, THLQCS, THLQGS, THICCO, THICGO, & ! Fo
                           EVAPC, EVAPCG, EVAPG, EVAPCS, EVPCSG, EVAPGS, &
                           RPCP, TRPCP, SPCP, TSPCP, RHOSNI, ZPOND, &
                           ZSNOW, ALBSNO, WSNOCS, WSNOGS, RHOSCS, RHOSGS, &
-                          THPOR, HCPS, GRKSAT, ISAND, DELZW, DELZ, &
+                          THPOR, GRKSAT, DELZW, DELZ, &
                           ILG, IL1, IL2, JL, IG, IGP1, &
                           NLANDCS, NLANDGS, NLANDC, NLANDG, RADD, SADD)
   !
@@ -244,14 +244,14 @@ subroutine waterCalcPrep (THLQCO, THLQGO, THLQCS, THLQGS, THICCO, THICGO, & ! Fo
   real, intent(out) :: TOVRFL(ILG)  !< Temperature of overland flow from top of soil column [K]
   real, intent(out) :: TSUBFL(ILG)  !< Temperature of interflow from sides of soil column [K]
   real, intent(out) :: TBASFL(ILG)  !< Temperature of base flow from bottom of soil column [K]
-  real, intent(inout) :: PCFC  (ILG)  !< Frozen precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(inout) :: PCLC  (ILG)  !< Liquid precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(inout) :: PCPN  (ILG)  !< Precipitation incident on snow pack \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(inout) :: PCPG  (ILG)  !< Precipitation incident on ground \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(out) :: PCFC  (ILG)  !< Frozen precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(out) :: PCLC  (ILG)  !< Liquid precipitation intercepted by vegetation \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(out) :: PCPN  (ILG)  !< Precipitation incident on snow pack \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(out) :: PCPG  (ILG)  !< Precipitation incident on ground \f$[kg m^{-2} s^{-1}]\f$
   real, intent(inout) :: QFCF  (ILG)  !< Sublimation from frozen water on vegetation \f$[kg m^{-2} s^{-1}]\f$
   real, intent(inout) :: QFCL  (ILG)  !< Evaporation from liquid water on vegetation \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(inout) :: QFN   (ILG)  !< Sublimation from snow pack \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(inout) :: QFG   (ILG)  !< Evaporation from ground \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(out) :: QFN   (ILG)  !< Sublimation from snow pack \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(out) :: QFG   (ILG)  !< Evaporation from ground \f$[kg m^{-2} s^{-1}]\f$
   real, intent(out) :: ROVG  (ILG)  !< Liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1}]\f$
   real, intent(out) :: ROFC  (ILG)  !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1}]\f$
   real, intent(out) :: ROFN  (ILG)  !< Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1}]\f$
@@ -315,13 +315,10 @@ subroutine waterCalcPrep (THLQCO, THLQGO, THLQCS, THLQGS, THICCO, THICGO, & ! Fo
   !     * SOIL INFORMATION ARRAYS.
   !
   real, intent(in)  :: THPOR (ILG,IG) !< Pore volume in soil layer \f$[m^3 m^{-3}] (\theta_p)\f$
-  real, intent(in)  :: HCPS  (ILG,IG) !< Heat capacity of soil material \f$[J m^{-3} K^{-1}]\f$
   real, intent(in)  :: GRKSAT(ILG,IG) !< Saturated hydraulic conductivity of soil layers \f$[m s^{-1}]\f$
   real, intent(out) :: DELZZ (ILG,IG) !< Soil layer depth variable used in soilWaterPhaseChg/waterUpdates [m]
   real, intent(in)  :: DELZW (ILG,IG) !< Permeable thickness of soil layer [m]
   real, intent(in)  :: DELZ  (IG)     !< Overall thickness of soil layer [m]
-  !
-  integer, intent(in) :: ISAND (ILG,IG) !< Sand content flag
   !
   !     * INTERNAL WORK ARRAYS.
   !

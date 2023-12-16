@@ -52,7 +52,7 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !
   !     * INPUT/OUTPUT ARRAYS.
   !
-  real(r8), intent(inout) :: TBAR(ILG,IG) !< Temperature of soil layer \f$[K] (T_g)\f$
+  real(r8), intent(in) :: TBAR(ILG,IG) !< Temperature of soil layer \f$[K] (T_g)\f$
 
   real, intent(inout) :: THLIQ (ILG,IG)   !< Volumetric liquid water content of soil
                                           !! layer \f$[m^3 m^{-3}] (\theta_l)\f$
@@ -64,7 +64,7 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   real, intent(inout) :: SUBL  (ILG)  !< Calculated sublimation rate from vegetation canopy \f$[m s^{-1}]\f$
   real, intent(inout) :: RAICAN(ILG)  !< Intercepted liquid water stored on the canopy \f$[kg m^{-2}]\f$
   real, intent(inout) :: SNOCAN(ILG)  !< Intercepted frozen water stored on the canopy \f$[kg m^{-2}]\f$
-  real, intent(inout) :: TCAN  (ILG)  !< Temperature of vegetation canopy \f$[K] (T_c)\f$
+  real, intent(in)    :: TCAN  (ILG)  !< Temperature of vegetation canopy \f$[K] (T_c)\f$
   real, intent(inout) :: ZSNOW (ILG)  !< Depth of snow pack \f$[m] (z_g)\f$
   real, intent(inout) :: WLOST (ILG)  !< Residual amount of water that cannot be
   !! supplied by surface stores \f$[kg m^{-2}]\f$
