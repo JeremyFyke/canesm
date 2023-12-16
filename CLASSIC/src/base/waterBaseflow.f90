@@ -6,7 +6,7 @@
 subroutine waterBaseflow (THLIQX, THICEX, TBARWX, ZPOND, TPOND, & ! Formerly WEND
                           BASFLW, TBASFL, RUNOFF, TRUNOF, FI, &
                           WMOVE, TMOVE, LZF, NINF, TRMDR, THLINF, DELZX, &
-                          ZMAT, ZRMDR, FDTBND, WADD, TADD, FDT, TFDT, &
+                          ZMAT, ZRMDR, WADD, TADD, FDT, TFDT, &
                           THLMAX, THTEST, THLDUM, THIDUM, TDUMW, &
                           TUSED, RDUMMY, ZERO, WEXCES, XDRAIN, &
                           THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, &
@@ -97,7 +97,7 @@ subroutine waterBaseflow (THLIQX, THICEX, TBARWX, ZPOND, TPOND, & ! Formerly WEN
   !     * INTERNAL WORK ARRAYS.
   !
   real, intent(inout) :: ZMAT(ILG,IGP2,IGP1), ZRMDR(ILG,IGP1), &
-                         FDTBND(ILG), WADD(ILG), TADD(ILG)
+                         WADD(ILG), TADD(ILG)
   !
   !     * INTERNAL ARRAYS USED IN CALLING waterFlowNonInfiltrate.
   !

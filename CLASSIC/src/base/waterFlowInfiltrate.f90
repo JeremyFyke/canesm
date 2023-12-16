@@ -10,7 +10,7 @@ subroutine waterFlowInfiltrate (IVEG, THLIQ, THICE, TBARW, BASFLW, TBASFL, & ! F
                                 DELZX, ZBOTX, FDT, TFDT, PSIF, THLINF, GRKINF, &
                                 THLMAX, THTEST, ZRMDR, FDUMMY, TDUMMY, THLDUM, &
                                 THIDUM, TDUMW, TRMDR, ZF, FMAX, TUSED, RDUMMY, &
-                                ZERO, WEXCES, FDTBND, WADD, TADD, WADJ, TIMPND, &
+                                ZERO, WEXCES, WADD, TADD, WADJ, TIMPND, &
                                 DZF, DTFLOW, THLNLZ, THLQLZ, DZDISP, WDISP, WABS, &
                                 THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, &
                                 THLRAT, THFC, DELZW, ZBOTW, XDRAIN, DELZ, ISAND, &
@@ -87,13 +87,13 @@ subroutine waterFlowInfiltrate (IVEG, THLIQ, THICE, TBARW, BASFLW, TBASFL, & ! F
   !< layer \f$[m^3 m^{-3}] (\theta_i)\f$
   real, intent(inout) :: TBARW (ILG,IG)   !< Temperature of water in soil layer [C]
   !
-  real, intent(in) :: BASFLW(ILG)  !< Base flow from bottom of soil column [m]
-  real, intent(in) :: TBASFL(ILG)  !< Temperature of base flow from bottom of
+  real, intent(inout) :: BASFLW(ILG)  !< Base flow from bottom of soil column [m]
+  real, intent(inout) :: TBASFL(ILG)  !< Temperature of base flow from bottom of
   !< soil column [K]
-  real, intent(in) :: RUNOFF(ILG)  !< Total runoff from soil column [m]
-  real, intent(in) :: TRUNOF(ILG)  !< Temperature of total runoff from soil column [K]
-  real, intent(in) :: QFG   (ILG)  !< Evaporation from soil surface (diagnostic) \f$[kg m^{-2} s^{-1}]\f$
-  real, intent(in) :: WLOST (ILG)  !< Residual amount of water that cannot be
+  real, intent(inout) :: RUNOFF(ILG)  !< Total runoff from soil column [m]
+  real, intent(inout) :: TRUNOF(ILG)  !< Temperature of total runoff from soil column [K]
+  real, intent(inout) :: QFG   (ILG)  !< Evaporation from soil surface (diagnostic) \f$[kg m^{-2} s^{-1}]\f$
+  real, intent(inout) :: WLOST (ILG)  !< Residual amount of water that cannot be
   !< supplied by surface stores \f$[kg m^{-2}]\f$
   real, intent(out) :: ZFAV  (ILG)  !< Average depth of wetting front over current time step [m]
   real, intent(out) :: THLINV(ILG)  !< Liquid water content behind the wetting front \f$[m^3 m^{-3}]\f$
@@ -106,13 +106,13 @@ subroutine waterFlowInfiltrate (IVEG, THLIQ, THICE, TBARW, BASFLW, TBASFL, & ! F
   real, intent(in) :: EVAP  (ILG)  !< Evaporation rate from ground surface \f$[m s^{-1}]\f$
   real, intent(in) :: R     (ILG)  !< Rainfall rate at ground surface \f$[m s^{-1}]\f$
   real, intent(in) :: TR    (ILG)  !< Temperature of rainfall [C]
-  real, intent(in) :: TPOND (ILG)  !< Temperature of ponded water [C]
-  real, intent(in) :: ZPOND (ILG)  !< Depth of ponded water on soil surface [m]
+  real, intent(inout) :: TPOND (ILG)  !< Temperature of ponded water [C]
+  real, intent(inout) :: ZPOND (ILG)  !< Depth of ponded water on soil surface [m]
   real, intent(in) :: DT    (ILG)  !< Time period over which water movement takes place [s]
   !
   !     * WORK FIELDS (FOR ALL CALLED ROUTINES AS WELL).
   !
-  real, intent(in) :: ZMAT  (ILG,IGP2,IGP1)
+  real, intent(inout) :: ZMAT  (ILG,IGP2,IGP1)
   !
   real, intent(inout) :: WMOVE (ILG,IGP2), TMOVE(ILG,IGP2)
   real :: GRKSATF(ILG,IG), THPORF(ILG,IG)
@@ -125,11 +125,13 @@ subroutine waterFlowInfiltrate (IVEG, THLIQ, THICE, TBARW, BASFLW, TBASFL, & ! F
                          THLDUM(ILG,IG),   THIDUM(ILG,IG),   TDUMW (ILG,IG), &
                          RDUMMY(ILG),      TRMDR(ILG),       ZF(ILG)
   !
-  real, intent(in) :: FMAX  (ILG), TUSED (ILG), &
-                      ZERO  (ILG), WEXCES(ILG), FDTBND(ILG), &
-                      WADD  (ILG), TADD  (ILG), WADJ  (ILG), TIMPND(ILG), &
-                      DZF   (ILG), DTFLOW(ILG), THLNLZ(ILG), THLQLZ(ILG), &
-                      DZDISP(ILG), WDISP (ILG), WABS  (ILG)
+  real, intent(in) :: ZERO  (ILG)
+  real, intent(inout) :: FMAX  (ILG), &
+                         DTFLOW(ILG), THLNLZ(ILG), THLQLZ(ILG), &
+                         DZDISP(ILG), WDISP (ILG), WABS  (ILG)
+  real, intent(inout) :: DZF   (ILG), TIMPND(ILG), TADD  (ILG), TUSED (ILG), &
+                         WADD  (ILG), WEXCES(ILG) 
+  real, intent(out)   :: WADJ  (ILG)
   !
   !     * SOIL INFORMATION ARRAYS.
   !
@@ -159,9 +161,10 @@ subroutine waterFlowInfiltrate (IVEG, THLIQ, THICE, TBARW, BASFLW, TBASFL, & ! F
   !
   integer, intent(in)    :: ISAND(ILG,IG) !< Sand content flag
   integer, intent(inout) :: IGRN (ILG)    !< Flag to indicate whether calculations in this subroutine are to be done
-  integer, intent(in)    :: IGRD (ILG)    !< Flag to indicate whether calculations in subroutine waterFlowNonInfiltrate are to be done
-  integer, intent(in)    :: IZERO(ILG), IFIND(ILG), &
-                            ITER (ILG), NEND (ILG), ISIMP (ILG)
+  integer, intent(inout) :: IGRD (ILG)    !< Flag to indicate whether calculations in subroutine waterFlowNonInfiltrate are to be done
+  integer, intent(in)    :: IZERO(ILG)
+  integer, intent(inout) :: ITER (ILG), NEND (ILG), ISIMP (ILG)
+  integer, intent(out)   :: IFIND(ILG)
 
   integer, intent(inout) :: IFILL(ILG), LZF(ILG), NINF(ILG)
   integer, intent(in)    :: IGDR (ILG)    !< Index of soil layer in which bedrock is encountered
@@ -450,7 +453,7 @@ subroutine waterFlowInfiltrate (IVEG, THLIQ, THICE, TBARW, BASFLW, TBASFL, & ! F
                           R, TR, EVAP, PSIF, GRKINF, THLINF, THLIQX, TBARWX, &
                           DELZX, ZBOTX, FMAX, ZF, DZF, DTFLOW, THLNLZ, &
                           THLQLZ, DZDISP, WDISP, WABS, ITER, NEND, ISIMP, &
-                          IGRN, IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
+                          IGRN, IGP1, IGP2, ILG, IL1, IL2, JL, N)
   !
   !     * RECALCULATE TEMPERATURES AND LIQUID MOISTURE CONTENTS OF
   !     * SOIL LAYERS FOLLOWING INFILTRATION.
@@ -458,7 +461,7 @@ subroutine waterFlowInfiltrate (IVEG, THLIQ, THICE, TBARW, BASFLW, TBASFL, & ! F
   call waterBaseflow(THLIQX, THICEX, TBARWX, ZPOND, TPOND, & ! Formerly WEND
                      BASFLW, TBASFL, RUNOFF, TRUNOF, FI, &
                      WMOVE, TMOVE, LZF, NINF, TRMDR, THLINF, DELZX, &
-                     ZMAT, ZRMDR, FDTBND, WADD, TADD, FDT, TFDT, &
+                     ZMAT, ZRMDR, WADD, TADD, FDT, TFDT, &
                      THLMAX, THTEST, THLDUM, THIDUM, TDUMW, &
                      TUSED, RDUMMY, ZERO, WEXCES, XDRAIN, &
                      THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, &
@@ -496,7 +499,7 @@ subroutine waterFlowInfiltrate (IVEG, THLIQ, THICE, TBARW, BASFLW, TBASFL, & ! F
                               TBASFL, RUNOFF, TRUNOF, QFG, WLOST, FI, EVAP, ZERO, ZERO, &
                               TRMDR, WEXCES, THLMAX, THTEST, THPOR, THLRET, THLMIN, &
                               BI, PSISAT, GRKSAT, THFC, DELZW, XDRAIN, ISAND, IZERO, &
-                              IZERO, IGRD, IGDR, IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
+                              IZERO, IGRD, IGDR, IG, IGP1, ILG, IL1, IL2, JL, N)
   !
   return
 end subroutine waterFlowInfiltrate

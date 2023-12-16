@@ -17,7 +17,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
                                TSTEP, TVIRTS, EVBETA, Q0SAT, RESID, &
                                DCFLXM, CFLUXM, WZERO, TRTOP, A, B, &
                                LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
-                               ipeatland, co2conc, pressg, coszs, Cmossmas, &
+                               ipeatland, co2conc, pressg, Cmossmas, &
                                dmoss, anmoss, rmlmoss, iday, daylength, pdd)
   !
   !     * OCT 30/16 - J. MELTON. Finish implementation of peatland code by
@@ -137,17 +137,17 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
   real, intent(inout) :: GZERO (ILG)  !< Heat flux into surface \f$[W m^{-2}] (G(0))\f$
   real, intent(inout) :: QMELT (ILG)  !< Heat available for melting snow or freezing
   !< water at the surface \f$[W m^{-2}]\f$
-  real, intent(in) :: CDH   (ILG)  !< Surface drag coefficient for heat \f$[ ] (C_{DH}) \f$
-  real, intent(in) :: CDM   (ILG)  !< Surface drag coefficient for momentum [ ]
-  real, intent(in) :: RIB   (ILG)  !< Bulk Richardson number at surface [ ]
+  real, intent(inout) :: CDH   (ILG)  !< Surface drag coefficient for heat \f$[ ] (C_{DH}) \f$
+  real, intent(inout) :: CDM   (ILG)  !< Surface drag coefficient for momentum [ ]
+  real, intent(inout) :: RIB   (ILG)  !< Bulk Richardson number at surface [ ]
   real, intent(inout) :: CFLUX (ILG)  !< Product of surface drag coefficient and wind speed \f$[m s^{-1}]\f$
-  real, intent(in) :: FTEMP (ILG)  !< Product of surface-air temperature gradient,
+  real, intent(inout) :: FTEMP (ILG)  !< Product of surface-air temperature gradient,
   !< drag coefficient and wind speed \f$[K m s^{-1}]\f$
-  real, intent(in) :: FVAP  (ILG)  !< Product of surface-air humidity gradient, drag
+  real, intent(inout) :: FVAP  (ILG)  !< Product of surface-air humidity gradient, drag
   !< coefficient and wind speed \f$[kg kg^{-1} m s^{-1}]\f$
-  real, intent(in) :: ILMO  (ILG)  !< Inverse of Monin-Obukhov roughness length \f$(m-1]\f$
-  real, intent(in) :: UE    (ILG)  !< Friction velocity of air \f$[m s^{-1}]\f$
-  real, intent(in) :: H     (ILG)  !< Height of the atmospheric boundary layer [m]
+  real, intent(inout) :: ILMO  (ILG)  !< Inverse of Monin-Obukhov roughness length \f$(m-1]\f$
+  real, intent(inout) :: UE    (ILG)  !< Friction velocity of air \f$[m s^{-1}]\f$
+  real, intent(inout) :: H     (ILG)  !< Height of the atmospheric boundary layer [m]
   real, intent(in) :: ZPOND (ILG)  !< Depth of ponded water on surface [m]
   real, intent(inout) :: anmoss(ilg)  !<
   real, intent(inout) :: rmlmoss(ilg) !<
@@ -217,11 +217,10 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
   integer :: ievapmoss(ilg)
   real, intent(in) :: co2conc(ilg)
   real, intent(in)  :: pressg(ilg)
-  real, intent(in) :: coszs(ilg)
   real, intent(in) :: Cmossmas(ilg)
   real, intent(in) :: dmoss(ilg)
   real, intent(in) :: daylength(ilg)
-  real, intent(inout) :: pdd(ilg)
+  real, intent(in) :: pdd(ilg)
   !
   !     * INTERNAL WORK ARRAYS.
   !
@@ -235,7 +234,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
   !
   !     * TEMPORARY VARIABLES.
   !
-  real :: QSWNV(ilg), QSWNI, DCFLUX, DRDT0, TZEROT, QEVAPT, BOWEN, EZERO, EVPMAX(ILG)
+  real :: QSWNV(ilg), QSWNI, DCFLUX, DRDT0, TZEROT, EZERO, EVPMAX(ILG)
   !
   !>
   !! For the surface temperature iteration, two alternative schemes

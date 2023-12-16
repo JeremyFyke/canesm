@@ -8,7 +8,7 @@ subroutine waterFlowNonInfiltrate (IVEG, THLIQ, THICE, TBARW, FDT, TFDT, BASFLW,
                                    RUNOFF, TRUNOF, QFG, WLOST, FI, EVAP, R, ZPOND, DT, &
                                    WEXCES, THLMAX, THTEST, THPOR, THLRET, THLMIN, &
                                    BI, PSISAT, GRKSAT, THFC, DELZW, XDRAIN, ISAND, LZF, &
-                                   IGRN, IGRD, IGDR, IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
+                                   IGRN, IGRD, IGDR, IG, IGP1, ILG, IL1, IL2, JL, N)
   !
 
   !     * OCT 18/11 - M.LAZARE.   PASS IN "IGDR" AS AN INPUT FIELD
@@ -96,7 +96,7 @@ subroutine waterFlowNonInfiltrate (IVEG, THLIQ, THICE, TBARW, FDT, TFDT, BASFLW,
   !     * INTEGER CONSTANTS.
   !
   integer, intent(in) :: IVEG  !< Subarea type flag
-  integer, intent(in) :: IG, IGP1, IGP2, ILG, IL1, IL2, JL, N
+  integer, intent(in) :: IG, IGP1, ILG, IL1, IL2, JL, N
   integer :: I, J, K, IPTBAD
   !
   !     * INPUT/OUTPUT FIELDS.

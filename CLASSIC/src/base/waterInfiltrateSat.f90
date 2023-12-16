@@ -7,7 +7,7 @@ subroutine waterInfiltrateSat (WMOVE, TMOVE, LZF, NINF, TRMDR, TPOND, ZPOND, & !
                                R, TR, EVAP, PSIF, GRKINF, THLINF, THLIQX, TBARWX, &
                                DELZX, ZBOTX, FMAX, ZF, DZF, DTFLOW, THLNLZ, &
                                THLQLZ, DZDISP, WDISP, WABS, ITER, NEND, ISIMP, &
-                               IGRN, IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
+                               IGRN, IGP1, IGP2, ILG, IL1, IL2, JL, N)
 
   !     * FEB 09/09 - J.P.BLANCHETTE. INCREASE LIMITING VALUE OF NEND.
   !     * JAN 06/09 - D.VERSEGHY. CHECKS ON WETTING FRONT LOCATION
@@ -38,7 +38,7 @@ subroutine waterInfiltrateSat (WMOVE, TMOVE, LZF, NINF, TRMDR, TPOND, ZPOND, & !
   !
   !     * INTEGER CONSTANTS.
   !
-  integer, intent(in) :: IG, IGP1, IGP2, ILG, IL1, IL2, JL, N
+  integer, intent(in) :: IGP1, IGP2, ILG, IL1, IL2, JL, N
   integer             :: I, J, NPNTS, NIT
   !
   !     * INPUT/OUTPUT FIELDS.

@@ -61,8 +61,9 @@ subroutine waterInfiltrateUnsat (WMOVE, TMOVE, LZF, NINF, ZF, TRMDR, R, TR, & ! 
   !
   !     * INTERNAL WORK FIELDS.
   !
-  real, intent(inout)    :: DZF  (ILG), TIMPND(ILG), WADJ(ILG), WADD(ILG)
-  integer, intent(inout) :: IFIND(ILG)
+  real, intent(inout)    :: DZF  (ILG), TIMPND(ILG), WADD(ILG)
+  real, intent(out)      :: WADJ(ILG)
+  integer, intent(out)   :: IFIND(ILG)
   !
   !     * TEMPORARY VARIABLE.
   !
