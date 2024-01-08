@@ -58,7 +58,7 @@
 #     - All executable names are labelled with the mode appended.
 
 # Object files
-OBJ = classicParams.o ctemStateVars.o classStateVars.o generalUtils.o peatlandsMod.o \
+OBJ = classicParams.o ctemStateVars.o classStateVars.o ctemOutputVars.o generalUtils.o peatlandsMod.o \
 	fileIOModule.o ctemUtilities.o calcLandSurfParams.o groundAlbedo.o mvidx.o fourBandAlbedo.o \
 	SNOW_ALBVAL2.o SNOW_TRANVAL2.o snowAlbedoTransmiss.o soilHeatFluxPrep.o waterInfiltrateUnsat.o \
 	canopyInterception.o waterFlowNonInfiltrate.o snowAging.o  energyBudgetPrep.o waterInfiltrateSat.o canopyAlbedoTransmiss.o \

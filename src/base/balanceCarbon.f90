@@ -40,8 +40,6 @@ contains
     use classicParams,      only : tolrance, icc, deltat, &
                                    iccp2, ignd, iccp1
 
-    use, intrinsic :: iso_fortran_env, only: r8=>real64
-    !
     implicit none
     !
     integer, intent(in) :: ilg !<
@@ -121,11 +119,14 @@ contains
     !
     ! Set precision dependent tolerance.
     !
-    if (kind(1.0) == r8) then
+    if (precision(tolrance) .gt. 6) then
+      ! 64-bit
       tolerance2=tolrance
+      tolerance3=tolrance
     else
+      ! 32-bit
       !tolerance2=tolrance*5. ! for tolrance=0.0001
-      tolerance2=tolrance*2.  ! for tolrance=0.00025
+      tolerance2=tolrance*2.  ! for tolrance=0.00025 - FLAG: tolrance increased to 0.0005, so this may not be needed.
       tolerance3=0.05        ! see if this works for -7 crash. Vivek. Tolerance needs bumping up with fire.
     endif
     !>
