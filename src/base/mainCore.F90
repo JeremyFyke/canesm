@@ -59,7 +59,7 @@ contains
     use ctemDriver,         only : ctem
     use tracerModule,       only : decay14C
     use applyAllometry,     only : allometry
-    use fourBandAlbedo,     only : fourBandDriver
+    use snowProcesses,      only : snowProcessesDriver
     use generalUtils,       only : findPermafrostVars
 
     implicit none
@@ -134,7 +134,7 @@ contains
     WSNOGAT=> class_gat%WSNOGAT,                        & !< real, dimension(:) : Liquid water content of snow pack \f$[kg m^{-2} ]\f$ 
     ZPNDGAT=> class_gat%ZPNDGAT,                        & !< real, dimension(:) : Depth of ponded water on surface [m] 
     REFGAT=> class_gat%REFGAT,                          & !< real, dimension(:) : Snow grain size (for ISNOALB=1 option)  [m] 
-    BCSNGAT => class_gat%BCSNGAT,                       & !< real, dimension(:) : 
+    BCSNGAT => class_gat%BCSNGAT,                       & !< real, dimension(:) : Black carbon mixing ratio in snow \f$[kg m^{-3} ]\f$ 
     AGIDGAT => class_gat%AGIDGAT,                       & !< real, dimension(:) : Optional user-specified value of ground near-infrared albedo to override CLASS-calculated value [ ] 
     AGVDGAT => class_gat%AGVDGAT,                       & !< real, dimension(:) : Optional user-specified value of ground visible albedo to override CLASS-calculated value [ ] 
     ALGDGAT => class_gat%ALGDGAT,                       & !< real, dimension(:) : Reference albedo for dry soil [ ] 
@@ -188,7 +188,7 @@ contains
     FSGGAT => class_gat%FSGGAT,                         & !< real, dimension(:) : 
     FLGGAT => class_gat%FLGGAT,                         & !< real, dimension(:) : 
     GUSTGAT => class_gat%GUSTGAT,                       & !< real, dimension(:) : 
-    DEPBGAT => class_gat%DEPBGAT,                       & !< real, dimension(:) : 
+    DEPBGAT => class_gat%DEPBGAT,                       & !< real, dimension(:) : Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$ 
     GTBS => class_gat%GTBS,                             & !< real, dimension(:) : 
     SFCUBS => class_gat%SFCUBS,                         & !< real, dimension(:) : 
     SFCVBS => class_gat%SFCVBS,                         & !< real, dimension(:) : 
@@ -238,124 +238,130 @@ contains
     QGGAT => class_gat%QGGAT,                           & !< real, dimension(:) : Diagnosed surface specific humidity \f$[kg kg^{-1} ]\f$ 
     ROFGAT => class_gat%ROFGAT,                         & !< real, dimension(:) : Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$ 
     ! FLAG: ROFBGAT is assigned also to vgat%ROFB (see below) -- go with that one for now since it is also used in ctemUtilities.f90.
-    !ROFBGAT => class_gat%ROFBGAT,                       & !< real, dimension(:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
-    ROFCGAT => class_gat%ROFCGAT,                       & !< real, dimension(:) : Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$ 
-    ROFNGAT => class_gat%ROFNGAT,                       & !< real, dimension(:) : Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
-    ROFOGAT => class_gat%ROFOGAT,                       & !< real, dimension(:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
-    ROFSGAT => class_gat%ROFSGAT,                       & !< real, dimension(:) : Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
-    ROVGGAT => class_gat%ROVGGAT,                       & !< real, dimension(:) : Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$ 
-    SFCQGAT => class_gat%SFCQGAT,                       & !< real, dimension(:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$ 
-    SFCTGAT => class_gat%SFCTGAT,                       & !< real, dimension(:) : Diagnosed screen-level air temperature [K] 
-    SFCUGAT => class_gat%SFCUGAT,                       & !< real, dimension(:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$ 
-    SFCVGAT => class_gat%SFCVGAT,                       & !< real, dimension(:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$ 
-    TFXGAT => class_gat%TFXGAT,                         & !< real, dimension(:) : Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$ 
-    TROBGAT => class_gat%TROBGAT,                       & !< real, dimension(:) : Temperature of base flow from bottom of soil column [K] 
-    TROFGAT => class_gat%TROFGAT,                       & !< real, dimension(:) : Temperature of total runoff [K] 
-    TROOGAT => class_gat%TROOGAT,                       & !< real, dimension(:) : Temperature of overland flow from top of soil column [K] 
-    TROSGAT => class_gat%TROSGAT,                       & !< real, dimension(:) : Temperature of interflow from sides of soil column [K] 
-    UEGAT => class_gat%UEGAT,                           & !< real, dimension(:) : Friction velocity of air \f$[m s^{-1} ]\f$ 
-    WTRCGAT => class_gat%WTRCGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$ 
-    WTRGGAT => class_gat%WTRGGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$ 
-    WTRSGAT => class_gat%WTRSGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$ 
-    wtableGAT => class_gat%wtableGAT,                   & !< real, dimension(:) : Depth of water table in soil [m] 
-    maxAnnualActLyrGAT => class_gat%maxAnnualActLyrGAT, & !< real, dimension(:) : Active layer depth maximum over the e-folding period specified by parameter eftime (m). 
-    QLWOGAT => class_gat%QLWOGAT,                       & !< real, dimension(:) : 
-    SFRHGAT => class_gat%SFRHGAT,                       & !< real, dimension(:) : 
-    FTEMP => class_gat%FTEMP,                           & !< real, dimension(:) : 
-    FVAP => class_gat%FVAP,                             & !< real, dimension(:) : 
-    RIB => class_gat%RIB,                               & !< real, dimension(:) : 
-    FC => class_gat%FC,                                 & !< real, dimension(:) : 
-    FG => class_gat%FG,                                 & !< real, dimension(:) : 
-    FCS => class_gat%FCS,                               & !< real, dimension(:) : 
-    FGS => class_gat%FGS,                               & !< real, dimension(:) : 
-    RBCOEF => class_gat%RBCOEF,                         & !< real, dimension(:) : 
-    ZSNOW => class_gat%ZSNOW,                           & !< real, dimension(:) : Depth of snow pack \f$[m] (z_s)\f$ 
-    FSVF => class_gat%FSVF,                             & !< real, dimension(:) : 
-    FSVFS => class_gat%FSVFS,                           & !< real, dimension(:) : 
-    ALVSCN => class_gat%ALVSCN,                         & !< real, dimension(:) : 
-    ALIRCN => class_gat%ALIRCN,                         & !< real, dimension(:) : 
-    ALVSG => class_gat%ALVSG,                           & !< real, dimension(:) : 
-    ALIRG => class_gat%ALIRG,                           & !< real, dimension(:) : 
-    ALVSCS => class_gat%ALVSCS,                         & !< real, dimension(:) : 
-    ALIRCS => class_gat%ALIRCS,                         & !< real, dimension(:) : 
-    ALVSSN => class_gat%ALVSSN,                         & !< real, dimension(:) : 
-    ALIRSN => class_gat%ALIRSN,                         & !< real, dimension(:) : 
-    ALVSGC => class_gat%ALVSGC,                         & !< real, dimension(:) : 
-    ALIRGC => class_gat%ALIRGC,                         & !< real, dimension(:) : 
-    ALVSSC => class_gat%ALVSSC,                         & !< real, dimension(:) : 
-    ALIRSC => class_gat%ALIRSC,                         & !< real, dimension(:) : 
-    TRVSCN => class_gat%TRVSCN,                         & !< real, dimension(:) : 
-    TRIRCN => class_gat%TRIRCN,                         & !< real, dimension(:) : 
-    TRVSCS => class_gat%TRVSCS,                         & !< real, dimension(:) : 
-    TRIRCS => class_gat%TRIRCS,                         & !< real, dimension(:) : 
-    RC => class_gat%RC,                                 & !< real, dimension(:) : 
-    RCS => class_gat%RCS,                               & !< real, dimension(:) : 
-    FRAINC => class_gat%FRAINC,                         & !< real, dimension(:) : 
-    FSNOWC => class_gat%FSNOWC,                         & !< real, dimension(:) : 
-    FRAICS => class_gat%FRAICS,                         & !< real, dimension(:) : 
-    FSNOCS => class_gat%FSNOCS,                         & !< real, dimension(:) : 
-    CMASSC => class_gat%CMASSC,                         & !< real, dimension(:) : 
-    CMASCS => class_gat%CMASCS,                         & !< real, dimension(:) : 
-    DISP => class_gat%DISP,                             & !< real, dimension(:) : 
-    DISPS => class_gat%DISPS,                           & !< real, dimension(:) : 
-    ZOMLNC => class_gat%ZOMLNC,                         & !< real, dimension(:) : 
-    ZOELNC => class_gat%ZOELNC,                         & !< real, dimension(:) : 
-    ZOMLNG => class_gat%ZOMLNG,                         & !< real, dimension(:) : 
-    ZOELNG => class_gat%ZOELNG,                         & !< real, dimension(:) : 
-    ZOMLCS => class_gat%ZOMLCS,                         & !< real, dimension(:) : 
-    ZOELCS => class_gat%ZOELCS,                         & !< real, dimension(:) : 
-    ZOMLNS => class_gat%ZOMLNS,                         & !< real, dimension(:) : 
-    ZOELNS => class_gat%ZOELNS,                         & !< real, dimension(:) : 
-    TRSNOWC => class_gat%TRSNOWC,                       & !< real, dimension(:) : 
-    CHCAP => class_gat%CHCAP,                           & !< real, dimension(:) : Heat capacity of vegetation canopy \f$[J m^{-2} K^{-1} ] (C_c)\f$ 
-    CHCAPS => class_gat%CHCAPS,                         & !< real, dimension(:) : 
-    GZEROC => class_gat%GZEROC,                         & !< real, dimension(:) : Vegetated subarea heat flux at soil surface \f$[W m^{-2} ]\f$ 
-    GZEROG => class_gat%GZEROG,                         & !< real, dimension(:) : Bare ground subarea heat flux at soil surface \f$[W m^{-2} ]\f$ 
-    GZROCS => class_gat%GZROCS,                         & !< real, dimension(:) : Snow-covered vegetated subarea heat flux at soil surface \f$[W m^{-2} ]\f$ 
-    GZROGS => class_gat%GZROGS,                         & !< real, dimension(:) : Snow-covered bare ground subarea heat flux at soil surface \f$[W m^{-2} ]\f$ 
-    groundHeatFlux => class_gat%groundHeatFlux,         & !< real, dimension(:) : Heat flux at soil surface \f$[W m^{-2} ]\f$ 
-    G12C => class_gat%G12C,                             & !< real, dimension(:) : 
-    G12G => class_gat%G12G,                             & !< real, dimension(:) : 
-    G12CS => class_gat%G12CS,                           & !< real, dimension(:) : 
-    G12GS => class_gat%G12GS,                           & !< real, dimension(:) : 
-    G23C => class_gat%G23C,                             & !< real, dimension(:) : 
-    G23G => class_gat%G23G,                             & !< real, dimension(:) : 
-    G23CS => class_gat%G23CS,                           & !< real, dimension(:) : 
-    G23GS => class_gat%G23GS,                           & !< real, dimension(:) : 
-    QFREZC => class_gat%QFREZC,                         & !< real, dimension(:) : 
-    QFREZG => class_gat%QFREZG,                         & !< real, dimension(:) : 
-    QMELTC => class_gat%QMELTC,                         & !< real, dimension(:) : 
-    QMELTG => class_gat%QMELTG,                         & !< real, dimension(:) : 
-    EVAPC => class_gat%EVAPC,                           & !< real, dimension(:) : 
-    EVAPCG => class_gat%EVAPCG,                         & !< real, dimension(:) : 
-    EVAPG => class_gat%EVAPG,                           & !< real, dimension(:) : 
-    EVAPCS => class_gat%EVAPCS,                         & !< real, dimension(:) : 
-    EVPCSG => class_gat%EVPCSG,                         & !< real, dimension(:) : 
-    EVAPGS => class_gat%EVAPGS,                         & !< real, dimension(:) : 
-    TCANO => class_gat%TCANO,                           & !< real, dimension(:) : 
-    TCANS => class_gat%TCANS,                           & !< real, dimension(:) : 
-    RAICAN => class_gat%RAICAN,                         & !< real, dimension(:) : 
-    SNOCAN => class_gat%SNOCAN,                         & !< real, dimension(:) : 
-    RAICNS => class_gat%RAICNS,                         & !< real, dimension(:) : 
-    SNOCNS => class_gat%SNOCNS,                         & !< real, dimension(:) : 
-    CWLCAP => class_gat%CWLCAP,                         & !< real, dimension(:) : 
-    CWFCAP => class_gat%CWFCAP,                         & !< real, dimension(:) : 
-    CWLCPS => class_gat%CWLCPS,                         & !< real, dimension(:) : 
-    CWFCPS => class_gat%CWFCPS,                         & !< real, dimension(:) : 
-    TSNOCS => class_gat%TSNOCS,                         & !< real, dimension(:) : 
-    TSNOGS => class_gat%TSNOGS,                         & !< real, dimension(:) : 
-    RHOSCS => class_gat%RHOSCS,                         & !< real, dimension(:) : 
-    RHOSGS => class_gat%RHOSGS,                         & !< real, dimension(:) : 
-    WSNOCS => class_gat%WSNOCS,                         & !< real, dimension(:) : 
-    WSNOGS => class_gat%WSNOGS,                         & !< real, dimension(:) : 
-    TPONDC => class_gat%TPONDC,                         & !< real, dimension(:) : 
-    TPONDG => class_gat%TPONDG,                         & !< real, dimension(:) : 
-    TPNDCS => class_gat%TPNDCS,                         & !< real, dimension(:) : 
-    TPNDGS => class_gat%TPNDGS,                         & !< real, dimension(:) : 
-    ZPLMCS => class_gat%ZPLMCS,                         & !< real, dimension(:) : 
-    ZPLMGS => class_gat%ZPLMGS,                         & !< real, dimension(:) : 
-    ZPLIMC => class_gat%ZPLIMC,                         & !< real, dimension(:) : 
-    ZPLIMG => class_gat%ZPLIMG,                         & !< real, dimension(:) : 
+    !ROFBGAT => class_gat%ROFBGAT,                       & !< real, dimension(:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    ROFCGAT => class_gat%ROFCGAT,                       & !< real, dimension(:) : Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    ROFNGAT => class_gat%ROFNGAT,                       & !< real, dimension(:) : Liquid water runoff from snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    ROFOGAT => class_gat%ROFOGAT,                       & !< real, dimension(:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    ROFSGAT => class_gat%ROFSGAT,                       & !< real, dimension(:) : Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    ROVGGAT => class_gat%ROVGGAT,                       & !< real, dimension(:) : Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$
+    SFCQGAT => class_gat%SFCQGAT,                       & !< real, dimension(:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
+    SFCTGAT => class_gat%SFCTGAT,                       & !< real, dimension(:) : Diagnosed screen-level air temperature [K]
+    SFCUGAT => class_gat%SFCUGAT,                       & !< real, dimension(:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
+    SFCVGAT => class_gat%SFCVGAT,                       & !< real, dimension(:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
+    TFXGAT => class_gat%TFXGAT,                         & !< real, dimension(:) : Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$
+    TROBGAT => class_gat%TROBGAT,                       & !< real, dimension(:) : Temperature of base flow from bottom of soil column [K]
+    TROFGAT => class_gat%TROFGAT,                       & !< real, dimension(:) : Temperature of total runoff [K]
+    TROOGAT => class_gat%TROOGAT,                       & !< real, dimension(:) : Temperature of overland flow from top of soil column [K]
+    TROSGAT => class_gat%TROSGAT,                       & !< real, dimension(:) : Temperature of interflow from sides of soil column [K]
+    UEGAT => class_gat%UEGAT,                           & !< real, dimension(:) : Friction velocity of air \f$[m s^{-1} ]\f$
+    !WTABGAT => class_gat%WTABGAT,                       & !< real, dimension(:) : Depth of water table in soil [m]
+    WTRCGAT => class_gat%WTRCGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred off the vegetation canopy \f$[kg m^{-2} s^{-1} ]\f$
+    WTRGGAT => class_gat%WTRGGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
+    WTRSGAT => class_gat%WTRSGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
+    wtableGAT => class_gat%wtableGAT,                   & !< real, dimension(:) : Depth of water table in soil [m]
+    maxAnnualActLyrGAT => class_gat%maxAnnualActLyrGAT, & !< real, dimension(:) : Active layer depth maximum over the e-folding period specified by parameter eftime (m).
+    QLWOGAT => class_gat%QLWOGAT,                       & !< real, dimension(:) :
+    SFRHGAT => class_gat%SFRHGAT,                       & !< real, dimension(:) :
+    FTEMP => class_gat%FTEMP,                           & !< real, dimension(:) :
+    FVAP => class_gat%FVAP,                             & !< real, dimension(:) :
+    RIB => class_gat%RIB,                               & !< real, dimension(:) :
+    FC => class_gat%FC,                                 & !< real, dimension(:) :
+    FG => class_gat%FG,                                 & !< real, dimension(:) :
+    FCS => class_gat%FCS,                               & !< real, dimension(:) :
+    FGS => class_gat%FGS,                               & !< real, dimension(:) :
+    RBCOEF => class_gat%RBCOEF,                         & !< real, dimension(:) :
+    ZSNOW => class_gat%ZSNOW,                           & !< real, dimension(:) : Depth of snow pack \f$[m] (z_s)\f$
+    FSVF => class_gat%FSVF,                             & !< real, dimension(:) :
+    FSVFS => class_gat%FSVFS,                           & !< real, dimension(:) :
+    ALVSCN => class_gat%ALVSCN,                         & !< real, dimension(:) :
+    ALIRCN => class_gat%ALIRCN,                         & !< real, dimension(:) :
+    ALVSG => class_gat%ALVSG,                           & !< real, dimension(:) :
+    ALIRG => class_gat%ALIRG,                           & !< real, dimension(:) :
+    ALVSCS => class_gat%ALVSCS,                         & !< real, dimension(:) :
+    ALIRCS => class_gat%ALIRCS,                         & !< real, dimension(:) :
+    ALVSSN => class_gat%ALVSSN,                         & !< real, dimension(:) :
+    ALIRSN => class_gat%ALIRSN,                         & !< real, dimension(:) :
+    ALVSGC => class_gat%ALVSGC,                         & !< real, dimension(:) :
+    ALIRGC => class_gat%ALIRGC,                         & !< real, dimension(:) :
+    ALVSSC => class_gat%ALVSSC,                         & !< real, dimension(:) :
+    ALIRSC => class_gat%ALIRSC,                         & !< real, dimension(:) :
+    TRVSCN => class_gat%TRVSCN,                         & !< real, dimension(:) :
+    TRIRCN => class_gat%TRIRCN,                         & !< real, dimension(:) :
+    TRVSCS => class_gat%TRVSCS,                         & !< real, dimension(:) :
+    TRIRCS => class_gat%TRIRCS,                         & !< real, dimension(:) :
+    RC => class_gat%RC,                                 & !< real, dimension(:) :
+    RCS => class_gat%RCS,                               & !< real, dimension(:) :
+    FRAINC => class_gat%FRAINC,                         & !< real, dimension(:) :
+    FSNOWC => class_gat%FSNOWC,                         & !< real, dimension(:) :
+    FRAICS => class_gat%FRAICS,                         & !< real, dimension(:) :
+    FSNOCS => class_gat%FSNOCS,                         & !< real, dimension(:) :
+    CMASSC => class_gat%CMASSC,                         & !< real, dimension(:) :
+    CMASCS => class_gat%CMASCS,                         & !< real, dimension(:) :
+    DISP => class_gat%DISP,                             & !< real, dimension(:) :
+    DISPS => class_gat%DISPS,                           & !< real, dimension(:) :
+    ZOMLNC => class_gat%ZOMLNC,                         & !< real, dimension(:) :
+    ZOELNC => class_gat%ZOELNC,                         & !< real, dimension(:) :
+    ZOMLNG => class_gat%ZOMLNG,                         & !< real, dimension(:) :
+    ZOELNG => class_gat%ZOELNG,                         & !< real, dimension(:) :
+    ZOMLCS => class_gat%ZOMLCS,                         & !< real, dimension(:) :
+    ZOELCS => class_gat%ZOELCS,                         & !< real, dimension(:) :
+    ZOMLNS => class_gat%ZOMLNS,                         & !< real, dimension(:) :
+    ZOELNS => class_gat%ZOELNS,                         & !< real, dimension(:) :
+    TRSNOWC => class_gat%TRSNOWC,                       & !< real, dimension(:) :
+    CHCAP => class_gat%CHCAP,                           & !< real, dimension(:) : Heat capacity of vegetation canopy \f$[J m^{-2} K^{-1} ] (C_c)\f$
+    CHCAPS => class_gat%CHCAPS,                         & !< real, dimension(:) :
+    GZEROC => class_gat%GZEROC,                         & !< real, dimension(:) : Vegetated subarea heat flux at soil surface \f$[W m^{-2} ]\f$
+    GZEROG => class_gat%GZEROG,                         & !< real, dimension(:) : Bare ground subarea heat flux at soil surface \f$[W m^{-2} ]\f$
+    GZROCS => class_gat%GZROCS,                         & !< real, dimension(:) : Snow-covered vegetated subarea heat flux at soil surface \f$[W m^{-2} ]\f$
+    GZROGS => class_gat%GZROGS,                         & !< real, dimension(:) : Snow-covered bare ground subarea heat flux at soil surface \f$[W m^{-2} ]\f$
+    groundHeatFlux => class_gat%groundHeatFlux,         & !< real, dimension(:) : Heat flux at soil surface \f$[W m^{-2} ]\f$
+    G12C => class_gat%G12C,                             & !< real, dimension(:) :
+    G12G => class_gat%G12G,                             & !< real, dimension(:) :
+    G12CS => class_gat%G12CS,                           & !< real, dimension(:) :
+    G12GS => class_gat%G12GS,                           & !< real, dimension(:) :
+    G23C => class_gat%G23C,                             & !< real, dimension(:) :
+    G23G => class_gat%G23G,                             & !< real, dimension(:) :
+    G23CS => class_gat%G23CS,                           & !< real, dimension(:) :
+    G23GS => class_gat%G23GS,                           & !< real, dimension(:) :
+    QFREZC => class_gat%QFREZC,                         & !< real, dimension(:) :
+    QFREZG => class_gat%QFREZG,                         & !< real, dimension(:) :
+    QMELTC => class_gat%QMELTC,                         & !< real, dimension(:) :
+    QMELTG => class_gat%QMELTG,                         & !< real, dimension(:) :
+    EVAPC => class_gat%EVAPC,                           & !< real, dimension(:) :
+    EVAPCG => class_gat%EVAPCG,                         & !< real, dimension(:) :
+    EVAPG => class_gat%EVAPG,                           & !< real, dimension(:) :
+    EVAPCS => class_gat%EVAPCS,                         & !< real, dimension(:) :
+    EVPCSG => class_gat%EVPCSG,                         & !< real, dimension(:) :
+    EVAPGS => class_gat%EVAPGS,                         & !< real, dimension(:) :
+    TCANO => class_gat%TCANO,                           & !< real, dimension(:) :
+    TCANS => class_gat%TCANS,                           & !< real, dimension(:) :
+    RAICAN => class_gat%RAICAN,                         & !< real, dimension(:) :
+    SNOCAN => class_gat%SNOCAN,                         & !< real, dimension(:) :
+    RAICNS => class_gat%RAICNS,                         & !< real, dimension(:) :
+    SNOCNS => class_gat%SNOCNS,                         & !< real, dimension(:) :
+    CWLCAP => class_gat%CWLCAP,                         & !< real, dimension(:) :
+    CWFCAP => class_gat%CWFCAP,                         & !< real, dimension(:) :
+    CWLCPS => class_gat%CWLCPS,                         & !< real, dimension(:) :
+    CWFCPS => class_gat%CWFCPS,                         & !< real, dimension(:) :
+    TSNOCS => class_gat%TSNOCS,                         & !< real, dimension(:) :
+    TSNOGS => class_gat%TSNOGS,                         & !< real, dimension(:) :
+    RHOSCS => class_gat%RHOSCS,                         & !< real, dimension(:) :
+    RHOSGS => class_gat%RHOSGS,                         & !< real, dimension(:) :
+    WSNOCS => class_gat%WSNOCS,                         & !< real, dimension(:) :
+    WSNOGS => class_gat%WSNOGS,                         & !< real, dimension(:) :
+    TPONDC => class_gat%TPONDC,                         & !< real, dimension(:) :
+    TPONDG => class_gat%TPONDG,                         & !< real, dimension(:) :
+    TPNDCS => class_gat%TPNDCS,                         & !< real, dimension(:) :
+    TPNDGS => class_gat%TPNDGS,                         & !< real, dimension(:) :
+    ZPLMCS => class_gat%ZPLMCS,                         & !< real, dimension(:) :
+    ZPLMGS => class_gat%ZPLMGS,                         & !< real, dimension(:) :
+    ZPLIMC => class_gat%ZPLIMC,                         & !< real, dimension(:) :
+    ZPLIMG => class_gat%ZPLIMG,                         & !< real, dimension(:) :
+    DSL    => class_gat%DSL,                            & !< real, dimension(:) : Thickness of dry surface layer 
+    DSLC   => class_gat%DSLC,                           & !< real, dimension(:) : Thickness of dry surface layer under canopy 
+    RB     => class_gat%RB,                             & !< real, dimension(:) : Leaf boundary resistance of vegetation 
+    LAIPAIRatio => class_gat%LAIPAIRatio,               & !< real, dimension(:) : LAI to PAI ratio for canopy over bare ground [] 
+    LAISPAISRatio => class_gat%LAISPAISRatio,           & !< real, dimension(:) : LAI to PAI ratio for canopy over snow [] 
     !
     !     * DIAGNOSTIC ARRAYS USED FOR CHECKING ENERGY AND WATER
     !     * BALANCES.
@@ -372,7 +378,7 @@ contains
     ! These are allocated the dimension: 'ilg,ignd'
 
     ISNDGAT => class_gat%ISNDGAT,                       & !< integer, dimension(:,:) : Integer identifier associated with sand content 
-    TBARGAT => class_gat%TBARGAT,                       & !< real(r8), dimension(:,:) : Temperature of soil layers [K] 
+    TBARGAT => class_gat%TBARGAT,                       & !< real, dimension(:,:) : Temperature of soil layers [K] 
     THICGAT => class_gat%THICGAT,                       & !< real, dimension(:,:) : Volumetric frozen water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     THLQGAT => class_gat%THLQGAT,                       & !< real, dimension(:,:) : Volumetric liquid water content of soil layers \f$[m^3 m^{-3} ]\f$ 
     BIGAT => class_gat%BIGAT,                           & !< real, dimension(:,:) : Clapp and Hornberger empirical “b” parameter [ ] 
@@ -393,10 +399,10 @@ contains
     HMFGGAT => class_gat%HMFGGAT,                       & !< real, dimension(:,:) : Diagnosed energy associated with phase change of water in soil layers \f$[W m^{-2} ]\f$ 
     HTCGAT => class_gat%HTCGAT,                         & !< real, dimension(:,:) : Diagnosed internal energy change of soil layer due to conduction and/or change in mass \f$[W m^{-2} ]\f$ 
     QFCGAT => class_gat%QFCGAT,                         & !< real, dimension(:,:) : Diagnosed vapour flux from transpiration over modelled area \f$[W m^{-2} ]\f$ 
-    TBARC => class_gat%TBARC,                           & !< real(r8), dimension(:,:) : Temperature of soil layers for ground under canopy subarea [K] 
-    TBARG => class_gat%TBARG,                           & !< real(r8), dimension(:,:) : Temperature of soil layers for bareground subarea [K] 
-    TBARCS => class_gat%TBARCS,                         & !< real(r8), dimension(:,:) : Temperature of soil layers for snow-covered ground under canopy subarea [K] 
-    TBARGS => class_gat%TBARGS,                         & !< real(r8), dimension(:,:) : Temperature of soil layers for bareground subarea [K] 
+    TBARC => class_gat%TBARC,                           & !< real, dimension(:,:) : Temperature of soil layers for ground under canopy subarea [K] 
+    TBARG => class_gat%TBARG,                           & !< real, dimension(:,:) : Temperature of soil layers for bareground subarea [K] 
+    TBARCS => class_gat%TBARCS,                         & !< real, dimension(:,:) : Temperature of soil layers for snow-covered ground under canopy subarea [K] 
+    TBARGS => class_gat%TBARGS,                         & !< real, dimension(:,:) : Temperature of soil layers for bareground subarea [K] 
     THLIQC => class_gat%THLIQC,                         & !< real, dimension(:,:) : Volumetric liquid water content of soil layers for ground under canopy subarea \f$[m^3 m^{-3} ]\f$ 
     THLIQG => class_gat%THLIQG,                         & !< real, dimension(:,:) : Volumetric liquid water content of soil layers for bareground subarea \f$[m^3 m^{-3} ]\f$ 
     THICEC => class_gat%THICEC,                         & !< real, dimension(:,:) : Volumetric ice content of soil layers for ground under canopy subarea \f$[m^3 m^{-3} ]\f$ 
@@ -496,8 +502,8 @@ contains
     FSGROL => class_rot%FSGROL,                         & !< real, dimension(:) : 
     FLGROL => class_rot%FLGROL,                         & !< real, dimension(:) : 
     GUSTROL => class_rot%GUSTROL,                       & !< real, dimension(:) : 
-    DEPBROW => class_rot%DEPBROW,                       & !< real, dimension(:) : 
-
+    DEPBROW => class_rot%DEPBROW,                       & !< real, dimension(:) : Black carbon deposition flux \f$[kg m^{-2} s^{-1} ]\f$
+    BCSNROW => class_rot%BCSNROW,                       & !< real, dimension(:) : Black carbon mixing ratio in snow \f$[kg m^{-3} ]\f$ 
     ! These are allocated the dimension: 'nlat,nmos'
 
     IGDRROT => class_rot%IGDRROT,                       & !< integer, dimension(:,:) : 
@@ -517,7 +523,6 @@ contains
     WSNOROT => class_rot%WSNOROT,                       & !< real, dimension(:,:) : 
     ZPNDROT => class_rot%ZPNDROT,                       & !< real, dimension(:,:) : 
     REFROT => class_rot%REFROT,                         & !< real, dimension(:,:) : Snow grain size (for ISNOALB=1 option)  [m] 
-    BCSNROT => class_rot%BCSNROT,                       & !< real, dimension(:,:) : 
     AGIDROT => class_rot%AGIDROT,                       & !< real, dimension(:,:) : 
     AGVDROT => class_rot%AGVDROT,                       & !< real, dimension(:,:) : 
     ALGDROT => class_rot%ALGDROT,                       & !< real, dimension(:,:) : 
@@ -608,7 +613,7 @@ contains
     ! There are allocated the dimension: 'nlat,nmos,ignd'
 
     ISNDROT => class_rot%ISNDROT,                       & !< integer, dimension(:,:,:) : 
-    TBARROT => class_rot%TBARROT,                       & !< real(r8), dimension(:,:,:) : 
+    TBARROT => class_rot%TBARROT,                       & !< real, dimension(:,:,:) : 
     THICROT => class_rot%THICROT,                       & !< real, dimension(:,:,:) : 
     THLQROT => class_rot%THLQROT,                       & !< real, dimension(:,:,:) : 
     BIROT => class_rot%BIROT,                           & !< real, dimension(:,:,:) : 
@@ -678,6 +683,11 @@ contains
                                                           !!          the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
                                                           !!          useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
                                                           !!          useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme. 
+    useStaticPeatDep  => c_switch%useStaticPeatDep,     & !< True will keep the peat depth at the sdep value. This is used for spinup to ensure
+                                                          !! that the disequilibrium between the peatland and the driving climate, time period 
+                                                          !! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+                                                          !! of the model to spinup.   
+    fixedYearOBSWETF  => c_switch%fixedYearOBSWETF,     & !< integer: set the year to use for observed wetland fraction if transientOBSWETF is false. 
     IDISP             => c_switch%IDISP,                & !< integer: if idisp=0, vegetation displacement heights are ignored,
                                                           !!          because the atmospheric model considers these to be part
                                                           !!          of the "terrain".
@@ -744,10 +754,20 @@ contains
                                                           !!          corresponding parameter calculated by class is overridden by
                                                           !!          a user-supplied input value. 
     isnoalb           => c_switch%isnoalb,              & !< integer: if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
-                                                          !!          if it is set to 1, the new four-band routines are used. 
+                                                          !!          if it is set to 1, the new four-band routines are used.
+    blackCdepon       => c_switch%blackCdepon,          & !< logical: If true, include consideration of black carbon deposition in snow processes (4-band scheme)  
+    KsatScalaron      => c_switch%KsatScalaron,         & !< logical: If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT)
+    todfrac           => vgat%todfrac,                  & !< real, dimension(:,:)  :!(ilg,icc) 
+    netrad_gat        => vgat%netrad_gat,               & !< real, dimension(:)    :!(ilg) 
+    preacc_gat        => vgat%preacc_gat,               & !< real, dimension(:)    :!(ilg) 
+    sdepgat           => vgat%sdepgat,                  & !< real, dimension(:)    :!(ilg) 
+    sandgat           => vgat%sandgat,                  & !< real, dimension(:,:)  :!(ilg,ignd) 
+    claygat           => vgat%claygat,                  & !< real, dimension(:,:)  :!(ilg,ignd) 
+    orgmgat           => vgat%orgmgat,                  & !< real, dimension(:,:)  :!(ilg,ignd) 
+    xdiffusgat        => vgat%xdiffusgat,               & !< real, dimension(:)    :!(ilg) ! the corresponding ROW is CLASS's XDIFFUS 
+    faregat           => vgat%faregat,                  & !< real, dimension(:)    :!(ilg) ! the ROT is FAREROT 
 
     ! Model switches:
-    !agcm_classic_on   => c_switch%agcm_classic_on,      & !< logical:  Not currently used, but might be needed in the future.
     ctem_on           => c_switch%ctem_on,              & !< logical: 
     Ncycle_on         => c_switch%Ncycle_on,            & !< logical:
     dofire            => c_switch%dofire,               & !< logical: 
@@ -757,6 +777,15 @@ contains
     inibioclim        => c_switch%inibioclim,           & !< logical: 
 
     ! ROW vars:
+
+    pftexistrow       => vrot%pftexist,                 & !< logical, dimension(:,:,:) : 
+    ccrow             => vrot%cc,                       & !< real, dimension(:,:,:) : 
+    mmrow             => vrot%mm,                       & !< real, dimension(:,:,:) : 
+    colddays_leaffallrow => vrot%colddays_leaffall,     & !< integer, dimension(:,:) :
+    colddays_harvestrow  => vrot%colddays_harvest,      & !< integer, dimension(:,:) : 
+    lfstatusrow       => vrot%lfstatus,                 & !< integer, dimension(:,:,:) : 
+    pandaysrow        => vrot%pandays,                  & !< integer, dimension(:,:,:) : 
+
     gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) :! 
     gleafmas_NSrow    => vrot%gleafmas_ns,              & !< real, dimension(:,:,:) :
     gleafmassrow      => vrot%gleafmas_s,               & !< real, dimension(:,:,:) : 
@@ -850,6 +879,57 @@ contains
     rmatcgat          => vgat%rmatc,                    & !< real, dimension(:,:,:) : 
     rmatctemgat       => vgat%rmatctem,                 & !< real, dimension(:,:,:) : 
     ngleafmasgat      => vgat%ngleafmas,                & !< real, dimension(:,:) : 
+    ngleafmasgat_ns   => vgat%ngleafmas_ns,             & !< real, dimension(:,:) : 
+    ngleafmasgat_s    => vgat%ngleafmas_s,              & !< real, dimension(:,:) : 
+    nbleafmasgat      => vgat%nbleafmas,                & !< real, dimension(:,:) : 
+    nstemmassgat      => vgat%nstemmass,                & !< real, dimension(:,:) : 
+    nstemmassgat_ns   => vgat%nstemmass_ns,             & !< real, dimension(:,:) : 
+    nstemmassgat_s    => vgat%nstemmass_s,              & !< real, dimension(:,:) : 
+    nrootmassgat      => vgat%nrootmass,                & !< real, dimension(:,:) : 
+    nrootmassgat_ns   => vgat%nrootmass_ns,             & !< real, dimension(:,:) : 
+    nrootmassgat_s    => vgat%nrootmass_s,              & !< real, dimension(:,:) : 
+    nlitrmassgat      => vgat%nlitrmass,                & !< real, dimension(:,:) : 
+    soilnmasgat       => vgat%soilnmas,                 & !< real, dimension(:,:) : 
+    nvgbiomas_veggat  => vgat%nvgbiomas_veg,            & !< real, dimension(:,:) : 
+    vgbiomas_veggat   => vgat%vgbiomas_veg,             & !< real, dimension(:,:) : 
+
+    emit_co2gat       => vgat%emit_co2,                 & !< real, dimension(:,:) : 
+    emit_cogat        => vgat%emit_co,                  & !< real, dimension(:,:) : 
+    emit_ch4gat       => vgat%emit_ch4,                 & !< real, dimension(:,:) : 
+    emit_nmhcgat      => vgat%emit_nmhc,                & !< real, dimension(:,:) : 
+    emit_h2gat        => vgat%emit_h2,                  & !< real, dimension(:,:) : 
+    emit_noxgat       => vgat%emit_nox,                 & !< real, dimension(:,:) : 
+    emit_n2ogat       => vgat%emit_n2o,                 & !< real, dimension(:,:) : 
+    emit_nh3gat       => vgat%emit_nh3,                 & !< real, dimension(:,:) : 
+    emit_pm25gat      => vgat%emit_pm25,                & !< real, dimension(:,:) : 
+    emit_tpmgat       => vgat%emit_tpm,                 & !< real, dimension(:,:) : 
+    emit_tcgat        => vgat%emit_tc,                  & !< real, dimension(:,:) : 
+    emit_ocgat        => vgat%emit_oc,                  & !< real, dimension(:,:) : 
+    emit_bcgat        => vgat%emit_bc,                  & !< real, dimension(:,:) : 
+    burnfracgat       => vgat%burnfrac,                 & !< real, dimension(:) : 
+    burnvegfgat       => vgat%burnvegf,                 & !< real, dimension(:,:) : 
+    popdingat         => vgat%popdin,                   & !< real, dimension(:) : 
+    soilPHgat         => vgat%soilPH,                   & !< real, dimension(:) : 
+    nfertilgat        => vgat%nfertil,                  & !< real, dimension(:) : 
+    ndepositgat       => vgat%ndeposit,                 & !< real, dimension(:) : 
+    smfuncveggat      => vgat%smfuncveg,                & !< real, dimension(:,:) : 
+    btermgat          => vgat%bterm,                    & !< real, dimension(:,:) : 
+    ltermgat          => vgat%lterm,                    & !< real, dimension(:) : 
+    mtermgat          => vgat%mterm,                    & !< real, dimension(:,:) : 
+    glcaemls          => vgat%glcaemls,                 & !< real, dimension(:,:) : green leaf carbon emission disturbance losses, \f$kg c/m^2\f$ 
+    blcaemls          => vgat%blcaemls,                 & !< real, dimension(:,:) : brown leaf carbon emission disturbance losses, \f$kg c/m^2\f$ 
+    rtcaemls          => vgat%rtcaemls,                 & !< real, dimension(:,:) : root carbon emission disturbance losses, \f$kg c/m^2\f$ 
+    stcaemls          => vgat%stcaemls,                 & !< real, dimension(:,:) : stem carbon emission disturbance losses, \f$kg c/m^2\f$ 
+    ltrcemls          => vgat%ltrcemls,                 & !< real, dimension(:,:) : litter carbon emission disturbance losses, \f$kg c/m^2\f$ 
+    blfltrdt          => vgat%blfltrdt,                 & !< real, dimension(:,:) : brown leaf litter generated due to disturbance \f$(kg c/m^2)\f$ 
+    glfltrdt          => vgat%glfltrdt,                 & !< real, dimension(:,:) : green leaf litter generated due to disturbance \f$(kg c/m^2)\f$ 
+    ntchlveg          => vgat%ntchlveg,                 & !< real, dimension(:,:) : fluxes for each pft: Net change in leaf biomass, u-mol CO2/m2.sec 
+    ntchsveg          => vgat%ntchsveg,                 & !< real, dimension(:,:) : fluxes for each pft: Net change in stem biomass, u-mol CO2/m2.sec 
+    ntchrveg          => vgat%ntchrveg,                 & !< real, dimension(:,:) : fluxes for each pft: Net change in root biomass,
+                                                          !!                        the net change is the difference between allocation and
+                                                          !!                        autotrophic respiratory fluxes, u-mol CO2/m2.sec 
+    extnprobgat       => vgat%extnprob,                 & !< real, dimension(:) : 
+    prbfrhucgat       => vgat%prbfrhuc,                 & !< real, dimension(:) : 
     daylgat           => vgat%dayl,                     & !< real, dimension(:) : 
     dayl_maxgat       => vgat%dayl_max,                 & !< real, dimension(:) : 
 
@@ -864,6 +944,119 @@ contains
     cfluxcggat        => vgat%cfluxcg,                  & !< real, dimension(:) : 
     cfluxcsgat        => vgat%cfluxcs,                  & !< real, dimension(:) : 
     CFLUX_GAgat       => vgat%CFLUX_GA,                 & !< real, dimension(:) : 
+    vcmax0gat         => vgat%vcmax0,                   & !< real, dimension(:,:) : 
+    USTARBS_GA        => vgat%USTARBS_GA,               & !< real, dimension(:) : Friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
+    ROFBGAT           => vgat%ROFB,                     & !< real, dimension(:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
+    dstcemls3gat      => vgat%dstcemls3,                & !< real, dimension(:) : 
+    anveggat          => vgat%anveg,                    & !< real, dimension(:,:) : 
+    rmlveggat         => vgat%rmlveg,                   & !< real, dimension(:,:) : 
+
+    twarmmgat            => vgat%twarmm,                & !< real, dimension(:) : 
+    tcoldmgat            => vgat%tcoldm,                & !< real, dimension(:) : 
+    gdd5gat              => vgat%gdd5,                  & !< real, dimension(:) : 
+    ariditygat           => vgat%aridity,               & !< real, dimension(:) : 
+    srplsmongat          => vgat%srplsmon,              & !< real, dimension(:) : 
+    defctmongat          => vgat%defctmon,              & !< real, dimension(:) : 
+    anndefctgat          => vgat%anndefct,              & !< real, dimension(:) : 
+    annsrplsgat          => vgat%annsrpls,              & !< real, dimension(:) : 
+    annpcpgat            => vgat%annpcp,                & !< real, dimension(:) : 
+    dry_season_lengthgat => vgat%dry_season_length,     & !< real, dimension(:) : 
+
+    bnffreegat          => vgat%bnf_free,               & !< real, dimension(:,:) :
+    bnfnatgat           => vgat%bnf_nat,                & !< real, dimension(:,:) :
+    bnfantgat           => vgat%bnf_ant,                & !< real, dimension(:,:) : 
+    bnftotgat           => vgat%bnf_tot,                & !< real, dimension(:,:) :
+    nstressgat          => vgat%nstress,                & !< real, dimension(:,:) :
+    nitrifveggat        => vgat%nitrifveg,              & !< real, dimension(:,:) : 
+    no_nitveggat        => vgat%no_nitveg,              & !< real, dimension(:,:) : 
+    no_denitveggat      => vgat%no_denitveg,            & !< real, dimension(:,:) : 
+    no_nitdenitveggat   => vgat%no_nitdenitveg,         & !< real, dimension(:,:) : 
+    n2o_nitveggat       => vgat%n2o_nitveg,             & !< real, dimension(:,:) : 
+    n2o_denitveggat     => vgat%n2o_denitveg,           & !< real, dimension(:,:) : 
+    n2o_nitdenitveggat  => vgat%n2o_nitdenitveg,        & !< real, dimension(:,:) : 
+    n2_denitveggat      => vgat%n2_denitveg,            & !< real, dimension(:,:) : 
+    nvolveggat          => vgat%nvolveg,                & !< real, dimension(:,:) : 
+    nleachveggat        => vgat%nleachveg,              & !< real, dimension(:,:) : 
+    appl_fertgat        => vgat%appl_fert,              & !< real, dimension(:,:) : 
+    ndep_nh4gat         => vgat%ndep_nh4,               & !< real, dimension(:,:) : 
+    ndep_no3gat         => vgat%ndep_no3,               & !< real, dimension(:,:) : 
+    ndemandveg_wp_nppgat=> vgat%ndemandveg_wp_npp,      & !< real, dimension(:,:) : 
+    nuptakeveg_p_nh4gat => vgat%nuptakeveg_p_nh4,       & !< real, dimension(:,:) : 
+    nuptakeveg_p_no3gat => vgat%nuptakeveg_p_no3,       & !< real, dimension(:,:) : 
+    nuptakeveg_a_actl_nh4gat => vgat%nuptakeveg_a_actl_nh4, & !< real, dimension(:,:) : 
+    nuptakeveg_a_actl_no3gat => vgat%nuptakeveg_a_actl_no3, & !< real, dimension(:,:) : 
+    nuptakeveggat       => vgat%nuptakeveg,             & !< real, dimension(:,:) : 
+    nallocveg_lgat      => vgat%nallocveg_l,            & !< real, dimension(:,:) : 
+    nallocveg_sgat      => vgat%nallocveg_s,            & !< real, dimension(:,:) : 
+    nallocveg_rgat      => vgat%nallocveg_r,            & !< real, dimension(:,:) : 
+    nresorpedveg_sgat   => vgat%nresorpedveg_s,         & !< real, dimension(:,:) : 
+    nresorpedveg_rgat   => vgat%nresorpedveg_r,         & !< real, dimension(:,:) : 
+    nre_allocveg_s2lgat => vgat%nre_allocveg_s2l,       & !< real, dimension(:,:) : 
+    nre_allocveg_r2lgat => vgat%nre_allocveg_r2l,       & !< real, dimension(:,:) : 
+    nleafns2sveggat     => vgat%nleafns2sveg,           & !< real, dimension(:,:) : 
+    nstemns2sveggat     => vgat%nstemns2sveg,           & !< real, dimension(:,:) : 
+    nrootns2sveggat     => vgat%nrootns2sveg,           & !< real, dimension(:,:) : 
+    nlitrveg_lgat       => vgat%nlitrveg_l,             & !< real, dimension(:,:) : 
+    nlitrveg_sgat       => vgat%nlitrveg_s,             & !< real, dimension(:,:) : 
+    nlitrveg_rgat       => vgat%nlitrveg_r,             & !< real, dimension(:,:) : 
+    nlitrveggat         => vgat%nlitrveg,               & !< real, dimension(:,:) : 
+    gl2bl_grass_nfluxgat=> vgat%gl2bl_grass_nflux,      & !< real, dimension(:,:) : 
+    c2nveg_lgat         => vgat%c2nveg_l,               & !< real, dimension(:,:) : 
+    c2nveg_sgat         => vgat%c2nveg_s,               & !< real, dimension(:,:) : 
+    c2nveg_rgat         => vgat%c2nveg_r,               & !< real, dimension(:,:) : 
+    c2nveg_wpgat        => vgat%c2nveg_wp,              & !< real, dimension(:,:) : 
+    c2nveg_litrgat      => vgat%c2nveg_litr,            & !< real, dimension(:,:) : 
+    c2nveg_humusgat     => vgat%c2nveg_humus,           & !< real, dimension(:,:) : 
+    nhumtrsveggat       => vgat%nhumtrsveg,             & !< real, dimension(:,:) : 
+    nmineralveg_litrgat => vgat%nmineralveg_litr,       & !< real, dimension(:,:) : 
+    nmineralveg_humusgat=> vgat%nmineralveg_humus,      & !< real, dimension(:,:) : 
+    netnmineralveg_gat  => vgat%netnmineralveg,         & !< real, dimension(:,:) : 
+    nimmobilveg_nh4gat  => vgat%nimmobilveg_nh4,        & !< real, dimension(:,:) : 
+    nimmobilveg_no3gat  => vgat%nimmobilveg_no3,        & !< real, dimension(:,:) : 
+    fNnetlandveggat     => vgat%fNnetlandveg,           & !< real, dimension(:,:) : 
+    redcoeff_vcmaxgat   => vgat%redcoeff_vcmax,         & !< real, dimension(:,:) : 
+
+    tcurm             => vgat%tcurm,                    & !< real, dimension(:) : 
+    srpcuryr          => vgat%srpcuryr,                 & !< real, dimension(:) : 
+    dftcuryr          => vgat%dftcuryr,                 & !< real, dimension(:) : 
+    tmonth            => vgat%tmonth,                   & !< real, dimension(:,:) : 
+    anpcpcur          => vgat%anpcpcur,                 & !< real, dimension(:) : 
+    anpecur           => vgat%anpecur,                  & !< real, dimension(:) : 
+    gdd5cur           => vgat%gdd5cur,                  & !< real, dimension(:) : 
+    surmncur          => vgat%surmncur,                 & !< real, dimension(:) : 
+    defmncur          => vgat%defmncur,                 & !< real, dimension(:) : 
+    srplscur          => vgat%srplscur,                 & !< real, dimension(:) : 
+    defctcur          => vgat%defctcur,                 & !< real, dimension(:) : 
+
+    geremortgat       => vgat%geremort,                 & !< real, dimension(:,:) : 
+    intrmortgat       => vgat%intrmort,                 & !< real, dimension(:,:) : 
+    ccgat             => vgat%cc,                       & !< real, dimension(:,:) : 
+    mmgat             => vgat%mm,                       & !< real, dimension(:,:) : 
+
+    !      Outputs
+    !qevpacc_m_save    => vrot%qevpacc_m_save,          & !< real, dimension(:,:) : ! FLAG: not used? 
+
+    !      Tile-level variables (denoted by an ending of "_t")
+
+    fsnowacc_t        => ctem_tile%fsnowacc_t,          & !< real, dimension(:) : 
+    taaccgat_t        => ctem_tile%taaccgat_t,          & !< real, dimension(:) : 
+    uvaccgat_t        => ctem_tile%uvaccgat_t,          & !< real, dimension(:) : 
+    vvaccgat_t        => ctem_tile%vvaccgat_t,          & !< real, dimension(:) : 
+    tbaraccgat_t      => ctem_tile%tbaraccgat_t,        & !< real, dimension(:,:) : 
+    thliqacc_t        => ctem_tile%thliqacc_t,          & !< real, dimension(:,:) : 
+    thiceacc_t        => ctem_tile%thiceacc_t,          & !< real, dimension(:,:) : ! Added in place of YW's thicaccgat_m. EC Dec 23 2016.
+    ancgvgac_t        => ctem_tile%ancgvgac_t,          & !< real, dimension(:,:) : 
+    rmlcgvga_t        => ctem_tile%rmlcgvga_t,          & !< real, dimension(:,:) : 
+
+    CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t,       & !< real, dimension(:) :
+    USTARBS_GAacc_t   => ctem_tile%USTARBS_GAacc_t,     & !< real, dimension(:) :
+    ROFBacc_t         => ctem_tile%ROFBacc_t,           & !< real, dimension(:) :
+    QFCacc_t          => ctem_tile%QFCacc_t,            & !< real, dimension(:,:) :
+
+    anmossac_t        => ctem_tile%anmossac_t,          & !< real, dimension(:) : 
+    rmlmossac_t       => ctem_tile%rmlmossac_t,         & !< real, dimension(:) : 
+    gppmossac_t       => ctem_tile%gppmossac_t,         & !< real, dimension(:) : 
+
     ipeatlandgat     => vgat%ipeatland,                 & !< integer, dimension(:) : 
     Cmossmasgat      => vgat%Cmossmas,                  & !< real, dimension(:) : 
     dmossgat         => vgat%dmoss,                     & !< real, dimension(:) : 
@@ -897,7 +1090,8 @@ contains
                           ALGWVROT, ALGWNROT, ALGDVROT, ALGDNROT, &
                           SANDROT, CLAYROT, ORGMROT, SOCIROT, DELZ, ZBOT, &
                           SDEPROT, ISNDROT, IGDRROT, &
-                          NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow)! Formerly CLASSB
+                          NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow, &
+                          KsatScalaron)
 #endif
 
       ! Determine the active layer depth and depth to the frozen water table.
@@ -1033,17 +1227,15 @@ contains
                      TAROW, QAROW, PRESROW, PREROW, PADRROW, &
                      VPDROW, TADPROW, RHOAROW, RPCPROW, TRPCROW, &
                      SPCPROW, TSPCROW, RHSIROW, FCLOROW, DLONROW, &
-                     GGEOROW, GUSTROL, REFROT, BCSNROT, DEPBROW, &
-                     DLATROW)
+                     GGEOROW, GUSTROL, REFROT, BCSNROW, DEPBROW, &
+                     DLATROW, maxAnnualActLyrROT)
 
-    ! FLAG New for Jason's Albedo
-    ! Calculate snow fall flux in kg/m2/s
+    ! Calculate snow fall flux in kg/m2/s. This is used by the CanESM snow processes subroutines.
     if (isnoalb == 1) then
       do K = 1,NML
         PCSNGAT(K) = SPCPGAT(K) * RHSIGAT(K)  ! snowfall rate * density of fresh snow
       end do
     end if
-    ! End flag
 
     !    * INITIALIZATION OF DIAGNOSTIC VARIABLES SPLIT OUT OF classGather
     !    * FOR CONSISTENCY WITH GCM APPLICATIONS.
@@ -1068,6 +1260,178 @@ contains
                                  1, NML, ILG, IGND, N)
 #endif
 
+    ! ctemg2 takes variables in the 'row' format (nlat, nmos, ...)
+    ! and converts them to the 'gat' format (ilg, ...). At present
+    ! ctemg2 is bloated with many variables that do not require
+    ! gathering. This subroutine should ideally be only used for
+    ! state variables that are updated from external files as
+    ! the run progresses. Since the model calculations operate
+    ! on the 'gat' form, any other variables need not be gathered
+    ! as they will already be in the correct format from the previous
+    ! model timestep.
+
+    call ctemg2(fcancmxgat, ailcgsgat, fcancsgat, fcancgat, &
+                co2concgat, co2i1cggat, co2i1csgat, co2i2cggat, &
+                co2i2csgat, xdiffusgat, cfluxcggat, &
+                cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, &
+                rmlcgveggat, canresgat, sdepgat, ch4concgat, &
+                sandgat, claygat, orgmgat, &
+                anveggat, rmlveggat, prbfrhucgat, &
+                extnprobgat, pfcancmxgat, nfcancmxgat, &
+                stemmassgat, stemmassgat_ns, stemmassgat_s, &
+                rootmassgat, rootmassgat_ns, rootmassgat_s, &
+                litrmassgat, gleafmasgat, gleafmasgat_ns, gleafmasgat_s, &
+                bleafmasgat, soilcmasgat, flhrlossgat, flhrloss_nsgat, flhrloss_sgat, &
+                pandaysgat, lfstatusgat, grwtheffgat, lystmmasgat, &
+                lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, &
+                lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, &
+                tymaxlaigat, vgbiomasgat, &
+                gavgltmsgat, stmhrlosgat, colddays_leaffallgat, colddays_harvestgat, &
+                rothrlosgat, gavglaigat, nppgat, &
+                nepgat, hetroresgat, autoresgat, soilcrespgat, &
+                rmgat, rggat, nbpgat, litresgat, &
+                socresgat, gppgat, dstcemlsgat, litrfallgat, &
+                litrfallveggat, humiftrsgat, rmlgat, &
+                rmsgat, rmrgat, tltrleafgat, tltrstemgat, &
+                tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
+                afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
+                burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+                lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
+                faregat, gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
+                rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
+                gppveggat, nepveggat, nppveggat, vcmax0gat, &
+                emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
+                emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
+                emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
+                btermgat, ltermgat, mtermgat, daylgat, dayl_maxgat, &
+                nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
+                soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
+                ch4WetSpecgat, slopefracgat, &
+                wetfdyngat, ch4WetDyngat, ch4soillsgat, &
+                leafns2sgat, stemns2sgat, rootns2sgat, &
+                re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
+                anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
+                litrmsmossgat, peatdepgat, Cmossmasgat, dmossgat, &
+                peatSoilCgat, pddgat, tracerCO2gat, &
+                bnffreegat, bnfnatgat, bnfantgat, bnftotgat, nstressgat, &
+                soilpHgat, nfertilgat, ndepositgat, nh4_massgat, &
+                no3_massgat, nitrifveggat, &
+                no_nitveggat, no_denitveggat, &
+                no_nitdenitveggat, &
+                n2o_nitveggat, n2o_denitveggat, &
+                n2o_nitdenitveggat, &
+                n2_denitveggat, nvolveggat, &
+                nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat, &
+                ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s, &
+                nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
+                nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &
+                nrootmassgat_s, nlitrmassgat, soilnmasgat, &
+                nvgbiomas_veggat, &
+                ndemandveg_wp_nppgat, &
+                nuptakeveg_p_nh4gat, &
+                nuptakeveg_p_no3gat, &
+                nuptakeveg_a_actl_nh4gat, &
+                nuptakeveg_a_actl_no3gat, &
+                nuptakeveggat, &
+                nallocveg_lgat, nallocveg_sgat, &
+                nallocveg_rgat, &
+                nresorpedveg_sgat, &
+                nresorpedveg_rgat, &
+                nre_allocveg_s2lgat, &
+                nre_allocveg_r2lgat, nleafns2sveggat, &
+                nstemns2sveggat, &
+                nrootns2sveggat, nlitrveg_lgat, &
+                nlitrveg_sgat, nlitrveg_rgat, &
+                nlitrveggat, &
+                gl2bl_grass_nfluxgat, &
+                c2nveg_lgat, c2nveg_sgat, c2nveg_rgat, &
+                c2nveg_wpgat, c2nveg_litrgat, c2nveg_humusgat, &
+                nhumtrsveggat, &
+                nmineralveg_litrgat, &
+                nmineralveg_humusgat, netnmineralveg_gat, nimmobilveg_nh4gat, &
+                nimmobilveg_no3gat, &
+                fNnetlandveggat, redcoeff_vcmaxgat, &
+                ilmos, jlmos, &
+                nml, fcancmxrow, ailcgsrow, fcancsrow, fcancrow, &
+                co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, &
+                co2i2csrow, xdiffus, cfluxcgrow, &
+                cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, &
+                rmlcgvegrow, canresrow, SDEPROT, ch4concrow, &
+                SANDROT, CLAYROT, ORGMROT, &
+                anvegrow, rmlvegrow, prbfrhucrow, &
+                extnprobrow, pfcancmxrow, nfcancmxrow, &
+                stemmassrow, stemmass_NSrow, stemmasssrow, rootmassrow, &
+                rootmass_NSrow, rootmasssrow, litrmassrow, gleafmasrow, &
+                gleafmas_NSrow, gleafmassrow, bleafmasrow, soilcmasrow, flhrlossrow, flhrloss_nsrow, flhrloss_srow, &
+                pandaysrow, lfstatusrow, grwtheffrow, lystmmasrow, &
+                lyrotmasrow, lmaxtrow, smaxtrow, rmaxtrow, &
+                lygleafmasmaxrow, lystemmassmaxrow, lyrootmassmaxrow, &
+                tymaxlairow, vgbiomasrow, &
+                gavgltmsrow, stmhrlosrow, colddays_leaffallrow, colddays_harvestrow, &
+                rothrlosrow, gavglairow, npprow, &
+                neprow, hetroresrow, autoresrow, soilcresprow, &
+                rmrow, rgrow, nbprow, litresrow, &
+                socresrow, gpprow, dstcemlsrow, litrfallrow, &
+                litrfallvegrow, humiftrsrow, rmlrow, &
+                rmsrow, rmrrow, tltrleafrow, tltrstemrow, &
+                tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
+                afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
+                burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+                lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
+                FAREROT, gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
+                rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
+                gppvegrow, nepvegrow, nppvegrow, vcmax0row, &
+                emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
+                emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
+                emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
+                btermrow, ltermrow, mtermrow, daylrow, dayl_maxrow, &
+                nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
+                soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
+                ch4WetSpecrow, slopefracrow, &
+                wetfdynrow, ch4WetDynrow, ch4soillsrow, &
+                leafns2srow, stemns2srow,  rootns2srow, &
+                re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
+                anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
+                litrmsmossrow, peatdeprow, Cmossmasrow, dmossrow, &
+                peatSoilCrow, pddrow, tracerCO2rot, &
+                bnffreerow, bnfnatrow, &
+                bnfantrow, bnftotrow, nstressrow, &
+                soilpHrow, nfertilrow, ndepositrow, &
+                nh4_massrow, no3_massrow, nitrifvegrow, &
+                no_nitvegrow, no_denitvegrow, &
+                no_nitdenitvegrow, &
+                n2o_nitvegrow, n2o_denitvegrow, &
+                n2o_nitdenitvegrow, &
+                n2_denitvegrow, nvolvegrow, &
+                nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row, &
+                ngleafmasrow, ngleafmas_NSrow, ngleafmassrow, &
+                nbleafmasrow, nstemmassrow, nstemmass_NSrow, nstemmasssrow, &
+                nrootmassrow, nrootmass_NSrow, nrootmasssrow, nlitrmassrow, &
+                soilnmasrow, nvgbiomas_vegrow, &
+                ndemandveg_wp_npprow, &
+                nuptakeveg_p_nh4row, &
+                nuptakeveg_p_no3row, &
+                nuptakeveg_a_actl_nh4row, &
+                nuptakeveg_a_actl_no3row, &
+                nuptakevegrow, nallocveg_lrow, &
+                nallocveg_srow, nallocveg_rrow, &
+                nresorpedveg_srow, &
+                nresorpedveg_rrow, nre_allocveg_s2lrow, &
+                nre_allocveg_r2lrow, &
+                nleafns2svegrow, nstemns2svegrow, &
+                nrootns2svegrow, nlitrveg_lrow, &
+                nlitrveg_srow, nlitrveg_rrow, &
+                nlitrvegrow, &
+                gl2bl_grass_nfluxrow, &
+                c2nveg_lrow, c2nveg_srow, c2nveg_rrow, &
+                c2nveg_wprow, c2nveg_litrrow, c2nveg_humusrow, &
+                nhumtrsvegrow, &
+                nmineralveg_litrrow, &
+                nmineralveg_humusrow, &
+                netnmineralveg_row, &
+                nimmobilveg_nh4row, &
+                nimmobilveg_no3row, &
+                fNnetlandvegrow, redcoeff_vcmaxrow)
 
     !-----------------------------------------------------------------------
     !* ALBEDO AND TRANSMISSIVITY CALCULATIONS; GENERAL VEGETATION
@@ -1110,7 +1474,8 @@ contains
                          IDAY, ILG, 1, NML, NBS, &
                          JLAT, N, ICAN, ICAN + 1, IGND, IDISP, IZREF, &
                          IWF, IPAI, IHGT, IALC, IALS, IALG, &
-                         ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat)
+                         ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat, &
+                         DSL, LAIPAIRatio, LAISPAISRatio)
 
     !-----------------------------------------------------------------------
     !          * SURFACE TEMPERATURE AND FLUX CALCULATIONS.
@@ -1159,7 +1524,9 @@ contains
                             ipeatlandgat, ancsmoss, angsmoss, ancmoss, angmoss, &
                             rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, &
                             Cmossmasgat, dmossgat, iday, pddgat, redcoeff_vcmaxgat, &
-                            GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat)
+                            GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat, PSISGAT, BIGAT, &
+                            DSL, DSLC, RB)
+
     !-----------------------------------------------------------------------
     !          * WATER BUDGET CALCULATIONS.
 
@@ -1191,8 +1558,10 @@ contains
                            THRAGAT, THFCGAT, DRNGAT, HCPSGAT, DELZ, &
                            DLZWGAT, ZBTWGAT, ISNDGAT, IGDRGAT, DLONGAT, DLATGAT, &
                            IWF, ILG, 1, NML, N, &
-                           JLAT, IGND, IGND + 1, IGND + 2, &
-                           NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI)
+                           JLAT, ICAN, IGND, IGND + 1, IGND + 2, &
+                           NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
+                           RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS, &  
+                           LAIPAIRatio, LAISPAISRatio)  
 
     !========================================================================
 
@@ -1744,8 +2113,10 @@ contains
       tracerLitrMassgat    => tracer%litrMassgat,         & !< real, dimension(:,:,:) : Tracer mass in the litter pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
       tracerSoilCMassgat   => tracer%soilCMassgat         & !< real, dimension(:,:,:) : Tracer mass in the soil carbon pool for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
       )
+
       ! ctemg2 takes variables in the 'row' format (nlat, nmos, ...)
       ! and converts them to the 'gat' format (ilg, ...). .
+
       call ctemg2(canresgat, ch4concgat, sandgat, grclarea, &
                   anveggat, rmlveggat, prbfrhucgat, &
                   extnprobgat, pfcancmxgat, nfcancmxgat, &
@@ -1928,7 +2299,7 @@ contains
                   ipeatlandgat, anmossac_t, rmlmossac_t, gppmossac_t, &! In
                   wtablegat, maxAnnualActLyrGAT, & ! In
                   PFTCompetition, dofire, lnduseon, inibioclim, & ! In
-                  leapnow, useTracer, tracerCO2gat, &! In
+                  leapnow, useTracer, tracerCO2gat, useStaticPeatDep, &! In
                   pfcancmxgat, nfcancmxgat, & ! In
                   Ncycle_on, CFLUX_GAacc_t, soilpHgat, & ! In
                   USTARBS_GAacc_t, nfertilgat, ndepositgat, & ! In
@@ -1948,7 +2319,7 @@ contains
                   fcangat, alvsctmgat, alirctmgat, gavglaigat, &! In/Out
                   Cmossmasgat, litrmsmossgat, peatdepgat, peatSoilCgat, fcancmxgat, &! In/Out
                   geremortgat, intrmortgat, pstemmassgat, pgleafmassgat, &! In/Out
-                  tcurm, srpcuryr, dftcuryr, lambdagat, &! In/Out
+                  tcurm, srpcuryr, dftcuryr, &! In/Out
                   tmonth, anpcpcur, anpecur, gdd5cur, &! In/Out
                   surmncur, defmncur, srplscur, defctcur, &! In/Out
                   ariditygat, srplsmongat, defctmongat, anndefctgat, &! In/Out
@@ -2071,7 +2442,7 @@ contains
                 rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
                 vgbiomas_vegrow, &
                 gppvegrow, vcmax0row, nepvegrow, &
-                FCANROT, pftexistrow, &
+                FCANROT, pftexistrow, ccrow, mmrow, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                 emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                 emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
@@ -2167,7 +2538,7 @@ contains
                 rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
                 vgbiomas_veggat, &
                 gppveggat, vcmax0gat, nepveggat, &
-                fcangat, pftexistgat, &
+                fcangat, pftexistgat, ccgat, mmgat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                 emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                 emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
@@ -2231,10 +2602,11 @@ contains
     end if  ! if (ctem_on)
 
     if (isnoalb == 1) then
-      call fourBandDriver(NML, SNOGAT, TSNOGAT, & ! in
-                          ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, & ! in
-                          ALBSGAT, RHOSGAT, & ! in/out
-                          TZSGAT, REFGAT) ! out
+      ! Calls the snow aging scheme from CanESM (from within the snowProcessesDriver)
+      call snowProcessesDriver(NML, SNOGAT, TSNOGAT, DEPBGAT, ROFNGAT, & ! in
+                              ZSNOW, TCSNOW, GSNOW, PCSNGAT, WSNOGAT, blackCdepon, & ! in
+                              ALBSGAT, RHOSGAT, BCSNGAT, & ! in/out
+                              TZSGAT, REFGAT) ! out
     end if
 
     !> classScatter performs the scatter operation, scattering the variables from

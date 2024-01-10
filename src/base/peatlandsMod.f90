@@ -130,6 +130,7 @@ contains
 
         !>    phenology water factor on mosses, grow when temperature > mossMinTemp
         !!    and snowpack < mossMaxSnow
+        
         if (zsnow(i) <= mossMaxSnow .or. tsurf (i) >= mossMinTemp) then
 
           !> Find the light level (parm) at the ground surface for moss photosynthesis,

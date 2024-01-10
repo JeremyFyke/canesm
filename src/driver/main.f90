@@ -130,6 +130,7 @@ contains
     doMethane         => c_switch%doMethane,            & !< logical: 
     transientCH4      => c_switch%transientCH4,         & !< logical: 
     transientPOPD     => c_switch%transientPOPD,        & !< logical: 
+    blackCdepon       => c_switch%blackCdepon,          & !< logical: If true, include consideration of black carbon deposition in snow processes (4-band scheme) 
     transientOBSWETF  => c_switch%transientOBSWETF,     & !< logical: 
     transientFER      => c_switch%transientFER,         & !< logical:
     transientDEP      => c_switch%transientDEP,         & !< logical:
@@ -158,6 +159,9 @@ contains
     ZRFHROW          => class_rot%ZRFHROW,              & !< real, dimension(:) : 
     ZRFMROW          => class_rot%ZRFMROW,              & !< real, dimension(:) : 
     FAREROT          => class_rot%FAREROT,              & !< real, dimension(:,:) : 
+    TCANROT          => class_rot%TCANROT,              & !< real, dimension(:,:) : Vegetation canopy temperature [K]
+    TAROW            => class_rot%TAROW,                & !< real, dimension(:) : Air temperature at reference height [K] 
+    BCSNROW          => class_rot%BCSNROW,              & !< real, dimension(:) : Black carbon mixing ratio [kg m-3] 
 
     ! GAT:
     ILMOS             => class_gat%ILMOS,               & !< integer, dimension(:) : Index of gridcell corresponding to current element of gathered vector of land surface variables [ ] 
@@ -221,13 +225,17 @@ contains
     call initRowVarsBioGeoChem(vrot, nlat, nmos, ignd)
     call initRowVarsPhysics(class_rot, nmos, nlat, ignd, nbs)
     call resetAccVars(class_rot, nlat, nmos, ignd, nbs)
-
+    BCSNROW(:)=0.0
+   
     !> Read in the model initial state. 
     call read_initialstate(lonIndex, latIndex, class_gat, class_rot, vrot, vgat, tracer)
 
     !> If using the four band albedo parameterization, read in the look up table for the 
-    !! parameters.
-    if (isnoalb == 1) call getInput(vrot, tracer, 'FourBandAlbedo')
+    !! parameters. If black carbon deposition is desired, read in the BC deposition flux
+    if (isnoalb == 1) then
+      call getInput(vrot, tracer, 'FourBandAlbedo')
+      if (blackCdepon) call getInput('BlackCarbon',longitude,latitude)
+    end if
     
     if (ctem_on) then
       !> Read in the inputs for a run with biogeochemical component turned on
@@ -286,8 +294,6 @@ contains
 
     !> Now disaggregate the meteorological forcing to the right timestep
     !! for this model run (if needed; this is checked for in the subroutine)
-    !! NOTE: At present this can't handle leap years as you need to then
-    !! change diurnalDistribution to know which years are which 
     call disaggMet(longitude, latitude, arrayDOYs)
 
     ! Initialize accumulated array for monthly & yearly outputs
@@ -312,6 +318,8 @@ contains
     mainModelLoop: do while (run_model)
 
       leapnow = .false.
+      ! Check if this year is a leap year, and if so adjust the monthdays, monthend and mmday values.
+      if (leap) call findLeapYears(iyear,leapnow,lastDOY)
 
       !
       !> Update the meteorological forcing data for current time step
@@ -335,9 +343,18 @@ contains
   
         ! Check if this is the first day of the year
         if (iday == 1) then
-  
-          ! Check if this year is a leap year, and if so adjust the monthdays, monthend and mmday values.
-          if (leap) call findLeapYears(iyear,leapnow,lastDOY)
+
+          ! Check if TCAN is coming into the model with an unreasonable value. If so, correct it
+          ! with the air temp for the upcoming timestep.
+          do i = 1,nlat ! loop 100
+            do m = 1,nmos
+              if (TCANROT(i,m) > 373. .or. TCANROT(i,m) < 173.) then
+                print*,'Bad incoming TCAN value (',TCANROT(i,m),') automatically overwritten'
+                print*,' with TA value:', TAROW(i)
+                TCANROT(i,m) = TAROW(i)
+              end if 
+            end do
+          end do          
   
           ! If needed, update values that were read in from the accessory input files (popd, wetlands, lightning...)
           if (ctem_on) then
@@ -380,6 +397,8 @@ contains
       call classGatherPrep (ILMOS, JLMOS, FAREROT, & ! Formerly GATPREP
                             NML, 1, NMTEST, NMTEST, NLAT, ILG, 1, NLTEST)
 
+      !print*, 'year=', iyear, 'day=', iday, ' hour=', ihour, ' min=', imin
+
       !> The call to main_core_driver is the same in both CLASSIC and CanAM.
       !> Changes to it and all common routines must be applicable to both models.
       call main_core_driver(class_gat, class_rot, vrot, vgat, ctem_tile, tracer, &
@@ -408,7 +427,7 @@ contains
           (runyr <= jdendy) .and. &
           (iday  >= jdstd) .and. &
           (iday  <= jdendd))  call class_daily_aw(lonLocalIndex, latLocalIndex, iday, nltest, nmtest, &
-                                                  ncount, nday, lastDOY, runyr, class_rot)
+                                                  ncount, nday, lastDOY, runyr, class_rot, class_gat)
 
       do NT = 1,NMON
         if ((IDAY == monthend(NT + 1)) .and. (NCOUNT == NDAY)) then
@@ -421,7 +440,7 @@ contains
       if (doMonthOutput .and. (runyr >= jmosty)) call class_monthly_aw(lonLocalIndex,       &
                                                         latLocalIndex, IDAY, runyr, NCOUNT, &
                                                         NDAY, nltest, nmtest, lastDOY,      &
-                                                        class_out, class_rot)
+                                                        class_out, class_rot, class_gat)
 
       ! Annual physics outputs
       if (doAnnualOutput) call class_annual_aw(lonLocalIndex, latLocalIndex, IDAY, runyr, NCOUNT, NDAY, &
@@ -452,7 +471,7 @@ contains
                                                 nmtest, lastDOY, class_rot, vrot, vgat)
         
       end if
-        
+
       ! Increment the consecDays if it is the end of the day. This  
       ! is used to create timestamps for the output files.
       if (NCOUNT == NDAY) consecDays = consecDays + 1.
@@ -498,7 +517,6 @@ contains
           metTimeIndex = 1
         end if
       end if
-
 
     end do mainModelLoop ! MAIN MODEL LOOP
 

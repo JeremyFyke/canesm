@@ -54,12 +54,18 @@ contains
     integer, intent(in) :: ipeatland !< Peatland flag, non-peatlands are 0.
     integer, intent(in) :: sort      !< index for correspondence between 9 pfts and the 12 values in parameters vectors
 
-    if (ipeatland /= 1 .and. ipeatland /= 2) then ! Uplands
-      calcSLA = 25.0 * (lfespany(sort) ** ( -0.50))
-    else ! peatlands
-      calcSLA = 25.0 * (lfespany_peat(sort) ** ( -0.50))
+    !> The default is to use the specified SLA read in from the run parameters file. If desired that specsla
+    !! can be set to 0.0 and the calculation below occurs. This calculation sets the SLA to be directly
+    !! derived from the leaf life span.
+    if (specsla(sort) > abszero) then
+      calcSLA = specsla(sort)
+    else 
+      if (ipeatland /= 1 .and. ipeatland /= 2) then ! Uplands
+        calcSLA = 25.0 * (lfespany(sort) ** ( -0.50))
+      else ! peatlands
+        calcSLA = 25.0 * (lfespany_peat(sort) ** ( -0.50))
+      end if 
     end if 
-    if (specsla(sort) > abszero) calcSLA = specsla(sort)
 
   end function calcSLA
   !! @}
@@ -265,6 +271,7 @@ contains
       CFLUX_GAacc_t(i) = CFLUX_GAacc_t(i) + CFLUX_GAgat(i)
       USTARBS_GAacc_t(i) = USTARBS_GAacc_t(i) + USTARBS_GA(i)
       ROFBacc_t(i) = ROFBacc_t(i) + ROFBGAT(i)
+
       if (fssgat > 0.) then
         altotacc_gat(i) = altotacc_gat(i) + (fssgat - &
                           (FSGVGAT(I) + FSGSGAT(I) + FSGGGAT(I))) &

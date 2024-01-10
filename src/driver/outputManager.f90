@@ -209,9 +209,7 @@ contains
     else if (c_switch%ctem_on .and. trim(descriptor%group) == "ctem") then
       validGroup = .true.
     else if (c_switch%ctem_on) then ! check the CTEM sub-switches
-      if (c_switch%dofire .and. trim(descriptor%group) == "fire") then
-        validGroup = .true.
-      else if (c_switch%lnduseon .and. trim(descriptor%group) == "land") then
+      if (c_switch%lnduseon .and. trim(descriptor%group) == "land") then
         validGroup = .true.
       else if ((c_switch%lnduseon .or. c_switch%dofire) .and. trim(descriptor%group) == "land_fire") then
         validGroup = .true.
@@ -353,7 +351,8 @@ contains
     character(8)  :: today
     character(10) :: now
     character(80) :: format_string
-    integer                     :: ncid, varid, suffix,i,timeLength, nc_type
+    !integer                     :: ncid, varid, suffix,i,timeLength, nc_type
+    integer                     :: ncid, varid, i,timeLength, nc_type
     integer                     :: DimId,lonDimId,latDimId,tileDimId,pftDimId,layerDimId,timeDimId
     real, dimension(2)          :: xrange, yrange
     integer, dimension(:), allocatable :: intArray
@@ -525,13 +524,13 @@ contains
 
       call ncReDef(ncid)
 
-      if (descriptor%includeBareGround) then
+      !if (descriptor%includeBareGround) then
         ! do something for cells that have bare ground
-        suffix = suffix + 1
-      else
+      !  suffix = suffix + 1
+      !else
         ! do something for cells that don't have bare ground
-        suffix = suffix
-      end if
+      !  suffix = suffix
+      !end if
       varid = ncDefVar(ncid, trim(descriptor%shortName), nc_type, [lonDimId,latDimId,pftDimId,timeDimId])
 
     case ("layer")      ! Per layer outputs

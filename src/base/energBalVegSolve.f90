@@ -28,8 +28,11 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                              NOL2PFTS, CFLUXV, ANVEG, RMLVEG, &
                              DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                              anmoss, rmlmoss, iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, &
-                             NGLEAFMAS, Ncycle_on, VCMAX0)
+                             NGLEAFMAS, Ncycle_on, VCMAX0, &
+                             CEVAPC, RSOILC) 
   !
+  !     * APR  1/22 - G.Meyer     Include effects of dry surface layer (DSL) parameterization
+  !     *                         on latent heat flux and thermal conductivity (loop 125).
   !     * OCT 30/16 - J.Melton    Finish implementation of peatlands by Yuanqiao Wu
   !     * AUG 30/16 - J.Melton    Replace ICTEMMOD with ctem_on (logical switch).
   !     * JUL 22/15 - D.VERSEGHY. LIMIT CALCULATED EVAPORATION RATES
@@ -154,7 +157,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                                   SPHVEG, SPHAIR, RHOW, CLHMLT, &
                                   CLHVAP, DELTA, BETA
   use generalutils,        only : calcEsat
-  
+
   implicit none
   !
   !     * INTEGER CONSTANTS.
@@ -240,6 +243,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real, intent(in) :: TADP  (ILG) !< Dew point of air at reference height [K]
   real, intent(in) :: TVIRTA(ILG) !< Virtual potential temperature of air at reference height \f$[K] (T_{a,v} )\f$
   real, intent(inout) :: RC    (ILG) !< Stomatal resistance of vegetation \f$[s m^{-1}] (r_c)\f$
+  real, intent(inout) :: RB    (ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}] (r_b)\f$ ; moved here (GM, July2021)
   real, intent(in) :: RBCOEF(ILG) !< Parameter for calculation of leaf boundary resistance
   real, intent(in) :: ZOSCLH(ILG) !< Ratio of roughness length for heat to reference height
   !< for temperature and humidity [ ]
@@ -280,7 +284,8 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real, intent(in) :: Cmossmas(ilg)    !<
   real, intent(in) :: dmoss(ilg)       !<
   real, intent(in) :: pdd(ilg)         !<
-
+  real, intent(in) :: CEVAPC (ILG) !< Soil evaporation efficiency coefficient under canopy [ ] 
+  real, intent(in) :: RSOILC (ILG)
   !
   !     * ARRAYS FOR CTEM.
   !
@@ -328,15 +333,14 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   !
   real, intent(inout) :: TSTEP (ILG), TVIRTC(ILG), TVIRTG(ILG), &
                          EVBETA(ILG), XEVAP (ILG), EVPWET(ILG), Q0SAT (ILG), &
-                         RA    (ILG), RB    (ILG), RAGINV(ILG), RBINV (ILG), &
-                         TVRTAC(ILG), &
+                         RA    (ILG), RAGINV(ILG), RBINV (ILG), &
+                         RBTINV(ILG), RBCINV(ILG), TVRTAC(ILG), &
                          TPOTG (ILG), RESID (ILG), TCANO (ILG), &
                          TRTOP (ILG), QSTOR (ILG), A     (ILG), B     (ILG), &
                          LZZ0  (ILG), LZZ0T (ILG), &
                          FM    (ILG), FH    (ILG), WZERO (ILG), XEVAPM(ILG), &
                          DCFLXM(ILG), WC    (ILG), DRAGIN(ILG), CFLUXM(ILG), &
                          CFSENS(ILG), CFEVAP(ILG), QSGADD(ILG), CFLX  (ILG)
-
   !
   real :: WAVAIL(ILG,IG), WROOT(ILG,IG), WTRTOT(ILG), EVPMAX(ILG)
   !
@@ -373,7 +377,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   if (ITCG < 2) then
     ITERMX = 50
   else
-    ITERMX = 12    
+    ITERMX = 12
   end if
   !      IF (ISNOW==0) THEN
   !          EZERO=0.0
@@ -692,7 +696,8 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
       else
         !    evaporation coefficient is moss-controlled for peatland--
         if (ipeatland(i) == 0) then
-          EVBETA(I) = CEVAP(I)
+          ! modify EVBETA to use CEVAP calculated for DSL (G. Meyer, Sept2020)
+          EVBETA(I) = MIN(1 / (MAX(CFLUX(I),0.) * RSOILC(I) + 1), CEVAPC(I))
         else
           ievap(i) = ievapmoss(i)
           evbeta(i) = cevapmoss(i)

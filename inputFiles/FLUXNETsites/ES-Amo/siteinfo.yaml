@@ -11,10 +11,13 @@ ZRFM: 3.05
 PFTs: "23 % C3 grass" # use same PFT naming convention as in run_parameters.txt/model code.
 leap: ".true." #.true. if the meteorology contains leap years
 peatland: "false"
-landscape_state: "undisturbed"
+landscape_state: "disturbed"
 doi: "10.18140/FLX/1440156"
 notes: "
-Dwarf shrubs
+Steppe alpha grass. 
+
+Amoladeras (the “degraded” site), is nearer to the sea, at 50 m asl, with less vegetation cover and shallower soils as a consequence of intensive grazing (Rey et al. 2011).
+
 Elevation: 65 m; slope: 2-6 %; SW orientation
 
 Vegetation: scattered shrubs covering around 30% of the area, predominately Macrochloa tenacissima; Due to the coarse soil texture, physical crusts
