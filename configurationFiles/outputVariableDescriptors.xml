@@ -2063,7 +2063,7 @@
             <variant>
                 <timeFrequency>annually</timeFrequency>
                 <outputForm>tile</outputForm>
-                <nameInCode>litrmass_mo_t</nameInCode>
+                <nameInCode>litrmass_yr_t</nameInCode>
                 <units>kg/m$^2$</units>
             </variant>
             <variant>
