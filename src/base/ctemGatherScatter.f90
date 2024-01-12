@@ -1156,7 +1156,7 @@ contains
                      afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                      burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
                      lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
-                     faregat, gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
+                     gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
                      rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
                      gppveggat, nepveggat, nppveggat, &
                      emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
@@ -1232,7 +1232,7 @@ contains
                      afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                      burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
                      lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
-                     farerow, gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
+                     gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
                      rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
                      gppvegrow, nepvegrow, nppvegrow, &
                      emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &

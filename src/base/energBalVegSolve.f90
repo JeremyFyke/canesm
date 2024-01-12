@@ -333,8 +333,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   !
   real, intent(inout) :: TSTEP (ILG), TVIRTC(ILG), TVIRTG(ILG), &
                          EVBETA(ILG), XEVAP (ILG), EVPWET(ILG), Q0SAT (ILG), &
-                         RA    (ILG), RAGINV(ILG), RBINV (ILG), &
-                         RBTINV(ILG), RBCINV(ILG), TVRTAC(ILG), &
+                         RA    (ILG), RAGINV(ILG), RBINV (ILG), TVRTAC(ILG), &
                          TPOTG (ILG), RESID (ILG), TCANO (ILG), &
                          TRTOP (ILG), QSTOR (ILG), A     (ILG), B     (ILG), &
                          LZZ0  (ILG), LZZ0T (ILG), &

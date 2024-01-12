@@ -438,7 +438,7 @@ contains
     real, intent(inout) :: nrootmass_s(ilg,icc)     !< structural root nitrogen mass for individual PFTs (\f$g N/m^2\f)
     real, intent(inout) :: nlitrmass(ilg,iccp2)     !< litter nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
     real, intent(inout) :: soilnmas(ilg,iccp2)      !< soil organic nitrogen mass for individual PFTs + bare (\f$g N/m^2\f$)
-    real, intent(out) :: nvgbiomas_veg(ilg,icc)   !< vegetation nitrogen for each PFT, \f$g N m^{-2}\f$
+    real, intent(inout) :: nvgbiomas_veg(ilg,icc)   !< vegetation nitrogen for each PFT, \f$g N m^{-2}\f$
     real,intent(out), dimension(ilg,iccp1) :: bnf_tot          !< total biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: bnf_free         !< free-living biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(inout), dimension(ilg,icc) :: bnf_nat          !< natural symbiotic biological nitrogen fixation for PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
@@ -599,6 +599,8 @@ contains
     real :: gl2bl_grass_cflux(ilg,icc)               !< carbon flux from gleafmas to bleafmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
     real :: bl2ltr_grass_cflux(ilg,icc)              !< litter carbon flux from bleafmas to litrmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
     real :: barefrac(ilg)                            !< bare fraction of each grid cell
+    real :: dstcemls2(ilg)                           !< grid ave. carbon emission losses due to disturbance, total,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
+    real :: diff1, diff2, diff3, t1, t2, t3, t4
 
 
     !> initialize required arrays to zero
@@ -1042,7 +1044,7 @@ contains
     call calcNBP(il1, il2, ilg, nepveg, fcancmx, & ! In
                  lucemcom, ltresveg, scresveg, nep, & ! In
                  glcaemls, blcaemls, stcaemls, rtcaemls, ltrcemls, & ! In/Out
-                 nbpveg, dstcemls1, dstcemls3, nbp) ! Out
+                 nbpveg, dstcemls1, dstcemls3, nbp, dstcemls2) ! Out
 
     !> Allow cryoturbation and bioturbation to move the soil C between
     !! layers. Since this is neither consuming nor adding C, this does not
@@ -1077,6 +1079,52 @@ contains
                       vgbiomas, litrfall, gavgltms, litrfallveg, &! Out
                       gavgscms, vgbiomas_veg) ! Out
 
+#if !defined without_agcm_
+    !----------------------------------------------------- \
+    ! When running coupled to CanESM (32bit), 
+    ! adjust gpp and autores (forced C conservation) and other fluxes to
+    ! make them consistent with forced C conservation changes
+
+    do i = il1,il2 ! loop 200
+      diff1 = vgbiomas(i) - pvgbioms(i)
+      diff2 = (gpp(i) - autores(i) - litrfall(i) - &
+              dstcemls1(i) - repro_cost_g(i)) * (deltat/963.62)
+
+      if ( (gpp(i)+autores(i)).gt.0.0 ) then
+        t1=gpp(i)/(gpp(i)+autores(i))
+        t2=autores(i)/(gpp(i)+autores(i))
+      else
+        t1=0.0
+        t2=0.0
+      endif
+      diff3=diff1-diff2
+
+      t4=diff3*t1*(963.62/deltat)
+      gpp(i)=gpp(i)+t4
+      t4=diff3*t2*(963.62/deltat)
+      autores(i)=autores(i)-t4
+
+      npp(i)=gpp(i)-autores(i) 
+      nep(i)=npp(i)-hetrores(i) 
+      nbp(i)=nep(i) - dstcemls2(i) - ltresveg(i,iccp2,1) - scresveg(i,iccp2,1) - lucemcom(i)
+      if ( (rg(i)+rm(i)).gt.0 ) then
+        t1=rg(i)/(rg(i)+rm(i))
+        t2=rm(i)/(rg(i)+rm(i))
+        rg(i)=t1*autores(i) 
+        rm(i)=t2*autores(i) 
+      endif
+      if ( rm(i).gt.0 ) then
+        t1=rml(i)/(rml(i)+rms(i)+rmr(i))
+        t2=rms(i)/(rml(i)+rms(i)+rmr(i))
+        t3=rmr(i)/(rml(i)+rms(i)+rmr(i))
+        rml(i)=t1*rm(i)
+        rms(i)=t2*rm(i)
+        rmr(i)=t3*rm(i)
+      endif
+    enddo  ! loop 200   
+    !----------------------------------------------------- /
+#endif
+ 
     !> At this stage we have all required fluxes in u-mol co2/m2.sec and initial (loop 140 and 145)
     !! and updated sizes of all pools (in \f$(kg C/m^2)\f$). Now we call the balcar subroutine and make sure
     !! that C in leaves, stem, root, litter and soil C pool balances within a certain tolerance.
@@ -1519,7 +1567,7 @@ contains
   subroutine calcNBP (il1, il2, ilg, nepveg, fcancmx, & ! In
                       lucemcom, ltresveg, scresveg, nep, & ! In
                       glcaemls, blcaemls, stcaemls, rtcaemls, ltrcemls, & ! In/Out
-                      nbpveg, dstcemls1, dstcemls3, nbp) ! Out
+                      nbpveg, dstcemls1, dstcemls3, nbp, dstcemls2) ! Out
 
     use classicParams, only : icc, iccp1, iccp2, deltat
 
@@ -1548,12 +1596,12 @@ contains
     real, intent(out) :: dstcemls1(ilg)    !< grid ave. carbon emission losses due to disturbance, vegetation,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
     real, intent(out) :: dstcemls3(ilg)    !< grid ave. carbon emission losses due to disturbance, litter,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
     real, intent(out) :: nbp(ilg)          !< Net biome productivity, tile average, \f$\mu mol CO_2 m^{-2} s^{-1}\f$
+    real, intent(out) :: dstcemls2(ilg)     !< grid ave. carbon emission losses due to disturbance, total,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
 
     ! Local vars
     integer :: i, j
     real :: dscemlv1(ilg,icc)  !< Disturbance emission losses from plants, \f$(kg C/m^2)\f$
     real :: dscemlv2(ilg,icc)  !< Disturbance emission losses from plants and litter, \f$(kg C/m^2)\f$
-    real :: dstcemls2(ilg)     !< grid ave. carbon emission losses due to disturbance, total,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
 
     !--
 

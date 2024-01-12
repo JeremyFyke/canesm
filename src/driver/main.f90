@@ -234,7 +234,7 @@ contains
     !! parameters. If black carbon deposition is desired, read in the BC deposition flux
     if (isnoalb == 1) then
       call getInput(vrot, tracer, 'FourBandAlbedo')
-      if (blackCdepon) call getInput('BlackCarbon',longitude,latitude)
+      if (blackCdepon) call getInput(vrot, tracer, 'BlackCarbon',longitude,latitude)
     end if
     
     if (ctem_on) then

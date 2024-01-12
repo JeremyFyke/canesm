@@ -2337,7 +2337,7 @@ contains
       arrindex = fndloc(BCDepTime,BCdepTimeNow,1)
       if (arrindex == 0) then
         write (seqstring,'(I0)') BCdepTimeNow
-        call abandonCell('updateInput says: The BC dep file does not contain requested time: '//seqstring)
+        call abandonCell(class_rot, 'updateInput says: The BC dep file does not contain requested time: '//seqstring)
       else
         DEPBROW(1) = BCDepFromFile(arrindex)
         ! Since BC dep is the same for all tiles, and nlat is always 1 offline, then we

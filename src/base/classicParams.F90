@@ -723,7 +723,6 @@ module classicParams
   !> Switches for running the model, read from the joboptions file
   type ctem_switches
 
-    logical :: agcm_classic_on  !< True if running CLASSIC within CanESM.
     logical :: projectedGrid    !< True if you have a projected lon lat grid, false if not. Projected grids can only have
     !! regions referenced by the indexes, not coordinates, when running a sub-region
     logical :: ctem_on          !< True if this run includes the biogeochemistry parameterizations (CTEM)
@@ -748,6 +747,10 @@ module classicParams
     character(350) :: CO2File   !< Location of the netcdf file containing atmospheric \f$CO_2\f$ values
     integer :: fixedYearCO2     !< set the year to use for atmospheric \f$CO_2\f$ if transientCO2 is false. (ppmv)
 
+    logical :: useStaticPeatDep !< True will keep the peat depth at the sdep value. This is used for spinup to ensure
+                                !! that the disequilibrium between the peatland and the driving climate, time period 
+                                !! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+                                !! of the model to spinup.
     logical :: doMethane        !< Setting to true will enable wetland CH4 and soil uptake of CH4 subroutines and also require the
                                 !! [CH4] input file.
     logical :: transientCH4     !< use \f$CH_4\f$ time series, if false, fixedYearCH4 is used
@@ -803,6 +806,7 @@ module classicParams
     character(350) :: metFilefracFsf        !< location of the incoming diffuse shortwave radiation meteorology file
     character(350) :: metFileFdl        !< location of the incoming longwave radiation meteorology file
     character(350) :: metFilePre        !< location of the precipitation meteorology file
+    character(350) :: metFileSnow       !< location of the snow meteorology file
     character(350) :: metFileTa         !< location of the air temperature meteorology file
     character(350) :: metFileQa         !< location of the specific humidity meteorology file
     character(350) :: metFileUv         !< location of the wind speed meteorology file
@@ -856,7 +860,8 @@ module classicParams
     !< if islfd=2, flxsurfz is called for surface stability corrections
     !< and diasurf is called for screen-level diagnostic calculations.
 
-    integer :: ipcp     !< if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 c.
+    integer :: ipcp     !< If a metFileSnow is supplied, this option is *IGNORED*. 
+    !< if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 c.
     !< if ipcp=2, a linear partitioning of precipitation betweeen
     !< rainfall and snowfall is done between 0 c and 2 c.
     !< if ipcp=3, rainfall and snowfall are partitioned according to
@@ -914,6 +919,11 @@ module classicParams
     integer :: isnoalb !< if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
     !< if it is set to 1, the new four-band routines are used.
     character(350) :: alb4BandParamsFile ! Look up table file for the 4-band albedo parameterization
+    character(350) :: blackCarbonFile    ! Black carbon concentration file for the 4-band albedo scheme BC parameterization.
+    logical :: blackCdepon          ! If true, include consideration of black carbon deposition in snow processes (4-band scheme)
+    logical :: blackCtransientDep   ! If true, allow time-varying black carbon deposition flux in snow processes (4-band scheme)
+    integer :: fixedYearBCDep       ! set the year to use for black carbon deposition flux if blackCtransientDep is false.
+    logical :: KsatScalaron         ! If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT)
 
   end type ctem_switches
 

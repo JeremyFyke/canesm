@@ -28,7 +28,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                               THLRAT, THFC, XDRAIN, HCPS, DELZ, &
                               DELZW, ZBOTW, ISAND, IGDR, DLON, DLAT, &
                               IWF, ILG, IL1, IL2, N, &
-                              JL, IC, IG, IGP1, IGP2, &
+                              JL, IG, IGP1, IGP2, &
                               NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
                               RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS, & 
                               LAIPAIRatio, LAISPAISRatio) 
@@ -132,7 +132,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   !     * INTEGER CONSTANTS.
   !
   integer, intent(in) :: IWF   !< Flag governing lateral soil water flow calculations
-  integer, intent(in) :: ILG, IL1, IL2, JL, IC, N
+  integer, intent(in) :: ILG, IL1, IL2, JL, N
   integer, intent(in) :: IG        !< Number of soil layers, set in the code
   integer, intent(in) :: IGP1      !< Number of soil layers plus one more
   integer, intent(in) :: IGP2      !< Number of soil layers plus two more

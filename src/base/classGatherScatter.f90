@@ -41,7 +41,7 @@ contains
                           VPDGAT, TADPGAT, RHOAGAT, RPCPGAT, TRPCGAT, &
                           SPCPGAT, TSPCGAT, RHSIGAT, FCLOGAT, DLONGAT, &
                           GGEOGAT, GUSTGAT, REFGAT, BCSNGAT, DEPBGAT, &
-                          DLATGAT, ILMOS, JLMOS, &
+                          DLATGAT, maxAnnualActLyrGAT, ILMOS, JLMOS, &
                           NML, NL, NT, NM, ILG, IG, IC, ICP1, NBS, &
                           TBARROT, THLQROT, THICROT, TPNDROT, ZPNDROT, &
                           TBASROT, ALBSROT, TSNOROT, RHOSROT, SNOROT, &
@@ -151,13 +151,14 @@ contains
     !
     real(r8), intent(out)   :: TBARGAT(ILG,IG)
 
-    real, intent(out)   :: THLQGAT(ILG,IG), THICGAT(ILG,IG), &
+    real, intent(out)   :: THLQGAT(ILG,IG), THICGAT(ILG,IG),         &
                            TPNDGAT(ILG), ZPNDGAT(ILG), TBASGAT(ILG), &
                            ALBSGAT(ILG), TSNOGAT(ILG), RHOSGAT(ILG), &
-                           SNOGAT(ILG), TCANGAT(ILG), RCANGAT(ILG), &
-                           SCANGAT(ILG), GROGAT(ILG), CMAIGAT(ILG), &
+                           SNOGAT(ILG), TCANGAT(ILG), RCANGAT(ILG),  &
+                           SCANGAT(ILG), GROGAT(ILG), CMAIGAT(ILG),  &
                            TSFSGAT(ILG,4), TACGAT(ILG), QACGAT(ILG), &
-                           WSNOGAT(ILG), REFGAT(ILG), BCSNGAT(ILG)
+                           WSNOGAT(ILG), REFGAT(ILG), BCSNGAT(ILG),  &
+                           maxAnnualActLyrGAT(ILG)
     !
     !     * GATHER-SCATTER INDEX ARRAYS.
     !
