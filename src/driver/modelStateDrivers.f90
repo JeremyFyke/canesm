@@ -1422,6 +1422,7 @@ contains
     integer :: ipnt, albdim
     real, dimension(:,:,:), allocatable :: tmpalb
     integer :: isalb, ismu, isgs, iswe, ibc
+    character(len=25), dimension(4) :: chkVals
 
     associate( &
     readMetStartYear => c_switch%readMetStartYear,      & !< integer: First year of meteorological forcing to read in from the met file 
@@ -1463,6 +1464,14 @@ contains
     ndepositrow     => vrot%ndeposit,                   & !< real, dimension(:,:) : 
     fcancmxrow      => vrot%fcancmx                     & !< real, dimension(:,:,:) : 
     )
+    
+    !> Check that the rotated grid input is setup correctly
+    !> but skip the aspatial values listed below
+    chkVals = (/'CO2', 'CH4', 'tracerCO2', 'FourBandAlbedo'/)
+    if (projectedGrid .and. (.NOT.(ANY(chkVals==inputRequested))) .and. ((.NOT. PRESENT(projLonInd)) .or. (.NOT. PRESENT(projLatInd)))) then
+      print * ,'your getInput statement for ',trim(inputRequested),' may not be setup to handle a projected grid (see: main.f90)'
+      call errorHandler('getInput', - 2)
+    end if
 
     select case (trim(inputRequested))
 

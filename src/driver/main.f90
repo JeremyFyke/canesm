@@ -248,6 +248,10 @@ contains
         if (dofire) call getInput(vrot, tracer, 'LGHT', longitude, latitude) ! Cloud-to-ground lightning frequency
         if (doMethane .and. transientOBSWETF .or. fixedYearOBSWETF /= - 9999) call getInput(vrot, tracer, 'OBSWETF', longitude, latitude) ! Observed wetland distribution
         if (lnduseon .or. (fixedYearLUC /= - 9999)) call getInput(vrot, tracer, 'LUC', longitude, latitude) ! Land use change
+        if (Ncycle_on) then
+          if (fertilizeron .or. (fixedYearFER .ne. -9999)) call getInput(vrot, tracer, 'FER', longitude, latitude) ! Fertilizer
+          if (depositionon .or. (fixedYearDEP .ne. -9999)) call getInput(vrot, tracer, 'DEP', longitude, latitude) ! Deposition
+        end if
       else
         ! Projected grids use the lon and lat indexes, not the actual coordinates
         if (dofire) call getInput(vrot, tracer, 'POPD', longitude, latitude, projLonInd = lonIndex, projLatInd = latIndex) ! Population density
@@ -256,16 +260,14 @@ contains
             call getInput(vrot, tracer, 'OBSWETF', longitude, latitude,projLonInd = lonIndex, projLatInd = latIndex) ! Observed wetland distribution
         if (lnduseon .or. (fixedYearLUC /= - 9999)) &
             call getInput(vrot, tracer, 'LUC', longitude, latitude, projLonInd = lonIndex, projLatInd = latIndex) ! Land use change
+        if (Ncycle_on) then
+            if (fertilizeron .or. (fixedYearFER .ne. -9999)) call getInput(vrot, tracer, 'FER', longitude, latitude, projLonInd = lonIndex, projLatInd = latIndex) ! Fertilizer
+            if (depositionon .or. (fixedYearDEP .ne. -9999)) call getInput(vrot, tracer, 'DEP', longitude, latitude, projLonInd = lonIndex, projLatInd = latIndex) ! Deposition
+        end if
       end if
       !> Regardless of whether lnduseon or not, we need to check the land cover that was read in
       !! and assign the CLASS PFTs as they are not read in when ctem_on.
       call initializeLandCover(vrot, class_rot)
-
-      if (Ncycle_on) then
-        if (fertilizeron .or. (fixedYearFER .ne. -9999)) call getInput(vrot, tracer, 'FER', longitude, latitude) ! Fertilizer
-        if (depositionon .or. (fixedYearDEP .ne. -9999)) call getInput(vrot, tracer, 'DEP', longitude, latitude) ! Deposition
-      end if
-
     end if
 
     !> Read in the meteorological forcing data to a suite of arrays
