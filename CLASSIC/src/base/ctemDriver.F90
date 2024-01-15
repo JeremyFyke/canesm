@@ -30,7 +30,7 @@ contains
                    ipeatland, anmoss, rmlmoss, gppmoss, & ! In
                    wtable, maxAnnualActLyr, & ! In
                    PFTCompetition, dofire, lnduseon, inibioclim, & ! In
-                   leapnow, useTracer, tracerCO2, & ! In
+                   leapnow, useTracer, tracerCO2, useStaticPeatDep, & ! In
                    pfcancmx, nfcancmx, & ! In/Out
                    Ncycle_on, CFLUX_GA, soilpH, & ! In
                    USTARBS_GA, nfertil, ndeposit, & !In
@@ -50,7 +50,7 @@ contains
                    fcanmx, alvisc, alnirc, gavglai, & ! In/ Out
                    Cmossmas, litrmsmoss, peatdep, peatSoilC, fcancmx, &! In/ Out
                    geremort, intrmort, pstemmass, pgleafmass, &! In/ Out
-                   tcurm, srpcuryr, dftcuryr, lambda, &! In/ Out
+                   tcurm, srpcuryr, dftcuryr, &! In/ Out
                    tmonth, anpcpcur, anpecur, gdd5cur, &! In/ Out
                    surmncur, defmncur, srplscur, defctcur, &! In/ Out
                    aridity, srplsmon, defctmon, anndefct, &! In/ Out
@@ -115,7 +115,7 @@ contains
     use classicParams,             only : kk, pi, zero, icp1, &
                                           iccp1, ican, nlat, &
                                           ignd, icc, nmos, l2max, grescoef, &
-                                          humicfac, laimin, laimax, lambdamax, &
+                                          humicfac, laimin, laimax, &
                                           crop, repro_fraction, &
                                           rmortmoss, humicfacmoss, GRAV, RHOW, RHOICE, &
                                           Fmax_leaf, min_ns2t_l, gleafmasmax, &
@@ -128,7 +128,7 @@ contains
     use competitionScheme,         only : bioclim, existence, competition, expansion
     use disturbance_scheme,        only : disturbance
     use heterotrophicRespirationMod, only : heterotrophicRespiration, updatePoolsHetResp
-    use peatlandsMod,              only : peatDayEnd, peatDepth, updateMossC
+    use peatlandsMod,              only : peatDayEnd, peatDepth, updateMossC, peatStorage
     use ctemUtilities,             only : genSortIndex
     use autotrophicRespiration,    only : mainres
     use balanceCarbon,             only : balcar, prepBalanceC
@@ -195,10 +195,14 @@ contains
     real, dimension(ilg), intent(in) :: maxAnnualActLyr     !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
     real, intent(in) :: tracerCO2(:)       !< Tracer CO2 value read in from tracerCO2File, units vary (simple: ppm, 14C \f$\Delta ^{14}C\f$)
     integer, intent(in) :: useTracer !< Switch for use of a model tracer. If useTracer is 0 then the tracer code is not used.
-    !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
-    !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
-    !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
-    !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
+                                      !! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the tracer values in
+                                      !!               the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
+                                      !! useTracer = 2 means the tracer is 14C and will then call a 14C decay scheme.
+                                      !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
+    logical, intent(in) :: useStaticPeatDep  !< True will keep the peat depth at the sdep value. This is used for spinup to ensure
+                                              !! that the disequilibrium between the peatland and the driving climate, time period 
+                                              !! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+                                              !! of the model to spinup.
 
     real, dimension(ilg), intent(in) :: CFLUX_GA       !< aerodynamic conductance (\f$[m s^{-1} ]\f$), inverse of boundary layer aerodynamic resistance (ra)
     real, dimension(ilg), intent(in) :: USTARBS_GA     !< friction velocity to be used in nitrogen volatilization  \f$[m s^{-1} ]\f$
@@ -310,10 +314,6 @@ contains
     real, intent(inout) :: tracerMossLitrMass(:)   !< Tracer mass in moss litter, \f$kg C/m^2\f$
     real, dimension(ilg,icc), intent(inout) :: slai           !< storage/imaginary lai for phenology purposes
     real, dimension(ilg,icc), intent(inout) :: nppveg         !< NPP for individual pfts, (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
-    real, dimension(ilg,icc), intent(inout) :: lambda         !< Fraction of npp that is to be used for
-    !! horizontal expansion (lambda) during the next
-    !! day (i.e. this will be determining
-    !! the colonization rate in competition)
     !
     !   outputs
     !
@@ -599,6 +599,8 @@ contains
     real :: gl2bl_grass_cflux(ilg,icc)               !< carbon flux from gleafmas to bleafmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
     real :: bl2ltr_grass_cflux(ilg,icc)              !< litter carbon flux from bleafmas to litrmass, to be used in nitrogen cycle (\f$kg C/m^2 day\f$)
     real :: barefrac(ilg)                            !< bare fraction of each grid cell
+    real :: dstcemls2(ilg)                           !< grid ave. carbon emission losses due to disturbance, total,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
+    real :: diff1, diff2, diff3, t1, t2, t3, t4
 
 
     !> initialize required arrays to zero
@@ -611,13 +613,15 @@ contains
        no3_mass_g(i) = 0.0
        do j = 1,icc
            vgbiomas_veg(i,j) = 0.0
+           nvgbiomas_veg(i,j) = 0.0
        end do
     end do
 
     !> Calculate grid averaged nitrogen pool sizes for competition:
     do i = il1,il2
       do j = 1,icc
-        nvgbiomas(i) = nvgbiomas(i) + nvgbiomas_veg(i,j) * fcancmx(i,j)
+        nvgbiomas(i) = nvgbiomas(i) + fcancmx(i,j) * (ngleafmas(i,j) + nbleafmas(i,j) + &
+          nrootmass(i,j) + nstemmass(i,j))
         nlitrmass_g(i) = nlitrmass_g(i) + nlitrmass(i,j) * fcancmx(i,j)
         soilnmas_g(i) = soilnmas_g(i) + soilnmas(i,j) * fcancmx(i,j)
         nh4_mass_g(i) = nh4_mass_g(i) + nh4_mass(i,j) * fcancmx(i,j)
@@ -678,8 +682,10 @@ contains
         !! NPP estimates changes in fractional coverage of pfts
         call competition(iday, 1, il2, ilg, nppveg, dofire, leapnow, useTracer, & ! In
                          pftexist, geremort, intrmort, pgleafmass, rmatctem, & ! In
-                         grclarea, lambda, burnvegf, sort, pstemmass, & ! In
-                         gleafmas, bleafmas, stemmass, rootmass, & ! In/Out
+                         grclarea, ailcg, lfstatus, burnvegf, sort, pstemmass, & ! In
+                         gleafmas, gleafmas_ns, gleafmas_s, bleafmas, & ! In/Out
+                         stemmass, stemmass_ns, stemmass_s, & ! In/Out
+                         rootmass, rootmass_ns, rootmass_s, & ! In/Out
                          litrmass, soilcmas, fcancmx, fcanmx, & ! In/Out
                          tracerGLeafMass, tracerBLeafMass, tracerStemMass, tracerRootMass, & ! In/Out
                          tracerLitrMass, tracerSoilCMass, & ! In/Out
@@ -711,7 +717,7 @@ contains
                gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
                bleafmas, stemmass, stemmass_ns, stemmass_s, & ! In/Out
                rootmass, rootmass_ns, rootmass_s, litrmass, & ! In/Out
-               soilcmas, vgbiomas, gavgltms, gavgscms, & ! In/Out
+               soilcmas, vgbiomas, nvgbiomas, gavgltms, nlitrmass_g, gavgscms, soilnmas_g, nh4_mass_g, no3_mass_g, & ! In/Out
                fcancmx, fcanmx, ngleafmas, ngleafmas_ns, & ! In/Out
                ngleafmas_s, nbleafmas, nstemmass, nstemmass_ns, & ! In/Out
                nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
@@ -864,10 +870,10 @@ contains
                   isand, THFC, THLW, ipeatland, dayl, dayl_max, & ! In
                   afrleaf, afrstem, afrroot, wtstatus, ltstatus) ! In/Out
 
-    call updatePoolsAllocateRepro(il1, il2, ilg, sort, ailcg, lfstatus, nppveg, PFTCompetition, & ! In
+    call updatePoolsAllocateRepro(il1, il2, ilg, sort, ailcg, lfstatus, nppveg, & ! In
                                   pftexist, gppveg, rmsveg, rmrveg, rmlveg, fcancmx, iday, & ! In
                                   useTracer, tracerNPP, rmsTracer, rmrTracer, tracerRML, tracerGPP, leapnow, & ! In
-                                  lambda, afrleaf, afrstem, afrroot, gleafmas, gleafmas_ns, & ! In/out
+                                  afrleaf, afrstem, afrroot, gleafmas, gleafmas_ns, & ! In/out
                                   gleafmas_s, bleafmas, stemmass, stemmass_ns, stemmass_s, & ! In /Out
                                   rootmass, rootmass_ns, rootmass_s, lygleafmasmax, & ! In/Out
                                   lystemmassmax, lyrootmassmax, lmaxt, smaxt, rmaxt, leafns2s, & ! In/Out
@@ -954,7 +960,8 @@ contains
 
     !> Update leaf, stem, and root biomass pools to take into loss due to mortality, and put the
     !! litter into the litter pool. the mortality for green grasses doesn't generate litter, instead they turn brown.
-    call updatePoolsMortality(il1, il2, ilg, stemltrm, stemltrm_ns, stemltrm_s, & ! In
+    if(.not. PFTCompetition) then
+      call updatePoolsMortality(il1, il2, ilg, stemltrm, stemltrm_ns, stemltrm_s, & ! In
                               rootltrm, rootltrm_ns, rootltrm_s, & ! In
                               stemltrm_n, stemltrm_ns_n, & ! In
                               stemltrm_s_n, rootltrm_n, rootltrm_ns_n, rootltrm_s_n, & ! In
@@ -970,6 +977,30 @@ contains
                               tracerLitrMass, & ! In/Out
                               tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass) ! In/Out
 
+    else
+      do j = 1,icc
+        do i = il1,il2
+          stemltrm(i,j) = 0.0
+          stemltrm_ns(i,j) = 0.0
+          stemltrm_s(i,j) = 0.0
+          rootltrm(i,j) = 0.0
+          rootltrm_ns(i,j) = 0.0
+          rootltrm_s(i,j) = 0.0
+          glealtrm(i,j) = 0.0
+          glealtrm_ns(i,j) = 0.0
+          glealtrm_s(i,j) = 0.0
+          stemltrm_n(i,j) = 0.0
+          stemltrm_ns_n(i,j) = 0.0
+          stemltrm_s_n(i,j) = 0.0
+          rootltrm_n(i,j) = 0.0
+          rootltrm_ns_n(i,j) = 0.0
+          rootltrm_s_n(i,j) = 0.0
+          glealtrm_n(i,j) = 0.0
+          glealtrm_ns_n(i,j) = 0.0
+          glealtrm_s_n(i,j) = 0.0
+        end do
+      end do
+    end if
     !> Call the disturbance subroutine which calculates mortality due to fire and other disturbances.
     !> the primary output from from disturbance subroutine is litter generated, c emissions due to fire
     !! and area burned, which may be used to estimate change in fractional coverages.
@@ -1013,7 +1044,7 @@ contains
     call calcNBP(il1, il2, ilg, nepveg, fcancmx, & ! In
                  lucemcom, ltresveg, scresveg, nep, & ! In
                  glcaemls, blcaemls, stcaemls, rtcaemls, ltrcemls, & ! In/Out
-                 nbpveg, dstcemls1, dstcemls3, nbp) ! Out
+                 nbpveg, dstcemls1, dstcemls3, nbp, dstcemls2) ! Out
 
     !> Allow cryoturbation and bioturbation to move the soil C between
     !! layers. Since this is neither consuming nor adding C, this does not
@@ -1048,6 +1079,52 @@ contains
                       vgbiomas, litrfall, gavgltms, litrfallveg, &! Out
                       gavgscms, vgbiomas_veg) ! Out
 
+#if !defined without_agcm_
+    !----------------------------------------------------- \
+    ! When running coupled to CanESM (32bit), 
+    ! adjust gpp and autores (forced C conservation) and other fluxes to
+    ! make them consistent with forced C conservation changes
+
+    do i = il1,il2 ! loop 200
+      diff1 = vgbiomas(i) - pvgbioms(i)
+      diff2 = (gpp(i) - autores(i) - litrfall(i) - &
+              dstcemls1(i) - repro_cost_g(i)) * (deltat/963.62)
+
+      if ( (gpp(i)+autores(i)).gt.0.0 ) then
+        t1=gpp(i)/(gpp(i)+autores(i))
+        t2=autores(i)/(gpp(i)+autores(i))
+      else
+        t1=0.0
+        t2=0.0
+      endif
+      diff3=diff1-diff2
+
+      t4=diff3*t1*(963.62/deltat)
+      gpp(i)=gpp(i)+t4
+      t4=diff3*t2*(963.62/deltat)
+      autores(i)=autores(i)-t4
+
+      npp(i)=gpp(i)-autores(i) 
+      nep(i)=npp(i)-hetrores(i) 
+      nbp(i)=nep(i) - dstcemls2(i) - ltresveg(i,iccp2,1) - scresveg(i,iccp2,1) - lucemcom(i)
+      if ( (rg(i)+rm(i)).gt.0 ) then
+        t1=rg(i)/(rg(i)+rm(i))
+        t2=rm(i)/(rg(i)+rm(i))
+        rg(i)=t1*autores(i) 
+        rm(i)=t2*autores(i) 
+      endif
+      if ( rm(i).gt.0 ) then
+        t1=rml(i)/(rml(i)+rms(i)+rmr(i))
+        t2=rms(i)/(rml(i)+rms(i)+rmr(i))
+        t3=rmr(i)/(rml(i)+rms(i)+rmr(i))
+        rml(i)=t1*rm(i)
+        rms(i)=t2*rm(i)
+        rmr(i)=t3*rm(i)
+      endif
+    enddo  ! loop 200   
+    !----------------------------------------------------- /
+#endif
+ 
     !> At this stage we have all required fluxes in u-mol co2/m2.sec and initial (loop 140 and 145)
     !! and updated sizes of all pools (in \f$(kg C/m^2)\f$). Now we call the balcar subroutine and make sure
     !! that C in leaves, stem, root, litter and soil C pool balances within a certain tolerance.
@@ -1102,9 +1179,33 @@ contains
       end do
     end do
 
-    !> At the end of the day, find the depth of the peat, 
+    !> At the end of the day, find the depth of the peat (can be dynamic or static), 
     do i = il1,il2
-      if (ipeatland(i) == 1 .or. ipeatland(i) == 2) peatdep(i) = peatDepth(peatSoilC(i)) ! only bogs and fens
+      if (ipeatland(i) == 1 .or. ipeatland(i) == 2) then
+        if (.not. useStaticPeatDep) then
+          ! Dynamically determine the peat depth based upon the amount of peat soil C
+          peatdep(i) = peatDepth(peatSoilC(i)) ! only bogs and fen
+        else 
+
+          ! First remove the peatSoilC value (since it has been changed during the timestep) from
+          ! the grid average soil C mass (used for carbon balance):
+          gavgscms(i) = gavgscms(i) - peatSoilC(i)
+
+          ! Don't allow the peat depth to dynamically change during the run. This is used for the purpose
+          ! of spinup to ensure that the disequilibrium between the peatland and the driving climate, time period 
+          ! since the peatland initiation, or sub-grid heterogeneity impacts don't adversely impact the ability 
+          ! of the model to spinup. 
+          peatdep(i) = soildpth(i)
+
+          ! Also ensure the peatSoilC remains based upon this peat depth.
+          peatSoilC(i) = peatStorage(peatdep(i))
+
+          ! Now redefine the grid average soil C mass using the defined peatSoilC. The changed value is
+          ! used as the previous value for the next day so must be corrected to the constant peatSoilC value.
+          gavgscms(i) = gavgscms(i) + peatSoilC(i)
+          
+        end if 
+      end if 
     end do
 
     !> then update the degree days for moss photosynthesis and the peat bottom layer depth
@@ -1466,7 +1567,7 @@ contains
   subroutine calcNBP (il1, il2, ilg, nepveg, fcancmx, & ! In
                       lucemcom, ltresveg, scresveg, nep, & ! In
                       glcaemls, blcaemls, stcaemls, rtcaemls, ltrcemls, & ! In/Out
-                      nbpveg, dstcemls1, dstcemls3, nbp) ! Out
+                      nbpveg, dstcemls1, dstcemls3, nbp, dstcemls2) ! Out
 
     use classicParams, only : icc, iccp1, iccp2, deltat
 
@@ -1495,12 +1596,12 @@ contains
     real, intent(out) :: dstcemls1(ilg)    !< grid ave. carbon emission losses due to disturbance, vegetation,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
     real, intent(out) :: dstcemls3(ilg)    !< grid ave. carbon emission losses due to disturbance, litter,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
     real, intent(out) :: nbp(ilg)          !< Net biome productivity, tile average, \f$\mu mol CO_2 m^{-2} s^{-1}\f$
+    real, intent(out) :: dstcemls2(ilg)     !< grid ave. carbon emission losses due to disturbance, total,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
 
     ! Local vars
     integer :: i, j
     real :: dscemlv1(ilg,icc)  !< Disturbance emission losses from plants, \f$(kg C/m^2)\f$
     real :: dscemlv2(ilg,icc)  !< Disturbance emission losses from plants and litter, \f$(kg C/m^2)\f$
-    real :: dstcemls2(ilg)     !< grid ave. carbon emission losses due to disturbance, total,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
 
     !--
 

@@ -30,6 +30,8 @@ module ctemStateVars
     integer, len :: ignd
 
     logical, dimension(nlat,nmos,icc) :: pftexist  !< logical array indicating pfts exist(t) or not(f)
+    real,    dimension(nlat,nmos,icc) :: cc        !< colonization rate
+    real,    dimension(nlat,nmos,icc) :: mm        !< mortality rate
     integer, dimension(nlat,nmos,icc) :: lfstatus  !< leaf phenology status
     integer, dimension(nlat,nmos,icc) :: pandays   !< days with positive net photosynthesis(an) for use in
     !< the phenology subroutine
@@ -243,16 +245,16 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: uvaccrow_m            !<
     real, dimension(nlat,nmos) :: vvaccrow_m            !<
     real, dimension(nlat,nmos) :: qevpacc_m_save        !<
-    real, dimension(nlat,nmos) :: twarmm                !< temperature of the warmest month(c)
-    real, dimension(nlat,nmos) :: tcoldm                !< temperature of the coldest month(c)
-    real, dimension(nlat,nmos) :: gdd5                  !< growing degree days above 5 c
-    real, dimension(nlat,nmos) :: aridity               !< aridity index, ratio of potential evaporation to precipitation
-    real, dimension(nlat,nmos) :: srplsmon              !< number of months in a year with surplus water i.e. precipitation more than potential evaporation
-    real, dimension(nlat,nmos) :: defctmon              !< number of months in a year with water deficit i.e. precipitation less than potential evaporation
-    real, dimension(nlat,nmos) :: anndefct              !< annual water deficit(mm)
-    real, dimension(nlat,nmos) :: annsrpls              !< annual water surplus(mm)
-    real, dimension(nlat,nmos) :: annpcp                !< annual precipitation(mm)
-    real, dimension(nlat,nmos) :: dry_season_length     !< length of dry season(months)
+    real, dimension(nlat)      :: twarmm                !< temperature of the warmest month(c)
+    real, dimension(nlat)      :: tcoldm                !< temperature of the coldest month(c)
+    real, dimension(nlat)      :: gdd5                  !< growing degree days above 5 c
+    real, dimension(nlat)      :: aridity               !< aridity index, ratio of potential evaporation to precipitation
+    real, dimension(nlat)      :: srplsmon              !< number of months in a year with surplus water i.e. precipitation more than potential evaporation
+    real, dimension(nlat)      :: defctmon              !< number of months in a year with water deficit i.e. precipitation less than potential evaporation
+    real, dimension(nlat)      :: anndefct              !< annual water deficit(mm)
+    real, dimension(nlat)      :: annsrpls              !< annual water surplus(mm)
+    real, dimension(nlat)      :: annpcp                !< annual precipitation(mm)
+    real, dimension(nlat)      :: dry_season_length     !< length of dry season(months)
 
     integer, dimension(nlat,nmos) :: ipeatland !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
     real, dimension(nlat,nmos) :: litrmsmoss
@@ -652,7 +654,6 @@ module ctemStateVars
 
     real, dimension(ilg,icc) :: geremort !< growth efficiency related mortality (1/day)
     real, dimension(ilg,icc) :: intrmort !< intrinsic (age related) mortality (1/day)
-    real, dimension(ilg,icc) :: lambda   !< Used to determine the colonization rate
     real, dimension(ilg,icc) :: cc       !< colonization rate & mortality rate
     real, dimension(ilg,icc) :: mm       !< colonization rate & mortality rate
 
@@ -989,16 +990,6 @@ contains
     vrot%annsrpls = 0.0
     vrot%annpcp = 0.0
     vrot%dry_season_length = 0.0
-    vrot%twarmm = 0.0
-    vrot%tcoldm = 0.0
-    vrot%gdd5 = 0.0
-    vrot%aridity = 0.0
-    vrot%srplsmon = 0.0
-    vrot%defctmon = 0.0
-    vrot%anndefct = 0.0
-    vrot%annsrpls = 0.0
-    vrot%annpcp = 0.0
-    vrot%dry_season_length = 0.0
 
   end subroutine initRowVarsBioGeoChem
   !! @}
@@ -1063,7 +1054,6 @@ contains
     type(ctem_tile_level(ilg, ignd)),         intent(inout) :: ctem_tile
     
     print *, 'begin ctem dump'
-    print *, 'agcm_classic_on ', c_switch%agcm_classic_on
     print *, 'projectedGrid ', c_switch%projectedGrid
     print *, 'ctem_on ', c_switch%ctem_on
     print *, 'Ncycle_on ', c_switch%Ncycle_on
@@ -1109,6 +1099,7 @@ contains
     print *, 'metFileFss ', c_switch%metFileFss
     print *, 'metFilefracFsf ', c_switch%metFilefracFsf
     print *, 'metFileFdl ', c_switch%metFileFdl
+    print *, 'metFileSnow ', c_switch%metFileSnow
     print *, 'metFilePre ', c_switch%metFilePre
     print *, 'metFileTa ', c_switch%metFileTa
     print *, 'metFileQa ', c_switch%metFileQa
@@ -1151,6 +1142,7 @@ contains
     print *, 'IALG ', c_switch%IALG
     print *, 'isnoalb ', c_switch%isnoalb
     print *, 'alb4BandParamsFile ', c_switch%alb4BandParamsFile
+    print *, 'KsatScalaron ', c_switch%KsatScalaron
 
     print *, 'pftexist ', vrot%pftexist
     print *, 'lfstatus ', vrot%lfstatus
@@ -1682,7 +1674,6 @@ contains
     print *, 'defctcur ', vgat%defctcur
     print *, 'geremort ', vgat%geremort
     print *, 'intrmort ', vgat%intrmort
-    print *, 'lambda ', vgat%lambda
     print *, 'cc ', vgat%cc
     print *, 'mm ', vgat%mm
     print *, 'pftexist ', vgat%pftexist

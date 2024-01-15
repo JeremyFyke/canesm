@@ -96,7 +96,7 @@ contains
     real :: saic(ilg,ican)        !<
     real :: sfcancmx(ilg,ican)    !< sum of fcancmxs
     real :: pai(ilg,icc)          !<
-    real :: sla(icc)              !<
+    real :: sla(icc)              !< specific leaf area (m2/kg)
     real :: lnrghlth(ilg,icc)     !<
     real :: averough(ilg,ican)    !<
     real :: b(icc)                !<
@@ -272,7 +272,6 @@ contains
             end if
           case ('BdlSh')
             if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands
-              !veghght(i,m) = min(10.0 * stemmass(i,m) ** 0.385,45.0) ! FLAG SET TO TREES !! !! ! !
               veghght(i,m) = min(4.0,0.25 * (stemmass(i,m) ** 0.2)) !Changed to shrubs like peatland, but they can be taller than 1m, shrub edit**
             else ! peatland shrubs
               veghght(i,m) = min(1.0,0.25 * (stemmass(i,m) ** 0.2))
@@ -392,9 +391,18 @@ contains
           end do
 
           if (kend == 9999) then
-            write(6,2100) i,j,k,kend
-2100        format(' at (i) = (',i3,'),pft = ',i2,', depth = ',i2,' kend &
-  is not assigned. kend  = ',i5)
+		  do m = reindexPFTs(j,1),reindexPFTs(j,2) ! loop 412
+            write(6,2100) i,j,k,kend,zroot,soildpth(i), & 
+                  maxAnnualActLyr(i),zbotw(i,k)
+2100        format(' at (i) = (',i3,'),pft = ',i2,', depth = ',i2,' kend', &
+                  ' is not assigned. kend  = ',i5,', zroot = ',F9.3, &
+                  ', soildpth = ',F9.3,', mAAL = ',F9.3,', zbotw = ',F9.3)
+            write(6,2101) m,rootdpth(i,j),rootdpth(i,m),rootmass(i,m),&
+                  alpha(sort(m)),b(m),mxrtdpth(sort(m))
+2101        format(' m = ',i3,', rootdpth(i,j) = ',F9.3,', rootdpth(i,m) = ', &
+                   F9.3,', rootmass = ',F9.4,', alpha = ',F9.3,', b(m) = ',F9.3, &
+                   ', mx = ',F9.3)
+          end do ! loop 412
             call errorHandler('allometry', - 3)
           end if
 

@@ -4,7 +4,8 @@
 module metDisaggModule
 
   use modelStateDrivers, only : metInputTimeStep, metTime, metFss, metfracFsf,&
-                                metFdl, metPre, metTa, metQa, metUv, metPres
+                                metFdl, metPre, metTa, metQa, metUv, metPres, &
+                                metFracSnow, metSnow
   use generalUtils,      only : closeEnough, findLeapYears
   use classicParams,     only : pi
 
@@ -44,7 +45,7 @@ contains
 
     real, intent(in)    :: longitude, latitude  ! in degrees
     integer, intent(inout) :: arrayDOYs(:)   !< Array to fill with last days of year
-    integer             :: vcount, vcountPlus
+    integer             :: vcount, vcountPlus, i
 
     !> First check that we should be doing the disaggregation. If we are already
     !! at the needed timestep (delt) then we can return to the main. The limit
@@ -72,6 +73,23 @@ contains
     !! first and last days of our time period
     vcountPlus = vcount + 2 * numberPhysInMet * numberMetInputinDay
 
+    !> If we have read in the snow flux, we want to convert that to a fraction
+    !! of the total so that we can later just apply it to the total after
+    !! the precipDistribution. So calculate it now.
+    if (allocated(metSnow)) then
+      if (.not. allocated(metFracSnow)) allocate(metFracSnow(size(metSnow)))
+      do i = 1,size(metSnow)
+        if (metPre(i) > 0.) then
+          metFracSnow(i) = max(0., min(1.0, metSnow(i) / metPre(i)))
+        else ! because metPre is total, if it is 0 then snow must be too.
+          metFracSnow(i) = 0.
+        end if 
+      end do 
+      ! The rest of the work here is done on metFracSnow. At the end we will
+      ! recreate metSnow but now on the expanded arrays.
+      deallocate(metSnow)
+    end if 
+    
     !> Expand original MET data to physics timestep. This increases the array size
     !! and puts the old values within the larger array. It also duplicates the first
     !! and last days for the interpolation. This also expands the time array (metTime)
@@ -85,7 +103,15 @@ contains
     call linearInterpolation(metQa)
     call linearInterpolation(metUv)
     call linearInterpolation(metPres)
+    !> We may have snow flux as an input file, if so we still only disaggregate the 
+    !! total precip. using precipDistribution. Later in atmosphericVarsCalc we apply
+    !! the fraction of precipitation that is snow to the total to find out how much
+    !! of the total is snow vs. rain.
     call precipDistribution(metPre)
+    !! Note we use the stepInterpolation and thus have constant fractions of snow vs.
+    !! rain within any met forcing timestep, e.g. 6 hours, for each physics timestep.
+    if (allocated(metFracSnow)) call stepInterpolation(metFracSnow)
+
     call diurnalDistribution(metFss, latitude, arrayDOYs)
 
     !> metfracFsf is the fraction of total incoming SW that is diffuse so we use
@@ -95,6 +121,13 @@ contains
     !> Adjust the met arrays for the timezone relative to Greenwich and also
     !! trim off the added two days.
     call timeShift(timeZone(longitude), vcount, vcountPlus)
+
+    !> Now find back the snow flux in the larger arrays
+    if (allocated(metFracSnow)) then
+      if (.not. allocated(metSnow)) allocate(metSnow(size(metPre)))
+      metSnow = metFracSnow * metPre
+      deallocate(metFracSnow)
+    end if 
 
   end subroutine disaggMet
   !! @}
@@ -114,19 +147,22 @@ contains
 
     integer, intent(in) :: vcount
     integer, intent(in) :: vcountPlus
-    real, allocatable, dimension(:) :: tmpFss, tmpfracFsf, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres
+    real, allocatable, dimension(:) :: tmpFss, tmpfracFsf, tmpFdl, tmpPre, tmpTa, tmpQa, tmpUv, tmpPres, tmpFracSnow
     real(r8), allocatable, dimension(:) :: tmpTime
     integer :: i, j, timePlusTwoDays
-    logical :: diffusAvail = .false.  !< True if we have read in incoming diffuse shortwave radiation from a file.
+    logical :: diffusAvail = .false.    !< True if we have read in incoming diffuse shortwave radiation from a file.
+    logical :: snowFracAvail = .false.  !< True if we have snow fraction of total precipitation from a file.
 
     !> Check if we have the diffuse radiation field
     if (allocated(metfracFsf)) diffusAvail = .true.
+    if (allocated(metFracSnow)) snowFracAvail = .true.
 
     !> Transfer the present contents of the met*** arrays to temp ones.
     call move_alloc(metFss, tmpFss)
     if (diffusAvail) call move_alloc(metfracFsf, tmpfracFsf)
     call move_alloc(metFdl, tmpFdl)
     call move_alloc(metPre, tmpPre)
+    if (snowFracAvail) call move_alloc(metFracSnow, tmpFracSnow)
     call move_alloc(metTa, tmpTa)
     call move_alloc(metQa, tmpQa)
     call move_alloc(metUv, tmpUv)
@@ -148,6 +184,13 @@ contains
       allocate(metfracFsf(vcountPlus))
       metfracFsf = 0.
     end if 
+
+    ! Do the same for the snow (if needed)
+    if (snowFracAvail) then
+      allocate(metFracSnow(vcountPlus))
+      metFracSnow = 0.
+    end if 
+
     !> The remainder of the meteorological variables need to have a couple extra
     !! days pinned on,one at the start and one at the end.
     timePlusTwoDays = tslongCount + 2 * numberMetInputinDay
@@ -166,6 +209,7 @@ contains
       metFss ((j - 1) * numberPhysInMet + 1) = tmpFss(i)
       if (diffusAvail) metfracFsf ((j - 1) * numberPhysInMet + 1) = tmpfracFsf(i)
       metPre ((j - 1) * numberPhysInMet + 1) = tmpPre(i)
+      if (snowFracAvail) metFracSnow ((j - 1) * numberPhysInMet + 1) = tmpFracSnow(i)
       metTa  ((j - 1) * numberPhysInMet + 1) = tmpTa(i)
       metQa  ((j - 1) * numberPhysInMet + 1) = tmpQa(i)
       metUv  ((j - 1) * numberPhysInMet + 1) = tmpUv(i)
@@ -182,6 +226,7 @@ contains
 
     deallocate(tmpFss,tmpFdl,tmpPre,tmpTa,tmpQa,tmpUv,tmpPres,tmpTime)
     if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
+    if (allocated(tmpFracSnow)) deallocate(tmpFracSnow)
 
   end subroutine makebig
   !! @}
@@ -653,7 +698,7 @@ contains
     integer, intent(in)             :: vcount
     integer, intent(in)             :: vcountPlus
     real, allocatable, dimension(:) :: tmpFss, tmpFdl, tmpPre, tmpTa, &
-                                       tmpQa, tmpUv, tmpPres, tmpfracFsf
+                                       tmpQa, tmpUv, tmpPres, tmpfracFsf, tmpFracSnow
 
     associate(allLocalTime => c_switch%allLocalTime)   !< Switch that determines if the timezone is shifted for the met data. Set in job options file.
 
@@ -667,6 +712,7 @@ contains
       metUv = cshift(metUv,int(timeZoneOffset))
       metPres = cshift(metPres,int(timeZoneOffset))
       if (allocated(metfracFsf)) metfracFsf = cshift(metfracFsf,int(timeZoneOffset))
+      if (allocated(metFracSnow)) metFracSnow = cshift(metFracSnow,int(timeZoneOffset))
     end if 
 
     !> Transfer the present contents of the met*** arrays to temp ones.
@@ -686,6 +732,11 @@ contains
       call move_alloc(metfracFsf,tmpfracFsf)
       allocate(metfracFsf(vcount))
     end if
+    ! Do this now for metfracSnow:
+    if (allocated(metFracSnow)) then 
+      call move_alloc(metFracSnow,tmpFracSnow)
+      allocate(metFracSnow(vcount))
+    end if
     metFss = tmpFss(shortSteps:vcountPlus - shortSteps)
     metFdl = tmpFdl(shortSteps:vcountPlus - shortSteps)
     metPre = tmpPre(shortSteps:vcountPlus - shortSteps)
@@ -694,10 +745,12 @@ contains
     metUv = tmpUv(shortSteps:vcountPlus - shortSteps)
     metPres = tmpPres(shortSteps:vcountPlus - shortSteps)
     if (allocated(metfracFsf)) metfracFsf = tmpfracFsf(shortSteps:vcountPlus - shortSteps)
+    if (allocated(metFracSnow)) metFracSnow = tmpFracSnow(shortSteps:vcountPlus - shortSteps)
 
     deallocate(tmpFss,tmpFdl,tmpPre,tmpTa,tmpQa,tmpUv,tmpPres)
-
+    
     if (allocated(tmpfracFsf)) deallocate(tmpfracFsf)
+    if (allocated(tmpFracSnow)) deallocate(tmpFracSnow)
 
     end associate
   end subroutine timeShift

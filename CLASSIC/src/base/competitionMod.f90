@@ -145,6 +145,8 @@ contains
         tcurm(i) = 0.0      !< temperature of current month
         srplscur(i) = 0.0   !< current month's water surplus
         defctcur(i) = 0.0   !< current month's water deficit
+        wet_dry_mon_index(i,:) = 0.
+        wet_dry_mon_index2(i,:) = 0.
         dry_season_length_curyr(i) = 0.   !< current year's maximum dry month length
 
         do month = 1,12
@@ -351,8 +353,8 @@ contains
     !                     pfts will decide if they are present in a grid cell or
     !                     not.
 
-    use classicParams,      only : zero, kk, icc, ican, tcoldmin, tcoldmax, twarmmax, &
-                                   gdd5lmt, aridlmt, dryseasonlmt, ctempfts, nol2pfts
+    use classicParams,      only : zero, kk, icc, ican, tcoldmin, tcoldmax, twarmmax, twarmmin, &
+                                   gdd5lmt, aridmin, aridmax, dryseasonmin, dryseasonmax, annsrplsmin, ctempfts, nol2pfts
 
     implicit none
 
@@ -397,26 +399,40 @@ contains
         select case (ctempfts(j))
         case ('NdlEvgTr') !> needleleaf evergreen
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
-              gdd5(i) >= gdd5lmt(sort(j)) ) pftexist(i,j) = .true.
+              twarmm(i) <= twarmmax(sort(j)) .and. &
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('NdlDcdTr') !> needleleaf deciduous
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
               twarmm(i) <= twarmmax(sort(j)) .and. &
-              gdd5(i) >= gdd5lmt(sort(j))) pftexist(i,j) = .true.
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('BdlEvgTr') !> broadleaf evergreen
           if (tcoldm(i) >= tcoldmin(sort(j)) .and. &
-              gdd5(i) >= gdd5lmt(sort(j))) pftexist(i,j) = .true.
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
+              dry_season_length(i) <= dryseasonmax(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('BdlDCoTr') !> broadleaf deciduous cold  (see note below 'BdlDDrTr' too)
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
+              twarmm(i) <= twarmmax(sort(j)) .and. &
               gdd5(i) >= gdd5lmt(sort(j)) .and. &
-              tcoldm(i) >= tcoldmin (sort(j))) pftexist(i,j) = .true.
+              tcoldm(i) >= tcoldmin (sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('BdlDDrTr') !> broadleaf deciduous dry
           if (tcoldm(i) >= tcoldmin(sort(j)) .and. &
-              aridity(i) >= aridlmt(sort(j)) .and. &
-              dry_season_length(i) >= dryseasonlmt(sort(j))) pftexist(i,j) = .true.
+              gdd5(i) >= gdd5lmt(sort(j)) .and. &
+              aridity(i) >= aridmin(sort(j)) .and. &
+              dry_season_length(i) >= dryseasonmin(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j)) .and. &
+              annsrpls(i) >= annsrplsmin(sort(j))) pftexist(i,j) = .true.
 
         case ('CropC3  ')
           pftexist(i,j) = .true.
@@ -426,11 +442,15 @@ contains
 
         case ('GrassC3 ')
           !> if (tcoldm(i)<=tcoldmax(sort(j))) then
-          pftexist(i,j) = .true.
+          if ( aridity(i) <= aridmax(sort(j) )) then
+            pftexist(i,j) = .true.
+          end if
 
         case ('GrassC4 ')
-          !> if (tcoldm(i)>=tcoldmin(sort(j))) then
-          pftexist(i,j) = .true.
+          if ( twarmm(i) >= twarmmin(sort(j)) .and. &
+              aridity(i) <= aridmax(sort(j))) then
+            pftexist(i,j) = .true.
+          end if
 
         case ('BdlDCoSh')
           if (tcoldm(i) <= tcoldmax(sort(j)) .and. &
@@ -457,8 +477,10 @@ contains
   !! @author V. Arora, J. Melton, Y. Peng
   subroutine competition (iday, il1, il2, nilg, nppveg, dofire, leapnow, useTracer, &! In
                           pftexist, geremort, intrmort, pgleafmass, rmatctem, &! In
-                          grclarea, lambda, burnvegf, sort, pstemmass, &! In
-                          gleafmas, bleafmas, stemmass, rootmass, &! In/Out
+                          grclarea, ailcg, lfstatus, burnvegf, sort, pstemmass, &! In
+                          gleafmas, gleafmas_ns, gleafmas_s, bleafmas, & ! In/Out
+                          stemmass, stemmass_ns, stemmass_s, & ! In/Out
+                          rootmass, rootmass_ns, rootmass_s, & ! In/Out
                           litrmass, soilcmas, fcancmx, fcanmx, & ! In/Out
                           tracerGLeafMass, tracerBLeafMass, tracerStemMass, tracerRootMass, & ! In/Out
                           tracerLitrMass, tracerSoilCMass, & ! In/Out
@@ -511,7 +533,8 @@ contains
     use classicParams,       only : zero, kk, numcrops, numgrass, numtreepfts, &
                                     icc, ican, deltat, iccp1, seed, bio2sap, bioclimrt, &
                                     tolrance, crop, grass, numgrass, iccp2, ignd, icp1, &
-                                    nol2pfts, reindexPFTs, c_switch
+                                    nol2pfts, reindexPFTs, minbare, c_switch
+
     use disturbance_scheme,  only : burntobare
 
     implicit none
@@ -536,7 +559,8 @@ contains
     !! useTracer = 3 means the tracer is 13C and will then call a 13C fractionation scheme.
     real, dimension(nilg,icc), intent(in) :: geremort       !< growth related mortality (1/day)
     real, dimension(nilg,icc), intent(in) :: intrmort       !< intrinsic (age related) mortality (1/day)
-    real, dimension(nilg,icc), intent(in) :: lambda         !< fraction of npp that is used for spatial expansion
+    real, dimension(nilg,icc), intent(in) :: ailcg        !< Green LAI for ctem's pfts \f$(m^2 leaf/m^2 ground)\f$
+    integer, dimension(nilg,icc), intent(in) :: lfstatus  !< leaf phenology status
     real, dimension(nilg,icc), intent(in) :: burnvegf       !< fractional areas burned, for 9 ctem pfts
     real, dimension(nilg,icc), intent(in) :: pstemmass      !< stem mass from previous timestep, is value before fire. used by burntobare subroutine
     real, dimension(nilg,icc), intent(in) :: pgleafmass     !< root mass from previous timestep, is value before fire. used by burntobare subroutine
@@ -544,9 +568,15 @@ contains
     real, dimension(nilg,icc), intent(inout) :: nppveg      !< npp for each pft type /m2 of vegetated area u-mol co2-c/m2.sec
     real, dimension(nilg,icc), intent(inout) :: bmasveg     !< total (gleaf + stem + root) biomass for each ctem pft, kg c/m2
     real, dimension(nilg,icc), intent(inout) :: gleafmas    !< green leaf mass for each of the 9 ctem pfts, kg c/m2
+    real, dimension(nilg,icc), intent(inout) :: gleafmas_ns !< green leaf mass for each of the 9 ctem pfts, kg c/m2
+    real, dimension(nilg,icc), intent(inout) :: gleafmas_s  !< green leaf mass for each of the 9 ctem pfts, kg c/m2
     real, dimension(nilg,icc), intent(inout) :: bleafmas    !< brown leaf mass for each of the 9 ctem pfts, kg c/m2
     real, dimension(nilg,icc), intent(inout) :: stemmass    !< stem mass for each of the 9 ctem pfts, kg c/m2
+    real, dimension(nilg,icc), intent(inout) :: stemmass_ns !< stem mass for each of the 9 ctem pfts, kg c/m2
+    real, dimension(nilg,icc), intent(inout) :: stemmass_s  !< stem mass for each of the 9 ctem pfts, kg c/m2
     real, dimension(nilg,icc), intent(inout) :: rootmass    !< root mass for each of the 9 ctem pfts, kg c/m2
+    real, dimension(nilg,icc), intent(inout) :: rootmass_ns !< root mass for each of the 9 ctem pfts, kg c/m2
+    real, dimension(nilg,icc), intent(inout) :: rootmass_s  !< root mass for each of the 9 ctem pfts, kg c/m2
     real, dimension(nilg,iccp2,ignd), intent(inout) :: litrmass  !< litter mass for each of the 9 ctem pfts + bare, kg c/m2 
     real, dimension(nilg,iccp2,ignd), intent(inout) :: soilcmas  !< soil carbon mass for each of the 9 ctem pfts + bare, kg c/m2 
     real, intent(inout) :: tracerGLeafMass(:,:)      !< Tracer mass in the green leaf pool for each of the CTEM pfts, \f$tracer C units/m^2\f$
@@ -597,6 +627,7 @@ contains
     integer, dimension(nilg,icc - numcrops) :: useexist
     integer, dimension(nilg,icc) :: fraciord
     integer, dimension(nilg) :: bareiord
+    real, dimension(nilg,icc) :: lambda         !< fraction of npp that is used for spatial expansion
 
     real :: befrmass, aftrmass
     real :: nbefrmass, naftrmass
@@ -611,7 +642,7 @@ contains
     real, dimension(nilg,icc - numcrops) :: m1
     real, dimension(nilg,icc - numcrops) :: term2, term3, term4, colterm, deathterm
     real, dimension(nilg,icc - numcrops) :: delfrac
-    real, dimension(nilg) :: cropfrac, vegfrac
+    real, dimension(nilg) :: cropfrac, vegfrac, cropfrac2, vegfrac2, vegfrac3
     real, dimension(nilg,icc) :: chngfrac
     real, dimension(nilg,icc) :: expnterm, mortterm
     real, dimension(nilg,icc) :: pglfmass
@@ -622,12 +653,8 @@ contains
     real, dimension(nilg,icc) :: pnblfmass
     real, dimension(nilg,icc) :: pnrotmass
     real, dimension(nilg,icc) :: pnstmmass
-    real, dimension(nilg,icc) :: gleafmas_ns !< non-structural green leaf mass for each of the 9 ctem pfts, kg c/m2
-    real, dimension(nilg,icc) :: gleafmas_s  !< structural green leaf mass for each of the 9 ctem pfts, kg c/m2
-    real, dimension(nilg,icc) :: stemmass_ns !< non-structural stem mass for each of the 9 ctem pfts, kg c/m2
-    real, dimension(nilg,icc) :: stemmass_s  !< structural stem mass for each of the 9 ctem pfts, kg c/m2
-    real, dimension(nilg,icc) :: rootmass_ns !< non-structural root mass for each of the 9 ctem pfts, kg c/m2
-    real, dimension(nilg,icc) :: rootmass_s  !< structural root mass for each of the 9 ctem pfts, kg c/m2
+    real, dimension(nilg,iccp1) :: pnh4_mass
+    real, dimension(nilg,iccp1) :: pno3_mass
     real, dimension(nilg,icc) :: pfcancmx
     real, dimension(nilg) :: mincfrac
     real, dimension(nilg,icc) :: pbiomasvg, biomasvg
@@ -651,11 +678,11 @@ contains
     real, dimension(nilg) :: barefrac
     real, dimension(nilg,icc) :: usebmsvg
     real, dimension(nilg,iccp1) :: ownsolc, ownlitr
-    real, dimension(nilg,iccp1) :: ownsoln, ownnlitr
+    real, dimension(nilg,iccp1) :: ownsoln, ownnlitr, ownnh4, ownno3
     real, dimension(nilg,icc) :: baresolc
     real, dimension(nilg,icc) :: baresoln
     real, dimension(nilg,icc) :: barelitr, baresoilc
-    real, dimension(nilg,icc) :: barenlitr, baresoiln
+    real, dimension(nilg,icc) :: barenlitr, baresoiln, barenh4, bareno3
     real, dimension(nilg) :: pvgbioms
     real, dimension(nilg) :: pgavltms
     real, dimension(nilg) :: pgavscms
@@ -708,7 +735,7 @@ contains
     if (dofire) then
 
       call burntobare(il1, il2, nilg, sort, vgbiomas, nvgbiomas, gavgltms, gavgnltms, & ! In
-                      gavgscms, gavgsnms, & ! In
+                      gavgscms, gavgsnms, gavgnh4ms, gavgno3ms, & ! In
                       burnvegf, pstemmass, pgleafmass, useTracer, & ! In
                       fcancmx, stemmass, stemmass_ns, stemmass_s, rootmass, & ! In/Out
                       rootmass_ns, rootmass_s, gleafmas, gleafmas_ns, gleafmas_s, & ! In/Out
@@ -716,7 +743,7 @@ contains
                       litrmass, soilcmas, nppveg, tracerLitrMass, tracerSoilCMass, & ! In/Out
                       nstemmass, nstemmass_ns, nstemmass_s, nrootmass, nrootmass_ns, & ! In/Out
                       nrootmass_s, ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
-                      nlitrmass, soilnmas, & ! In/Out
+                      nlitrmass, soilnmas, nh4_mass, no3_mass, & ! In/Out
                       tracerGLeafMass, tracerBLeafMass, tracerStemMass, tracerRootMass) ! In/Out
 
       !> Since the biomass pools could have changed, update bmasveg.
@@ -750,8 +777,8 @@ contains
            pnstmmass(i,j) = nstemmass(i,j)
            pnltrmass(i,j) = nlitrmass(i,j)
            psonmass(i,j)  = soilnmas(i,j)
-           nh4_mass(i,j)  = nh4_mass(i,j)
-           no3_mass(i,j)  = no3_mass(i,j)
+           pnh4_mass(i,j)  = nh4_mass(i,j)
+           pno3_mass(i,j)  = no3_mass(i,j)
         end if !for Ncycle_on
 
         colrate(i,j) = 0.0         ! colonization rate
@@ -775,6 +802,8 @@ contains
         baresolc(i,j) = 0.0    ! and same for soil c
         baresoln(i,j) = 0.0
         barenlitr(i,j) = 0.0
+        barenh4(i,j) = 0.0
+        bareno3(i,j) = 0.0
         fraciord(i,j) = 0
         incrlitr(i,j,:)=0.0
         incrsolc(i,j,:)=0.0
@@ -786,8 +815,11 @@ contains
         incrno3(i,j) = 0.0
         ownlitr(i,j) = 0.0
         ownnlitr(i,j) = 0.0
+        ownnh4(i,j) = 0.0
+        ownno3(i,j) = 0.0
         ownsolc(i,j) = 0.0
         ownsoln(i,j) = 0.0
+        lambda(i,j) = 0.0
       end do ! loop 160
 
       do j = 1,icc - numcrops ! loop 170
@@ -809,7 +841,10 @@ contains
       end do ! loop 170
 
       cropfrac(i) = 0.0
+      cropfrac2(i) = 0.0
       vegfrac(i) = 0.0
+      vegfrac2(i) = 0.0
+      vegfrac3(i) = 0.0
       temp(i) = 0.0
       t1(i) = 0
       mincfrac(i) = 0.0
@@ -827,8 +862,12 @@ contains
       nvgbiomas(i) = 0.0
       gavgnltms(i) = 0.0
       gavgsnms(i) = 0.0
+      gavgnh4ms(i) = 0.0
+      gavgno3ms(i) = 0.0
       pnltrmass(i,iccp1) = nlitrmass(i,iccp1)
       psonmass(i,iccp1) = soilnmas(i,iccp1)
+      pnh4_mass(i,iccp1)  = nh4_mass(i,iccp1)
+      pno3_mass(i,iccp1)  = no3_mass(i,iccp1)
       grsumnlit(i) = 0.0
       grsumson(i) = 0.0
       grsumnh4(i) = 0.0
@@ -862,6 +901,8 @@ contains
       ownsolc(i,iccp1) = 0.0
       ownnlitr(i,iccp1) = 0.0
       ownsoln(i,iccp1) = 0.0
+      ownnh4(i,iccp1) = 0.0
+      ownno3(i,iccp1) = 0.0
     end do ! loop 150
 
     !> initial rank/superiority order for simulating competition. since crops
@@ -875,17 +916,20 @@ contains
       end do ! loop 180
     end do
 
+    lambda = expansion(il1,il2,nilg,sort,ailcg,lfstatus,pftexist)
+
     !> Estimate colonization and mortality rate for each PFT, except for
     !! crops whose fractional coverage is prescribed.
     do j = 1,icc ! loop 200
       if (.not. crop(j)) then  ! do not run for crops
         do i = il1,il2 ! loop 210
 
-          !> Colonization rate (1/day). the factor (deltat/963.62) converts
-          !! NPP from u-mol co2-c/m2.sec -> kg c/m2.day
+          !> Colonization rate (1/day). 
+          !! nppveg is converted from umol CO2/m2/s to kg C/m2/s in convertUnitsCTEM (at the end of each day). 
+          !! Convert units to kg C/m2/day:
           usebmsvg(i,j) = min(5.0,max(0.25,bmasveg(i,j)))
 
-          colrate(i,j) = lambda(i,j) * max(0.0,nppveg(i,j)) * (deltat / 963.62) &
+          colrate(i,j) = lambda(i,j) * max(0.0,nppveg(i,j)) * 86400 &
                          * colmult * (1.0 / (bio2sap(sort(j)) * usebmsvg(i,j)))
 
           !> Mortality rate is the sum of growth related mortality, intrinsic mortality,
@@ -1010,17 +1054,29 @@ contains
       end do ! loop 360
     end do ! loop 350
 
+    do j = 1,icc ! loop 600
+      do i = il1,il2 ! loop 601
+        barefrac(i) = barefrac(i) - fcancmx(i,j)
+        pbarefra(i) = pbarefra(i) - pfcancmx(i,j)
+      end do ! loop 601
+    end do ! loop 600
+
     do n = 1,icc - numcrops   ! loop 400 - n now goes from 1 to icc-numcrops
       do i = il1,il2 ! loop 410
 
-        colterm(i,n) = usec(i,n) * (usefrac(i,n) ** a) ! colonization term
+        sum1 = 0.0
+        do j = n + 1,icc - numcrops,1
+          sum1 = sum1 + usec(i,n) * usefrac(i,j)
+        end do
+        sum1 = sum1 + usec(i,n) * barefrac(i)
+        colterm(i,n) = sum1 !usec(i,n) * (usefrac(i,n) ** a) ! colonization term
 
-        sum1 = cropfrac(i) + seed ! loop 420 -  minbare
-        do k = 1,n - 1,1
-          sum1 = sum1 + usefrac(i,k)
-        end do ! loop 420
+        ! sum1 = cropfrac(i)
+        ! do k = 1,n - 1,1
+        !   sum1 = sum1 + usefrac(i,k)
+        ! end do ! loop 420
 
-        term2(i,n) = usec(i,n) * (usefrac(i,n) ** a) * (sum1 + (usefrac(i,n) ** b)) ! self & expansion thinning
+        !term2(i,n) = usec(i,n) * (usefrac(i,n) ** a) * (sum1 + (usefrac(i,n) ** b)) ! self & expansion thinning
         term3(i,n) = usem(i,n) * usefrac(i,n) ! mortality term
 
         sum2 = 0.0
@@ -1037,7 +1093,8 @@ contains
                  / ((1. - sum4) ** g))
         end do ! loop 430
         term4(i,n) = sum2  ! invasion
-        deathterm(i,n) = term2(i,n) + term3(i,n) + term4(i,n)
+        deathterm(i,n) = term3(i,n) + term4(i,n) !term2(i,n)
+
         delfrac(i,n) = colterm(i,n) - deathterm(i,n) ! delta fraction
 
       end do ! loop 410
@@ -1057,27 +1114,22 @@ contains
 
     !> With the minimum seeding fraction prescription, especially for
     !! Lotka Volterra eqns the total veg fraction may exceed 1. to
-    !! prevent this we need to adjust fractional coverage of all non-crop
-    !! pfts that do not have the minimum fraction.
+    !! prevent this we need to adjust fractional coverage of all non-crop pfts.
 
     do i = il1,il2 ! loop 530
       vegfrac(i) = cropfrac(i)   ! total vegetation fraction
-      mincfrac(i) = cropfrac(i)  ! sum of mininum prescribed & crop fractions
     end do ! loop 530
 
     do n = 1,icc - numcrops ! loop 540
       do i = il1,il2 ! loop 541
         vegfrac(i) = vegfrac(i) + usefrac(i,n)
-        if (abs(usefrac(i,n) - seed) <= zero) then
-          mincfrac(i) = mincfrac(i) + usefrac(i,n)
-        end if
       end do ! loop 541
     end do ! loop 540
 
     do n = 1,icc - numcrops ! loop 550
       do i = il1,il2 ! loop 551
-        if (vegfrac(i) > 1.0 .and. abs(usefrac(i,n) - seed) > zero) then
-          term = (1. - mincfrac(i)) / (vegfrac(i) - mincfrac(i))
+        if (vegfrac(i) > 1.0) then
+          term = (1.-cropfrac(i)-minbare)/(vegfrac(i)-cropfrac(i))
           usefrac(i,n) = usefrac(i,n) * term
         end if
       end do ! loop 551
@@ -1121,10 +1173,12 @@ contains
     ! ---> from here on we get back to our usual icc pfts <----
 
     ! get bare fraction
+    do i = il1,il2
+      barefrac(i) = 1.0
+    end do
     do j = 1,icc ! loop 600
       do i = il1,il2 ! loop 601
         barefrac(i) = barefrac(i) - fcancmx(i,j)
-        pbarefra(i) = pbarefra(i) - pfcancmx(i,j)
       end do ! loop 601
     end do ! loop 600
 
@@ -1178,10 +1232,16 @@ contains
             ! Reduce biomass density by spreading over larger fraction
             term = pfcancmx(i,j) / fcancmx(i,j)
 
-            gleafmas(i,j) = gleafmas(i,j) * term
+            gleafmas_ns(i,j) = gleafmas_ns(i,j) * term
+            gleafmas_s(i,j)  = gleafmas_s(i,j)  * term
+            gleafmas(i,j) = gleafmas_ns(i,j) + gleafmas_s(i,j)
             bleafmas(i,j) = bleafmas(i,j) * term
-            stemmass(i,j) = stemmass(i,j) * term
-            rootmass(i,j) = rootmass(i,j) * term
+            stemmass_ns(i,j) = stemmass_ns(i,j) * term
+            stemmass_s(i,j)  = stemmass_s(i,j)  * term
+            stemmass(i,j) = stemmass_ns(i,j) + stemmass_s(i,j)
+            rootmass_ns(i,j) = rootmass_ns(i,j) * term
+            rootmass_s(i,j)  = rootmass_s(i,j)  * term
+            rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
             if (useTracer > 0) then ! Now same operation for tracer
               tracerGLeafMass(i,j) = tracerGLeafMass(i,j) * term
               tracerBLeafMass(i,j) = tracerBLeafMass(i,j) * term
@@ -1190,25 +1250,23 @@ contains
             end if
 
             if (Ncycle_on) then
-               ngleafmas(i,j) = ngleafmas(i,j) * term
-               nbleafmas(i,j) = nbleafmas(i,j) * term
-               nstemmass(i,j) = nstemmass(i,j) * term
-               nrootmass(i,j) = nrootmass(i,j) * term
-               nlitrmass(i,j) = nlitrmass(i,j) * term
-               soilnmas(i,j) = soilnmas(i,j) * term
-               nh4_mass(i,j) = nh4_mass(i,j) * term
-               no3_mass(i,j) = no3_mass(i,j) * term
+              ngleafmas_ns(i,j) = ngleafmas_ns(i,j) * term
+              ngleafmas_s(i,j)  = ngleafmas_s(i,j)  * term
+              ngleafmas(i,j)    = ngleafmas_ns(i,j) + ngleafmas_s(i,j)
+              nbleafmas(i,j)    = nbleafmas(i,j)    * term
+              nstemmass_ns(i,j) = nstemmass_ns(i,j) * term
+              nstemmass_s(i,j)  = nstemmass_s(i,j)  * term
+              nstemmass(i,j)    = nstemmass_ns(i,j) + nstemmass_s(i,j)
+              nrootmass_ns(i,j) = nrootmass_ns(i,j) * term
+              nrootmass_s(i,j)  = nrootmass_s(i,j)  * term
+              nrootmass(i,j)    = nrootmass_ns(i,j) + nrootmass_s(i,j)
+              nlitrmass(i,j) = nlitrmass(i,j) * term
+              soilnmas(i,j) = soilnmas(i,j) * term
+              nh4_mass(i,j) = nh4_mass(i,j) * term
+              no3_mass(i,j) = no3_mass(i,j) * term
             end if !for Ncycle_on
             ! incrlitr(i,j) = 0.
             ! grsumlit(i) = grsumlit(i) + incrlitr(i,j)
-            if (Ncycle_on) then
-               incrnlitr(i,j) = 0.
-               grsumnlit(i) = grsumnlit(i) + incrnlitr(i,j)
-               incrnh4(i,j) = 0.
-               grsumnh4(i) = grsumnh4(i) + incrnh4(i,j)
-               incrno3(i,j) = 0.
-               grsumno3(i) = grsumno3(i) + incrno3(i,j)
-            end if !for Ncycle_on
             do k = 1,ignd
                litrmass(i,j,k) = litrmass(i,j,k) * term
                soilcmas(i,j,k) = soilcmas(i,j,k) * term
@@ -1424,11 +1482,44 @@ contains
               tracerSoilCMass(i,iccp1,k) = tracerSoilCMass(i,iccp1,k) * term
             end if
           end do
-          fcancmx(i,j) = 0.0 ! FLAG could this cause problems since it is 0 and not seed? JM May 27
+          fcancmx(i,j) = seed
 
         end if
       end do ! loop 691
     end do ! loop 690
+
+    !> With the minimum seeding fraction prescription, especially for
+    !! Lotka Volterra eqns the total veg fraction may exceed 1. to
+    !! prevent this we need to adjust fractional coverage of all non-crop pfts.
+    do j = 1,icc
+      do i = il1,il2
+        vegfrac2(i) = vegfrac2(i) + fcancmx(i,j)
+      end do
+      if (crop(j)) then
+        cropfrac2(i) = cropfrac2(i) + fcancmx(i,j)
+      end if
+    end do
+    do j = 1,icc
+      do i = il1,il2
+        if (vegfrac2(i) > 1.0) then
+          term = (1.-cropfrac2(i)-minbare)/(vegfrac2(i)-cropfrac2(i))
+          fcancmx(i,j) = fcancmx(i,j) * term
+        end if
+      end do
+    end do
+    !> Check again that total veg frac doesn't exceed 1.
+    do j = 1,icc
+      do i = il1,il2
+        vegfrac3(i) = vegfrac3(i) + fcancmx(i,j)
+      end do
+    end do
+    do i = il1,il2 ! loop 580
+      if (vegfrac3(i) > 1.0 + 1.e-5) then
+        write(6, * )'vegetation fraction in cell ',i,' greater than'
+        write(6, * )'1.0 and equal to ',vegfrac3(i)
+        call errorHandler('competition', - 6)
+      end if
+    end do ! loop 580
 
     !> Spread litter and soil c over all pfts and the barefrac
     do j = 1,icc ! loop 700
@@ -1448,16 +1539,28 @@ contains
           end if
         else
           gleafmas(i,j) = 0.0
+          gleafmas_ns(i,j) = 0.0
+          gleafmas_s(i,j) = 0.0
           bleafmas(i,j) = 0.0
           stemmass(i,j) = 0.0
+          stemmass_ns(i,j) = 0.0
+          stemmass_s(i,j) = 0.0
           rootmass(i,j) = 0.0  ! FLAG, should I set rmatctem to zero here too? JM Feb 2016.
+          rootmass_ns(i,j) = 0.0
+          rootmass_s(i,j) = 0.0
           litrmass(i,j,:)=0.0
           soilcmas(i,j,:)=0.0
           if (Ncycle_on) then
             ngleafmas(i,j) = 0.0
+            ngleafmas_ns(i,j) = 0.0
+            ngleafmas_s(i,j) = 0.0
             nbleafmas(i,j) = 0.0
             nstemmass(i,j) = 0.0
+            nstemmass_ns(i,j) = 0.0
+            nstemmass_s(i,j) = 0.0
             nrootmass(i,j) = 0.0
+            nrootmass_ns(i,j) = 0.0
+            nrootmass_s(i,j) = 0.0
             nlitrmass(i,j) = 0.0
             soilnmas(i,j) = 0.0
             nh4_mass(i,j) = 0.0
@@ -1596,9 +1699,13 @@ contains
           if (Ncycle_on) then
             barenlitr(i,j) = grsumnlit(i) * fcancmx(i,j)
             ownnlitr(i,j) = incrnlitr(i,j)
-             baresoln(i,j) = baresoln(i,j) + grsumson(i) * fcancmx(i,j)
-             ownsoln(i,j) = ownsoln(i,j) + incrsoln(i,j)
-             add2ndead(i,j) = add2ndead(i,j) + barenlitr(i,j) + baresoln(i,j)
+            baresoln(i,j) = grsumson(i) * fcancmx(i,j)
+            ownsoln(i,j) = incrsoln(i,j)
+            barenh4(i,j) = grsumnh4(i) * fcancmx(i,j)
+            ownnh4(i,j) = incrnh4(i,j)
+            bareno3(i,j) = grsumno3(i) * fcancmx(i,j)
+            ownno3(i,j) = incrno3(i,j)
+            add2ndead(i,j) = add2ndead(i,j) + barenlitr(i,j) + baresoln(i,j) + barenh4(i,j) + bareno3(i,j)
           end if ! Ncycle_on
           ! Not in use. JM Jun 2014.
           ! npp we had in first place to expand
@@ -1613,8 +1720,8 @@ contains
             pdeadmas(i,j) = pdeadmas(i,j) + pfcancmx(i,j) * (pltrmass(i,j,k) + psocmass(i,j,k))
           end do
           if (Ncycle_on) then
-             deadnmass(i,j) = deadnmass(i,j) + fcancmx(i,j) * (nlitrmass(i,j) + soilnmas(i,j))
-             pdeadnmas(i,j) = pdeadnmas(i,j) + pfcancmx(i,j) * (pnltrmass(i,j) + psonmass(i,j))
+             deadnmass(i,j) = deadnmass(i,j) + fcancmx(i,j) * (nlitrmass(i,j) + soilnmas(i,j) + nh4_mass(i,j) + no3_mass(i,j))
+             pdeadnmas(i,j) = pdeadnmas(i,j) + pfcancmx(i,j) * (pnltrmass(i,j) + psonmass(i,j) + pnh4_mass(i,j) + pno3_mass(i,j))
           end if ! Ncycle_on
 
           !! total mass before competition
@@ -1628,7 +1735,8 @@ contains
                      - baresolc(i,j) + ownlitr(i,j) + ownsolc(i,j)
           if (Ncycle_on) then
              naftrmass = nbiomasvg(i,j) + deadnmass(i,j) - barenlitr(i,j) &
-                         - baresoln(i,j) + ownnlitr(i,j) + ownsoln(i,j)
+                         - baresoln(i,j) - barenh4(i,j) - bareno3(i,j) &
+                         + ownnlitr(i,j) + ownsoln(i,j) + ownnh4(i,j) + ownno3(i,j)
           end if ! Ncycle_on
 
           if (abs(befrmass - aftrmass) > tolrance) then
@@ -1716,13 +1824,15 @@ contains
       aftrmass = deadmass(i,j) + ownlitr(i,j) + ownsolc(i,j)
 
       if (Ncycle_on) then
-        deadnmass(i,j) = deadnmass(i,j) + barefrac(i) * (nlitrmass(i,j) + soilnmas(i,j))
-        pdeadnmas(i,j) = pdeadnmas(i,j) + pbarefra(i) * (pnltrmass(i,j) + psonmass(i,j))
-        add2ndead(i,j) = add2ndead(i,j) + (grsumnlit(i) + grsumson(i)) * barefrac(i)
+        deadnmass(i,j) = deadnmass(i,j) + barefrac(i) * (nlitrmass(i,j) + soilnmas(i,j) + nh4_mass(i,j) + no3_mass(i,j))
+        pdeadnmas(i,j) = pdeadnmas(i,j) + pbarefra(i) * (pnltrmass(i,j) + psonmass(i,j) + pnh4_mass(i,j) + pno3_mass(i,j))
+        add2ndead(i,j) = add2ndead(i,j) + (grsumnlit(i) + grsumson(i) + grsumnh4(i) + grsumno3(i)) * barefrac(i)
         ownnlitr(i,j) = ownnlitr(i,j) + incrnlitr(i,j)
         ownsoln(i,j) = ownsoln(i,j) + incrsoln(i,j)
+        ownnh4(i,j) = ownnh4(i,j) + incrnh4(i,j)
+        ownno3(i,j) = ownno3(i,j) + incrno3(i,j)
         nbefrmass = pdeadnmas(i,j) + add2ndead(i,j)
-        naftrmass = deadnmass(i,j) + ownnlitr(i,j) + ownsoln(i,j)
+        naftrmass = deadnmass(i,j) + ownnlitr(i,j) + ownsoln(i,j) + ownnh4(i,j) + ownno3(i,j)
       end if !Ncycle_on
  
       if (abs(befrmass - aftrmass) > tolrance) then
@@ -1742,7 +1852,7 @@ contains
         call errorHandler('competition', - 10)
       end if
  
-      if (abs(befrmass - aftrmass) > tolrance .and. Ncycle_on) then
+      if (abs(nbefrmass - naftrmass) > tolrance .and. Ncycle_on) then
         write(6, * )'total N dead mass for grid cell =',i,'does not balance over bare'
         write(6, * )'pdeadnmas(',i,',',j,')=',pdeadnmas(i,j)
         write(6, * )'add2ndead(',i,') term=',add2ndead(i,j)
@@ -1776,7 +1886,7 @@ contains
   !! the colonization rate in competition).
   !! @author V. Arora, J. Melton
   !!
-  function expansion (il1, il2, ilg, sort, ailcg, lfstatus, nppveg, pftexist)
+  function expansion (il1, il2, ilg, sort, ailcg, lfstatus, pftexist)
 
     use classicParams,     only : icc, crop, laimin, laimax, lambdamax, &
                                   ctempfts
@@ -1790,7 +1900,6 @@ contains
     integer, intent(in) :: sort(:)          !< Maps the CTEM PFTs to the parameter arrays.
     real, intent(in) :: ailcg(:,:)          !< Green lai for ctem's pfts
     integer, intent(in) :: lfstatus(:,:)    !< leaf phenology status
-    real, intent(in) :: nppveg(:,:)         !< npp for individual pfts, u-mol co2/m2.sec
     logical, intent(in) :: pftexist(:,:)    !< logical array indicating pfts exist (t) or not (f)
 
     real :: expansion(ilg,icc)        !< Used to determine the colonization rate
@@ -1828,7 +1937,7 @@ contains
           expansion(i,j) = max(0.0,min(lambdamax,expansion(i,j)))
 
           !> If tree and leaves still coming out, or if npp is negative, then do not expand
-          if ((lfstatus(i,j) == 1) .or. nppveg(i,j) < 0.0 .or. .not.pftexist(i,j)) then
+          if ((lfstatus(i,j) == 1) .or. .not.pftexist(i,j)) then
             select case (ctempfts(J))
             case ('NdlEvgTr' , 'NdlDcdTr', 'BdlEvgTr','BdlDCoTr', 'BdlDDrTr')
               expansion(i,j) = 0.0
