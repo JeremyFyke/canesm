@@ -87,12 +87,12 @@ contains
   !!
   subroutine abandonCell (class_rot, errmsg)
 
-    use classStateVars, only : class_rotated
+    use classStateVars, only : class_rowtile
     use classicParams,  only : nlat, nmos, ignd, nbs, c_switch
 
     implicit none
 
-    type(class_rotated(nlat, nmos, ignd, nbs)), intent(in) :: class_rot
+    type(class_rowtile(nlat, nmos, ignd, nbs)), intent(in) :: class_rot
     character( * ),                   optional, intent(in) :: errmsg
 
     associate( &
@@ -164,13 +164,13 @@ contains
     
     implicit none
 
-    integer, intent(in) :: ig  !< number of ground layers
-    real, intent(in) :: thliq(:) !< Liquid water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
-    real, intent(in) :: thice(:) !< Frozen water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
-    real, intent(in) :: thpor(:)    !< Pore volume in soil layer \f$[m^3 m^{-3}] (\theta_p)\f$
-    real, intent(in) :: thlret(:)   !< Liquid water retention capacity for organic soil \f$[m^3 m^{-3}] (\theta_{ret})\f$
-    real, intent(in) :: delzw(:)    !< Permeable thickness of soil layer \f$[m] (\Delta z_w)\f$
-    real, intent(in) :: zbotw(:)    !< Depth to permeable bottom of soil layer \f$[m] (z_{b,w})\f$
+    integer, intent(in) :: ig     !< number of ground layers
+    real, intent(in) :: thliq(:)  !< Liquid water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
+    real, intent(in) :: thice(:)  !< Frozen water content of soil layers in bare areas \f$[m^3 m^{-3}]\f$
+    real, intent(in) :: thpor(:)  !< Pore volume in soil layer \f$[m^3 m^{-3}] (\theta_p)\f$
+    real, intent(in) :: thlret(:) !< Liquid water retention capacity for organic soil \f$[m^3 m^{-3}] (\theta_{ret})\f$
+    real, intent(in) :: delzw(:)  !< Permeable thickness of soil layer \f$[m] (\Delta z_w)\f$
+    real, intent(in) :: zbotw(:)  !< Depth to permeable bottom of soil layer \f$[m] (z_{b,w})\f$
     
     integer :: j,indexLastPermLayer
     
@@ -323,7 +323,7 @@ contains
   subroutine findCloudiness (nltest, imin, ihour, iday, lastDOY, class_rot)
 
     use classicParams,  only : nlat, nmos, ignd, nbs, pi
-    use classStateVars, only : class_rotated
+    use classStateVars, only : class_rowtile
 
     implicit none
 
@@ -332,7 +332,7 @@ contains
     integer, intent(in) :: ihour
     integer, intent(in) :: iday
     integer, intent(in) :: lastDOY
-    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     integer :: i
     real :: day
@@ -341,13 +341,13 @@ contains
     real :: cosz    !< Cosine of the zenith angle
 
     associate( &
-    RADJROW => class_rot%RADJROW,    & !< real, dimension(:) : Latitude of grid cell (positive north of equator) [rad] 
-    CSZROW => class_rot%CSZROW,      & !< real, dimension(:) : Cosine of solar zenith angle [ ] 
-    PREROW => class_rot%PREROW,      & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
-    XDIFFUS => class_rot%XDIFFUS,    & !< real, dimension(:,:) : Fraction of diffused radiation 
-    FCLOROW => class_rot%FCLOROW,    & !< real, dimension(:) : Fractional cloud cover [ ] 
-    FSSROW => class_rot%FSSROW,      & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
-    fracFSFROW => class_rot%fracFSFROW   & !< real, dimension(:) : Diffuse fraction of total shortwave radiation (if provided) \f$[ - ]\f$ 
+    RADJROW => class_rot%RADJROW,      & !< real, dimension(:) : Latitude of grid cell (positive north of equator) [rad] 
+    CSZROW => class_rot%CSZROW,        & !< real, dimension(:) : Cosine of solar zenith angle [ ] 
+    PREROW => class_rot%PREROW,        & !< real, dimension(:) : Surface precipitation rate \f$[kg m^{-2} s^{-1} ]\f$ 
+    XDIFFUS => class_rot%XDIFFUS,      & !< real, dimension(:,:) : Fraction of diffused radiation 
+    FCLOROW => class_rot%FCLOROW,      & !< real, dimension(:) : Fractional cloud cover [ ] 
+    FSSROW => class_rot%FSSROW,        & !< real, dimension(:) : Total shortwave radiation \f$[W m^{-2} ]\f$
+    fracFSFROW => class_rot%fracFSFROW & !< real, dimension(:) : Diffuse fraction of total shortwave radiation (if provided) \f$[ - ]\f$ 
     )
 
     day = real(iday) + (real(ihour) + real(imin)/60.)/24.
@@ -431,7 +431,7 @@ contains
   subroutine findPermafrostVars (nmtest, nltest, iday, class_rot, class_gat)
 
     use classicParams,  only : nlat, nmos, ilg, ignd, nbs, tfrez, eftime, efoldfact
-    use classStateVars, only : class_rotated, class_gather
+    use classStateVars, only : class_rowtile, class_gather
 
     implicit none
 
@@ -439,7 +439,7 @@ contains
     integer, intent(in) :: nltest
     integer, intent(in) :: iday
     type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
-    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     integer :: i, j, m
 
@@ -454,7 +454,7 @@ contains
     isndrot => class_rot%isndrot,                       & !< integer, dimension(:,:,:) : Sand content flag, used to delineate non-soils. 
     dlzwrot => class_rot%dlzwrot,                       & !< real, dimension(:,:,:) : Permeable thickness of soil layer [m] 
     delz    => class_gat%delz,                          & !< real, dimension(:) : Overall thickness of soil layer [m] 
-    thmrot => class_rot%thmrot,                         & !< real, dimension(:,:,:) : Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$ 
+    thmrot  => class_rot%thmrot,                        & !< real, dimension(:,:,:) : Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$ 
     dlatrow => class_rot%dlatrow                        & !< real, dimension(:) : Latitude (degrees) 
     )
     !---
@@ -563,7 +563,7 @@ contains
   subroutine checksumCalc (vrot, class_rot, lonIndex, latIndex)
 
     use ctemStateVars,  only : veg_rot
-    use classStateVars, only : class_rotated
+    use classStateVars, only : class_rowtile
     use classicParams,  only : c_switch, icc, nmos, nlat, ilg, ignd, icp1, nbs
 
     implicit none
@@ -572,7 +572,7 @@ contains
     integer, intent(in) :: lonIndex       !< Index of the longitude of this cell
     integer, intent(in) :: latIndex       !< Index of the latitude of this cell
     type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
-    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     ! local variables for this subroutine
     integer                             :: checksum, k !, PFTCover_size

@@ -398,8 +398,8 @@ module classStateVars
   end type class_gather
 
   ! ================================================================================
-  !> Physics variables in the 'rotated' (rot) structure
-  type class_rotated(nlat, nmos, ignd, nbs)
+  !> Physics variables in the 'row/tile' (rot) structure
+  type class_rowtile(nlat, nmos, ignd, nbs)
 
     integer, len :: nlat
     integer, len :: nmos
@@ -629,12 +629,12 @@ module classStateVars
     real, dimension(nlat,nmos) :: WTRGROT !<
     real, dimension(nlat,nmos) :: WTRSROT !<
     real, dimension(nlat,nmos) :: SFRHROT !<
-    real, dimension(nlat,nmos) :: wtableROT !< Depth of water table in soil [m]
-    real, dimension(nlat,nmos) :: FTABLE !< Depth to frozen water table (m)
-    real, dimension(nlat,nmos) :: ACTLYR !< Active layer depth (m)
-    real, dimension(nlat,nmos) :: maxAnnualActLyrROT  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
-    real, dimension(nlat,nmos) :: actLyrThisYrROT !< Annual active layer depth maximum starting from summer solstice for the present year (m)
-    real, dimension(nlat,nmos) :: groundHeatFluxROT !< Heat flux at soil surface \f$[W m^{-2} ]\f$
+    real, dimension(nlat,nmos) :: wtableROT          !< Depth of water table in soil [m]
+    real, dimension(nlat,nmos) :: FTABLE             !< Depth to frozen water table (m)
+    real, dimension(nlat,nmos) :: ACTLYR             !< Active layer depth (m)
+    real, dimension(nlat,nmos) :: maxAnnualActLyrROT !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
+    real, dimension(nlat,nmos) :: actLyrThisYrROT    !< Annual active layer depth maximum starting from summer solstice for the present year (m)
+    real, dimension(nlat,nmos) :: groundHeatFluxROT  !< Heat flux at soil surface \f$[W m^{-2} ]\f$
 
     ! There will be allocated the dimension: 'nlat,nmos,ignd'
     integer, dimension(nlat,nmos,ignd) :: ISNDROT !< Sand content flag, used to delineate non-soils.
@@ -669,8 +669,6 @@ module classStateVars
     real, dimension(nlat,nmos,ignd) :: TBARACC_M        !< Temperature of soil layers [K] (accumulated for means)
     real, dimension(nlat,nmos,ignd) :: THLQACC_M        !< Volumetric liquid water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
     real, dimension(nlat,nmos,ignd) :: THICACC_M        !< Volumetric frozen water content of soil layers \f$[kg m^{-2}]\f$ (accumulated for means)
-    !real, dimension(nlat,nmos,ignd) :: tbaraccrow_m     !< Temperature of soil layers [K] (accumulated for CTEM)
-
 
     ! These will be allocated the dimension: 'nlat,nmos,ican'
     real, dimension(nlat,nmos,ican) :: ACIDROT !<
@@ -727,14 +725,14 @@ module classStateVars
     real, dimension(nlat,nmos) :: ROFACC_M              !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(nlat,nmos) :: ZSNACC_M              !< Depth of snow pack \f$[ m ]\f$
     real, dimension(nlat,nmos) :: SNOACC_M              !< Mass of snow pack \f$[kg m^{-2} ]\f$
-    real, dimension(nlat,nmos) :: FSNOACC_M              !< Fractional cover of snow pack \f$[fraction]\f$
+    real, dimension(nlat,nmos) :: FSNOACC_M             !< Fractional cover of snow pack \f$[fraction]\f$
     real, dimension(nlat,nmos) :: BCSNACC_M             !< Black carbon mixing ratio \f$[kg m^{-3}]\f$ 
     real, dimension(nlat,nmos) :: OVRACC_M              !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
-    real, dimension(nlat,nmos) :: ROFSACC_M              !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, dimension(nlat,nmos) :: ROFBACC_M              !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
-    real, dimension(nlat,nmos) :: ROFCACC_M              !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
-    real, dimension(nlat,nmos) :: ROFNACC_M              !< Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$
-    real, dimension(nlat,nmos) :: wtableACC_M             !< Depth of water table in soil [m]
+    real, dimension(nlat,nmos) :: ROFSACC_M             !< Interflow from sides of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, dimension(nlat,nmos) :: ROFBACC_M             !< Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    real, dimension(nlat,nmos) :: ROFCACC_M             !< Liquid/frozen water runoff from vegetation \f$[kg m^{-2} s^{-1} ]\f$
+    real, dimension(nlat,nmos) :: ROFNACC_M             !< Liquid water runoff from snowpack \f$[kg m^{-2} s^{-1} ]\f$
+    real, dimension(nlat,nmos) :: wtableACC_M           !< Depth of water table in soil [m]
     real, dimension(nlat,nmos) :: ALVSACC_M             !< Diagnosed total visible albedo of land surface [ ]
     real, dimension(nlat,nmos) :: ALIRACC_M             !< Diagnosed total near-infrared albedo of land surface [ ]
     real, dimension(nlat,nmos) :: RHOSACC_M             !< Density of snow \f$[kg m^{-3} ]\f$
@@ -761,7 +759,7 @@ module classStateVars
     real, dimension(nlat,nmos) :: ZPNDACC_M             !< Depth of ponded water [m]
     real, dimension(nlat,nmos) :: ACTLYR_M              !< Active layer depth [m]
 
-  end type class_rotated
+  end type class_rowtile
 
   !=================================================================================
   !> CLASS's monthly and annual outputs
@@ -784,8 +782,8 @@ module classStateVars
     real, dimension(nlat) :: RCAN_MO      !< Intercepted liquid water stored on canopy \f$[kg m^{-2} ]\f$
     real, dimension(nlat) :: SCAN_MO      !< Intercepted frozen water stored on canopy \f$[kg m^{-2} ]\f$
     real, dimension(nlat) :: SNOACC_MO    !< Mass of snow pack \f$[kg m^{-2} ]\f$
-    real, dimension(nlat) :: FSNOACC_MO    !< Fractional cover snow pack \f$[fraction]\f$
-    real, dimension(nlat) :: BCSNACC_MO    !< Black carbon mixing ratio \f$[kg m^{-3}]\f$
+    real, dimension(nlat) :: FSNOACC_MO   !< Fractional cover snow pack \f$[fraction]\f$
+    real, dimension(nlat) :: BCSNACC_MO   !< Black carbon mixing ratio \f$[kg m^{-3}]\f$
     real, dimension(nlat) :: WSNOACC_MO   !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
     real, dimension(nlat) :: ZSNACC_MO    !< Depth of snow pack \f$[ m ]\f$
     real, dimension(nlat) :: OVRACC_MO    !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1}]\f$
@@ -802,13 +800,13 @@ module classStateVars
     real, dimension(nlat) :: ACTLYR_MAX_MO
     real, dimension(nlat) :: FTABLE_MIN_MO
     real, dimension(nlat) :: FTABLE_MAX_MO
-    real, dimension(nlat) :: MRSO_MO      !< Total Soil Moisture Content [kg $m^{-2}$]
-    real, dimension(nlat,ignd) :: MRSOL_MO     !< Total water content of soil layer [kg $m^{-2}$]
-    real, dimension(nlat) :: ALTOTACC_MO  !< Broadband albedo [ ]
-    real, dimension(nlat) :: ALSNOACC_MO  !< Snow albedo [ ]
-    real, dimension(nlat) :: GROUNDEVAP   !< evaporation and sublimation from the ground surface (formed from QFG and QFN), kg /m/mon
-    real, dimension(nlat) :: CANOPYEVAP   !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
-    real, dimension(nlat) :: EVSPSBL_MO   !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
+    real, dimension(nlat) :: MRSO_MO        !< Total Soil Moisture Content [kg $m^{-2}$]
+    real, dimension(nlat,ignd) :: MRSOL_MO  !< Total water content of soil layer [kg $m^{-2}$]
+    real, dimension(nlat) :: ALTOTACC_MO    !< Broadband albedo [ ]
+    real, dimension(nlat) :: ALSNOACC_MO    !< Snow albedo [ ]
+    real, dimension(nlat) :: GROUNDEVAP     !< evaporation and sublimation from the ground surface (formed from QFG and QFN), kg /m/mon
+    real, dimension(nlat) :: CANOPYEVAP     !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
+    real, dimension(nlat) :: EVSPSBL_MO     !< evaporation and sublimation from the canopy (formed from QFCL and QFCF), kg /m/mon
     real, dimension(nlat) :: TSURFACC_MO    !< Ground surface temperature [K]
     real, dimension(nlat) :: TCANACC_MO     !< Vegetation canopy temperature [K]
     integer, dimension(nlat) :: altotcntr_m !< Used to count the number of time steps with the sun above the horizon
@@ -838,7 +836,7 @@ module classStateVars
     real, dimension(nlat) :: FTABLE_YR
     real, dimension(nlat) :: FTABLE_MIN_YR
     real, dimension(nlat) :: FTABLE_MAX_YR
-    real, dimension(nlat) :: ALTOTACC_YR !< Broadband albedo
+    real, dimension(nlat) :: ALTOTACC_YR     !< Broadband albedo
     integer, dimension(nlat) :: altotcntr_yr !< Used to count the number of time steps with the sun above the horizon
 
     ! allocated with nlat,ignd:
@@ -972,7 +970,7 @@ contains
     integer, intent(in) :: nlat
     integer, intent(in) :: ignd
     integer, intent(in) :: nbs
-    class(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    class(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     class_rot%altotcntr_d = 0
 
@@ -1134,7 +1132,7 @@ contains
     integer, intent(in) :: nlat
     integer, intent(in) :: ignd
     integer, intent(in) :: nbs
-    class(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    class(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     integer :: i,m
 
@@ -1241,7 +1239,7 @@ contains
     implicit none
     
     type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
-    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
     type (class_moyr_output(nlat, ignd)),       intent(inout) :: class_out
 
     print *, 'begin class dump'

@@ -27,7 +27,7 @@ contains
     use ctemStateVars,      only : veg_rot, veg_gat, ctem_tile_level, tracersType, &
                                    initRowVarsBioGeoChem, resetMosaicAccum 
     use ctemOutputVars,     only : resetMonthEnd, resetYearEnd
-    use classStateVars,     only : class_gather, class_rotated, class_moyr_output, &
+    use classStateVars,     only : class_gather, class_rowtile, class_moyr_output, &
                                    initRowVarsPhysics, resetAccVars, resetClassMon, resetClassYr
     use classGatherScatter, only : classGatherPrep
     use prepareOutputs,     only : class_monthly_aw, ctem_annual_aw, ctem_monthly_aw, &
@@ -71,8 +71,8 @@ contains
 
   ! CLASSIC state variables
     type(class_gather(ilg, ignd, nbs))         :: class_gat
-    type(class_rotated(nlat, nmos, ignd, nbs)) :: class_rot
-    type (class_moyr_output(nlat, ignd))       :: class_out
+    type(class_rowtile(nlat, nmos, ignd, nbs)) :: class_rot
+    type(class_moyr_output(nlat, ignd))        :: class_out
     type(veg_rot(nlat, nmos, ignd))            :: vrot
     type(veg_gat(ilg, ignd))                   :: vgat
     type(tracersType(nlat, nmos, ignd, ilg))   :: tracer

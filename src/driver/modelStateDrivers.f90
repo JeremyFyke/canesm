@@ -592,7 +592,7 @@ contains
     ! Nov 2016
 
     use ctemStateVars,  only : veg_rot, veg_gat, tracersType
-    use classStateVars, only : class_rotated, class_gather
+    use classStateVars, only : class_rowtile, class_gather
     use classicParams,  only : icc, iccp1, iccp2, nmos, ignd, icp1, nlat, ican, ilg, nbs, pi, &
                                crop, TFREZ, RSMN, QA50, VPDA, VPDB, PSGA, PSGB, &
                                albdif_lut, albdir_lut, trandif_lut, trandir_lut, &
@@ -604,7 +604,7 @@ contains
     ! arguments
     integer, intent(in) :: lonIndex, latIndex
     type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
-    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
     type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
     type(veg_gat(ilg, ignd)),                   intent(inout) :: vgat
     type(tracersType(nlat, nmos, ignd, ilg)),   intent(inout) :: tracer
@@ -662,7 +662,7 @@ contains
     anndefctrow       => vrot%anndefct,                 & !< real, dimension(:,:) : annual water deficit (mm) 
     annsrplsrow       => vrot%annsrpls,                 & !< real, dimension(:,:) : annual water surplus (mm) 
     annpcprow         => vrot%annpcp,                   & !< real, dimension(:,:) : annual precipitation (mm) 
-    dry_season_lengthrow => vrot%dry_season_length,        & !< real, dimension(:,:) : length of dry season (months) 
+    dry_season_lengthrow => vrot%dry_season_length,     & !< real, dimension(:,:) : length of dry season (months) 
     litrmassrow       => vrot%litrmass,                 & !< real, dimension(:,:,:,:) : Litter mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
     soilcmasrow       => vrot%soilcmas,                 & !< real, dimension(:,:,:,:) : Soil C mass for each of the CTEM pfts + bareground and LUC products, \f$kg c/m^2\f$ 
     slopefrac         => vrot%slopefrac,                & !< real, dimension(:,:,:) : 
@@ -691,11 +691,11 @@ contains
     bnf_antrow        => vrot%bnf_ant,                  & !< real, dimension(:,:,:) :anthropogenic bnf (\f$g N/m^2/d\f$) 
     soilpHrow         => vrot%soilpH,                   & !< real, dimension(:,:)   : 
     grclarearow       => vrot%grclarearow,              & !< real, dimension(:)     : area of the grid cell, \f$km^2\f$ 
-    flhrlossrow        => vrot%flhrloss,                   & !< real, dimension(:,:) : 
+    flhrlossrow        => vrot%flhrloss,                & !< real, dimension(:,:) : 
     flhrloss_nsrow  => vrot%flhrloss_ns,                & !< real, dimension(:,:) : 
     flhrloss_srow   => vrot%flhrloss_s,                 & !< real, dimension(:,:) : 
-    stmhrlosrow        => vrot%stmhrlos,                 & !< real, dimension(:,:) : 
-    rothrlosrow        => vrot%rothrlos,                 & !< real, dimension(:,:) : 
+    stmhrlosrow        => vrot%stmhrlos,                & !< real, dimension(:,:) : 
+    rothrlosrow        => vrot%rothrlos,                & !< real, dimension(:,:) : 
     lystmmasrow       => vrot%lystmmas,                 & !< real, dimension(:,:,:) : 
     lyrotmasrow       => vrot%lyrotmas,                 & !< real, dimension(:,:,:) : 
     tymaxlairow       => vrot%tymaxlai,                 & !< real, dimension(:,:,:) :
@@ -730,7 +730,6 @@ contains
     GRKFROT           => class_rot%GRKFROT,             & !< real, dimension(:,:)   : 
     WFSFROT           => class_rot%WFSFROT,             & !< real, dimension(:,:)   : 
     WFCIROT           => class_rot%WFCIROT,             & !< real, dimension(:,:)   : 
-    !MIDROT            => class_rot%MIDROT,              & !< integer, dimension(:,:) : 
     DELZ              => class_gat%DELZ,                & !< real, dimension(:)     : 
     ZBOT              => class_gat%ZBOT,                & !< real, dimension(:)     : 
     SANDROT           => class_rot%SANDROT,             & !< real, dimension(:,:,:) : 
@@ -749,7 +748,6 @@ contains
     ALBSROT           => class_rot%ALBSROT,             & !< real, dimension(:,:)   : 
     RHOSROT           => class_rot%RHOSROT,             & !< real, dimension(:,:)   : 
     GROROT            => class_rot%GROROT,              & !< real, dimension(:,:)   : 
-    !GCROW             => class_rot%GCROW,               & !< real, dimension(:)     : Type identifier for grid cell (1 = sea ice, 0 = ocean, -1 = land) 
     ALVCROT           => class_rot%ALVCROT,             & !< real, dimension(:,:,:) : 
     ALICROT           => class_rot%ALICROT,             & !< real, dimension(:,:,:) : 
     PAMNROT           => class_rot%PAMNROT,             & !< real, dimension(:,:,:) : 
@@ -1130,7 +1128,7 @@ contains
   subroutine write_restart (lonIndex, latIndex, vrot, tracer, class_rot)
 
     use ctemStateVars,  only : veg_rot, tracersType
-    use classStateVars, only : class_rotated
+    use classStateVars, only : class_rowtile
     use classicParams,  only : icc, nmos, nlat, ignd, ilg, nbs, icp1, iccp2, TFREZ, iccp1, c_switch
 
     implicit none
@@ -1139,7 +1137,7 @@ contains
     integer, intent(in) :: lonIndex, latIndex
     type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
     type(tracersType(nlat, nmos, ignd, ilg)),   intent(inout) :: tracer
-    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
 
     ! local
     integer :: k,m
@@ -1156,16 +1154,16 @@ contains
     ipeatlandrow      => vrot%ipeatland,                & !< integer, dimension(:,:) : Peatland switch: 0 = not a peatland, 1 = bog, 2 = fen 
     fcancmxrow        => vrot%fcancmx,                  & !< real, dimension(:,:,:) :! 
     gleafmasrow       => vrot%gleafmas,                 & !< real, dimension(:,:,:) :! 
-    gleafmas_NSrow    => vrot%gleafmas_ns,             & !< real, dimension(:,:,:) :! 
+    gleafmas_NSrow    => vrot%gleafmas_ns,              & !< real, dimension(:,:,:) :! 
     gleafmassrow      => vrot%gleafmas_s,               & !< real, dimension(:,:,:) :! 
     bleafmasrow       => vrot%bleafmas,                 & !< real, dimension(:,:,:) :! 
     stemmassrow       => vrot%stemmass,                 & !< real, dimension(:,:,:) :! 
-    stemmass_NSrow    => vrot%stemmass_ns,             & !< real, dimension(:,:,:) :! 
+    stemmass_NSrow    => vrot%stemmass_ns,              & !< real, dimension(:,:,:) :! 
     stemmasssrow      => vrot%stemmass_s,               & !< real, dimension(:,:,:) :! 
     rootmassrow       => vrot%rootmass,                 & !< real, dimension(:,:,:) :! 
-    rootmass_NSrow    => vrot%rootmass_ns,             & !< real, dimension(:,:,:) :! 
+    rootmass_NSrow    => vrot%rootmass_ns,              & !< real, dimension(:,:,:) :! 
     rootmasssrow      => vrot%rootmass_s,               & !< real, dimension(:,:,:) :!
-    nppvegrow         => vrot%nppveg,                 & !< real, dimension(:,:,:) :! 
+    nppvegrow         => vrot%nppveg,                   & !< real, dimension(:,:,:) :! 
     flhrlossrow       => vrot%flhrloss,                 & !< fall or harvest loss for deciduous trees and crops, respectively, \f$(kg C/m^2)\f$
     flhrloss_nsrow    => vrot%flhrloss_ns,              & !< fall or harvest loss for deciduous trees and crops, respectively, \f$(kg C/m^2)\f$
     flhrloss_srow     => vrot%flhrloss_s,               & !< fall or harvest loss for deciduous trees and crops, respectively, \f$(kg C/m^2)\f$
@@ -1415,7 +1413,6 @@ contains
     integer :: lonloc, latloc
     integer :: i, arrindex, arrindex2, ntimes, m, numPFTsinFile, d, j
     real(r8), dimension(:), allocatable :: fileTime
-    !real, dimension(5) :: dateTime
     real(r8) :: startTime, endTime
     logical :: dummyVar
     integer :: lastDOY
@@ -2052,7 +2049,6 @@ contains
       ! Black carbon is a daily input.
       lengthOfFile = ncGetDimLen(bcid, 'time')
       allocate(fileTime(lengthOfFile))
-      
       fileTime = ncGetTime(bcid, 'time', start = 1, count = lengthOfFile)
       
       ! The BC deposition file is daily (expected format is "day as %Y%m%d.%f")
@@ -2143,7 +2139,7 @@ contains
   subroutine updateInput (vrot, vgat, tracer, class_rot, inputRequested, yearNeeded, imonth, iday, dom)
 
     use ctemStateVars,  only : veg_rot, veg_gat, tracersType
-    use classStateVars, only : class_rotated
+    use classStateVars, only : class_rowtile
     use classicParams,  only : nmos, nlat, ilg, ignd, nbs, testnmos, c_switch
     use generalUtils,   only : abandonCell
     use tracerModule,   only : convertTracerUnits
@@ -2153,7 +2149,7 @@ contains
     type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
     type(veg_gat(ilg, ignd)),                   intent(inout) :: vgat
     type(tracersType(nlat, nmos, ignd, ilg)),   intent(inout) :: tracer
-    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
     character( * ), intent(in) :: inputRequested
     integer, intent(in) :: yearNeeded
     integer, intent(in), optional :: imonth
@@ -2501,7 +2497,7 @@ contains
 
     ! Now read in the whole MET times series and store it for each variable
     allocate(metFss(validTimestep),metFdl(validTimestep),metPre(validTimestep), &
-    metTa(validTimestep),metQa(validTimestep),metUv(validTimestep),metPres(validTimestep))
+             metTa(validTimestep),metQa(validTimestep),metUv(validTimestep),metPres(validTimestep))
 
     ! Only allocate the metFsf if we actually have that as an input file.
     if (trim(metFilefracFsf) /= '' .and. .not. allocated(metfracFsf)) allocate(metfracFsf(validTimestep))
@@ -2547,20 +2543,20 @@ contains
   subroutine updateMet (metTimeIndex, lastDOY, iyear, iday, ihour, imin, metDone, class_rot)
 
     use classicParams,  only : nlat, nmos, ignd, nbs, delt, tfrez
-    use classStateVars, only : class_rotated
+    use classStateVars, only : class_rowtile
     use generalUtils,   only : parseTimeStamp, abandonCell
     use outputManager,  only : stepct
 
     implicit none
 
     integer, intent(in)  :: metTimeIndex        !< Index to read from met file
-    integer, intent(in) :: lastDOY             !< Initialized to 365 days, can be overwritten later is leap = true and it is a leap year.
-    integer, intent(inout) :: iyear               !< Present year of simulation
+    integer, intent(in) :: lastDOY              !< Initialized to 365 days, can be overwritten later is leap = true and it is a leap year.
+    integer, intent(inout) :: iyear             !< Present year of simulation
     integer, intent(out) :: iday                !< Present day of simulation
     integer, intent(out) :: ihour               !< Present hour of simulation
     integer, intent(out) :: imin                !< Present minute of simulation
     logical, intent(out) :: metDone             !< Switch signalling end of met data
-    type(class_rotated(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
+    type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
     
     integer :: i, numsteps, stepPerHour
     real, dimension(5) :: theTime
@@ -2579,14 +2575,14 @@ contains
     TAROW => class_rot%TAROW,        & !< real, dimension(:) : Air temperature at reference height [K] 
     QAROW => class_rot%QAROW,        & !< real, dimension(:) : Specific humidity at reference height \f$[kg kg^{-1}]\f$ 
     UVROW => class_rot%UVROW,        & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$ 
-    PRESROW => class_rot%PRESROW,     & !< real, dimension(:) : Surface air pressure \f$[P_a]\f$ 
+    PRESROW => class_rot%PRESROW,    & !< real, dimension(:) : Surface air pressure \f$[P_a]\f$ 
     FSVHROW => class_rot%FSVHROW,    & !< real, dimension(:,:) : Visible shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
     FSIHROW => class_rot%FSIHROW,    & !< real, dimension(:,:) : Near infrared shortwave radiation incident on a horizontal surface \f$[W m^{-2} ]\f$
     ULROW => class_rot%ULROW,        & !< real, dimension(:) : Zonal component of wind velocity \f$[m s^{-1} ]\f$
     VLROW => class_rot%VLROW,        & !< real, dimension(:) : Meridional component of wind velocity \f$[m s^{-1} ]\f$
     VMODROW => class_rot%VMODROW,    & !< real, dimension(:) : Wind speed at reference height \f$[m s^{-1} ]\f$
-    FSSBROL => class_rot%FSSBROL,     & !< real, dimension(:,:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
-    FSDBROL => class_rot%FSDBROL,     & !< real, dimension(:,:,:) : Direct solar radiation in each modelled wavelength band  [W m-2]
+    FSSBROL => class_rot%FSSBROL,    & !< real, dimension(:,:,:) : Total solar radiation in each modelled wavelength band  [W m-2]
+    FSDBROL => class_rot%FSDBROL,    & !< real, dimension(:,:,:) : Direct solar radiation in each modelled wavelength band  [W m-2]
     FSFBROL => class_rot%FSFBROL     & !< real, dimension(:,:,:) : Diffuse solar radiation in each modelled wavelength band  [W m-2]
     )
 
@@ -2805,9 +2801,9 @@ contains
     if (allocated(FERFromFile))   deallocate(FERFromFile)
     if (allocated(DEPTime))       deallocate(DEPTime)
     if (allocated(DEPFromFile))   deallocate(DEPFromFile)
-    if (allocated(OBSWETFTime)) deallocate(OBSWETFTime)
+    if (allocated(OBSWETFTime))   deallocate(OBSWETFTime)
     if (allocated(OBSWETFFromFile)) deallocate(OBSWETFFromFile)
-    if (allocated(BCDepTime)) deallocate(BCDepTime)
+    if (allocated(BCDepTime))     deallocate(BCDepTime)
     if (allocated(BCDepFromFile)) deallocate(BCDepFromFile)
 
     deallocate(metTime,metFss,metFdl,metPre,metPres,metQa,metTa,metUv)
