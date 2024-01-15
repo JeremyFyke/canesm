@@ -7,13 +7,19 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
                            THLRAT, HCPS, TCS, THFC, THLW, PSIWLT, &
                            DELZW, ZBOTW, ALGWV, ALGWN, ALGDV, ALGDN, &
                            SAND, CLAY, ORGM, SOCI, DELZ, ZBOT, SDEPTH, &
-                           ISAND, IGDR, NL, NM, IL1, IL2, IM, IG, ipeatland)! Formerly CLASSB
+                           ISAND, IGDR, NL, NM, IL1, IL2, IM, IG, ipeatland, &
+                           KsatScalaron)
+  !
+  !     * JULY 07/23 - G.MEYER.   Include a switch (KsatScalaron) for an exponential function scalar  
+  !     *                         reducing saturated soil hydraulic conductivity with depth that
+  !     *                         Vivek determined for CanESM (loop 300). 
   !
   use classicParams,  only : thpmoss, thrmoss, thmmoss, bmoss, psismoss, &
                              grksmoss, hcpmoss, THPORG, THRORG, THMORG, BORG, &
                              PSISORG, GRKSORG, TCICE, TCSAND, TCCLAY, TCOM, &
                              RHOSOL, RHOOM, HCPICE, HCPOM, HCPSND, HCPCLY, &
-                             ALWV, ALWN, ALDV, ALDN
+                             ALWV, ALWN, ALDV, ALDN, &
+                             MIN_KSAT_FRAC, ADD_2_DEPTH, EXP_DECAY_PARM
 
   implicit none
   !
@@ -55,6 +61,7 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
   real, intent(in) :: ZBOT  (IG)       !< Depth of bottom of soil layer [m]
   real, intent(in) :: SDEPTH(NL,NM)    !< Permeable depth of soil column (depth to bedrock) [m] \f$(z_b)\f$
   real, intent(in) :: SOCI  (NL,NM)    !< Soil colour index
+  logical, intent(in) :: KsatScalaron   !< If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT)
   !
   !     * TEMPORARY VARIABLES.
   !
@@ -305,12 +312,14 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
           BI    (I,M,J) = 0.159 * CLAY(I,M,J) + 2.91
           PSISAT(I,M,J) = 0.01 * EXP( - 0.0302 * SAND(I,M,J) + 4.33)
 
-
-          ! Exp dist Ksat
-
-          SCALAR = MAX(0.020,EXP((((ZBOTW(I,M,J)-(DELZW(I,M,J)*0.5))*-1.0)+0.231)*3.0)) 
-          GRKSAT(I,M,J)=(7.0556E-6*(EXP(0.0352*SAND(I,M,J) - 2.035))) * &
-                  SCALAR
+          if (KsatScalaron) then
+            ! Exponential distribution Ksat with a scalar of MIN_KSAT_FRAC below about 1m
+            ! x =  max(MIN_KSAT_FRAC,exp(EXP_DECAY_PARM(y+ADD_2_DEPTH)))
+            SCALAR = MAX(MIN_KSAT_FRAC,EXP((((ZBOTW(I,M,J)-(DELZW(I,M,J)*0.5))*-1.0)+ADD_2_DEPTH)*EXP_DECAY_PARM))
+          else
+            SCALAR = 1.0
+          end if
+          GRKSAT(I,M,J) = (7.0556E-6 * EXP(0.0352 * SAND(I,M,J) - 2.035)) * SCALAR
 
           THLRAT(I,M,J) = 0.5 ** (1.0 / (2.0 * BI(I,M,J) + 3.0))
           VSAND = SAND(I,M,J) / (RHOSOL * 100.0)

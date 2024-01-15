@@ -33,6 +33,8 @@
 # ==================================================================================================================
 
 # Modifications: 
+#   Ed Chan, Nov 2023.
+#     - Modified support for serial GNU compiler on ECCC U2 platforms.
 #   Ed Chan, Jun 2022.
 #     - Added support for serial GNU compiler on ECCC U2 platforms.
 #   Ed Chan, Apr 2022.
@@ -58,10 +60,10 @@
 #     - All executable names are labelled with the mode appended.
 
 # Object files
-OBJ = classicParams.o ctemStateVars.o classStateVars.o generalUtils.o peatlandsMod.o \
-	fileIOModule.o ctemUtilities.o calcLandSurfParams.o groundAlbedo.o mvidx.o fourBandAlbedo.o \
-	SNOW_ALBVAL2.o SNOW_TRANVAL2.o snowAlbedoTransmiss.o soilHeatFluxPrep.o waterInfiltrateUnsat.o \
-	canopyInterception.o waterFlowNonInfiltrate.o snowAging.o  energyBudgetPrep.o waterInfiltrateSat.o canopyAlbedoTransmiss.o \
+OBJ = classicParams.o ctemStateVars.o classStateVars.o ctemOutputVars.o generalUtils.o peatlandsMod.o \
+	fileIOModule.o ctemUtilities.o calcLandSurfParams.o groundAlbedo.o mvidx.o snowProcesses.o \
+	snowAlbedoTransmissMod.o soilHeatFluxPrep.o waterInfiltrateUnsat.o \
+	canopyInterception.o waterFlowNonInfiltrate.o energyBudgetPrep.o waterInfiltrateSat.o canopyAlbedoTransmiss.o \
 	classGatherScatter.o waterFlowInfiltrate.o snowSublimation.o energBalVegSolve.o waterCalcPrep.o methaneProcesses.o \
 	ctemGatherScatter.o applyAllometry.o photosynCanopyConduct.o canopyWaterUpdate.o \
 	atmosphericVarsCalc.o canopyPhaseChange.o iceSheetBalance.o waterUnderCanopy.o energBalNoVegSolve.o errorHandler.o classGrowthIndex.o \
@@ -127,8 +129,8 @@ else ifeq ($(mode), serial_intel)
 	# Library Flags.
 	LFLAGS = -lnetcdff -lnetcdf -lhdf5_hl -lhdf5 -lz -lcurl
 else ifeq ($(mode), serial_gnu)
-	# Serial gfortran compiler for ECCC systems.
-	COMPILER = gfortran
+	# Serial gfortran compiler for ECCC systems. NB: Environment variable COMPILER_PATH must be set.
+	COMPILER = $(COMPILER_PATH)/bin/gfortran
 	ODIR = objectFiles$(label)
 	# Fortran Flags.
 	FFLAGS = -Dwithout_agcm_ -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
@@ -136,11 +138,11 @@ else ifeq ($(mode), serial_gnu)
 		FFLAGS = -Dwithout_agcm_ -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
 	endif
 	# Include Flags.
-	IFLAGS = -I/usr/lib64/gfortran/modules
+	IFLAGS = -I$(COMPILER_PATH)/include
 	# Library Flags.
-	LFLAGS = -lnetcdff
+	LFLAGS = -L$(COMPILER_PATH)/lib -lnetcdff -lnetcdf
 else ifeq ($(mode), parallel)
-        # MPI wrapper to the default parallel Fortran compiler.
+	# MPI wrapper to the default parallel Fortran compiler.
 	COMPILER = mpif90
         # Fortran Flags. The following is specific to the gfortran compiler.
 	FFLAGS = -DPARALLEL -Dwithout_agcm_ -O3 -g $(R8) -ffree-line-length-none -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
@@ -148,9 +150,9 @@ else ifeq ($(mode), parallel)
 		FFLAGS = -DPARALLEL -Dwithout_agcm_ -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR)
 	endif
         # Include Flags.
-	IFLAGS = -I/para_netcdf_hdf-4.6.3/MPI/include
+	IFLAGS = -I$(shell nf-config --includedir)
         # Library Flags.
-	LFLAGS = -L/para_netcdf_hdf-4.6.3/MPI/lib -lnetcdff -lnetcdf -lhdf5_hl -lhdf5
+	LFLAGS = -L$(shell nf-config --flibs)
 else
 	# Serial gfortran compiler.
 	COMPILER = gfortran
@@ -162,9 +164,9 @@ else
 		FFLAGS = -Dwithout_agcm_ -O0 -g $(R8) -ffree-line-length-none -finit-real=snan -fbacktrace -ffpe-trap=invalid,zero,overflow -fbounds-check -J$(ODIR) #-Wall -Wextra
 	endif
 	# Include Flags.
-	IFLAGS = -I/usr/include
+	IFLAGS = -I$(shell nf-config --includedir)
 	# Library Flags.
-	LFLAGS = -lnetcdff -ldl -lz -lm
+	LFLAGS = -L$(shell nf-config --flibs)
 endif
 
 # Create required directory/.gitignore file, if missing.

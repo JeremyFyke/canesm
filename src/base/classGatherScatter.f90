@@ -41,7 +41,7 @@ contains
                           VPDGAT, TADPGAT, RHOAGAT, RPCPGAT, TRPCGAT, &
                           SPCPGAT, TSPCGAT, RHSIGAT, FCLOGAT, DLONGAT, &
                           GGEOGAT, GUSTGAT, REFGAT, BCSNGAT, DEPBGAT, &
-                          DLATGAT, ILMOS, JLMOS, &
+                          DLATGAT, maxAnnualActLyrGAT, ILMOS, JLMOS, &
                           NML, NL, NT, NM, ILG, IG, IC, ICP1, NBS, &
                           TBARROT, THLQROT, THICROT, TPNDROT, ZPNDROT, &
                           TBASROT, ALBSROT, TSNOROT, RHOSROT, SNOROT, &
@@ -64,8 +64,8 @@ contains
                           TAROW, QAROW, PRESROW, PREROW, PADRROW, &
                           VPDROW, TADPROW, RHOAROW, RPCPROW, TRPCROW, &
                           SPCPROW, TSPCROW, RHSIROW, FCLOROW, DLONROW, &
-                          GGEOROW, GUSTROL, REFROT, BCSNROT, DEPBROW, &
-                          DLATROW)
+                          GGEOROW, GUSTROL, REFROT, BCSNROW, DEPBROW, &
+                          DLATROW, maxAnnualActLyrROT)
 
     !
     !     * DEC 23/16 - M.LAZARE.  PROMOTE DIMENSIONS OF WSNOROT, ASVDROT,
@@ -147,17 +147,18 @@ contains
     !! canopy \f$[kg kg^{-1}]\f$
     real, intent(in) :: WSNOROT(NL,NM)   !< Liquid water content of snow pack \f$[kg m^{-2}]\f$
     real, intent(in) :: REFROT(NL,NM)    !< Snow grain size (for ISNOALB=1 option)
-    real, intent(in) :: BCSNROT(NL,NM)   !< Black carbon mixing ratio (for ISNOALB=1 option)  [kg m-3]
+    real, intent(in) :: maxAnnualActLyrROT(NL,NT)  !< Active layer depth maximum over the e-folding period specified by parameter eftime (m).
     !
     real(r8), intent(out)   :: TBARGAT(ILG,IG)
 
-    real, intent(out)   :: THLQGAT(ILG,IG), THICGAT(ILG,IG), &
+    real, intent(out)   :: THLQGAT(ILG,IG), THICGAT(ILG,IG),         &
                            TPNDGAT(ILG), ZPNDGAT(ILG), TBASGAT(ILG), &
                            ALBSGAT(ILG), TSNOGAT(ILG), RHOSGAT(ILG), &
-                           SNOGAT(ILG), TCANGAT(ILG), RCANGAT(ILG), &
-                           SCANGAT(ILG), GROGAT(ILG), CMAIGAT(ILG), &
+                           SNOGAT(ILG), TCANGAT(ILG), RCANGAT(ILG),  &
+                           SCANGAT(ILG), GROGAT(ILG), CMAIGAT(ILG),  &
                            TSFSGAT(ILG,4), TACGAT(ILG), QACGAT(ILG), &
-                           WSNOGAT(ILG), REFGAT(ILG), BCSNGAT(ILG)
+                           WSNOGAT(ILG), REFGAT(ILG), BCSNGAT(ILG),  &
+                           maxAnnualActLyrGAT(ILG)
     !
     !     * GATHER-SCATTER INDEX ARRAYS.
     !
@@ -351,6 +352,7 @@ contains
     real, intent(in) :: RADJ   (NL) !< Latitude of grid cell (positive north of equator) [rad]
     real, intent(in) :: VMODL  (NL) !< Wind speed at reference height \f$[m s^{-1}]\f$
     real, intent(in) :: DEPBROW(NL) ! Black carbon deposition rate  [kg m-2 s-1]
+    real, intent(in) :: BCSNROW(NL) ! Black carbon mixing ratio in snow \f$[kg m^{-3} ]\f$ 
 
     !
     real, intent(out) :: ZRFMGAT(ILG), ZRFHGAT(ILG), ZDMGAT (ILG), ZDHGAT (ILG), &
@@ -380,7 +382,7 @@ contains
       RHOSGAT(K) = RHOSROT(ILMOS(K),JLMOS(K))
       SNOGAT (K) = SNOROT (ILMOS(K),JLMOS(K))
       REFGAT (K) = REFROT (ILMOS(K),JLMOS(K))
-      BCSNGAT(K) = BCSNROT(ILMOS(K),JLMOS(K))
+      maxAnnualActLyrGAT(k) = maxAnnualActLyrROT(ILMOS(K),JLMOS(K))
       WSNOGAT(K) = WSNOROT(ILMOS(K),JLMOS(K))
       TCANGAT(K) = TCANROT(ILMOS(K),JLMOS(K))
       RCANGAT(K) = RCANROT(ILMOS(K),JLMOS(K))
@@ -443,6 +445,7 @@ contains
       RADJGAT(K) = RADJ   (ILMOS(K))
       VMODGAT(K) = VMODL  (ILMOS(K))
       DEPBGAT(K) = DEPBROW(ILMOS(K))
+      BCSNGAT(K) = BCSNROW(ILMOS(K))
     end do ! loop 100
     !
     do L = 1,IG ! loop 250
@@ -600,7 +603,7 @@ contains
                            ZPNDROT, TBASROT, ALBSROT, TSNOROT, RHOSROT, &
                            SNOROT, GTROT, TCANROT, RCANROT, SCANROT, &
                            GROROT, CMAIROT, TACROT, QACROT, WSNOROT, &
-                           REFROT, BCSNROT, EMISROT, SALBROT, CSALROT, &
+                           REFROT, BCSNROW, EMISROT, SALBROT, CSALROT, &
                            groundHeatFluxROT, &
                            ILMOS, JLMOS, &
                            NML, NL, NT, NM, ILG, IG, IC, ICP1, NBS, &
@@ -685,7 +688,7 @@ contains
     real, intent(out)    :: WSNOROT(NL,NT) !< Liquid water content of snow pack \f$[kg m^{-2} ]\f$
     real, intent(out)    :: CMAIROT(NL,NT) !< Aggregated mass of vegetation canopy \f$[kg m^{-2} ]\f$
     real, intent(out)    :: REFROT (NL,NM) !< Snow grain size  [m]
-    real, intent(out)    :: BCSNROT(NL,NM) !< Black carbon mixing ratio \f$[kg m^{-3} ]\f$
+    real, intent(out)    :: BCSNROW(NL)       !< Black carbon mixing ratio \f$[kg m^{-3} ]\f$
     real, intent(out)    :: EMISROT(NL,NM) !< Surface emissivity  [  ]
     real, intent(out)    :: groundHeatFluxROT(NL, NM) !< Heat flux at soil surface \f$[W m^{-2} ]\f$
     !
@@ -741,7 +744,7 @@ contains
       QACROT (ILMOS(K),JLMOS(K)) = QACGAT (K)
       CMAIROT(ILMOS(K),JLMOS(K)) = CMAIGAT(K)
       REFROT (ILMOS(K),JLMOS(K)) = REFGAT (K)
-      BCSNROT(ILMOS(K),JLMOS(K)) = BCSNGAT(K)
+      BCSNROW(ILMOS(K)) = BCSNGAT(K)
       EMISROT(ILMOS(K),JLMOS(K)) = EMISGAT(K)
       groundHeatFluxROT(ILMOS(K),JLMOS(K)) = groundHeatFlux(K)
 

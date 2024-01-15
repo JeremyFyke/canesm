@@ -187,7 +187,8 @@ subroutine DRCOEF2(CDM, CDH, RIB, CFLUX, QG, QA, ZOMIN, ZOHIN, &
       !         * CALCULATE CD*MOD(V) UNDER FREE-CONVECTIVE LIMIT.
       !
       if (TVIRTG(I) > TVIRTA(I)) then
-        CLIMIT = 1.9E-3 * (TVIRTG(I) - TVIRTA(I)) ** 0.333333
+        CLIMIT = MAX(1.9E-3 * (TVIRTG(I) - TVIRTA(I)) ** 0.333333,0.)
+        ! CLIMIT = 1.9E-3 * (TVIRTG(I) - TVIRTA(I)) ** 0.333333
       else
         CLIMIT = 0.
       end if
