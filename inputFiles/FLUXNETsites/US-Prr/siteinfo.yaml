@@ -6,8 +6,8 @@ lat: 65.1237
 soilcolour: 18
 start: 2010
 end: 2014
-ZRFH: 11
-ZRFM: 16
+ZRFH: 20 # Real height is 11 m, but CLASSIC tends to grow vegetation taller than that so increase to prevent fails.
+ZRFM: 20 # Real height is 16 m, but CLASSIC tends to grow vegetation taller than that so increase to prevent fails.
 PFTs: "0.2 NdlEvgTr, 0.24 Sedge, 0.14 BdlEvgSh, 0.13 BdlDCoSh" # use same naming convention as in run_parameters.txt/model code.
 leap: ".false." #.true. if the meteorology contains leap years
 peatland: "false"
