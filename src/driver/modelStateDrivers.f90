@@ -1396,7 +1396,7 @@ contains
     use generalUtils,  only : findLeapYears
     use ctemStateVars, only : veg_rot, tracersType
     use classicParams, only : icc, nmos, nlat, ignd, ilg, nsmu, nsalb, nbc, nreff, nswe, nbnd_lut, &
-                              albdif_lut, albdir_lut, trandif_lut, trandir_lut, c_switch
+                              albdif_lut, albdir_lut, trandif_lut, trandir_lut, c_switch, epszero
     use tracerModule, only : convertTracerUnits
 
     implicit none
@@ -1419,7 +1419,7 @@ contains
     integer :: ipnt, albdim
     real, dimension(:,:,:), allocatable :: tmpalb
     integer :: isalb, ismu, isgs, iswe, ibc
-    character(len=25), dimension(4) :: chkVals
+    character(len=:), allocatable :: chkVals(:)
 
     associate( &
     readMetStartYear => c_switch%readMetStartYear,      & !< integer: First year of meteorological forcing to read in from the met file 
@@ -1464,7 +1464,7 @@ contains
     
     !> Check that the rotated grid input is setup correctly
     !> but skip the aspatial values listed below
-    chkVals = (/'CO2', 'CH4', 'tracerCO2', 'FourBandAlbedo'/)
+    chkVals = [ character(len=25) :: 'CO2','CH4','tracerCO2','FourBandAlbedo' ]
     if (projectedGrid .and. (.NOT.(ANY(chkVals==inputRequested))) .and. ((.NOT. PRESENT(projLonInd)) .or. (.NOT. PRESENT(projLatInd)))) then
       print * ,'your getInput statement for ',trim(inputRequested),' may not be setup to handle a projected grid (see: main.f90)'
       call errorHandler('getInput', - 2)
@@ -1669,7 +1669,7 @@ contains
         ! We read in only the suggested year
         i = 1 ! offline nlat is always 1 so just set
         popdinrow(i,:) = ncGet1DVar(popid,trim(popVarName),start = [lonloc,latloc,arrindex], count = [1,1,1])
-        where(popdinrow < 0) popdinrow = 0
+        where(popdinrow(:,:) < epszero) popdinrow = 0.0
 
       end if
 
@@ -2140,7 +2140,7 @@ contains
 
     use ctemStateVars,  only : veg_rot, veg_gat, tracersType
     use classStateVars, only : class_rowtile
-    use classicParams,  only : nmos, nlat, ilg, ignd, nbs, testnmos, c_switch
+    use classicParams,  only : nmos, nlat, ilg, ignd, nbs, testnmos, c_switch, epszero
     use generalUtils,   only : abandonCell
     use tracerModule,   only : convertTracerUnits
 
@@ -2234,7 +2234,7 @@ contains
       else
         i = 1 ! offline nlat is always 1 so just set
         popdinrow(i,:) = POPDFromFile(arrindex)
-        where(popdinrow < 0) popdinrow = 0
+        where(popdinrow(:,:) < epszero) popdinrow = 0.0
       end if
 
     case ('LUC')
