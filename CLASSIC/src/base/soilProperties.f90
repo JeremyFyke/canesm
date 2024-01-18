@@ -315,7 +315,7 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
           if (KsatScalaron) then
             ! Exponential distribution Ksat with a scalar of MIN_KSAT_FRAC below about 1m
             ! x =  max(MIN_KSAT_FRAC,exp(EXP_DECAY_PARM(y+ADD_2_DEPTH)))
-            SCALAR = MAX(MIN_KSAT_FRAC,EXP((((ZBOTW(I,M,J)-(DELZW(I,M,J)*0.5))*-1.0)+ADD_2_DEPTH)*EXP_DECAY_PARM))
+            SCALAR = MAX(MIN_KSAT_FRAC,EXP((((ZBOTW(I,M,J)-(DELZW(I,M,J)*0.5))*(-1.0))+ADD_2_DEPTH)*EXP_DECAY_PARM))
           else
             SCALAR = 1.0
           end if

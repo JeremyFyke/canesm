@@ -416,7 +416,7 @@ contains
 
       ! If requested also prepare and write out the per tile physics variables
       if (dopertileoutput) then
-        print*, "half hourly perpft output not implemented yet"
+        print*, "half hourly pertile output not implemented yet"
         ! do m = 1,nmtest
 
         !   ALTOT = 0.0

@@ -1153,7 +1153,8 @@ contains
       !! doTracerBalance is true.
       if (useTracer > 0 .and. doTracerBalance) &
          call checkTracerBalance(il1, il2, useTracer, &
-                                 stemmass, rootmass, litrmass, gleafmas, bleafmas, soilcmas, & tracerGLeafMass, tracerStemMass, tracerRootMass, & 
+                                 stemmass, rootmass, litrmass, gleafmas, bleafmas, soilcmas, &
+                                 tracerGLeafMass, tracerStemMass, tracerRootMass, &
                                  tracerLitrMass, tracerBLeafMass, tracerSoilCMass)
 
     end if
