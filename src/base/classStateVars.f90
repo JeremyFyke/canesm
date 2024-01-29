@@ -1218,13 +1218,7 @@ contains
     class_rot%THLQROW = 0.
 
     ! Initialize to 0 for the start of a run.
-    do m = 1,nmos
-      do i = 1,nlat
-        if (class_rot%FAREROT(i,m) > 0) then
-          class_rot%actLyrThisYrROT(i,m) = 0.
-        end if
-      end do
-    end do
+    class_rot%actLyrThisYrROT = 0.
 
   end subroutine initRowVarsPhysics
   !! @}
