@@ -8,6 +8,7 @@ set -e
 Usage='Usage:
 
   compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [opt_level=debug/repro/opt]
+                        [candiag_make_target=TARGET_NAME]
 
   Flags:
       -d compile CanDIAG
@@ -22,19 +23,23 @@ Usage='Usage:
   main config file, reusing files that may have already been generated.
 
   Arguments:
-    config_file :   (optional) file containing the configuration parameters to be used in this compilation.
+    config_file         :   (optional) file containing the configuration parameters to be used in this compilation.
                                Defaults to canesm.cfg in the current working directory.
-    opt_level   :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
+    opt_level           :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
                                 "debug" -> use debugging symbols during compilation (for use with DDT or other debuggers)
                                 "repro" -> reduce optimization to allow for reproducible settings 
                                 "opt"   -> use optimization compilation settings 
                                If not specified, compilation defaults to using settings equivalent to "opt".
+    candiag_make_target :   (optional) defines the make target to use for the CanDIAG build process - See
+                                $CANESM_SRC_ROOT/CanDIAG/build/Makefile for appropriate build targets.
+                               When defined, forces the build script to ignore any reference libraries.
 '
 
 #=====================
 # Set Default Options
 #=====================
 compile_diags=0
+default_candiag_make_target="default_bins"
 compile_atmos=0
 compile_cpl=0
 compile_nemo=0
@@ -70,6 +75,7 @@ for arg in "$@"; do
             case $var in
                 config_file) user_defined_canesm_cfg_file="$val"        ;; # user/CLI defined config file
                     opt_lvl) user_defined_optimization_level="$val"     ;; # user/CLI defined optimization level
+        candiag_make_target) user_defined_candiag_make_target="$val"    ;;
                           *) echo "Invalid command line arg --> $arg <--"
                              echo "$Usage"
                              exit 1 ;;
@@ -93,6 +99,13 @@ fi
 # override the optimization level with CLI option, if necessary
 if ! [[ -z "$user_defined_optimization_level" ]]; then
     optimization_level=$user_defined_optimization_level
+fi
+
+# set CanDIAG build target
+if ! [[ -z "$user_defined_candiag_make_target" ]]; then
+    candiag_make_target=$user_defined_candiag_make_target
+else
+    candiag_make_target=$default_candiag_make_target
 fi
 
 # Make sure the compilation script has the correct variables
@@ -225,7 +238,8 @@ if (( compile_diags == 1 )) ; then
     # if there are differences, recompile, else use precompiled version
     CanDIAG_build_dir=${canesm_src}/CanDIAG/build
     cd $CanDIAG_build_dir
-    if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exists == 0 )) ; then
+    if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exists == 0 )) ||
+            ! [[ -z "$user_defined_candiag_make_target" ]] ; then
         echo "Compiling CanDIAG..."
 
         # clean the build directory if the reference lib was previously linked in,
@@ -239,7 +253,7 @@ if (( compile_diags == 1 )) ; then
         [[ -e $make_template ]] || ln -s ${WRK_DIR}/config/${make_template}
 
         # compile
-        make COMPILER_TEMPLATE=${make_template} \
+        make ${candiag_make_target} COMPILER_TEMPLATE=${make_template} \
             -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1 &
     else
         echo "Using CanDIAG Reference Library..."
