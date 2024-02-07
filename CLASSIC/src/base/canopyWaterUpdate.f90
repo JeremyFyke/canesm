@@ -307,8 +307,6 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !
   if (EcTResistancePartSwitch) then
     do I = IL1,IL2 ! loop 300 (version using Ec and T partitioning dependent on resistances; G. Meyer, July2021)  
-      RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
-      if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0. 
       fWet(I) = FRAINC(I)
       fDry(I) = (1 - fWet(I)) * LAIPAIRatio(I)
       if (fWet(I) < 0.01) then
@@ -320,6 +318,8 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
         fDry(I) = 0.
       end if
       if (FI(I) > 0. .and. EVAP(I) > 0.) then
+        RBRCperc(I) = RB(I) / (RB(I) + RC(I)) 
+        if (RBRCperc(I) < 0.01 .or. IROOT(I) == 0) RBRCperc(I) = 0. 
         RLOST(I) = EVAP(I) * RHOW * DELT
         if (RLOST(I) * (1 - fDry(I)) * (1.0 - RBRCperc(I)) <= RAICAN(I)) then
           RAICAN(I) = RAICAN(I) - RLOST(I) * (1 - fDry(I)) * (1.0 - RBRCperc(I))
@@ -332,8 +332,8 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
           if (IROOT(I) == 0) EVLOST(I) = RLOST(I)
           EVAP  (I) = 0.
           RAICAN(I) = 0.
-          end if
         end if
+      end if
     end do ! loop 300
   else
     do I = IL1,IL2 ! loop 300 (original way)

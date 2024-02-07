@@ -487,6 +487,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
 
   integer, intent(in) :: L2MAX, NOL2PFTS(IC)
   !
+  real, intent(inout) :: RB(ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}]\f$
   !     * INTERNAL WORK ARRAYS FOR THIS ROUTINE.
   !
   real :: VA    (ILG), ZRSLDM(ILG), ZRSLDH(ILG), ZRSLFM(ILG), &
@@ -520,7 +521,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !
   real :: TSTEP (ILG), TVIRTC(ILG), TVIRTG(ILG), TVIRTS(ILG), &
           EVBETA(ILG), XEVAP (ILG), EVPWET(ILG), Q0SAT (ILG), &
-          RA    (ILG), RB    (ILG), RAGINV(ILG), RBINV (ILG), &
+          RA    (ILG), RAGINV(ILG), RBINV (ILG), &
           TVRTAC(ILG), TPOTG (ILG), RESID (ILG), &
           TCANP (ILG), TRTOP (ILG), TRTOPG(ILG, NBS), QSTOR (ILG), &
           AC    (ILG), BC    (ILG), &
