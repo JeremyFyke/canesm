@@ -143,13 +143,15 @@
             "modules" :{
                 "all":{
                     "load" :[
-                             "CCEnv arch/avx512",
-                             "StdEnv/2020",
-                             "intel/2020.1.217",
-                             "openmpi/4.0.3", 
-                             "netcdf-fortran-mpi/4.5.2",
-                             "esmf/8.0.1",
-                             "cdo/2.0.5"
+                             "NiaEnv/2022a",
+                             "intel/2022u2",
+                             "ucx/1.11.2",
+                             "intelmpi/2022u2+ucx-1.11.2",
+                             "hdf5/1.10.9",
+                             "netcdf/4.9.0",
+                             "esmf/.experimental-8.6.0",
+                             "cdo/2.3.0",
+                             "udunits/2.2.28"
                             ],
                     "unload": []
                 },
