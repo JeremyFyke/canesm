@@ -457,7 +457,8 @@ subroutine energyBudgetPrep (THLIQC, THLIQG, THICEC, THICEG, TBARC, TBARG, & ! F
   !
   !
   do I = IL1,IL2 ! loop DSL
-    THDSL0(I) = DSLinit * THPOR(I,1) ! moisture value at which DSL initiates [m^3 m^{-3}]
+   if (ISAND(I,1) <= - 3) cycle
+   THDSL0(I) = DSLinit * THPOR(I,1) ! moisture value at which DSL initiates [m^3 m^{-3}]
     Dv(I) = 2.12 * 1E-5 * (TBAR(I,1) / 273.15) ** 1.75   ! molecular diffusivity of water vapour in the air Dv [m^2 s^{-1}]; as in CLM5.0
     THAIR(I) = THPOR(I,1) * (PSISAT(I,1) / PSIAIR) ** (1 / BI(I,1))    ! "air-dry" soil moisture value THAIR [m^3 m^{-3}] (Dingman, 2002)
     PHIAIR(I) = THPOR(I,1) - THAIR(I)    ! air-filled pore space PHIAIR [m^3 m^{-3}]
