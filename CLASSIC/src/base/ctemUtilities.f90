@@ -334,6 +334,8 @@ contains
 
     associate( &
     ipeatlandrow      => vrot%ipeatland,                & !< integer, dimension(:,:) : 
+    ccrow             => vrot%cc,                       & !< real, dimension(:,:,:) : 
+    mmrow             => vrot%mm,                       & !< real, dimension(:,:,:) : 
     slairow           => vrot%slai,                     & !< real, dimension(:,:,:) : 
     fsnowacc_t        => ctem_tile%fsnowacc_t,          & !< real, dimension(:) : 
     CFLUX_GAacc_t     => ctem_tile%CFLUX_GAacc_t,       & !< real, dimension(:) : 
@@ -404,6 +406,8 @@ contains
     ! ------
 
     ! Initialize to zero:
+    ccrow(:,:,:) = 0.0       ! if competition is not done we need to initialize this to zero
+    mmrow(:,:,:) = 0.0       ! if competition is not done we need to initialize this to zero
     slairow(:,:,:) = 0.0     ! if bio2str is not called we need to initialize this to zero
     fsnowacc_t(:) = 0.0      ! daily accu. fraction of snow
     CFLUX_GAacc_t(:) = 0.0   ! daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
