@@ -111,6 +111,7 @@
             },
             "canam_rtd_staging_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam",
             "cannemo_rtd_staging_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/cannemo",
+            "ncconv_env_setup_command" : "source activate py2_cmor_v1",
             "input_file_database" : "/space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db",
             "scratch_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/${USER}",
             "storage_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/users/${USER}",
@@ -179,6 +180,7 @@
             "input_file_database" : "/project/p/pjk/CP4C/forcing_data/databases/datapath.db",
             "canam_rtd_staging_dir" : "/project/p/pjk/CP4C/rtdfiles/canam",
             "cannemo_rtd_staging_dir" : "/project/p/pjk/CP4C/rtdfiles/cannemo",
+            "ncconv_env_setup_command" : "source /home/n/nswart/cseinen/envs/pyenv-ncconv-0.1/bin/activate",
             "scratch_dir" : "${SCRATCH}",
             "storage_dir" : "${SCRATCH}",
             "batch_commands" : {

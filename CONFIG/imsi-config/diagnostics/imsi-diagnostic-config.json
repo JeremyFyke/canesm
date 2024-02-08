@@ -16,7 +16,6 @@
             "add_cccma_vars" :  "0" ,
             "with_dump_nc" :  1,
             "with_del_nc" :  0 ,
-            "pycmor_env" : "py2_cmor_v1",
             "ncconv_cmmt" : "",
             "ncconv_exptab_repo" : "",
             "ncconv_exptab" : "${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt",
