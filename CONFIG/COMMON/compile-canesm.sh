@@ -242,13 +242,13 @@ if (( compile_diags == 1 )) ; then
         # compile
         ( make COMPILER_TEMPLATE=${make_template} \
             -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1                    \
-              && echo '  CanDIAG:Compilation Suceed' || echo '  CanDIAG:Compilation failed' ) & 
+              && echo '  CanDIAG:Compilation Succeed' || echo '  CanDIAG:Compilation failed' ) & 
 
     else
         echo "Using CanDIAG Reference Library..."
         # clean existing links/dirs and swallow warnings about no arguments
         ( make clean 2>&1                    \
-              && echo '  CanDIAG:Compilation Suceed' || echo '  CanDIAG:Compilation failed'
+              && echo '  CanDIAG:Compilation Succeed' || echo '  CanDIAG:Compilation failed'
         ln -s ${CANDIAG_REF_PATH}/build/bin bin ) & 
     fi
     cd $WRK_DIR
