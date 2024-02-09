@@ -178,7 +178,7 @@
             "input_file_database" : "/project/p/pjk/CP4C/forcing_data/databases/datapath.db",
             "canam_rtd_staging_dir" : "/project/p/pjk/CP4C/rtdfiles/canam",
             "cannemo_rtd_staging_dir" : "/project/p/pjk/CP4C/rtdfiles/cannemo",
-            "ncconv_env_setup_command" : "'module load NiaEnv/2022a intel/2022u2 ucx/1.11.2 intelmpi/2022u2+ucx-1.11.2 hdf5/1.10.9 netcdf/4.9.0 cdo/2.3.0 udunits/2.2.28 ; source /home/n/nswart/cseinen/envs/pyenv-ncconv-0.1/bin/activate'",
+            "ncconv_env_setup_command" : "'module load NiaEnv/2022a intel/2022u2 ucx/1.11.2 intelmpi/2022u2+ucx-1.11.2 hdf5/1.10.9 netcdf/4.9.0 cdo/2.3.0 udunits/2.2.28 ; source /project/p/pjk/CP4C/pyenvs/pyenv-ncconv-0.1/bin/activate'",
             "scratch_dir" : "${SCRATCH}",
             "storage_dir" : "${SCRATCH}",
             "batch_commands" : {
