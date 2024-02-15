@@ -15,6 +15,7 @@
   env_run_stop_year = 5550                ! The last year of the model run
   env_run_stop_month = 12                 ! Last month of the model run
   cpl_use_initial_conditions = .false.    ! If true, the coupler is initialized from initial conditions
+  cpl_river_route = .false.               ! If true, do river routing calculations in CanCPL (instead of getting ocean outflow from agcm)
 /
 
 &comm_coupler_par
