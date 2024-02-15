@@ -17,6 +17,7 @@
   cpl_use_initial_conditions = .false.    ! If true, the coupler is initialized from initial conditions
   use_routehandle_files=.false.           ! If true, the coupler is will produce the routing files at the first jobs
                                           !  and used them to initialize the regrid information for th next job. 
+  cpl_river_route = .false.               ! If true, do river routing calculations in CanCPL (instead of getting ocean outflow from agcm)
 /
 
 &comm_coupler_par
