@@ -467,8 +467,12 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
       else
 
         if (ipeatland(i) == 0) then ! uplands
+#if defined without_agcm_
           ! modify EVBETA to use CEVAP calculated for DSL (G. Meyer)
           EVBETA(I) = MIN(1 / (MAX(CFLUX(I),0.) * RSOIL(I) + 1), CEVAP(I))
+#else
+          EVBETA(I) = CEVAP(I)
+#endif
         else
           ! Evaporation coefficient, evbeta, is controlled by moss in peatlands
           evbeta(i) = cevapmoss(i)
