@@ -118,9 +118,13 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   ! boundary layer resistance to the leaf boundary and stomatal resistance
   logical :: EcTResistancePartSwitch
   
+#if defined without_agcm_
   EcTResistancePartSwitch = .True.  ! Switch determining whether to use the leaf boundary layer and stomatal resistances to determine 
   ! the partitioning into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
   ! there is no intercepted water on the canopy; set to false for original calculation
+#else
+  EcTResistancePartSwitch = .False.
+#endif
 
   ! C-----------------------------------------------------------------------
   !>
