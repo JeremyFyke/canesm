@@ -23,6 +23,8 @@
   cpl_use_initial_conditions = .false.      ! If true, the coupler is initialized from initial conditions
   write_history = .true.                    ! If true, write coupler fields every step
   yyg_correction_type = "goddard_weighting" ! When using gem (see use_gem), 'goddard_weighting' or 'full_seam_ones' are supported
+  use_routehandle_files=.false.             ! If true, the coupler is will produce the routing files at the first jobs
+                                            !  and used them to initialize the regrid information for th next job. 
 /
 
 &comm_coupler_par
