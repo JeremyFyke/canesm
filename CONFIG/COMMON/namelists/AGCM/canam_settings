@@ -232,6 +232,7 @@
       ! Affects mainly radiative transfer
       scheme_rad="RADDRIV10"                   ! Select the radiative transfer scheme. Other options is "RADDRIV11"
       rad_flux_nstrm = 0                       ! RT flux approximation type; '0' (Default) Legacy method; '2' for 2-stream approximation; '4' for 4-stream approximation.
+      switch_rt_column_sample =.true.          ! Switch between how subcolumns are sampled (true = common, false = separate for solar and thermal)
       cfc11_effective = .true.                 ! Use "effective" CFC11 in radiative transfer (.true.)
       isnoalb = .true.                         ! Use 4-band snow albedo parameterization (.true.) or default CLASS parameterization (.false.)
       with_solvar = .false.                    ! Account for variability in the incident solar radiation (.true.) or not (.false)
