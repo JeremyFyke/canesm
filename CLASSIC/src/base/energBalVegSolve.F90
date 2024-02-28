@@ -695,12 +695,8 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
       else
         !    evaporation coefficient is moss-controlled for peatland--
         if (ipeatland(i) == 0) then
-#if defined without_agcm_
           ! modify EVBETA to use CEVAP calculated for DSL (G. Meyer, Sept2020)
           EVBETA(I) = MIN(1 / (MAX(CFLUX(I),0.) * RSOILC(I) + 1), CEVAPC(I))
-#else
-          EVBETA(I) = CEVAP(I)
-#endif
         else
           ievap(i) = ievapmoss(i)
           evbeta(i) = cevapmoss(i)
