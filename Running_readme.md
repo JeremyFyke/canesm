@@ -1,10 +1,10 @@
-# Running CanESM/CanAM from version control
+# Running CanESM and its components from version control
 
 ### NB: These instructions only apply to ECCC's machines. No other machines are supported.
 
 ## Introduction
 
-This document describes the five basic steps required to run CanESM5/CanAM from Version Control. If this is
+This document describes the five basic steps required to run CanESM or its components from Version Control. If this is
 your first run, see the section "One time setup" below. For instructions on how to modify the code see 
 [Developing\_readme.md](Developing_readme.md). For more
 information on the system and its rationale see [README.md](README.md) and
@@ -252,7 +252,13 @@ above, to do this:
     mserver_initSCI
     ```
     
-    and following the on-screen prompts. Then execute
+    and following the on-screen prompts, **noting that**:
+    
+      - for `Enter a machine where you will run your maestro server [default maestro5]:` **enter** **`maestro5-u2`**
+      - for `Host to use for hcron. Use full name, such as example. [default hcron-dev1.science.gc.ca]`: **enter** **`hcron-dev5.science.gc.ca`** to target U2 `hcron` servers
+      - if you complaints about a "Preference file not found" in reference to a `.maestrorc` file,  don't worry about it - these are inconsequential
+    
+    Then execute
    
     ```
     mserver
