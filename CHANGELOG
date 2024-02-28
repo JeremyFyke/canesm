@@ -1,3 +1,7 @@
+- 2024-03-31: In the coupler, the field 'O_dQnsdT' is now remapped with the bilinear method (was 2nd 
+                conservative) and a 'dynamic mask' is set up to remove any open ocean cells from the 
+                remapping precess ('O_dQnsdT' is a field that is only used over the sea-ice). 
+
 - 2023-05-02: CanESM runs now store run source directories (typically on homeords) under a canesm_runs
                 subdirectory. Additionally, the data directories are now also stored under a canesm_runs
                 directory.
