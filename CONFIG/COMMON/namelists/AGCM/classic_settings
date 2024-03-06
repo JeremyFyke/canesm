@@ -51,7 +51,7 @@
     !Fire switches
         dofire = .true. ,               ! If true the fire disturbance parameterization is turned on.
 
-            transientPOPD = .false. ,   ! Read in time varying population density or if set to false then use only the year of fixedYearPOPD.
+            transientPOPD = .true. ,   ! Read in time varying population density or if set to false then use only the year of fixedYearPOPD.
             fixedYearPOPD = 1850 ,      ! If transientPOPD = .true., this is ignored.
 
     ! Competition switches:
