@@ -1,5 +1,5 @@
-chksum=00100775 P (vorticity) at model finalization
-chksum=00099382 C (divergence) at model finalization
-chksum=00108564 T (temperature) at model finalization
-chksum=00103474 ES (specific humidity) at model finalization
-chksum=00002193 PS (surface pressure) at model finalization
+chksum=00100586 P (vorticity) at model finalization
+chksum=00099156 C (divergence) at model finalization
+chksum=00108272 T (temperature) at model finalization
+chksum=00103626 ES (specific humidity) at model finalization
+chksum=00002221 PS (surface pressure) at model finalization
