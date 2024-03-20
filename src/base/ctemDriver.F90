@@ -493,6 +493,7 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: fNnetlandveg   !< net terrestrial nitrogen flux, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: redcoeff_vcmax   !< reduction coefficient of V_c,max passed to the photosynthesis subroutine
 
+    ! Vivek trying something
     ! ---------------------------------------------
     ! Local variables:
 
