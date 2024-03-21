@@ -1336,6 +1336,8 @@ contains
       lucemcomrow       => vrot%lucemcom,                 & !< real, dimension(:,:) : 
       lucltrinrow       => vrot%lucltrin,                 & !< real, dimension(:,:) : 
       lucsocinrow       => vrot%lucsocin,                 & !< real, dimension(:,:) : 
+      cproductrow       => vrot%cproduct,                 & !< real, dimension(:,:) : 
+      fproductdecomprow => vrot%fproductdecomp,           & !< real, dimension(:,:) : 
       lucemcomnrow      => vrot%lucemcomn,                & !< real, dimension(:,:) : 
       lucltrinnrow      => vrot%lucltrinn,                & !< real, dimension(:,:) : 
       lucsocinnrow      => vrot%lucsocinn,                & !< real, dimension(:,:) : 
@@ -1569,6 +1571,8 @@ contains
       lucemcomgat       => vgat%lucemcom,                 & !< real, dimension(:) : 
       lucltringat       => vgat%lucltrin,                 & !< real, dimension(:) : 
       lucsocingat       => vgat%lucsocin,                 & !< real, dimension(:) : 
+      cproductgat       => vgat%cproduct,                 & !< real, dimension(:,:) : 
+      fproductdecompgat => vgat%fproductdecomp,           & !< real, dimension(:,:) : 
       lucemcomngat       => vgat%lucemcomn,               & !< real, dimension(:) : 
       lucltrinngat       => vgat%lucltrinn,               & !< real, dimension(:) : 
       lucsocinngat       => vgat%lucsocinn,               & !< real, dimension(:) : 
@@ -1777,6 +1781,7 @@ contains
                   tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                   afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                   burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+                  cproductgat, fproductdecompgat, &
                   lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
                   gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
                   rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
@@ -1853,6 +1858,7 @@ contains
                   tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                   afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                   burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+                  cproductrow, fproductdecomprow, &
                   lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
                   gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
                   rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
@@ -1973,6 +1979,7 @@ contains
                   rmlgat, rmsgat, rmrgat, tltrleafgat, &! Out (Primary)
                   tltrstemgat, tltrrootgat, leaflitrgat, roottempgat, &! Out (Primary)
                   burnfracgat, lucemcomgat, lucltringat, &! Out (Primary)
+                  cproductgat, fproductdecompgat, &! Out (Primary)
                   lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, &! Out (Primary)
                   ch4WetSpecgat, ch4WetDyngat, wetfdyngat, ch4soillsgat, &! Out (Primary)
                   paicgat, slaicgat, &! Out (Primary)
@@ -2073,6 +2080,7 @@ contains
                 tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                 afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                 burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+                cproductrow, fproductdecomprow, &
                 lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, nppvegrow, dstcemls3row, &
                 gavgscmsrow, &
                 rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
@@ -2169,6 +2177,7 @@ contains
                 tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                 afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                 burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+                cproductgat, fproductdecompgat, &
                 lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, nppveggat, dstcemls3gat, &
                 gavgscmsgat, &
                 rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &

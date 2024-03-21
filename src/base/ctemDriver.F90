@@ -68,6 +68,7 @@ contains
                    rml, rms, rmr, tltrleaf, & ! Out (Primary)
                    tltrstem, tltrroot, leaflitr, roottemp, & ! Out (Primary)
                    burnfrac, lucemcom, lucltrin, & ! Out (Primary)
+                   cproduct, fproductdecomp, & ! Out (Primary)
                    lucsocin, lucemcomn, lucltrinn, lucsocinn, dstcemls3, & ! Out (Primary)
                    ch4WetSpec, ch4WetDyn, wetfdyn, ch4soills, & ! Out (Primary)
                    paicgat, slaicgat, & ! Out (Primary)
@@ -340,6 +341,8 @@ contains
     real, dimension(ilg), intent(out) :: lucemcom           !< land use change (luc) related combustion emission losses, u-mol co2/m2.sec
     real, dimension(ilg), intent(out) :: lucltrin           !< luc related inputs to litter pool, u-mol co2/m2.sec
     real, dimension(ilg), intent(out) :: lucsocin           !< luc related inputs to soil c pool, u-mol co2/m2.sec
+    real, dimension(ilg), intent(out) :: cproduct(ilg)      !< LUC products in paper and furniture pools, Kg C/m2
+    real, dimension(ilg), intent(out) :: fproductdecomp(ilg)!< Decomposition of LUC product pools, u-mol CO2-C/m2.s
     real, dimension(ilg), intent(out) :: lucemcomn           !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(ilg), intent(out) :: lucltrinn           !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(ilg), intent(out) :: lucsocinn           !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -493,13 +496,13 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: fNnetlandveg   !< net terrestrial nitrogen flux, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: redcoeff_vcmax   !< reduction coefficient of V_c,max passed to the photosynthesis subroutine
 
-    ! Vivek trying something
     ! ---------------------------------------------
     ! Local variables:
 
     integer :: i, j, k, n, m
     integer :: sort(icc)
     !character(8) :: pftkind
+
     real :: yesfrac_comp(ilg,icc) !<
     real :: fc(ilg)  !< Fraction of grid cell that is covered by canopy
     real :: fg(ilg)  !< Fraction of grid cell that is bare ground.
@@ -758,6 +761,10 @@ contains
     do i = il1,il2
       pvgbioms(i) = vgbiomas(i)          !< vegetation biomass from last time step
       vgbiomas(i) = 0.0
+
+      cproduct(i) = 0.0                  !< initialize to zero, update later in loop 198
+      fproductdecomp(i) = 0.0            !< initialize to zero, update later in loop 198
+
       pgavltms(i) = gavgltms(i)          !< litter mass from last time step
       pgavscms(i) = gavgscms(i)          !< soil c mass from last time step
       do j = iccp1,iccp2 ! do over the bare fraction and the LUC pool
@@ -1080,14 +1087,29 @@ contains
                       vgbiomas, litrfall, gavgltms, litrfallveg, &! Out
                       gavgscms, vgbiomas_veg) ! Out
 
+
+    !! Prepare additional CMIP6 output variables related to land use change
+    do i = il1,il2 ! loop 198
+       cproduct(i) = litrmass(i,iccp2,1) + soilcmas(i,iccp2,1) !< LUC products in paper and furniture pools
+       fproductdecomp(i) = ltresveg(i,iccp2,1) - scresveg(i,iccp2,1) !< Decomposition of LUC product pools
+    enddo ! loop 198
+
+
+
 #if !defined without_agcm_
     !----------------------------------------------------- \
     ! When running coupled to CanESM (32bit), 
     ! adjust gpp and autores (forced C conservation) and other fluxes to
     ! make them consistent with forced C conservation changes
+    ! adjusting only GPP and autores because that's where the non C conservation
+    ! bug appears to be.
 
     do i = il1,il2 ! loop 200
-      diff1 = vgbiomas(i) - pvgbioms(i)
+      ! the diff1 in previous and current vgbiomas is meant to be explained by
+      ! diff2. However, if LUC in on then deforested biomass must be added to
+      ! diff1 because that loss is not explained by diff2 and should not be used
+      ! to adjust gpp and autores 
+      diff1 = vgbiomas(i) - pvgbioms(i) + (lucemcom(i) + lucltrin(i) + lucsocin(i)) * (deltat/963.62)
       diff2 = (gpp(i) - autores(i) - litrfall(i) - &
               dstcemls1(i) - repro_cost_g(i)) * (deltat/963.62)
 

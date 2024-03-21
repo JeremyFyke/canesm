@@ -268,6 +268,7 @@ contains
                      tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                      afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                      burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+                     cproductrow, fproductdecomprow, &
                      lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, nppvegrow, dstcemls3row, &
                      gavgscmsrow, &
                      rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
@@ -363,6 +364,7 @@ contains
                      tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                      afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                      burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+                     cproductgat, fproductdecompgat, &
                      lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, nppveggat, dstcemls3gat, &
                      gavgscmsgat, &
                      rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
@@ -505,6 +507,7 @@ contains
                          wtstatusrow(nlat,nmos,icc), ltstatusrow(nlat,nmos,icc), &
                          burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
                          lucemcomrow(nlat,nmos), lucltrinrow(nlat,nmos), &
+                         cproductrow(nlat,nmos), fproductdecomprow(nlat,nmos), &
                          lucsocinrow(nlat,nmos), lucemcomnrow(nlat,nmos), lucltrinnrow(nlat,nmos), &
                          lucsocinnrow(nlat,nmos), nppvegrow(nlat,nmos,icc), &
                          dstcemls3row(nlat,nmos)
@@ -604,6 +607,7 @@ contains
                         wtstatusgat(ilg,icc), ltstatusgat(ilg,icc), &
                         burnfracgat(ilg), smfuncveggat(ilg,icc), &
                         lucemcomgat(ilg), lucltringat(ilg), &
+                        cproductgat(ilg), fproductdecompgat(ilg), &
                         lucsocingat(ilg), lucemcomngat(ilg), lucltrinngat(ilg), &
                         lucsocinngat(ilg), nppveggat(ilg,icc), &
                         dstcemls3gat(ilg)
@@ -837,6 +841,8 @@ contains
       lucemcomrow(ilmos(k),jlmos(k))    = lucemcomgat(k)
       lucltrinrow(ilmos(k),jlmos(k))    = lucltringat(k)
       lucsocinrow(ilmos(k),jlmos(k))    = lucsocingat(k)
+      cproductrow(ilmos(k),jlmos(k))    = cproductgat(k)
+      fproductdecomprow(ilmos(k),jlmos(k))  = fproductdecompgat(k)
       lucemcomnrow(ilmos(k),jlmos(k))   = lucemcomngat(k)
       lucltrinnrow(ilmos(k),jlmos(k))   = lucltrinngat(k)
       lucsocinnrow(ilmos(k),jlmos(k))   = lucsocinngat(k)
@@ -1155,6 +1161,7 @@ contains
                      tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                      afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                      burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+                     cproductgat, fproductdecompgat, &
                      lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
                      gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
                      rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
@@ -1231,6 +1238,7 @@ contains
                      tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                      afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                      burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+                     cproductrow, fproductdecomprow, &
                      lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
                      gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
                      rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
@@ -1362,6 +1370,7 @@ contains
                          wtstatusgat(ilg,icc), ltstatusgat(ilg,icc), &
                          burnfracgat(ilg), smfuncveggat(ilg,icc), &
                          lucemcomgat(ilg), lucltringat(ilg), &
+                         cproductgat(ilg), fproductdecompgat(ilg), &
                          lucsocingat(ilg), lucemcomngat(ilg), lucltrinngat(ilg), lucsocinngat(ilg),&
                          nppveggat(ilg,icc), &
                          dstcemls3gat(ilg), &
@@ -1453,6 +1462,7 @@ contains
                         wtstatusrow(nlat,nmos,icc), ltstatusrow(nlat,nmos,icc), &
                         burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
                         lucemcomrow(nlat,nmos), lucltrinrow(nlat,nmos), &
+                        cproductrow(nlat,nmos), fproductdecomprow(nlat,nmos), &
                         lucsocinrow(nlat,nmos), lucemcomnrow(nlat,nmos), lucltrinnrow(nlat,nmos), &
                         lucsocinnrow(nlat,nmos), nppvegrow(nlat,nmos,icc), &
                         dstcemls3row(nlat,nmos), tracerCO2rot(nlat,nmos)
@@ -1639,6 +1649,8 @@ contains
       lucemcomgat(k)  = lucemcomrow(ilmos(k),jlmos(k))
       lucltringat(k)  = lucltrinrow(ilmos(k),jlmos(k))
       lucsocingat(k)  = lucsocinrow(ilmos(k),jlmos(k))
+      cproductgat(k)  = cproductrow(ilmos(k),jlmos(k))
+      fproductdecompgat(k) = fproductdecomprow(ilmos(k),jlmos(k))
       lucemcomngat(k)  = lucemcomnrow(ilmos(k),jlmos(k))
       lucltrinngat(k)  = lucltrinnrow(ilmos(k),jlmos(k))
       lucsocinngat(k)  = lucsocinnrow(ilmos(k),jlmos(k))

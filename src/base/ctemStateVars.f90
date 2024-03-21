@@ -220,6 +220,8 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: lucemcom              !< land use change(luc) related combustion emission losses(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(nlat,nmos) :: lucltrin              !< luc related inputs to litter pool(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(nlat,nmos) :: lucsocin              !< luc related inputs to soil c pool(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
+    real, dimension(nlat,nmos) :: cproduct              !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
+    real, dimension(nlat,nmos) :: fproductdecomp        !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
     real, dimension(nlat,nmos) :: lucemcomn   !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(nlat,nmos) :: lucltrinn   !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(nlat,nmos) :: lucsocinn   !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -491,6 +493,8 @@ module ctemStateVars
     real, dimension(ilg)   :: lucemcom   !< land use change (luc) related combustion emission losses, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg)   :: lucltrin   !< luc related inputs to litter pool, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg)   :: lucsocin   !< luc related inputs to soil c pool, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
+    real, dimension(ilg)   :: cproduct   !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
+    real, dimension(ilg)   :: fproductdecomp  !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
     real, dimension(ilg)   :: lucemcomn   !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(ilg)   :: lucltrinn   !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(ilg)   :: lucsocinn   !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -798,6 +802,8 @@ contains
     vrot%lucemcom = 0.0
     vrot%lucltrin = 0.0
     vrot%lucsocin = 0.0
+    vrot%cproduct = 0.0
+    vrot%fproductdecomp = 0.0
     vrot%lucemcomn = 0.0
     vrot%lucltrinn = 0.0
     vrot%lucsocinn = 0.0
@@ -1322,6 +1328,8 @@ contains
     print *, 'lucemcom ', vrot%lucemcom
     print *, 'lucltrin ', vrot%lucltrin
     print *, 'lucsocin ', vrot%lucsocin
+    print *, 'cproduct ', vrot%cproduct
+    print *, 'fproductdecomp ', vrot%fproductdecomp
     print *, 'npp ', vrot%npp
     print *, 'nep ', vrot%nep
     print *, 'nbp ', vrot%nbp
@@ -1531,6 +1539,8 @@ contains
     print *, 'lucemcom ', vgat%lucemcom
     print *, 'lucltrin ', vgat%lucltrin
     print *, 'lucsocin ', vgat%lucsocin
+    print *, 'cproduct ', vgat%cproduct
+    print *, 'fproductdecomp ', vgat%fproductdecomp
     print *, 'npp ', vgat%npp
     print *, 'nep ', vgat%nep
     print *, 'nbp ', vgat%nbp
