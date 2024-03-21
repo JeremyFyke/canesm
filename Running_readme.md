@@ -54,7 +54,7 @@ information on the system and its rationale see [README.md](README.md) and
     will place the proper scripts on your `$PATH`, noting that the environment
     file will need to be re-sourced if you log out.
 
-3. **Set your configuration settings**
+3. **Set your configuration settings in `canesm.cfg` and run `config-canesm`**
 
     Edit the file `canesm.cfg`, to set dates and run options, as documented in
     that file, and then generate the downstream config files by executing `config-canesm`, i.e.
@@ -66,6 +66,8 @@ information on the system and its rationale see [README.md](README.md) and
     
     This will produce the config files **that get used by the run** and store them in a
     local `config` directory.
+    
+    **Note**: unless you run `config-canesm`, your changes to `canesm.cfg` won't take effect.
     
 4. **Compile the executables**
 
