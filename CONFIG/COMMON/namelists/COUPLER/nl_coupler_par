@@ -35,6 +35,7 @@
   water_flux    = "conservative" ! Freshwater fluxes
   heat_flux     = "conserve_2nd" ! Heat fluxes
   windspeed     = "bilinear" ! Wind speed modulus
+  ice_sens      = "bilinear_dyn_ice_mask" ! non-Solar sensitivity over ice
   ice_melt      = "conserve_2nd" ! Top and bottom ice melt
   pressure      = "bilinear" ! Surface pressure
   tracer        = "bilinear" ! Atmospheric tracer concentrations
