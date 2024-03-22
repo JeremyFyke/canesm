@@ -1,6 +1,5 @@
 &main_coupler_par
-  ! The following values are set by the make_job script and are static over the course of a run, and
-  ! are only required by cpl_main
+  ! The following values are static over the course of a run and only needed by the coupler exec
   env_runid = "default"                   ! The model's runid
   windstress_remap = "bilinear"           ! The regridding option to use for windstress
   landfrac_bug = .false.                  ! If true, retain the CanESM5, p1 land fraction errors in Antarctica
