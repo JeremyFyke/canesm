@@ -161,9 +161,9 @@
                     "ulimit" : "-all -s unlimited || :"
                 }
             },
-            "input_file_database" : "/project/p/pjk/CP4C/forcing_data/databases/datapath.db",
-            "canam_rtd_staging_dir" : "/project/p/pjk/CP4C/rtdfiles/canam",
-            "cannemo_rtd_staging_dir" : "/project/p/pjk/CP4C/rtdfiles/cannemo",
+            "input_file_database" : "/project/c/cp4c/cp4c/forcing_data/databases/datapath.db",
+            "canam_rtd_staging_dir" : "/project/c/cp4c/cp4c/rtdfiles/canam",
+            "cannemo_rtd_staging_dir" : "/project/c/cp4c/cp4c/rtdfiles/cannemo",
             "scratch_dir" : "${SCRATCH}",
             "storage_dir" : "${SCRATCH}",
             "batch_commands" : {
