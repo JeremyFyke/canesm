@@ -115,7 +115,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
   !
   real :: DELTA_CO2(ILG)
   real :: N_EFFECT(ILG)
-  logical :: SMOOTH, MIN2, MIN3
+  logical :: SMOOTH, MIN2, MIN3, NcycleConnect_on
   !
   real :: TEMP_PHI1, TEMP_PHI2, EA, EASAT, T_TEMP(ILG)
   !     -----------------------------------------------------------------
@@ -139,9 +139,12 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
   !
   !     --------------------------------------------------------------
   !
+  !     DECIDE IF WE WANT THE NITROGEN CYCLE AND PHOTOYSTHESIS CONNECTED
+  !     FOR DIAGNOSTIC PURPOSES. WHEN SET TO FALSE THE MODEL WILL RUN WITH
+  !     N CYCLING ON BUT NITROGEN LIMITATION WILL NOT IMPACT VCMAX
   !
-
-
+  NcycleConnect_on = .true.
+  !
   !
   !     --------------------------------------------------------------
   !
@@ -459,7 +462,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
           !!
           !> Making Vcmax dependent on the leaf Nitrogen content
  
-          if (Ncycle_on) then
+          if (Ncycle_on .and. NcycleConnect_on) then
  
             NGLEAFMAS0(I,M) = NGLEAFMAS(I,M) / FPAR(I,M)
  
@@ -833,7 +836,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
     !> LIMIT N_EFFECT TO MAX OF 1.0 SO THAT NO UP-REGULATION OCCURS
     N_EFFECT(I) = MIN(1.0,N_EFFECT(I))
 
-    if (Ncycle_on) N_EFFECT(I) = 1.0
+    if (Ncycle_on .and. NcycleConnect_on) N_EFFECT(I) = 1.0
 
   end do ! loop 641
   !>
