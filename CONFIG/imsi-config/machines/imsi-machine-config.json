@@ -187,7 +187,7 @@
                 "pes_per_node" : 40,
                 "submit_prefix" : "ssh nia-login01 ",
                 "directives" : [
-                    "--time=02:00:00",
+                    "--time=03:00:00",
                     "--nodes=6",
                     "--ntasks-per-node=40",
                     "--job-name=run_canesm"
