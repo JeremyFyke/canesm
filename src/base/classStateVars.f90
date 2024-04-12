@@ -824,6 +824,8 @@ module classStateVars
     real, dimension(nlat) :: FSINACC_YR  !< Downwelling shortwave radiation above surface \f$[W m^{-2} ]\f$
     real, dimension(nlat) :: FLINACC_YR  !< Downwelling longwave radiation above surface \f$[W m^{-2} ]\f$
     real, dimension(nlat) :: HFSACC_YR   !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
+    real, dimension(nlat) :: ROFBACC_YR   !< Base flow from bottom of the soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
+    real, dimension(nlat) :: OVRACC_YR   !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     real, dimension(nlat) :: QEVPACC_YR  !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
     real, dimension(nlat) :: ROFACC_YR   !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(nlat) :: PREACC_YR   !< Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$
@@ -932,6 +934,8 @@ contains
       class_out%FSINACC_YR(I) = 0.
       class_out%FLINACC_YR(I) = 0.
       class_out%HFSACC_YR(I) = 0.
+      class_out%ROFBACC_YR(I) = 0.
+      class_out%OVRACC_YR(I) = 0.
       class_out%QEVPACC_YR(I) = 0.
       class_out%ROFACC_YR(I) = 0.
       class_out%PREACC_YR(I) = 0.
