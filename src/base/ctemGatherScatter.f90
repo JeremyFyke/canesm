@@ -268,7 +268,7 @@ contains
                      tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                      afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                      burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
-                     cproductrow, fproductdecomprow, &
+                     cproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, &
                      lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, nppvegrow, dstcemls3row, &
                      gavgscmsrow, &
                      rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
@@ -364,7 +364,7 @@ contains
                      tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                      afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                      burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
-                     cproductgat, fproductdecompgat, &
+                     cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, &
                      lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, nppveggat, dstcemls3gat, &
                      gavgscmsgat, &
                      rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
@@ -508,6 +508,7 @@ contains
                          burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
                          lucemcomrow(nlat,nmos), lucltrinrow(nlat,nmos), &
                          cproductrow(nlat,nmos), fproductdecomprow(nlat,nmos), &
+                         nMineralNH4row(nlat,nmos), nMineralNO3row(nlat,nmos), nVegrow(nlat,nmos), nLitterrow(nlat,nmos), nSoilrow(nlat,nmos), &
                          lucsocinrow(nlat,nmos), lucemcomnrow(nlat,nmos), lucltrinnrow(nlat,nmos), &
                          lucsocinnrow(nlat,nmos), nppvegrow(nlat,nmos,icc), &
                          dstcemls3row(nlat,nmos)
@@ -608,6 +609,7 @@ contains
                         burnfracgat(ilg), smfuncveggat(ilg,icc), &
                         lucemcomgat(ilg), lucltringat(ilg), &
                         cproductgat(ilg), fproductdecompgat(ilg), &
+                        nMineralNH4gat(ilg), nMineralNO3gat(ilg), nVeggat(ilg), nLittergat(ilg), nSoilgat(ilg), &
                         lucsocingat(ilg), lucemcomngat(ilg), lucltrinngat(ilg), &
                         lucsocinngat(ilg), nppveggat(ilg,icc), &
                         dstcemls3gat(ilg)
@@ -843,6 +845,11 @@ contains
       lucsocinrow(ilmos(k),jlmos(k))    = lucsocingat(k)
       cproductrow(ilmos(k),jlmos(k))    = cproductgat(k)
       fproductdecomprow(ilmos(k),jlmos(k))  = fproductdecompgat(k)
+      nMineralNH4row(ilmos(k),jlmos(k)) = nMineralNH4gat(k) 
+      nMineralNO3row(ilmos(k),jlmos(k)) = nMineralNO3gat(k)
+      nVegrow(ilmos(k),jlmos(k)) = nVeggat(k)
+      nLitterrow(ilmos(k),jlmos(k))= nLittergat(k)
+      nSoilrow(ilmos(k),jlmos(k)) = nSoilgat(k)
       lucemcomnrow(ilmos(k),jlmos(k))   = lucemcomngat(k)
       lucltrinnrow(ilmos(k),jlmos(k))   = lucltrinngat(k)
       lucsocinnrow(ilmos(k),jlmos(k))   = lucsocinngat(k)
@@ -1161,7 +1168,7 @@ contains
                      tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                      afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                      burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
-                     cproductgat, fproductdecompgat, &
+                     cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, &
                      lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
                      gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
                      rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
@@ -1238,7 +1245,7 @@ contains
                      tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                      afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                      burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
-                     cproductrow, fproductdecomprow, &
+                     cproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, &
                      lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
                      gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
                      rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
@@ -1371,6 +1378,7 @@ contains
                          burnfracgat(ilg), smfuncveggat(ilg,icc), &
                          lucemcomgat(ilg), lucltringat(ilg), &
                          cproductgat(ilg), fproductdecompgat(ilg), &
+                         nMineralNH4gat(ilg), nMineralNO3gat(ilg), nVeggat(ilg), nLittergat(ilg), nSoilgat(ilg), &
                          lucsocingat(ilg), lucemcomngat(ilg), lucltrinngat(ilg), lucsocinngat(ilg),&
                          nppveggat(ilg,icc), &
                          dstcemls3gat(ilg), &
@@ -1463,6 +1471,7 @@ contains
                         burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
                         lucemcomrow(nlat,nmos), lucltrinrow(nlat,nmos), &
                         cproductrow(nlat,nmos), fproductdecomprow(nlat,nmos), &
+                        nMineralNH4row(nlat,nmos), nMineralNO3row(nlat,nmos), nVegrow(nlat,nmos), nLitterrow(nlat,nmos), nSoilrow(nlat,nmos), &
                         lucsocinrow(nlat,nmos), lucemcomnrow(nlat,nmos), lucltrinnrow(nlat,nmos), &
                         lucsocinnrow(nlat,nmos), nppvegrow(nlat,nmos,icc), &
                         dstcemls3row(nlat,nmos), tracerCO2rot(nlat,nmos)
@@ -1651,6 +1660,11 @@ contains
       lucsocingat(k)  = lucsocinrow(ilmos(k),jlmos(k))
       cproductgat(k)  = cproductrow(ilmos(k),jlmos(k))
       fproductdecompgat(k) = fproductdecomprow(ilmos(k),jlmos(k))
+      nMineralNH4gat(k) = nMineralNH4row(ilmos(k),jlmos(k))
+      nMineralNO3gat(k) = nMineralNO3row(ilmos(k),jlmos(k))
+      nVeggat(k) = nVegrow(ilmos(k),jlmos(k))
+      nLittergat(k) = nLitterrow(ilmos(k),jlmos(k))
+      nSoilgat(k) = nSoilrow(ilmos(k),jlmos(k))
       lucemcomngat(k)  = lucemcomnrow(ilmos(k),jlmos(k))
       lucltrinngat(k)  = lucltrinnrow(ilmos(k),jlmos(k))
       lucsocinngat(k)  = lucsocinnrow(ilmos(k),jlmos(k))

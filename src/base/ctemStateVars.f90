@@ -222,6 +222,11 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: lucsocin              !< luc related inputs to soil c pool(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(nlat,nmos) :: cproduct              !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
     real, dimension(nlat,nmos) :: fproductdecomp        !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
+    real, dimension(nlat,nmos) :: nMineralNH4         !< Grid average NH4 mass (for CanESM), --add--
+    real, dimension(nlat,nmos) :: nMineralNO3         !< Grid average NO3 mass (for CanESM), --add--
+    real, dimension(nlat,nmos) :: nVeg                !< Grid average vegetation N mass (for CanESM), --add--
+    real, dimension(nlat,nmos) :: nLitter             !< Grid average litter N mass (for CanESM), --add--
+    real, dimension(nlat,nmos) :: nSoil               !< Grid average soil N mass mass (for CanESM), --add--
     real, dimension(nlat,nmos) :: lucemcomn   !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(nlat,nmos) :: lucltrinn   !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(nlat,nmos) :: lucsocinn   !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -495,6 +500,11 @@ module ctemStateVars
     real, dimension(ilg)   :: lucsocin   !< luc related inputs to soil c pool, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg)   :: cproduct   !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
     real, dimension(ilg)   :: fproductdecomp  !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
+    real, dimension(ilg)   :: nMineralNH4         !< Grid average NH4 mass (for CanESM), --add--
+    real, dimension(ilg)   :: nMineralNO3         !< Grid average NO3 mass (for CanESM), --add--
+    real, dimension(ilg)   :: nVeg                !< Grid average vegetation N mass (for CanESM), --add--
+    real, dimension(ilg)   :: nLitter             !< Grid average litter N mass (for CanESM), --add--
+    real, dimension(ilg)   :: nSoil               !< Grid average soil N mass mass (for CanESM), --add--
     real, dimension(ilg)   :: lucemcomn   !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(ilg)   :: lucltrinn   !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(ilg)   :: lucsocinn   !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -804,6 +814,11 @@ contains
     vrot%lucsocin = 0.0
     vrot%cproduct = 0.0
     vrot%fproductdecomp = 0.0
+    vrot%nMineralNH4 = 0.0
+    vrot%nMineralNO3 = 0.0
+    vrot%nVeg = 0.0
+    vrot%nLitter = 0.0
+    vrot%nSoil = 0.0
     vrot%lucemcomn = 0.0
     vrot%lucltrinn = 0.0
     vrot%lucsocinn = 0.0

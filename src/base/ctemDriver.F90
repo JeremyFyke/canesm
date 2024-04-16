@@ -68,7 +68,7 @@ contains
                    rml, rms, rmr, tltrleaf, & ! Out (Primary)
                    tltrstem, tltrroot, leaflitr, roottemp, & ! Out (Primary)
                    burnfrac, lucemcom, lucltrin, & ! Out (Primary)
-                   cproduct, fproductdecomp, & ! Out (Primary)
+                   cproduct, fproductdecomp, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, & ! Out (Primary)
                    lucsocin, lucemcomn, lucltrinn, lucsocinn, dstcemls3, & ! Out (Primary)
                    ch4WetSpec, ch4WetDyn, wetfdyn, ch4soills, & ! Out (Primary)
                    paicgat, slaicgat, & ! Out (Primary)
@@ -343,6 +343,11 @@ contains
     real, dimension(ilg), intent(out) :: lucsocin           !< luc related inputs to soil c pool, u-mol co2/m2.sec
     real, dimension(ilg), intent(out) :: cproduct(ilg)      !< LUC products in paper and furniture pools, Kg C/m2
     real, dimension(ilg), intent(out) :: fproductdecomp(ilg)!< Decomposition of LUC product pools, u-mol CO2-C/m2.s
+    real, dimension(ilg), intent(out) :: nMineralNH4gat(ilg)!< Grid average NH4 mass (for CanESM), --add--
+    real, dimension(ilg), intent(out) :: nMineralNO3gat(ilg)!< Grid average NO3 mass (for CanESM), --add--
+    real, dimension(ilg), intent(out) :: nVeggat(ilg)       !< Grid average vegetation N mass (for CanESM), --add--
+    real, dimension(ilg), intent(out) :: nLittergat(ilg)    !< Grid average litter N mass (for CanESM), --add--
+    real, dimension(ilg), intent(out) :: nSoilgat(ilg)      !< Grid average soil N mass mass (for CanESM), --add--
     real, dimension(ilg), intent(out) :: lucemcomn           !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(ilg), intent(out) :: lucltrinn           !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(ilg), intent(out) :: lucsocinn           !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -765,6 +770,12 @@ contains
       cproduct(i) = 0.0                  !< initialize to zero, update later in loop 198
       fproductdecomp(i) = 0.0            !< initialize to zero, update later in loop 198
 
+      nMineralNH4gat(i) = 0.0            !< initialize to zero, update later right after N cycle is called
+      nMineralNO3gat(i) = 0.0            !< initialize to zero, update later right after N cycle is called
+      nVeggat(i) = 0.0            !< initialize to zero, update later right after N cycle is called
+      nLittergat(i) = 0.0            !< initialize to zero, update later right after N cycle is called
+      nSoilgat(i) = 0.0            !< initialize to zero, update later right after N cycle is called
+
       pgavltms(i) = gavgltms(i)          !< litter mass from last time step
       pgavscms(i) = gavgscms(i)          !< soil c mass from last time step
       do j = iccp1,iccp2 ! do over the bare fraction and the LUC pool
@@ -1094,8 +1105,6 @@ contains
        fproductdecomp(i) = ltresveg(i,iccp2,1) - scresveg(i,iccp2,1) !< Decomposition of LUC product pools
     enddo ! loop 198
 
-
-
 #if !defined without_agcm_
     !----------------------------------------------------- \
     ! When running coupled to CanESM (32bit), 
@@ -1274,6 +1283,22 @@ contains
                        nmineralveg_humus, netnmineralveg, nimmobilveg_nh4, & ! Out
                        nimmobilveg_no3, nvgbiomas_veg, & ! Out
                        fNnetlandveg, redcoeff_vcmax) ! Out
+
+      ! Calculate grid average values for CanESM
+      do i = il1,il2
+        do j = 1,icc
+          nMineralNH4gat(i) = nMineralNH4gat(i) + nh4_mass(i,j) * fcancmx(i,j)
+          nMineralNO3gat(i) = nMineralNO3gat(i) + no3_mass(i,j) * fcancmx(i,j)
+          nVeggat(i) = nVeggat(i) + nvgbiomas_veg(i,j) * fcancmx(i,j)
+          nLittergat(i) = nLittergat(i) + nlitrmass(i,j) * fcancmx(i,j)
+          nSoilgat(i) = nSoilgat(i) + soilnmas(i,j) * fcancmx(i,j)
+        end do
+          nMineralNH4gat(i) = nMineralNH4gat(i) + nh4_mass(i,iccp1) * barefrac(i)
+          nMineralNO3gat(i) = nMineralNO3gat(i) + no3_mass(i,iccp1) * barefrac(i)
+          nLittergat(i) = nLittergat(i) + nlitrmass(i,iccp1) * barefrac(i)
+          nSoilgat(i) = nSoilgat(i) + soilnmas(i,iccp1) * barefrac(i)
+      enddo
+
     end if ! N cycle
 
     ! Final error check to make sure the non-structural and structural
