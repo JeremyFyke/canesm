@@ -152,7 +152,8 @@ Official branches in CanESM
     
        * ``vM.m_release``
           this is a tempory branch, used to activate new physics and include major new
-          components for testing. The release branch is created from the previous minor release,
+          components for testing. It is intended to test climate changing modifications.
+          The release branch is created from the previous minor release,
           and kept up to date with `develop_canesm` during its life. After the official
           release tag is minted, the release branch is merged back to `canesm` and 
           ``develop_canesm``, and is then deleted.
