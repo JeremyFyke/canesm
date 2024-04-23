@@ -124,7 +124,7 @@ contains
                                           Fmax_root, min_ns2t_r, rootmassmax, &
                                           ccost_coeff, &
                                           classpfts, ctempfts, iccp2, humicfac_bg, &
-                                          deltat, tolrance
+                                          deltat, tolrance, convertg2kg
     use landuseChange,             only : luc
     use competitionScheme,         only : bioclim, existence, competition, expansion
     use disturbance_scheme,        only : disturbance
@@ -1287,16 +1287,16 @@ contains
       ! Calculate grid average values for CanESM
       do i = il1,il2
         do j = 1,icc
-          nMineralNH4(i) = nMineralNH4(i) + nh4_mass(i,j) * fcancmx(i,j)
-          nMineralNO3(i) = nMineralNO3(i) + no3_mass(i,j) * fcancmx(i,j)
-          nVeg(i) = nVeg(i) + nvgbiomas_veg(i,j) * fcancmx(i,j)
-          nLitter(i) = nLitter(i) + nlitrmass(i,j) * fcancmx(i,j)
-          nSoil(i) = nSoil(i) + soilnmas(i,j) * fcancmx(i,j)
+          nMineralNH4(i) = nMineralNH4(i) + nh4_mass(i,j) * fcancmx(i,j) * convertg2kg
+          nMineralNO3(i) = nMineralNO3(i) + no3_mass(i,j) * fcancmx(i,j) * convertg2kg
+          nVeg(i) = nVeg(i) + nvgbiomas_veg(i,j) * fcancmx(i,j) * convertg2kg
+          nLitter(i) = nLitter(i) + nlitrmass(i,j) * fcancmx(i,j) * convertg2kg
+          nSoil(i) = nSoil(i) + soilnmas(i,j) * fcancmx(i,j) * convertg2kg
         end do
-          nMineralNH4(i) = nMineralNH4(i) + nh4_mass(i,iccp1) * barefrac(i)
-          nMineralNO3(i) = nMineralNO3(i) + no3_mass(i,iccp1) * barefrac(i)
-          nLitter(i) = nLitter(i) + nlitrmass(i,iccp1) * barefrac(i)
-          nSoil(i) = nSoil(i) + soilnmas(i,iccp1) * barefrac(i)
+          nMineralNH4(i) = nMineralNH4(i) + nh4_mass(i,iccp1) * barefrac(i) * convertg2kg
+          nMineralNO3(i) = nMineralNO3(i) + no3_mass(i,iccp1) * barefrac(i) * convertg2kg
+          nLitter(i) = nLitter(i) + nlitrmass(i,iccp1) * barefrac(i) * convertg2kg
+          nSoil(i) = nSoil(i) + soilnmas(i,iccp1) * barefrac(i) * convertg2kg
       enddo
 
     end if ! N cycle
