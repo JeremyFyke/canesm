@@ -1262,6 +1262,35 @@
             ],
             "tier":"3"
         },
+    "pdControl":{
+        "activity_id":[
+            "CMIP"
+        ],
+        "additional_allowed_model_components":[
+            "AER",
+            "CHEM",
+            "BGC"
+        ],
+        "description":"DECK: present-day (year 2000) control with CO2 specified at 1985 which is used for tuning excercises",
+        "end_year":"",
+        "experiment":"present-day (year 2000) control",
+        "experiment_id":"pdControl",
+        "min_number_yrs_per_sim":"500",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "required_model_components":[
+            "AOGCM"
+        ],
+        "start_year":"",
+        "sub_experiment_id":[
+            "none"
+        ],
+        "tier":"3"
+    },
     "racControl":{
         "activity_id":[
             "CMIP"
