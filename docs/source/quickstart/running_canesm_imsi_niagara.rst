@@ -14,9 +14,7 @@ To get a pre-installed, stable version of imsi, and some required modules:
 
 .. code-block:: bash
 
-    module load git
-    module load python/3.9.8
-    source /project/c/cp4c/cp4c/pyenvs/pyenv-imsi-cp4c-0.3/bin/activate
+    source /project/c/cp4c/cp4c/pyenvs/pyenv-imsi-cp4c-0.3b/bin/activate
 
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
