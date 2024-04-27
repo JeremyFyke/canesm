@@ -17,10 +17,9 @@
                                 "mpiprocs" : 32,
                                 "ompthreads" : 2
                             },
-                            "cpp_defs" : {
-                                "cppdef_sizes.h" :{
-                                    "add" : {},
-                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                            "namelists" : {
+                                "canam_settings": {
+                                    "nnodex" : 32
                                 }
                             }
                         },
@@ -50,10 +49,9 @@
                                 "mpiprocs" : 32,
                                 "ompthreads" : 3
                             },
-                            "cpp_defs" : {
-                                "cppdef_sizes.h" :{
-                                    "add" : {},
-                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                            "namelists" : {
+                                "canam_settings": {
+                                    "nnodex" : 32
                                 }
                             }
                         },
@@ -83,10 +81,9 @@
                                 "mpiprocs" : 32,
                                 "ompthreads" : 4
                             },
-                            "cpp_defs" : {
-                                "cppdef_sizes.h" :{
-                                    "add" : {},
-                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                            "namelists" : {
+                                "canam_settings": {
+                                    "nnodex" : 32
                                 }
                             }
                         },
@@ -116,10 +113,9 @@
                                 "mpiprocs" : 32,
                                 "ompthreads" : 2
                             },
-                            "cpp_defs" : {
-                                "cppdef_sizes.h" :{
-                                    "add" : {},
-                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                            "namelists" : {
+                                "canam_settings": {
+                                    "nnodex" : 32
                                 }
                             }
                         },
@@ -149,10 +145,9 @@
                                 "mpiprocs" : 32,
                                 "ompthreads" : 2
                             },
-                            "cpp_defs" : {
-                                "cppdef_sizes.h" :{
-                                    "add" : {},
-                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                            "namelists" : {
+                                "canam_settings": {
+                                    "nnodex" : 32
                                 }
                             }
                         },
@@ -182,10 +177,9 @@
                                 "mpiprocs" : 32,
                                 "ompthreads" : 2
                             },
-                            "cpp_defs" : {
-                                "cppdef_sizes.h" :{
-                                    "add" : {},
-                                    "replace" : {"#define _PAR_NNODE_A             32": "#define _PAR_NNODE_A             32"}
+                            "namelists" : {
+                                "canam_settings": {
+                                    "nnodex" : 32
                                 }
                             }
                         },
