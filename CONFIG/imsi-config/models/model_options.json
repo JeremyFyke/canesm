@@ -18,8 +18,10 @@
                                 "ompthreads" : 2
                             },
                             "namelists" : {
-                                "canam_settings": {
-                                    "nnodex" : 32
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
                                 }
                             }
                         },
@@ -50,8 +52,10 @@
                                 "ompthreads" : 3
                             },
                             "namelists" : {
-                                "canam_settings": {
-                                    "nnodex" : 32
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
                                 }
                             }
                         },
@@ -82,8 +86,10 @@
                                 "ompthreads" : 4
                             },
                             "namelists" : {
-                                "canam_settings": {
-                                    "nnodex" : 32
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
                                 }
                             }
                         },
@@ -114,8 +120,10 @@
                                 "ompthreads" : 2
                             },
                             "namelists" : {
-                                "canam_settings": {
-                                    "nnodex" : 32
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
                                 }
                             }
                         },
@@ -146,8 +154,10 @@
                                 "ompthreads" : 2
                             },
                             "namelists" : {
-                                "canam_settings": {
-                                    "nnodex" : 32
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
                                 }
                             }
                         },
@@ -178,8 +188,10 @@
                                 "ompthreads" : 2
                             },
                             "namelists" : {
-                                "canam_settings": {
-                                    "nnodex" : 32
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
                                 }
                             }
                         },
