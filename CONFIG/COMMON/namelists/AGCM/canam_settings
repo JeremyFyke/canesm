@@ -295,7 +295,7 @@
       ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
       ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
       ap_facacc = 15.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
-      ap_cdnc_fac = 60              ! Sacling factor for cloud droplet number concentration in cond11.f
+      ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
       ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
       ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
       ap_weight = 0.75              ! downdraft evaporation efficiency in cldprpc.f
@@ -305,7 +305,7 @@
       ap_c0fac = 0.02               ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
       ap_csigma = 0.2               ! Large-scale variance in statistical cloud scheme in statcld5.f
       ap_scale_cvsg = 3.0E-3        ! Convective variance in statistical cloud scheme in statcld5.f
-      ap_gamma = 5                  ! (scprp8, trnasc10)
+      ap_gamma = 5                  ! (scprp8, transc10)
       ap_amu = 4.5                  ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
       ap_aphi = 4.E-04              ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
       ap_deep_conv_vmasfc = 0.5     ! virtual mass parameter (cldprpcaed.F90)
