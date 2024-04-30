@@ -13,6 +13,8 @@ module mainCore
 
 contains
 
+!S.R.C. TEST
+
   !> \ingroup main_core_driver
   !> @{
   !>
