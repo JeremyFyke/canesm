@@ -46,38 +46,38 @@ export canesm_diag_decks='delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtr
 # These are the actual diagnostic shell scripts, submitted to run in parallel
 
 export cwd=$PWD
-mkdir nemo_rebuild
+#mkdir nemo_rebuild
 
-echo "Run nemo_rebuild:"
-( cd nemo_rebuild ; source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh )
+#echo "Run nemo_rebuild:"
+#( cd nemo_rebuild ; source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh )
 
-echo "Run gcmpak:"
-mkdir gcmpak
+#echo "Run gcmpak:"
+#mkdir gcmpak
 
-( cd gcmpak ;  ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmpak.sh )
+#( cd gcmpak ;  ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmpak.sh )
 
-echo "Run nemo RTD:"
-mkdir nemo_rtd
-(cd nemo_rtd ;  source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_runtime_diag.sh )
+#echo "Run nemo RTD:"
+#mkdir nemo_rtd
+#(cd nemo_rtd ;  source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_runtime_diag.sh )
 
-echo "Run rtdiag74:"
-mkdir canam_rtd
-(cd canam_rtd ; ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh )
+#echo "Run rtdiag74:"
+#mkdir canam_rtd
+#(cd canam_rtd ; ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh )
 
-echo "Run AGCM monthly diagnostics"
-mkdir canam_diag
-(cd canam_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/agcm_diag.tsk
-)
+#echo "Run AGCM monthly diagnostics"
+#mkdir canam_diag
+#(cd canam_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/agcm_diag.tsk
+#)
 
-echo "Run AGCM file splitting"
-mkdir canam_split
-(cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk
-)
+#echo "Run AGCM file splitting"
+#mkdir canam_split
+#(cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk
+#)
 
-echo "Run OGCM monthly diagnostics"
-mkdir ocean_diag
-(cd ocean_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/ocean_diag.tsk
-)
+#echo "Run OGCM monthly diagnostics"
+#mkdir ocean_diag
+#(cd ocean_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/ocean_diag.tsk
+#)
 
 echo "Run netcdf conversion"
 #-- get the run conversion tables if not already created
@@ -112,6 +112,9 @@ fi
 mkdir ncconv
 ( cd ncconv;\
   source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/wrap_up_loop/netcdf_conv.tsk )
+
+echo "FINISHED CONVERSION!"
+exit 1
 
 # cleanup
 source clean_run_files.sh
