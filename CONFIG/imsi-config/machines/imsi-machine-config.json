@@ -106,7 +106,8 @@
                 "all": {
                     "ulimit" : "-all -s unlimited || :",
                     ". ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl" : "",
-                    ". ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01" : "" 
+                    ". ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01" : "",
+                    "export PATH=${PATH}:/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin" : ""
                 }
             },
             "canam_rtd_staging_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam",
