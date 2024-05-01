@@ -45,7 +45,7 @@ export canesm_diag_decks='delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtr
 
 # These are the actual diagnostic shell scripts, submitted to run in parallel
 
-export cwd=$PWD
+#export cwd=$PWD
 #mkdir nemo_rebuild
 
 #echo "Run nemo_rebuild:"
