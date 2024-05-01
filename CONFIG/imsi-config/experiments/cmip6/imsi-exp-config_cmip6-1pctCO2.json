@@ -1,0 +1,21 @@
+{
+    "experiments" : {
+        "cmip6-1pctCO2":{
+            "experiment_id": "1pctCO2",
+            "inherits_from": "cmip6-piControl",
+            "start_year": "1850",
+            "end_year":"1919",
+            "components": {
+                "CanAM": {
+                    "namelists" : {
+                        "canam_settings": {
+                            "phys_options" : {
+                                "co2_1ppy" : ".true."
+                            }
+                        }              
+                    }
+                }    
+            }
+        }
+    }
+}
