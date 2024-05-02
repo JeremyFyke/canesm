@@ -1262,6 +1262,72 @@
             ],
             "tier":"3"
         },
+    "core-ny":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
+        ],
+        "additional_allowed_model_components":[],
+        "experiment":"Ocean-only experiment forced by the COREv2 normal year forcing and initialized from observation",
+        "experiment_id":"core-ny",
+        "parent_activity_id":[
+            "no parent"
+        ],
+        "parent_experiment_id":[
+            "omip1"
+        ],
+        "required_model_components":[
+             "OGCM",
+             "BGC"
+        ],
+        "sub_experiment_id":[
+             "none"
+        ]
+    },
+    "omip1-spinup":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
+        ],
+        "additional_allowed_model_components":[],
+        "experiment":"Spinup for OMIP experiment forced by Large and Yeager (CORE-2, NCEP) atmospheric data set and initialized from observation",
+        "experiment_id":"omip1-spinup",
+        "parent_activity_id":[
+            "no parent"
+        ],
+        "parent_experiment_id":[
+            "omip1-spunup"
+        ],
+        "required_model_components":[
+             "OGCM",
+             "BGC"
+        ],
+        "sub_experiment_id":[
+             "none"
+        ]
+    },
+    "ocn-canesm5-picontol":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
+        ],
+        "additional_allowed_model_components":[],
+        "experiment":"OCN experiment forced by CanESM5 interannual, from pre-industriual control run years 2201-2299",
+        "experiment_id":"ocn-canesm5-picontol",
+        "parent_activity_id":[
+            "no parent"
+        ],
+        "parent_experiment_id":[
+            "piControl"
+        ],
+        "required_model_components":[
+             "OGCM",
+             "BGC"
+        ],
+        "sub_experiment_id":[
+             "none"
+        ]
+    },
     "racControl":{
         "activity_id":[
             "CMIP"
