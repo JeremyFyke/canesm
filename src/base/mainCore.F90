@@ -5,8 +5,6 @@
 !! This driver program calls the model physics and biogeochemical subroutines,
 !! manages the run and the coupling between CLASS and CTEM.
 
-!test S.R.C
-
 module mainCore
 
   implicit none
