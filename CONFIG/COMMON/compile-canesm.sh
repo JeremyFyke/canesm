@@ -263,7 +263,7 @@ function check_CanAM_compilation_and_store_execs(){
 
 function compile_CanCPL(){
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    # TODO: at some point we should just switch to using the productive mkmf system
+    # TODO: at some point we should just switch to using the production mkmf system
     #       permanently. But it will result in an answer change, so wait until we're
     #       ready to accept that
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -404,15 +404,19 @@ cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
 echo "Compiling!"
 if (( compile_agcm == 1)); then
+    echo "  compiling AGCM ..."
     ( compile_CanAM   > $canam_bld_log 2>&1)   &
 fi
 if (( compile_coupler == 1)); then
+    echo "  compiling Coupler ..."
     ( compile_CanCPL  > $cancpl_bld_log 2>&1)  &
 fi
 if (( compile_nemo == 1 )); then
+    echo "  compiling Ocean ..."
     ( compile_CanNEMO > $cannemo_bld_log 2>&1) &
 fi
 if (( compile_candiag == 1 )); then
+    echo "  compiling CanDIAG lib ..."
     ( compile_CanDIAG > $candiag_bld_log 2>&1) &
 fi
 wait
