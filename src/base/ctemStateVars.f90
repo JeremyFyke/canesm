@@ -222,11 +222,22 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: lucsocin              !< luc related inputs to soil c pool(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(nlat,nmos) :: cproduct              !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
     real, dimension(nlat,nmos) :: fproductdecomp        !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
-    real, dimension(nlat,nmos) :: nMineralNH4         !< Grid average NH4 mass (for CanESM), --add--
-    real, dimension(nlat,nmos) :: nMineralNO3         !< Grid average NO3 mass (for CanESM), --add--
-    real, dimension(nlat,nmos) :: nVeg                !< Grid average vegetation N mass (for CanESM), --add--
-    real, dimension(nlat,nmos) :: nLitter             !< Grid average litter N mass (for CanESM), --add--
-    real, dimension(nlat,nmos) :: nSoil               !< Grid average soil N mass mass (for CanESM), --add--
+    real, dimension(nlat,nmos) :: nMineralNH4         !< Grid average NH4 mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nMineralNO3         !< Grid average NO3 mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nVeg                !< Grid average vegetation N mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nLitter             !< Grid average litter N mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nSoil               !< Grid average soil N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: fBNF                !< grid average total biological nitrogen fixation \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNdep               !< grid average total nitrogen deposition \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNfert              !< grid average total nitrogen fertilization \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNgasNonFire        !< grid average total nitrogen flux excluding fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNgasFire           !< grid average total nitrogen flux from fire only \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNgas               !< grid average total nitrogen flux from all sources including fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNnetmin            !< grid average total net mineralization \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNOx                !< grid average total NOx flux from all sources including fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNup                !< grid average pasive N updatake from the NH4 and NO3 pools \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNvegSoil           !< grid average total nitrogen flux from vegetation to soil [0 at present] \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fN2o                !< grid average total N20 flux from all sources \f$(kg N m^{-2} s^{-1}\f$
     real, dimension(nlat,nmos) :: lucemcomn   !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(nlat,nmos) :: lucltrinn   !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(nlat,nmos) :: lucsocinn   !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -500,11 +511,22 @@ module ctemStateVars
     real, dimension(ilg)   :: lucsocin   !< luc related inputs to soil c pool, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg)   :: cproduct   !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
     real, dimension(ilg)   :: fproductdecomp  !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
-    real, dimension(ilg)   :: nMineralNH4         !< Grid average NH4 mass (for CanESM), --add--
-    real, dimension(ilg)   :: nMineralNO3         !< Grid average NO3 mass (for CanESM), --add--
-    real, dimension(ilg)   :: nVeg                !< Grid average vegetation N mass (for CanESM), --add--
-    real, dimension(ilg)   :: nLitter             !< Grid average litter N mass (for CanESM), --add--
-    real, dimension(ilg)   :: nSoil               !< Grid average soil N mass mass (for CanESM), --add--
+    real, dimension(ilg)   :: nMineralNH4         !< Grid average NH4 mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nMineralNO3         !< Grid average NO3 mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nVeg                !< Grid average vegetation N mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nLitter             !< Grid average litter N mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nSoil               !< Grid average soil N mass mass (for CanESM),\f$kg N/m^2\f$
+    real, dimension(ilg)   :: fBNF                !< grid average total biological nitrogen fixation \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNdep               !< grid average total nitrogen deposition \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNfert              !< grid average total nitrogen fertilization \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNgasNonFire        !< grid average total nitrogen flux excluding fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNgasFire           !< grid average total nitrogen flux from fire only \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNgas               !< grid average total nitrogen flux from all sources including fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNnetmin            !< grid average total net mineralization \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNOx                !< grid average total NOx flux from all sources including fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNup                !< grid average pasive N updatake from the NH4 and NO3 pools \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNvegSoil           !< grid average total nitrogen flux from vegetation to soil [0 at present] \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fN2o                !< grid average total N20 flux from all sources \f$(kg N m^{-2} s^{-1}\f$
     real, dimension(ilg)   :: lucemcomn   !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(ilg)   :: lucltrinn   !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(ilg)   :: lucsocinn   !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -819,6 +841,17 @@ contains
     vrot%nVeg = 0.0
     vrot%nLitter = 0.0
     vrot%nSoil = 0.0
+    vrot%fBNF = 0.0
+    vrot%fNdep = 0.0
+    vrot%fNfert = 0.0
+    vrot%fNgasNonFire = 0.0
+    vrot%fNgasFire = 0.0
+    vrot%fNgas = 0.0
+    vrot%fNnetmin = 0.0
+    vrot%fNOx = 0.0
+    vrot%fNup = 0.0
+    vrot%fNvegSoil = 0.0
+    vrot%fN2o = 0.0
     vrot%lucemcomn = 0.0
     vrot%lucltrinn = 0.0
     vrot%lucsocinn = 0.0

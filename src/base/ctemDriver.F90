@@ -69,6 +69,7 @@ contains
                    tltrstem, tltrroot, leaflitr, roottemp, & ! Out (Primary)
                    burnfrac, lucemcom, lucltrin, & ! Out (Primary)
                    cproduct, fproductdecomp, nMineralNH4, nMineralNO3, nVeg, nLitter, nSoil, & ! Out (Primary)
+                   fBNF, fNdep, fNfert, fNgasNonFire, fNgasFire, fNgas, fNnetmin, fNOx, fNup, fNvegSoil, fN2o, &  ! Out (Primary)
                    lucsocin, lucemcomn, lucltrinn, lucsocinn, dstcemls3, & ! Out (Primary)
                    ch4WetSpec, ch4WetDyn, wetfdyn, ch4soills, & ! Out (Primary)
                    paicgat, slaicgat, & ! Out (Primary)
@@ -124,7 +125,8 @@ contains
                                           Fmax_root, min_ns2t_r, rootmassmax, &
                                           ccost_coeff, &
                                           classpfts, ctempfts, iccp2, humicfac_bg, &
-                                          deltat, tolrance, convertg2kg
+                                          deltat, tolrance, convertg2kg, convertkgN, &
+                                          convertn2o2N, convertnh32N, convertnox2N
     use landuseChange,             only : luc
     use competitionScheme,         only : bioclim, existence, competition, expansion
     use disturbance_scheme,        only : disturbance
@@ -341,13 +343,24 @@ contains
     real, dimension(ilg), intent(out) :: lucemcom           !< land use change (luc) related combustion emission losses, u-mol co2/m2.sec
     real, dimension(ilg), intent(out) :: lucltrin           !< luc related inputs to litter pool, u-mol co2/m2.sec
     real, dimension(ilg), intent(out) :: lucsocin           !< luc related inputs to soil c pool, u-mol co2/m2.sec
-    real, dimension(ilg), intent(out) :: cproduct(ilg)      !< LUC products in paper and furniture pools, Kg C/m2
-    real, dimension(ilg), intent(out) :: fproductdecomp(ilg)!< Decomposition of LUC product pools, u-mol CO2-C/m2.s
-    real, dimension(ilg), intent(out) :: nMineralNH4(ilg)!< Grid average NH4 mass (for CanESM), --add--
-    real, dimension(ilg), intent(out) :: nMineralNO3(ilg)!< Grid average NO3 mass (for CanESM), --add--
-    real, dimension(ilg), intent(out) :: nVeg(ilg)       !< Grid average vegetation N mass (for CanESM), --add--
-    real, dimension(ilg), intent(out) :: nLitter(ilg)    !< Grid average litter N mass (for CanESM), --add--
-    real, dimension(ilg), intent(out) :: nSoil(ilg)      !< Grid average soil N mass mass (for CanESM), --add--
+    real, dimension(ilg), intent(out) :: cproduct           !< LUC products in paper and furniture pools, Kg C/m2
+    real, dimension(ilg), intent(out) :: fproductdecomp     !< Decomposition of LUC product pools, u-mol CO2-C/m2.s
+    real, dimension(ilg), intent(out) :: nMineralNH4        !< Grid average NH4 mass (for CanESM), --add--
+    real, dimension(ilg), intent(out) :: nMineralNO3        !< Grid average NO3 mass (for CanESM), --add--
+    real, dimension(ilg), intent(out) :: nVeg               !< Grid average vegetation N mass (for CanESM), --add--
+    real, dimension(ilg), intent(out) :: nLitter            !< Grid average litter N mass (for CanESM), --add--
+    real, dimension(ilg), intent(out) :: nSoil              !< Grid average soil N mass mass (for CanESM), --add--
+    real, dimension(ilg), intent(out) :: fBNF                !< grid average total biological nitrogen fixation \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg), intent(out) :: fNdep               !< grid average total nitrogen deposition \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg), intent(out) :: fNfert              !< grid average total nitrogen fertilization \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg), intent(out) :: fNgasNonFire        !< grid average total nitrogen flux excluding fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg), intent(out) :: fNgasFire           !< grid average total nitrogen flux from fire only \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg), intent(out) :: fNgas               !< grid average total nitrogen flux from all sources including fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg), intent(out) :: fNnetmin            !< grid average total net mineralization \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg), intent(out) :: fNOx                !< grid average total NOx flux from all sources including fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg), intent(out) :: fNup                !< grid average pasive N updatake from the NH4 and NO3 pools \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg), intent(out) :: fNvegSoil           !< grid average total nitrogen flux from vegetation to soil [0 at present] \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg), intent(out) :: fN2o                !< grid average total N20 flux from all sources \f$(kg N m^{-2} s^{-1}\f$
     real, dimension(ilg), intent(out) :: lucemcomn           !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(ilg), intent(out) :: lucltrinn           !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(ilg), intent(out) :: lucsocinn           !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -770,11 +783,22 @@ contains
       cproduct(i) = 0.0                  !< initialize to zero, update later in loop 198
       fproductdecomp(i) = 0.0            !< initialize to zero, update later in loop 198
 
-      nMineralNH4(i) = 0.0            !< initialize to zero, update later right after N cycle is called
-      nMineralNO3(i) = 0.0            !< initialize to zero, update later right after N cycle is called
-      nVeg(i) = 0.0            !< initialize to zero, update later right after N cycle is called
-      nLitter(i) = 0.0            !< initialize to zero, update later right after N cycle is called
-      nSoil(i) = 0.0            !< initialize to zero, update later right after N cycle is called
+      nMineralNH4(i) = 0.0            !< initialize all to zero, update later right after N cycle is called
+      nMineralNO3(i) = 0.0
+      nVeg(i) = 0.0
+      nLitter(i) = 0.0
+      nSoil(i) = 0.0
+      fBNF(i) = 0.0
+      fNdep(i) = 0.0
+      fNfert(i) = 0.0
+      fNgasNonFire(i) = 0.0
+      fNgasFire(i) = 0.0
+      fNgas(i) = 0.0
+      fNnetmin(i) = 0.0
+      fNOx(i) = 0.0
+      fNup(i) = 0.0
+      fNvegSoil(i) = 0.0
+      fN2o(i) = 0.0             !< end initialize all to zero, update later right after N cycle is called
 
       pgavltms(i) = gavgltms(i)          !< litter mass from last time step
       pgavscms(i) = gavgscms(i)          !< soil c mass from last time step
@@ -1292,11 +1316,33 @@ contains
           nVeg(i) = nVeg(i) + nvgbiomas_veg(i,j) * fcancmx(i,j) * convertg2kg
           nLitter(i) = nLitter(i) + nlitrmass(i,j) * fcancmx(i,j) * convertg2kg
           nSoil(i) = nSoil(i) + soilnmas(i,j) * fcancmx(i,j) * convertg2kg
+          fBNF(i) = fBNF(i) + bnf_tot(i,j) * fcancmx(i,j) * convertkgN  
+          fNdep(i) = fNdep(i) + (ndep_nh4(i,j) + ndep_no3(i,j)) * fcancmx(i,j) * convertkgN
+          fNfert(i) = fNfert(i) + appl_fert(i,j) * fcancmx(i,j) * convertkgN
+          fNgasNonFire(i) = fNgasNonFire(i) + (nvolveg(i,j)+n2o_nitdenitveg(i,j)+n2_denitveg(i,j)+no_denitveg(i,j)) * fcancmx(i,j) * convertkgN
+          fNgasFire(i) = fNgasFire(i) + (emit_n2o(i,j)*convertn2o2N) + (emit_nh3(i,j)*convertnh32N) + (emit_nox(i,j)*convertnox2N)  * fcancmx(i,j) * convertkgN
+          !fNgas(i) only done below in iccp1 section
+          fNnetmin(i) = fNnetmin(i) + netnmineralveg(i,j) * fcancmx(i,j) * convertkgN
+          fNOx(i) = fNOx(i) + ((emit_nox(i,j)*convertnox2N) + n2o_nitdenitveg(i,j)) * fcancmx(i,j) * convertkgN
+          fNup(i) = fNup(i) + nuptakeveg(i,j) * fcancmx(i,j) * convertkgN
+          fNvegSoil(i) = 0.0 !this is zero in the model at present (i.e. no fluxes from veg to soil)
+          fN2o(i) = fN2o(i) + (n2o_nitdenitveg(i,j) + (emit_n2o(i,j)*convertn2o2N)) * fcancmx(i,j) * convertkgN
+
         end do
           nMineralNH4(i) = nMineralNH4(i) + nh4_mass(i,iccp1) * barefrac(i) * convertg2kg
           nMineralNO3(i) = nMineralNO3(i) + no3_mass(i,iccp1) * barefrac(i) * convertg2kg
           nLitter(i) = nLitter(i) + nlitrmass(i,iccp1) * barefrac(i) * convertg2kg
           nSoil(i) = nSoil(i) + soilnmas(i,iccp1) * barefrac(i) * convertg2kg
+          fBNF(i) = fBNF(i) + bnf_tot(i,iccp1) * barefrac(i) * convertkgN  
+          fNdep(i) = fNdep(i) + (ndep_nh4(i,iccp1) + ndep_no3(i,iccp1)) * barefrac(i) * convertkgN
+          fNfert(i) = fNfert(i) + appl_fert(i,iccp1) * barefrac(i) * convertkgN
+          fNgasNonFire(i) = fNgasNonFire(i) + (nvolveg(i,iccp1)+n2o_nitdenitveg(i,iccp1)+n2_denitveg(i,iccp1)+no_denitveg(i,iccp1)) * barefrac(i) * convertkgN
+          !fNgasFire(i) calculation omitted because emit_* variables don't include bare ground
+          fNgas(i) = fNgasNonFire(i) + fNgasFire(i) !this is only done here after bare ground is considered
+          fNnetmin(i) = fNnetmin(i) + netnmineralveg(i,iccp1) * barefrac(i) * convertkgN
+          fNOx(i) = fNOx(i) + n2o_nitdenitveg(i,iccp1) * barefrac(i) * convertkgN !emit_nox omitted because emit_* variables don't include bare ground
+          fNup(i) = fNup(i) + nuptakeveg(i,iccp1) * barefrac(i) * convertkgN
+          fN2o(i) = fN2o(i) + n2o_nitdenitveg(i,iccp1) * barefrac(i) * convertkgN !emit_n2o omitted because emit_* variables don't include bare ground
       enddo
 
     end if ! N cycle
