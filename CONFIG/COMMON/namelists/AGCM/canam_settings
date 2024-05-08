@@ -208,18 +208,18 @@
 &phys_options
       ! Controls physics "packages" to use
       gas_chem = .false.                       ! Use gas phase chemistry (.true.) or not (.false.)
-      use_tke = .false.                        ! Use TKE boundary layer scheme (.true.) or standard boundary layer scheme (.false.)
+      use_tke = .true.                         ! Use TKE boundary layer scheme (.true.) or standard boundary layer scheme (.false.)
       pla = .false.                            ! Use Piecewise Lognormal Approximation (PLA) for aerosols (.true.) or bulk scheme (.false.)
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
       pam_step_factor = 2                      ! PAM time-step skipping factor
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
-      agcm_classic = .false.                   ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
+      agcm_classic = .true.                    ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
       switch_shallow_convection = .true.       ! Turn on/off the shallow convection scheme (defaul is .true.)
 
        ! Lake model options
       cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
       relax_lake = 0
-      cslm_mod = .false.
+      cslm_mod = .true.
 
      ! Affects physics connecting to dynamic core and other physics
       use_gem = .false.                        ! Is physics in GEM dynamical model (.true.)
@@ -231,11 +231,11 @@
       scheme_nogwd="SCINOCCA"                  ! Select non-oro GWD scheme. Other options are HINES and MEDKLA (for Medvedev-Klaassen)
 
       ! Affects mainly radiative transfer
-      scheme_rad="RADDRIV10"                   ! Select the radiative transfer scheme. Other options is "RADDRIV11"
-      rad_flux_nstrm = 0                       ! RT flux approximation type; '0' (Default) Legacy method; '2' for 2-stream approximation; '4' for 4-stream approximation.
+      scheme_rad="RADDRIV11"                   ! Select the radiative transfer scheme. Other options is "RADDRIV11"
+      rad_flux_nstrm = 4                       ! RT flux approximation type; '0' (Default) Legacy method; '2' for 2-stream approximation; '4' for 4-stream approximation.
       switch_rt_column_sample =.true.          ! Switch between how subcolumns are sampled (true -> common, false -> separate for solar and thermal)
       cfc11_effective = .true.                 ! Use "effective" CFC11 in radiative transfer (.true.)
-      aeromxdata_resoln = "LOW "               ! Aeromx look-up data resolution 
+      aeromxdata_resoln = "HIGH"               ! Aeromx look-up data resolution 
       isnoalb = .true.                         ! Use 4-band snow albedo parameterization (.true.) or default CLASS parameterization (.false.)
       with_solvar = .false.                    ! Account for variability in the incident solar radiation (.true.) or not (.false)
       use_mcica = .true.                       ! Use the McICA method in the radiative transfer (.true.) or use analytic solutions (.false.)
@@ -269,7 +269,7 @@
                                                ! are set to ap_rkmn (value for momentum). Default is "equal" as of CanAM-5.2
       
       ! Affects deep convection scheme
-      scheme_deep_conv = "ZM"                  ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
+      scheme_deep_conv = "AED"                  ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
                                                ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
 
 /
