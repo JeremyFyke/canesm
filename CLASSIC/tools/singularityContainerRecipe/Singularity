@@ -9,14 +9,19 @@ From:ubuntu:latest
 
 %setup
   # Adjust to use your own paths
-  cp -R /home/jskye99/ECCC2022ContractWork/container_ops/CLASSIC_singularity_container/para_netcdf_hdf-4.6.3 $SINGULARITY_ROOTFS
+  cp -R /home/jskye99/ECCCmaterial/CLASSIC-developFLUXNETupdate/tools/singularityContainerRecipe/para_netcdf_hdf-4.6.3 $SINGULARITY_ROOTFS
 
 %post
   # Initial setup
   apt update
 
   # Install other tools required by the CLASSIC ecosystem
-  apt install vim make curl build-essential git libnetcdff-dev git zip unzip python3 m4 gfortran libnetcdff-dev netcdf-bin nano zlib1g mpich doxygen python3 python3-pip nco libopenmpi-dev libgeos-dev libgdal-dev pandoc poppler-utils texlive-latex-base -y -f -m
+  apt install vim make curl build-essential git libnetcdff-dev git zip unzip python3 m4 gfortran libnetcdff-dev netcdf-bin nano zlib1g mpich doxygen python3 python3-pip nco libopenmpi-dev libgeos-dev libgdal-dev pandoc poppler-utils texlive-latex-base tree -y -f -m
+  # Install jupyter-nbconvert (requires specific input for tzdata)
+  echo tzdata tzdata/Areas string America |debconf-set-selections
+  echo tzdata tzdata/Zones/America string Los_Angeles |debconf-set-selections
+  DEBIAN_FRONTEND=noninteractive apt install tzdata -y
+  apt install jupyter-nbconvert -y 
 
   # To deal with the Red Hat fortran modules path in the CLASSIC make file.
   mkdir -p /usr/lib64/gfortran
@@ -26,7 +31,8 @@ From:ubuntu:latest
   pip3 install numpy
   pip3 install cython
   pip3 install cartopy # remove libproj-dev install from STEP 5 because it gets the wrong version for cartopy, then install cartopy here before anything else can trigger the same issue
-  pip3 install pyyaml xarray pandas seaborn matplotlib statistics sklearn netcdf4
+  pip3 install ipykernel
+  pip3 install pyyaml xarray pandas seaborn matplotlib statistics sklearn netcdf4 holoviews
 
   # Install CDO (must be done manually)
   mkdir -p /packages

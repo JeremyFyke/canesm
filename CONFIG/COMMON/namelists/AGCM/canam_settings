@@ -211,6 +211,7 @@
       use_tke = .false.                        ! Use TKE boundary layer scheme (.true.) or standard boundary layer scheme (.false.)
       pla = .false.                            ! Use Piecewise Lognormal Approximation (PLA) for aerosols (.true.) or bulk scheme (.false.)
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
+      pam_step_factor = 2                      ! PAM time-step skipping factor
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
       agcm_classic = .false.                   ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
       switch_shallow_convection = .true.       ! Turn on/off the shallow convection scheme (defaul is .true.)
@@ -231,8 +232,13 @@
 
       ! Affects mainly radiative transfer
       scheme_rad="RADDRIV10"                   ! Select the radiative transfer scheme. Other options is "RADDRIV11"
+<<<<<<< HEAD
       rad_flux_nstrm = 0                       ! RT flux approximation type, '0' (Default) Legacy method, '2' for 2-stream approximation, '4' for 4-stream approximation.
       switch_rt_column_sample =.true.          ! Switch between how subcolumns are sampled (true = common, false = separate for solar and thermal)
+=======
+      rad_flux_nstrm = 0                       ! RT flux approximation type; '0' (Default) Legacy method; '2' for 2-stream approximation; '4' for 4-stream approximation.
+      switch_rt_column_sample =.true.          ! Switch between how subcolumns are sampled (true -> common, false -> separate for solar and thermal)
+>>>>>>> central/v5.2_release
       cfc11_effective = .true.                 ! Use "effective" CFC11 in radiative transfer (.true.)
       aeromxdata_resoln = "LOW "               ! Aeromx look-up data resolution 
       isnoalb = .true.                         ! Use 4-band snow albedo parameterization (.true.) or default CLASS parameterization (.false.)
@@ -260,6 +266,7 @@
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
       emists = .true.                          ! Emissions???
       with_2022_emissions = .false.            ! Use 2022 updated non-transient aerosol emission file
+      fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.) 
 
       ! Affects vertical diffusion
       scheme_min_background_vrtdf = "equal"    ! Sets whether the minimal background diffusivties of momentum, heat, moisture, and tracers
@@ -293,7 +300,7 @@
       ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
       ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
       ap_facacc = 15.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
-      ap_cdnc_fac = 60              ! Sacling factor for cloud droplet number concentration in cond11.f
+      ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
       ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
       ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
       ap_weight = 0.75              ! downdraft evaporation efficiency in cldprpc.f
@@ -303,7 +310,7 @@
       ap_c0fac = 0.02               ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
       ap_csigma = 0.2               ! Large-scale variance in statistical cloud scheme in statcld5.f
       ap_scale_cvsg = 3.0E-3        ! Convective variance in statistical cloud scheme in statcld5.f
-      ap_gamma = 5                  ! (scprp8, trnasc10)
+      ap_gamma = 5                  ! (scprp8, transc10)
       ap_amu = 4.5                  ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
       ap_aphi = 4.E-04              ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
       ap_deep_conv_vmasfc = 0.5     ! virtual mass parameter (cldprpcaed.F90)
@@ -387,67 +394,66 @@
 ! NOTE: SI-UNITS ARE REQUIRED.
 
 ! INTERNALLY MIXED AEROSOL
-AINT%ISEC=3
-AINT%RADB=0.008E-06
-AINT%DPST=1.61734342
-AINT%PSIM=2.,2.,2.
-AINT%STICK=1.
+    aint%isec=3
+    aint%radb=0.008E-06
+    aint%dpst=1.61734342
+    aint%psim=2.,2.,2.
+    aint%stick=1.
 
-! FIRST INTERNALLY MIXED AEROSOL TYPE
-AINT%TP(1)%NAME='ORGCARB'
-AINT%TP(1)%DENS=1400.
-AINT%TP(1)%KAPPA=0.2
+    ! first internally mixed aerosol type
+    aint%tp(1)%name='ORGCOMP'
+    aint%tp(1)%dens=1400.
+    aint%tp(1)%kappa=0.2
 
-! SECOND INTERNALLY MIXED AEROSOL TYPE
-AINT%TP(2)%NAME='BLCCARB'
-AINT%TP(2)%DENS=1700.
-AINT%TP(2)%KAPPA=0.
+    ! second internally mixed aerosol type
+    aint%tp(2)%name='BLKCARB'
+    aint%tp(2)%dens=1700.
+    aint%tp(2)%kappa=0.
 
-! THIRD INTERNALLY MIXED AEROSOL TYPE
-AINT%TP(3)%NAME='(NH4)2SO4'
-AINT%TP(3)%DENS=1769.
-AINT%TP(3)%KAPPA=0.61
-AINT%TP(3)%MOLW=.132133
+    ! third internally mixed aerosol type
+    aint%tp(3)%name='SULFCOMP'
+    aint%tp(3)%dens=1769.
+    aint%tp(3)%kappa=0.61
 
-! FIRST EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(1)%NAME='SEASALT'
-AEXT%TP(1)%ISEC=2
-AEXT%TP(1)%RADB=0.017E-06
-AEXT%TP(1)%DPST=2.80000000
-AEXT%TP(1)%PSIM=2.,2.
-AEXT%TP(1)%DENS=2165.
-AEXT%TP(1)%KAPPA=1.28
-AEXT%TP(1)%STICK=1.
+    ! first externally mixed aerosol type
+    aext%tp(1)%name='SEASALT'
+    aext%tp(1)%isec=2
+    aext%tp(1)%radb=0.017E-06
+    aext%tp(1)%dpst=2.80000000
+    aext%tp(1)%psim=2.,2.
+    aext%tp(1)%dens=2165.
+    aext%tp(1)%kappa=1.28
+    aext%tp(1)%stick=1.
 
-! SECOND EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(2)%NAME='MINDUST'
-AEXT%TP(2)%ISEC=2
-AEXT%TP(2)%RADB=0.05E-06
-AEXT%TP(2)%DPST=2.80000000
-AEXT%TP(2)%PSIM=2.,2.
-AEXT%TP(2)%DENS=2650.
-AEXT%TP(2)%KAPPA=0.05
-AEXT%TP(2)%STICK=1.
+    ! second externally mixed aerosol type
+    aext%tp(2)%name='MINDUST'
+    aext%tp(2)%isec=2
+    aext%tp(2)%radb=0.05E-06
+    aext%tp(2)%dpst=2.80000000
+    aext%tp(2)%psim=2.,2.
+    aext%tp(2)%dens=2650.
+    aext%tp(2)%kappa=0.05
+    aext%tp(2)%stick=1.
 
-! THIRD EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(3)%NAME='BLCCARB'
-AEXT%TP(3)%ISEC=1
-AEXT%TP(3)%RADB=0.008E-06
-AEXT%TP(3)%DPST=4.85203026 !2.80000000
-AEXT%TP(3)%PSIM=2.
-AEXT%TP(3)%DENS=1700.
-AEXT%TP(3)%KAPPA=0.
-AEXT%TP(3)%STICK=0.1
+    ! third externally mixed aerosol type
+    aext%tp(3)%name='BLKCARB'
+    aext%tp(3)%isec=1
+    aext%tp(3)%radb=0.008E-06
+    aext%tp(3)%dpst=4.85203026 !2.80000000
+    aext%tp(3)%psim=2.
+    aext%tp(3)%dens=1700.
+    aext%tp(3)%kappa=0.
+    aext%tp(3)%stick=0.1
 
-! FOURTH EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(4)%NAME='ORGCARB'
-AEXT%TP(4)%ISEC=1
-AEXT%TP(4)%RADB=0.008E-06
-AEXT%TP(4)%DPST=4.85203026
-AEXT%TP(4)%PSIM=2.
-AEXT%TP(4)%DENS=1400.
-AEXT%TP(4)%KAPPA=0.
-AEXT%TP(4)%STICK=0.1
+    ! fourth externally mixed aerosol type
+    aext%tp(4)%name='ORGCOMP'
+    aext%tp(4)%isec=1
+    aext%tp(4)%radb=0.008E-06
+    aext%tp(4)%dpst=4.85203026
+    aext%tp(4)%psim=2.
+    aext%tp(4)%dens=1400.
+    aext%tp(4)%kappa=0.
+    aext%tp(4)%stick=0.1
 /
 ! End Section 2
 !===============================================================================================
@@ -595,7 +601,7 @@ AEXT%TP(4)%STICK=0.1
 
 ! MODIS
 ! By default the MODIS simulator is turned off
-  Lmodis_sim=.false.
+  Lmodis_sim=.true.
   Lcltmodis=.true.        ! Total cloud fraction
   Lclwmodis=.true.        ! Water cloud fraction
   Lclimodis=.true.        ! Ice cloud fraction
@@ -618,7 +624,7 @@ AEXT%TP(4)%STICK=0.1
   Lcrlmodis=.true.        ! Tau-liquid particle radius histogram
 
   Llcdncmodis=.true.      ! Liquid cloud droplet number concentration
-  Lsimplereffmodis=.true. ! How to compute effective radii in the MODIS simulator
+  Lsimplereffmodis=.false. ! How to compute effective radii in the MODIS simulator
   Ltwotaumodis=.true.     ! How optical thicknesses are passed to the MODIS simulator
 
 ! CERES simulator
