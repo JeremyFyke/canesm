@@ -113,8 +113,6 @@ mkdir ncconv
 ( cd ncconv;\
   source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/wrap_up_loop/netcdf_conv.tsk )
 
-echo "FINISHED CONVERSION!"
-exit 1
 
 # cleanup
 source clean_run_files.sh
