@@ -1,0 +1,38 @@
+{
+    "experiments" : {
+        "cmip6-ssp126":{
+            "experiment_id": "ssp126-ext",
+            "inherits_from": "cmip6-ssp126",
+            "start_year": "2101",
+            "end_year":"2300",
+            "parent_runid" : "v5.1-histens-01",
+            "parent_branch_time" : "2014_m12",
+            "components": {
+                "CanAM": {
+                    "namelists" : {
+                        "canam_settings": {
+                            "CTEM_PARAMS" : {
+                                "lndcvrmod" : "02100"
+                            },
+                            "em_scenario_cfgs" : {
+                                "conc_ozone_scn_mode" : "-210101"
+                            }
+                        }
+                    },
+                    "input_files" : {
+                        "GHG_SCENARIO" : "mole_fraction_in_air_input4mips_ghgconcentrations_scenariomip_uom-image-ssp126-1-2-0_gr1-gmnhsh_2015-2500_v2",
+                        "HISTOZ_RAD" : "cmip6_radozone_ccmi-ssp126-1-0_extnsn_c1-0_t63",
+                        "LNDCVR18502100":"uva_cmip6_luh_v2f_land_cover_2015_2100_linear_128_64_ssp1-2.6_sep_2018_2100",
+                        "SOLVAR":"solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1_v2",
+                        "TRANS":"slcf_em_input4mips_image-ssp126_extended_1850_2300_v3_${year}",
+                        "VTAU":"cmip_canesm_strat_aerosol_radiation_201501-250012_v3.0.1_v1_${year}"
+                    }              
+                },
+                "CanCPL": {},
+                "CanDIAG":{},
+                "CCCma_tools":{},
+                "CanNEMO":{}
+            }
+        }
+    }
+}
