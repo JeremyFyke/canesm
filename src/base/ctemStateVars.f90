@@ -227,6 +227,9 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: nVeg                !< Grid average vegetation N mass (for CanESM), \f$kg N/m^2\f$
     real, dimension(nlat,nmos) :: nLitter             !< Grid average litter N mass (for CanESM), \f$kg N/m^2\f$
     real, dimension(nlat,nmos) :: nSoil               !< Grid average soil N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nLeaf               !< Grid average leaf N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nStem               !< Grid average stem N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nRoot               !< Grid average root N mass mass (for CanESM), \f$kg N/m^2\f$
     real, dimension(nlat,nmos) :: fBNF                !< grid average total biological nitrogen fixation \f$(kg N m^{-2} s^{-1}\f$
     real, dimension(nlat,nmos) :: fNdep               !< grid average total nitrogen deposition \f$(kg N m^{-2} s^{-1}\f$
     real, dimension(nlat,nmos) :: fNfert              !< grid average total nitrogen fertilization \f$(kg N m^{-2} s^{-1}\f$
@@ -516,6 +519,9 @@ module ctemStateVars
     real, dimension(ilg)   :: nVeg                !< Grid average vegetation N mass (for CanESM), \f$kg N/m^2\f$
     real, dimension(ilg)   :: nLitter             !< Grid average litter N mass (for CanESM), \f$kg N/m^2\f$
     real, dimension(ilg)   :: nSoil               !< Grid average soil N mass mass (for CanESM),\f$kg N/m^2\f$
+    real, dimension(ilg)   :: nLeaf               !< Grid average leaf N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nStem               !< Grid average stem N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nRoot               !< Grid average root N mass mass (for CanESM), \f$kg N/m^2\f$
     real, dimension(ilg)   :: fBNF                !< grid average total biological nitrogen fixation \f$(kg N m^{-2} s^{-1}\f$
     real, dimension(ilg)   :: fNdep               !< grid average total nitrogen deposition \f$(kg N m^{-2} s^{-1}\f$
     real, dimension(ilg)   :: fNfert              !< grid average total nitrogen fertilization \f$(kg N m^{-2} s^{-1}\f$
@@ -841,6 +847,9 @@ contains
     vrot%nVeg = 0.0
     vrot%nLitter = 0.0
     vrot%nSoil = 0.0
+    vrot%nLeaf = 0.0
+    vrot%nStem = 0.0
+    vrot%nRoot = 0.0
     vrot%fBNF = 0.0
     vrot%fNdep = 0.0
     vrot%fNfert = 0.0
