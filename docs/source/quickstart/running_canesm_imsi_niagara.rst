@@ -57,4 +57,4 @@ This run will complete a year, and output will appear by year in the `output` di
 
 .. rubric:: Footnotes
 
-.. [#f1] Note, using the `https` address for gitlab is used here as it has not additional requirements. In general using `--repo=git@gitlab.com:cccma/canesm.git` is superior, but requires `adding your ssh keys to gitlab <https://docs.gitlab.com/ee/user/ssh.html>`_
+.. [#f1] Note, using the `https` address for gitlab is used here as it has no additional requirements. In general using `--repo=git@gitlab.com:cccma/canesm.git` is superior, but requires `adding your ssh keys to gitlab <https://docs.gitlab.com/ee/user/ssh.html>`_. 
