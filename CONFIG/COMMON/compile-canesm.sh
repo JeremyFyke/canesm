@@ -305,7 +305,6 @@ if (( compile_nemo == 1 )) ; then
     NEMO_repo_path=${canesm_src}/CanNEMO
     nemo_arch=${COMPILER}.${PLATFORM}-nemo-par${nemo_opt_suffix}
     xios_arch=${COMPILER}.${PLATFORM}-xios-par${nemo_opt_suffix}
-    nemo_env=arch-${nemo_arch}.env
 
     nemo_opts=("-p ${EXEC_STORAGE_DIR}" "-j 12" )
     nemo_opts+=(     srcpath=${NEMO_repo_path} )
@@ -313,8 +312,6 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=( refcfg=${refconfig} )
     nemo_opts+=(    cfg=${nemo_config} )
     nemo_opts+=(    nemo_arch=${nemo_arch} )
-    nemo_opts+=(    nemo_env=${nemo_env} )
-    nemo_opts+=( util_env=${UTIL_ENV} )
     nemo_opts+=( util_arch=make.template.${COMPILER} )
     nemo_opts+=( xios_comp_np=8 xios_arch=$xios_arch xios_comp=$nemo_use_xios_server )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
