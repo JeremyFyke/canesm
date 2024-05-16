@@ -392,12 +392,30 @@ function store_exec(){
     cp $exec_path $target_path
 }
 
+function check_repo_status(){
+    local is_available=1
+	local flgs
+
+    # check if we have the tracking program
+    which strict_check > /dev/null 2>&1 || is_available=0
+    if (( is_available == 0 )); then
+        >&2 echo "strick_check unavailable! It must be on your PATH to check the repo status"
+        exit 1
+    fi
+
+    [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    strict_check $flgs $runid compilation
+    [[ $? -ne 0 ]] && exit 1
+    return 0
+}
+
 #~~~~~~~~~~~~~~
 # Main Program
 #~~~~~~~~~~~~~~
 parse_args $@
 load_config
 check_env
+(( CODE_CHECKS == 1 )) && check_repo_status
 canam_bld_log="${WRK_DIR}/.compile-canam_$$.log"
 cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
