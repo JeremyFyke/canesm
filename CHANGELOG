@@ -2,6 +2,15 @@
                 to OMIP1 to clarify that this is the official OMIP1 experiement and to remove the confusion
                 between the config=OMIP and the runmode=OMIP. 
 
+- 2024-04-05: The netcdf conversion pipeline has been updated to support project specific conversions. 
+                Notably a user can specify ncconv_conv_project in canesm.cfg and that will cause the
+                ncconv configuration to extract the relevant "project specific conversion tables" from
+                CanESM_source_link/CCCma_tools/data_conv/ncconv/projects and set them up for
+                the conversion. This table structure within the the ncconv subtree is a
+                significant alteration from the previous version. Internal users are
+                encouraged to consult the updated pycmor documentation - specifically :
+                https://goc-dx.science.gc.ca/~scrd104/documentation/pycmor/project_conversions.html
+
 - 2023-05-02: CanESM runs now store run source directories (typically on homeords) under a canesm_runs
                 subdirectory. Additionally, the data directories are now also stored under a canesm_runs
                 directory.
@@ -17,6 +26,7 @@
 - 2022-09-08: Static allocation of the physics arrays in CanAM is no longer supported. This is necessary
                 to move towards more runtime configuration of the model both within the spectral and future
                 GEM versions
+
 - 2022-08-30: To extend a run now, users just need to update 'start_time' and 'stop_time', and re-run
                 config-canesm. Once done, they then can submit a whole new experiment. As opposed to the
                 old maestro system behaviour, which required users to keep 'start_time' the same, and manually
