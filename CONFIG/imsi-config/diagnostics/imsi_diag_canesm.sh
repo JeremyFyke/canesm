@@ -90,7 +90,7 @@ if ! is_directory ${run_netcdf_conv_config_dir}; then
 
     # get and config tables
     ${ncconv_dir}/tools/config_conversion_tables $flags ncconv_dir=$ncconv_dir dest_dir=$run_netcdf_conv_config_dir\
-                                                 runid=$runid source_id=$source_id exp_id=$experiment_id\
+                                                 conv_project=$ncconv_conv_project runid=$runid source_id=$source_id exp_id=$experiment_id\
                                                  activity_id=$activity_id subexp_id=$subexperiment_id
 fi
 
