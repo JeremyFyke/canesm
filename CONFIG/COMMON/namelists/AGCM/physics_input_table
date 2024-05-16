@@ -1,0 +1,143 @@
+in=ALIC; freq=0; search=GEOP;      hinterp=near; levels= 1,5;
+in=ALVC; freq=0; search=GEOP;      hinterp=near; levels= 1,5;
+in=CLAY; freq=0; search=GEOP;      hinterp=near; levels= 1,3;
+in=CMAS; freq=0; search=GEOP;      hinterp=near; levels= 1,4;
+in=DPTT; freq=0; search=GEOP;      hinterp=near;
+in=DRN ; freq=0; search=GEOP;      hinterp=near;
+in=FCAN; freq=0; search=GEOP;      hinterp=near; levels= 1,5;
+in=LAMN; freq=0; search=GEOP;      hinterp=near; levels= 1,4;
+in=LAMX; freq=0; search=GEOP;      hinterp=near; levels= 1,4;
+in=LNZ0; freq=0; search=GEOP;      hinterp=near; levels= 1,5;
+in=ORGM; freq=0; search=GEOP;      hinterp=near; levels= 1,3;
+in=ROOT; freq=0; search=GEOP;      hinterp=near; levels= 1,4;
+in=SAND; freq=0; search=GEOP;      hinterp=near; levels= 1,3;
+
+in=TBAR; freq=0; search=GEOP;      hinterp=near; levels= 1,3;
+in=THIC; freq=0; search=GEOP;      hinterp=near; levels= 1,3;
+in=THLQ; freq=0; search=GEOP;      hinterp=near; levels= 1,3;
+
+in=SD  ; freq=0; search=GEOP;      hinterp=near;
+in=PSI ; freq=0; search=GEOP;      hinterp=near;
+in=GAM ; freq=0; search=GEOP;      hinterp=near;
+in=ALPH; freq=0; search=GEOP;      hinterp=near;
+in=DELT; freq=0; search=GEOP;      hinterp=near;
+in=SIGX; freq=0; search=GEOP;      hinterp=near;
+
+in=ESCV; freq=0; search=GEOP;      hinterp=near;
+in=EHCV; freq=0; search=GEOP;      hinterp=near;
+in=ESEV; freq=0; search=GEOP;      hinterp=near;
+in=EHEV; freq=0; search=GEOP;      hinterp=near;
+in=SPOT; freq=0; search=GEOP;      hinterp=near;
+in=ST01; freq=0; search=GEOP;      hinterp=near;
+in=ST02; freq=0; search=GEOP;      hinterp=near;
+in=ST03; freq=0; search=GEOP;      hinterp=near;
+in=ST04; freq=0; search=GEOP;      hinterp=near;
+in=ST06; freq=0; search=GEOP;      hinterp=near;
+in=ST13; freq=0; search=GEOP;      hinterp=near;
+in=ST14; freq=0; search=GEOP;      hinterp=near;
+in=ST15; freq=0; search=GEOP;      hinterp=near;
+in=ST16; freq=0; search=GEOP;      hinterp=near;
+in=ST17; freq=0; search=GEOP;      hinterp=near;
+
+in=WETS; freq=0; search=GEOP;      hinterp=near;
+in=CSOC; freq=0; search=GEOP;      hinterp=near; levels= 1,10;
+in=CLTR; freq=0; search=GEOP;      hinterp=near; levels= 1,10;
+in=CRTM; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=CSTM; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=CGLF; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=CBLF; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=HFHL; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=HPAD; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=HLST; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=HGEF; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=HCRT; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=HCST; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=HLAI; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=HSHL; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=HRHL; freq=0; search=GEOP;      hinterp=near; levels= 1,9;
+in=HTMP; freq=0; search=GEOP;      hinterp=near; levels= 1,2;
+
+in=GT0 ; freq=0; search=GEOP;      hinterp=near;
+in=SIC0; freq=0; search=GEOP;      hinterp=near;
+in=SCN0; freq=0; search=GEOP;      hinterp=near;
+
+in=FCNP; freq=0;         search=MINPUT;      hinterp=linear;               levels= 1,9;
+
+in=BAIP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=BSHP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=BSFP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=BSTP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=BFIP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=BBIP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=OAIP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=OSHP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=OSFP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=OSTP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=OFIP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=OBIP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=SAIP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=SSHL; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=SSFP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=SSTP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=SFIP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=SBIP; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next;
+in=OZ  ; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,49;
+
+in=SWS1; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=SWS2; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=SWS3; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=SWS4; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+
+in=SWE1; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=SWE2; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=SWE3; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=SWE4; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+
+in=SWG1; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=SWG2; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=SWG3; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=SWG4; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+
+in=LWS1; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWS2; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWS3; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWS4; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWS5; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWS6; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWS7; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWS8; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWS9; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+
+in=LWE1; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWE2; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWE3; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWE4; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWE5; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWE6; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWE7; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWE8; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=LWE9; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+
+in=EL55; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=EL11; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+in=PRES; freq=week,0,2; search=MINPUT;      hinterp=linear; tinterp=next; levels= 1,70;
+
+in=DMSL; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next;
+in=EDML; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next;
+in=OSTL; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next;
+in=UZ0L; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next;
+in=PDSL; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next;
+in=TROL; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next;
+in=LGT1; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next;
+in=FBBC; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next; levels= 1,6;
+in=FAIR; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next; levels= 1,25;
+
+in=H2OL; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next; levels= 1,19;
+in=HNOL; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next; levels= 1,19;
+in=NH3L; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next; levels= 1,19;
+in=NH4L; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next; levels= 1,19;
+in=NO3L; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next; levels= 1,19;
+in=O3L ; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next; levels= 1,19;
+in=OHL ; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next; levels= 1,19;
+
+in=O3CL; freq=hour,0,24; search=CLIM;      hinterp=linear; tinterp=next; levels= 1,24;
