@@ -70,6 +70,7 @@ contains
                    burnfrac, lucemcom, lucltrin, & ! Out (Primary)
                    cproduct, fproductdecomp, nMineralNH4, nMineralNO3, nVeg, nLitter, nSoil, nLeaf, nStem, nRoot, & ! Out (Primary)
                    fBNF, fNdep, fNfert, fNgasNonFire, fNgasFire, fNgas, fNnetmin, fNOx, fNup, fNvegSoil, fN2o, &  ! Out (Primary)
+                   cleaf, cstem, croot, nppleaf, nppstem, npproot, & ! Out (Secondary)
                    lucsocin, lucemcomn, lucltrinn, lucsocinn, dstcemls3, & ! Out (Primary)
                    ch4WetSpec, ch4WetDyn, wetfdyn, ch4soills, & ! Out (Primary)
                    paicgat, slaicgat, & ! Out (Primary)
@@ -345,6 +346,12 @@ contains
     real, dimension(ilg), intent(out) :: lucsocin           !< luc related inputs to soil c pool, u-mol co2/m2.sec
     real, dimension(ilg), intent(out) :: cproduct           !< LUC products in paper and furniture pools, Kg C/m2
     real, dimension(ilg), intent(out) :: fproductdecomp     !< Decomposition of LUC product pools, u-mol CO2-C/m2.s
+    real, dimension(ilg), intent(out) :: cleaf              !< Grid averaged leaf biomass kg C/m2
+    real, dimension(ilg), intent(out) :: cstem              !< Grid averaged stem biomass kg C/m2
+    real, dimension(ilg), intent(out) :: croot              !< Grid averaged root biomass kg C/m2
+    real, dimension(ilg), intent(out) :: nppleaf            !< Grid averaged leaf NPP, u-mol CO2-C/m2.s
+    real, dimension(ilg), intent(out) :: nppstem            !< Grid averaged stem NPP, u-mol CO2-C/m2.s
+    real, dimension(ilg), intent(out) :: npproot            !< Grid averaged root NPP, u-mol CO2-C/m2.s
     real, dimension(ilg), intent(out) :: nMineralNH4        !< Grid average NH4 mass (for CanESM), Kg N/m2
     real, dimension(ilg), intent(out) :: nMineralNO3        !< Grid average NO3 mass (for CanESM), Kg N/m2
     real, dimension(ilg), intent(out) :: nVeg               !< Grid average vegetation N mass (for CanESM), Kg N/m2
@@ -785,6 +792,12 @@ contains
 
       cproduct(i) = 0.0                  !< initialize to zero, update later in loop 198
       fproductdecomp(i) = 0.0            !< initialize to zero, update later in loop 198
+      cleaf(i) = 0.0            !< initialize to zero, update later in loop 199
+      cstem(i) = 0.0            !< initialize to zero, update later in loop 199
+      croot(i) = 0.0            !< initialize to zero, update later in loop 199
+      nppleaf(i) = 0.0            !< initialize to zero, update later in loop 199
+      npproot(i) = 0.0            !< initialize to zero, update later in loop 199
+      nppstem(i) = 0.0            !< initialize to zero, update later in loop 199
 
       nMineralNH4(i) = 0.0            !< initialize all to zero, update later right after N cycle is called
       nMineralNO3(i) = 0.0
@@ -1134,6 +1147,21 @@ contains
        cproduct(i) = litrmass(i,iccp2,1) + soilcmas(i,iccp2,1) !< LUC products in paper and furniture pools
        fproductdecomp(i) = ltresveg(i,iccp2,1) - scresveg(i,iccp2,1) !< Decomposition of LUC product pools
     enddo ! loop 198
+
+    !! Prepare additional CMIP6 output variables, cleaf, cstem, croot, nppleaf, nppstem, npproot 
+    do j = 1, icc ! loop 199
+      do i = il1, il2
+        !
+        cleaf(i)=cleaf(i)+fcancmx(i,j)*gleafmas(i,j)
+        cstem(i)=cstem(i)+fcancmx(i,j)*stemmass(i,j)
+        croot(i)=croot(i)+fcancmx(i,j)*rootmass(i,j)
+        !
+        nppleaf(i) = nppleaf(i) + fcancmx(i,j)*ntchlveg(i,j)
+        nppstem(i) = nppstem(i) + fcancmx(i,j)*ntchsveg(i,j)
+        npproot(i) = npproot(i) + fcancmx(i,j)*ntchrveg(i,j)
+      end do 
+    end do ! loop 199
+
 
 #if !defined without_agcm_
     !----------------------------------------------------- \
