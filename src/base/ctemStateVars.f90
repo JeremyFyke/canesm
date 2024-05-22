@@ -222,6 +222,12 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: lucsocin              !< luc related inputs to soil c pool(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(nlat,nmos) :: cproduct              !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
     real, dimension(nlat,nmos) :: fproductdecomp        !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
+    real, dimension(nlat,nmos) :: cleaf               !< Grid averaged leaf C pool , \f$kg C/m^2\f$
+    real, dimension(nlat,nmos) :: cstem               !< Grid averaged stem C pool , \f$kg C/m^2\f$
+    real, dimension(nlat,nmos) :: croot               !< Grid averaged root C pool , \f$kg C/m^2\f$
+    real, dimension(nlat,nmos) :: nppleaf             !< Grid averaged leaf NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: nppstem             !< Grid averaged stem NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: npproot             !< Grid averaged root NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
     real, dimension(nlat,nmos) :: nMineralNH4         !< Grid average NH4 mass (for CanESM), \f$kg N/m^2\f$
     real, dimension(nlat,nmos) :: nMineralNO3         !< Grid average NO3 mass (for CanESM), \f$kg N/m^2\f$
     real, dimension(nlat,nmos) :: nVeg                !< Grid average vegetation N mass (for CanESM), \f$kg N/m^2\f$
@@ -514,6 +520,12 @@ module ctemStateVars
     real, dimension(ilg)   :: lucsocin   !< luc related inputs to soil c pool, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg)   :: cproduct   !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
     real, dimension(ilg)   :: fproductdecomp  !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
+    real, dimension(ilg)   :: cleaf               !< Grid averaged leaf C pool , \f$kg C/m^2\f$
+    real, dimension(ilg)   :: cstem               !< Grid averaged stem C pool , \f$kg C/m^2\f$
+    real, dimension(ilg)   :: croot               !< Grid averaged root C pool , \f$kg C/m^2\f$
+    real, dimension(ilg)   :: nppleaf             !< Grid averaged leaf NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: nppstem             !< Grid averaged stem NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: npproot             !< Grid averaged root NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
     real, dimension(ilg)   :: nMineralNH4         !< Grid average NH4 mass (for CanESM), \f$kg N/m^2\f$
     real, dimension(ilg)   :: nMineralNO3         !< Grid average NO3 mass (for CanESM), \f$kg N/m^2\f$
     real, dimension(ilg)   :: nVeg                !< Grid average vegetation N mass (for CanESM), \f$kg N/m^2\f$
@@ -842,6 +854,12 @@ contains
     vrot%lucsocin = 0.0
     vrot%cproduct = 0.0
     vrot%fproductdecomp = 0.0
+    vrot%cleaf = 0.0
+    vrot%cstem = 0.0
+    vrot%croot = 0.0
+    vrot%nppleaf = 0.0
+    vrot%nppstem = 0.0
+    vrot%npproot = 0.0
     vrot%nMineralNH4 = 0.0
     vrot%nMineralNO3 = 0.0
     vrot%nVeg = 0.0
@@ -1387,6 +1405,12 @@ contains
     print *, 'lucsocin ', vrot%lucsocin
     print *, 'cproduct ', vrot%cproduct
     print *, 'fproductdecomp ', vrot%fproductdecomp
+    print *, 'cleaf ', vrot%cleaf
+    print *, 'cstem ', vrot%cstem
+    print *, 'croot ', vrot%croot
+    print *, 'nppleaf ', vrot%nppleaf
+    print *, 'nppstem ', vrot%nppstem
+    print *, 'npproot ', vrot%npproot
     print *, 'npp ', vrot%npp
     print *, 'nep ', vrot%nep
     print *, 'nbp ', vrot%nbp
@@ -1598,6 +1622,12 @@ contains
     print *, 'lucsocin ', vgat%lucsocin
     print *, 'cproduct ', vgat%cproduct
     print *, 'fproductdecomp ', vgat%fproductdecomp
+    print *, 'cleaf ', vgat%cleaf
+    print *, 'cstem ', vgat%cstem
+    print *, 'croot ', vgat%croot
+    print *, 'nppleaf ', vgat%nppleaf
+    print *, 'nppstem ', vgat%nppstem
+    print *, 'npproot ', vgat%npproot
     print *, 'npp ', vgat%npp
     print *, 'nep ', vgat%nep
     print *, 'nbp ', vgat%nbp
