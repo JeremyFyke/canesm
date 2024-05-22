@@ -59,7 +59,6 @@ function check_env(){
     [[ -z $nemo_config ]]               && { >&2 echo "nemo_config must be defined!"; exit 1; }
     [[ -z $nemo_ref_config ]]           && { >&2 echo "nemo_ref_config must be defined!"; exit 1;}
     [[ -z $nemo_exec ]]                 && { >&2 echo "nemo_exec must be defined!"; exit 1; }
-    [[ -z $USE_CANCPL_CMAKE_SYSTEM ]]   && { >&2 echo "USE_CANCPL_CMAKE_SYSTEM must be defined!"; exit 1; }
     return 0
 }
 
@@ -262,29 +261,12 @@ function check_CanAM_compilation_and_store_execs(){
 }
 
 function compile_CanCPL(){
-    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    # TODO: at some point we should just switch to using the production mkmf system
-    #       permanently. But it will result in an answer change, so wait until we're
-    #       ready to accept that
-    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     source ${WRK_DIR}/config/compilation_environment
-    if (( USE_CANCPL_CMAKE_SYSTEM == 0 )); then
-        cd $CPL_BUILD_DIR
-        make OPT=1 \
-             MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER} \
-             USE_GEM=1 \
-             CPL_EXE=${coupler_exec}
-    elif (( USE_CANCPL_CMAKE_SYSTEM == 1 )); then
-        mkdir -p $CPL_BUILD_DIR
-        cd $CPL_BUILD_DIR
-        if [[ ! -d CMakeFiles ]]; then
-            cmake ../
-        fi
-        make
-    else
-        >&2 echo "USE_CANCPL_CMAKE_SYSTEM must be 1 or 0!"
-        exit 1
-    fi
+    cd $CPL_BUILD_DIR
+    make OPT=1 \
+         MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER} \
+         USE_GEM=1 \
+         CPL_EXE=${coupler_exec}
     return 0
 }
 
@@ -301,12 +283,7 @@ function check_CanCPL_compilation_and_store_execs(){
         # make sure that this was built in the most recent invocation
         #   (as opposed to a stale one)
         exec_was_built_in_current_invocation=0
-        if (( USE_CANCPL_CMAKE_SYSTEM == 0 )); then
-            grep "compilation aborted" $cancpl_bld_log > /dev/null || exec_was_built_in_current_invocation=1
-        else
-            grep "Built target ${coupler_exec}" $cancpl_bld_log > /dev/null && exec_was_built_in_current_invocation=1
-        fi
-
+        grep "compilation aborted" $cancpl_bld_log > /dev/null || exec_was_built_in_current_invocation=1
         if (( exec_was_built_in_current_invocation == 0 )); then
             >&2 echo "Failed to build ${coupler_exec}!"
         else
