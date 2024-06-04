@@ -333,13 +333,17 @@ fi
 
 if (( save_nemo_files == 1 )) ; then
     # looks for nemo tar bundle
-    nemo_restart_in_tarfile="mc_${runid_in}_${date_in}_nemors.tar"
+    nemo_restart_in="mc_${runid_in}_${date_in}_nemors"
     nemo_restart_out="mc_${runid_out}_${date_out}_nemors"
-    if ! is_zero_size $nemo_restart_in_tarfile; then
+    # First check whether the nemo restart files are tarred (before CanESM5.2)    
+    if ! is_zero_size ${nemo_restart_in}.tar; then
         mkdir $nemo_restart_out
         cd $nemo_restart_out
-        tar -xvf ../${nemo_restart_in_tarfile} >> /dev/null 2>&1
+        tar -xvf ../${nemo_restart_in}.tar >> /dev/null 2>&1
         cd $tmpdir
+    # If the NEMO restart is already the directory simply rename it (starting at CanESM5.2)
+    elif is_directory $nemo_restart_in; then
+        mv $nemo_restart_in $nemo_restart_out	
     else
         bail "No nemo restart available in the retrieved archive!"
     fi
