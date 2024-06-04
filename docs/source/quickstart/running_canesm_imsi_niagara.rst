@@ -24,12 +24,12 @@ overview of how the tools work.
 Setup a piControl run
 #####################
 
-Navigate to your scratch space and setup a new piControl run as follows:
+Navigate to your scratch space and setup a new piControl run as follows [#f1]_:
 
 .. code-block:: bash
     
     cd $SCRATCH
-    imsi setup --repo=git@gitlab.com:cccma/canesm.git --ver=v5.1_cp4c --exp=cmip6-piControl --model=canesm51_p1 --runid=imsi-test
+    imsi setup --repo=https://gitlab.com/cccma/canesm.git --ver=v5.1_cp4c --exp=cmip6-piControl --model=canesm51_p1 --runid=imsi-test
 
 
 Change into the run directory and build the executables:
@@ -53,3 +53,8 @@ Submit the run to the batch queue:
     imsi submit
 
 This run will complete a year, and output will appear by year in the `output` directory.
+
+
+.. rubric:: Footnotes
+
+.. [#f1] Note, using the `https` address for gitlab is used here as it has no additional requirements. In general using `--repo=git@gitlab.com:cccma/canesm.git` is superior, but requires `adding your ssh keys to gitlab <https://docs.gitlab.com/ee/user/ssh.html>`_. 

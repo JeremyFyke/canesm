@@ -1,0 +1,34 @@
+{
+    "experiments" : {
+        "cmip6-ssp126-ext":{
+            "experiment_id": "ssp126",
+            "inherits_from": "cmip6-ssp126",
+            "start_year": "2101",
+            "end_year":"2300",
+            "parent_runid" : "v5.1-histens-01",
+            "parent_branch_time" : "2014_m12",
+            "components": {
+                "CanAM": {
+                    "namelists" : {
+                        "canam_settings": {
+                            "CTEM_PARAMS" : {
+                                "lndcvrmod" : "02100"
+                            },
+                            "em_scenario_cfgs" : {
+                                "conc_ozone_scn_mode" : "-210101"
+                            }
+                        }
+                    },
+                    "input_files" : {
+                        "HISTOZ_RAD" : "cmip6_radozone_ccmi-ssp126-1-0_extnsn_c1-0_t63",
+                        "LNDCVR18502100":"uva_cmip6_luh_v2f_land_cover_2015_2100_linear_128_64_ssp1-2.6_sep_2018_2100"
+                    }              
+                },
+                "CanCPL": {},
+                "CanDIAG":{},
+                "CCCma_tools":{},
+                "CanNEMO":{}
+            }
+        }
+    }
+}
