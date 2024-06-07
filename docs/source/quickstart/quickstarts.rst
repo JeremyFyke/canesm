@@ -7,6 +7,7 @@ Quickstart guides
    :caption: Contents:
 
    running_canesm_eccc_hpc	
+   running_canesm_imsi_eccc_hpc
    running_canesm_imsi_niagara     
    running_canesm_singularity_cedar
    running_canesm_docker_gcp
