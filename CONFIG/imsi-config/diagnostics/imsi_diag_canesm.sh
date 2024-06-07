@@ -46,72 +46,88 @@ export canesm_diag_decks='delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtr
 # These are the actual diagnostic shell scripts, submitted to run in parallel
 
 export cwd=$PWD
-mkdir nemo_rebuild
 
-echo "Run nemo_rebuild:"
-( cd nemo_rebuild ; source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh )
-
-echo "Run gcmpak:"
-mkdir gcmpak
-
-( cd gcmpak ;  ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmpak.sh )
-
-echo "Run nemo RTD:"
-mkdir nemo_rtd
-(cd nemo_rtd ;  source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_runtime_diag.sh )
-
-echo "Run rtdiag74:"
-mkdir canam_rtd
-(cd canam_rtd ; ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh )
-
-echo "Run AGCM monthly diagnostics"
-mkdir canam_diag
-(cd canam_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/agcm_diag.tsk
-)
-
-echo "Run AGCM file splitting"
-mkdir canam_split
-(cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk
-)
-
-echo "Run OGCM monthly diagnostics"
-mkdir ocean_diag
-(cd ocean_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/ocean_diag.tsk
-)
-
-echo "Run netcdf conversion"
-#-- get the run conversion tables if not already created
-run_netcdf_conv_config_dir=${WRK_DIR}/config/netcdf_conv
-ncconv_dir=${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv
-if ! is_directory ${run_netcdf_conv_config_dir}; then
-    # build up flag string
-    flags="-a $CANESM_SRC_ROOT/CONFIG/COMMON/ncconv_cccma_json_files "
-    is_defined $ncconv_override_license && flags="$flags -l $ncconv_override_license "
-
-    # get and config tables
-    ${ncconv_dir}/tools/config_conversion_tables $flags ncconv_dir=$ncconv_dir dest_dir=$run_netcdf_conv_config_dir\
-                                                 runid=$runid source_id=$source_id exp_id=$experiment_id\
-                                                 activity_id=$activity_id subexp_id=$subexperiment_id
+if [ "$with_rbld_nemo" -eq 1 ]; then
+    mkdir nemo_rebuild
+    echo "Run nemo_rebuild:"
+    ( cd nemo_rebuild ; source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh )
 fi
 
-#--- populate an experiment table for this run
-if ! is_file $ncconv_exptab; then
-    # first populate a blank table
-    mkdir -p $(dirname $ncconv_exptab)
-    cp ${ncconv_exptab_template} $ncconv_exptab
-
-    # produce the entry for this run and inject it into the table
-    NEW_ENTRY=$(${ncconv_dir}/tools/create_experiment_entry runid=$runid run_start=$run_start_time run_stop=$run_stop_time\
-                                                variant_label=$variant_label parent_runid=$parent_runid parent_branch_time=$parent_branch_time\
-                                                source_id=$source_id experiment_id=$experiment_id activity_id=$activity_id\
-                                                subexperiment_id=${subexperiment_id})
-    echo $NEW_ENTRY >> $ncconv_exptab
+if [ "$with_gcmpak" -eq 1 ]; then
+    echo "Run gcmpak:"
+    mkdir gcmpak
+    ( cd gcmpak ;  ${CANESM_SRC_ROOT}/CanDIAG/diag4/gcmpak.sh )
 fi
 
-#-- run the conversion!
-mkdir ncconv
-( cd ncconv;\
-  source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/wrap_up_loop/netcdf_conv.tsk )
+if [ "$with_rtd_nemo" -eq 1 ]; then
+    echo "Run nemo RTD:"
+    mkdir nemo_rtd
+    (cd nemo_rtd ;  source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_runtime_diag.sh )
+fi
+
+if [ "$with_rtd" -eq 1 ]; then
+    echo "Run rtdiag74:"
+    mkdir canam_rtd
+    (cd canam_rtd ; ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh )
+fi
+
+if [ "$with_diag" -eq 1 ]; then
+    echo "Run AGCM monthly diagnostics"
+    mkdir canam_diag
+    (cd canam_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/agcm_diag.tsk
+    )
+fi
+
+if [ "$with_time_series" -eq 1 ]; then
+    echo "Run AGCM file splitting"
+    mkdir canam_split
+    (cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk
+    )
+fi
+
+if [ "$with_nemo_diag" -eq 1 ]; then
+    echo "Run OGCM monthly diagnostics"
+    mkdir ocean_diag
+    (cd ocean_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/ocean_diag.tsk
+    )
+fi
+
+
+if [ "$with_netcdf_conv" -eq 1 ]; then
+    echo "Run netcdf conversion"
+    #-- get the run conversion tables if not already created
+    run_netcdf_conv_config_dir=${WRK_DIR}/config/netcdf_conv
+    ncconv_dir=${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv
+    if ! is_directory ${run_netcdf_conv_config_dir}; then
+        # build up flag string
+        flags="-a $CANESM_SRC_ROOT/CONFIG/COMMON/ncconv_cccma_json_files "
+        is_defined $ncconv_override_license && flags="$flags -l $ncconv_override_license "
+
+        # get and config tables
+        ${ncconv_dir}/tools/config_conversion_tables $flags ncconv_dir=$ncconv_dir dest_dir=$run_netcdf_conv_config_dir\
+                                                     conv_project=$ncconv_conv_project runid=$runid source_id=$source_id exp_id=$experiment_id\
+                                                     activity_id=$activity_id subexp_id=$subexperiment_id
+    fi
+
+    #--- populate an experiment table for this run
+    if ! is_file $ncconv_exptab; then
+        # first populate a blank table
+        mkdir -p $(dirname $ncconv_exptab)
+        cp ${ncconv_exptab_template} $ncconv_exptab
+
+        # produce the entry for this run and inject it into the table
+        NEW_ENTRY=$(${ncconv_dir}/tools/create_experiment_entry runid=$runid run_start=$run_start_time run_stop=$run_stop_time\
+                                                    variant_label=$variant_label parent_runid=$parent_runid parent_branch_time=$parent_branch_time\
+                                                    source_id=$source_id experiment_id=$experiment_id activity_id=$activity_id\
+                                                    subexperiment_id=${subexperiment_id})
+        echo $NEW_ENTRY >> $ncconv_exptab
+    fi
+
+    #-- run the conversion!
+    mkdir ncconv
+    ( cd ncconv;\
+      source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/wrap_up_loop/netcdf_conv.tsk )
+fi
 
 # cleanup
 source clean_run_files.sh

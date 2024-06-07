@@ -102,6 +102,9 @@
                 "ppp6":{
                     "inherits_from":"robert"
                 },
+                "ppp5":{
+                    "inherits_from":"robert"
+                },
                 "niagara":{
                     "inherits_from":"",
                     "fortran":{
