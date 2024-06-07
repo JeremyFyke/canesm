@@ -70,10 +70,6 @@
             "scratch_dir" : "/space/hall4/work/eccc/crd/ccrn_tmp/${USER}",
             "storage_dir" : "/space/hall4/work/eccc/crd/ccrn/users/${USER}"
         },
-        "hpcr-vis" :{
-            "inherits_from" : "banting",
-            "nodename_regex" : "hpcr.*-vis"
-        },
         "robert" :{
             "inherits_from" : "",
             "nodename_regex" : "sc6.*",
@@ -99,21 +95,30 @@
                     "MPICH_CPUMASK_DISPLAY" : "1",
                     "MPICH_RANK_REORDER_DISPLAY" : "1",
                     "MPICH_GNI_MAX_EAGER_MSG_SIZE" : "131072",
-                    "CCC_TMPFSDIR" : "${PBSTMPFSDIR}"
+                    "CCC_TMPFSDIR" : "${PBSTMPFSDIR}",
+                    "CANESM_UDUNITS_INSTALL_DIR" : "/home/scrd102/cccma_libs/udunits-1.12.11",
+                    "PYCMOR_DEPS" : "/home/scrd102/canesm_libs/pycmor_deps",
+                    "CANDIAG_REF_PATH" : "/home/ords/crd/ccrn/scrd102/canesm_runs/v5.1.5-0.0.4/CanESM/CanDIAG",
+                    "CCCMA_CONDA_PATH" : "/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin",
+                    "CCCMA_CONDA_ENV_PATH" : "/home/ords/crd/ccrn/scrd102/cccma_conda/envs/",
+                    "ORDENV_SITE_PROFILE" : "20230929",
+                    "ORDENV_COMM_PROFILE" : "eccc/20240318",
+                    "ORDENV_GROUP_PROFILE" : "eccc/cmc/1.16.0"
                 }
             },
             "environment_commands" :{
                 "all": {
                     "ulimit" : "-all -s unlimited || :",
+                    ". /fs/ssm/main/env/ordenv-boot-20231110.sh > /dev/null 2>&1" : "",                    
                     ". ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl" : "",
                     ". ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01" : "",
                     ". ssmuse-sh -x eccc/cmd/cmds/ext/20220331" : "",
-                    "export PATH=${PATH}:/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin" : ""
+                    "export PATH=${PATH}:${CCCMA_CONDA_PATH}" : ""
                 }
             },
             "canam_rtd_staging_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam",
             "cannemo_rtd_staging_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/cannemo",
-            "ncconv_env_setup_command" : "'source activate py2_cmor_v1'",
+            "ncconv_env_setup_command" : "'source activate ${CCCMA_CONDA_ENV_PATH}/py2_cmor_v1'",
             "input_file_database" : "/space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db",
             "scratch_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/${USER}",
             "storage_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/users/${USER}",
@@ -126,6 +131,11 @@
                     "-j oe",
                     "-l walltime=03:00:00",
                     "-lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb"
+                ],
+                "diag_directives" : [
+                    "-l walltime=02:00:00",
+                    "-l select=1:mem=100GB",
+                    "-j oe"
                 ]
             },
             "run_commands" :["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"]
@@ -133,11 +143,15 @@
         "ppp5" :{
             "inherits_from" : "robert",
             "nodename_regex" : "ppp5.*"  
-            },   
+            },    
         "ppp6" :{
-            "inherits_from" : "robert",
-            "nodename_regex" : "ppp6.*"  
-            },      
+                "inherits_from" : "robert",
+                "nodename_regex" : "ppp6.*"  
+                },   
+        "hpcr-vis" :{
+                "inherits_from" : "robert",
+                "nodename_regex" : "hpcr.*-vis"
+            },  
         "niagara" :{
             "inherits_from" : "",
             "nodename_regex" : "nia-.*",
@@ -173,7 +187,9 @@
                     "FORT_BUFFERED" : "TRUE",
                     "BUFFERED" : "yes",
                     "KMP_AFFINITY" : "disabled", 
-                    "PMI_NO_FORK" : "1"
+                    "PMI_NO_FORK" : "1",
+                    "CANESM_UDUNITS_INSTALL_DIR" : "/home/c/cp4c/cp4c/cp4c/cp4c/reference_libs/udunits-1.12.11",
+                    "PYCMOR_DEPS" : "/home/c/cp4c/cp4c/cp4c/cp4c/canesm_deps/pycmor/pycmor_deps"
                 }
             },
             "environment_commands" :{
@@ -195,8 +211,11 @@
                 "directives" : [
                     "--time=03:00:00",
                     "--nodes=6",
-                    "--ntasks-per-node=40",
-                    "--job-name=run_canesm"
+                    "--ntasks-per-node=40"
+                ],
+                "diag_directives" : [
+                    "--time=06:00:00",
+                    "--nodes=1"
                 ]
             },
             "run_commands" :["export OMP_NUM_THREADS=2",
