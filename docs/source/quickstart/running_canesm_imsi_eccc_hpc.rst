@@ -23,23 +23,20 @@ overview of how the tools work.
 Setup a piControl run
 #####################
 
-Navigate to your scratch space and setup a new piControl run as follows [#f1]_:
+Navigate to your scratch space (ords or sitestore is good since all code is kept here) and setup a new piControl run as follows [#f1]_:
 
 .. code-block:: bash
     
-    cd $SCRATCH
     imsi setup --repo=https://gitlab.science.gc.ca/CanESM/CanESM5.git --ver=develop_canesm --exp=cmip6-piControl --model=canesm51_p1 --runid=<unique-runid>
 
 where you replace `--ver` and `--exp` as needed. Be sure to specify a unique runid, that won't clash with other
 users, and keep it below about 15 characters. Using initials is good. e.g. `--runid=ncs-hist-tst-01`
 
 
-Next change into the run directory and build the executables:
-
+Next change into the run directory (named for <runid>) and build the executables:
 
 .. code-block:: bash
     
-    cd imsi-test
     imsi build
 
 Save the default restart files:
