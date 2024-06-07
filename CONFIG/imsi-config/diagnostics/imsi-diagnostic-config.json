@@ -83,7 +83,7 @@
             "with_deldiag"      : 1,
             "with_load_diag"    : 0,
             "with_dump_tser"    : 0,
-            "with_del_tser"     : 0,
+            "with_del_tser"     : 1,
             "with_load_tser"    : 0,
             "with_dump_diag"    : 0,
             "tser_load_vars"    : "",
