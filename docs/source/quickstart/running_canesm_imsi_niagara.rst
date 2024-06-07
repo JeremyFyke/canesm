@@ -1,6 +1,5 @@
-*************************************************************
- Running CanESM on Compute Canada / Niagara (imsi/bare metal)
-**************************************************************
+ Running CanESM on DRAC Niagara using imsi
+==========================================
 
 Overview and resources
 ######################

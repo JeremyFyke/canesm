@@ -1,6 +1,5 @@
-****************************
- Running CanESM on ECCC U2
-****************************
+ Running CanESM on ECCC U2 using imsi
+=====================================
 
 Overview and resources
 ######################
