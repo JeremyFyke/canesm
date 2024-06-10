@@ -478,7 +478,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                   VCMAX0(I,M) = MAX(VCMAX0(I,M),0.5 * VMAX_peat(SORT(M)))
                   VCMAX0(I,M) = MIN(VCMAX0(I,M),1.5 * VMAX_peat(SORT(M)))
                end if 
-               if (REDCOEFF_VCMAX(I,M) /= 0.0) VCMAX0(I,M) = VCMAX0(I,M) * REDCOEFF_VCMAX(I,M)
+               if ((REDCOEFF_VCMAX(I,M) > 0.0) .and. (REDCOEFF_VCMAX(I,M) <= 1.0)) VCMAX0(I,M) = VCMAX0(I,M) * REDCOEFF_VCMAX(I,M)
 
             else
                if (ipeatland(i) /= 1 .and. ipeatland(i) /= 2) then ! Uplands
@@ -1222,6 +1222,14 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
     do I = IL1,IL2
       AN_VEG(I,J) = AN_VEG(I,J) * 1.0E+06
       RML_VEG(I,J) = RML_VEG(I,J) * 1.0E+06
+
+      if( RML_VEG(I,J) < 0.0 .or. (A_VEG(I,J) * 1.0E+06) < 0.0 .or. RML_VEG(I,J) > 1000 .or. (A_VEG(I,J) * 1.0E+06) > 1000) then
+        write(6, * )'unreasonable rates in photosynthesis'
+        write(6, * )'leaf respiration = ',RML_VEG(I,J)
+        write(6, * )'gross photosyntehsis = ',(A_VEG(I,J) * 1.0E+06)
+        call errorHandler('PHTSYN', - 100)
+      end if
+      
     end do ! loop 880
   end do ! loop 870
   !
