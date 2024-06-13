@@ -759,7 +759,13 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
         !> Preventing negative pools for two situations that happens during positive
         !! and negative net change. This does not happen very frequently.
         !! the below assigns priority to ntchlveg and applies ntchlveg and the ns -> s 
-        !! while maintaining mass balance
+        !! while maintaining mass balance the logic here is that net changes in vegetation
+        !! biomass must be satisfied ideally with carbon from the more labile non structural pool
+        !! if the vegetation is rapidly decreasing in size and the non structural pool is depleted
+        !! net changes in vegetaiton biomass will come from the structural pool and investment of 
+        !! more labile non structural carbon into the less labile structural carbon pool will be paused
+        !! until the non structural pool re accumulates these routines will resolve any such
+        !! inconsitensies and warn the user while ensuring mass balance
 
         !> First apply ntchlveg
         !> check is ntchlveg(i,j) is negative and there is not enough ns leaf mass to flux
@@ -769,13 +775,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           if (((gleafmas_ns(i,j) + gleafmas_s(i,j)) + ntchlveg(i,j)) < 0.0) then
             !> case 1a
             write(6,*)'warning ntchlveg(i,j) exceeds total leaf mass at i = ',i,' for pft = ',j
-            !write(6,*)'ntchlveg(i,j) = ',ntchlveg(i,j)
-            !write(6,*)'gleafmas_ns(i,j) = ',gleafmas_ns(i,j)
-            !write(6,*)'gleafmas_s(i,j) = ',gleafmas_s(i,j)
-            !write(6,*)'afrleaf(i,j) = ',afrleaf(i,j)
-            !write(6,*)'nppvgstp(i,j) = ',nppvgstp(i,j)
-            !write(6,*)'gppvgstp(i,j) = ',gppvgstp(i,j)
-            !write(6,*)'rmlvgstp(i,j) = ',rmlvgstp(i,j)
             !here we zero the pools and reduce the flux
             ntchlveg(i,j) = -(gleafmas_s(i,j) + gleafmas_ns(i,j))
             gleafmas_s(i,j) = 0.0
@@ -797,8 +796,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           if (ntchlTracer < 0.0 .and. (tracerGLeafMass(i,j) + ntchlTracer) < 0.0) then
             !> case 1
             write(6,*)'warning ntchlTracer exceeds total leaf mass at i = ',i,' for pft = ',j
-            !write(6,*)'ntchlTracer = ',ntchlTracer
-            !write(6,*)'tracerGleafmass(i,j) = ',tracerGleafmass(i,j)
             !> alt method there is not enough leaf mass to flux so take whatever there is and reduce the flux
             ntchrTracer = -(tracerGleafmass(i,j))
             tracerGleafmass(i,j) = 0.0 
@@ -828,7 +825,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
             if(ntchlveg(i,j) < 0.0 .and. -ntchlveg(i,j) > ((min_ns2t_l(sort(j)) * gleafmas(i,j)) - gleafmas_ns(i,j))) then
               !> case 1b-2 there's not enough ns green leaf mass, but we can revise the way ntchlveg(i,j) was applied
               write(6,*)'warning ntchlveg(i,j) revised at i = ',i,' for pft = ',j
-              !write(6,*)'quantity revised from gleafmas_s = ',((min_ns2t_l(sort(j)) * gleafmas(i,j)) - gleafmas_ns(i,j))
               gleafmas_s(i,j) = gleafmas_s(i,j) -  ((min_ns2t_l(sort(j)) * gleafmas(i,j)) - gleafmas_ns(i,j))
               gleafmas_ns(i,j) = gleafmas_ns(i,j) + ((min_ns2t_l(sort(j)) * gleafmas(i,j)) - gleafmas_ns(i,j))
               leafns2s_stp(i,j) = 0.0
@@ -837,11 +833,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
               leafns2s_stp(i,j) = 0.0
             else
               !> case 1b-3 there's not enough ns green leaf mass and we can't revise so warn 
-              write(6,*)'min_ns2t_l(sort(j)) not satisfied at i = ',i,' for pft = ',j
-              !write(6,*)'min_ns2t_l(sort(j)) * gleafmas(i,j) = ',(min_ns2t_l(sort(j)) * gleafmas(i,j))
-              !write(6,*)'gleafmas_ns(i,j) = ',gleafmas_ns(i,j)
-              !write(6,*)'gleafmas_s(i,j) = ',gleafmas_s(i,j)
-              !write(6,*)'ntchlveg(i,j) = ',ntchlveg(i,j)
+              write(6,*)'warning min_ns2t_l(sort(j)) not satisfied at i = ',i,' for pft = ',j
               leafns2s_stp(i,j) = 0.0
             end if
           else
@@ -868,14 +860,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           if (((rootmass_ns(i,j) + rootmass_s(i,j)) + ntchrveg(i,j)) < 0.0) then
             !> case 1a
             write(6,*)'warning ntchrveg(i,j) exceeds total root mass at i = ',i,' for pft = ',j
-            !write(6,*)'ntchrveg(i,j) = ',ntchrveg(i,j)
-            !write(6,*)'rootmass_ns(i,j) = ',rootmass_ns(i,j)
-            !write(6,*)'rootmass_s(i,j) = ',rootmass_s(i,j)
-            !write(6,*)'afrroot(i,j) = ',afrroot(i,j)
-            !write(6,*)'nppvgstp(i,j) = ',nppvgstp(i,j)
-            !write(6,*)'gppvgstp(i,j) = ',gppvgstp(i,j)
-            !write(6,*)'rmlvgstp(i,j) = ',rmlvgstp(i,j)
-            !call errorHandler ('updatePoolsAllocateRepro', - 5)
             !alt method there's not enough so zero the pools and reduce the flux
             ntchrveg(i,j) = -(rootmass_s(i,j) + rootmass_ns(i,j))
             rootmass_s(i,j) = 0.0
@@ -897,9 +881,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           if (ntchrTracer < 0.0 .and. (tracerrootmass(i,j) + ntchrTracer) < 0.0) then
             !> case 1
             write(6,*)'warning ntchrTracer exceeds total root mass at i = ',i,' for pft = ',j
-            !write(6,*)'ntchrTracer = ',ntchrTracer
-            !write(6,*)'tracerrootmass(i,j) = ',tracerrootmass(i,j)
-            !call errorHandler ('updatePoolsAllocateRepro', - 6)
             !> alt method there is not enough root mass to flux so take whatever there is and reduce the flux
             ntchrTracer = -(tracerrootmass(i,j))
             tracerrootmass(i,j) = 0.0 
@@ -929,7 +910,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
             if(ntchrveg(i,j) < 0.0 .and. -ntchrveg(i,j) > ((min_ns2t_r(sort(j)) * rootmass(i,j)) - rootmass_ns(i,j))) then
               !> case 1b-2 there's not enough ns green root mass, but we can revise the way ntchrveg(i,j) was applied
               write(6,*)'warning ntchrveg(i,j) revised at i = ',i,' for pft = ',j
-              !write(6,*)'quantity revised from rootmass_s = ',((min_ns2t_r(sort(j)) * rootmass(i,j)) - rootmass_ns(i,j))
               rootmass_s(i,j) = rootmass_s(i,j) -  ((min_ns2t_r(sort(j)) * rootmass(i,j)) - rootmass_ns(i,j))
               rootmass_ns(i,j) = rootmass_ns(i,j) + ((min_ns2t_r(sort(j)) * rootmass(i,j)) - rootmass_ns(i,j))
               rootns2s_stp(i,j) = 0.0
@@ -939,10 +919,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
             else
               !> case 1b-3 there's not enough ns root mass and we can't revise so warn
               write(6,*)'min_ns2t_r(sort(j)) not satisfied at i = ',i,' for pft = ',j
-              !write(6,*)'min_ns2t_r(sort(j)) * rootmass(i,j) = ',(min_ns2t_r(sort(j)) * rootmass(i,j))
-              !write(6,*)'rootmass_ns(i,j) = ',rootmass_ns(i,j)
-              !write(6,*)'rootmass_s(i,j) = ',rootmass_s(i,j)
-              !write(6,*)'ntchrveg(i,j) = ',ntchrveg(i,j)
               rootns2s_stp(i,j) = 0.0
             end if
           else
@@ -969,13 +945,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           if (((stemmass_ns(i,j) + stemmass_s(i,j)) + ntchsveg(i,j)) < 0.0) then
             !> case 1a
             write(6,*)'warning ntchsveg(i,j) exceeds total stem mass at i = ',i,' for pft = ',j
-            !write(6,*)'ntchsveg(i,j) = ',ntchsveg(i,j)
-            !write(6,*)'stemmass_ns(i,j) = ',stemmass_ns(i,j)
-            !write(6,*)'stemmass_s(i,j) = ',stemmass_s(i,j)
-            !write(6,*)'afrstem(i,j) = ',afrstem(i,j)
-            !write(6,*)'nppvgstp(i,j) = ',nppvgstp(i,j)
-            !write(6,*)'gppvgstp(i,j) = ',gppvgstp(i,j)
-            !write(6,*)'rmlvgstp(i,j) = ',rmlvgstp(i,j)
             !there's not enough so zero the pools and reduce the flux
             ntchsveg(i,j) = -(stemmass_s(i,j) + stemmass_ns(i,j))
             stemmass_s(i,j) = 0.0
@@ -997,8 +966,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
           if (ntchsTracer < 0.0 .and. (tracerstemmass(i,j) + ntchsTracer) < 0.0) then
             !> case 1
             write(6,*)'warning ntchsTracer exceeds total stem mass at i = ',i,' for pft = ',j
-            !write(6,*)'ntchsTracer = ',ntchsTracer
-            !write(6,*)'tracerstemmass(i,j) = ',tracerstemmass(i,j)
             !> there is not enough stem mass to flux so take whatever there is and reduce the flux
             ntchrTracer = -(tracerstemmass(i,j))
             tracerstemmass(i,j) = 0.0 
@@ -1028,7 +995,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
             if(ntchsveg(i,j) < 0.0 .and. -ntchsveg(i,j) > ((min_ns2t_s(sort(j)) * stemmass(i,j)) - stemmass_ns(i,j))) then
               !> case 1b-2 there's not enough ns green stem mass, but we can revise the way ntchsveg(i,j) was applied
               write(6,*)'warning ntchsveg(i,j) revised at i = ',i,' for pft = ',j
-              !write(6,*)'quantity revised from stemmass_s = ',((min_ns2t_s(sort(j)) * stemmass(i,j)) - stemmass_ns(i,j))
               stemmass_s(i,j) = stemmass_s(i,j) -  ((min_ns2t_s(sort(j)) * stemmass(i,j)) - stemmass_ns(i,j))
               stemmass_ns(i,j) = stemmass_ns(i,j) + ((min_ns2t_s(sort(j)) * stemmass(i,j)) - stemmass_ns(i,j))
               stemns2s_stp(i,j) = 0.0
@@ -1038,10 +1004,6 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
             else
               !> case 1b-3 there's not enough ns stem mass and we can't revise so warn
               write(6,*)'warning min_ns2t_s(sort(j)) not satisfied at i = ',i,' for pft = ',j
-              !write(6,*)'min_ns2t_s(sort(j)) * stemmass(i,j) = ',(min_ns2t_s(sort(j)) * stemmass(i,j))
-              !write(6,*)'stemmass_ns(i,j) = ',stemmass_ns(i,j)
-              !write(6,*)'stemmass_s(i,j) = ',stemmass_s(i,j)
-              !write(6,*)'ntchsveg(i,j) = ',ntchsveg(i,j)
               stemns2s_stp(i,j) = 0.0
             end if
           else
