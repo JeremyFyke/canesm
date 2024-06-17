@@ -224,7 +224,7 @@
 		},
 		"release_year":"2023",
 		"source_id":"CanESM5-2"
-	}
+	},
     "CanESM6":{
         "activity_participation":[
             "C4MIP",
@@ -259,23 +259,23 @@
         "model_component":{
             "aerosol":{
                 "description":"interactive",
-                "native_nominal_resolution":"500 km"
+                "native_nominal_resolution":"100 km"
             },
             "atmos":{
                 "description":"CanAM6",
-                "native_nominal_resolution":"500 km"
+                "native_nominal_resolution":"100 km"
             },
             "atmosChem":{
                 "description":"specified oxidants for aerosols",
-                "native_nominal_resolution":"500 km"
+                "native_nominal_resolution":"100 km"
             },
             "land":{
                 "description":"CLASS3.6/CTEM1.2",
-                "native_nominal_resolution":"500 km"
+                "native_nominal_resolution":"100 km"
             },
             "landIce":{
                 "description":"specified ice sheets",
-                "native_nominal_resolution":"500 km"
+                "native_nominal_resolution":"100 km"
             },
             "ocean":{
                 "description":"NEMO4.0 (eORCA1 tripolar grid, 1 deg with refinement to 1/3 deg within 20 degrees of the equator; 361 x 331 longitude/latitude; 74 vertical levels; top grid cell 0-6.19 m)",
