@@ -813,6 +813,7 @@ contains
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) : 
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) : 
     vcmax0row         => vrot%vcmax0,                   & !< real, dimension(:,:,:) :
+    avesmfuncrow      => vrot%avesmfunc,                   & !< real, dimension(:,:,:) :
     ipeatlandrow      => vrot%ipeatland,                & !< integer, dimension(:,:) :! This is first set in read_from_ctm. 
     Cmossmasrow       => vrot%Cmossmas,                 & !< real, dimension(:,:) : 
     dmossrow          => vrot%dmoss,                    & !< real, dimension(:,:) : 
@@ -887,6 +888,7 @@ contains
     rmlcmoss          => vgat%rmlcmoss,                 & !< real, dimension(:) : 
     rmlgmoss          => vgat%rmlgmoss,                 & !< real, dimension(:) : 
     vcmax0gat         => vgat%vcmax0,                   & !< real, dimension(:,:) : 
+    avesmfuncgat      => vgat%avesmfunc,                   & !< real, dimension(:,:) : 
     redcoeff_vcmaxgat => vgat%redcoeff_vcmax,           & !< real, dimension(:,:) : 
     pddgat            => vgat%pdd                       & !< real, dimension(:) :
     )
@@ -944,7 +946,7 @@ contains
                 co2concgat, co2i1cggat, co2i1csgat, co2i2cggat, & ! Out
                 co2i2csgat, xdiffusgat, cfluxcggat, & ! Out
                 cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, & ! Out
-                rmlcgveggat, vcmax0gat, daylgat, dayl_maxgat, & ! Out
+                rmlcgveggat, vcmax0gat, avesmfuncgat, daylgat, dayl_maxgat, & ! Out
                 Cmossmasgat, dmossgat, pddgat, ngleafmasgat, redcoeff_vcmaxgat, & ! Out
                 alvsctmgat, alirctmgat, zolncgat, paicgat, & ! Out
                 cmasvegcgat, slaicgat, ailcggat, & ! Out  
@@ -959,7 +961,7 @@ contains
                 co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, & ! In
                 co2i2csrow, xdiffus, cfluxcgrow, & ! In
                 cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, & ! In
-                rmlcgvegrow, vcmax0row, daylrow, dayl_maxrow, & ! In
+                rmlcgvegrow, vcmax0row, avesmfuncrow, daylrow, dayl_maxrow, & ! In
                 Cmossmasrow, dmossrow, pddrow, ngleafmasrow, redcoeff_vcmaxrow, &
                 alvsctmrow, alirctmrow, zolncrow, paicrow, & ! In
                 cmasvegcrow, slaicrow, ailcgrow, & ! In  
@@ -1170,7 +1172,7 @@ contains
                             rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, &
                             Cmossmasgat, dmossgat, iday, pddgat, redcoeff_vcmaxgat, &
                             GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat, PSISGAT, BIGAT, &
-                            DSL, DSLC, RB)
+                            DSL, DSLC, RB, avesmfuncgat)
 
     !-----------------------------------------------------------------------
     !          * WATER BUDGET CALCULATIONS.
@@ -2143,7 +2145,7 @@ contains
                 gavgscmsrow, &
                 rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
                 vgbiomas_vegrow, &
-                gppvegrow, vcmax0row, nepvegrow, &
+                gppvegrow, vcmax0row, avesmfuncrow, nepvegrow, &
                 FCANROT, pftexistrow, ccrow, mmrow, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                 emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
@@ -2242,7 +2244,7 @@ contains
                 gavgscmsgat, &
                 rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
                 vgbiomas_veggat, &
-                gppveggat, vcmax0gat, nepveggat, &
+                gppveggat, vcmax0gat, avesmfuncgat, nepveggat, &
                 fcangat, pftexistgat, ccgat, mmgat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                 emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &

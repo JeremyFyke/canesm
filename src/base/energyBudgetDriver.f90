@@ -44,7 +44,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
                                iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_GA, &
-                               PSISAT, BI, DSL, DSLC, RB)  
+                               PSISAT, BI, DSL, DSLC, RB, AVE_SM_FUNC)  
 
   !
   !     * SEP 16/20 - G.Meyer.    Pass additional variables to energyBudgetPrep, 
@@ -350,6 +350,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(out) :: WTABLE(ILG)  !< Depth of water table in soil [m]
   real, intent(out) :: WTRG  (ILG)  !< Diagnosed residual water transferred into or out of the soil \f$[kg m^{-2} s^{-1} ]\f$
   real, intent(out) :: groundHeatFlux(ILG) !< Heat flux at soil surface \f$[W m^{-2} ]\f$
+  real, intent(out) :: AVE_SM_FUNC(ILG,ICTEM)  !< Soil mositure stress function, (unitless) FOR EACH PFT
   !
   !
   !     * INPUT FIELDS.
@@ -985,7 +986,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancsmoss, rmlcsmoss, iday, pdd, REDCOEFF_VCMAX, &
                           GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CS, &
-                          CEVAPC, RSOILC)	
+                          CEVAPC, RSOILC, AVE_SM_FUNC)	
 
     call snowTempUpdate(GSNOWC, TSNOCS, WSNOCS, RHOSCS, QMELTC, & ! Formerly TSPOST
                         GZROCS, TSNBOT, HTCS, HMFN, &

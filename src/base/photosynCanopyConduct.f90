@@ -10,7 +10,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                                   REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, & !In
                                   DAYL, DAYL_MAX, ipeatland, & ! In 
                                   VCMAX0, CO2I1, CO2I2, & ! In/Out
-                                  RC, AN_VEG, RML_VEG) ! Out
+                                  RC, AN_VEG, RML_VEG, AVE_SM_FUNC) ! Out
 
   use classicParams, only : KN, TUP, TLOW, alpha_phtsyn, omega_phtsyn, &
                             ISC4, MM, BB, VPD0, SN, SMSCALE, VMAX, VMAX_peat, &
@@ -64,6 +64,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
   real, intent(out) :: RC(ILG)      !< GRID-AVERAGED STOMATAL RESISTANCE, S/M
   real, intent(out) :: RML_VEG(ILG,ICC) !< LEAF RESPIRATION RATE, (\f$\mu mol CO_2 m^{-2} s^{-1}\f$) FOR EACH PFT
   real, intent(out) :: AN_VEG(ILG,ICC)  !< NET PHOTOSYNTHESIS RATE, (\f$\mu mol CO_2 m^{-2} s^{-1}\f$) FOR EACH PFT
+  real, intent(out) :: AVE_SM_FUNC(ILG,ICC)  !< Soil mositure stress function, (unitless) FOR EACH PFT
 
   !
   real :: Q10_FUNCD        !<
@@ -90,7 +91,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                                            
   real, DIMENSION(ICC)      :: USEBB
 
-  real, DIMENSION(ILG,ICC)  :: USEAILCG, AVE_SM_FUNC, VMAXC, JE3, TOT_RMAT, VMUNS1, VMUNS2, VMUNS3, &
+  real, DIMENSION(ILG,ICC)  :: USEAILCG, VMAXC, JE3, TOT_RMAT, VMUNS1, VMUNS2, VMUNS3, &
                                             VMUNS, FPAR, JC, JC1, JC2, JC3, JE, JE1, JE2, JS, A_VEG, &
                                            RC_VEG, GCTU, GCMIN, GCMAX, VPD_TERM, CO2LS, GC, VM, CO2I, PREV_CO2I
   

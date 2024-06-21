@@ -33,7 +33,7 @@ contains
                      co2concgat, co2i1cggat, co2i1csgat, co2i2cggat, & ! Out
                      co2i2csgat, xdiffusgat, cfluxcggat, & ! Out
                      cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, & ! Out
-                     rmlcgveggat, vcmax0gat, daylgat, dayl_maxgat, & ! Out
+                     rmlcgveggat, vcmax0gat, avesmfuncgat, daylgat, dayl_maxgat, & ! Out
                      Cmossmasgat, dmossgat, pddgat, ngleafmasgat, redcoeff_vcmaxgat, & ! Out
                      alvsctmgat, alirctmgat, zolncgat, paicgat, & ! Out
                      cmasvegcgat, slaicgat, ailcggat, & ! Out  
@@ -48,7 +48,7 @@ contains
                      co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, & ! In
                      co2i2csrow, xdiffus, cfluxcgrow, & ! In
                      cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, & ! In
-                     rmlcgvegrow, vcmax0row, daylrow, dayl_maxrow, & ! In
+                     rmlcgvegrow, vcmax0row, avesmfuncrow, daylrow, dayl_maxrow, & ! In
                      Cmossmasrow, dmossrow, pddrow, ngleafmasrow, redcoeff_vcmaxrow, & ! In
                      alvsctmrow, alirctmrow, zolncrow, paicrow, & ! In
                      cmasvegcrow, slaicrow, ailcgrow, & ! In  
@@ -82,7 +82,7 @@ contains
                          ancgveggat(ilg,icc), rmlcsveggat(ilg,icc), &
                          rmlcgveggat(ilg,icc)
     real, intent(out) :: daylgat(ilg), dayl_maxgat(ilg)
-    real, intent(out) :: vcmax0gat(ilg,icc)
+    real, intent(out) :: vcmax0gat(ilg,icc), avesmfuncgat(ilg,icc)
     real, intent(out) :: Cmossmasgat(ilg), dmossgat(ilg), pddgat(ilg)
     real, intent(out) :: rmatcgat(ilg,ican,ignd), bmasveggat(ilg,icc), &
                          alvsctmgat(ilg,ican), alirctmgat(ilg,ican), &
@@ -122,7 +122,7 @@ contains
                         rmlcgvegrow(nlat,nmos,icc)
     !
     real, intent(in) :: daylrow(nlat), dayl_maxrow(nlat)
-    real, intent(in) :: vcmax0row(nlat,nmos,icc)
+    real, intent(in) :: vcmax0row(nlat,nmos,icc), avesmfuncrow(nlat,nmos,icc)
     real, intent(in) :: rmatcrow(nlat,nmos,ican,ignd), bmasvegrow(nlat,nmos,icc), &
                         alvsctmrow(nlat,nmos,ican), alirctmrow(nlat,nmos,ican), &
                         zolncrow(nlat,nmos,ican), paicrow(nlat,nmos,ican), &
@@ -179,6 +179,7 @@ contains
         fcancmxgat(k,l)  = fcancmxrow(ilmos(k),jlmos(k),l)
         redcoeff_vcmaxgat(k,l) = redcoeff_vcmaxrow(ilmos(k),jlmos(k),l)
         vcmax0gat(k,l)   = vcmax0row(ilmos(k),jlmos(k),l)
+        avesmfuncgat(k,l)   = avesmfuncrow(ilmos(k),jlmos(k),l)
         ailcggat(k,l)    = ailcgrow(ilmos(k),jlmos(k),l)     
         slaigat(k,l)     = slairow(ilmos(k),jlmos(k),l)      
         bmasveggat(k,l)  = bmasvegrow(ilmos(k),jlmos(k),l)   
@@ -275,7 +276,7 @@ contains
                      gavgscmsrow, &
                      rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
                      vgbiomas_vegrow, &
-                     gppvegrow, vcmax0row, nepvegrow, &
+                     gppvegrow, vcmax0row, avesmfuncrow, nepvegrow, &
                      fcanrow, pftexistrow, ccrow, mmrow, &
                      emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                      emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
@@ -373,7 +374,7 @@ contains
                      gavgscmsgat, &
                      rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
                      vgbiomas_veggat, &
-                     gppveggat, vcmax0gat, nepveggat, &
+                     gppveggat, vcmax0gat, avesmfuncgat, nepveggat, &
                      fcangat, pftexistgat, ccgat, mmgat, &
                      emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                      emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
@@ -543,7 +544,7 @@ contains
                          nbpvegrow(nlat,nmos,iccp1), hetroresvegrow(nlat,nmos,iccp1), &
                          autoresvegrow(nlat,nmos,icc), &
                          leafns2srow(nlat,nmos,icc), stemns2srow(nlat,nmos,icc), &
-                         rootns2srow(nlat,nmos,icc), vcmax0row(nlat,nmos,icc), &
+                         rootns2srow(nlat,nmos,icc), vcmax0row(nlat,nmos,icc), avesmfuncrow(nlat,nmos,icc), &
                          re_alloc_s2lrow(nlat,nmos,icc), &
                          re_alloc_r2lrow(nlat,nmos,icc), &
                          re_alloc_sr2lrow(nlat,nmos,icc), &
@@ -650,7 +651,7 @@ contains
                         leafns2sgat(ilg,icc), stemns2sgat(ilg,icc), &
                         rootns2sgat(ilg,icc), re_alloc_s2lgat(ilg,icc), &
                         re_alloc_r2lgat(ilg,icc), re_alloc_sr2lgat(ilg,icc), &
-                        vcmax0gat(ilg,icc), &
+                        vcmax0gat(ilg,icc), avesmfuncgat(ilg,icc), &
                         litresveggat(ilg,iccp2,ignd), &
                         soilcresveggat(ilg,iccp2,ignd)
 
@@ -981,6 +982,7 @@ contains
         rgvegrow(ilmos(k),jlmos(k),l)     = rgveggat(k,l)
         gppvegrow(ilmos(k),jlmos(k),l)    = gppveggat(k,l)
         vcmax0row(ilmos(k),jlmos(k),l)   = vcmax0gat(k,l)
+        avesmfuncrow(ilmos(k),jlmos(k),l)   = avesmfuncgat(k,l)
         leafns2srow(ilmos(k),jlmos(k),l) = leafns2sgat(k,l)
         stemns2srow(ilmos(k),jlmos(k),l) = stemns2sgat(k,l)
         rootns2srow(ilmos(k),jlmos(k),l) = rootns2sgat(k,l)

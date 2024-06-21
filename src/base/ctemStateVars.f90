@@ -125,6 +125,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: ltstatus     !< light status used for calculating allocation fractions
     real, dimension(nlat,nmos,icc) :: gppveg       !< ! gross primary productity for each pft
     real, dimension(nlat,nmos,icc) :: vcmax0       !< max. photosynthetic rate at the top of canopy(\f$(mol CO_2 m^{-2} s^{-1}\f$)
+    real, dimension(nlat,nmos,icc) :: avesmfunc    !< soil mositure scalar on photosnthesis (uniless)
     real, dimension(nlat,nmos,icc) :: nppveg       !< npp for individual pfts, u-mol co2/m2.sec
     real, dimension(nlat,nmos,icc) :: autoresveg   !<
     real, dimension(nlat,nmos,icc) :: rmlvegacc    !<
@@ -567,6 +568,7 @@ module ctemStateVars
 
     real, dimension(ilg,icc) :: gppveg     !< gross primary productity for each pft
     real, dimension(ilg,icc) :: vcmax0     !< max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+    real, dimension(ilg,icc) :: avesmfunc    !< soil mositure scalar on photosnthesis (uniless)
     real, dimension(ilg,iccp1) :: nepveg     !< net ecosystem productity for bare fraction expnbaln(i)=0.0 amount
     !< of c related to spatial expansion Not used JM Jun 2014
     !< OR net ecosystem productity for each pft
@@ -963,6 +965,7 @@ contains
     vrot%vgbiomas_veg = 0.0
     vrot%gppveg = 0.0
     vrot%vcmax0 = 0.0
+    vrot%avesmfunc = 0.0
     vrot%autoresveg = 0.0
     vrot%emit_co2 = 0.0
     vrot%emit_co = 0.0
