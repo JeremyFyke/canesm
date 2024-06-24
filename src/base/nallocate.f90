@@ -532,19 +532,20 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
               temp_s(i,j) = nntchveg_l(i,j) * (ngleafmas_s(i,j) / ngleafmas(i,j))
           end if
 
-         !! B) Preventing negative ngleafmas_ns(i,j) when nntchveg_l(i,j) < nleafns2sveg(i,j)
-         else if (ngleafmas_ns(i,j) + nntchveg_l(i,j) < nleafns2sveg(i,j)) then
-
-            nleafns2sveg(i,j) = nntchveg_l(i,j)
-            temp_ns(i,j) = nntchveg_l(i,j)
-            temp_s(i,j) = 0.0
-
          !! E) normal situation
          else
 
             temp_ns(i,j) = nntchveg_l(i,j)
             temp_s(i,j) = 0.0
 
+         end if
+
+         !! Preventing negative ngleafmas_ns(i,j) when nntchveg_l(i,j) < nleafns2sveg(i,j)
+         if (ngleafmas_ns(i,j) + nntchveg_l(i,j) < nleafns2sveg(i,j)) then
+
+            nleafns2sveg(i,j) = max(0.0, ngleafmas_ns(i,j) + nntchveg_l(i,j))
+            temp_ns(i,j) = nntchveg_l(i,j)
+            temp_s(i,j) = 0.0
          end if
 
        case default
@@ -556,6 +557,15 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
        ngleafmas_ns(i,j) = ngleafmas_ns(i,j) - nleafns2sveg(i,j) + temp_ns(i,j)
        ngleafmas_s(i,j) = ngleafmas_s(i,j) + nleafns2sveg(i,j) + temp_s(i,j)
        ngleafmas(i,j) = ngleafmas_ns(i,j) + ngleafmas_s(i,j)
+
+      if (ngleafmas_ns(i,j) < 0.0 .and. abs(ngleafmas_ns(i,j)) < 1.E-05) then
+          ngleafmas_ns(i,j) = 0.0
+          ngleafmas(i,j) = ngleafmas_s(i,j)
+       end if
+       if (ngleafmas_s(i,j) < 0.0 .and. abs(ngleafmas_s(i,j)) < 1.E-05) then
+          ngleafmas_s(i,j) = 0.0
+          ngleafmas(i,j) = ngleafmas_ns(i,j)
+       end if
 
        if (ngleafmas_ns(i,j) < 0.0 .or. ngleafmas_s(i,j) < 0.0 .or. &
            ngleafmas(i,j) < 0.0) then
@@ -638,13 +648,6 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
               temp_s(i,j) = nntchveg_s(i,j) * (nstemmass_s(i,j) / nstemmass(i,j))
           endif
 
-       !! B) Preventing negative nstemmass_ns(i,j) when nntchveg_s(i,j) < nstemns2sveg(i,j)
-       else if ((nstemmass_ns(i,j) + nntchveg_s(i,j)) < nstemns2sveg(i,j)) then
-
-          nstemns2sveg(i,j) = nntchveg_s(i,j)
-          temp_ns(i,j) = nntchveg_s(i,j)
-          temp_s(i,j) = 0.0
-
        !! C) normal situation
        else
 
@@ -653,15 +656,23 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
        end if
 
+      !! Preventing negative nstemmass_ns(i,j) when nntchveg_s(i,j) < nstemns2sveg(i,j)
+      if ((nstemmass_ns(i,j) + nntchveg_s(i,j)) < nstemns2sveg(i,j)) then
+
+          nstemns2sveg(i,j) = max(0.0, nstemmass_ns(i,j) + nntchveg_s(i,j))
+          temp_ns(i,j) = nntchveg_s(i,j)
+          temp_s(i,j) = 0.0
+      end if
+
        nstemmass_ns(i,j) = nstemmass_ns(i,j) - nstemns2sveg(i,j) + temp_ns(i,j)
        nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j) + temp_s(i,j)
        nstemmass(i,j) = nstemmass_ns(i,j) + nstemmass_s(i,j)
 
-       if (nstemmass_ns(i,j) < 0.0 .and. abs(nstemmass_ns(i,j)) < 1.E-10) then
+       if (nstemmass_ns(i,j) < 0.0 .and. abs(nstemmass_ns(i,j)) < 1.E-05) then
           nstemmass_ns(i,j) = 0.0
           nstemmass(i,j) = nstemmass_s(i,j)
        end if
-       if (nstemmass_s(i,j) < 0.0 .and. abs(nstemmass_s(i,j)) < 1.E-10) then
+       if (nstemmass_s(i,j) < 0.0 .and. abs(nstemmass_s(i,j)) < 1.E-05) then
           nstemmass_s(i,j) = 0.0
           nstemmass(i,j) = nstemmass_ns(i,j)
        end if
@@ -743,13 +754,6 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
               temp_s(i,j) = nntchveg_r(i,j) * (nrootmass_s(i,j) / nrootmass(i,j))
           end if
 
-       !! B) Preventing negative nrootmass_ns(i,j) when nntchveg_r(i,j) < nrootns2sveg(i,j)
-       else if ((nrootmass_ns(i,j) + nntchveg_r(i,j)) < nrootns2sveg(i,j)) then
-
-          nrootns2sveg(i,j) = nntchveg_r(i,j)
-          temp_ns(i,j) = nntchveg_r(i,j)
-          temp_s(i,j) = 0.0
-
        !! C) normal situation
        else
 
@@ -758,15 +762,23 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
        end if
 
+      !! B) Preventing negative nrootmass_ns(i,j) when nntchveg_r(i,j) < nrootns2sveg(i,j)
+      if ((nrootmass_ns(i,j) + nntchveg_r(i,j)) < nrootns2sveg(i,j)) then
+
+          nrootns2sveg(i,j) = max(0.0, nrootmass_ns(i,j) + nntchveg_r(i,j))
+          temp_ns(i,j) = nntchveg_r(i,j)
+          temp_s(i,j) = 0.0
+      end if
+
        nrootmass_ns(i,j) = nrootmass_ns(i,j) - nrootns2sveg(i,j) + temp_ns(i,j)
        nrootmass_s(i,j) = nrootmass_s(i,j) + nrootns2sveg(i,j) + temp_s(i,j)
        nrootmass(i,j) = nrootmass_ns(i,j) + nrootmass_s(i,j)
 
-      if (nrootmass_ns(i,j) < 0.0 .and. abs(nrootmass_ns(i,j)) < 1.E-10) then
+      if (nrootmass_ns(i,j) < 0.0 .and. abs(nrootmass_ns(i,j)) < 1.E-05) then
          nrootmass_ns(i,j) = 0.0
          nrootmass(i,j) = nrootmass_s(i,j)
       end if
-      if (nrootmass_s(i,j) < 0.0 .and. abs(nrootmass_s(i,j)) < 1.E-10) then
+      if (nrootmass_s(i,j) < 0.0 .and. abs(nrootmass_s(i,j)) < 1.E-05) then
          nrootmass_s(i,j) = 0.0
          nrootmass(i,j) = nrootmass_ns(i,j)
       end if

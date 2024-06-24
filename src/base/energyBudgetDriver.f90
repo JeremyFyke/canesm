@@ -557,6 +557,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !
   real :: THTOT, WACSAT, QACSAT, RATIOM, RATIOH, FACTM, FACTH
   real :: VCMAX0_CS(ILG,ICTEM), VCMAX0_CG(ILG,ICTEM)                  !< Vcmax over canopy/snow and canopy/ground subareas
+  real :: AVE_SM_FUNC_CS(ILG,ICTEM)  !< Soil mositure stress function, (unitless) FOR EACH PFT temorary for use in averaging the canopy over snow subareas
+  real :: AVE_SM_FUNC_CG(ILG,ICTEM)  !< Soil mositure stress function, (unitless) FOR EACH PFT temorary for use in averaging the canopy over bare subareas
   !
   !----------------------------------------------------------------------
   !
@@ -803,6 +805,9 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
       VCMAX0_GA(I,J) = 0.0
       VCMAX0_CS(I,J) = 0.0
       VCMAX0_CG(I,J) = 0.0
+      AVE_SM_FUNC(I,J) = 0.0
+      AVE_SM_FUNC_CS(I,J) = 0.0
+      AVE_SM_FUNC_CG(I,J) = 0.0
     enddo 
   enddo ! loop 51
   !
@@ -986,7 +991,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancsmoss, rmlcsmoss, iday, pdd, REDCOEFF_VCMAX, &
                           GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CS, &
-                          CEVAPC, RSOILC, AVE_SM_FUNC)	
+                          CEVAPC, RSOILC, AVE_SM_FUNC_CS)	
 
     call snowTempUpdate(GSNOWC, TSNOCS, WSNOCS, RHOSCS, QMELTC, & ! Formerly TSPOST
                         GZROCS, TSNBOT, HTCS, HMFN, &
@@ -1345,10 +1350,10 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancmoss, rmlcmoss, iday, pdd, REDCOEFF_VCMAX, &
                           GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CG, &
-                          CEVAPC, RSOILC, AVE_SM_FUNC)
+                          CEVAPC, RSOILC, AVE_SM_FUNC_CG)
 
     !
-    !  * CALCULATE GRID AVERAGED VCMAX0 USING VALUES FROM CANOPY/SNOW AND CANOPY/GROUND
+    !  * CALCULATE GRID AVERAGED VCMAX0 and AVE_SM_FUNC USING VALUES FROM CANOPY/SNOW AND CANOPY/GROUND
     !  * SUBAREAS
     !
     do J = 1, ICTEM ! loop 51
@@ -1356,6 +1361,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         if ((FCANC(I,J) + FCANCS(I,J)) > 0.) then
           VCMAX0_GA(I,J) = VCMAX0_CG(I,J) * FCANC(I,J) + VCMAX0_CS(I,J) * FCANCS(I,J)
           VCMAX0_GA(I,J) = VCMAX0_GA(I,J) / (FCANC(I,J) + FCANCS(I,J))
+          AVE_SM_FUNC(I,J) = AVE_SM_FUNC_CG(I,J) * FCANC(I,J) + AVE_SM_FUNC_CS(I,J) * FCANCS(I,J)
+          AVE_SM_FUNC(I,J) =  AVE_SM_FUNC(I,J) / (FCANC(I,J) + FCANCS(I,J))
         end if
       end do 
     end do ! loop 51
