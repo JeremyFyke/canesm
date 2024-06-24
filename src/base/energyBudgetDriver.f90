@@ -1345,7 +1345,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancmoss, rmlcmoss, iday, pdd, REDCOEFF_VCMAX, &
                           GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CG, &
-                          CEVAPC, RSOILC)
+                          CEVAPC, RSOILC, AVE_SM_FUNC)
 
     !
     !  * CALCULATE GRID AVERAGED VCMAX0 USING VALUES FROM CANOPY/SNOW AND CANOPY/GROUND
