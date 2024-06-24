@@ -13,7 +13,7 @@ checksum representations of the prognostic state of the ocean ('final.state') an
 Where RUNTYPE maps onto runmode/configs in the following manner:
 
     RUNTYPE         RUNMODE                     CONFIG
-    omip        :   OMIP                        OMIP
+    omip        :   OMIP1                       OMIP
     adev        :   CanAM-Dev-2003-2008         AMIP
     mam-adev    :   CanAM-MAM-Dev-2003-2008     AMIP
     pict        :   NEMO-AGCM-pi                ESM
