@@ -548,6 +548,18 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
             temp_s(i,j) = 0.0
          end if
 
+         !! Preventing negative ngleafmas_ns(i,j) when nntchveg_l(i,j) > avaliable leaf pool
+         if (ngleafmas_ns(i,j) + nntchveg_l(i,j) < 0.0) then
+            if(ngleafmas_s(i,j) > abs(ngleafmas_ns(i,j) + nntchveg_l(i,j))) then
+               temp_s(i,j) = ngleafmas_ns(i,j) + nntchveg_l(i,j)
+               temp_ns(i,j) = nntchveg_l(i,j) - temp_s(i,j)
+            else
+               temp_s(i,j) = -ngleafmas_s(i,j)
+               temp_ns(i,j) = -ngleafmas_ns(i,j)
+               nntchveg_l(i,j) = temp_s(i,j) + temp_ns(i,j)
+            end if
+         end if
+
        case default
          print * ,'Unknown CTEM PFT in nallocate ',pftkind
          call errorHandler('nallocate', - 7)
@@ -664,6 +676,18 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
           temp_s(i,j) = 0.0
       end if
 
+      !! Preventing negative nstemmass_ns(i,j) when nntchveg_s(i,j) > avaliable stem pool
+      if (nstemmass_ns(i,j) + nntchveg_s(i,j) < 0.0) then
+         if(nstemmass_s(i,j) > abs(nstemmass_ns(i,j) + nntchveg_s(i,j))) then
+            temp_s(i,j) = nstemmass_ns(i,j) + nntchveg_s(i,j)
+            temp_ns(i,j) = nntchveg_s(i,j) - temp_s(i,j)
+           else
+            temp_s(i,j) = -nstemmass_s(i,j)
+            temp_ns(i,j) = -nstemmass_ns(i,j)
+            nntchveg_s(i,j) = temp_s(i,j) + temp_ns(i,j)
+         end if
+      end if
+
        nstemmass_ns(i,j) = nstemmass_ns(i,j) - nstemns2sveg(i,j) + temp_ns(i,j)
        nstemmass_s(i,j) = nstemmass_s(i,j)  + nstemns2sveg(i,j) + temp_s(i,j)
        nstemmass(i,j) = nstemmass_ns(i,j) + nstemmass_s(i,j)
@@ -768,6 +792,18 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
           nrootns2sveg(i,j) = max(0.0, nrootmass_ns(i,j) + nntchveg_r(i,j))
           temp_ns(i,j) = nntchveg_r(i,j)
           temp_s(i,j) = 0.0
+      end if
+
+      !! Preventing negative ntoormass_ns(i,j) when nntchveg_r(i,j) > avaliable root pool
+      if (nrootmass_ns(i,j) + nntchveg_r(i,j) < 0.0) then
+         if(nrootmass_s(i,j) > abs(nrootmass_ns(i,j) + nntchveg_r(i,j))) then
+            temp_s(i,j) = nrootmass_ns(i,j) + nntchveg_r(i,j)
+            temp_ns(i,j) = nntchveg_r(i,j) - temp_s(i,j)
+           else
+            temp_s(i,j) = -nrootmass_s(i,j)
+            temp_ns(i,j) = -nrootmass_ns(i,j)
+            nntchveg_r(i,j) = temp_s(i,j) + temp_ns(i,j)
+         end if
       end if
 
        nrootmass_ns(i,j) = nrootmass_ns(i,j) - nrootns2sveg(i,j) + temp_ns(i,j)
