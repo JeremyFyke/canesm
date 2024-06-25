@@ -38,10 +38,18 @@ function parse_args(){
         esac
     done
     shift $(( OPTIND - 1 ))
+    return 0
+}
 
+function determine_required_compilation(){
     if (( user_defined_comp == 0 )); then
-        # no comp settings specified. compile everything
-        compile_agcm=1; compile_nemo=1; compile_coupler=1; compile_candiag=1
+        # only use the config if the user hasn't defined the compilation explicitly at the CLI
+        case $config in
+            ESM)  compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1 ;;
+            AMIP) compile_agcm=1; compile_coupler=0; compile_candiag=1; compile_nemo=0  ;;
+            OMIP) compile_agcm=0; compile_coupler=0; compile_candiag=0; compile_nemo=1 ;;
+            *) >&2 echo "Unsupported config!"; exit 1 ;;
+        esac
     fi
     return 0
 }
@@ -49,17 +57,23 @@ function parse_args(){
 function check_env(){
     [[ -z $WRK_DIR ]]                   && { >&2 echo "WRK_DIR must be defined!"; exit 1; }
     [[ -z $EXEC_STORAGE_DIR ]]          && { >&2 echo "EXEC_STORAGE_DIR must be defined!"; exit 1; }
-    [[ -z $GEM_BUILD_DIR ]]             && { >&2 echo "GEM_BUILD_DIR must be defined!"; exit 1; }
-    [[ -z $GEM_EXEC ]]                  && { >&2 echo "GEM_EXEC must be defined!"; exit 1; }
     [[ -z $CANESM_SRC_ROOT ]]           && { >&2 echo "CANESM_SRC_ROOT must be defined!"; exit 1; }
-    [[ -z $CPL_BUILD_DIR ]]             && { >&2 echo "CPL_BUILD_DIR must be defined!"; exit 1; }
-    [[ -z $coupler_exec ]]              && { >&2 echo "coupler_exec must be defined!"; exit 1; }
     [[ -z $COMPILER ]]                  && { >&2 echo "COMPILER must be defined!"; exit 1; }
     [[ -z $PLATFORM ]]                  && { >&2 echo "PLATFORM must be defined!"; exit 1; }
-    [[ -z $nemo_config ]]               && { >&2 echo "nemo_config must be defined!"; exit 1; }
-    [[ -z $nemo_ref_config ]]           && { >&2 echo "nemo_ref_config must be defined!"; exit 1;}
-    [[ -z $nemo_exec ]]                 && { >&2 echo "nemo_exec must be defined!"; exit 1; }
-    [[ -z $USE_CANCPL_CMAKE_SYSTEM ]]   && { >&2 echo "USE_CANCPL_CMAKE_SYSTEM must be defined!"; exit 1; }
+    if (( compile_agcm == 1 )); then
+        [[ -z $GEM_BUILD_DIR ]]         && { >&2 echo "GEM_BUILD_DIR must be defined!"; exit 1; }
+        [[ -z $GEM_EXEC ]]              && { >&2 echo "GEM_EXEC must be defined!"; exit 1; }
+    fi
+    if (( compile_coupler == 1 )); then
+        [[ -z $CPL_BUILD_DIR ]]             && { >&2 echo "CPL_BUILD_DIR must be defined!"; exit 1; }
+        [[ -z $coupler_exec ]]              && { >&2 echo "coupler_exec must be defined!"; exit 1; }
+        [[ -z $USE_CANCPL_CMAKE_SYSTEM ]]   && { >&2 echo "USE_CANCPL_CMAKE_SYSTEM must be defined!"; exit 1; }
+    fi
+    if (( compile_nemo == 1 )); then
+        [[ -z $nemo_config ]]           && { >&2 echo "nemo_config must be defined!"; exit 1; }
+        [[ -z $nemo_ref_config ]]       && { >&2 echo "nemo_ref_config must be defined!"; exit 1;}
+        [[ -z $nemo_exec ]]             && { >&2 echo "nemo_exec must be defined!"; exit 1; }
+    fi
     return 0
 }
 
@@ -414,6 +428,7 @@ function check_repo_status(){
 #~~~~~~~~~~~~~~
 parse_args $@
 load_config
+determine_required_compilation
 check_env
 (( CODE_CHECKS == 1 )) && check_repo_status
 canam_bld_log="${WRK_DIR}/.compile-canam_$$.log"
