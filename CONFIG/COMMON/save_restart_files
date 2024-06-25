@@ -77,9 +77,13 @@ date_in_c=${override_restart_time:-$parent_branch_time} # Restart date in the pa
 # edit $USER of the input runid, if it comes from a different user.
 DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/canesm_runs/$runid_in_a/datapath_local.db
 
-save_agcm_files=1
-save_nemo_files=1
-save_coupler_files=1
+# what restarts do we need
+case $config in
+    ESM)  save_agcm_files=1; save_coupler_files=1; save_nemo_files=1 ;;
+    AMIP) save_agcm_files=1; save_coupler_files=0; save_nemo_files=0 ;;
+    OMIP) save_agcm_files=0; save_coupler_files=0; save_nemo_files=1 ;;
+    *) >&2 echo "Unsupported config!"; exit 1 ;;
+esac
 
 # disable the save_nemo_files if NEMO start from rest (no restart)
 [[ $save_nemo_files == 1 ]] && [[ $nemo_from_rest == 'on' ]] && save_nemo_files=0
