@@ -4,11 +4,11 @@
  levels=2,pres,[1000.,925.,850.,775.,700.,600.,500.,400.,300.,250.,200.,150.,100.,70.,50.,30.,20.,15.,10.,6.,4.,2.,1.];
 
  steps=1,hour,6;
- steps=2,hour,<0,8760,6>;
- steps=3,hour,<0,8760,24>;
+ steps=2,hour,<0,laststep,israd_hr>;
+ steps=3,hour,<0,laststep,24>;
  steps=4,month,<0,24,1>;
- steps=5,hour,<0,8760,3>;
- steps=6,hour,<0,8760,3>;
+ steps=5,hour,<0,laststep,isbeg_hr>;
+ steps=6,hour,<0,laststep,outfreq>;
 
  sortie([ME,P0,PN,TT,GZ,HU,HR,UU,VV,WW,APM,APT]                 , grid, 1, levels, 1, steps, 6)
 
