@@ -271,5 +271,26 @@
         "valid_max": "", 
         "ok_min_mean_abs": "", 
         "ok_max_mean_abs": ""
-    } 
+    },
+    "kgm": {
+        "CMOR table" : "Omon",
+        "CCCma diag file" : "1m_grid_w",
+        "CCCma TS var name" : "kgm",
+        "frequency": "mon",
+        "modeling_realm": "ocean",
+        "standard_name": "kgm",
+        "units": "m2/s2",
+        "cell_methods": "area: mean where sea time: mean",
+        "cell_measures": "area: areacello",
+        "long_name": "mesoscale eddy transfer coefficient",
+        "comment": "Comment",
+        "dimensions": "longitude latitude time",
+        "out_name": "kgm",
+        "type": "real",
+        "positive": "",
+        "valid_min": "",
+        "valid_max": "",
+        "ok_min_mean_abs": "",
+        "ok_max_mean_abs": ""
+    }
 }
