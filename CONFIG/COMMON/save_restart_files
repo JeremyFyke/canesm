@@ -169,8 +169,8 @@ cd $tmpdir
 if (( save_agcm_files == 1 )); then
 
     # get restart
-    agcm_restart=mc_${runid_out}_${date_out}_${agcm_restart_identifier}
-    env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} mc_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} nocp=no na >> ${access_log_file} 2>&1
+    agcm_restart=${uxxx}_${runid_out}_${date_out}_${agcm_restart_identifier}
+    env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} ${uxxx}_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} nocp=no na >> ${access_log_file} 2>&1
 
     # alter the timestamps as necessary
     #   TODO: refactor this into its own script, so we can potentially have different
@@ -242,7 +242,7 @@ fi
 
 if (( save_coupler_files == 1 )); then
     # get coupler restart bundle
-    coupler_restart=mc_${runid_out}_${date_out}_cplrs
+    coupler_restart=${uxxx}_${runid_out}_${date_out}_cplrs
     env DATAPATH_DB=$DATAPATH_DB1 access ${coupler_restart} mc_${runid_in_c}_${date_in_c}_cplrs nocp=off >> ${access_log_file} 2>&1
 
     # save
@@ -252,7 +252,7 @@ fi
 
 if (( save_nemo_files == 1 )) ; then
     # get NEMO restart bundle
-    nemo_restart=mc_${runid_out}_${date_out}_nemors
+    nemo_restart=${uxxx}_${runid_out}_${date_out}_nemors
     env DATAPATH_DB=$DATAPATH_DB1 access ${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors nocp=off na >> ${access_log_file} 2>&1
 
     # Try tiled restart if the rebuilt one doesn't exist
