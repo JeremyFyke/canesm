@@ -251,6 +251,27 @@
         "ok_min_mean_abs": "", 
         "ok_max_mean_abs": ""
     },
+        "mldr10m3": {
+        "CMOR table" : "Omon",
+        "CCCma diag file" : "1m_grid_t",
+        "CCCma TS var name" : "mldr10_3", 
+        "frequency": "mon", 
+        "modeling_realm": "ocean", 
+        "standard_name": "ocean_mixed_layer_thickness_defined_by_sigma_theta", 
+        "units": "m", 
+        "cell_methods": "area: mean where sea time: mean", 
+        "cell_measures": "area: areacello", 
+        "long_name": "Mixed Layer Depth (dsigma = 0.03 wrt 10m)", 
+        "comment": "Comment",
+        "dimensions": "longitude latitude time", 
+        "out_name": "mldr10m3", 
+        "type": "real", 
+        "positive": "", 
+        "valid_min": "", 
+        "valid_max": "", 
+        "ok_min_mean_abs": "", 
+        "ok_max_mean_abs": ""
+    },
     "tosnew": {
         "CMOR table" : "Omon",
         "CCCma diag file" : "1m_grid_t",
