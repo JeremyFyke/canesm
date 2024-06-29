@@ -1,0 +1,21 @@
+{
+    "comment" : "An example of how this might be used",
+    "sequencer" :{
+        "iss" : {
+            "imsi_model_serial_diagnostics" : {
+                "imsi_run_canesm" : {
+                    "dependendencies" : "",
+                    "cycle" : "True", 
+                    "shell_script" : "imsi_run_canesm.sh",
+                    "submits" : "imsi_diag_canesm"
+                },
+                "imsi_diag_canesm" :{
+                    "dependencies" : {"job": "imsi_run_canesm"},
+                    "cycle" : "True", 
+                    "shell_script" : "imsi_diag_canesm.sh" ,
+                    "submits" : ""
+                }
+            }
+        }
+    }
+}

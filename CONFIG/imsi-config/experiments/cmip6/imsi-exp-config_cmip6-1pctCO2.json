@@ -3,8 +3,8 @@
         "cmip6-1pctCO2":{
             "experiment_id": "1pctCO2",
             "inherits_from": "cmip6-piControl",
-            "start_year": "1850",
-            "end_year":"1919",
+            "start_time": "1850",
+            "end_time":"1919",
             "components": {
                 "CanAM": {
                     "namelists" : {

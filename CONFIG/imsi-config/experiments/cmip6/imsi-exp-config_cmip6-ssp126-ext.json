@@ -3,8 +3,8 @@
         "cmip6-ssp126-ext":{
             "experiment_id": "ssp126",
             "inherits_from": "cmip6-ssp126",
-            "start_year": "2101",
-            "end_year":"2300",
+            "start_time": "2101",
+            "end_time":"2300",
             "parent_runid" : "v5.1-histens-01",
             "parent_branch_time" : "2014_m12",
             "components": {

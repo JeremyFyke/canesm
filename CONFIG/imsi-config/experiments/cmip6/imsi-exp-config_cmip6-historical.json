@@ -3,8 +3,8 @@
         "cmip6-historical":{
             "experiment_id": "historical",
             "inherits_from": "cmip6-piControl",
-            "start_year": "1850",
-            "end_year":"2014",
+            "start_time": "1850",
+            "end_time":"2014",
             "components": {
                 "CanAM": {
                     "namelists" : {
