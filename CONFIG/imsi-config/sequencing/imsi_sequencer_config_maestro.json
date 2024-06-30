@@ -1,0 +1,14 @@
+{
+    "comment" : "Information to be used in setup/config maestro (along with others)",
+    "sequencers" : {
+        "maestro" :{
+            "needed_general_maestro_variable" : "value",
+            "flows" : {
+                "canesm-flow-a" : {
+                    "path" : "CCCma_tools/maestro-suite"
+                }
+            }
+
+        }
+    }
+}
