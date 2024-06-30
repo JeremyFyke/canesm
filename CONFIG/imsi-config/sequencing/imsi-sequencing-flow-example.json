@@ -1,66 +1,190 @@
 {
-    "canesm-flow-a" : {
-        "inherits_from" : "",
-
-        "model_run" : {
-            "jobscript" : "gcmrun.sh",
-            "depends_on" : "model_run"
+    "sequencing_flow" : {
+        "canesm-flow-a" : {
+            "inherits_from" : "",
+            "jobs" : {
+                "model_run" : {
+                    "jobscript" : "gcmrun.sh",
+                    "depends_on" : "model_run",
+                    "resources" :{
+                        "memory" : "120GB",
+                        "wallclock" : "120",
+                        "nodes" : "",
+                        "cpus" : "240",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""
+                    }
+                },
+                "rebuild_agcm_tiles" : {
+                    "jobscript" : "gcmpak.sh",
+                    "depends_on" : "model_run",
+                    "resources" : {
+                        "memory" : "72GB",
+                        "wallclock" : "120",
+                        "nodes" : "",
+                        "cpus" : "",
+                        "mpiprocs" : "",
+                        "ompthreads" : "" 
+                    }               
+                },
+                "rebuild_ocean_tiles" : {
+                    "jobscript" : "nemo_rebuild.sh",
+                    "depends_on" : "model_run",
+                    "resources" :{
+                        "memory" : "4GB",
+                        "wallclock" : "60",
+                        "nodes" : "",
+                        "cpus" : "",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""                
+                    }
+                },   
+                "agcm_runtime_diag" : {
+                    "resources" : {
+                        "memory" : "80GB",
+                        "wallclock" : "60",
+                        "nodes" : "",
+                        "cpus" : "",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""                
+                    }
+                },  
+                "ocean_runtime_diag" : {
+                    "resources" : {
+                        "memory" : "8GB",
+                        "wallclock" : "60",
+                        "nodes" : "",
+                        "cpus" : "",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""                
+                    }
+                },  
+                "agcm_diag" : {
+                    "resources" :{
+                        "memory" : "80GB",
+                        "wallclock" : "60",
+                        "nodes" : "",
+                        "cpus" : "",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""                
+                    }
+                },     
+                "split_agcm_file" : {
+                    "resources" : {
+                        "memory" : "32GB",
+                        "wallclock" : "60",
+                        "nodes" : "",
+                        "cpus" : "",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""                
+                    }
+                },     
+                "ocean_diag" : {
+                    "resources" : {
+                        "memory" : "32GB",
+                        "wallclock" : "120",
+                        "nodes" : "",
+                        "cpus" : "",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""                
+                    }
+                },    
+                "netcdf_conv" : {
+                    "resources" :{
+                        "memory" : "30GB",
+                        "wallclock" : "120",
+                        "nodes" : "",
+                        "cpus" : "12",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""                
+                    }
+                },     
+                "archive_data" : {
+                    "resources" : {
+                        "memory" : "4GB",
+                        "wallclock" : "180",
+                        "nodes" : "",
+                        "cpus" : "1",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""                
+                    }
+                },      
+                "clean_run_files" : {
+                    "resources" :{
+                        "memory" : "4GB",
+                        "wallclock" : "180",
+                        "nodes" : "",
+                        "cpus" : "1",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""                
+                    }
+                },     
+                "netcdf_concat" : {
+                    "resources" :{
+                        "memory" : "50GB",
+                        "wallclock" : "240",
+                        "nodes" : "",
+                        "cpus" : "40",
+                        "mpiprocs" : "",
+                        "ompthreads" : ""                
+                    }
+                }
+            }                       
         },
-        "rebuild_agcm_tiles" : {
-            "jobscript" : "gcmpak.sh",
-            "depends_on" : "model_run"
-
-        },
-        "rebuild_ocean_tiles" : {
-            "jobscript" : "nemo_rebuild.sh",
-            "depends_on" : "model_run"
-
-        }   
-    },
         "canesm-flow-a-hall6" : {
             "inherits_from" : "canesm-flow-a",
-
-            "model_run" : {
-                "machine" : "robert",
-                "memory" : "120GB",
-                "wallclock" : "120",
-                "cpus" : "240",
-                "model_run_command" : "mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"
-            },
-            "rebuild_agcm_tiles" : {
-                "machine" : "ppp6",
-                "memory" : "72GB",
-                "wallclock" : "120"
-            },
-            "rebuild_ocean_tiles" : {
-                "machine" : "ppp6",
-                "memory" : "4GB",
-                "wallclock" : "60"
-            }               
-        
+            "jobs" : {
+                "model_run" : {
+                    "resources" : {
+                        "machine" : "robert",
+                        "model_run_command" : "mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"
+                    }
+                },
+                "rebuild_agcm_tiles" : {
+                    "resources" :{
+                        "machine" : "ppp6"
+                    }
+                },
+                "rebuild_ocean_tiles" : {
+                    "resources" :{
+                        "machine" : "ppp6",
+                        "wallclock" : "240"
+                    }
+                }    
+            }
+        }               
     },
     "canesm-flow-b" : {
-        "model_run" : {
-            "jobscript" : "gcmrun.sh"
-        },
-        "joint_diagnostics" : {
-            "jobscript" : "canesm_collated_diagnostics.sh",
-            "depends_on" : "model_run"
+        "inherits_from"  : "",
+        "jobs" : {
+            "model_run" : {
+                "jobscript" : "gcmrun.sh"
+            },
+            "joint_diagnostics" : {
+                "jobscript" : "canesm_collated_diagnostics.sh",
+                "depends_on" : "model_run"
+            }
         }
     },
     "canesm-flow-b-niagara" : {
         "inherits_from" : "canesm-flow-b",
-        "model_run" : {
-            "machine" : "niagara",
-            "memory" : "120GB",
-            "wallclock" : "360",
-            "cpus" : "240"
-        },
-        "joint_diagnostics" : {
-            "machine" : "niagara",
-            "cpus" : "40",
-            "memory" : "72GB",
-            "wallclock" : "120"
+        "jobs" : {
+            "model_run" : {
+                "resources" :{
+                    "machine" : "niagara",
+                    "memory" : "120GB",
+                    "wallclock" : "360",
+                    "cpus" : "240"
+                }
+            },
+            "joint_diagnostics" : {
+                "resources" :{
+                    "machine" : "niagara",
+                    "cpus" : "40",
+                    "memory" : "72GB",
+                    "wallclock" : "120"
+                }
+            }
         }
     }
 }
