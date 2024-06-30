@@ -1,0 +1,66 @@
+{
+    "canesm-flow-a" : {
+        "inherits_from" : "",
+
+        "model_run" : {
+            "jobscript" : "gcmrun.sh",
+            "depends_on" : "model_run"
+        },
+        "rebuild_agcm_tiles" : {
+            "jobscript" : "gcmpak.sh",
+            "depends_on" : "model_run"
+
+        },
+        "rebuild_ocean_tiles" : {
+            "jobscript" : "nemo_rebuild.sh",
+            "depends_on" : "model_run"
+
+        }   
+    },
+        "canesm-flow-a-hall6" : {
+            "inherits_from" : "canesm-flow-a",
+
+            "model_run" : {
+                "machine" : "robert",
+                "memory" : "120GB",
+                "wallclock" : "120",
+                "cpus" : "240",
+                "model_run_command" : "mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"
+            },
+            "rebuild_agcm_tiles" : {
+                "machine" : "ppp6",
+                "memory" : "72GB",
+                "wallclock" : "120"
+            },
+            "rebuild_ocean_tiles" : {
+                "machine" : "ppp6",
+                "memory" : "4GB",
+                "wallclock" : "60"
+            }               
+        
+    },
+    "canesm-flow-b" : {
+        "model_run" : {
+            "jobscript" : "gcmrun.sh"
+        },
+        "joint_diagnostics" : {
+            "jobscript" : "canesm_collated_diagnostics.sh",
+            "depends_on" : "model_run"
+        }
+    },
+    "canesm-flow-b-niagara" : {
+        "inherits_from" : "canesm-flow-b",
+        "model_run" : {
+            "machine" : "niagara",
+            "memory" : "120GB",
+            "wallclock" : "360",
+            "cpus" : "240"
+        },
+        "joint_diagnostics" : {
+            "machine" : "niagara",
+            "cpus" : "40",
+            "memory" : "72GB",
+            "wallclock" : "120"
+        }
+    }
+}
