@@ -1,6 +1,5 @@
 &main_coupler_par
-  ! The following values are set by the make_job script and are static over the course of a run, and
-  ! are only required by cpl_main
+  ! The following values are static over the course of a run and only needed by the coupler exec
   env_runid = "default"                   ! The model's runid
   windstress_remap = "bilinear"           ! The regridding option to use for windstress
   landfrac_bug = .false.                  ! If true, retain the CanESM5, p1 land fraction errors in Antarctica
@@ -21,6 +20,7 @@
   sim_stop_hour = 0
   sim_stop_min = 0
   cpl_use_initial_conditions = .false.      ! If true, the coupler is initialized from initial conditions
+  cpl_river_route = .false.               ! If true, do river routing calculations in CanCPL (instead of getting ocean outflow from agcm)
   write_history = .true.                    ! If true, write coupler fields every step
   yyg_correction_type = "goddard_weighting" ! When using gem (see use_gem), 'goddard_weighting' or 'full_seam_ones' are supported
 /
@@ -43,10 +43,10 @@
   nlat_a = 64               ! number of poitns in the meridional direction for the atmosphere
   olap_a = 1                ! number of points that overlap in the zonal direction for the atmosphere
   nlon_o = 360              ! number of points in the zonal direction for the ocean
-  nlat_o = 292              ! number of points in meridional direction for the ocean
+  nlat_o = 291              ! number of points in meridional direction for the ocean
   olap_o = 2                ! number of points that overlap in the zonal direction for the ocean
   nlon_i = 360              ! number of points in the zonal direction for the ice
-  nlat_i = 292              ! number of points in meridional direction for the ice
+  nlat_i = 291              ! number of points in meridional direction for the ice
   olap_i = 0                ! number of points that overlap in the zonal direction for the ice
 /
 
