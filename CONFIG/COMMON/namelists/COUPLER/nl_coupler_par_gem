@@ -43,10 +43,10 @@
   nlat_a = 115
   olap_a = 0
   nlon_o = 360
-  nlat_o = 292
+  nlat_o = 291
   olap_o = 2
   nlon_i = 360
-  nlat_i = 292
+  nlat_i = 291
   olap_i = 0
 /
 
