@@ -1,3 +1,6 @@
+- 2024-07-04: NEMO rebuild and history save lists were collapsed into single lists formatted like
+                "${freq}_${suffix}" to be consistent with other filelists.
+
 - 2024-04-18: Runmodes were added to the OMIP configuration and the previous runmode OMIP was renamed
                 to OMIP1 to clarify that this is the official OMIP1 experiement and to remove the confusion
                 between the config=OMIP and the runmode=OMIP. 
