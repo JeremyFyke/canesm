@@ -2,10 +2,27 @@
     "comment" : "Information to be used in setup/config maestro (along with others)",
     "sequencers" : {
         "maestro" :{
-            "needed_general_maestro_variable" : "value",
+            "SEQ_EXP_HOME" : "{{work_dir}}/sequencer",
             "flows" : {
-                "canesm-flow-a" : {
-                    "path" : "CCCma_tools/maestro-suite"
+                "split_job_esm_flow" : {
+                    "src_path" : "CCCma_tools/maestro-suite",
+                    "flow_definitions" : {
+                        "canesm" : "{{src_path}}/defaults/flow_definitions/canesm_flow.xml",
+                        "model" : "{{src_path}}/defaults/flow_definitions/model_flow.xml",
+                        "postproc" : "{{src_path}}/defaults/flow_definitions/esm_postproc_flow.xml"
+                     }
+                },
+                "split_job_amip_flow": {
+                    "inherits_from"     : "split_job_esm_flow",
+                    "flow_definitions"  : {
+                        "postproc" : "{{src_path}}/defaults/flow_definitions/amip_postproc_flow.xml"
+                    }
+                },
+                "split_job_omip_flow": {
+                    "inherits_from"     : "split_job_esm_flow",
+                    "flow_definitions"  : {
+                        "postproc" : "{{src_path}}/defaults/flow_definitions/omip_postproc_flow.xml"
+                    }
                 }
             }
 
