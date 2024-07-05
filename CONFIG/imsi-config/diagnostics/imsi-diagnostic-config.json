@@ -14,7 +14,7 @@
             "override_experiment_id" :  "",             
             "override_subexperiment_id" :  "",          
             "add_cccma_vars" :  "0" ,
-            "with_dump_nc" :  1,
+            "with_dump_nc" :  0,
             "with_del_nc" :  0 ,
             "ncconv_cmmt" : "",
             "ncconv_exptab_repo" : "",
@@ -76,7 +76,7 @@
         "file_handling" : {
             "with_delhistFE"    : 1,
             "with_dump_hist"    : 0,
-            "with_dump_rs"      : 1,
+            "with_dump_rs"      : 0,
             "with_load_hist"    : 0,
             "with_load_rs"      : 0,
             "with_delrsFE"      : 0,
