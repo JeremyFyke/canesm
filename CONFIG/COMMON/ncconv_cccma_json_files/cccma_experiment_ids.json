@@ -1261,7 +1261,102 @@
                 "s2025123124"
             ],
             "tier":"3"
-        },
+    },
+    "pdControl":{
+        "activity_id":[
+            "CMIP"
+        ],
+        "additional_allowed_model_components":[
+            "AER",
+            "CHEM",
+            "BGC"
+        ],
+        "description":"DECK: present-day (year 2000) control with CO2 specified at 1985 which is used for tuning excercises",
+        "end_year":"",
+        "experiment":"present-day (year 2000) control",
+        "experiment_id":"pdControl",
+        "min_number_yrs_per_sim":"500",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "required_model_components":[
+            "AOGCM"
+        ],
+        "start_year":"",
+        "sub_experiment_id":[
+            "none"
+        ],
+        "tier":"3"
+    },
+    "core-ny":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
+        ],
+        "additional_allowed_model_components":[],
+        "experiment":"Ocean-only experiment forced by the COREv2 normal year forcing and initialized from observation",
+        "experiment_id":"core-ny",
+        "parent_activity_id":[
+            "no parent"
+        ],
+        "parent_experiment_id":[
+            "omip1"
+        ],
+        "required_model_components":[
+             "OGCM",
+             "BGC"
+        ],
+        "sub_experiment_id":[
+             "none"
+        ]
+    },
+    "omip1-spinup":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
+        ],
+        "additional_allowed_model_components":[],
+        "experiment":"Spinup for OMIP experiment forced by Large and Yeager (CORE-2, NCEP) atmospheric data set and initialized from observation",
+        "experiment_id":"omip1-spinup",
+        "parent_activity_id":[
+            "no parent"
+        ],
+        "parent_experiment_id":[
+            "omip1-spunup"
+        ],
+        "required_model_components":[
+             "OGCM",
+             "BGC"
+        ],
+        "sub_experiment_id":[
+             "none"
+        ]
+    },
+    "ocn-canesm5-picontol":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
+        ],
+        "additional_allowed_model_components":[],
+        "experiment":"OCN experiment forced by CanESM5 interannual, from pre-industriual control run years 2201-2299",
+        "experiment_id":"ocn-canesm5-picontol",
+        "parent_activity_id":[
+            "no parent"
+        ],
+        "parent_experiment_id":[
+            "piControl"
+        ],
+        "required_model_components":[
+             "OGCM",
+             "BGC"
+        ],
+        "sub_experiment_id":[
+             "none"
+        ]
+    },
     "racControl":{
         "activity_id":[
             "CMIP"
