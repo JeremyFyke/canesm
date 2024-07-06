@@ -344,36 +344,37 @@
                 }
             }
         },
-    "canesm-flow-b" : {
-        "inherits_from"  : "",
-        "base_flow" : "two_job_esm_flow",
-        "jobs" : {
-            "model_run" : {
-                "jobscript" : "gcmrun.sh"
-            },
-            "joint_diagnostics" : {
-                "jobscript" : "canesm_collated_diagnostics.sh",
-                "depends_on" : "model_run"
-            }
-        }
-    },
-    "canesm-flow-b-niagara" : {
-        "inherits_from" : "canesm-flow-b",
-        "jobs" : {
-            "model_run" : {
-                "resources" :{
-                    "machine" : "niagara",
-                    "memory" : "120GB",
-                    "wallclock" : "360",
-                    "cpus" : "240"
+        "canesm-flow-b" : {
+            "inherits_from"  : "",
+            "base_flow" : "two_job_esm_flow",
+            "jobs" : {
+                "model_run" : {
+                    "jobscript" : "gcmrun.sh"
+                },
+                "joint_diagnostics" : {
+                    "jobscript" : "canesm_collated_diagnostics.sh",
+                    "depends_on" : "model_run"
                 }
-            },
-            "joint_diagnostics" : {
-                "resources" :{
-                    "machine" : "niagara",
-                    "cpus" : "40",
-                    "memory" : "72GB",
-                    "wallclock" : "120"
+            }
+        },
+        "canesm-flow-b-niagara" : {
+            "inherits_from" : "canesm-flow-b",
+            "jobs" : {
+                "model_run" : {
+                    "resources" :{
+                        "machine" : "niagara",
+                        "memory" : "120GB",
+                        "wallclock" : "360",
+                        "cpus" : "240"
+                    }
+                },
+                "joint_diagnostics" : {
+                    "resources" :{
+                        "machine" : "niagara",
+                        "cpus" : "40",
+                        "memory" : "72GB",
+                        "wallclock" : "120"
+                    }
                 }
             }
         }
