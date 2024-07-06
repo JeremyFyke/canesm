@@ -5,7 +5,7 @@
             "SEQ_EXP_HOME" : "{{work_dir}}/sequencer",
             "flows" : {
                 "split_job_esm_flow" : {
-                    "src_path" : "CCCma_tools/maestro-suite",
+                    "src_path" : "CCCma_tools/maestro-suite/default-imsi",
                     "flow_definitions" : {
                         "canesm" : "{{src_path}}/defaults/flow_definitions/canesm_flow.xml",
                         "model" : "{{src_path}}/defaults/flow_definitions/model_flow.xml",

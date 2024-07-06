@@ -3,6 +3,7 @@
                                   "value is a unique variable (key) within the imsi config. So basically a mapping."],
     "shell_config" : {
         "runid" : "{{runid}}",
+        "RUNID" : "{{runid}}",
         "parent_runid" : "{{parent_runid}}",
         "parent_branch_time" : "{{parent_branch_time}}",
         "model_config" : "{{model_config}}",

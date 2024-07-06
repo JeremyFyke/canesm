@@ -99,9 +99,8 @@ case $config in
           (( ${#coupler_restart_namelists_to_use[@]} )) && bail "The use of coupler namelists isn't valid for an OMIP run!" ;;
 esac
 # derive start_year and start_month
-start_date=(${start_time//:/ })
-start_year=${start_date[0]:-1}
-start_month=${start_date[1]:-1}
+start_year=${run_segment_start_year} 
+start_month=${run_segment_start_month} 
 # derive date_out from start_year/start_month
 if (( $start_month == 1 )) ; then
     year_out=$(( start_year - 1 ))

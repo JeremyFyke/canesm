@@ -9,8 +9,8 @@ source ${WRK_DIR}/config/diag_parameters
 source ${WRK_DIR}/config/.simulation.time.state
 
 # Time variables need to be sorted out globally as they are a complete dogs breakfast 
-export year_rtdiag_start=$START_YEAR
-export month_rtdiag_start=1
+export year_rtdiag_start=${run_start_year}
+export month_rtdiag_start=${run_start_month}
 export year=$DIAG_YEAR
 export mon=01
 export months_gcm=12
