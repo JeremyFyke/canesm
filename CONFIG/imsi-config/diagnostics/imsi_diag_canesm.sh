@@ -74,21 +74,21 @@ fi
 if [ "$with_diag" -eq 1 ]; then
     echo "Run AGCM monthly diagnostics"
     mkdir canam_diag
-    (cd canam_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/agcm_diag.tsk
+    (cd canam_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/postproc/diagnostics_loop/agcm_diag.tsk
     )
 fi
 
 if [ "$with_time_series" -eq 1 ]; then
     echo "Run AGCM file splitting"
     mkdir canam_split
-    (cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/split_agcm_files.tsk
+    (cd canam_split; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/postproc/diagnostics_loop/split_agcm_files.tsk
     )
 fi
 
 if [ "$with_nemo_diag" -eq 1 ]; then
     echo "Run OGCM monthly diagnostics"
     mkdir ocean_diag
-    (cd ocean_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/diagnostics_loop/ocean_diag.tsk
+    (cd ocean_diag; source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/postproc/diagnostics_loop/ocean_diag.tsk
     )
 fi
 
@@ -126,7 +126,7 @@ if [ "$with_netcdf_conv" -eq 1 ]; then
     #-- run the conversion!
     mkdir ncconv
     ( cd ncconv;\
-      source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/postproc/wrap_up_loop/netcdf_conv.tsk )
+      source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/postproc/wrap_up_loop/netcdf_conv.tsk )
 fi
 
 # cleanup
