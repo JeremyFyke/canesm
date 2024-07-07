@@ -71,7 +71,6 @@ function check_env(){
     fi
     if (( compile_nemo == 1 )); then
         [[ -z $nemo_config ]]           && { >&2 echo "nemo_config must be defined!"; exit 1; }
-        [[ -z $nemo_ref_config ]]       && { >&2 echo "nemo_ref_config must be defined!"; exit 1;}
         [[ -z $nemo_exec ]]             && { >&2 echo "nemo_exec must be defined!"; exit 1; }
     fi
     return 0
