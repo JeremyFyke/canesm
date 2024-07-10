@@ -55,7 +55,7 @@ Users may want to enable email notifications for their jobs. This is done by edi
     #SBATCH --mail-type=<mail-option>
     #SBATCH --mail-user=<email-address>
 
-Replace <email-address> above with your email. See the Slurm documentation for a list of values for <mail-option>, but some useful options are ``ALL``, ``BEGIN``, ``END``, and ``FAIL``.
+Replace <email-address> above with your email. See the Slurm documentation for a list of values for <mail-option>, but some useful options are ``BEGIN`` (notify you when run begins execution), ``END`` (notify when run ends), ``FAIL`` (notify when run fails), and ``ALL`` (notify `almost` any time Slurm does something).
 
 Submit the run to the batch queue:
 
