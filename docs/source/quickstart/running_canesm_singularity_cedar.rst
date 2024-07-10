@@ -3,7 +3,7 @@
 ********************************************************
 
 Important note
-**************
+##############
 These are legacy instructions, no longer maintained, and not guaranteed to work.
 Use these at your own risk of frustration
 
