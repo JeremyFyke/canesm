@@ -20,7 +20,9 @@ contains
                    ilg, il1, il2, iday, radj, & ! In
                    ta, ancgveg, rmlcgveg, & ! In
                    zbotw, doMethane, & ! In
-                   uwind, vwind, lightng, tbar, & ! In
+                   uwind, vwind, lightng, & ! In 
+		   elcgrow, switch_lightning, cffeps_plume, ctem_fire, & ! In 
+		   tbar, & ! In
                    spinfast, todfrac, & ! In
                    netrad, precip, psisat, & ! In
                    grclarea, popdin, isand, & ! In
@@ -109,7 +111,8 @@ contains
                    nhumtrsveg, nmineralveg_litr, & ! Out
                    nmineralveg_humus, netnmineralveg, nimmobilveg_nh4, & ! Out
                    nimmobilveg_no3, nvgbiomas_veg, & ! Out
-                   fNnetlandveg, redcoeff_vcmax) ! Out
+                   fNnetlandveg, redcoeff_vcmax, & ! Out
+		   embcgat, emocgat, fiengat, fabgat) ! Out
 
 
     use classicParams,             only : kk, pi, zero, icp1, &
@@ -180,6 +183,11 @@ contains
     real, dimension(ilg), intent(in) ::  precip             !< daily precipitation (mm/day)
     real, dimension(ilg), intent(in) ::  netrad             !< daily net radiation (w/m2)
     real, dimension(ilg), intent(in) :: lightng             !< total lightning frequency, flashes/km2.year
+    real, dimension(ilg), intent(in) :: elcgrow(ilg)        !< cloud-to-ground lightning \f$[flashes/cm2/sec]\f$
+    logical, intent(in)   :: switch_lightning  !< switch to use the online lightning scheme\f$[unitless]\f$ 
+    logical, intent(in)   :: cffeps_plume      !< switch to use the CFFEPS fire plume height scheme\f$[unitless]\f$
+    logical, intent(in)   :: ctem_fire         !< switch to utilize ctem fire emissions in the atmosphere\f$[unitless]\f$
+
     real, dimension(ilg,icc), intent(in) :: todfrac         !< max. fractional coverage of ctem's 9 pfts by the end of the day, for use by land use subroutine
     real, dimension(ilg), intent(in) :: ch4conc             !< Atmospheric \f$CH_4\f$ concentration at the soil surface (ppmv)
     real, dimension(ilg), intent(in) :: wetfrac             !< Prescribed fraction of wetlands in a grid cell
@@ -492,6 +500,10 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: nimmobilveg_no3   !< nitrogen immobilization from NO3- to soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: fNnetlandveg   !< net terrestrial nitrogen flux, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: redcoeff_vcmax   !< reduction coefficient of V_c,max passed to the photosynthesis subroutine
+    real, intent(out), dimension(ilg)    :: fiengat          !< fire plume energy for plume height calculation \f$[J]\f$
+    real, intent(out), dimension(ilg)    :: fabgat           !< total area burned due to fire\f$[km^2]\f$
+    real, intent(out), dimension(ilg)    :: embcgat          !< fire black carbon emissions \f$[g/day]\f$
+    real, intent(out), dimension(ilg)    :: emocgat          !< fire organic carbon emissions \f$[g/day]\f$
 
     ! ---------------------------------------------
     ! Local variables:
@@ -601,7 +613,14 @@ contains
     real :: barefrac(ilg)                            !< bare fraction of each grid cell
     real :: dstcemls2(ilg)                           !< grid ave. carbon emission losses due to disturbance, total,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
     real :: diff1, diff2, diff3, t1, t2, t3, t4
-
+    ! 
+    ! [CW] eventually make these outputs when I'm ready to use them in the atmosphere.
+    real :: emn2ogat(ilg) !< fire nitrous oxide emissions \f$[g/day]\f$
+    real :: emnoxgat(ilg) !< fire NOx emissions \f$[g/day]\f$
+    real :: emnmhcgat(ilg) !< fire non-methane hydrocarbon emissions \f$[g/day]\f$
+    real :: emch4gat(ilg) !< fire methane emissions \f$[g/day]\f$
+    real :: emcogat(ilg) !< fire carbon monoxide emissions \f$[g/day]\f$
+    real :: emco2gat(ilg) !< fire CO2 emissions \f$[g]\f$
 
     !> initialize required arrays to zero
     do i = il1,il2
@@ -1010,7 +1029,8 @@ contains
     !! spatial scale is 1 hectare = 10, 000 m2. the disturbance subroutine may be stopped from simulating
     !! any fire by specifying fire extingushing probability equal to 1.
     call disturbance(thliq, THLW, THFC, uwind, useTracer, & ! In
-                     vwind, lightng, fcancmx, isand, & ! In
+                     vwind, lightng, elcgrow, switch_lightning, cffeps_plume, & ! In
+		     fcancmx, isand, & ! In
                      rmatctem, ilg, il1, il2, sort, & ! In
                      grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
                      dofire, currlat, iday, fsnow, & ! In
@@ -1021,7 +1041,7 @@ contains
                      nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
                      ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
                      nlitrmass, & ! In/Out
-                     tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, tracerLitrMass, & ! In/Ou
+                     tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, tracerLitrMass, & ! In/Out
                      stemltdt, rootltdt, glfltrdt, blfltrdt, & ! Out (Primary)
                      glcaemls, rtcaemls, stcaemls, & ! Out (Primary)
                      blcaemls, ltrcemls, burnfrac, & ! Out (Primary)
@@ -1032,7 +1052,22 @@ contains
                      emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
                      emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
                      emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
-                     mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
+                     fiengat, fabgat, & ! Out
+		     mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
+    
+    if(ctem_fire) then
+      do i = il1, il2  
+        embcgat(i) = emit_bc(i)
+        emocgat(i) = emit_oc(i)
+        emn2ogat(i)  = emit_n2o(i)
+        emnoxgat(i)  = emit_nox(i)	! could be used with gas_chem on
+        emnmhcgat(i) = emit_nmhc(i)	! could be used with gas_chem on
+        emch4gat(i)  = emit_ch4(i)	! could be used for interactive CH4 development
+        emcogat(i)   = emit_co(i)	! could be used with gas_chem on
+        emco2gat(i)  = emit_co2(i)	! could be used with free running CO2 mode
+      end do  
+    end if
+
 
     !> Calculate NBP (net biome production) for each pft by taking into account
     !! C emission losses. The disturbance routine produces emissions due to fire

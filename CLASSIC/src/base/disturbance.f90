@@ -17,7 +17,8 @@ contains
   !> @author V. Arora, J. Melton, A. Asaadi
 
   subroutine disturbance (thliq, THLW, THFC, uwind, useTracer, & ! In
-                      vwind, lightng, fcancmx, isand, & ! In
+                      vwind, lightng, elcgrow, switch_lightning, cffeps_plume, & ! In
+		      fcancmx, isand, & ! In
                       rmatctem, ilg, il1, il2, sort, & ! In
                       grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
                       dofire, currlat, iday, fsnow, & ! In
@@ -39,7 +40,8 @@ contains
                       emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
                       emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
                       emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
-                      mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
+                      fiengat, burnarea, & ! Out
+		      mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
     !     26  Jul 2019  - Add in parts related to the N-cycle
     !     A. Asaadi
@@ -114,11 +116,14 @@ contains
     real, intent(in) :: fcancmx(ilg,icc)   !< fractional coverages of ctem's 9 pfts
     real, intent(in) :: lightng(ilg)       !< total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
     !< to ground lightning is some fixed fraction of total lightning.
+    real, intent(in)  :: elcgrow(ilg)      !< cloud-to-ground lightning from CanAM \f$[flashes/(cm^2.sec)]\f$
+    logical, intent(in) :: switch_lightning  !< switch to use online lightning scheme instead of climatological lightning file
+    logical, intent(in) :: cffeps_plume   !< switch to turn on the CFFEPS fire energy and plume injection height calculations
     real, intent(in) :: rmatctem(ilg,icc,ignd) !< fraction of roots in each soil layer for each pft
     real, intent(in) :: thice(ilg,ignd)   !< frozen soil moisture content over canopy fraction
     real, intent(in) :: popdin(ilg)       !< population density \f$(people / km^2)\f$
     real, intent(in) :: lucemcom(ilg)     !< land use change (luc) carbon related combustion emission losses, \f$u-mol co2/m2.sec\f$
-    real, intent(in) :: lucemcomn(ilg)     !< land use change (luc) nitrogen related combustion emission losses of N, \f$g n/m^2.day\f$
+    real, intent(in) :: lucemcomn(ilg)    !< land use change (luc) nitrogen related combustion emission losses of N, \f$g n/m^2.day\f$
     real, intent(in) :: currlat(ilg)      !<
     real, intent(in) :: fsnow(ilg)        !< fraction of snow simulated by class
 
@@ -194,13 +199,14 @@ contains
     real, intent(out) :: emit_tpm(ilg,icc) !< total particulate matter
     real, intent(out) :: emit_tc(ilg,icc)  !< total carbon
     real, intent(out) :: emit_oc(ilg,icc)  !< organic carbon
-    real, intent(out) :: emit_bc(ilg,icc)  !< black carbon
-
+    real, intent(out) :: emit_bc(ilg,icc)  !< black carbon fire emissions \f$[kg{species}/m2/s]\f$
+    real, intent(out) :: burnarea(ilg)     !< total area burned, \f$km^2\f$
+    real, intent(out) :: fiengat(ilg)      !< fire plume energy using CFFEPS method \f$[J]\f$
+    
     ! Local
     integer :: i, j, k, m, k1, k2, n
     real :: prbfrhuc(ilg)      !< probability of fire due to human causes
     real :: extnprob(ilg)      !< fire extinguishing probability
-    real :: burnarea(ilg)     !< total area burned, \f$km^2\f$
     real :: biomass(ilg,icc)  !< total biomass for fire purposes
     real :: drgtstrs(ilg,icc) !< soil dryness factor for pfts
     real :: betadrgt(ilg,ignd)!< dryness term for soil layers
@@ -223,7 +229,8 @@ contains
     real :: grclarea(ilg)     !< gcm grid cell area, \f$km^2\f$
     real :: tot_emit          !< sum of all C pools to be converted to emissions/aerosols \f$(g c/m^2/d)\f$
     real :: tot_emit_dom      !< tot_emit converted to \f$kg dom / m^2 / d\f$
-    !real :: tot_emitN         !< sum of all N pools to be converted to emissions/aerosols \f$(g n/m^2/d)\f$
+    real :: fien              !< fire energy \f$(J)\f$
+    !real :: tot_emitN        !< sum of all N pools to be converted to emissions/aerosols \f$(g n/m^2/d)\f$
     real :: natural_ignitions(ilg) !<
     real :: anthro_ignitions(ilg)  !<
     real :: fire_supp(ilg)         !<
@@ -342,6 +349,7 @@ contains
         emit_oc(i,j) = 0.0
         emit_bc(i,j) = 0.0
         burnvegf(i,j) = 0.0
+        fiengat(i) = 0.0        
 
         bterm_veg(i,j) = 0.0
         mterm_veg(i,j) = 0.0
@@ -532,11 +540,16 @@ contains
     !! few lightning flashes.
 
     do i = il1,il2
-
-      !> New approximation of Price and Rind equation. It was developed from a more complete dataset than Prentice and Mackerras.
-      !! Lightning comes in in units of \f$flashes/km^2/yr\f$ so divide by 12 to make per month.
-      c2glgtng(i)=lightng(i) ! FLAG FireMIP lightning is already C2G ! If using 'normal' lightning climatology use line below.
-      ! c2glgtng(i) = 0.219913 * exp(0.0058899 * abs(currlat(i))) * lightng(i)
+      if(switch_lightning) then
+         ! use CanAM's new lightning scheme as lightning instead of the climatological input    
+         c2glgtng(i)=elcgrow(i) * 3.154E17 ! factor to convert flashes/cm2/sec to flashes/km2/year
+      else
+         !use climatological lightning
+         !> New approximation of Price and Rind equation. It was developed from a more complete dataset than Prentice and Mackerras.
+         !! Lightning comes in in units of \f$flashes/km^2/yr\f$ so divide by 12 to make per month.
+         c2glgtng(i)=lightng(i) ! FLAG FireMIP lightning is already C2G ! If using 'normal' lightning climatology use line below.
+         ! c2glgtng(i) = 0.219913 * exp(0.0058899 * abs(currlat(i))) * lightng(i)
+      end if
 
       betalght(i) = min(1.0,max(0.0,(c2glgtng(i) - lwrlthrs)/(hgrlthrs - lwrlthrs)))
       y(i) = 1.0/( 1.0 + exp((parmlght - betalght(i))/parblght) )
@@ -590,6 +603,7 @@ contains
         !> ----------------------- Number of fire calculations ----------------------\\
         !!
         !! This is not used in CTEM in general but we keep the code here for testing purposes
+	!! [CW] Note: uncommenting this and using it for fire energy/plume height calculations is desired.
         !!
         !! calculate total number of ignitions based natural and anthorpogenic ignitions
         !! for the whole grid cell
@@ -949,6 +963,13 @@ contains
         emit_oc(i,j)   = emif_oc(n) * tot_emit_dom * 1.1574e-8
         emit_bc(i,j)   = emif_bc(n) * tot_emit_dom * 1.1574e-8
 
+	if(cffeps_plume) then
+           !> calculate the fire plume energy from tot_emit_dom and burnarea
+           call fireenergycl(tot_emit_dom,burnarea(i),fien,icc) ! burnveg(i,j)
+           ! write(*,*) 'fiengat =',fien
+	   fiengat(i) = fiengat(i)+ fien
+        endif
+
         if (Ncycle_on) then
 
           !> Sum all pools that will be converted to emissions/aerosols \f$(g n/m^2 /day)\f$
@@ -976,6 +997,7 @@ contains
  
       end do ! loop 630
     end do ! loop 620
+
 
     ! FLAG for the optimization of popd effect on fire I am taking the lterm out as the 'temp' var. So I have made tmp be dimension
     ! ilg and I overwrite the lterm (which is written to an output file) here in its place.

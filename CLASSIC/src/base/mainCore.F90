@@ -1925,7 +1925,9 @@ contains
                   ilg, 1, nml, iday, radjgat, &! In
                   taaccgat_t, ancgvgac_t, rmlcgvga_t, & ! In
                   zbtwgat, doMethane, & ! In
-                  uvaccgat_t, vvaccgat_t, lightng, tbaraccgat_t, &! In
+                  uvaccgat_t, vvaccgat_t, lightng, & ! In
+		  elcgrow, switch_lightning, cffeps_plume, ctem_fire, & ! In 
+		  tbaraccgat_t, &! In
                   spinfast, todfrac, & ! In
                   netrad_gat, preacc_gat, PSISGAT, &! In
                   grclarea, popdingat, isndgat, &! In
@@ -2028,7 +2030,8 @@ contains
                   nmineralveg_humusgat, netnmineralveg_gat, nimmobilveg_nh4gat, &! Out
                   nimmobilveg_no3gat, &! Out
                   nvgbiomas_veggat, &! InOut
-                  fNnetlandveggat, redcoeff_vcmaxgat) ! Out
+                  fNnetlandveggat, redcoeff_vcmaxgat , &! Out
+  		  embcgat, emocgat, fiengat, fabgat) ! Out
 
         ! Once a year,calculate the 14C lost to decay if using the 14C tracer.
         if (useTracer == 2 .and. &
