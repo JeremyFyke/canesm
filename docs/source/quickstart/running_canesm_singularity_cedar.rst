@@ -2,8 +2,7 @@
  Running CanESM on Compute Canada / Cedar (Singularity)
 ********************************************************
 
-.. admonition:: Note
-   class: tip
+.. Note
    
    These are legacy instructions, no longer maintained, and not guaranteed to
    work. Use these at your own risk of frustration
