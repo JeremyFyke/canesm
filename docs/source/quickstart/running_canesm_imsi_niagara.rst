@@ -48,7 +48,7 @@ Save the default restart files:
     
     ./save_restart_files.sh
 
-At present, the default behavior for this run will execute 11 years, one year at a time, resubmitting jobs to the Slurm queue after each year. If you would like to simply run one year to test your configuration and setup before extending it, edit the values of ``run_stop_time`` and ``end_year`` in ``imsi_configuration-<runid>.json`` (change to 6000, for one year). Then run 
+At present, the default behavior for this run will execute 11 years, one year at a time, resubmitting jobs to the Slurm queue after each year. If you would like to simply run one year to test your configuration and setup before extending it, edit the value of ``end_year`` in ``imsi_configuration-<runid>.json`` (change to 6000, for one year). Then run 
 
 .. code-block:: bash
 
