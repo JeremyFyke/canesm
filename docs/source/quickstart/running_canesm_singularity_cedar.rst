@@ -2,6 +2,9 @@
  Running CanESM on Compute Canada / Cedar (Singularity)
 ********************************************************
 
+.. Note: these are legacy instructions, no longer maintained,
+   and not guaranteed to work. Use these at your own risk of frustration
+
 Overview and resources
 ######################
 
