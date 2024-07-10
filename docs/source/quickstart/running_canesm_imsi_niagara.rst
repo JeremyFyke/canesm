@@ -48,6 +48,15 @@ Save the default restart files:
     
     ./save_restart_files.sh
 
+Users may want to enable email notifications for their jobs. This is done by editing the file imsi-submission-<runid>.sh. Add the following to the Slurm preamble at the top:
+
+.. code-block:: bash
+
+    #SBATCH --mail-type=<mail-option>
+    #SBATCH --mail-user=<email-address>
+
+Replace `email-address` above with your email. See the Slurm documentation for a list of values for <mail-option>, but some useful options are `ALL`, `BEGIN`, `END`, and `FAIL`.
+
 Submit the run to the batch queue:
 
 .. code-block:: bash
