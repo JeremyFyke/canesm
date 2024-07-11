@@ -93,7 +93,7 @@ Email notifications can be configured by editing the file ``imsi-submission-<run
     #SBATCH --mail-type=<mail-option>
     #SBATCH --mail-user=<email-address>
 
-Replace <email-address> above with your email. See the Slurm documentation for a list of values for <mail-option>, but some useful options are ``BEGIN`` (notify you when run begins execution), ``END`` (notify when run ends), ``FAIL`` (notify when run fails), and ``ALL`` (notify `almost` any time Slurm does something).
+Replace <email-address> above with your email. See the `Slurm documentation <https://slurm.schedmd.com/documentation.html>`_ for a list of values for <mail-option>, but some useful options are ``BEGIN`` (notify you when run begins execution), ``END`` (notify when run ends), ``FAIL`` (notify when run fails), and ``ALL`` (notify `almost` any time Slurm does something).
 
        
 .. rubric:: Footnotes
