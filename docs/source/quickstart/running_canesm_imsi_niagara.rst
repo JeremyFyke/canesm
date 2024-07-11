@@ -48,20 +48,9 @@ Save the default restart files:
     
     ./save_restart_files.sh
 
-At present, the default behavior for this run will execute 11 years, one year at a time, resubmitting jobs to the Slurm queue after each year. If you would like to simply run one year to test your configuration and setup before extending it, edit the value of ``end_year`` in ``imsi_configuration-<runid>.json`` (change to 6000, for one year). Then run 
+At present, the default behavior for this run will execute 11 years, one year at a time, resubmitting jobs to the Slurm queue after each year. If you would like to change that or other run settings, see :ref:`below <Making changes to the run>`. 
 
-.. code-block:: bash
-
-    imsi config
-
-Users may want to enable email notifications for their jobs. This is done by editing the file ``imsi-submission-<runid>.sh``. Add the following to the Slurm preamble at the top:
-
-.. code-block:: bash
-
-    #SBATCH --mail-type=<mail-option>
-    #SBATCH --mail-user=<email-address>
-
-Replace <email-address> above with your email. See the Slurm documentation for a list of values for <mail-option>, but some useful options are ``BEGIN`` (notify you when run begins execution), ``END`` (notify when run ends), ``FAIL`` (notify when run fails), and ``ALL`` (notify `almost` any time Slurm does something).
+If you would like to configure email notifications for your jobs, see :ref:`below <Configuring email notifications` and the `Slurm documentation <https://slurm.schedmd.com/documentation.html>`_.
 
 Submit the run to the batch queue:
 
@@ -83,6 +72,30 @@ Runid Guidance
 
         **Do not** re-use runids of existing runs
         
+Making changes to the run
+#########################
+
+Namelist changes can be made by editing the file ``imsi_configuration-<runid>.json``, then running 
+
+.. code-block:: bash
+    
+    imsi config
+
+You can edit the value of ``end_year``, for example, if you would like to run the model for a shorter time.  
+
+Configuring email notifications
+###############################
+
+Email notifications can be configured by editing the file ``imsi-submission-<runid>.sh``. Add the following to the Slurm preamble at the top:
+
+.. code-block:: bash
+
+    #SBATCH --mail-type=<mail-option>
+    #SBATCH --mail-user=<email-address>
+
+Replace <email-address> above with your email. See the Slurm documentation for a list of values for <mail-option>, but some useful options are ``BEGIN`` (notify you when run begins execution), ``END`` (notify when run ends), ``FAIL`` (notify when run fails), and ``ALL`` (notify `almost` any time Slurm does something).
+
+       
 .. rubric:: Footnotes
 
 .. [#f1] Note, using the `https` address for gitlab is used here as it has no additional requirements. In general using `--repo=git@gitlab.com:cccma/canesm.git` is superior, but requires `adding your ssh keys to gitlab <https://docs.gitlab.com/ee/user/ssh.html>`_. 
