@@ -103,6 +103,9 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: emit_tc      !< total carbon
     real, dimension(nlat,nmos,icc) :: emit_oc      !< organic carbon
     real, dimension(nlat,nmos,icc) :: emit_bc      !< black carbon
+    real, dimension(nlat)          :: fienrow      !< fire energy \f$J\f$
+    real, dimension(nlat)          :: fabrow       !< fire area burned \f$km^2\f$
+    real, dimension(nlat)          :: elcgrow      !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
     real, dimension(nlat,nmos,icc) :: burnvegf     !< per PFT fraction burned of that PFT's area
     real, dimension(nlat,nmos,icc) :: smfuncveg    !<
     real, dimension(nlat,nmos,icc) :: bterm        !< biomass term for fire probabilty calc
@@ -429,7 +432,10 @@ module ctemStateVars
     real, dimension(ilg,icc) :: emit_tc    !< total carbon (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_oc    !< organic carbon (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_bc    !< black carbon (kg <species> $m^{-2}$$s^{-1}$)
-    real, dimension(ilg)   :: burnfrac   !< areal :: fraction burned due to fire for every grid cell (%)
+    real, dimension(ilg)     :: fiengat    !< fire energy \f$J\f$
+    real, dimension(ilg)     :: fabgat     !< fire area burned \f$km^2\f$
+    real, dimension(ilg)     :: elcggat    !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
+    real, dimension(ilg)     :: burnfrac   !< areal :: fraction burned due to fire for every grid cell (%)
     real, dimension(ilg,icc) :: burnvegf   !< per PFT fraction burned of that PFT's area
     real, dimension(ilg,icc) :: smfuncveg  !<
     real, dimension(ilg)   :: popdin     !< population density (people / \f$km^2\f$)
@@ -896,6 +902,9 @@ contains
     vrot%emit_tc = 0.0
     vrot%emit_oc = 0.0
     vrot%emit_bc = 0.0
+    vrot%fienrow = 0.0
+    vrot%fabrow  = 0.0
+    vrot%elcgrow = 0.0 ! [CW] not sure if I need to initialize this input
     vrot%burnvegf = 0.0
     vrot%leafns2s = 0.0
     vrot%stemns2s = 0.0
@@ -1211,6 +1220,9 @@ contains
     print *, 'emit_tc ', vrot%emit_tc
     print *, 'emit_oc ', vrot%emit_oc
     print *, 'emit_bc ', vrot%emit_bc
+    print *, 'fien ', vrot%fienrow
+    print *, 'fab ', vrot%fabrow
+    print *, 'elcg ', vrot%elcgrow
     print *, 'burnvegf ', vrot%burnvegf
     print *, 'smfuncveg ', vrot%smfuncveg
     print *, 'bterm ', vrot%bterm
@@ -1482,6 +1494,9 @@ contains
     print *, 'emit_tc ', vgat%emit_tc
     print *, 'emit_oc ', vgat%emit_oc
     print *, 'emit_bc ', vgat%emit_bc
+    print *, 'fien ', vgat%fiengat
+    print *, 'fab ', vgat%fabgat
+    print *, 'elcg ', vgat%elcggat
     print *, 'burnfrac ', vgat%burnfrac
     print *, 'burnvegf ', vgat%burnvegf
     print *, 'smfuncveg ', vgat%smfuncveg

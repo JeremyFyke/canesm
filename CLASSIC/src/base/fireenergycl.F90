@@ -24,8 +24,8 @@ subroutine fireenergycl (tot_emit_dom,burnarea,fiengat,icc)  ! ,burnveg
  ! real, dimension(ilg,icc) :: pftscaler !< scale factor for fire energy depending on PFT in the grid cell \f$[unitless]\f$
  ! real, dimension(ilg,icc) :: kgperpft !< PFT consumed per area \f$[kg/m^2]\f$
 
-  real, dimension :: toten !< total fire energy \f$[joules]\f$
-  real, dimension :: A     !< burned area in \f$[m^2]\f$
+  real :: toten !< total fire energy \f$[joules]\f$
+  real :: A     !< burned area in \f$[m^2]\f$
 
   ! Coefficients for the energy equation:
   real, parameter :: H = 18000000. !< heat of combustion = 1.8x10^7 J/kg for dry wood\f$[J/kg]\f$
@@ -74,7 +74,7 @@ subroutine fireenergycl (tot_emit_dom,burnarea,fiengat,icc)  ! ,burnveg
   
   
   return
-end subroutine fireenergy
+end subroutine fireenergycl
 !> \file
 !> Energy Balance of a Fire required for Plume Rise
 !!     Anderson, K.R.; Pankratz, A; Mooney, C. 2011.   

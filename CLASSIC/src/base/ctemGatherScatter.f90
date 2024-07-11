@@ -1246,7 +1246,7 @@ contains
                      emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                      emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                      emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
-		     fienrow, fabrow, elgcrow, &
+		     fienrow, fabrow, elcgrow, &
                      btermrow, ltermrow, mtermrow, &
                      nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                      soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &

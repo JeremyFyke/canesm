@@ -501,8 +501,6 @@ contains
     real,intent(out), dimension(ilg,icc) :: redcoeff_vcmax   !< reduction coefficient of V_c,max passed to the photosynthesis subroutine
     real, intent(out), dimension(ilg)    :: fiengat          !< fire plume energy for plume height calculation \f$[J]\f$
     real, intent(out), dimension(ilg)    :: fabgat           !< total area burned due to fire\f$[km^2]\f$
-    real, intent(out), dimension(ilg)    :: embcgat          !< fire black carbon emissions \f$[g/day]\f$
-    real, intent(out), dimension(ilg)    :: emocgat          !< fire organic carbon emissions \f$[g/day]\f$
 
     ! ---------------------------------------------
     ! Local variables:

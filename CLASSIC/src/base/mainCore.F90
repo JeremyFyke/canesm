@@ -45,7 +45,8 @@ contains
   !!     through use statements for modules:
 
   subroutine main_core_driver(class_gat, class_rot, vrot, vgat, ctem_tile, tracer, &
-                              nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N)
+                              nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N, &
+			      switch_lightning, switch_cffeps_plume)
 
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
                                    c_switch
@@ -74,6 +75,9 @@ contains
     integer, intent(in) :: lastDOY !< Initialized to 365 days, can be overwritten later if leap = true and it is a leap year.
     logical, intent(in) :: leapnow !< Leap year flag
     integer, intent(inout) :: N    !< Time loop counter
+
+    logical, intent(in) :: switch_lightning !< switch to use online lightning instead of climatological input
+    logical, intent(in) :: switch_cffeps_plume !< switch to calculate fire energy for cffeps plume height
 
     type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
     type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
@@ -1301,9 +1305,9 @@ contains
       emit_tcrow        => vrot%emit_tc,                  & !< real, dimension(:,:,:) : 
       emit_ocrow        => vrot%emit_oc,                  & !< real, dimension(:,:,:) : 
       emit_bcrow        => vrot%emit_bc,                  & !< real, dimension(:,:,:) : 
-      fienrow           => vrot%fien,                     & !< real, dimension(:,:) : Fire energy \f$J\f$ 
-      fabrow            => vrot%fab,                      & !< real, dimension(:,:) : Fire area burned \f$km^2\f$
-      elcgrow           => vrot%elcgrow                   & !< real, dimension(:,:) : online cloud-to-ground lightning \f$flashes/km^2/year\f$
+      fienrow           => vrot%fienrow,                  & !< real, dimension(:) : Fire energy \f$J\f$ 
+      fabrow            => vrot%fabrow,                   & !< real, dimension(:) : Fire area burned \f$km^2\f$
+      elcgrow           => vrot%elcgrow,                  & !< real, dimension(:) : online cloud-to-ground lightning \f$flashes/km^2/year\f$
       burnfracrow       => vrot%burnfrac,                 & !< real, dimension(:,:) : 
       burnvegfrow       => vrot%burnvegf,                 & !< real, dimension(:,:,:) : 
       smfuncvegrow      => vrot%smfuncveg,                & !< real, dimension(:,:,:) : 
@@ -1524,9 +1528,9 @@ contains
       emit_tcgat        => vgat%emit_tc,                  & !< real, dimension(:,:) : 
       emit_ocgat        => vgat%emit_oc,                  & !< real, dimension(:,:) : 
       emit_bcgat        => vgat%emit_bc,                  & !< real, dimension(:,:) : 
-      fiengat           => vgat%fien,                     & !< real, dimension(:,:) : Fire energy \f$J\f$ 
-      fabgat            => vgat%fab,                      & !< real, dimension(:,:) : Fire area burned \f$km^2\f$   
-      elcggat           => vgat%elcggat                   & !< real, dimension(:,:) : Fire area burned \f$km^2\f$
+      fiengat           => vgat%fiengat,                  & !< real, dimension(:) : Fire energy \f$J\f$ 
+      fabgat            => vgat%fabgat,                   & !< real, dimension(:) : Fire area burned \f$km^2\f$   
+      elcggat           => vgat%elcggat,                  & !< real, dimension(:) : prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
       burnfracgat       => vgat%burnfrac,                 & !< real, dimension(:) : 
       burnvegfgat       => vgat%burnvegf,                 & !< real, dimension(:,:) : 
       popdingat         => vgat%popdin,                   & !< real, dimension(:) : 
@@ -1790,7 +1794,7 @@ contains
                   emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                   emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
-		  fiengat, fabgat, elcgrow & ! [CW] for fire plume height and lightning
+		  fiengat, fabgat, elcgrow, & ! [CW] for fire plume height and lightning
                   btermgat, ltermgat, mtermgat, &
                   nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                   soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
@@ -1934,7 +1938,7 @@ contains
                   taaccgat_t, ancgvgac_t, rmlcgvga_t, & ! In
                   zbtwgat, doMethane, & ! In
                   uvaccgat_t, vvaccgat_t, lightng, & ! In
-		  elcggat, switch_lightning, cffeps_plume, & ! In 
+		  elcggat, switch_lightning, switch_cffeps_plume, & ! In 
 		  tbaraccgat_t, &! In
                   spinfast, todfrac, & ! In
                   netrad_gat, preacc_gat, PSISGAT, &! In
