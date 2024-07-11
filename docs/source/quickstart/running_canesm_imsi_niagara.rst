@@ -48,7 +48,7 @@ Save the default restart files:
     
     ./save_restart_files.sh
 
-At present, the default behavior for this run will execute 11 years, one year at a time, resubmitting jobs to the Slurm queue after each year. If you would like to change that or other run settings, see :ref:`below <Making changes to the run>`. 
+At present, the default behavior for this run will execute 11 years, one year at a time, resubmitting jobs to the Slurm queue after each year. If you would like to change that or other run settings, see the IMSI documentation `here <https://imsi.readthedocs.io/en/latest/usage.html#modifying-basic-run-parameters>`_. 
 
 If you would like to configure email notifications for your jobs, see :ref:`below <Configuring email notifications` and the `Slurm documentation <https://slurm.schedmd.com/documentation.html>`_.
 
@@ -72,17 +72,6 @@ Runid Guidance
 
         **Do not** re-use runids of existing runs
         
-Making changes to the run
-#########################
-
-Namelist changes can be made by editing the file ``imsi_configuration-<runid>.json``, then running 
-
-.. code-block:: bash
-    
-    imsi config
-
-You can edit the value of ``end_year``, for example, if you would like to run the model for a shorter time.  
-
 Configuring email notifications
 ###############################
 
