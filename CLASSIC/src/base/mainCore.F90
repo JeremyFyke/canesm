@@ -1301,6 +1301,9 @@ contains
       emit_tcrow        => vrot%emit_tc,                  & !< real, dimension(:,:,:) : 
       emit_ocrow        => vrot%emit_oc,                  & !< real, dimension(:,:,:) : 
       emit_bcrow        => vrot%emit_bc,                  & !< real, dimension(:,:,:) : 
+      fienrow           => vrot%fien,                     & !< real, dimension(:,:) : Fire energy \f$J\f$ 
+      fabrow            => vrot%fab,                      & !< real, dimension(:,:) : Fire area burned \f$km^2\f$
+      elcgrow           => vrot%elcgrow                   & !< real, dimension(:,:) : online cloud-to-ground lightning \f$flashes/km^2/year\f$
       burnfracrow       => vrot%burnfrac,                 & !< real, dimension(:,:) : 
       burnvegfrow       => vrot%burnvegf,                 & !< real, dimension(:,:,:) : 
       smfuncvegrow      => vrot%smfuncveg,                & !< real, dimension(:,:,:) : 
@@ -1521,6 +1524,9 @@ contains
       emit_tcgat        => vgat%emit_tc,                  & !< real, dimension(:,:) : 
       emit_ocgat        => vgat%emit_oc,                  & !< real, dimension(:,:) : 
       emit_bcgat        => vgat%emit_bc,                  & !< real, dimension(:,:) : 
+      fiengat           => vgat%fien,                     & !< real, dimension(:,:) : Fire energy \f$J\f$ 
+      fabgat            => vgat%fab,                      & !< real, dimension(:,:) : Fire area burned \f$km^2\f$   
+      elcggat           => vgat%elcggat                   & !< real, dimension(:,:) : Fire area burned \f$km^2\f$
       burnfracgat       => vgat%burnfrac,                 & !< real, dimension(:) : 
       burnvegfgat       => vgat%burnvegf,                 & !< real, dimension(:,:) : 
       popdingat         => vgat%popdin,                   & !< real, dimension(:) : 
@@ -1784,6 +1790,7 @@ contains
                   emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                   emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
+		  fiengat, fabgat, elcgrow & ! [CW] for fire plume height and lightning
                   btermgat, ltermgat, mtermgat, &
                   nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                   soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
@@ -1860,6 +1867,7 @@ contains
                   emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                   emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                   emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
+		  fienrow, fabrow, elcgrow, & ! [CW] for fire plume height
                   btermrow, ltermrow, mtermrow, &
                   nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                   soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
@@ -1926,7 +1934,7 @@ contains
                   taaccgat_t, ancgvgac_t, rmlcgvga_t, & ! In
                   zbtwgat, doMethane, & ! In
                   uvaccgat_t, vvaccgat_t, lightng, & ! In
-		  elcgrow, switch_lightning, cffeps_plume, ctem_fire, & ! In 
+		  elcggat, switch_lightning, cffeps_plume, & ! In 
 		  tbaraccgat_t, &! In
                   spinfast, todfrac, & ! In
                   netrad_gat, preacc_gat, PSISGAT, &! In
@@ -1984,6 +1992,7 @@ contains
                   emit_cogat, emit_nmhcgat, smfuncveggat, &! Out (Secondary)
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &! Out (Secondary)
                   emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &! Out (Secondary)
+		  fiengat, fabgat,  &! Out (Secondary)
                   btermgat, ltermgat, mtermgat, burnvegfgat, &! Out (Secondary)
                   litrfallveggat, humiftrsveggat, ltstatusgat,  &! Out (Secondary)
                   afrleafgat, afrstemgat, afrrootgat, wtstatusgat, &! Out (Secondary)
@@ -2030,8 +2039,7 @@ contains
                   nmineralveg_humusgat, netnmineralveg_gat, nimmobilveg_nh4gat, &! Out
                   nimmobilveg_no3gat, &! Out
                   nvgbiomas_veggat, &! InOut
-                  fNnetlandveggat, redcoeff_vcmaxgat , &! Out
-  		  embcgat, emocgat, fiengat, fabgat) ! Out
+                  fNnetlandveggat, redcoeff_vcmaxgat) ! Out
 
         ! Once a year,calculate the 14C lost to decay if using the 14C tracer.
         if (useTracer == 2 .and. &
@@ -2085,6 +2093,7 @@ contains
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                 emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                 emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
+		fienrow, fabrow, elcgrow, &  ! [CW] fire energy for plume height
                 btermrow, ltermrow, mtermrow, &
                 nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                 soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
@@ -2181,6 +2190,7 @@ contains
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                 emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                 emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
+		fiengat, fabgat, elcggat, &
                 btermgat, ltermgat, mtermgat, &
                 nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                 soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &

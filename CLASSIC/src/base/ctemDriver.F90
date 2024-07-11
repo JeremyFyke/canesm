@@ -21,7 +21,7 @@ contains
                    ta, ancgveg, rmlcgveg, & ! In
                    zbotw, doMethane, & ! In
                    uwind, vwind, lightng, & ! In 
-		   elcgrow, switch_lightning, cffeps_plume, ctem_fire, & ! In 
+		   elcgrow, switch_lightning, cffeps_plume, & ! In 
 		   tbar, & ! In
                    spinfast, todfrac, & ! In
                    netrad, precip, psisat, & ! In
@@ -112,7 +112,7 @@ contains
                    nmineralveg_humus, netnmineralveg, nimmobilveg_nh4, & ! Out
                    nimmobilveg_no3, nvgbiomas_veg, & ! Out
                    fNnetlandveg, redcoeff_vcmax, & ! Out
-		   embcgat, emocgat, fiengat, fabgat) ! Out
+		   fiengat, fabgat) ! Out
 
 
     use classicParams,             only : kk, pi, zero, icp1, &
@@ -186,7 +186,6 @@ contains
     real, dimension(ilg), intent(in) :: elcgrow(ilg)        !< cloud-to-ground lightning \f$[flashes/cm2/sec]\f$
     logical, intent(in)   :: switch_lightning  !< switch to use the online lightning scheme\f$[unitless]\f$ 
     logical, intent(in)   :: cffeps_plume      !< switch to use the CFFEPS fire plume height scheme\f$[unitless]\f$
-    logical, intent(in)   :: ctem_fire         !< switch to utilize ctem fire emissions in the atmosphere\f$[unitless]\f$
 
     real, dimension(ilg,icc), intent(in) :: todfrac         !< max. fractional coverage of ctem's 9 pfts by the end of the day, for use by land use subroutine
     real, dimension(ilg), intent(in) :: ch4conc             !< Atmospheric \f$CH_4\f$ concentration at the soil surface (ppmv)
@@ -1054,19 +1053,7 @@ contains
                      emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
                      fiengat, fabgat, & ! Out
 		     mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
-    
-    if(ctem_fire) then
-      do i = il1, il2  
-        embcgat(i) = emit_bc(i)
-        emocgat(i) = emit_oc(i)
-        emn2ogat(i)  = emit_n2o(i)
-        emnoxgat(i)  = emit_nox(i)	! could be used with gas_chem on
-        emnmhcgat(i) = emit_nmhc(i)	! could be used with gas_chem on
-        emch4gat(i)  = emit_ch4(i)	! could be used for interactive CH4 development
-        emcogat(i)   = emit_co(i)	! could be used with gas_chem on
-        emco2gat(i)  = emit_co2(i)	! could be used with free running CO2 mode
-      end do  
-    end if
+   
 
 
     !> Calculate NBP (net biome production) for each pft by taking into account
