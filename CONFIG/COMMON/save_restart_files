@@ -86,7 +86,16 @@ case $config in
 esac
 
 # disable the save_nemo_files if NEMO start from rest (no restart)
-[[ $save_nemo_files == 1 ]] && [[ $nemo_from_rest == 'on' ]] && save_nemo_files=0
+if [[ $save_nemo_files == 1 ]] && [[ $nemo_from_rest == 'on' ]]; then
+    echo "Ignoring nemo save as nemo_from_rest is on"
+    save_nemo_files=0
+fi
+
+# disable coupler save if initial conditions are to be used
+if [[ $save_coupler_files == 1 ]] && [[ $cancpl_cpl_use_initial_conditions == ".true." ]]; then
+    echo "Ignoring coupler save as cancpl_cpl_use_initial_conditions is .true."
+    save_coupler_files=0
+fi
 
 # derive start_year and start_month
 start_date=(${start_time//:/ })
