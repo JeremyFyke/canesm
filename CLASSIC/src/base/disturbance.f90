@@ -542,7 +542,7 @@ contains
     do i = il1,il2
       if(switch_lightning) then
          ! use CanAM's new lightning scheme as lightning instead of the climatological input    
-         c2glgtng(i)=elcgrow(i) * 3.154E17 ! factor to convert flashes/cm2/sec to flashes/km2/year
+         c2glgtng(i)=elcgrow(i) * 3.154E17 ! factor to convert flashes/cm2/sec to flashes/km2/year ! [CW] I think CLASSIC expects per day.
       else
          !use climatological lightning
          !> New approximation of Price and Rind equation. It was developed from a more complete dataset than Prentice and Mackerras.
