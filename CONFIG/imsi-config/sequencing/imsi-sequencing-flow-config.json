@@ -378,6 +378,27 @@
                         }
                     }
                 }
+            },
+            "canesm_two_job_flow-hall6" : {
+                "inherits_from" : "canesm_two_job_flow",
+                "jobs" : {
+                    "model_run" : {
+                        "resources" :{
+                            "machine" : "ppp6",
+                            "memory" : "120GB",
+                            "wallclock" : "180",
+                            "cpus" : "240"
+                        }
+                    },
+                    "joint_diagnostics" : {
+                        "resources" :{
+                            "machine" : "ppp6",
+                            "cpus" : "12",
+                            "memory" : "72GB",
+                            "wallclock" : "180"
+                        }
+                    }
+                }
             }
         }
     }
