@@ -116,6 +116,8 @@
                     "export PATH=${PATH}:${CCCMA_CONDA_PATH}" : ""
                 }
             },
+            "sequencers" : ["maestro", "iss"],
+            "default_sequencing_flow": "canesm_split_job_flow-hall6",
             "canam_rtd_staging_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam",
             "cannemo_rtd_staging_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/cannemo",
             "ncconv_env_setup_command" : "'source activate ${CCCMA_CONDA_ENV_PATH}/py2_cmor_v1'",
@@ -197,6 +199,8 @@
                     "ulimit" : "-all -s unlimited || :"
                 }
             },
+            "sequencers" : ["iss"],
+            "default_sequencing_flow": "canesm-flow-b-niagara",
             "input_file_database" : "/project/c/cp4c/cp4c/forcing_data/databases/datapath.db",
             "canam_rtd_staging_dir" : "/project/c/cp4c/cp4c/rtdfiles/canam",
             "cannemo_rtd_staging_dir" : "/project/c/cp4c/cp4c/rtdfiles/cannemo",

@@ -1,0 +1,13 @@
+{
+    "sequencing": {
+        "sequencers" : {
+            "iss" : {
+                "supported_machines": ["robert", "underhill", "ppp5", "ppp6", "hpcr-vis", "niagara"],
+                "sequencer_dir" : "{{work_dir}}/sequencer",
+                "baseflows" : {
+                    "canesm_two_job_flow" : ""
+                }
+            }
+        }
+    }
+}
