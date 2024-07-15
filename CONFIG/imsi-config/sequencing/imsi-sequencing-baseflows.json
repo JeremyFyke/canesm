@@ -133,28 +133,6 @@
                     }
                 }
             },
-            "canesm_split_job_flow-hall6" : {
-                "inherits_from" : "canesm_split_job_flow",
-                "jobs" : {
-                    "model_run" : {
-                        "resources" : {
-                            "machine" : "robert",
-                            "model_run_command" : "mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"
-                        }
-                    },
-                    "rebuild_agcm_tiles" : {
-                        "resources" :{
-                            "machine" : "ppp6"
-                        }
-                    },
-                    "rebuild_ocean_tiles" : {
-                        "resources" :{
-                            "machine" : "ppp6",
-                            "wallclock" : "240"
-                        }
-                    }
-                }
-            },
             "canam_split_job_flow" : {
                 "inherits_from" : "",
                 "base_flow" : "canam_split_job_flow",
@@ -375,27 +353,6 @@
                             "cpus" : "40",
                             "memory" : "72GB",
                             "wallclock" : "120"
-                        }
-                    }
-                }
-            },
-            "canesm_two_job_flow-hall6" : {
-                "inherits_from" : "canesm_two_job_flow",
-                "jobs" : {
-                    "model_run" : {
-                        "resources" :{
-                            "machine" : "ppp6",
-                            "memory" : "120GB",
-                            "wallclock" : "180",
-                            "cpus" : "240"
-                        }
-                    },
-                    "joint_diagnostics" : {
-                        "resources" :{
-                            "machine" : "ppp6",
-                            "cpus" : "12",
-                            "memory" : "72GB",
-                            "wallclock" : "180"
                         }
                     }
                 }
