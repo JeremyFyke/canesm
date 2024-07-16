@@ -79,7 +79,8 @@ contains
                    emit_co, emit_nmhc, smfunc_veg, & ! Out (Secondary)
                    emit_h2, emit_nox, emit_n2o, emit_nh3, emit_pm25, & ! Out (Secondary)
                    emit_tpm, emit_tc, emit_oc, emit_bc, & ! Out (Secondary)
-                   bterm_veg, lterm, mterm_veg, burnvegf, & ! Out (Secondary)
+                   fiengat, fabgat, & ! Out (Secondary)
+		   bterm_veg, lterm, mterm_veg, burnvegf, & ! Out (Secondary)
                    litrfallveg, humtrsvg, ltstatus, & ! Out (Secondary)
                    afrleaf, afrstem, afrroot, wtstatus, & ! Out (Secondary)
                    rmlveg, rmsveg, rmrveg, rgveg, & ! Out (Secondary)
@@ -111,8 +112,7 @@ contains
                    nhumtrsveg, nmineralveg_litr, & ! Out
                    nmineralveg_humus, netnmineralveg, nimmobilveg_nh4, & ! Out
                    nimmobilveg_no3, nvgbiomas_veg, & ! Out
-                   fNnetlandveg, redcoeff_vcmax, & ! Out
-		   fiengat, fabgat) ! Out
+                   fNnetlandveg, redcoeff_vcmax)  ! Out
 
 
     use classicParams,             only : kk, pi, zero, icp1, &

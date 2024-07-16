@@ -1794,7 +1794,7 @@ contains
                   emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                   emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
-		  fiengat, fabgat, elcgrow, & ! [CW] for fire plume height and lightning
+		  fiengat, fabgat, elcggat, & ! [CW] for fire plume height and lightning
                   btermgat, ltermgat, mtermgat, &
                   nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                   soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
