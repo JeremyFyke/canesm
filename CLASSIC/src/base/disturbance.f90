@@ -962,6 +962,11 @@ contains
         emit_tc(i,j)   = emif_tc(n) * tot_emit_dom * 1.1574e-8
         emit_oc(i,j)   = emif_oc(n) * tot_emit_dom * 1.1574e-8
         emit_bc(i,j)   = emif_bc(n) * tot_emit_dom * 1.1574e-8
+	
+	! [CW] Debugging:
+        if (emit_oc(i,j) < 0.) then
+	   write(*,*) 'emit_oc is negative in disturbance.f90 ',emit_oc(i,j)
+	end if  
 
 	if(cffeps_plume) then
            !> calculate the fire plume energy from tot_emit_dom and burnarea
