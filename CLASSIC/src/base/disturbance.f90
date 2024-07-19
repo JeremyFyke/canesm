@@ -966,6 +966,9 @@ contains
 	! [CW] Debugging:
         if (emit_oc(i,j) < 0.) then
 	   write(*,*) 'emit_oc is negative in disturbance.f90 ',emit_oc(i,j)
+	end if 
+        if (emit_bc(i,j) > 0.) then
+	   write(*,*) 'emit_bc in disturbance.f90 ',emit_bc(i,j)
 	end if  
 
 	if(cffeps_plume) then
