@@ -116,7 +116,7 @@ if [ "$with_netcdf_conv" -eq 1 ]; then
         cp ${ncconv_exptab_template} $ncconv_exptab
 
         # produce the entry for this run and inject it into the table
-        NEW_ENTRY=$(${ncconv_dir}/tools/create_experiment_entry runid=$runid run_start=$run_start_time run_stop=$run_stop_time\
+        NEW_ENTRY=$(${ncconv_dir}/tools/create_experiment_entry runid=$runid run_start=$run_start_year run_stop=$run_stop_year\
                                                     variant_label=$variant_label parent_runid=$parent_runid parent_branch_time=$parent_branch_time\
                                                     source_id=$source_id experiment_id=$experiment_id activity_id=$activity_id\
                                                     subexperiment_id=${subexperiment_id})
