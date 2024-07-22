@@ -1051,7 +1051,14 @@ contains
                      emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
                      fiengat, fabgat, & ! Out
 		     mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
-   
+ 
+      do j = 1,icc
+        do i = il1,il2
+          if (emit_bc(i,j) > 0.) then
+	     write(*,*) 'emit_bc in ctemDriver.f90 right after call to disturbance ',emit_bc(i,j)
+          end if 
+	end do
+      end do  
 
 
     !> Calculate NBP (net biome production) for each pft by taking into account

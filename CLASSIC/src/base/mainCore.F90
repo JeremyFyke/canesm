@@ -2264,6 +2264,17 @@ contains
                 nimmobilveg_no3gat, &
                 fNnetlandveggat, redcoeff_vcmaxgat)
     
+      ! [CW] Debugging:
+      do j = 1,icc
+        do i = 1,nlat
+	  do k = 1,nmos
+            if (emit_bcrow(i,k,j) > 0.) then
+	      write(*,*) 'emit_bcrow in mainCore.f90 after call to ctems2',emit_bcrow(i,k,j)
+	   end if
+	 end do
+      end do 
+    
+    
       end associate
     end if  ! if (ctem_on)
 
