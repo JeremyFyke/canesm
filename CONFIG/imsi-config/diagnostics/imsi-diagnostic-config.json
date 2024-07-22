@@ -97,32 +97,12 @@
             "canesm_dump_tser_short_term"   :  "on",
             
             "hpcarchive_checksum" :  "off",
-            "xc2ppp_delete_files" :  "off",
-            "xc2ppp_keep_file_list" :  "off",
-            "mdeleteHIST_bexfer" :  "off",
             "mdeleteHIST_leave_last_mon" :  "off",
-
-            "mdeleteBE_leave_last_mon" :  "on",
-            "mdeleteBE_bexfer" :  "on",
-            "mdeleteRS_bexfer" :  "off", 
             "mdeleteRS_leave_last_mon" :  "on", 
             "mdeleteDIAG_leave_last_mon" :"off", 
+            "mdeleteTILEDHIST_leave_last_mon" : "off", 
 
             "lists" :{
-                "xc2ppp_suffix_list" :  ["gcm+months_gs", "inv+months_gs", "3hr+months_gs", "rs_nmf+months_rs", "par+months_rs", "phys_parm+months_rs", 
-                                         "inline_diag_nl+months_rs", "ctm+months_gs", "ts_nmf+months_rs", "cplhist.nc+months_gs", "cplrs+months_rs", 
-                                         "1m_grid_t+months_gs", "1m_grid_u+months_gs", "1m_grid_v+months_gs", "1m_grid_w+months_gs", "1m_icemod+months_gs", 
-                                         "1m_ptrc_t+months_gs", "  1m_diad_t+months_gs", "  mesh_mask+months_gs", "  nemors+months_rs", "env+months_ab", 
-                                         "jobstring+months_ab", "exes+months_ab", "1m_grid_t_ar6+months_gs", "1m_grid_u_ar6+months_gs", 
-                                         "1m_grid_v_ar6+months_gs", "1m_grid_w_ar6+months_gs", "1m_scalar_ar6.nc+months_gs", "1d_grid_t_ar6+months_gs", 
-                                         "1d_grid_u_ar6+months_gs", "1d_grid_v_ar6+months_gs", "1d_icemod+months_gs", "1d_diaptr+months_gs", 
-                                         "1y_grid_t_ar6+months_gs", "  3h_grid_t_ar6+months_gs"
-                                        ],
-
-                "xc2ppp0_suffix_list" : ["rs_nmf+months_rs", "par+months_rs", "phys_parm+months_rs", "inline_diag_nl+months_rs", "ts_nmf+months_rs",
-                                          "cplrs+months_rs", "nemors+months_rs", "env+months_ab", "jobstring+months_ab", "exes+months_ab"
-                                        ],
-
                 "canesm_dump_histRS_prefix" :  ["rs"],
 
                 "canesm_dump_histRS_suffix_list" :  ["rs_nmf+months_rs", "par+months_rs", "phys_parm+months_rs", "inline_diag_nl+months_rs", 
@@ -147,19 +127,18 @@
                 "canesm_dump_diag_suffix_list" :  ["gp", "xp", "zp", "tp", "dd", "dp", "6h", "1h", "dx"],
 
                 "canesm_load_histRS_prefix" :  ["$canesm_dump_histRS_prefix"],
+
                 "canesm_load_histRS_suffix_list" :  ["$canesm_dump_histRS_suffix_list"],
 
                 "canesm_load_histRS0_prefix" :  ["$canesm_dump_histRS0_prefix" ],
+
                 "canesm_load_histRS0_suffix_list" :  ["$canesm_dump_histRS0_suffix_list"],
-                "canesm_load_hist_prefix" :  ["$canesm_dump_hist_prefix"],          
+
+                "canesm_load_hist_prefix" :  ["$canesm_dump_hist_prefix"],        
+
                 "canesm_load_hist_suffix_list" : ["$canesm_dump_hist_suffix_list"],
 
-                "mdeleteBE_suffix_list" :  ["gcm", "inv", "3hr", "rs", "rs_nmf", "par", "phys_parm", "inline_diag_nl", "ctm", "ts", "ts_nmf", 
-                                            "cplhist.nc", "cplrs", "cplrs.tar", "1m_grid_t", "1m_grid_u", "1m_grid_v", "1m_grid_w", "1m_icemod", "1m_ptrc_t", 
-                                            "1m_diad_t", "mesh_mask", "nemors", "nemors.tar", "env", "jobstring", "exes", "1m_grid_t_ar6", "1m_grid_u_ar6", 
-                                            "1m_grid_v_ar6", "1m_grid_w_ar6", "1m_scalar_ar6.nc", "1d_grid_t_ar6", "1d_grid_u_ar6", "1d_grid_v_ar6", "1d_icemod", 
-                                            "1d_diaptr", "1y_grid_t_ar6", "3h_grid_t_ar6"
-                                        ],
+                "mdeleteTILEDHIST_suffix_list" : ["gcm", "inv", "3hr", "ctm", "tnd", "sit", "$nemo_rbld_hist_file_suffix_list", "mesh_mask"],
 
                 "mdeleteHIST_suffix_list" : [ "gs", "ss", "3h", "tm", "cplhist.nc", "1m_grid_t.nc", "1m_grid_u.nc", "1m_grid_v.nc", "1m_grid_w.nc", "1m_icemod.nc", 
                                               "1m_ptrc_t.nc", "1m_diad_t.nc", "mesh_mask.nc", "1m_grid_t_ar6.nc", "1m_grid_u_ar6.nc", "1m_grid_v_ar6.nc", 
@@ -174,14 +153,18 @@
                 "mdeleteDIAG_suffix_list" :  ["gp", "zp", "tp", "dd", "dp", "6h", "1h", "dx", "xp"],
 
                 "mdeleteDIAG_prefix_list" :  ["dc"],          
-                
-                "nemo_rbld_hist_file_suffix_list" : ["grid_T", "grid_U", "grid_V", "grid_W", "icemod", "ptrc_T", "diad_T", "grid_T_ar6", "grid_U_ar6", "grid_V_ar6", 
-                                                     "grid_W_ar6", "grid_T_ar6", "grid_U_ar6", "grid_V_ar6", "icemod", "diaptr", "grid_T_ar6", "grid_T_ar6"
+
+                "nemo_rbld_hist_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
+                                                        "1m_diad_T", "1m_grid_T_ar6", "1m_grid_U_ar6", "1m_grid_V_ar6", "1m_grid_W_ar6", 
+                                                        "1d_grid_T_ar6", "1d_grid_U_ar6", "1d_grid_V_ar6", "1d_icemod", "1d_diaptr", 
+                                                        "1y_grid_T_ar6", "3h_grid_T_ar6"
                                                     ],
-                "nemo_rbld_hist_file_freq_list" : ["1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1m", "1d", "1d", "1d", "1d", "1d", "1y", "3h"],
-                "nemo_diag_file_suffix_list" : ["1m_grid_t", "1m_grid_u", "1m_grid_v", "1m_grid_w",
-                                                "1m_icemod", "1m_ptrc_t", "1m_diad_t"],
-                "nemo_diag_file_1y_suffix_list": []
+                "nemo_diag_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
+                                                "1m_diad_T", "1m_grid_T_ar6", "1m_grid_U_ar6", "1m_grid_V_ar6", "1m_grid_W_ar6", 
+                                                "1d_grid_T_ar6", "1d_grid_U_ar6", "1d_grid_V_ar6", "1d_icemod", "1d_diaptr", 
+                                                "3h_grid_T_ar6"
+                                            ],
+                "nemo_diag_file_1y_suffix_list": ["1y_grid_t_ar6"]
             }
 
         }
