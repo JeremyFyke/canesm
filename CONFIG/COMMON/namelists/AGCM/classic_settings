@@ -37,7 +37,7 @@
                         ! Balcar checks for conservation of carbon.
     
     ! Model tracer 
-        useTracer = 0 ,     ! **NOT OPERATIONAL -> keep useTracer = 0.
+        useTracer = 0 ,     ! **NOT OPERATIONAL -> keep useTracer -> 0.
                             ! useTracer -> 0, the tracer code is not used. 
                             ! useTracer -> 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the 
                             !               tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.                         
@@ -52,7 +52,7 @@
         dofire = .true. ,               ! If true the fire disturbance parameterization is turned on.
 
             transientPOPD = .true. ,   ! Read in time varying population density or if set to false then use only the year of fixedYearPOPD.
-            fixedYearPOPD = 1850 ,      ! If transientPOPD = .true., this is ignored.
+            fixedYearPOPD = 1850 ,      ! If transientPOPD -> .true., this is ignored.
 
     ! Competition switches:
         PFTCompetition = .false. ,      ! If true, competition between PFTs for space on a grid cell is implimented
