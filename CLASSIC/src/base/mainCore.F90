@@ -1933,25 +1933,12 @@ contains
 
         ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
         ! and uses daily accumulated values of variables simulated by CLASS.
-        
-      ! [CW] Debugging:
-      do j = 1,icc
-        do i = 1,ilg
-           if (emit_ocgat(i,j) < 0.) then
-	      write(*,*) 'emit_ocgat is negative in mainCore.f90 right before call to ctem',emit_ocgat(i,j)
-	   end if 
-           if (emit_bcgat(i,j) > 0.) then
-	      write(*,*) 'emit_bcgat in mainCore.f90 right before call to ctem',emit_bcgat(i,j)
-	   end if
-	 end do
-      end do  	
-
-	call ctem(fsnowacc_t, sandgat, ILMOS, & ! In
+        call ctem(fsnowacc_t, sandgat, ILMOS, & ! In
                   ilg, 1, nml, iday, radjgat, &! In
                   taaccgat_t, ancgvgac_t, rmlcgvga_t, & ! In
                   zbtwgat, doMethane, & ! In
                   uvaccgat_t, vvaccgat_t, lightng, & ! In
-		  elcggat, switch_lightning, switch_cffeps_plume, & ! In ! 19
+		  elcggat, switch_lightning, switch_cffeps_plume, & ! In 
 		  tbaraccgat_t, &! In
                   spinfast, todfrac, & ! In
                   netrad_gat, preacc_gat, PSISGAT, &! In
@@ -1965,20 +1952,20 @@ contains
                   leapnow, useTracer, tracerCO2gat, useStaticPeatDep, &! In
                   pfcancmxgat, nfcancmxgat, & ! In
                   Ncycle_on, CFLUX_GAacc_t, soilpHgat, & ! In
-                  USTARBS_GAacc_t, nfertilgat, ndepositgat, & ! In  ! 60
+                  USTARBS_GAacc_t, nfertilgat, ndepositgat, & ! In
                   ROFBacc_t, QFCacc_t, co2concgat, daylgat, dayl_maxgat, ZBOT, & ! In
                   dlzwgat, sdepgat, pddgat, & ! In/Out
                   stemmassgat, stemmassgat_ns, stemmassgat_s, & ! In/Out
                   rootmassgat, rootmassgat_ns, rootmassgat_s, litrmassgat, & ! In/Out
-                  gleafmasgat, gleafmasgat_ns, gleafmasgat_s, & ! In/Out  ! 79
-                  bleafmasgat, soilcmasgat, ailcggat, ailcgat, & ! In/Out ! 83
+                  gleafmasgat, gleafmasgat_ns, gleafmasgat_s, & ! In/Out
+                  bleafmasgat, soilcmasgat, ailcggat, ailcgat, & ! In/Out
                   zolncgat, rmatctemgat, rmatcgat, ailcbgat, & ! In/Out
                   flhrlossgat, flhrloss_nsgat, flhrloss_sgat, pandaysgat, lfstatusgat, grwtheffgat, & ! In/Out
                   lystmmasgat, lyrotmasgat, lmaxtgat, smaxtgat, rmaxtgat, & ! In/Out
                   lygleafmasmaxgat, lystemmassmaxgat, lyrootmassmaxgat, & ! In/Out
                   tymaxlaigat, vgbiomasgat, & ! In/Out
                   gavgltmsgat, gavgscmsgat, stmhrlosgat, slaigat, & ! In/Out
-                  bmasveggat, cmasvegcgat, colddays_leaffallgat, colddays_harvestgat, rothrlosgat, & ! In/Out   !112
+                  bmasveggat, cmasvegcgat, colddays_leaffallgat, colddays_harvestgat, rothrlosgat, & ! In/Out
                   fcangat, alvsctmgat, alirctmgat, gavglaigat, &! In/Out
                   Cmossmasgat, litrmsmossgat, peatdepgat, peatSoilCgat, fcancmxgat, &! In/Out
                   geremortgat, intrmortgat, pstemmassgat, pgleafmassgat, &! In/Out
@@ -1986,7 +1973,7 @@ contains
                   tmonth, anpcpcur, anpecur, gdd5cur, &! In/Out
                   surmncur, defmncur, srplscur, defctcur, &! In/Out
                   ariditygat, srplsmongat, defctmongat, anndefctgat, &! In/Out
-                  annsrplsgat, annpcpgat, dry_season_lengthgat, &! In/Out  !143
+                  annsrplsgat, annpcpgat, dry_season_lengthgat, &! In/Out
                   pftexistgat, twarmmgat, tcoldmgat, gdd5gat, nppveggat, &! In/Out
                   tracerStemMassgat, tracerRootMassgat, tracerGLeafMassgat, tracerBLeafMassgat, & ! In/Out
                   tracerSoilCMassgat, tracerLitrMassgat, tracerMossCMassgat, tracerMossLitrMassgat, & ! In/Out
@@ -1996,19 +1983,19 @@ contains
                   nppgat, nepgat, hetroresgat, autoresgat, &! Out (Primary)
                   soilcrespgat, rmgat, rggat, nbpgat, &! Out (Primary)
                   litresgat, socresgat, gppgat, dstcemlsgat, &! Out (Primary)
-                  litrfallgat, humiftrsgat, veghghtgat, rootdpthgat, &! Out (Primary)  !181
+                  litrfallgat, humiftrsgat, veghghtgat, rootdpthgat, &! Out (Primary)
                   rmlgat, rmsgat, rmrgat, tltrleafgat, &! Out (Primary)
                   tltrstemgat, tltrrootgat, leaflitrgat, roottempgat, &! Out (Primary)
                   burnfracgat, lucemcomgat, lucltringat, &! Out (Primary)
                   lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, &! Out (Primary)
-                  ch4WetSpecgat, ch4WetDyngat, wetfdyngat, ch4soillsgat, &! Out (Primary)  !201
+                  ch4WetSpecgat, ch4WetDyngat, wetfdyngat, ch4soillsgat, &! Out (Primary)
                   paicgat, slaicgat, &! Out (Primary)
                   emit_co2gat, emit_ch4gat, reprocost, blfltrdt, glfltrdt, &! Out (Primary)
                   glcaemls, blcaemls, rtcaemls, stcaemls, ltrcemls, &  ! Out (Primary)
                   ntchlveg, ntchsveg, ntchrveg, &  ! Out (Primary)
                   emit_cogat, emit_nmhcgat, smfuncveggat, &! Out (Secondary)
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &! Out (Secondary)
-                  emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &! Out (Secondary)  !228
+                  emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &! Out (Secondary)
 		  fiengat, fabgat,  &! Out (Secondary)
                   btermgat, ltermgat, mtermgat, burnvegfgat, &! Out (Secondary)
                   litrfallveggat, humiftrsveggat, ltstatusgat,  &! Out (Secondary)
@@ -2069,7 +2056,8 @@ contains
 	   end if
 	 end do
       end do  
-      
+
+
         ! Once a year,calculate the 14C lost to decay if using the 14C tracer.
         if (useTracer == 2 .and. &
             iday == lastdoy .and. ncount == nday) call decay14C(1, nml, tracer)

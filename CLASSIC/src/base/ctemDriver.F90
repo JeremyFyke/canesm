@@ -35,20 +35,20 @@ contains
                    leapnow, useTracer, tracerCO2, useStaticPeatDep, & ! In
                    pfcancmx, nfcancmx, & ! In/Out
                    Ncycle_on, CFLUX_GA, soilpH, & ! In
-                   USTARBS_GA, nfertil, ndeposit, & !In  !60
+                   USTARBS_GA, nfertil, ndeposit, & !In
                    ROFB, QFC, co2conc, dayl, dayl_max, zbot, & ! In
                    delzw, soildpth, pdd, & ! In/ Out
                    stemmass, stemmass_ns, stemmass_s, & ! In/ Out
                    rootmass, rootmass_ns, rootmass_s, litrmass, & ! In/ Out
                    gleafmas, gleafmas_ns, gleafmas_s, & ! In/ Out
-                   bleafmas, soilcmas, ailcg, ailc, & ! In/ Out ! 83
+                   bleafmas, soilcmas, ailcg, ailc, & ! In/ Out
                    zolnc, rmatctem, rmatc, ailcb, & ! In/ Out
                    flhrloss, flhrloss_ns, flhrloss_s, pandays, lfstatus, grwtheff, & ! In/ Out
                    lystmmas, lyrotmas, lmaxt, smaxt, rmaxt, & ! In/ Out
                    lygleafmasmax, lystemmassmax, lyrootmassmax, & ! In/ Out
                    tymaxlai, vgbiomas, & ! In/ Out
                    gavgltms, gavgscms, stmhrlos, slai, & ! In/ Out
-                   bmasveg, cmasvegc, colddays_leaffall, colddays_harvest, rothrlos, & ! In/ Out  !112
+                   bmasveg, cmasvegc, colddays_leaffall, colddays_harvest, rothrlos, & ! In/ Out
                    fcanmx, alvisc, alnirc, gavglai, & ! In/ Out
                    Cmossmas, litrmsmoss, peatdep, peatSoilC, fcancmx, &! In/ Out
                    geremort, intrmort, pstemmass, pgleafmass, &! In/ Out
@@ -56,7 +56,7 @@ contains
                    tmonth, anpcpcur, anpecur, gdd5cur, &! In/ Out
                    surmncur, defmncur, srplscur, defctcur, &! In/ Out
                    aridity, srplsmon, defctmon, anndefct, &! In/ Out
-                   annsrpls, annpcp, dry_season_length, &! In/ Out  !143
+                   annsrpls, annpcp, dry_season_length, &! In/ Out
                    pftexist, twarmm, tcoldm, gdd5, nppveg, &! In/ Out
                    tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, & ! In/Out
                    tracerSoilCMass, tracerLitrMass, tracerMossCMass, tracerMossLitrMass, & ! In/Out
@@ -64,21 +64,21 @@ contains
                    re_alloc_s2l, re_alloc_r2l, re_alloc_sr2l, &! In/Out
                    bnf_nat, bnf_ant, nstress, & ! In/Out
                    npp, nep, hetrores, autores, & ! Out (Primary)
-                   soilresp, rm, rg, nbp, & ! Out (Primary)  ! 173
+                   soilresp, rm, rg, nbp, & ! Out (Primary)
                    litres, socres, gpp, dstcemls1, & ! Out (Primary)
                    litrfall, humiftrs, veghght, rootdpth, & ! Out (Primary)
                    rml, rms, rmr, tltrleaf, & ! Out (Primary)
                    tltrstem, tltrroot, leaflitr, roottemp, & ! Out (Primary)
                    burnfrac, lucemcom, lucltrin, & ! Out (Primary)
                    lucsocin, lucemcomn, lucltrinn, lucsocinn, dstcemls3, & ! Out (Primary)
-                   ch4WetSpec, ch4WetDyn, wetfdyn, ch4soills, & ! Out (Primary)  !201
+                   ch4WetSpec, ch4WetDyn, wetfdyn, ch4soills, & ! Out (Primary)
                    paicgat, slaicgat, & ! Out (Primary)
                    emit_co2, emit_ch4, reprocost, blfltrdt, glfltrdt, &  ! Out (Primary)
                    glcaemls, blcaemls, rtcaemls, stcaemls, ltrcemls, &  ! Out (Primary)
                    ntchlveg, ntchsveg, ntchrveg, &  ! Out (Primary)
                    emit_co, emit_nmhc, smfunc_veg, & ! Out (Secondary)
                    emit_h2, emit_nox, emit_n2o, emit_nh3, emit_pm25, & ! Out (Secondary)
-                   emit_tpm, emit_tc, emit_oc, emit_bc, & ! Out (Secondary)  ! 228
+                   emit_tpm, emit_tc, emit_oc, emit_bc, & ! Out (Secondary)
                    fiengat, fabgat, & ! Out (Secondary)
 		   bterm_veg, lterm, mterm_veg, burnvegf, & ! Out (Secondary)
                    litrfallveg, humtrsvg, ltstatus, & ! Out (Secondary)
@@ -369,19 +369,19 @@ contains
     real, dimension(ilg,icc), intent(out) :: autoresveg     !< PFT level autotrophic respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, dimension(ilg,icc), intent(out) :: litrfallveg    !<
     real, dimension(ilg,icc), intent(out) :: roottemp       !< root temperature, k
-    real, dimension(ilg,icc), intent(inout) :: emit_co2       !< carbon dioxide emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_co        !< carbon monoxide emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_ch4       !< methane emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_nmhc      !< non-methane hydrocarbons emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_nh3       !< ammonia emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_co2       !< carbon dioxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_co        !< carbon monoxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_ch4       !< methane emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_nmhc      !< non-methane hydrocarbons emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_nh3       !< ammonia emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in kg/m2/sec of compound
+    real, dimension(ilg,icc), intent(out) :: emit_bc        !< black carbon emitted from biomass burning in kg/m2/sec of compound
     real, dimension(ilg,icc), intent(out) :: bterm_veg      !< biomass term for fire probabilty calc
     real, dimension(ilg), intent(out) :: lterm              !< lightning term for fire probabilty calc
     real, dimension(ilg,icc), intent(out) :: mterm_veg      !< moisture term for fire probabilty calc
@@ -1052,17 +1052,7 @@ contains
                      fiengat, fabgat, & ! Out
 		     mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
    
-      ! [CW] Debugging:
-      do j = 1,icc
-        do i = il1,il2
-           if (emit_oc(i,j) < 0.) then
-	      write(*,*) 'emit_oc is negative in ctemDriver.f90 ',emit_oc(i,j)
-	   end if 
-           if (emit_bc(i,j) > 0.) then
-	      write(*,*) 'emit_bc in ctemDriver.f90 ',emit_bc(i,j)
-	   end if
-	 end do
-      end do  
+
 
     !> Calculate NBP (net biome production) for each pft by taking into account
     !! C emission losses. The disturbance routine produces emissions due to fire
