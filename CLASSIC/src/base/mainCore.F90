@@ -2048,9 +2048,6 @@ contains
       ! [CW] Debugging:
       do j = 1,icc
         do i = 1,nml
-           if (emit_ocgat(i,j) < 0.) then
-	      write(*,*) 'emit_ocgat is negative in mainCore.f90 after call to ctem',emit_ocgat(i,j)
-	   end if 
            if (emit_bcgat(i,j) > 0.) then
 	      write(*,*) 'emit_bcgat in mainCore.f90 after call to ctem',emit_bcgat(i,j)
 	   end if
@@ -2263,19 +2260,20 @@ contains
                 nimmobilveg_nh4gat, &
                 nimmobilveg_no3gat, &
                 fNnetlandveggat, redcoeff_vcmaxgat)
-    
+   
       ! [CW] Debugging:
-      do j = 1,icc
-        do i = 1,nlat
-	  do k = 1,nmos
-            if (emit_bcrow(i,k,j) > 0.) then
-	      write(*,*) 'emit_bcrow in mainCore.f90 after call to ctems2',emit_bcrow(i,k,j)
-	   end if
-	 end do
-      end do 
-    
-    
+     ! do j = 1,icc
+     !   do i = 1,nlat
+!	  do k = 1,nmos
+!            if (emit_bcrow(i,k,j) > 0.) then
+!	      write(*,*) 'emit_bcrow in mainCore.f90 after call to ctems2',emit_bcrow(i,k,j)
+!	     end if
+!	   end do
+!        end do 
+!      end do
+
       end associate
+    
     end if  ! if (ctem_on)
 
     if (isnoalb == 1) then
