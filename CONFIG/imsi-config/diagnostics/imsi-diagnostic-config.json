@@ -75,6 +75,7 @@
 
         "file_handling" : {
             "with_delhist"    : 1,
+            "with_del_tiled_hist": 1,
             "with_dump_hist"    : 0,
             "with_dump_rs"      : 0,
             "with_load_hist"    : 0,
