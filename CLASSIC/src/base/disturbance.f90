@@ -963,10 +963,7 @@ contains
         emit_oc(i,j)   = emif_oc(n) * tot_emit_dom * 1.1574e-8
         emit_bc(i,j)   = emif_bc(n) * tot_emit_dom * 1.1574e-8
 	
-	! [CW] Debugging:
-        if (emit_oc(i,j) < 0.) then
-	   write(*,*) 'emit_oc is negative in disturbance.f90 ',emit_oc(i,j)
-	end if  
+	! [CW] Debugging: 
         if (emit_bc(i,j) > 0.) then
 	   write(*,*) 'emit_bc in disturbance.f90 ',emit_bc(i,j)
 	end if 

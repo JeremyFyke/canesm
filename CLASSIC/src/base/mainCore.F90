@@ -1996,7 +1996,7 @@ contains
                   emit_cogat, emit_nmhcgat, smfuncveggat, &! Out (Secondary)
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &! Out (Secondary)
                   emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &! Out (Secondary)
-		  fiengat, fabgat,  &! Out (Secondary)
+		  fiengat, fabgat,  & ! Out (Secondary)
                   btermgat, ltermgat, mtermgat, burnvegfgat, &! Out (Secondary)
                   litrfallveggat, humiftrsveggat, ltstatusgat,  &! Out (Secondary)
                   afrleafgat, afrstemgat, afrrootgat, wtstatusgat, &! Out (Secondary)
