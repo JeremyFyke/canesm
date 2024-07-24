@@ -21,7 +21,7 @@ contains
                    ta, ancgveg, rmlcgveg, & ! In
                    zbotw, doMethane, & ! In
                    uwind, vwind, lightng, & ! In 
-		   elcgrow, switch_lightning, cffeps_plume, & ! In 
+		   elcggat, switch_lightning, cffeps_plume, & ! In 
 		   tbar, & ! In
                    spinfast, todfrac, & ! In
                    netrad, precip, psisat, & ! In
@@ -183,7 +183,7 @@ contains
     real, dimension(ilg), intent(in) ::  precip             !< daily precipitation (mm/day)
     real, dimension(ilg), intent(in) ::  netrad             !< daily net radiation (w/m2)
     real, dimension(ilg), intent(in) :: lightng             !< total lightning frequency, flashes/km2.year
-    real, dimension(ilg), intent(in) :: elcgrow(ilg)        !< cloud-to-ground lightning \f$[flashes/cm2/sec]\f$
+    real, dimension(ilg), intent(in) :: elcggat             !< cloud-to-ground lightning \f$[flashes/cm2/sec]\f$
     logical, intent(in)   :: switch_lightning  !< switch to use the online lightning scheme\f$[unitless]\f$ 
     logical, intent(in)   :: cffeps_plume      !< switch to use the CFFEPS fire plume height scheme\f$[unitless]\f$
 
@@ -1026,7 +1026,7 @@ contains
     !! spatial scale is 1 hectare = 10, 000 m2. the disturbance subroutine may be stopped from simulating
     !! any fire by specifying fire extingushing probability equal to 1.
     call disturbance(thliq, THLW, THFC, uwind, useTracer, & ! In
-                     vwind, lightng, elcgrow, switch_lightning, cffeps_plume, & ! In
+                     vwind, lightng, elcggat, switch_lightning, cffeps_plume, & ! In
 		     fcancmx, isand, & ! In
                      rmatctem, ilg, il1, il2, sort, & ! In
                      grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
