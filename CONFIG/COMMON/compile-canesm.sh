@@ -7,17 +7,19 @@ compile_agcm=0
 compile_nemo=0
 compile_coupler=0
 compile_candiag=0
+clean_compile=0
 
 #~~~~~~~~~~~
 # Functions
 #~~~~~~~~~~~
 function usage(){
-    echo "$(basename $0) [-a] [-c] [-n] [-d] [-h]"
+    echo "$(basename $0) [-a] [-c] [-n] [-d] [-f] [-h]"
     echo "  Flags:"
     echo "      -a compile CanAM"
     echo "      -d compile CanDIAG"
     echo "      -c compile CanCPL"
     echo "      -n compile CanNEMO"
+    echo "      -f force a clean compilation"
     echo "      -h display this usage message"
     return 0
 }
@@ -27,12 +29,13 @@ function parse_args(){
 
     # Flags
     user_defined_comp=0
-    while getopts acnhd opt; do
+    while getopts acnhdf opt; do
         case $opt in
             a) user_defined_comp=1; compile_agcm=1;;
             c) user_defined_comp=1; compile_coupler=1;;
             n) user_defined_comp=1; compile_nemo=1;;
             d) user_defined_comp=1; compile_candiag=1;;
+            f) clean_compile=1      ;;
             h) usage; exit 0;;
             ?) echo "Invalid flag! --> $opt <--"; usage; exit 1;;
         esac
@@ -129,7 +132,7 @@ function compile_CanDIAG(){
     # if there are diffs, recompile, or use precompiled library
     candiag_build_dir=${CANESM_SRC_ROOT}/CanDIAG/build
     cd $candiag_build_dir
-    if (( candiag_updates == 1 || candiag_ref_exist == 0 )); then
+    if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exist == 0 )); then
         echo "Compiling CanDIAG.."
         source ${WRK_DIR}/config/compilation_environment
 
@@ -186,7 +189,10 @@ function compile_CanAM(){
     # check for existing build directories
     build_dir=$(ls -d build-* 2> /dev/null || :)
     work_dir=$(ls -d work-* 2> /dev/null || :)
-    if [[ -z $build_dir ]] || [[ -z $work_dir ]]; then
+    if (( clean_compile == 1 )); then
+       make distclean
+    fi
+    if [[ ! -d $build_dir ]] || [[ ! -d $work_dir ]]; then
         # need to initiate the build directories
         source .initial_setup
     fi
