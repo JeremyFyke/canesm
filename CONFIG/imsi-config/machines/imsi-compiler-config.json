@@ -71,7 +71,7 @@
                     "inherits_from":"banting"
                 },
                 "hpcr-vis":{
-                    "inherits_from":"banting"
+                    "inherits_from":"robert"
                 },
                 "robert":{
                     "inherits_from":"",
