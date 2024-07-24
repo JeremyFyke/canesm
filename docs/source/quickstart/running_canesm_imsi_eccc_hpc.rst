@@ -14,7 +14,7 @@ To get a pre-installed, stable version of imsi, and some required modules:
 
 .. code-block:: bash
 
-    source /home/scrd102/cccma_libs/imsi/imsi_cccma_v0.2.0/bin/activate
+    source /home/scrd102/cccma_libs/imsi/imsi_cccma_v0.3.0/bin/activate
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
