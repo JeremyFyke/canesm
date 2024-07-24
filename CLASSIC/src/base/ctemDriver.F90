@@ -21,7 +21,7 @@ contains
                    ta, ancgveg, rmlcgveg, & ! In
                    zbotw, doMethane, & ! In
                    uwind, vwind, lightng, & ! In 
-		   elcggat, switch_lightning, cffeps_plume, & ! In 
+		   elcgrow, switch_lightning, cffeps_plume, & ! In 
 		   tbar, & ! In
                    spinfast, todfrac, & ! In
                    netrad, precip, psisat, & ! In
@@ -183,7 +183,7 @@ contains
     real, dimension(ilg), intent(in) ::  precip             !< daily precipitation (mm/day)
     real, dimension(ilg), intent(in) ::  netrad             !< daily net radiation (w/m2)
     real, dimension(ilg), intent(in) :: lightng             !< total lightning frequency, flashes/km2.year
-    real, dimension(ilg), intent(in) :: elcggat             !< cloud-to-ground lightning \f$[flashes/cm2/sec]\f$
+    real, dimension(ilg), intent(in) :: elcgrow(ilg)        !< cloud-to-ground lightning \f$[flashes/cm2/sec]\f$
     logical, intent(in)   :: switch_lightning  !< switch to use the online lightning scheme\f$[unitless]\f$ 
     logical, intent(in)   :: cffeps_plume      !< switch to use the CFFEPS fire plume height scheme\f$[unitless]\f$
 
@@ -380,8 +380,8 @@ contains
     real, dimension(ilg,icc), intent(out) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in kg/m2/sec of compound
-    real, dimension(ilg,icc), intent(out) :: emit_bc        !< black carbon emitted from biomass burning in kg/m2/sec of compound
+    real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: bterm_veg      !< biomass term for fire probabilty calc
     real, dimension(ilg), intent(out) :: lterm              !< lightning term for fire probabilty calc
     real, dimension(ilg,icc), intent(out) :: mterm_veg      !< moisture term for fire probabilty calc
@@ -1026,7 +1026,7 @@ contains
     !! spatial scale is 1 hectare = 10, 000 m2. the disturbance subroutine may be stopped from simulating
     !! any fire by specifying fire extingushing probability equal to 1.
     call disturbance(thliq, THLW, THFC, uwind, useTracer, & ! In
-                     vwind, lightng, elcggat, switch_lightning, cffeps_plume, & ! In
+                     vwind, lightng, elcgrow, switch_lightning, cffeps_plume, & ! In
 		     fcancmx, isand, & ! In
                      rmatctem, ilg, il1, il2, sort, & ! In
                      grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
@@ -1051,14 +1051,7 @@ contains
                      emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
                      fiengat, fabgat, & ! Out
 		     mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
- 
-      do j = 1,icc
-        do i = il1,il2
-          if (emit_bc(i,j) > 0.) then
-	     write(*,*) 'emit_bc in ctemDriver.f90 right after call to disturbance ',emit_bc(i,j)
-          end if 
-	end do
-      end do  
+   
 
 
     !> Calculate NBP (net biome production) for each pft by taking into account

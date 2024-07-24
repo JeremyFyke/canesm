@@ -1005,12 +1005,7 @@ contains
         emit_tpmrow(ilmos(k),jlmos(k),l)    = emit_tpmgat(k,l)
         emit_tcrow(ilmos(k),jlmos(k),l)     = emit_tcgat(k,l)
         emit_ocrow(ilmos(k),jlmos(k),l)     = emit_ocgat(k,l)
-	emit_bcrow(ilmos(k),jlmos(k),l)     = emit_bcgat(k,l)
-       ! ! [CW] debugging
-       ! if (emit_bcgat(k,l) > 0.) then
-       !   write(*,*) 'emit_bcgat in ctems2 is', emit_bcgat(k,l)
-       !   write(*,*) 'emit_bcrow in ctems2 is', emit_bcrow(ilmos(k),jlmos(k),l)
-      ! end if
+        emit_bcrow(ilmos(k),jlmos(k),l)     = emit_bcgat(k,l)
 	fienrow(ilmos(k))                   = fiengat(k)
 	fabrow(ilmos(k))                    = fabgat(k)
         elcgrow(ilmos(k))                   = elcggat(k)

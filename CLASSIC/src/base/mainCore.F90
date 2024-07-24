@@ -1996,7 +1996,7 @@ contains
                   emit_cogat, emit_nmhcgat, smfuncveggat, &! Out (Secondary)
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &! Out (Secondary)
                   emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &! Out (Secondary)
-		  fiengat, fabgat,  & ! Out (Secondary)
+		  fiengat, fabgat,  &! Out (Secondary)
                   btermgat, ltermgat, mtermgat, burnvegfgat, &! Out (Secondary)
                   litrfallveggat, humiftrsveggat, ltstatusgat,  &! Out (Secondary)
                   afrleafgat, afrstemgat, afrrootgat, wtstatusgat, &! Out (Secondary)
@@ -2044,16 +2044,6 @@ contains
                   nimmobilveg_no3gat, &! Out
                   nvgbiomas_veggat, &! InOut
                   fNnetlandveggat, redcoeff_vcmaxgat) ! Out
-
-      ! [CW] Debugging:
-      do j = 1,icc
-        do i = 1,nml
-           if (emit_bcgat(i,j) > 0.) then
-	      write(*,*) 'emit_bcgat in mainCore.f90 after call to ctem',emit_bcgat(i,j)
-	   end if
-	 end do
-      end do  
-
 
         ! Once a year,calculate the 14C lost to decay if using the 14C tracer.
         if (useTracer == 2 .and. &
@@ -2260,20 +2250,8 @@ contains
                 nimmobilveg_nh4gat, &
                 nimmobilveg_no3gat, &
                 fNnetlandveggat, redcoeff_vcmaxgat)
-   
-      ! [CW] Debugging:
-     ! do j = 1,icc
-     !   do i = 1,nlat
-!	  do k = 1,nmos
-!            if (emit_bcrow(i,k,j) > 0.) then
-!	      write(*,*) 'emit_bcrow in mainCore.f90 after call to ctems2',emit_bcrow(i,k,j)
-!	     end if
-!	   end do
-!        end do 
-!      end do
-
-      end associate
     
+      end associate
     end if  ! if (ctem_on)
 
     if (isnoalb == 1) then

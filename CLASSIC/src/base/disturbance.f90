@@ -17,7 +17,7 @@ contains
   !> @author V. Arora, J. Melton, A. Asaadi
 
   subroutine disturbance (thliq, THLW, THFC, uwind, useTracer, & ! In
-                      vwind, lightng, elcggat, switch_lightning, cffeps_plume, & ! In
+                      vwind, lightng, elcgrow, switch_lightning, cffeps_plume, & ! In
 		      fcancmx, isand, & ! In
                       rmatctem, ilg, il1, il2, sort, & ! In
                       grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
@@ -116,7 +116,7 @@ contains
     real, intent(in) :: fcancmx(ilg,icc)   !< fractional coverages of ctem's 9 pfts
     real, intent(in) :: lightng(ilg)       !< total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
     !< to ground lightning is some fixed fraction of total lightning.
-    real, intent(in)  :: elcggat(ilg)      !< cloud-to-ground lightning from CanAM \f$[flashes/(cm^2.sec)]\f$
+    real, intent(in)  :: elcgrow(ilg)      !< cloud-to-ground lightning from CanAM \f$[flashes/(cm^2.sec)]\f$
     logical, intent(in) :: switch_lightning  !< switch to use online lightning scheme instead of climatological lightning file
     logical, intent(in) :: cffeps_plume   !< switch to turn on the CFFEPS fire energy and plume injection height calculations
     real, intent(in) :: rmatctem(ilg,icc,ignd) !< fraction of roots in each soil layer for each pft
@@ -542,7 +542,7 @@ contains
     do i = il1,il2
       if(switch_lightning) then
          ! use CanAM's new lightning scheme as lightning instead of the climatological input    
-         c2glgtng(i)=elcggat(i) * 3.154E17 ! factor to convert flashes/cm2/sec to flashes/km2/year ! [CW] I think CLASSIC expects per day.
+         c2glgtng(i)=elcgrow(i) * 3.154E17 ! factor to convert flashes/cm2/sec to flashes/km2/year ! [CW] I think CLASSIC expects per day.
       else
          !use climatological lightning
          !> New approximation of Price and Rind equation. It was developed from a more complete dataset than Prentice and Mackerras.
@@ -963,11 +963,11 @@ contains
         emit_oc(i,j)   = emif_oc(n) * tot_emit_dom * 1.1574e-8
         emit_bc(i,j)   = emif_bc(n) * tot_emit_dom * 1.1574e-8
 	
-	! [CW] Debugging: 
+	! [CW] Debugging:
         if (emit_bc(i,j) > 0.) then
 	   write(*,*) 'emit_bc in disturbance.f90 ',emit_bc(i,j)
-	end if 
-	
+	end if  
+
 	if(cffeps_plume) then
            !> calculate the fire plume energy from tot_emit_dom and burnarea
            call fireenergycl(tot_emit_dom,burnarea(i),fien,icc) ! burnveg(i,j)
