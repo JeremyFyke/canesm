@@ -2047,7 +2047,7 @@ contains
 
     ! [CW] Debugging:
     do j = 1,icc  
-      do i=1,ilg
+      do i=1,nml
 	if (emit_bcgat(i,j) > 0.) then
 	   write(*,*) 'emit_bcgat in mainCore.f90 after ctem call ',emit_bcgat(i,j)
 	end if
