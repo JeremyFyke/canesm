@@ -2260,16 +2260,16 @@ contains
                 nimmobilveg_no3gat, &
                 fNnetlandveggat, redcoeff_vcmaxgat)
     
-     ! [CW] Debugging:
-    do j = 1,ignd
-      do m = 1,nmos 
-        do i=1,nlat
-	 if (emit_bcgat(i,m,j) > 0.) then
-	   write(*,*) 'emit_bcrow in mainCore.f90 after ctems2 call ',emit_bcrow(i,m,j)
-	 end if
-	end do
-      end do
-    end do 
+  !   ! [CW] Debugging:
+  !  do j = 1,icc
+  !    do m = 1,nmos 
+  !      do i=1,nltest
+!	 if (emit_bcrow(i,m,j) > 0.) then
+!	   write(*,*) 'emit_bcrow in mainCore.f90 after ctems2 call ',emit_bcrow(i,m,j)
+!	 end if
+!	end do
+!      end do
+!    end do 
       
       end associate
     end if  ! if (ctem_on)
