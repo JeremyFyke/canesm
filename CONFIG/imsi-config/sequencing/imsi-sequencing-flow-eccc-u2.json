@@ -36,7 +36,7 @@
                             "machine" : "ppp6"
                         }
                     },
-                    "split_agcm_file" : {
+                    "split_agcm_files" : {
                         "resources" : {
                             "machine" : "ppp6"
                         }
