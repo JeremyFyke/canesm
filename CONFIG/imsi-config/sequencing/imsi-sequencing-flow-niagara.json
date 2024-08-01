@@ -9,7 +9,7 @@
                             "machine" : "niagara",
                             "memory" : "120GB",
                             "wallclock" : "360",
-                            "cpus" : "240",
+                            "processors" : "240",
                             "model_run_commands" : [
                                 "export OMP_NUM_THREADS=2",
                                 "",
@@ -42,7 +42,7 @@
                     "joint_diagnostics" : {
                         "resources" :{
                             "machine" : "niagara",
-                            "cpus" : "40",
+                            "processors" : "40",
                             "memory" : "72GB",
                             "wallclock" : "120"
                         }

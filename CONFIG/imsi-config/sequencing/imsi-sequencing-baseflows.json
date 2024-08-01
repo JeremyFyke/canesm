@@ -12,7 +12,7 @@
                             "memory" : "120GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "240",
+                            "processors" : "240",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -24,7 +24,7 @@
                             "memory" : "72GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -36,7 +36,7 @@
                             "memory" : "4GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -46,7 +46,7 @@
                             "memory" : "80GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -56,7 +56,7 @@
                             "memory" : "8GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -66,7 +66,7 @@
                             "memory" : "80GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "12",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -76,7 +76,7 @@
                             "memory" : "32GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -86,7 +86,7 @@
                             "memory" : "32GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -96,7 +96,7 @@
                             "memory" : "30GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "12",
+                            "processors" : "12",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -106,7 +106,7 @@
                             "memory" : "4GB",
                             "wallclock" : "180",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -116,7 +116,7 @@
                             "memory" : "4GB",
                             "wallclock" : "180",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -126,7 +126,7 @@
                             "memory" : "50GB",
                             "wallclock" : "240",
                             "nodes" : "",
-                            "cpus" : "40",
+                            "processors" : "40",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -144,7 +144,7 @@
                             "memory" : "120GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "240",
+                            "processors" : "240",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -156,7 +156,7 @@
                             "memory" : "72GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -166,7 +166,7 @@
                             "memory" : "80GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -176,7 +176,7 @@
                             "memory" : "80GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -186,7 +186,7 @@
                             "memory" : "32GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -196,7 +196,7 @@
                             "memory" : "30GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "12",
+                            "processors" : "12",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -206,7 +206,7 @@
                             "memory" : "4GB",
                             "wallclock" : "180",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -216,7 +216,7 @@
                             "memory" : "4GB",
                             "wallclock" : "180",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -226,7 +226,7 @@
                             "memory" : "50GB",
                             "wallclock" : "240",
                             "nodes" : "",
-                            "cpus" : "40",
+                            "processors" : "40",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -244,7 +244,7 @@
                             "memory" : "120GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "240",
+                            "processors" : "240",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -256,7 +256,7 @@
                             "memory" : "4GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -266,7 +266,7 @@
                             "memory" : "8GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -276,7 +276,7 @@
                             "memory" : "32GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -286,7 +286,7 @@
                             "memory" : "30GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "12",
+                            "processors" : "12",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -296,7 +296,7 @@
                             "memory" : "4GB",
                             "wallclock" : "180",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -306,7 +306,7 @@
                             "memory" : "4GB",
                             "wallclock" : "180",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -316,7 +316,7 @@
                             "memory" : "50GB",
                             "wallclock" : "240",
                             "nodes" : "",
-                            "cpus" : "40",
+                            "processors" : "40",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -344,13 +344,13 @@
                             "machine" : "niagara",
                             "memory" : "120GB",
                             "wallclock" : "360",
-                            "cpus" : "240"
+                            "processors" : "240"
                         }
                     },
                     "joint_diagnostics" : {
                         "resources" :{
                             "machine" : "niagara",
-                            "cpus" : "40",
+                            "processors" : "40",
                             "memory" : "72GB",
                             "wallclock" : "120"
                         }
