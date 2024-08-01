@@ -65,8 +65,13 @@
                         "resources" :{
                             "machine" : "ppp6"
                         }
+                    },
+                    "clean_exp_workspace": {
+                        "resources" : {
+                            "machine": "ppp6"
+                        }
                     }
-                }   
+                }
             },
             "canesm_two_job_flow-hall6" : {
                 "inherits_from" : "canesm_two_job_flow",
@@ -115,7 +120,7 @@
                             "machine":"ppp6"
                         }
                     },
-                    "split_agcm_file" : {
+                    "split_agcm_files" : {
                         "resources" : {
                             "machine":"ppp6"
                         }
@@ -138,6 +143,11 @@
                     "netcdf_concat" : {
                         "resources" :{
                             "machine":"ppp6"
+                        }
+                    },
+                    "clean_exp_workspace": {
+                        "resources" : {
+                            "machine": "ppp6"
                         }
                     }
                 }
@@ -185,6 +195,11 @@
                     "netcdf_concat" : {
                         "resources" :{
                             "machine":"ppp6"
+                        }
+                    },
+                    "clean_exp_workspace": {
+                        "resources" : {
+                            "machine": "ppp6"
                         }
                     }
                 }

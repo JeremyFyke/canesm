@@ -153,6 +153,17 @@
                             "ompthreads" : "",
                             "queue" : "development"
                         }
+                    },
+                    "clean_exp_workspace" : {
+                        "resources" :{
+                            "memory" : "4GB",
+                            "wallclock" : "30",
+                            "nodes" : "",
+                            "processors" : "",
+                            "mpiprocs" : "",
+                            "ompthreads" : "",
+                            "queue": "development"
+                        }
                     }
                 }
             },
@@ -208,7 +219,7 @@
                             "queue" : "development"
                         }
                     },
-                    "split_agcm_file" : {
+                    "split_agcm_files" : {
                         "resources" : {
                             "memory" : "32GB",
                             "wallclock" : "60",
@@ -258,6 +269,17 @@
                             "wallclock" : "240",
                             "nodes" : "",
                             "processors" : "40",
+                            "mpiprocs" : "",
+                            "ompthreads" : "",
+                            "queue" : "development"
+                        }
+                    },
+                    "clean_exp_workspace" : {
+                        "resources" :{
+                            "memory" : "4GB",
+                            "wallclock" : "30",
+                            "nodes" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -356,6 +378,17 @@
                             "wallclock" : "240",
                             "nodes" : "",
                             "processors" : "40",
+                            "mpiprocs" : "",
+                            "ompthreads" : "",
+                            "queue" : "development"
+                        }
+                    },
+                    "clean_exp_workspace" : {
+                        "resources" :{
+                            "memory" : "4GB",
+                            "wallclock" : "30",
+                            "nodes" : "",
+                            "processors" : "",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
