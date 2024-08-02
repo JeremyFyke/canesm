@@ -70,6 +70,11 @@
                         "resources" : {
                             "machine": "ppp6"
                         }
+                    },
+                    "clean_loop_files": {
+                        "resources" : {
+                            "machine": "ppp6"
+                        }
                     }
                 }
             },
@@ -149,6 +154,11 @@
                         "resources" : {
                             "machine": "ppp6"
                         }
+                    },
+                    "clean_loop_files": {
+                        "resources" : {
+                            "machine": "ppp6"
+                        }
                     }
                 }
             },
@@ -198,6 +208,11 @@
                         }
                     },
                     "clean_exp_workspace": {
+                        "resources" : {
+                            "machine": "ppp6"
+                        }
+                    },
+                    "clean_loop_files": {
                         "resources" : {
                             "machine": "ppp6"
                         }
