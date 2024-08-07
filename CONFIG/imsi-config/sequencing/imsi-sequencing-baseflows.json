@@ -22,7 +22,7 @@
                         "jobscript" : "gcmpak.sh",
                         "depends_on" : "model_run",
                         "resources" : {
-                            "memory" : "72GB",
+                            "memory" : "32GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "",
@@ -79,8 +79,8 @@
                     },
                     "clean_loop_files" : {
                         "resources" : {
-                            "memory" : "4GB",
-                            "wallclock" : "180",
+                            "memory" : "2GB",
+                            "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "",
                             "mpiprocs" : "",
@@ -90,7 +90,7 @@
                     },
                     "split_agcm_files" : {
                         "resources" : {
-                            "memory" : "32GB",
+                            "memory" : "12GB",
                             "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "",
@@ -101,7 +101,7 @@
                     },
                     "ocean_diag" : {
                         "resources" : {
-                            "memory" : "32GB",
+                            "memory" : "12GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "",
@@ -112,10 +112,10 @@
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "memory" : "30GB",
+                            "memory" : "8GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "12",
+                            "processors" : "2",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -123,7 +123,7 @@
                     },
                     "archive_data" : {
                         "resources" : {
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "180",
                             "nodes" : "",
                             "processors" : "",
@@ -134,8 +134,8 @@
                     },
                     "clean_run_files" : {
                         "resources" :{
-                            "memory" : "4GB",
-                            "wallclock" : "180",
+                            "memory" : "2GB",
+                            "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "1",
                             "mpiprocs" : "",
@@ -156,7 +156,7 @@
                     },
                     "clean_exp_workspace" : {
                         "resources" :{
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "30",
                             "nodes" : "",
                             "processors" : "",
@@ -188,7 +188,7 @@
                         "jobscript" : "gcmpak.sh",
                         "depends_on" : "model_run",
                         "resources" : {
-                            "memory" : "72GB",
+                            "memory" : "32GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "",
@@ -221,7 +221,7 @@
                     },
                     "split_agcm_files" : {
                         "resources" : {
-                            "memory" : "32GB",
+                            "memory" : "12GB",
                             "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "",
@@ -232,10 +232,10 @@
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "memory" : "30GB",
+                            "memory" : "8GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "12",
+                            "processors" : "2",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -243,7 +243,7 @@
                     },
                     "archive_data" : {
                         "resources" : {
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "180",
                             "nodes" : "",
                             "processors" : "1",
@@ -254,8 +254,8 @@
                     },
                     "clean_run_files" : {
                         "resources" :{
-                            "memory" : "4GB",
-                            "wallclock" : "180",
+                            "memory" : "2GB",
+                            "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "1",
                             "mpiprocs" : "",
@@ -276,7 +276,7 @@
                     },
                     "clean_exp_workspace" : {
                         "resources" :{
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "30",
                             "nodes" : "",
                             "processors" : "",
@@ -308,7 +308,7 @@
                         "jobscript" : "nemo_rebuild.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "",
@@ -330,7 +330,7 @@
                     },
                     "ocean_diag" : {
                         "resources" : {
-                            "memory" : "32GB",
+                            "memory" : "12GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "",
@@ -341,10 +341,10 @@
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "memory" : "30GB",
+                            "memory" : "8GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "12",
+                            "processors" : "2",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -352,7 +352,7 @@
                     },
                     "archive_data" : {
                         "resources" : {
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "180",
                             "nodes" : "",
                             "processors" : "1",
@@ -363,8 +363,8 @@
                     },
                     "clean_run_files" : {
                         "resources" :{
-                            "memory" : "4GB",
-                            "wallclock" : "180",
+                            "memory" : "2GB",
+                            "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "1",
                             "mpiprocs" : "",
@@ -385,7 +385,7 @@
                     },
                     "clean_exp_workspace" : {
                         "resources" :{
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "30",
                             "nodes" : "",
                             "processors" : "",
