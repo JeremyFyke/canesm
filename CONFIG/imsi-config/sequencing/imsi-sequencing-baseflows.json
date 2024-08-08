@@ -25,7 +25,7 @@
                             "memory" : "32GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -38,7 +38,7 @@
                             "memory" : "4GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -49,7 +49,7 @@
                             "memory" : "80GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -60,7 +60,7 @@
                             "memory" : "8GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -82,7 +82,7 @@
                             "memory" : "2GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -93,7 +93,7 @@
                             "memory" : "12GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -104,7 +104,7 @@
                             "memory" : "12GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -126,7 +126,7 @@
                             "memory" : "2GB",
                             "wallclock" : "180",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -159,7 +159,7 @@
                             "memory" : "2GB",
                             "wallclock" : "30",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue": "development"
@@ -191,7 +191,7 @@
                             "memory" : "32GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -202,7 +202,7 @@
                             "memory" : "80GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -213,7 +213,7 @@
                             "memory" : "80GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -224,7 +224,7 @@
                             "memory" : "12GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -279,7 +279,7 @@
                             "memory" : "2GB",
                             "wallclock" : "30",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -311,7 +311,7 @@
                             "memory" : "2GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -322,7 +322,7 @@
                             "memory" : "8GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -333,7 +333,7 @@
                             "memory" : "12GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
@@ -388,7 +388,7 @@
                             "memory" : "2GB",
                             "wallclock" : "30",
                             "nodes" : "",
-                            "processors" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : "",
                             "queue" : "development"
