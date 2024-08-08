@@ -9,7 +9,7 @@
                         "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "120GB",
+                            "memory" : "480GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "240",
@@ -68,7 +68,7 @@
                     },
                     "agcm_diag" : {
                         "resources" :{
-                            "memory" : "80GB",
+                            "memory" : "960GB",
                             "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "12",
@@ -112,7 +112,7 @@
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "memory" : "8GB",
+                            "memory" : "16GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "2",
@@ -145,7 +145,7 @@
                     },
                     "netcdf_concat" : {
                         "resources" :{
-                            "memory" : "50GB",
+                            "memory" : "2000GB",
                             "wallclock" : "240",
                             "nodes" : "",
                             "processors" : "40",
@@ -175,7 +175,7 @@
                         "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "120GB",
+                            "memory" : "480GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "240",
@@ -210,7 +210,7 @@
                     },
                     "agcm_diag" : {
                         "resources" :{
-                            "memory" : "80GB",
+                            "memory" : "960GB",
                             "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "1",
@@ -232,7 +232,7 @@
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "memory" : "8GB",
+                            "memory" : "16GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "2",
@@ -265,7 +265,7 @@
                     },
                     "netcdf_concat" : {
                         "resources" :{
-                            "memory" : "50GB",
+                            "memory" : "2000GB",
                             "wallclock" : "240",
                             "nodes" : "",
                             "processors" : "40",
@@ -295,7 +295,7 @@
                         "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "120GB",
+                            "memory" : "480GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "240",
@@ -341,7 +341,7 @@
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "memory" : "8GB",
+                            "memory" : "16GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "2",
@@ -374,7 +374,7 @@
                     },
                     "netcdf_concat" : {
                         "resources" :{
-                            "memory" : "50GB",
+                            "memory" : "2000GB",
                             "wallclock" : "240",
                             "nodes" : "",
                             "processors" : "40",
