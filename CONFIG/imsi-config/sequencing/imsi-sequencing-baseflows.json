@@ -9,24 +9,26 @@
                         "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "120GB",
+                            "memory" : "480GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "240",
+                            "processors" : "240",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "rebuild_agcm_tiles" : {
                         "jobscript" : "gcmpak.sh",
                         "depends_on" : "model_run",
                         "resources" : {
-                            "memory" : "72GB",
+                            "memory" : "32GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "rebuild_ocean_tiles" : {
@@ -36,9 +38,10 @@
                             "memory" : "4GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "agcm_runtime_diag" : {
@@ -46,9 +49,10 @@
                             "memory" : "80GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "ocean_runtime_diag" : {
@@ -56,79 +60,109 @@
                             "memory" : "8GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "agcm_diag" : {
                         "resources" :{
-                            "memory" : "80GB",
+                            "memory" : "960GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "12",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
-                    "split_agcm_file" : {
+                    "clean_loop_files" : {
                         "resources" : {
-                            "memory" : "32GB",
+                            "memory" : "2GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
+                        }
+                    },
+                    "split_agcm_files" : {
+                        "resources" : {
+                            "memory" : "12GB",
+                            "wallclock" : "60",
+                            "nodes" : "",
+                            "processors" : "1",
+                            "mpiprocs" : "",
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "ocean_diag" : {
                         "resources" : {
-                            "memory" : "32GB",
+                            "memory" : "12GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "memory" : "30GB",
+                            "memory" : "16GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "12",
+                            "processors" : "2",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "archive_data" : {
                         "resources" : {
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "180",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "clean_run_files" : {
                         "resources" :{
-                            "memory" : "4GB",
-                            "wallclock" : "180",
+                            "memory" : "2GB",
+                            "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "netcdf_concat" : {
                         "resources" :{
-                            "memory" : "50GB",
+                            "memory" : "2000GB",
                             "wallclock" : "240",
                             "nodes" : "",
-                            "cpus" : "40",
+                            "processors" : "40",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
+                        }
+                    },
+                    "clean_exp_workspace" : {
+                        "resources" :{
+                            "memory" : "2GB",
+                            "wallclock" : "30",
+                            "nodes" : "",
+                            "processors" : "1",
+                            "mpiprocs" : "",
+                            "ompthreads" : "",
+                            "queue": "development"
                         }
                     }
                 }
@@ -141,24 +175,26 @@
                         "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "120GB",
+                            "memory" : "480GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "240",
+                            "processors" : "240",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "rebuild_agcm_tiles" : {
                         "jobscript" : "gcmpak.sh",
                         "depends_on" : "model_run",
                         "resources" : {
-                            "memory" : "72GB",
+                            "memory" : "32GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "agcm_runtime_diag" : {
@@ -166,69 +202,87 @@
                             "memory" : "80GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "agcm_diag" : {
                         "resources" :{
-                            "memory" : "80GB",
+                            "memory" : "960GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
-                    "split_agcm_file" : {
+                    "split_agcm_files" : {
                         "resources" : {
-                            "memory" : "32GB",
+                            "memory" : "12GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "memory" : "30GB",
+                            "memory" : "16GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "12",
+                            "processors" : "2",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "archive_data" : {
                         "resources" : {
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "180",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "clean_run_files" : {
                         "resources" :{
-                            "memory" : "4GB",
-                            "wallclock" : "180",
+                            "memory" : "2GB",
+                            "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "netcdf_concat" : {
                         "resources" :{
-                            "memory" : "50GB",
+                            "memory" : "2000GB",
                             "wallclock" : "240",
                             "nodes" : "",
-                            "cpus" : "40",
+                            "processors" : "40",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
+                        }
+                    },
+                    "clean_exp_workspace" : {
+                        "resources" :{
+                            "memory" : "2GB",
+                            "wallclock" : "30",
+                            "nodes" : "",
+                            "processors" : "1",
+                            "mpiprocs" : "",
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     }
                 }
@@ -241,24 +295,26 @@
                         "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "120GB",
+                            "memory" : "480GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "240",
+                            "processors" : "240",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "rebuild_ocean_tiles" : {
                         "jobscript" : "nemo_rebuild.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "ocean_runtime_diag" : {
@@ -266,59 +322,76 @@
                             "memory" : "8GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "ocean_diag" : {
                         "resources" : {
-                            "memory" : "32GB",
+                            "memory" : "12GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "memory" : "30GB",
+                            "memory" : "16GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "cpus" : "12",
+                            "processors" : "2",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "archive_data" : {
                         "resources" : {
-                            "memory" : "4GB",
+                            "memory" : "2GB",
                             "wallclock" : "180",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "clean_run_files" : {
                         "resources" :{
-                            "memory" : "4GB",
-                            "wallclock" : "180",
+                            "memory" : "2GB",
+                            "wallclock" : "60",
                             "nodes" : "",
-                            "cpus" : "1",
+                            "processors" : "1",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     },
                     "netcdf_concat" : {
                         "resources" :{
-                            "memory" : "50GB",
+                            "memory" : "2000GB",
                             "wallclock" : "240",
                             "nodes" : "",
-                            "cpus" : "40",
+                            "processors" : "40",
                             "mpiprocs" : "",
-                            "ompthreads" : ""
+                            "ompthreads" : "",
+                            "queue" : "development"
+                        }
+                    },
+                    "clean_exp_workspace" : {
+                        "resources" :{
+                            "memory" : "2GB",
+                            "wallclock" : "30",
+                            "nodes" : "",
+                            "processors" : "1",
+                            "mpiprocs" : "",
+                            "ompthreads" : "",
+                            "queue" : "development"
                         }
                     }
                 }
@@ -344,13 +417,13 @@
                             "machine" : "niagara",
                             "memory" : "120GB",
                             "wallclock" : "360",
-                            "cpus" : "240"
+                            "processors" : "240"
                         }
                     },
                     "joint_diagnostics" : {
                         "resources" :{
                             "machine" : "niagara",
-                            "cpus" : "40",
+                            "processors" : "40",
                             "memory" : "72GB",
                             "wallclock" : "120"
                         }

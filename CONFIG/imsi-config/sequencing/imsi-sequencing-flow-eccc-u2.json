@@ -36,7 +36,7 @@
                             "machine" : "ppp6"
                         }
                     },
-                    "split_agcm_file" : {
+                    "split_agcm_files" : {
                         "resources" : {
                             "machine" : "ppp6"
                         }
@@ -65,8 +65,18 @@
                         "resources" :{
                             "machine" : "ppp6"
                         }
+                    },
+                    "clean_exp_workspace": {
+                        "resources" : {
+                            "machine": "ppp6"
+                        }
+                    },
+                    "clean_loop_files": {
+                        "resources" : {
+                            "machine": "ppp6"
+                        }
                     }
-                }   
+                }
             },
             "canesm_two_job_flow-hall6" : {
                 "inherits_from" : "canesm_two_job_flow",
@@ -75,15 +85,15 @@
                         "resources" :{
                             "model_run_commands" : ["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"],
                             "machine" : "ppp6",
-                            "memory" : "120GB",
+                            "memory" : "480GB",
                             "wallclock" : "180",
-                            "cpus" : "240"
+                            "processors" : "240"
                         }
                     },
                     "joint_diagnostics" : {
                         "resources" :{
                             "machine" : "ppp6",
-                            "cpus" : "12",
+                            "processors" : "12",
                             "memory" : "72GB",
                             "wallclock" : "180"
                         }
@@ -115,7 +125,7 @@
                             "machine":"ppp6"
                         }
                     },
-                    "split_agcm_file" : {
+                    "split_agcm_files" : {
                         "resources" : {
                             "machine":"ppp6"
                         }
@@ -138,6 +148,16 @@
                     "netcdf_concat" : {
                         "resources" :{
                             "machine":"ppp6"
+                        }
+                    },
+                    "clean_exp_workspace": {
+                        "resources" : {
+                            "machine": "ppp6"
+                        }
+                    },
+                    "clean_loop_files": {
+                        "resources" : {
+                            "machine": "ppp6"
                         }
                     }
                 }
@@ -185,6 +205,16 @@
                     "netcdf_concat" : {
                         "resources" :{
                             "machine":"ppp6"
+                        }
+                    },
+                    "clean_exp_workspace": {
+                        "resources" : {
+                            "machine": "ppp6"
+                        }
+                    },
+                    "clean_loop_files": {
+                        "resources" : {
+                            "machine": "ppp6"
                         }
                     }
                 }
