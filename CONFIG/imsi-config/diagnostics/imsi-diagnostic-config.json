@@ -34,14 +34,15 @@
             "rtd_ssvars" :  "off",
             "rtd_sstrac" :  "off",
             "keep_old_rtdiag" :  "off",
-            "start_rtdiag" :  "${run_start_time}",
             "memory_agcm_rtd" :  "40gb",
             "with_rtd_cpl" :  0,
             "coupler_rtd_exe" :  "cpl_rtd_v-473b09dc-parallel_ppp.exe",
             "with_rtd_nemo" :  1,
             "nemo_physical_rtd_exe" :  "nemo_physical_rtd.exe",
             "nemo_ice_rtd_exe" :  "nemo_ice_rtd.exe",
-            "nemo_carbon_rtd_exe" :  "nemo_carbon-cmoc_rtd.exe"
+            "nemo_carbon_rtd_exe" :  "nemo_carbon-cmoc_rtd.exe",
+            "year_rtdiag_start" : "${run_start_year}",
+            "month_rtdiag_start" : "${run_start_month}"
         },
 
         "canam_diagnostics" : {
@@ -55,7 +56,8 @@
             "parallel_io": "on",
             "diag_basefile" : "canesm_diag_parallel",
             "memory_agcm_diag" : "48gb",
-            "uxxx": "mc" 
+            "uxxx": "mc", 
+            "canesm_diag_decks": "'delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk cleanall.dk'"
         },
 
         "nemo_diagnostics" : {
