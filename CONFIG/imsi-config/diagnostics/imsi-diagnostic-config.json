@@ -57,6 +57,7 @@
             "diag_basefile" : "canesm_diag_parallel",
             "memory_agcm_diag" : "48gb",
             "uxxx": "mc", 
+            "AWK" : "awk",
             "canesm_diag_decks": "'delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk cleanall.dk'"
         },
 
