@@ -21,6 +21,10 @@
         "variant_id" : "{{variant_id}}",
         "activity_id"   : "{{activity_id}}",
         "experiment_id" : "{{experiment_id}}",
-        "subexperiment_id" : "{{subexperiment_id}}"
+        "subexperiment_id" : "{{subexperiment_id}}",
+        "uxxx": "mc",
+        "prefix": "mc_{{runid}}",
+        "model" : "${prefix}_${chunk_start_YYYY}_m${chunk_start_MM}",
+        "model_rs" : "${prefix}_${chunk_stop_YYYY}_m${chunk_stop_MM}"
     }
 }
