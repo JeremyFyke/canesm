@@ -49,6 +49,9 @@
   nlon_i = 360              ! number of points in the zonal direction for the ice
   nlat_i = 291              ! number of points in meridional direction for the ice
   olap_i = 0                ! number of points that overlap in the zonal direction for the ice
+  nlon_r = 720
+  nlat_r = 360
+  olap_r = 0
 /
 
 &variable_lists
@@ -89,17 +92,16 @@
     atm_var_list(16) = "BWGI_atm", "BWGI", "Sea Ice Freshwater Budget (P-E)",                       "kg m-2 s-1", 0,      "atm", "send_to_cpl", "", "", .false., .false.
     atm_var_list(17) = "BEGI_atm", "BEGI", "Total heat flux over sea ice",                          "W m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
     atm_var_list(18) = "SLIM_atm", "SLIM", "Non-solar sensitivity to temp over sea ice (dQns/dT)",  "W m-2 K-1",  0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(19) = "GTICE_atm"," GTI", "Sea Ice Surface Temperature (from ATM)",                "K",          273.15, "atm", "send_to_cpl", "", "", .false., .false.
 
     ! CPL 2 ATM (regrid from ocn grid -> atm grid before sending)
-    atm_var_list(20) = "GT_atm",    "  GT", "Ground Temperature", "K"           , 273.15, "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(21) = "SIC_atm",   " SIC", "Sea Ice Thickness",  "kg m-2"      , 0,      "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(22) = "SICN_atm",  "SICN", "Sea Ice Fraction",   "1"           , 0,      "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(23) = "SNO_atm",   " SNO", "Snow Thickness",     "kg m-2"      , 0,      "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(24) = "CO2flx_atm","XSFX", "CO2 Flux (from Ocn)","kg m2 s-1"   , 0,      "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(19) = "GT_atm",    "  GT", "Ground Temperature", "K"           , 273.15, "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(20) = "SIC_atm",   " SIC", "Sea Ice Thickness",  "kg m-2"      , 0,      "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(21) = "SICN_atm",  "SICN", "Sea Ice Fraction",   "1"           , 0,      "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(22) = "SNO_atm",   " SNO", "Snow Thickness",     "kg m-2"      , 0,      "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(23) = "CO2flx_atm","XSFX", "CO2 Flux (from Ocn)","kg m2 s-1"   , 0,      "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
 
     ! GENERAL ATM VARS THAT CANCPL NEEDS TO KNOW ABOUT
-    atm_var_list(25) = "FLND_atm", "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm", "misc", "", "", .false.
+    atm_var_list(24) = "FLND_atm", "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm", "misc", "", "", .false.
 
     ! OCN 2 CPL (no regridding required)
     ocn_var_list(1)= "O_SSTSST", "NEMO", "Ocean Surface Temp",                  "K",        273.15, "ocn", "send_to_cpl", "", "", .false., .false.
@@ -132,6 +134,8 @@
     !   - GTICE_ocn is purely diagnostics with CanCPL (it doesn't get sent anywhere) it it is produced
     !       from AGCM fields and thus needs to be regridded to the ocn grid
     ocn_var_list(24)= "GTICE_ocn", "NEMO", "Sea Ice Surface Temp (Interp from Atm)", "K", 273.15, "ocn", "misc", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(25)= "ROF"      , "RIV" , "Total runoff per unit grid cell area"   , "kg m-2 s-1", 0.    , "riv", "misc", "conservative", "fracarea", .false., .true.
+    ocn_var_list(26)= "ROFO"     , "RIV" , "Overland runoff per unit grid cell area", "kg m-2 s-1", 0.    , "riv", "misc", "conservative", "fracarea", .false., .true.
 
     !~~~~~~~~~~~~~~~~~~~~~
     ! Message Information
