@@ -1,0 +1,218 @@
+{
+    "model_options" :{
+        "restart_config": {
+            "p2-pictrl" :{
+                "compset_config" : {
+                    "parent_runid" : "p2-pictrl",
+                    "parent_branch_time" : "5549_m12"
+                }
+            }
+        },
+        "pe_config": {
+            "2+4" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "namelists" : {
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "3+4" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 3
+                            },
+                            "namelists" : {
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "4+4" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 4
+                            },
+                            "namelists" : {
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 160,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "16",
+                                        "jpnj" : "10",
+                                        "jpnij" : "160"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+      			"2+2" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "namelists" : {
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 80,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "10",
+                                        "jpnj" : "8",
+                                        "jpnij" : "80"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+      			"2+3" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "namelists" : {
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 120,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "12",
+                                        "jpnj" : "10",
+                                        "jpnij" : "120"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+      			"2+5" :{
+                "compset_config" : { 
+                    "components": {
+                        "CanAM": {
+                            "resources" : {
+                                "mpiprocs" : 32,
+                                "ompthreads" : 2
+                            },
+                            "namelists" : {
+                                "modl.dat": {
+                                    "agcm_sizes" :{
+                                        "nnodex" : 32
+                                    }
+                                }
+                            }
+                        },
+                        "CanNEMO":{
+                            "resources" : {
+                                "mpiprocs" : 200,
+                                "ompthreads" : 1
+                            },
+                            "namelists" : {
+                                "namelist":{
+                                    "nammpp" :{
+                                        "jpni" : "20",
+                                        "jpnj" : "10",
+                                        "jpnij" : "200"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
