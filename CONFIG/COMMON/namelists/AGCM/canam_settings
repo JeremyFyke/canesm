@@ -222,7 +222,7 @@
       cslm_mod = .true.
 
      ! Affects physics connecting to dynamic core and other physics
-      use_gem = .false.                        ! Is physics in GEM dynamical model (.true.)
+      use_gem = .true.                         ! Is physics in GEM dynamical model (.true.)
 
       ! Affects GWD
       ilaun = 0                                ! non-orography scheme launching height (for 'MAM').
