@@ -14,10 +14,9 @@ subroutine fireenergycl (tot_emit_dom,burnarea,fiengat,icc)  ! ,burnveg
   implicit none
 
   integer, intent(in) :: icc   !< Index of 9 plant functional types (1-9) \f$[unitless]\f$
-  real, intent(in)    :: burnarea	!< total area burned, km^2 \f$[km^2]\f$
-  real, intent(in)    :: tot_emit_dom	!< fuel (dry organic matter, dom) consumed per area \f$[kg/m^2]\f$
-  real, intent(out)   :: fiengat	!< fire energy that goes into the plume \f$[J]\f$
-  !real, intent(in), dimension(ilg,icc) :: burnveg	!< burn area for each pft \f$[km2]\f$
+  real, intent(in)    :: burnarea	!< area burned per PFT, km^2 \f$[km^2]\f$
+  real, intent(in)    :: tot_emit_dom	!< fuel (dry organic matter, dom) consumed per area per PFT \f$[kg/m^2]\f$
+  real, intent(out)   :: fiengat	!< fire energy that goes into the plume per PFT \f$[J]\f$
   
   ! internal work fields
   integer :: j

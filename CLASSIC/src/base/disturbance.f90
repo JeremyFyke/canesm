@@ -201,7 +201,7 @@ contains
     real, intent(out) :: emit_oc(ilg,icc)  !< organic carbon
     real, intent(out) :: emit_bc(ilg,icc)  !< black carbon fire emissions \f$[kg{species}/m2/s]\f$
     real, intent(out) :: burnarea(ilg)     !< total area burned, \f$km^2\f$
-    real, intent(out) :: fiengat(ilg)      !< fire plume energy using CFFEPS method \f$[J]\f$
+    real, intent(out) :: fiengat(ilg,icc)  !< fire plume energy using CFFEPS method per PFT \f$[J]\f$
     
     ! Local
     integer :: i, j, k, m, k1, k2, n
@@ -349,7 +349,7 @@ contains
         emit_oc(i,j) = 0.0
         emit_bc(i,j) = 0.0
         burnvegf(i,j) = 0.0
-        fiengat(i) = 0.0        
+        fiengat(i,j) = 0.0        
 
         bterm_veg(i,j) = 0.0
         mterm_veg(i,j) = 0.0
@@ -965,10 +965,10 @@ contains
 	
 
 	if(cffeps_plume) then
-           !> calculate the fire plume energy from tot_emit_dom and burnarea
-           call fireenergycl(tot_emit_dom,burnarea(i),fien,icc) ! burnveg(i,j)
+           !> calculate the fire plume energy per PFT from tot_emit_dom (which is per PFT) and burnarea
+           call fireenergycl(tot_emit_dom,burnarea_veg(i,j),fien,icc) ! burnveg(i,j)
            ! write(*,*) 'fiengat =',fien
-	   fiengat(i) = fiengat(i)+ fien
+	   fiengat(i,j) = fiengat(i,j)+ fien
         endif
 
         if (Ncycle_on) then

@@ -519,7 +519,7 @@ contains
                          emit_n2orow(nlat,nmos,icc), emit_nh3row(nlat,nmos,icc), emit_pm25row(nlat,nmos,icc), &
                          emit_tpmrow(nlat,nmos,icc), emit_tcrow(nlat,nmos,icc), &
                          emit_ocrow(nlat,nmos,icc), emit_bcrow(nlat,nmos,icc), &
-                         fienrow(nlat), fabrow(nlat), elcgrow(nlat), &
+                         fienrow(nlat,nmos,icc), fabrow(nlat), elcgrow(nlat), &
 			 burnvegfrow(nlat,nmos,icc), btermrow(nlat,nmos,icc), &
                          ltermrow(nlat,nmos), mtermrow(nlat,nmos,icc)
 
@@ -618,7 +618,7 @@ contains
                         emit_n2ogat(ilg,icc), emit_nh3gat(ilg,icc), emit_pm25gat(ilg,icc), &
                         emit_tpmgat(ilg,icc), emit_tcgat(ilg,icc), &
                         emit_ocgat(ilg,icc), emit_bcgat(ilg,icc), &
-                        fiengat(ilg), fabgat(ilg), elcggat(ilg), &
+                        fiengat(ilg,icc), fabgat(ilg), elcggat(ilg), &
 			burnvegfgat(ilg,icc), btermgat(ilg,icc), &
                         ltermgat(ilg), mtermgat(ilg,icc)
 
@@ -1006,7 +1006,7 @@ contains
         emit_tcrow(ilmos(k),jlmos(k),l)     = emit_tcgat(k,l)
         emit_ocrow(ilmos(k),jlmos(k),l)     = emit_ocgat(k,l)
         emit_bcrow(ilmos(k),jlmos(k),l)     = emit_bcgat(k,l)
-	fienrow(ilmos(k))                   = fiengat(k)
+	fienrow(ilmos(k),jlmos(k),l)        = fiengat(k,l)
 	fabrow(ilmos(k))                    = fabgat(k)
         elcgrow(ilmos(k))                   = elcggat(k)
 	burnvegfrow(ilmos(k),jlmos(k),l)    = burnvegfgat(k,l)
@@ -1383,7 +1383,7 @@ contains
                          emit_n2ogat(ilg,icc), emit_nh3gat(ilg,icc), emit_pm25gat(ilg,icc), &
                          emit_tpmgat(ilg,icc), emit_tcgat(ilg,icc), &
                          emit_ocgat(ilg,icc), emit_bcgat(ilg,icc), &
-			 fiengat(ilg), fabgat(ilg), elcggat(ilg), &
+			 fiengat(ilg,icc), fabgat(ilg), elcggat(ilg), &
                          burnvegfgat(ilg,icc), btermgat(ilg,icc), &
                          ltermgat(ilg), mtermgat(ilg,icc), &
                          popdingat(ilg)
@@ -1474,7 +1474,7 @@ contains
                         emit_n2orow(nlat,nmos,icc), emit_nh3row(nlat,nmos,icc), emit_pm25row(nlat,nmos,icc), &
                         emit_tpmrow(nlat,nmos,icc), emit_tcrow(nlat,nmos,icc), &
                         emit_ocrow(nlat,nmos,icc), emit_bcrow(nlat,nmos,icc), &
-			fienrow(nlat), fabrow(nlat), elcgrow(nlat), &
+			fienrow(nlat,nmos,icc), fabrow(nlat), elcgrow(nlat), &
                         burnvegfrow(nlat,nmos,icc), btermrow(nlat,nmos,icc), &
                         ltermrow(nlat,nmos), mtermrow(nlat,nmos,icc), &
                         popdinrow(nlat,nmos)
@@ -1779,7 +1779,7 @@ contains
         emit_tcgat(k,l)   = emit_tcrow(ilmos(k),jlmos(k),l)
         emit_ocgat(k,l)   = emit_ocrow(ilmos(k),jlmos(k),l)
         emit_bcgat(k,l)   = emit_bcrow(ilmos(k),jlmos(k),l)
-	fiengat(k)        = fienrow(ilmos(k))
+	fiengat(k,l)      = fienrow(ilmos(k),jlmos(k),l)
 	fabgat(k)         = fabrow(ilmos(k))
 	elcggat(k)        = elcgrow(ilmos(k))
         burnvegfgat(k,l)  = burnvegfrow(ilmos(k),jlmos(k),l)
