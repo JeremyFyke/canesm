@@ -24,7 +24,7 @@
         "subexperiment_id" : "{{subexperiment_id}}",
         "uxxx": "{{uxxx}}",
         "prefix": "{{prefix}}",
-        "model" : "{{model}}",
-        "model_rs" : "{{model_rs}}"
+        "model" : "{{model_filename_prefix}}",
+        "model_rs" : "{{model_rs_filename_prefix}}"
     }
 }
