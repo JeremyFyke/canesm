@@ -47,14 +47,14 @@
             "with_dpar" :  0,
             "with_gcmpak" :  1,
             "with_time_series" :  1,
-            "diag2ts_prefix_list" :  "'dc:mc'",
-            "diag2ts_suffix_list" :  "'gp zp tp dd dp 6h 1h dx:3h'",
+            "diag2ts_prefix_list" :  "dc:mc",
+            "diag2ts_suffix_list" :  "gp zp tp dd dp 6h 1h dx:3h",
             "agcm_diag_parallel" : 1,
             "parallel_io": "on",
             "diag_basefile" : "canesm_diag_parallel",
             "diag_uxxx" : "dc",
             "AWK" : "awk", // legacy should be removed from scripting
-            "canesm_diag_decks": "'delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk cleanall.dk'",
+            "canesm_diag_decks": "delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk cleanall.dk",
             // Everything below is from an older file called `agcm_basefile_defaults.cfg and should be reviewed
             "year_offset" : 0,
             "nsavesgw_per_day"  : "   4", // Options for gwdiag_cmip6.dk : number of saves per day (4 => 6hr data)
