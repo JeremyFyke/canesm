@@ -1,0 +1,20 @@
+{
+    "models" : {
+        /*Defines some base variables used in the environment for these models and their
+         diagnostics */
+        "basemodel": { //basemodel is used to define settings associated with all models defined.
+            //These variables are used in scripting, largely to construct filenames.
+            "uxxx": "mc",
+            "prefix": "mc_${runid}",
+            "model" : "${prefix}_${chunk_start_YYYY}_m${chunk_start_MM}_",
+            "model_rs" : "${prefix}_${chunk_stop_YYYY}_m${chunk_stop_MM}_",
+            "components": {
+                "ENV": {
+                    "output_files" : {
+                        "${model_rs}env" : "${model_rs}env" //Runtime shell environment filed to be saved.
+                    }
+                }
+            }
+        }
+    }
+}
