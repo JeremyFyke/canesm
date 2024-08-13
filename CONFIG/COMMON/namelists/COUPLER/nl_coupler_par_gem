@@ -20,7 +20,7 @@
   sim_stop_day = 01
   sim_stop_hour = 0
   sim_stop_min = 0
-  cpl_use_initial_conditions = .true.       ! If true, the coupler is initialized from initial conditions
+  cpl_use_initial_conditions = .false.       ! If true, the coupler is initialized from initial conditions
   write_history = .true.                    ! If true, write coupler fields every step
   yyg_correction_type = "goddard_weighting" ! When using gem (see use_gem), 'goddard_weighting' or 'full_seam_ones' are supported
   cpl_river_route = .true.
