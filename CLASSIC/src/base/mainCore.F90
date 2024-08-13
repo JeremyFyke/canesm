@@ -2045,14 +2045,6 @@ contains
                   nvgbiomas_veggat, &! InOut
                   fNnetlandveggat, redcoeff_vcmaxgat) ! Out
 
-!    ! [CW] Debugging:
-!    do j = 1,icc  
-!      do i=1,nml
-!	if (emit_bcgat(i,j) > 0.) then
-!	   write(*,*) 'emit_bcgat in mainCore.f90 after ctem call ',emit_bcgat(i,j)
-!	end if
-!      end do
-!    end do 
 
         ! Once a year,calculate the 14C lost to decay if using the 14C tracer.
         if (useTracer == 2 .and. &
@@ -2259,19 +2251,7 @@ contains
                 nimmobilveg_nh4gat, &
                 nimmobilveg_no3gat, &
                 fNnetlandveggat, redcoeff_vcmaxgat)
-    
-  !   ! [CW] Debugging:
-    if (ncount == nday) then
-     do j = 1,icc
-      do m = 1,nmos 
-        do i=1,nltest
-	 if (emit_bcrow(i,m,j) > 0.) then
-	   write(*,*) 'emit_bcrow in mainCore.f90 after ctems2 call ',emit_bcrow(i,m,j)
-	 end if
-	end do
-      end do
-     end do 
-    end if
+   
       
       end associate
     end if  ! if (ctem_on)
