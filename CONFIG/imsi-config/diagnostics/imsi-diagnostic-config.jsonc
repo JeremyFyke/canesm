@@ -1,7 +1,6 @@
 {
     "diagnostics" : {
-        "NOTE" : ["CRUDE file only meant to reproduce diagnostic settings in canesm.cfg as a starting point.",
-                  "This can be done much better. *** >>> A new, imsi consistent philosophy is needed <<< ***"],
+        //CRUDE file only meant to reproduce diagnostic settings in canesm.cfg as a starting point."
         "with_rtds_only" : 0,
         "with_postprocessing" : 1,
         "float1" : "on",
@@ -34,9 +33,7 @@
             "rtd_ssvars" :  "off",
             "rtd_sstrac" :  "off",
             "keep_old_rtdiag" :  "off",
-            "memory_agcm_rtd" :  "40gb",
             "with_rtd_cpl" :  0,
-            "coupler_rtd_exe" :  "cpl_rtd_v-473b09dc-parallel_ppp.exe",
             "with_rtd_nemo" :  1,
             "nemo_physical_rtd_exe" :  "nemo_physical_rtd.exe",
             "nemo_ice_rtd_exe" :  "nemo_ice_rtd.exe",

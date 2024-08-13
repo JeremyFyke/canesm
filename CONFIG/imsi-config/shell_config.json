@@ -7,6 +7,7 @@
         "parent_runid" : "{{parent_runid}}",
         "parent_branch_time" : "{{parent_branch_time}}",
         "model_config" : "{{model_config}}",
+        "config" : "{{model_config}}",
         "WRK_DIR" :"{{work_dir}}",
         "EXEC_STORAGE_DIR" : "{{work_dir}}/bin",
         "CANESM_SRC_ROOT" : "{{source_path}}",
