@@ -1,0 +1,12 @@
+{
+    "models" : {
+        /*Defines some base variables used in the environment for these models and their
+         diagnostics */
+        "baseenv": {
+            "uxxx": "mc",
+            "prefix": "mc_{{runid}}",
+            "model" : "${prefix}_${chunk_start_YYYY}_m${chunk_start_MM}",
+            "model_rs" : "${prefix}_${chunk_stop_YYYY}_m${chunk_stop_MM}"
+        }
+    }
+}
