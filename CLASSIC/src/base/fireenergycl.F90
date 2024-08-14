@@ -7,17 +7,17 @@
 !
 ! This subroutine is called by disturburbance.F90 when cffeps_plume=.true.
 
-subroutine fireenergycl (tot_emit_dom,burnarea,fiengat,icc)  ! ,burnveg
+subroutine fireenergycl (tot_emit_dom,burnarea,fiengat,icc,num_fires)  ! ,burnveg
   
   use phys_consts, only : grav
   
   implicit none
 
   integer, intent(in) :: icc   !< Index of 9 plant functional types (1-9) \f$[unitless]\f$
-  real, intent(in)    :: burnarea	!< total area burned, km^2 \f$[km^2]\f$
-  real, intent(in)    :: tot_emit_dom	!< fuel (dry organic matter, dom) consumed per area \f$[kg/m^2]\f$
-  real, intent(out)   :: fiengat	!< fire energy that goes into the plume \f$[J]\f$
-  !real, intent(in), dimension(ilg,icc) :: burnveg	!< burn area for each pft \f$[km2]\f$
+  real, intent(in)    :: burnarea	!< area burned per PFT, km^2 \f$[km^2]\f$
+  real, intent(in)    :: tot_emit_dom	!< fuel (dry organic matter, dom) consumed per area per PFT \f$[kg/m^2]\f$
+  real, intent(in)    :: num_fires      !< number of fires per PFT
+  real, intent(out)   :: fiengat	!< fire energy that goes into the plume per PFT \f$[J]\f$
   
   ! internal work fields
   integer :: j
@@ -59,7 +59,10 @@ subroutine fireenergycl (tot_emit_dom,burnarea,fiengat,icc)  ! ,burnveg
       !	  toten = toten + (H * pftscaler(j) * A)
       ! end do
      toten = H * tot_emit_dom * A
-     fiengat = 0.2 * toten  ! [CW] see note below.
+     if(num_fires > 1.) then
+        toten = toten / num_fires   ! avg fire energy per fire
+     end if
+     fiengat = 0.2 * toten       ! [CW] see note below.
    else
      fiengat = 0.0
    end if

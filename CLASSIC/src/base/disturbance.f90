@@ -201,7 +201,7 @@ contains
     real, intent(out) :: emit_oc(ilg,icc)  !< organic carbon
     real, intent(out) :: emit_bc(ilg,icc)  !< black carbon fire emissions \f$[kg{species}/m2/s]\f$
     real, intent(out) :: burnarea(ilg)     !< total area burned, \f$km^2\f$
-    real, intent(out) :: fiengat(ilg)      !< fire plume energy using CFFEPS method \f$[J]\f$
+    real, intent(out) :: fiengat(ilg,icc)  !< fire plume energy using CFFEPS method per PFT \f$[J]\f$
     
     ! Local
     integer :: i, j, k, m, k1, k2, n
@@ -235,7 +235,7 @@ contains
     real :: anthro_ignitions(ilg)  !<
     real :: fire_supp(ilg)         !<
     real :: num_ignitions(ilg,icc)!<
-    real :: num_fires(ilg,icc)    !<
+    real :: num_fires(ilg,icc)    !< number of fires per PFT in each grid cell
     real :: hb_interm    !< interm calculation
     real :: hbratio(ilg) !< head to back ratio of ellipse
     real :: surface_duff_f(ilg)  !< fraction of biomass that is in the surface duff (grass brown leaves + litter)
@@ -349,7 +349,7 @@ contains
         emit_oc(i,j) = 0.0
         emit_bc(i,j) = 0.0
         burnvegf(i,j) = 0.0
-        fiengat(i) = 0.0        
+        fiengat(i,j) = 0.0        
 
         bterm_veg(i,j) = 0.0
         mterm_veg(i,j) = 0.0
@@ -572,15 +572,15 @@ contains
       !>
       !> This is not used in CTEM in general but we keep the code here for testing purposes
       !!
-      !! calculate natural and anthorpogenic ignitions/km2.day
+      !! calculate natural and anthropogenic ignitions/km2.day
       !! the constant 0.25 assumes not all c2g lightning hits causes ignitions, only 0.25 of them do
       !! the constant (1/30.4) converts c2g lightning from flashes/km2.month to flashes/km2.day
       !! MAKE SURE LIGHTNING IS IN UNITS OF FLASHES/KM2.MONTH
       !!
       !! Eqs. (4) and (5) of Li et al. 2012 doi:10.5194/bg-9-2761-2012 + also see corrigendum
 
-      ! natural_ignitions(i)=c2glgtng(i) * 0.25 * (1/30.4)
-      ! anthro_ignitions(i)=9.72E-4 * (1/30.4) * popdin(i) * (6.8 * (popdin(i)**(-0.6)) )
+       natural_ignitions(i)=c2glgtng(i) * 0.25 * (1/30.4)
+       anthro_ignitions(i)=9.72E-4 * (1/30.4) * popdin(i) * (6.8 * (popdin(i)**(-0.6)) )
 
       !> calculate fire suppression also as a function of population density.
       !! Li et al. (2012) formulation is quite similar to what we already use based
@@ -588,7 +588,7 @@ contains
       !! with our fire extingishing probability. Here, the fire suppression formulation
       !! is just by itself
 
-      ! fire_supp(i)=0.99 - ( 0.98*exp(-0.025*popdin(i)*(i)) )
+       fire_supp(i)=0.99 - ( 0.98*exp(-0.025*popdin(i)*(i)) )
 
       !> ----------------------- Number of fire calculations ----------------------//
     end do ! loop 400
@@ -605,16 +605,16 @@ contains
         !! This is not used in CTEM in general but we keep the code here for testing purposes
 	!! [CW] Note: uncommenting this and using it for fire energy/plume height calculations is desired.
         !!
-        !! calculate total number of ignitions based natural and anthorpogenic ignitions
+        !! calculate total number of ignitions based natural and anthropogenic ignitions
         !! for the whole grid cell
 
-        ! num_ignitions(i,j) = ( natural_ignitions(i) + anthro_ignitions(i) ) * fcancmx(i,j)*grclarea(i)
+         num_ignitions(i,j) = ( natural_ignitions(i) + anthro_ignitions(i) ) * fcancmx(i,j)*grclarea(i)
 
         !> finally calculate number of fire,noting that not all ignitions turn into fire
         !! because moisture and biomass may now allow that to happen,and some of those
         !! will be suppressed due to fire fighting efforts
 
-        ! num_fires(i,j) = num_ignitions(i,j)*(1-fire_supp(i))*bterm_veg(i,j)*mterm_veg(i,j)
+         num_fires(i,j) = num_ignitions(i,j)*(1-fire_supp(i))*bterm_veg(i,j)*mterm_veg(i,j)
         !>
         !> ----------------------- Number of fire calculations ----------------------//
 
@@ -965,10 +965,10 @@ contains
 	
 
 	if(cffeps_plume) then
-           !> calculate the fire plume energy from tot_emit_dom and burnarea
-           call fireenergycl(tot_emit_dom,burnarea(i),fien,icc) ! burnveg(i,j)
+           !> calculate the fire plume energy per PFT from tot_emit_dom (which is per PFT) and burnarea
+           call fireenergycl(tot_emit_dom,burnarea_veg(i,j),fien,icc,num_fires(i,j)) ! burnveg(i,j)
            ! write(*,*) 'fiengat =',fien
-	   fiengat(i) = fiengat(i)+ fien
+	   fiengat(i,j) = fiengat(i,j)+ fien
         endif
 
         if (Ncycle_on) then

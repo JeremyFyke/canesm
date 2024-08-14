@@ -499,7 +499,7 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: nimmobilveg_no3   !< nitrogen immobilization from NO3- to soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: fNnetlandveg   !< net terrestrial nitrogen flux, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: redcoeff_vcmax   !< reduction coefficient of V_c,max passed to the photosynthesis subroutine
-    real, intent(out), dimension(ilg)    :: fiengat          !< fire plume energy for plume height calculation \f$[J]\f$
+    real, intent(out), dimension(ilg,icc) :: fiengat          !< fire plume energy per PFT for plume height calculation \f$[J]\f$
     real, intent(out), dimension(ilg)    :: fabgat           !< total area burned due to fire\f$[km^2]\f$
 
     ! ---------------------------------------------

@@ -103,7 +103,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: emit_tc      !< total carbon
     real, dimension(nlat,nmos,icc) :: emit_oc      !< organic carbon
     real, dimension(nlat,nmos,icc) :: emit_bc      !< black carbon
-    real, dimension(nlat)          :: fienrow      !< fire energy \f$J\f$
+    real, dimension(nlat,nmos,icc) :: fienrow      !< fire energy per PFT \f$J\f$
     real, dimension(nlat)          :: fabrow       !< fire area burned \f$km^2\f$
     real, dimension(nlat)          :: elcgrow      !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
     real, dimension(nlat,nmos,icc) :: burnvegf     !< per PFT fraction burned of that PFT's area
@@ -432,7 +432,7 @@ module ctemStateVars
     real, dimension(ilg,icc) :: emit_tc    !< total carbon (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_oc    !< organic carbon (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_bc    !< black carbon (kg <species> $m^{-2}$$s^{-1}$)
-    real, dimension(ilg)     :: fiengat    !< fire energy \f$J\f$
+    real, dimension(ilg,icc) :: fiengat    !< fire energy per PFT \f$J\f$
     real, dimension(ilg)     :: fabgat     !< fire area burned \f$km^2\f$
     real, dimension(ilg)     :: elcggat    !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
     real, dimension(ilg)     :: burnfrac   !< areal :: fraction burned due to fire for every grid cell (%)

@@ -1305,7 +1305,7 @@ contains
       emit_tcrow        => vrot%emit_tc,                  & !< real, dimension(:,:,:) : 
       emit_ocrow        => vrot%emit_oc,                  & !< real, dimension(:,:,:) : 
       emit_bcrow        => vrot%emit_bc,                  & !< real, dimension(:,:,:) : 
-      fienrow           => vrot%fienrow,                  & !< real, dimension(:) : Fire energy \f$J\f$ 
+      fienrow           => vrot%fienrow,                  & !< real, dimension(:,:,:) : Fire energy per PFT \f$J\f$ 
       fabrow            => vrot%fabrow,                   & !< real, dimension(:) : Fire area burned \f$km^2\f$
       elcgrow           => vrot%elcgrow,                  & !< real, dimension(:) : online cloud-to-ground lightning \f$flashes/km^2/year\f$
       burnfracrow       => vrot%burnfrac,                 & !< real, dimension(:,:) : 
@@ -1528,7 +1528,7 @@ contains
       emit_tcgat        => vgat%emit_tc,                  & !< real, dimension(:,:) : 
       emit_ocgat        => vgat%emit_oc,                  & !< real, dimension(:,:) : 
       emit_bcgat        => vgat%emit_bc,                  & !< real, dimension(:,:) : 
-      fiengat           => vgat%fiengat,                  & !< real, dimension(:) : Fire energy \f$J\f$ 
+      fiengat           => vgat%fiengat,                  & !< real, dimension(:,:) : Fire energy per PFT \f$J\f$ 
       fabgat            => vgat%fabgat,                   & !< real, dimension(:) : Fire area burned \f$km^2\f$   
       elcggat           => vgat%elcggat,                  & !< real, dimension(:) : prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
       burnfracgat       => vgat%burnfrac,                 & !< real, dimension(:) : 
@@ -2045,14 +2045,6 @@ contains
                   nvgbiomas_veggat, &! InOut
                   fNnetlandveggat, redcoeff_vcmaxgat) ! Out
 
-!    ! [CW] Debugging:
-!    do j = 1,icc  
-!      do i=1,nml
-!	if (emit_bcgat(i,j) > 0.) then
-!	   write(*,*) 'emit_bcgat in mainCore.f90 after ctem call ',emit_bcgat(i,j)
-!	end if
-!      end do
-!    end do 
 
         ! Once a year,calculate the 14C lost to decay if using the 14C tracer.
         if (useTracer == 2 .and. &
@@ -2259,19 +2251,7 @@ contains
                 nimmobilveg_nh4gat, &
                 nimmobilveg_no3gat, &
                 fNnetlandveggat, redcoeff_vcmaxgat)
-    
-  !   ! [CW] Debugging:
-    if (ncount == nday) then
-     do j = 1,icc
-      do m = 1,nmos 
-        do i=1,nltest
-	 if (emit_bcrow(i,m,j) > 0.) then
-	   write(*,*) 'emit_bcrow in mainCore.f90 after ctems2 call ',emit_bcrow(i,m,j)
-	 end if
-	end do
-      end do
-     end do 
-    end if
+   
       
       end associate
     end if  ! if (ctem_on)
