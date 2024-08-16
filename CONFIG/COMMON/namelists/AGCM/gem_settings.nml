@@ -78,7 +78,7 @@
 
  &gem_cfgs
 
-  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=0.',
+  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20',
 /
 
  &dyn_fisl
