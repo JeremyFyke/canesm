@@ -52,4 +52,5 @@ sortie_p([FSR,FSRC,OLR,OLRC,FSAM,FLAM,FSAN,FLAN,
 
 sortie_p([DMC,DMCD,DMCU,SMC]                                   , grid, 1, levels, 1, steps, 3, accum)
 
-sortie_p([PWM]                                     , grid, 1, levels, 1, steps, 4, accum)
+sortie_p([PWM,VMXX]                                            , grid, 1, levels, 1, steps, 4, accum)
+sortie_p([VSXX]                                                , grid, 1, levels, 1, steps, 4)
