@@ -542,7 +542,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
          !! Preventing negative ngleafmas_ns(i,j) when nntchveg_l(i,j) < nleafns2sveg(i,j)
          if (ngleafmas_ns(i,j) + nntchveg_l(i,j) < nleafns2sveg(i,j)) then
-            write(6,*)'warning nleafns2sveg(i,j) exceeds avaliable leaf mass at i = ',i,' for pft = ',j
+            !write(6,*)'warning nleafns2sveg(i,j) exceeds avaliable leaf mass at i = ',i,' for pft = ',j
             nleafns2sveg(i,j) = max(0.0, ngleafmas_ns(i,j) + nntchveg_l(i,j))
             temp_ns(i,j) = nntchveg_l(i,j)
             temp_s(i,j) = 0.0
@@ -550,7 +550,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
          !! Preventing negative ngleafmas_ns(i,j) when nntchveg_l(i,j) > avaliable leaf pool
          if (ngleafmas_ns(i,j) + nntchveg_l(i,j) < 0.0) then
-            write(6,*)'warning nntchveg_l(i,j) exceeds avaliable leaf mass at i = ',i,' for pft = ',j
+            !write(6,*)'warning nntchveg_l(i,j) exceeds avaliable leaf mass at i = ',i,' for pft = ',j
             if(ngleafmas_s(i,j) > abs(ngleafmas_ns(i,j) + nntchveg_l(i,j))) then
                temp_s(i,j) = ngleafmas_ns(i,j) + nntchveg_l(i,j)
                temp_ns(i,j) = nntchveg_l(i,j) - temp_s(i,j)
@@ -671,7 +671,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
       !! Preventing negative nstemmass_ns(i,j) when nntchveg_s(i,j) < nstemns2sveg(i,j)
       if ((nstemmass_ns(i,j) + nntchveg_s(i,j)) < nstemns2sveg(i,j)) then
-         write(6,*)'warning nstemns2sveg(i,j) exceeds avaliable stem mass at i = ',i,' for pft = ',j
+         !write(6,*)'warning nstemns2sveg(i,j) exceeds avaliable stem mass at i = ',i,' for pft = ',j
           nstemns2sveg(i,j) = max(0.0, nstemmass_ns(i,j) + nntchveg_s(i,j))
           temp_ns(i,j) = nntchveg_s(i,j)
           temp_s(i,j) = 0.0
@@ -679,7 +679,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
       !! Preventing negative nstemmass_ns(i,j) when nntchveg_s(i,j) > avaliable stem pool
       if (nstemmass_ns(i,j) + nntchveg_s(i,j) < 0.0) then
-         write(6,*)'warning nntchveg_s(i,j) exceeds avaliable stem mass at i = ',i,' for pft = ',j
+         !write(6,*)'warning nntchveg_s(i,j) exceeds avaliable stem mass at i = ',i,' for pft = ',j
          if(nstemmass_s(i,j) > abs(nstemmass_ns(i,j) + nntchveg_s(i,j))) then
             temp_s(i,j) = nstemmass_ns(i,j) + nntchveg_s(i,j)
             temp_ns(i,j) = nntchveg_s(i,j) - temp_s(i,j)
@@ -790,7 +790,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
       !! B) Preventing negative nrootmass_ns(i,j) when nntchveg_r(i,j) < nrootns2sveg(i,j)
       if ((nrootmass_ns(i,j) + nntchveg_r(i,j)) < nrootns2sveg(i,j)) then
-          write(6,*)'warning nrootns2sveg(i,j) exceeds avaliable root mass at i = ',i,' for pft = ',j
+          !write(6,*)'warning nrootns2sveg(i,j) exceeds avaliable root mass at i = ',i,' for pft = ',j
           nrootns2sveg(i,j) = max(0.0, nrootmass_ns(i,j) + nntchveg_r(i,j))
           temp_ns(i,j) = nntchveg_r(i,j)
           temp_s(i,j) = 0.0
@@ -798,7 +798,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
       !! Preventing negative ntoormass_ns(i,j) when nntchveg_r(i,j) > avaliable root pool
       if (nrootmass_ns(i,j) + nntchveg_r(i,j) < 0.0) then
-         write(6,*)'warning nntchveg_r(i,j) exceeds avaliable root mass at i = ',i,' for pft = ',j
+         !write(6,*)'warning nntchveg_r(i,j) exceeds avaliable root mass at i = ',i,' for pft = ',j
          if(nrootmass_s(i,j) > abs(nrootmass_ns(i,j) + nntchveg_r(i,j))) then
             temp_s(i,j) = nrootmass_ns(i,j) + nntchveg_r(i,j)
             temp_ns(i,j) = nntchveg_r(i,j) - temp_s(i,j)
