@@ -21,10 +21,12 @@
   sim_stop_hour = 0
   sim_stop_min = 0
   cpl_use_initial_conditions = .false.       ! If true, the coupler is initialized from initial conditions
-  write_history = .true.                    ! If true, write coupler fields every step
+  write_history = .false.                    ! If true, write coupler fields every step
   yyg_correction_type = "goddard_weighting" ! When using gem (see use_gem), 'goddard_weighting' or 'full_seam_ones' are supported
+  use_routehandle_files=.false.             ! If true, the coupler is will produce the routing files at the first jobs
+                                            !  and used them to initialize the regrid information for th next job. 
   cpl_river_route = .true.
-  write_history_river = .true.
+  write_history_river = .false.
 /
 
 &comm_coupler_par
@@ -150,6 +152,7 @@
     ocn_var_list(18)= "OIceEvap", "NEMO", "Solid Evaporation Over Ice (sublimation)",       "kg m-2 s-1",     0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
     ocn_var_list(19)= "O_Wind10", "NEMO", "10 Meter Wind Speed Over Ocean",                 "m s-1",          0,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
     ocn_var_list(20)= "O_dQnsdT", "NEMO", "Non_solar sensitivity to temp over sea ice",     "W m-2 K-1",      0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(21)= "O_Runoff", "NEMO", "Runoff Into Ocean",                              "kg m-2 s-1",     0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
     ocn_var_list(22)= "O_AtmCO2", "NEMO", "CO2 Concentration (from Atm)",                   "ppm",            288,  "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
     ocn_var_list(23)= "O_MSLP",   "NEMO", "Mean Sea Level Pressure",                        "atm",            1,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
 

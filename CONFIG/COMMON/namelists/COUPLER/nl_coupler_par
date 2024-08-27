@@ -20,12 +20,12 @@
   sim_stop_hour = 0
   sim_stop_min = 0
   cpl_use_initial_conditions = .false.      ! If true, the coupler is initialized from initial conditions
-  cpl_river_route = .false.               ! If true, do river routing calculations in CanCPL (instead of getting ocean outflow from agcm)
   write_history = .true.                    ! If true, write coupler fields every step
   yyg_correction_type = "goddard_weighting" ! When using gem (see use_gem), 'goddard_weighting' or 'full_seam_ones' are supported
   use_routehandle_files=.false.             ! If true, the coupler is will produce the routing files at the first jobs
                                             !  and used them to initialize the regrid information for th next job. 
   cpl_river_route = .false.               ! If true, do river routing calculations in CanCPL (instead of getting ocean outflow from agcm)
+  write_history_river = .false.
 /
 
 &comm_coupler_par
@@ -46,10 +46,10 @@
   nlat_a = 64               ! number of poitns in the meridional direction for the atmosphere
   olap_a = 1                ! number of points that overlap in the zonal direction for the atmosphere
   nlon_o = 360              ! number of points in the zonal direction for the ocean
-  nlat_o = 291              ! number of points in meridional direction for the ocean
+  nlat_o = 331              ! number of points in meridional direction for the ocean
   olap_o = 2                ! number of points that overlap in the zonal direction for the ocean
   nlon_i = 360              ! number of points in the zonal direction for the ice
-  nlat_i = 291              ! number of points in meridional direction for the ice
+  nlat_i = 331              ! number of points in meridional direction for the ice
   olap_i = 0                ! number of points that overlap in the zonal direction for the ice
   nlon_r = 720
   nlat_r = 360
