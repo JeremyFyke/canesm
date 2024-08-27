@@ -1,4 +1,4 @@
-{ //demonstrates the setting of diagnostic and sequencing parameters in an experiment
+{ /* Deprecated and not functional demonstrates the setting of diagnostic and sequencing parameters in an experiment */
     "experiments" : {
         "cmip6-piControl":{
             "experiment_id": "piControl",

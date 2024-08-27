@@ -1,0 +1,24 @@
+{
+    "post-processing" : {
+        "postproc_rtd-only" : { /* this is the diagnostics "profile" name. Different diagnostics profiles 
+                         can be defined and run */
+            "inherits_from" : "postproc_default",
+
+            "netcdf_conversion" : {
+                "with_netcdf_conv" :  "0"
+            },
+            "canam_diagnostics" : {
+                "with_diag" :  0,
+                "with_dpar" :  0,
+                "with_gcmpak" :  1,
+                "with_time_series" :  0            
+            },
+            "nemo_diagnostics" : {
+                "with_rbld_nemo" :  1,
+                "with_nemo_diag" :  0,
+                "with_nemo_bgc_diag" :  0,
+                "with_nemoval_diag" :  0
+            }
+        }
+    }
+}
