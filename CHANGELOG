@@ -1,3 +1,6 @@
+- 2024-03-15: Update coupler / nemo interactions to ignore the repeated NEMO northfold, meaning that the
+                latitude limit for nemo was reduced by one.
+
 - 2023-05-02: CanESM runs now store run source directories (typically on homeords) under a canesm_runs
                 subdirectory. Additionally, the data directories are now also stored under a canesm_runs
                 directory.
