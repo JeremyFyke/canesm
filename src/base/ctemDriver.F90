@@ -1145,7 +1145,7 @@ contains
     !! Prepare additional CMIP6 output variables related to land use change
     do i = il1,il2 ! loop 198
        cproduct(i) = litrmass(i,iccp2,1) + soilcmas(i,iccp2,1) !< LUC products in paper and furniture pools
-       fproductdecomp(i) = ltresveg(i,iccp2,1) - scresveg(i,iccp2,1) !< Decomposition of LUC product pools
+       fproductdecomp(i) = ltresveg(i,iccp2,1) + scresveg(i,iccp2,1) !< Decomposition of LUC product pools
     enddo ! loop 198
 
     !! Prepare additional CMIP6 output variables, cleaf, cstem, croot, nppleaf, nppstem, npproot 
