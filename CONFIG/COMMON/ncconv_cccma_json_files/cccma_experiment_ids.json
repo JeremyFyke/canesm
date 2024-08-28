@@ -1328,7 +1328,6 @@
              "none"
         ]
     },
-<<<<<<< HEAD
     "cantods":{
         "activity_id":[
             "OMIP",
@@ -1350,7 +1349,6 @@
         "sub_experiment_id":[
              "none"
         ]
-=======
     "racControl":{
         "activity_id":[
             "CMIP"
@@ -1379,7 +1377,6 @@
             "none"
         ],
         "tier":"3"
->>>>>>> CanESM/nemo4-cancpl-integration
     }
 
 }
