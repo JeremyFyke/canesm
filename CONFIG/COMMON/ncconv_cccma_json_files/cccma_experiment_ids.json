@@ -1328,6 +1328,7 @@
              "none"
         ]
     },
+<<<<<<< HEAD
     "cantods":{
         "activity_id":[
             "OMIP",
@@ -1349,6 +1350,36 @@
         "sub_experiment_id":[
              "none"
         ]
+=======
+    "racControl":{
+        "activity_id":[
+            "CMIP"
+        ],
+        "additional_allowed_model_components":[
+            "AER",
+            "CHEM",
+            "BGC"
+        ],
+        "description":"Repeated annual cycle with external forcings at year and CO2 forcing at year",
+        "end_year":"",
+        "experiment":"repeated annual cycle",
+        "experiment_id":"racControl",
+        "min_number_yrs_per_sim":"500",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "required_model_components":[
+            "AOGCM"
+        ],
+        "start_year":"",
+        "sub_experiment_id":[
+            "none"
+        ],
+        "tier":"3"
+>>>>>>> CanESM/nemo4-cancpl-integration
     }
 
 }
