@@ -1163,57 +1163,57 @@ contains
     end do ! loop 199
 
 
-!#if !defined without_agcm_
-!    !----------------------------------------------------- \
-!    ! When running coupled to CanESM (32bit), 
-!    ! adjust gpp and autores (forced C conservation) and other fluxes to
-!    ! make them consistent with forced C conservation changes
-!    ! adjusting only GPP and autores because that's where the non C conservation
-!    ! bug appears to be.
-!
-!    do i = il1,il2 ! loop 200
-!      ! the diff1 in previous and current vgbiomas is meant to be explained by
-!      ! diff2. However, if LUC in on then deforested biomass must be added to
-!      ! diff1 because that loss is not explained by diff2 and should not be used
-!      ! to adjust gpp and autores 
-!      diff1 = vgbiomas(i) - pvgbioms(i) + (lucemcom(i) + lucltrin(i) + lucsocin(i)) * (deltat/963.62)
-!      diff2 = (gpp(i) - autores(i) - litrfall(i) - &
-!              dstcemls1(i) - repro_cost_g(i)) * (deltat/963.62)
-!
-!      if ( (gpp(i)+autores(i)).gt.0.0 ) then
-!        t1=gpp(i)/(gpp(i)+autores(i))
-!        t2=autores(i)/(gpp(i)+autores(i))
-!      else
-!        t1=0.0
-!        t2=0.0
-!      endif
-!      diff3=diff1-diff2
-!
-!      t4=diff3*t1*(963.62/deltat)
-!      gpp(i)=gpp(i)+t4
-!      t4=diff3*t2*(963.62/deltat)
-!      autores(i)=autores(i)-t4
-!
-!      npp(i)=gpp(i)-autores(i) 
-!      nep(i)=npp(i)-hetrores(i) 
-!      nbp(i)=nep(i) - dstcemls2(i) - ltresveg(i,iccp2,1) - scresveg(i,iccp2,1) - lucemcom(i)
-!      if ( (rg(i)+rm(i)).gt.0 ) then
-!        t1=rg(i)/(rg(i)+rm(i))
-!        t2=rm(i)/(rg(i)+rm(i))
-!        rg(i)=t1*autores(i) 
-!        rm(i)=t2*autores(i) 
-!      endif
-!      if ( rm(i).gt.0 ) then
-!        t1=rml(i)/(rml(i)+rms(i)+rmr(i))
-!        t2=rms(i)/(rml(i)+rms(i)+rmr(i))
-!        t3=rmr(i)/(rml(i)+rms(i)+rmr(i))
-!        rml(i)=t1*rm(i)
-!        rms(i)=t2*rm(i)
-!        rmr(i)=t3*rm(i)
-!      endif
-!    enddo  ! loop 200   
-!    !----------------------------------------------------- /
-!#endif
+#if !defined without_agcm_
+    !----------------------------------------------------- \
+    ! When running coupled to CanESM (32bit), 
+    ! adjust gpp and autores (forced C conservation) and other fluxes to
+    ! make them consistent with forced C conservation changes
+    ! adjusting only GPP and autores because that's where the non C conservation
+    ! bug appears to be.
+
+    do i = il1,il2 ! loop 200
+      ! the diff1 in previous and current vgbiomas is meant to be explained by
+      ! diff2. However, if LUC in on then deforested biomass must be added to
+      ! diff1 because that loss is not explained by diff2 and should not be used
+      ! to adjust gpp and autores 
+      diff1 = vgbiomas(i) - pvgbioms(i) + (lucemcom(i) + lucltrin(i) + lucsocin(i)) * (deltat/963.62)
+      diff2 = (gpp(i) - autores(i) - litrfall(i) - &
+              dstcemls1(i) - repro_cost_g(i)) * (deltat/963.62)
+
+      if ( (gpp(i)+autores(i)).gt.0.0 ) then
+        t1=gpp(i)/(gpp(i)+autores(i))
+        t2=autores(i)/(gpp(i)+autores(i))
+      else
+        t1=0.0
+        t2=0.0
+      endif
+      diff3=diff1-diff2
+
+      t4=diff3*t1*(963.62/deltat)
+      gpp(i)=gpp(i)+t4
+      t4=diff3*t2*(963.62/deltat)
+      autores(i)=autores(i)-t4
+
+      npp(i)=gpp(i)-autores(i) 
+      nep(i)=npp(i)-hetrores(i) 
+      nbp(i)=nep(i) - dstcemls2(i) - ltresveg(i,iccp2,1) - scresveg(i,iccp2,1) - lucemcom(i)
+      if ( (rg(i)+rm(i)).gt.0 ) then
+        t1=rg(i)/(rg(i)+rm(i))
+        t2=rm(i)/(rg(i)+rm(i))
+        rg(i)=t1*autores(i) 
+        rm(i)=t2*autores(i) 
+      endif
+      if ( rm(i).gt.0 ) then
+        t1=rml(i)/(rml(i)+rms(i)+rmr(i))
+        t2=rms(i)/(rml(i)+rms(i)+rmr(i))
+        t3=rmr(i)/(rml(i)+rms(i)+rmr(i))
+        rml(i)=t1*rm(i)
+        rms(i)=t2*rm(i)
+        rmr(i)=t3*rm(i)
+      endif
+    enddo  ! loop 200   
+    !----------------------------------------------------- /
+#endif
  
     !> At this stage we have all required fluxes in u-mol co2/m2.sec and initial (loop 140 and 145)
     !! and updated sizes of all pools (in \f$(kg C/m^2)\f$). Now we call the balcar subroutine and make sure
