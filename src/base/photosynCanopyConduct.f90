@@ -9,7 +9,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                                   THFC, THLW, FCANCMX, L2MAX, NOL2PFTS, & !In
                                   REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, & !In
                                   DAYL, DAYL_MAX, ipeatland, & ! In 
-                                  VCMAX0, CO2I1, CO2I2, & ! In/Out
+                                  VCMAX0_OUT, CO2I1, CO2I2, & ! In/Out
                                   RC, AN_VEG, RML_VEG, AVE_SM_FUNC) ! Out
 
   use classicParams, only : KN, TUP, TLOW, alpha_phtsyn, omega_phtsyn, &
@@ -58,7 +58,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                                        !! FCANCMX DOESN'T CHANGE, UNLESS OF COURSE ITS CHANGED BY LAND USE CHANGE OR DYNAMIC VEGETATION.
   real, intent(in) :: COSZS(ILG)   !< COS OF ZENITH ANGLE
   real, intent(in) :: XDIFFUS(ILG) !< FRACTION OF DIFFUSED PAR
-  real, intent(inout) :: VCMAX0(ILG,ICC)  !< Max. N-dependent photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+  real, intent(inout) :: VCMAX0_OUT(ILG,ICC)  !< Max. N-dependent photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
   real, intent(inout) :: CO2I1(ILG,ICC)   !< INTERCELLULAR \f$CO_2\f$ CONCENTRATION FROM THE PREVIOUS TIME STEP WHICH GETS UPDATED FOR THE SINGLE LEAF OR THE SUNLIT PART OF THE TWO LEAF MODEL
   real, intent(inout) :: CO2I2(ILG,ICC)   !< INTERCELLULAR \f$CO_2\f$ CONCENTRATION FOR THE SHADED PART OF THE TWO LEAF MODEL FROM THE PREVIOUS TIME STEP
   real, intent(out) :: RC(ILG)      !< GRID-AVERAGED STOMATAL RESISTANCE, S/M
@@ -93,7 +93,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
 
   real, DIMENSION(ILG,ICC)  :: USEAILCG, VMAXC, JE3, TOT_RMAT, VMUNS1, VMUNS2, VMUNS3, &
                                             VMUNS, FPAR, JC, JC1, JC2, JC3, JE, JE1, JE2, JS, A_VEG, &
-                                           RC_VEG, GCTU, GCMIN, GCMAX, VPD_TERM, CO2LS, GC, VM, CO2I, PREV_CO2I
+                                           RC_VEG, GCTU, GCMIN, GCMAX, VPD_TERM, CO2LS, GC, VM, CO2I, PREV_CO2I, VCMAX0
   
   real, DIMENSION(ILG,IG) :: SM_FUNC, SM_FUNC2
 
@@ -265,6 +265,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
         USEAILCG(I,J) = 0.0
         NGLEAFMAS0(I,J) = 0.0
         VCMAX0(I,J) = 0.0
+        VCMAX0_OUT(I,J) = 0.0
       end do ! loop 220
     end do ! loop 230
   end if
@@ -523,6 +524,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
 	          call errorHandler('PHTSYN', - 1)
           end if
 
+          VCMAX0_OUT(i,m) = vcmax0(i,m)
           vmaxc(i,m) = vcmax0(i,m) * fpar(i,m)
 
           if (LEAFOPT == 2) then
@@ -838,6 +840,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
     N_EFFECT(I) = MIN(1.0,N_EFFECT(I))
 
     if (Ncycle_on .and. NcycleConnect_on) N_EFFECT(I) = 1.0
+    VCMAX0_OUT(i,:) = VCMAX0_OUT(i,:) * N_EFFECT(I)
 
   end do ! loop 641
   !>
