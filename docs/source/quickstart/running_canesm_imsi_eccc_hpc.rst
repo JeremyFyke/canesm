@@ -10,11 +10,24 @@ ECCC U2 system. This guide is relying on a model configuration system in
 development called *imsi*, which is in alpha testing to replace config-canesm.
 You should use the ppp's for imsi work (for now).
 
-To get a pre-installed, stable version of imsi, and some required modules:
+Accessing IMSI Commands
+-------------------------
+To interface with imsi, we provide group cli environments to call imsi functions from.
+
+To activate the CLI environments, users have two options. These options differ in how environments are created around imsi.
+
+1. The "Pythonpath" environment. This adds the version of imsi under CCCma_tools to the pythonpath. This is the default environment after issuing `imsi setup ...` commands.
 
 .. code-block:: bash
 
-    source /home/scrd102/cccma_libs/imsi/imsi_cccma_v0.3.0/bin/activate
+    source /home/scrd102/cccma_libs/imsi/pyenv_3.9_imsi-cli-pp_2024-08-23/bin/activate
+
+2. The virtual environment. This installs imsi from its source location into a virtual environment which is used in all subsequent imsi commands.
+
+.. code-block:: bash
+
+    source /home/scrd102/cccma_libs/imsi/pyenv_3.9_imsi-cli-uv_2024-08-23//bin/activate
+
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
@@ -57,7 +70,6 @@ Note as of writing, this imsi system is using a simple shell sequencer (SSS) to 
 not maestro (or cylc). Additional sequencing capability will be added in future. For now SSS
 is being used for testing. Under SSS the model in 1 year chunks, followed by a single large
 diagnostics job, which also will run in 1 year chunks.
-
 
 .. rubric:: Footnotes
 
