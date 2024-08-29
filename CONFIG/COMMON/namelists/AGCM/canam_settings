@@ -269,7 +269,7 @@
                                                ! are set to ap_rkmn (value for momentum). Default is "equal" as of CanAM-5.2
       
       ! Affects deep convection scheme
-      scheme_deep_conv = "AED"                  ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
+      scheme_deep_conv = "ZM"                  ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
                                                ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
 
 /
