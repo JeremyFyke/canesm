@@ -137,6 +137,4 @@
  zt = 2.0,
  zu = 10.0,
  cplocn_l = .true.
- agcm_river_routing = .false.
- biogeochem = .true.
 /
