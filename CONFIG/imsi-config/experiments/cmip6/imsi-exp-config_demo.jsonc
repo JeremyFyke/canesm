@@ -1,0 +1,35 @@
+{ /* Deprecated and not functional demonstrates the setting of diagnostic and sequencing parameters in an experiment */
+    "experiments" : {
+        "cmip6-piControl":{
+            "experiment_id": "piControl",
+            "subexperiment_id" : "none", 
+            "activity_id": "CMIP",
+            "mip_era": "CMIP6",
+            "model_config" : "ESM",    
+            "inherits_from": "",
+            "start_time": "6000",
+            "end_time":"6010",
+            "parent_runid" : "v510-pict",
+            "parent_branch_time" : "5999_m12",
+            "supported_models": ["canesm51_p1"],            
+            "components": {},
+            "diagnostics" : {
+                "netcdf_conversion" : {
+                    "with_netcdf_conv" :  "0",
+                    "override_source_id": "neil"
+                }
+            },
+            "sequencing" : {
+                "sequencing_flow" : {
+                    "jobs": {
+                        "agcm_runtime_diag" : {
+                            "resources" : {
+                                "memory" : "999GB"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -4,6 +4,7 @@
          diagnostics */
         "basemodel": { //basemodel is used to define settings associated with all models defined.
             //These variables are used in scripting, largely to construct filenames.
+            "postproc_profile" : "postproc_default", // postprocessing config to use.
             "uxxx": "mc",
             "prefix": "mc_${runid}",
             "model_filename_prefix" : "${prefix}_${chunk_start_YYYY}_m${chunk_start_MM}_",

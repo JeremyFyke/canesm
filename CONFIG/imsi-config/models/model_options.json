@@ -1,16 +1,35 @@
 {
     "model_options" :{
-        "restart_config": {
-            "p2-pictrl" :{
-                "compset_config" : {
-                    "parent_runid" : "p2-pictrl",
-                    "parent_branch_time" : "5549_m12"
+        "output_level": {
+            "0" : {},
+            "1" :{
+                "merged_model_experiment" : { 
+                    "postproc_profile" : "postproc_output-level-gt-1",
+                    "components": {
+                        "CanNEMO":{
+                            "namelists" : {
+                                "namelist":{"namptr" : {"ln_diaptr"  : ".true."}
+                                }
+                            }
+                        }
+                    }
                 }
             }
         },
         "pe_config": {
             "2+4" :{
-                "compset_config" : { 
+                "sequencing" : {
+                    "sequencing_flow" : {
+                        "jobs" : {
+                            "model_run" :
+                                { "resources" : {
+                                    "processors" : "224"
+                                }
+                            }
+                        }
+                    }    
+                },
+                "merged_model_experiment" : { 
                     "components": {
                         "CanAM": {
                             "resources" : {
@@ -44,7 +63,7 @@
                 }
             },
             "3+4" :{
-                "compset_config" : { 
+                "merged_model_experiment" : { 
                     "components": {
                         "CanAM": {
                             "resources" : {
@@ -78,7 +97,7 @@
                 }
             },
             "4+4" :{
-                "compset_config" : { 
+                "merged_model_experiment" : { 
                     "components": {
                         "CanAM": {
                             "resources" : {
@@ -112,7 +131,7 @@
                 }
             },
       			"2+2" :{
-                "compset_config" : { 
+                "merged_model_experiment" : { 
                     "components": {
                         "CanAM": {
                             "resources" : {
@@ -146,7 +165,7 @@
                 }
             },
       			"2+3" :{
-                "compset_config" : { 
+                "merged_model_experiment" : { 
                     "components": {
                         "CanAM": {
                             "resources" : {
@@ -180,7 +199,7 @@
                 }
             },
       			"2+5" :{
-                "compset_config" : { 
+                "merged_model_experiment" : { 
                     "components": {
                         "CanAM": {
                             "resources" : {
