@@ -5,7 +5,7 @@
             "inherits_from" : "postproc_default",
 
             "netcdf_conversion" : {
-                "with_netcdf_conv" :  "0"
+                "with_netcdf_conv" : 0
             },
             "canam_diagnostics" : {
                 "with_diag" :  0,
