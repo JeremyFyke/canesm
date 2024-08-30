@@ -213,6 +213,9 @@
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
       pam_step_factor = 2                      ! PAM time-step skipping factor
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
+      lightning = .false.                      ! lightning scheme from Etton-Bohm et al (2021) for fire ignition in CTEM and for NOx emissions in gas chemistry.
+      ctem_fire = .false.                      ! Use CTEM fire emissions for atmospheric aerosols (.true.) instead of the input fire emissions
+      cffeps_plume = .false.                   ! Use CFFEPS fire plume height calculation (.true.) instead of the default vertical distribution (.false.)
       agcm_classic = .true.                    ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
       switch_shallow_convection = .true.       ! Turn on/off the shallow convection scheme (defaul is .true.)
 
