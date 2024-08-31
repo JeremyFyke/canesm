@@ -276,8 +276,8 @@ contains
                      fcanrow, pftexistrow, ccrow, mmrow, &
                      emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                      emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
-                     emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
-		     fienrow, fabrow, elcgrow,  &
+                     emit_tpmrow, emit_tcrow, emit_bcrow, emit_ocrow, emit_so2row, &
+                     fienrow, fabrow, elcgrow,  &
                      btermrow, ltermrow, mtermrow, &
                      nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                      soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
@@ -372,7 +372,7 @@ contains
                      fcangat, pftexistgat, ccgat, mmgat, &
                      emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                      emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
-                     emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
+                     emit_tpmgat, emit_tcgat, emit_bcgat, emit_ocgat, emit_so2gat, &
 		     fiengat, fabgat, elcggat,  &
                      btermgat, ltermgat, mtermgat, &
                      nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
@@ -518,7 +518,7 @@ contains
                          emit_h2row(nlat,nmos,icc), emit_noxrow(nlat,nmos,icc), &
                          emit_n2orow(nlat,nmos,icc), emit_nh3row(nlat,nmos,icc), emit_pm25row(nlat,nmos,icc), &
                          emit_tpmrow(nlat,nmos,icc), emit_tcrow(nlat,nmos,icc), &
-                         emit_ocrow(nlat,nmos,icc), emit_bcrow(nlat,nmos,icc), &
+                         emit_bcrow(nlat,nmos,icc), emit_ocrow(nlat,nmos,icc), emit_so2row(nlat,nmos,icc), &
                          fienrow(nlat,nmos,icc), fabrow(nlat), elcgrow(nlat), &
 			 burnvegfrow(nlat,nmos,icc), btermrow(nlat,nmos,icc), &
                          ltermrow(nlat,nmos), mtermrow(nlat,nmos,icc)
@@ -617,9 +617,9 @@ contains
                         emit_h2gat(ilg,icc), emit_noxgat(ilg,icc), &
                         emit_n2ogat(ilg,icc), emit_nh3gat(ilg,icc), emit_pm25gat(ilg,icc), &
                         emit_tpmgat(ilg,icc), emit_tcgat(ilg,icc), &
-                        emit_ocgat(ilg,icc), emit_bcgat(ilg,icc), &
+                        emit_bcgat(ilg,icc), emit_ocgat(ilg,icc), emit_so2gat(ilg,icc), &
                         fiengat(ilg,icc), fabgat(ilg), elcggat(ilg), &
-			burnvegfgat(ilg,icc), btermgat(ilg,icc), &
+                        burnvegfgat(ilg,icc), btermgat(ilg,icc), &
                         ltermgat(ilg), mtermgat(ilg,icc)
 
     !
@@ -1004,12 +1004,13 @@ contains
         emit_pm25row(ilmos(k),jlmos(k),l)   = emit_pm25gat(k,l)
         emit_tpmrow(ilmos(k),jlmos(k),l)    = emit_tpmgat(k,l)
         emit_tcrow(ilmos(k),jlmos(k),l)     = emit_tcgat(k,l)
-        emit_ocrow(ilmos(k),jlmos(k),l)     = emit_ocgat(k,l)
         emit_bcrow(ilmos(k),jlmos(k),l)     = emit_bcgat(k,l)
-	fienrow(ilmos(k),jlmos(k),l)        = fiengat(k,l)
-	fabrow(ilmos(k))                    = fabgat(k)
+        emit_ocrow(ilmos(k),jlmos(k),l)     = emit_ocgat(k,l)
+        emit_so2row(ilmos(k),jlmos(k),l)    = emit_so2gat(k,l)
+        fienrow(ilmos(k),jlmos(k),l)        = fiengat(k,l)
+        fabrow(ilmos(k))                    = fabgat(k)
         elcgrow(ilmos(k))                   = elcggat(k)
-	burnvegfrow(ilmos(k),jlmos(k),l)    = burnvegfgat(k,l)
+        burnvegfrow(ilmos(k),jlmos(k),l)    = burnvegfgat(k,l)
 
         tracergLeafMassrot(ilmos(k),jlmos(k),l) = tracergLeafMassgat(k,l)
         tracerbLeafMassrot(ilmos(k),jlmos(k),l) = tracerbLeafMassgat(k,l)
@@ -1168,8 +1169,8 @@ contains
                      gppveggat, nepveggat, nppveggat, &
                      emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                      emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
-                     emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
-		     fiengat, fabgat, elcggat, &
+                     emit_tpmgat, emit_tcgat, emit_bcgat, emit_ocgat, emit_so2gat, &
+                     fiengat, fabgat, elcggat, &
                      btermgat, ltermgat, mtermgat, &
                      nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                      soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
@@ -1245,8 +1246,8 @@ contains
                      gppvegrow, nepvegrow, nppvegrow, &
                      emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                      emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
-                     emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
-		     fienrow, fabrow, elcgrow, &
+                     emit_tpmrow, emit_tcrow, emit_bcrow, emit_ocrow, emit_so2row, &
+                     fienrow, fabrow, elcgrow, &
                      btermrow, ltermrow, mtermrow, &
                      nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                      soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
@@ -1382,8 +1383,8 @@ contains
                          emit_h2gat(ilg,icc), emit_noxgat(ilg,icc), &
                          emit_n2ogat(ilg,icc), emit_nh3gat(ilg,icc), emit_pm25gat(ilg,icc), &
                          emit_tpmgat(ilg,icc), emit_tcgat(ilg,icc), &
-                         emit_ocgat(ilg,icc), emit_bcgat(ilg,icc), &
-			 fiengat(ilg,icc), fabgat(ilg), elcggat(ilg), &
+                         emit_bcgat(ilg,icc), emit_ocgat(ilg,icc), emit_so2gat(ilg,icc), &
+                         fiengat(ilg,icc), fabgat(ilg), elcggat(ilg), &
                          burnvegfgat(ilg,icc), btermgat(ilg,icc), &
                          ltermgat(ilg), mtermgat(ilg,icc), &
                          popdingat(ilg)
@@ -1473,8 +1474,8 @@ contains
                         emit_h2row(nlat,nmos,icc), emit_noxrow(nlat,nmos,icc), &
                         emit_n2orow(nlat,nmos,icc), emit_nh3row(nlat,nmos,icc), emit_pm25row(nlat,nmos,icc), &
                         emit_tpmrow(nlat,nmos,icc), emit_tcrow(nlat,nmos,icc), &
-                        emit_ocrow(nlat,nmos,icc), emit_bcrow(nlat,nmos,icc), &
-			fienrow(nlat,nmos,icc), fabrow(nlat), elcgrow(nlat), &
+                        emit_bcrow(nlat,nmos,icc), emit_ocrow(nlat,nmos,icc), emit_so2row(nlat,nmos,icc), &
+                        fienrow(nlat,nmos,icc), fabrow(nlat), elcgrow(nlat), &
                         burnvegfrow(nlat,nmos,icc), btermrow(nlat,nmos,icc), &
                         ltermrow(nlat,nmos), mtermrow(nlat,nmos,icc), &
                         popdinrow(nlat,nmos)
@@ -1777,11 +1778,12 @@ contains
         emit_pm25gat(k,l) = emit_pm25row(ilmos(k),jlmos(k),l)
         emit_tpmgat(k,l)  = emit_tpmrow(ilmos(k),jlmos(k),l)
         emit_tcgat(k,l)   = emit_tcrow(ilmos(k),jlmos(k),l)
-        emit_ocgat(k,l)   = emit_ocrow(ilmos(k),jlmos(k),l)
         emit_bcgat(k,l)   = emit_bcrow(ilmos(k),jlmos(k),l)
-	fiengat(k,l)      = fienrow(ilmos(k),jlmos(k),l)
-	fabgat(k)         = fabrow(ilmos(k))
-	elcggat(k)        = elcgrow(ilmos(k))
+        emit_ocgat(k,l)   = emit_ocrow(ilmos(k),jlmos(k),l)
+        emit_so2gat(k,l)  = emit_so2row(ilmos(k),jlmos(k),l)
+        fiengat(k,l)      = fienrow(ilmos(k),jlmos(k),l)
+        fabgat(k)         = fabrow(ilmos(k))
+        elcggat(k)        = elcgrow(ilmos(k))
         burnvegfgat(k,l)  = burnvegfrow(ilmos(k),jlmos(k),l)
         bnfantgat(k,l)   = bnfantrow(ilmos(k),jlmos(k),l)
         bnfnatgat(k,l)   = bnfnatrow(ilmos(k),jlmos(k),l)

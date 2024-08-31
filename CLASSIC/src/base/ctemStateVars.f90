@@ -101,8 +101,9 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: emit_pm25    !< particulate matter less than 2.5 um in diameter
     real, dimension(nlat,nmos,icc) :: emit_tpm     !< total particulate matter
     real, dimension(nlat,nmos,icc) :: emit_tc      !< total carbon
-    real, dimension(nlat,nmos,icc) :: emit_oc      !< organic carbon
     real, dimension(nlat,nmos,icc) :: emit_bc      !< black carbon
+    real, dimension(nlat,nmos,icc) :: emit_oc      !< organic carbon
+    real, dimension(nlat,nmos,icc) :: emit_so2     !< sulfur dioxide
     real, dimension(nlat,nmos,icc) :: fienrow      !< fire energy per PFT \f$J\f$
     real, dimension(nlat)          :: fabrow       !< fire area burned \f$km^2\f$
     real, dimension(nlat)          :: elcgrow      !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
@@ -430,8 +431,9 @@ module ctemStateVars
     real, dimension(ilg,icc) :: emit_pm25  !< particulate matter less than 2.5 um in diameter (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_tpm   !< total particulate matter (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_tc    !< total carbon (kg <species> $m^{-2}$$s^{-1}$)
-    real, dimension(ilg,icc) :: emit_oc    !< organic carbon (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_bc    !< black carbon (kg <species> $m^{-2}$$s^{-1}$)
+    real, dimension(ilg,icc) :: emit_oc    !< organic carbon (kg <species> $m^{-2}$$s^{-1}$)
+    real, dimension(ilg,icc) :: emit_so2   !< sulfur dioxide (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: fiengat    !< fire energy per PFT \f$J\f$
     real, dimension(ilg)     :: fabgat     !< fire area burned \f$km^2\f$
     real, dimension(ilg)     :: elcggat    !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
@@ -900,8 +902,9 @@ contains
     vrot%emit_pm25 = 0.0
     vrot%emit_tpm = 0.0
     vrot%emit_tc = 0.0
-    vrot%emit_oc = 0.0
     vrot%emit_bc = 0.0
+    vrot%emit_oc = 0.0
+    vrot%emit_so2 = 0.0
     vrot%fienrow = 0.0
     vrot%fabrow  = 0.0
     vrot%elcgrow = 0.0 ! [CW] not sure if I need to initialize this input
@@ -1218,8 +1221,9 @@ contains
     print *, 'emit_pm25 ', vrot%emit_pm25
     print *, 'emit_tpm ', vrot%emit_tpm
     print *, 'emit_tc ', vrot%emit_tc
-    print *, 'emit_oc ', vrot%emit_oc
     print *, 'emit_bc ', vrot%emit_bc
+    print *, 'emit_oc ', vrot%emit_oc
+    print *, 'emit_so2 ', vrot%emit_so2
     print *, 'fien ', vrot%fienrow
     print *, 'fab ', vrot%fabrow
     print *, 'elcg ', vrot%elcgrow
@@ -1492,8 +1496,9 @@ contains
     print *, 'emit_pm25 ', vgat%emit_pm25
     print *, 'emit_tpm ', vgat%emit_tpm
     print *, 'emit_tc ', vgat%emit_tc
-    print *, 'emit_oc ', vgat%emit_oc
     print *, 'emit_bc ', vgat%emit_bc
+    print *, 'emit_oc ', vgat%emit_oc
+    print *, 'emit_so2 ', vgat%emit_so2
     print *, 'fien ', vgat%fiengat
     print *, 'fab ', vgat%fabgat
     print *, 'elcg ', vgat%elcggat

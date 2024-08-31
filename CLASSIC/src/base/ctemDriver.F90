@@ -78,9 +78,9 @@ contains
                    ntchlveg, ntchsveg, ntchrveg, &  ! Out (Primary)
                    emit_co, emit_nmhc, smfunc_veg, & ! Out (Secondary)
                    emit_h2, emit_nox, emit_n2o, emit_nh3, emit_pm25, & ! Out (Secondary)
-                   emit_tpm, emit_tc, emit_oc, emit_bc, & ! Out (Secondary)
+                   emit_tpm, emit_tc, emit_bc, emit_oc, emit_so2, & ! Out (Secondary)
                    fiengat, fabgat, & ! Out (Secondary)
-		   bterm_veg, lterm, mterm_veg, burnvegf, & ! Out (Secondary)
+                   bterm_veg, lterm, mterm_veg, burnvegf, & ! Out (Secondary)
                    litrfallveg, humtrsvg, ltstatus, & ! Out (Secondary)
                    afrleaf, afrstem, afrroot, wtstatus, & ! Out (Secondary)
                    rmlveg, rmsveg, rmrveg, rgveg, & ! Out (Secondary)
@@ -380,8 +380,9 @@ contains
     real, dimension(ilg,icc), intent(out) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_so2       !< sulfur dioxide emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: bterm_veg      !< biomass term for fire probabilty calc
     real, dimension(ilg), intent(out) :: lterm              !< lightning term for fire probabilty calc
     real, dimension(ilg,icc), intent(out) :: mterm_veg      !< moisture term for fire probabilty calc
@@ -1027,7 +1028,7 @@ contains
     !! any fire by specifying fire extingushing probability equal to 1.
     call disturbance(thliq, THLW, THFC, uwind, useTracer, & ! In
                      vwind, lightng, elcggat, switch_lightning, cffeps_plume, & ! In
-		     fcancmx, isand, & ! In
+                     fcancmx, isand, & ! In
                      rmatctem, ilg, il1, il2, sort, & ! In
                      grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
                      dofire, currlat, iday, fsnow, & ! In
@@ -1048,9 +1049,9 @@ contains
                      pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
                      emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
                      emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
-                     emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
+                     emit_bc, emit_oc, emit_so2, burnvegf, bterm_veg, & ! Out (Secondary)
                      fiengat, fabgat, & ! Out
-		     mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
+                     mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
 
     !> Calculate NBP (net biome production) for each pft by taking into account

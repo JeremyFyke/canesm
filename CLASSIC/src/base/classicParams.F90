@@ -451,8 +451,9 @@ module classicParams
   real, dimension(kk) :: emif_pm25    !< pft-specific emission factors for particles <2.5 micrometers in diameter, g species / (kg DOM)
   real, dimension(kk) :: emif_tpm     !< pft-specific emission factors for total particulate matter, g species / (kg DOM)
   real, dimension(kk) :: emif_tc      !< pft-specific emission factors for total carbon, g species / (kg DOM)
-  real, dimension(kk) :: emif_oc      !< pft-specific emission factors for organic carbon, g species / (kg DOM)
   real, dimension(kk) :: emif_bc      !< pft-specific emission factors for black carbon, g species / (kg DOM)
+  real, dimension(kk) :: emif_oc      !< pft-specific emission factors for organic carbon, g species / (kg DOM)
+  real, dimension(kk) :: emif_so2     !< pft-specific emission factors for sulfur dioxide, g species / (kg DOM)
 
   ! hetres parameters: ----------
 
@@ -1160,8 +1161,9 @@ contains
         emif_pm25, &
         emif_tpm, &
         emif_tc, &
-        emif_oc, &
         emif_bc, &
+        emif_oc, &
+        emif_so2, &
         bsratelt, &
         bsratesc, &
         bsratesc_peat, &
