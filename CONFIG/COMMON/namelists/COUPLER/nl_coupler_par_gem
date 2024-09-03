@@ -103,20 +103,22 @@
     ! CPL 2 ATM (regrid from ocn grid -> atm grid before sending)
     atm_var_list(37) = "GT_atm_yin",        "  GT", "Ground Temperature",   "K",            273.15, "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
     atm_var_list(38) = "GT_atm_yang",       "  GT", "Ground Temperature",   "K",            273.15, "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(39) = "SIC_atm_yin",       " SIC", "Sea Ice Thickness",    "kg m-2",       0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(40) = "SIC_atm_yang",      " SIC", "Sea Ice Thickness",    "kg m-2",       0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(41) = "SICN_atm_yin",      "SICN", "Sea Ice Fraction",     "1",            0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(42) = "SICN_atm_yang",     "SICN", "Sea Ice Fraction",     "1",            0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(43) = "SNO_atm_yin",       " SNO", "Snow Thickness",       "kg m-2",       0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(44) = "SNO_atm_yang",      " SNO", "Snow Thickness",       "kg m-2",       0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(45) = "CO2flx_atm_yin",    "XSFX", "CO2 Flux (from Ocn)",  "kg m2 s-1",    0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(46) = "CO2flx_atm_yang",   "XSFX", "CO2 Flux (from Ocn)",  "kg m2 s-1",    0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(39) = "GTIO_atm_yin",      "GTIO", "Ground Temperature over the sea-ice", "K", 273.15, "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(40) = "GTIO_atm_yang",     "GTIO", "Ground Temperature over the sea-ice", "K", 273.15, "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(41) = "SIC_atm_yin",       " SIC", "Sea Ice Thickness",    "kg m-2",       0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(42) = "SIC_atm_yang",      " SIC", "Sea Ice Thickness",    "kg m-2",       0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(43) = "SICN_atm_yin",      "SICN", "Sea Ice Fraction",     "1",            0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(44) = "SICN_atm_yang",     "SICN", "Sea Ice Fraction",     "1",            0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(45) = "SNO_atm_yin",       " SNO", "Snow Thickness",       "kg m-2",       0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(46) = "SNO_atm_yang",      " SNO", "Snow Thickness",       "kg m-2",       0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(47) = "CO2flx_atm_yin",    "XSFX", "CO2 Flux (from Ocn)",  "kg m2 s-1",    0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(48) = "CO2flx_atm_yang",   "XSFX", "CO2 Flux (from Ocn)",  "kg m2 s-1",    0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
 
     ! GENERAL ATM VARS THAT CANCPL NEEDS TO KNOW ABOUT
-    atm_var_list(47) = "FLND_atm_yin",  "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false.
-    atm_var_list(48) = "FLND_atm_yang", "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false.
-    atm_var_list(49) = "GMSK_atm_yin",  "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false.
-    atm_var_list(50) = "GMSK_atm_yang", "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false.
+    atm_var_list(49) = "FLND_atm_yin",  "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false.
+    atm_var_list(50) = "FLND_atm_yang", "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false.
+    atm_var_list(51) = "GMSK_atm_yin",  "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false.
+    atm_var_list(52) = "GMSK_atm_yang", "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false.
 
     ! OCN 2 CPL (no regridding required)
     ocn_var_list(1)= "O_SSTSST", "NEMO", "Ocean Surface Temp",                  "K",        273.15, "ocn", "send_to_cpl", "", "", .false., .false.
@@ -127,10 +129,10 @@
     ocn_var_list(6)= "O_CO2FLX", "NEMO", "CO2 Flux (from Ocn)",                 "kg m2 s-1",0,      "ocn", "send_to_cpl", "", "", .false., .false.
 
     ! CPL 2 OCN (regridding atm grid -> ocn grid before sending)
-    ocn_var_list(7) = "O_OTaux1", "NEMO", "Atm-Ocn Wind Stress (x component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
-    ocn_var_list(8) = "O_OTauy1", "NEMO", "Atm-Ocn Wind Stress (y component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
-    ocn_var_list(9) = "O_ITaux1", "NEMO", "Atm-Ice Wind Stress (x component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
-    ocn_var_list(10)= "O_ITauy1", "NEMO", "Atm-Ice Wind Stress (y component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+    ocn_var_list(7) = "O_OTaux1", "NEMO", "Atm-Ocn Wind Stress (x component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
+    ocn_var_list(8) = "O_OTauy1", "NEMO", "Atm-Ocn Wind Stress (y component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
+    ocn_var_list(9) = "O_ITaux1", "NEMO", "Atm-Ice Wind Stress (x component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
+    ocn_var_list(10)= "O_ITauy1", "NEMO", "Atm-Ice Wind Stress (y component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
     ocn_var_list(11)= "O_QsrIce", "NEMO", "Solar Heat Flux Over Ice",                       "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
     ocn_var_list(12)= "O_QsrMix", "NEMO", "Mixed Solar Heat Flux Over Ocean and Ice",       "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
     ocn_var_list(13)= "O_QnsIce", "NEMO", "Non-Solar Heat Flux Over Ice",                   "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
@@ -139,7 +141,7 @@
     ocn_var_list(16)= "OTotSnow", "NEMO", "Solid Precip Over Ocean (snow)",                 "kg m-2 s-1",     0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
     ocn_var_list(17)= "OTotEvap", "NEMO", "Total Evaporation Over Ocean",                   "kg m-2 s-1",     0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
     ocn_var_list(18)= "OIceEvap", "NEMO", "Solid Evaporation Over Ice (sublimation)",       "kg m-2 s-1",     0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
-    ocn_var_list(19)= "O_Wind10", "NEMO", "10 Meter Wind Speed Over Ocean",                 "m s-1",          0,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+    ocn_var_list(19)= "O_Wind10", "NEMO", "10 Meter Wind Speed Over Ocean",                 "m s-1",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
     ocn_var_list(20)= "O_dQnsdT", "NEMO", "Non_solar sensitivity to temp over sea ice",     "W m-2 K-1",      0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
     ocn_var_list(22)= "O_AtmCO2", "NEMO", "CO2 Concentration (from Atm)",                   "ppm",            288,  "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
     ocn_var_list(23)= "O_MSLP",   "NEMO", "Mean Sea Level Pressure",                        "atm",            1,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
