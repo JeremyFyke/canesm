@@ -3,7 +3,7 @@
  levels=1,eta,-1;
  levels=2,pres,[1000.,925.,850.,775.,700.,600.,500.,400.,300.,250.,200.,150.,100.,70.,50.,30.,20.,15.,10.,6.,4.,2.,1.];
 
- steps=1,hour,6;
+ steps=1,hour,outfreq;
  steps=2,hour,<0,laststep,israd_hr>;
  steps=3,hour,<0,laststep,24>;
  steps=4,month,<0,24,1>;
@@ -52,4 +52,5 @@ sortie_p([FSR,FSRC,OLR,OLRC,FSAM,FLAM,FSAN,FLAN,
 
 sortie_p([DMC,DMCD,DMCU,SMC]                                   , grid, 1, levels, 1, steps, 3, accum)
 
-sortie_p([PWM]                                     , grid, 1, levels, 1, steps, 4, accum)
+sortie_p([PWM,VMXX]                                            , grid, 1, levels, 1, steps, 4, accum)
+sortie_p([VSXX]                                                , grid, 1, levels, 1, steps, 4)
