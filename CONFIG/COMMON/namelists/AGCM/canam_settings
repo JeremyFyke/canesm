@@ -264,6 +264,7 @@
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
       emists = .true.                          ! Emissions???
       with_2022_emissions = .true.             ! Use 2022 updated non-transient aerosol emission file
+      switch_new_lltrans = .false.             ! Use new transient aerosol emission sectors (.true.) or old sectors (.false.) 
       fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.) 
 
       ! Affects vertical diffusion

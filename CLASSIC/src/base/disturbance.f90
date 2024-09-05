@@ -18,7 +18,7 @@ contains
 
   subroutine disturbance (thliq, THLW, THFC, uwind, useTracer, & ! In
                       vwind, lightng, elcggat, switch_lightning, cffeps_plume, & ! In
-		      fcancmx, isand, & ! In
+                      fcancmx, isand, & ! In
                       rmatctem, ilg, il1, il2, sort, & ! In
                       grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
                       dofire, currlat, iday, fsnow, & ! In
@@ -39,9 +39,9 @@ contains
                       pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
                       emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
                       emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
-                      emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
+                      emit_bc, emit_oc, emit_so2, burnvegf, bterm_veg, & ! Out (Secondary)
                       fiengat, burnarea, & ! Out
-		      mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
+                      mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
     !     26  Jul 2019  - Add in parts related to the N-cycle
     !     A. Asaadi
@@ -88,9 +88,9 @@ contains
                               iccp2, standreplace, tolrance, bmasthrs_fire, &
                               lwrlthrs, hgrlthrs, parmlght, parblght, reparea, popdthrshld, &
                               f0, maxsprd, frco2glf, frco2blf, &
-                              frltrglf, frltrblf, frco2stm, frltrstm, frco2rt, frltrrt, &
-                              frltrbrn, emif_co2, emif_co, emif_ch4, emif_nmhc, emif_h2, &
-                              emif_nox, emif_n2o, emif_nh3, emif_pm25, emif_tpm, emif_tc, emif_oc, emif_bc, &
+                              frltrglf, frltrblf, frco2stm, frltrstm, frco2rt, frltrrt, frltrbrn, &
+                              emif_co2, emif_co, emif_ch4, emif_nmhc, emif_h2, emif_nox, emif_n2o, &
+                              emif_nh3, emif_pm25, emif_tpm, emif_tc, emif_bc, emif_oc, emif_so2, &
                               grass, extnmois_veg, extnmois_duff, iccp1, nol2pfts, c_switch
 
     implicit none
@@ -198,8 +198,9 @@ contains
     real, intent(out) :: emit_pm25(ilg,icc)!< particulate matter less than 2.5 um in diameter
     real, intent(out) :: emit_tpm(ilg,icc) !< total particulate matter
     real, intent(out) :: emit_tc(ilg,icc)  !< total carbon
-    real, intent(out) :: emit_oc(ilg,icc)  !< organic carbon
     real, intent(out) :: emit_bc(ilg,icc)  !< black carbon fire emissions \f$[kg{species}/m2/s]\f$
+    real, intent(out) :: emit_oc(ilg,icc)  !< organic carbon
+    real, intent(out) :: emit_so2(ilg,icc) !< sulfur dioxide
     real, intent(out) :: burnarea(ilg)     !< total area burned, \f$km^2\f$
     real, intent(out) :: fiengat(ilg,icc)  !< fire plume energy using CFFEPS method per PFT \f$[J]\f$
     
@@ -346,8 +347,9 @@ contains
         emit_pm25(i,j) = 0.0
         emit_tpm(i,j) = 0.0
         emit_tc(i,j) = 0.0
-        emit_oc(i,j) = 0.0
         emit_bc(i,j) = 0.0
+        emit_oc(i,j) = 0.0
+        emit_so2(i,j) = 0.0
         burnvegf(i,j) = 0.0
         fiengat(i,j) = 0.0        
 
@@ -960,15 +962,16 @@ contains
         emit_pm25(i,j) = emif_pm25(n) * tot_emit_dom * 1.1574e-8
         emit_tpm(i,j)  = emif_tpm(n) * tot_emit_dom * 1.1574e-8
         emit_tc(i,j)   = emif_tc(n) * tot_emit_dom * 1.1574e-8
-        emit_oc(i,j)   = emif_oc(n) * tot_emit_dom * 1.1574e-8
         emit_bc(i,j)   = emif_bc(n) * tot_emit_dom * 1.1574e-8
-	
+        emit_oc(i,j)   = emif_oc(n) * tot_emit_dom * 1.1574e-8
+        emit_so2(i,j)  = emif_so2(n) * tot_emit_dom * 1.1574e-8
 
-	if(cffeps_plume) then
+
+       if(cffeps_plume) then
            !> calculate the fire plume energy per PFT from tot_emit_dom (which is per PFT) and burnarea
            call fireenergycl(tot_emit_dom,burnarea_veg(i,j),fien,icc,num_fires(i,j)) ! burnveg(i,j)
            ! write(*,*) 'fiengat =',fien
-	   fiengat(i,j) = fiengat(i,j)+ fien
+           fiengat(i,j) = fiengat(i,j)+ fien
         endif
 
         if (Ncycle_on) then
