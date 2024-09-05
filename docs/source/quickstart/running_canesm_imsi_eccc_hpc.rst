@@ -19,7 +19,7 @@ To activate the CLI environments
 
 .. code-block:: bash
 
-    source /home/scrd102/cccma_libs/imsi/pyenv_3.10-umsi-cli-pp_2024-08-30/bin/activate
+    source /home/scrd102/cccma_libs/imsi/pyenv_3.10_imsi-cli-pp_2024-09-05/bin/activate
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
