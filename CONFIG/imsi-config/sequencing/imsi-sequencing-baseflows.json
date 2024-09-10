@@ -196,7 +196,7 @@
                             "memory" : "960GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "1",
+                            "processors" : "12",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
