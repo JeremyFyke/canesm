@@ -211,6 +211,18 @@
                             "machine": "ppp6",
                             "queue": "development"
                         }
+                    },
+                    "amip_pooling": {
+                        "resources": {
+                          "machine": "ppp6",
+                          "queue": "development"
+                        }
+                    },
+                    "amip_plotmix" : {
+                    "resources" : {
+                        "machine": "ppp6",
+                        "queue": "development"
+                        }
                     }
                 }
             },
