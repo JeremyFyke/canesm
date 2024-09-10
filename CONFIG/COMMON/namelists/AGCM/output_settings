@@ -14,12 +14,12 @@
 
  sortie([SSA,SSC,DUA,DUC,DMS,SO2,SO4,BCO,BCY,OCO,OCY,CO2]       , grid, 1, levels, 1, steps, 3)
 
- sortie_p([LA,LO,GMSK,FLND,FLKU,FLKR,DZG,PORG,DPTH]             , grid, 1, levels, 1, steps, 1)
+ sortie_p([LA,LO,DX,GMSK,FLND,FLKU,FLKR,DZG,PORG,DPTH]          , grid, 1, levels, 1, steps, 1)
 
  sortie_p([SICN,TBAS,GT,GTA,SNO,SIC,AN,RHON,TV,TN,WVL,WVF,MV,TFX,GR,
            BCSN,GTT,SNOT,REF,QFX,CHFX,CQFX,FTOX,FTOY,TDOX,TDOY,FARE,
            LUIN,LUIM,LRIM,TSLK,T0LK,LZIC,
-           QFSL,CO2,CH4,N2O,ECO2,FCOO,QRM1,XRM1,
+           QFSL,CH4,N2O,ECO2,FCOO,QRM1,XRM1,
            PBLT,TCV,PBLH,TG,WGL,WGF,GTI]                        , grid, 1, levels, 1, steps, 6)
 
  sortie_p([LWC,IWC,HPO,H2O,CLD,RH,CLW,CIC,CVAR,OMET,ALMC,ALMX,
