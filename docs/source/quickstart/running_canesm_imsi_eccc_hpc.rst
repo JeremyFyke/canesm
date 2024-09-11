@@ -10,11 +10,16 @@ ECCC U2 system. This guide is relying on a model configuration system in
 development called *imsi*, which is in alpha testing to replace config-canesm.
 You should use the ppp's for imsi work (for now).
 
-To get a pre-installed, stable version of imsi, and some required modules:
+Accessing IMSI Commands
+-------------------------
+
+To interface with imsi, we provide group cli environments to call imsi functions from.
+
+To activate the CLI environments
 
 .. code-block:: bash
 
-    source /home/scrd102/cccma_libs/imsi/imsi_cccma_v0.3.0/bin/activate
+    source /home/scrd102/cccma_libs/imsi/pyenv_3.10_imsi-cli-pp_2024-09-05/bin/activate
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
@@ -27,7 +32,7 @@ Navigate to your scratch space (ords or sitestore is good since all code is kept
 
 .. code-block:: bash
     
-    imsi setup --repo=https://gitlab.science.gc.ca/CanESM/CanESM5.git --ver=develop_canesm --exp=cmip6-piControl --model=canesm51_p1 --runid=<unique-runid>
+    imsi setup --repo=https://gitlab.science.gc.ca/CanESM/CanESM5.git --ver=imsi-integration --exp=cmip6-piControl --model=canesm51_p1 --runid=<unique-runid>
 
 where you replace `--ver` and `--exp` as needed. Be sure to specify a unique runid, that won't clash with other
 users, and keep it below about 15 characters. Using initials is good. e.g. `--runid=ncs-hist-tst-01`
@@ -51,13 +56,8 @@ Submit the run to the batch queue:
     
     imsi submit
 
-You should submit the run on the ppps!
-
-Note as of writing, this imsi system is using a simple shell sequencer (SSS) to run the model,
-not maestro (or cylc). Additional sequencing capability will be added in future. For now SSS
-is being used for testing. Under SSS the model in 1 year chunks, followed by a single large
-diagnostics job, which also will run in 1 year chunks.
-
+This will launch the imsi maestro suite, which has the same structure as the regular maestro suite.
+To monitor a run, you can `export SEQ_EXP_HOME=sequencer` and use `xflow` as per normal.
 
 .. rubric:: Footnotes
 
