@@ -1,0 +1,11 @@
+{
+    "post-processing" : {   // temporary config for amip postproc development
+        "postproc_amip" : {
+            "inherits_from" : "postproc_default",
+
+            "file_handling" : {
+                "with_deldiag" : 0
+            }
+        }
+    }
+}
