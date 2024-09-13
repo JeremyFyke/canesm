@@ -142,8 +142,18 @@
             },
             "run_commands" :["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"]
         },
-        "ppp5" :{
+        "underhill" : {
             "inherits_from" : "robert",
+            "nodename_regex" : "sc5.*",
+            "default_sequencing_suffix" : "hall5",
+            "canam_rtd_staging_dir" : "/space/hall5/sitestore/eccc/crd/ccrn/rtd_files/canam",
+            "cannemo_rtd_staging_dir" : "/space/hall5/sitestore/eccc/crd/ccrn/rtd_files/cannemo",
+            "input_file_database" : "/space/hall5/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db",
+            "scratch_dir" : "/space/hall5/sitestore/eccc/crd/ccrn/ccrn_tmp/${USER}",
+            "storage_dir" : "/space/hall5/sitestore/eccc/crd/ccrn/users/${USER}"
+        },
+        "ppp5" :{
+            "inherits_from" : "underhill",
             "nodename_regex" : "ppp5.*",
             "default_sequencing_suffix": "hall5"
             },    
