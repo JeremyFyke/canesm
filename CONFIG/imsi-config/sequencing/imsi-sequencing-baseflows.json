@@ -161,10 +161,10 @@
                         "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "480GB",
+                            "memory" : "160GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "240",
+                            "processors" : "80",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }

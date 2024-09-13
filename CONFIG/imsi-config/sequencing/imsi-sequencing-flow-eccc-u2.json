@@ -149,9 +149,7 @@
                         "resources" : {
                             "model_run_commands" : ["mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC}"],
                             "machine" : "robert",
-                            "queue": "development",
-                            "processors" : "80",
-                            "memory" : "160G"
+                            "queue": "development"
                         }
                     },
                     "rebuild_agcm_tiles" : {
