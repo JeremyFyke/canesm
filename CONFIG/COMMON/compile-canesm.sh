@@ -204,7 +204,8 @@ function compile_CanAM(){
         make cmake-all
     fi
 
-    make -j 16 work
+    make -j 16
+    make -j work
     return 0
 }
 
