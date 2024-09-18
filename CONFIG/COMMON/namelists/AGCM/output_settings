@@ -10,17 +10,16 @@
  steps=5,hour,<0,laststep,isbeg_hr>;
  steps=6,hour,<0,laststep,outfreq>;
 
- sortie([ME,P0,PN,TT,GZ,HU,HR,UU,VV,WW,APM,APT]                 , grid, 1, levels, 1, steps, 6)
+ sortie([ME,P0,PN,TT,GZ,HU,HR,UU,VV,WW,PX]                      , grid, 1, levels, 1, steps, 6)
 
  sortie([SSA,SSC,DUA,DUC,DMS,SO2,SO4,BCO,BCY,OCO,OCY,CO2]       , grid, 1, levels, 1, steps, 3)
 
- sortie_p([LA,LO,GMSK,FLND,FLKU,FLKR,DZG,PORG,DPTH]             , grid, 1, levels, 1, steps, 1)
+ sortie_p([LA,LO,DX,GMSK,FLND,FLKU,FLKR,DZG,PORG,DPTH]          , grid, 1, levels, 1, steps, 1)
 
  sortie_p([SICN,TBAS,GT,GTA,SNO,SIC,AN,RHON,TV,TN,WVL,WVF,MV,TFX,GR,
            BCSN,GTT,SNOT,REF,QFX,CHFX,CQFX,FTOX,FTOY,TDOX,TDOY,FARE,
-           LUIN,LUIM,LRIM,TSLK,T0LK,LZIC,
-           QFSL,CO2,CH4,N2O,ECO2,FCOO,QRM1,XRM1,
-           PBLT,TCV,PBLH,TG,WGL,WGF,GTI]                        , grid, 1, levels, 1, steps, 6)
+           LUIN,LUIM,LRIM,TSLK,T0LK,LZIC,QFSL,ECO2,FCOO,
+           PBLT,TCV,PBLH,TG,WGL,WGF,GTL]                        , grid, 1, levels, 1, steps, 6)
 
  sortie_p([LWC,IWC,HPO,H2O,CLD,RH,CLW,CIC,CVAR,OMET,ALMC,ALMX,
            STMX,STMN,SRHN,SRHX,SWX,SWXU,SWXV,

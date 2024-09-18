@@ -134,7 +134,7 @@
 
 &canam_gem_cfgs
  run_start_s      = 'YYYYMMDD.HHMMSS',
- zt = 2.0,
- zu = 10.0,
+ zt = 0.0,
+ zu = 0.0,
  cplocn_l = .true.
 /
