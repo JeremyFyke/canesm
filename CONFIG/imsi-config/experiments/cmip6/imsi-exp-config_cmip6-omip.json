@@ -13,8 +13,8 @@
             "supported_models": ["cannemo51_p1"],   
             "components": {
                 "CanNEMO":{
-                    "config":"CCC_CANCPL_ORCA1_LIM_CMOC",
-                    "config_dir": "ocn/CCC_CANCPL_ORCA1_LIM_CMOC/EXP00",
+                    "config":"CCC_ORCA1_LIM_CMOC",
+                    "config_dir": "ocn/CCC_ORCA1_LIM_CMOC/EXP00",
                     "resources" : {
                         "mpiprocs" : 288
                     },
