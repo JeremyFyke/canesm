@@ -7,6 +7,7 @@
                     "model_run" : {
                         "resources" : {
                             "machine" : "robert",
+                            "queue": "development",
                             "model_run_commands" : [
                                 "AGCM_COUPLER_MPI_PROCS=$((CanAM_MPIPROCS + CanCPL_MPIPROCS))",
                                 "NUM_MPI_PROCS=$AGCM_COUPLER_MPI_PROCS",
@@ -37,68 +38,81 @@
                     },
                     "rebuild_agcm_tiles" : {
                         "resources" :{
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "rebuild_ocean_tiles" : {
                         "resources" :{
                             "machine" : "ppp6",
-                            "wallclock" : "240"
+                            "wallclock" : "240",
+                            "queue": "development"
                         }
                     },
                     "agcm_runtime_diag" : {
                         "resources" : {
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "ocean_runtime_diag" : {
                         "resources" : {
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "agcm_diag" : {
                         "resources" :{
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "split_agcm_files" : {
                         "resources" : {
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "ocean_diag" : {
                         "resources" : {
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "archive_data" : {
                         "resources" : {
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "clean_run_files" : {
                         "resources" :{
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "netcdf_concat" : {
                         "resources" :{
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "clean_exp_workspace": {
                         "resources" : {
-                            "machine": "ppp6"
+                            "machine": "ppp6",
+                            "queue": "development"
                         }
                     },
                     "clean_loop_files": {
                         "resources" : {
-                            "machine": "ppp6"
+                            "machine": "ppp6",
+                            "queue": "development"
                         }
                     }
                 }
@@ -112,7 +126,8 @@
                             "machine" : "ppp6",
                             "memory" : "480GB",
                             "wallclock" : "180",
-                            "processors" : "240"
+                            "processors" : "240",
+                            "queue": "development"
                         }
                     },
                     "joint_diagnostics" : {
@@ -120,7 +135,8 @@
                             "machine" : "ppp6",
                             "processors" : "12",
                             "memory" : "72GB",
-                            "wallclock" : "180"
+                            "wallclock" : "180",
+                            "queue": "development"
                         }
                     }
                 }
@@ -132,57 +148,68 @@
                     "model_run" : {
                         "resources" : {
                             "model_run_commands" : ["mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC}"],
-                            "machine" : "robert"
+                            "machine" : "robert",
+                            "queue": "development"
                         }
                     },
                     "rebuild_agcm_tiles" : {
                         "resources" : {
-                            "machine" : "ppp6"
+                            "machine" : "ppp6",
+                            "queue": "development"
                         }
                     },
                     "agcm_runtime_diag" : {
                         "resources" : {
-                            "machine": "ppp6"
+                            "machine": "ppp6",
+                            "queue": "development"
                         }
                     },
                     "agcm_diag" : {
                         "resources" :{
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "split_agcm_files" : {
                         "resources" : {
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "archive_data" : {
                         "resources" : {
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "clean_run_files" : {
                         "resources" :{
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "netcdf_concat" : {
                         "resources" :{
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "clean_exp_workspace": {
                         "resources" : {
-                            "machine": "ppp6"
+                            "machine": "ppp6",
+                            "queue": "development"
                         }
                     },
                     "clean_loop_files": {
                         "resources" : {
-                            "machine": "ppp6"
+                            "machine": "ppp6",
+                            "queue": "development"
                         }
                     }
                 }
@@ -194,52 +221,62 @@
                     "model_run" : {
                         "resources" :{
                             "model_run_commands" : ["mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"],
-                            "machine" : "robert"
+                            "machine" : "robert",
+                            "queue": "development"
                         }
                     },
                     "rebuild_ocean_tiles" : {
                         "resources" : {
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "ocean_runtime_diag" : {
                         "resources" : {
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "ocean_diag" : {
                         "resources" : {
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "netcdf_conv" : {
                         "resources" :{
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "archive_data" : {
                         "resources" : {
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "clean_run_files" : {
                         "resources" :{
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "netcdf_concat" : {
                         "resources" :{
-                            "machine":"ppp6"
+                            "machine":"ppp6",
+                            "queue": "development"
                         }
                     },
                     "clean_exp_workspace": {
                         "resources" : {
-                            "machine": "ppp6"
+                            "machine": "ppp6",
+                            "queue": "development"
                         }
                     },
                     "clean_loop_files": {
                         "resources" : {
-                            "machine": "ppp6"
+                            "machine": "ppp6",
+                            "queue": "development"
                         }
                     }
                 }
