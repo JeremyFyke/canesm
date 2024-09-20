@@ -1,6 +1,6 @@
 {
     "models" : {
-        "cannemo51_p1": {
+        "cannemo51_p1-omip": {
             "source_id" : "CanESM5-1",
             "variant_id" : "i1p1f1",
             "short_name": "cannemo51_p1",
