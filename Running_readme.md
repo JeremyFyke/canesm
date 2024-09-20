@@ -54,7 +54,7 @@ information on the system and its rationale see [README.md](README.md) and
     will place the proper scripts on your `$PATH`, noting that the environment
     file will need to be re-sourced if you log out.
 
-3. **Set your configuration settings**
+3. **Set your configuration settings in `canesm.cfg` and run `config-canesm`**
 
     Edit the file `canesm.cfg`, to set dates and run options, as documented in
     that file, and then generate the downstream config files by executing `config-canesm`, i.e.
@@ -66,6 +66,8 @@ information on the system and its rationale see [README.md](README.md) and
     
     This will produce the config files **that get used by the run** and store them in a
     local `config` directory.
+    
+    **Note**: unless you run `config-canesm`, your changes to `canesm.cfg` won't take effect.
     
 4. **Compile the executables**
 
@@ -165,14 +167,20 @@ solution is recommended.
 
 To continue a run which has already finished, users should:
 
-1. adjust the `*stop_time` vars in `canesm.cfg` and then re-run `config-canesm`
-2. open `xflow`, and **for each loop in the suite**
+1. if _necessary_ `run_stop_time` to reflect the extended run
+2. update `start_time` to reflect the new start time - for example if `stop_time` was `6010` in the previous segment, set the new `start_time` to be `6011`
+3. update `stop_time` to reflect the new stop time
+4. re-run `config-canesm`
+5. submit the new run segment, via:
 
-    1. select the `n+1` loop from the drop down menu, where `n` is the last completed loop from the run.
-    2. right click the loop node and select "Member Submit" from the drop down menu
+    ```
+    expbegin -e $SEQ_EXP_HOME -d YYYYMMDDHH
+    # note that if you use the same experiment date stamp as the previous segment, the temporary directories will be overwritten (which isn't bad unless you want them for reference - i.e. listing files)
+    # If you use a new datestamp, it will create a new temporary experiment space
+    ```
+   
+   or after reopening `xflow` (to update the counters displayed), define/choose the desired experiment datestamp and select the `canesm` node and hit submit
 
-Once each loop is submitted for continuation, under the loop drop down menus, reselect "latest" to see the suite progressing
-  
 ## Model versions
 
 The branch `develop_canesm` is used to integrate in new changes, and always reflects the lastest developments. We

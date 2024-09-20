@@ -472,13 +472,13 @@ subroutine iceSheetBalance (TBAR, TPOND, ZPOND, TSNOW, RHOSNO, ZSNOW, HCPSNO, & 
       SNOCONV = 0.
       HTCS(I) = HTCS(I) - FI(I) * (TSNOW(I) + TFREZ) * HCPSNO(I) * &
                 ZSNOW(I) / DELT
-      if ((ZSNOW(I)) > 10.) then
-        SNOCONV = (ZSNOW(I) - 10.0) * RHOSNO(I)
+      if ((ZSNOW(I)) > 0.5) then
+        SNOCONV = (ZSNOW(I) - 0.5) * RHOSNO(I)
         WMOVE(I,1) = SNOCONV / RHOICE
         TMOVE(I,1) = TSNOW(I)
         WTRS(I) = WTRS(I) - FI(I) * WMOVE(I,1) * RHOICE / DELT
         WTRG(I) = WTRG(I) + FI(I) * WMOVE(I,1) * RHOICE / DELT
-        ZSNOW(I) = 10.0
+        ZSNOW(I) = 0.5
         HCPSNO(I) = HCPICE * RHOSNO(I) / RHOICE + HCPW * WSNOW(I) / &
                     (RHOW * ZSNOW(I))
         ICONT(I) = 1
