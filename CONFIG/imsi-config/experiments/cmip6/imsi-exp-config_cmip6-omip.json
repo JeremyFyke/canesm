@@ -1,6 +1,6 @@
 {
     "experiments" : {
-        "cmip6-historical":{
+        "cmip6-omip":{
             "experiment_id": "omip1",
             "subexperiment_id" : "none", 
             "activity_id": "OMIP",
