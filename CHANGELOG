@@ -6,6 +6,9 @@
                 conservative) and a 'dynamic mask' is set up to remove any open ocean cells from the 
                 remapping precess ('O_dQnsdT' is a field that is only used over the sea-ice). 
 
+- 2024-03-15: Update coupler / nemo interactions to ignore the repeated NEMO northfold, meaning that the
+                latitude limit for nemo was reduced by one.
+
 - 2024-03-01: Default regridding for windstress now uses PoleMethod.NPNTAVG to remove artificial minimum at the 
 	        North Pole. This appears to reduce the observed crashes in the CanESM5.1p2 ssp245 ensemble.
 

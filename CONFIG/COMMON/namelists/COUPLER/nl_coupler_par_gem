@@ -20,9 +20,13 @@
   sim_stop_day = 01
   sim_stop_hour = 0
   sim_stop_min = 0
-  cpl_use_initial_conditions = .true.       ! If true, the coupler is initialized from initial conditions
-  write_history = .true.                    ! If true, write coupler fields every step
+  cpl_use_initial_conditions = .false.       ! If true, the coupler is initialized from initial conditions
+  write_history = .false.                    ! If true, write coupler fields every step
   yyg_correction_type = "goddard_weighting" ! When using gem (see use_gem), 'goddard_weighting' or 'full_seam_ones' are supported
+  use_routehandle_files=.false.             ! If true, the coupler is will produce the routing files at the first jobs
+                                            !  and used them to initialize the regrid information for th next job. 
+  cpl_river_route = .true.
+  write_history_river = .false.
 /
 
 &comm_coupler_par
@@ -43,11 +47,14 @@
   nlat_a = 115
   olap_a = 0
   nlon_o = 360
-  nlat_o = 292
+  nlat_o = 332
   olap_o = 2
   nlon_i = 360
-  nlat_i = 292
+  nlat_i = 332
   olap_i = 0
+  nlon_r = 720
+  nlat_r = 360
+  olap_r = 0
 /
 
 &variable_lists
@@ -75,48 +82,52 @@
     atm_var_list(6)  = "UFSI_atm_yang", "UFSI", "Zonal Atm-Ice Wind Stress",                                "N m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
     atm_var_list(7)  = "VFSI_atm_yin",  "VFSI", "Meridional Atm-Ice Wind Stress",                           "N m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
     atm_var_list(8)  = "VFSI_atm_yang", "VFSI", "Meridional Atm-Ice Wind Stress",                           "N m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(11) = "FSGO_atm_yin",  "FSGO", "Solar Flux Over Ocean",                                    "W m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(12) = "FSGO_atm_yang", "FSGO", "Solar Flux Over Ocean",                                    "W m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(13) = "FSGI_atm_yin",  "FSGI", "Solar Flux Over Sea Ice",                                  "W m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(14) = "FSGI_atm_yang", "FSGI", "Solar Flux Over Sea Ice",                                  "W m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(15) = "PMSL_atm_yin",  "PMSL", "Mean Sea Level Pressure",                                  "hPa",          1000,   "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(16) = "PMSL_atm_yang", "PMSL", "Mean Sea Level Pressure",                                  "hPa",          1000,   "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(17) = "SWMX_atm_yin",  "SWMX", "10 meter wind",                                            "m s-1",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(18) = "SWMX_atm_yang", "SWMX", "10 meter wind",                                            "m s-1",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(19) = "CO2_atm_yin",   "CO2", "CO2 Contentration (from ATM)",                             "ppm",          288,    "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(20) = "CO2_atm_yang",  "CO2", "CO2 Contentration (from ATM)",                             "ppm",          288,    "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(21) = "BEGO_atm_yin",  "BEGO", "Total heat flux over ocean",                               "W m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(22) = "BEGO_atm_yang", "BEGO", "Total heat flux over ocean",                               "W m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(23) = "BWGO_atm_yin",  "BWGO", "Ocean Freshwater Budget (P-E)",                            "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(24) = "BWGO_atm_yang", "BWGO", "Ocean Freshwater Budget (P-E)",                            "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(25) = "RAIN_atm_yin",  "RAIN", "Total liquid precipitation",                               "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(26) = "RAIN_atm_yang", "RAIN", "Total liquid precipitation",                               "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(27) = "SNOW_atm_yin",  "SNOW", "Total solid precipitation",                                "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(28) = "SNOW_atm_yang", "SNOW", "Total solid precipitation",                                "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(29) = "BWGI_atm_yin",  "BWGI", "Sea Ice Freshwater Budget (P-E)",                          "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(30) = "BWGI_atm_yang", "BWGI", "Sea Ice Freshwater Budget (P-E)",                          "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(31) = "BEGI_atm_yin",  "BEGI", "Total heat flux over sea ice",                             "W m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(32) = "BEGI_atm_yang", "BEGI", "Total heat flux over sea ice",                             "W m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(33) = "SLIM_atm_yin",  "SLIM", "Non-solar sensitivity to temp over sea ice (dQns/dT)",     "W m-2 K-1",    0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
-    atm_var_list(34) = "SLIM_atm_yang", "SLIM", "Non-solar sensitivity to temp over sea ice (dQns/dT)",     "W m-2 K-1",    0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(9)  = "ROF_atm_yin",   "ROF",  "Total Runoff in land",                                     "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(10) = "ROF_atm_yang",  "ROF",  "Total Runoff in land",                                     "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(11) = "ROFO_atm_yin",  "ROFO", "Surface Runoff in land",                                   "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(12) = "ROFO_atm_yang", "ROFO", "Surface Runoff in land",                                   "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(13) = "FSGO_atm_yin",  "FSGO", "Solar Flux Over Ocean",                                    "W m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(14) = "FSGO_atm_yang", "FSGO", "Solar Flux Over Ocean",                                    "W m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(15) = "FSGI_atm_yin",  "FSGI", "Solar Flux Over Sea Ice",                                  "W m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(16) = "FSGI_atm_yang", "FSGI", "Solar Flux Over Sea Ice",                                  "W m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(17) = "PMSL_atm_yin",  "PMSL", "Mean Sea Level Pressure",                                  "hPa",          1000,   "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(18) = "PMSL_atm_yang", "PMSL", "Mean Sea Level Pressure",                                  "hPa",          1000,   "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(19) = "SWMX_atm_yin",  "SWMX", "10 meter wind",                                            "m s-1",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(20) = "SWMX_atm_yang", "SWMX", "10 meter wind",                                            "m s-1",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(21) = "CO2_atm_yin",   "CO2",  "CO2 Contentration (from ATM)",                             "ppm",          288,    "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(22) = "CO2_atm_yang",  "CO2",  "CO2 Contentration (from ATM)",                             "ppm",          288,    "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(23) = "BEGO_atm_yin",  "BEGO", "Total heat flux over ocean",                               "W m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(24) = "BEGO_atm_yang", "BEGO", "Total heat flux over ocean",                               "W m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(25) = "BWGO_atm_yin",  "BWGO", "Ocean Freshwater Budget (P-E)",                            "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(26) = "BWGO_atm_yang", "BWGO", "Ocean Freshwater Budget (P-E)",                            "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(27) = "RAIN_atm_yin",  "RAIN", "Total liquid precipitation",                               "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(28) = "RAIN_atm_yang", "RAIN", "Total liquid precipitation",                               "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(29) = "SNOW_atm_yin",  "SNOW", "Total solid precipitation",                                "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(30) = "SNOW_atm_yang", "SNOW", "Total solid precipitation",                                "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(31) = "BWGI_atm_yin",  "BWGI", "Sea Ice Freshwater Budget (P-E)",                          "kg m-2 s-1",   0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(32) = "BWGI_atm_yang", "BWGI", "Sea Ice Freshwater Budget (P-E)",                          "kg m-2 s-1",   0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(33) = "BEGI_atm_yin",  "BEGI", "Total heat flux over sea ice",                             "W m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(34) = "BEGI_atm_yang", "BEGI", "Total heat flux over sea ice",                             "W m-2",        0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(35) = "SLIM_atm_yin",  "SLIM", "Non-solar sensitivity to temp over sea ice (dQns/dT)",     "W m-2 K-1",    0,      "atm_yin",  "send_to_cpl", "", "", .false., .false.
+    atm_var_list(36) = "SLIM_atm_yang", "SLIM", "Non-solar sensitivity to temp over sea ice (dQns/dT)",     "W m-2 K-1",    0,      "atm_yang", "send_to_cpl", "", "", .false., .false.
 
     ! CPL 2 ATM (regrid from ocn grid -> atm grid before sending)
     atm_var_list(37) = "GT_atm_yin",        "  GT", "Ground Temperature",   "K",            273.15, "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(38) = "GT_atm_yang",       "  GT", "Ground Temperature",   "K",            273.15, "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(39) = "SIC_atm_yin",       " SIC", "Sea Ice Thickness",    "kg m-2",       0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(40) = "SIC_atm_yang",      " SIC", "Sea Ice Thickness",    "kg m-2",       0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(41) = "SICN_atm_yin",      "SICN", "Sea Ice Fraction",     "1",            0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(42) = "SICN_atm_yang",     "SICN", "Sea Ice Fraction",     "1",            0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(43) = "SNO_atm_yin",       " SNO", "Snow Thickness",       "kg m-2",       0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(44) = "SNO_atm_yang",      " SNO", "Snow Thickness",       "kg m-2",       0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(45) = "CO2flx_atm_yin",    "XSFX", "CO2 Flux (from Ocn)",  "kg m2 s-1",    0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
-    atm_var_list(46) = "CO2flx_atm_yang",   "XSFX", "CO2 Flux (from Ocn)",  "kg m2 s-1",    0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(39) = "GT_atm_yang",       "  GT", "Ground Temperature",   "K",            273.15, "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(40) = "SIC_atm_yin",       " SIC", "Sea Ice Thickness",    "kg m-2",       0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(41) = "SIC_atm_yang",      " SIC", "Sea Ice Thickness",    "kg m-2",       0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(42) = "SICN_atm_yin",      "SICN", "Sea Ice Fraction",     "1",            0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(43) = "SICN_atm_yang",     "SICN", "Sea Ice Fraction",     "1",            0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(44) = "SNO_atm_yin",       " SNO", "Snow Thickness",       "kg m-2",       0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(45) = "SNO_atm_yang",      " SNO", "Snow Thickness",       "kg m-2",       0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(46) = "CO2flx_atm_yin",    "XSFX", "CO2 Flux (from Ocn)",  "kg m2 s-1",    0,      "atm_yin",  "rcv_from_cpl", "conservative", "fracarea", .true., .false.
+    atm_var_list(47) = "CO2flx_atm_yang",   "XSFX", "CO2 Flux (from Ocn)",  "kg m2 s-1",    0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
 
     ! GENERAL ATM VARS THAT CANCPL NEEDS TO KNOW ABOUT
-    atm_var_list(47) = "FLND_atm_yin",  "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false.
-    atm_var_list(48) = "FLND_atm_yang", "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false.
-    atm_var_list(49) = "GMSK_atm_yin",  "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false.
-    atm_var_list(50) = "GMSK_atm_yang", "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false.
+    atm_var_list(48) = "FLND_atm_yin",  "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false.
+    atm_var_list(49) = "FLND_atm_yang", "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false.
+    atm_var_list(50) = "GMSK_atm_yin",  "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false.
+    atm_var_list(51) = "GMSK_atm_yang", "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false.
 
     ! OCN 2 CPL (no regridding required)
     ocn_var_list(1)= "O_SSTSST", "NEMO", "Ocean Surface Temp",                  "K",        273.15, "ocn", "send_to_cpl", "", "", .false., .false.
@@ -141,13 +152,14 @@
     ocn_var_list(18)= "OIceEvap", "NEMO", "Solid Evaporation Over Ice (sublimation)",       "kg m-2 s-1",     0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
     ocn_var_list(19)= "O_Wind10", "NEMO", "10 Meter Wind Speed Over Ocean",                 "m s-1",          0,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
     ocn_var_list(20)= "O_dQnsdT", "NEMO", "Non_solar sensitivity to temp over sea ice",     "W m-2 K-1",      0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(21)= "O_Runoff", "NEMO", "Runoff Into Ocean",                              "kg m-2 s-1",     0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
     ocn_var_list(22)= "O_AtmCO2", "NEMO", "CO2 Concentration (from Atm)",                   "ppm",            288,  "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
     ocn_var_list(23)= "O_MSLP",   "NEMO", "Mean Sea Level Pressure",                        "atm",            1,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
 
     ! GENERAL OCN VARS THAT CANCPL NEEDS TO KNOW ABOUT
     !   - GTICE_ocn is purely diagnostics with CanCPL (it doesn't get sent anywhere) it it is produced
     !       from AGCM fields and thus needs to be regridded to the ocn grid
-    ocn_var_list(24)= "GTICE_ocn", "NEMO", "Sea Ice Surface Temp (Interp from Atm)", "K", 273.15, "ocn", "misc", "conserve_2nd", "fracarea", .false., .true.
+    !ocn_var_list(24)= "GTICE_ocn", "NEMO", "Sea Ice Surface Temp (Interp from Atm)" , "K"         , 273.15, "ocn", "misc", "conserve_2nd", "fracarea", .false., .true.
 
     !~~~~~~~~~~~~~~~~~~~~~
     ! Message Information

@@ -1,6 +1,5 @@
 &main_coupler_par
-  ! The following values are set by the make_job script and are static over the course of a run, and
-  ! are only required by cpl_main
+  ! The following values are static over the course of a run and only needed by the coupler exec
   env_runid = "default"                   ! The model's runid
   windstress_remap = "bilinear"           ! The regridding option to use for windstress
   landfrac_bug = .false.                  ! If true, retain the CanESM5, p1 land fraction errors in Antarctica
@@ -25,6 +24,8 @@
   yyg_correction_type = "goddard_weighting" ! When using gem (see use_gem), 'goddard_weighting' or 'full_seam_ones' are supported
   use_routehandle_files=.false.             ! If true, the coupler is will produce the routing files at the first jobs
                                             !  and used them to initialize the regrid information for th next job. 
+  cpl_river_route = .false.               ! If true, do river routing calculations in CanCPL (instead of getting ocean outflow from agcm)
+  write_history_river = .false.
 /
 
 &comm_coupler_par
@@ -45,11 +46,14 @@
   nlat_a = 64               ! number of poitns in the meridional direction for the atmosphere
   olap_a = 1                ! number of points that overlap in the zonal direction for the atmosphere
   nlon_o = 360              ! number of points in the zonal direction for the ocean
-  nlat_o = 292              ! number of points in meridional direction for the ocean
+  nlat_o = 332              ! number of points in meridional direction for the ocean
   olap_o = 2                ! number of points that overlap in the zonal direction for the ocean
   nlon_i = 360              ! number of points in the zonal direction for the ice
-  nlat_i = 292              ! number of points in meridional direction for the ice
+  nlat_i = 332              ! number of points in meridional direction for the ice
   olap_i = 0                ! number of points that overlap in the zonal direction for the ice
+  nlon_r = 720
+  nlat_r = 360
+  olap_r = 0
 /
 
 &variable_lists
@@ -75,20 +79,21 @@
     atm_var_list(2)  = "VFSO_atm", "VFSO", "Meridional Atm-Ocn Wind Stress",                        "N m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
     atm_var_list(3)  = "UFSI_atm", "UFSI", "Zonal Atm-Ice Wind Stress",                             "N m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
     atm_var_list(4)  = "VFSI_atm", "VFSI", "Meridional Atm-Ice Wind Stress,                         "N m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(5)  = "RIVO_atm", "RIVO", "Land Surface Runoff to Ocean",                          "kg m-2 s-1",  0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(6)  = "FSGO_atm", "FSGO", "Solar Flux Over Ocean",                                 "W m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(7)  = "FSGI_atm", "FSGI", "Solar Flux Over Sea Ice",                               "W m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(8)  = "PMSL_atm", "PMSL", "Mean Sea Level Pressure",                               "hPa",        1000,   "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(9)  = "SWMX_atm", "SWMX", "10 meter wind",                                         "m s-1",      0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(10) = "CO2_atm",  "XSRF", "CO2 Contentration (from ATM)",                          "ppm",        288,    "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(11) = "BEGO_atm", "BEGO", "Total heat flux over ocean",                            "W m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(12) = "BWGO_atm", "BWGO", "Ocean Freshwater Budget (P-E)",                         "kg m-2 s-1", 0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(13) = "RAIN_atm", "RAIN", "Total liquid precipitation",                            "kg m-2 s-1", 0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(14) = "SNOW_atm", "SNOW", "Total solid precipitation",                             "kg m-2 s-1", 0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(15) = "BWGI_atm", "BWGI", "Sea Ice Freshwater Budget (P-E)",                       "kg m-2 s-1", 0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(16) = "BEGI_atm", "BEGI", "Total heat flux over sea ice",                          "W m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(17) = "SLIM_atm", "SLIM", "Non-solar sensitivity to temp over sea ice (dQns/dT)",  "W m-2 K-1",  0,      "atm", "send_to_cpl", "", "", .false., .false.
-    atm_var_list(18) = "GTICE_atm"," GTI", "Sea Ice Surface Temperature (from ATM)",                "K",          273.15, "atm", "send_to_cpl", "", "", .false., .false.
+   !atm_var_list(5)  = "RIVO_atm", "RIVO", "Land Surface Runoff to Ocean",                          "kg m-2 s-1",  0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(5)  = "ROFO_atm", "ROFO", "Land Surface Runoff",                                   "kg m-2 s-1",  0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(6)  = "ROF_atm" , "ROF" , "Total runoff",                                          "kg m-2 s-1",  0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(7)  = "FSGO_atm", "FSGO", "Solar Flux Over Ocean",                                 "W m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(8)  = "FSGI_atm", "FSGI", "Solar Flux Over Sea Ice",                               "W m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(9)  = "PMSL_atm", "PMSL", "Mean Sea Level Pressure",                               "hPa",        1000,   "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(10) = "SWMX_atm", "SWMX", "10 meter wind",                                         "m s-1",      0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(11) = "CO2_atm",  "XSRF", "CO2 Contentration (from ATM)",                          "ppm",        288,    "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(12) = "BEGO_atm", "BEGO", "Total heat flux over ocean",                            "W m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(13) = "BWGO_atm", "BWGO", "Ocean Freshwater Budget (P-E)",                         "kg m-2 s-1", 0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(14) = "RAIN_atm", "RAIN", "Total liquid precipitation",                            "kg m-2 s-1", 0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(15) = "SNOW_atm", "SNOW", "Total solid precipitation",                             "kg m-2 s-1", 0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(16) = "BWGI_atm", "BWGI", "Sea Ice Freshwater Budget (P-E)",                       "kg m-2 s-1", 0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(17) = "BEGI_atm", "BEGI", "Total heat flux over sea ice",                          "W m-2",      0,      "atm", "send_to_cpl", "", "", .false., .false.
+    atm_var_list(18) = "SLIM_atm", "SLIM", "Non-solar sensitivity to temp over sea ice (dQns/dT)",  "W m-2 K-1",  0,      "atm", "send_to_cpl", "", "", .false., .false.
 
     ! CPL 2 ATM (regrid from ocn grid -> atm grid before sending)
     atm_var_list(19) = "GT_atm",    "  GT", "Ground Temperature", "K"           , 273.15, "atm", "rcv_from_cpl", "conservative", "fracarea", .true., .false.
@@ -131,6 +136,8 @@
     !   - GTICE_ocn is purely diagnostics with CanCPL (it doesn't get sent anywhere) it it is produced
     !       from AGCM fields and thus needs to be regridded to the ocn grid
     ocn_var_list(24)= "GTICE_ocn", "NEMO", "Sea Ice Surface Temp (Interp from Atm)", "K", 273.15, "ocn", "misc", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(25)= "ROF"      , "RIV" , "Total runoff per unit grid cell area"   , "kg m-2 s-1", 0.    , "riv", "misc", "conservative", "fracarea", .false., .true.
+    ocn_var_list(26)= "ROFO"     , "RIV" , "Overland runoff per unit grid cell area", "kg m-2 s-1", 0.    , "riv", "misc", "conservative", "fracarea", .false., .true.
 
     !~~~~~~~~~~~~~~~~~~~~~
     ! Message Information
