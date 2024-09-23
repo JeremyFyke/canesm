@@ -10,7 +10,7 @@
             "repository_tag": "v5.1.6",
             "components": {
                 "CanNEMO":{
-                    "exec" : "canam.exe",
+                    "exec" : "cannemo.exe",
                     "resources" : {
                         "ompthreads" : 1
                     },
