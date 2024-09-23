@@ -227,7 +227,7 @@
                 }
             },
             "cannemo_split_job_flow-hall6" : {
-                "inherits_from" : "",
+                "inherits_from" : "cannemo_split_job_flow",
                 "base_flow" : "cannemo_split_job_flow",
                 "jobs" : {
                     "model_run" : {
@@ -538,7 +538,7 @@
                 }
             },
             "cannemo_split_job_flow-hall5" : {
-                "inherits_from" : "",
+                "inherits_from" : "cannemo_split_job_flow",
                 "base_flow" : "cannemo_split_job_flow",
                 "jobs" : {
                     "model_run" : {

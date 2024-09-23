@@ -22,7 +22,7 @@
                                         "nn_istate" : 0
                                     },
                                     "namsbc": { "nn_fsbc": 1 },
-                                    "namsbc_flx" : {"sn_qsr": "'qsr', 24, 'SWDN_MOD', .true., .false., 'yearly', '', ''"},
+                                    "namsbc_flx" : {"sn_qsr": "'qsw'         ,        24         , 'SWDN_MOD',   .true.    , .false. , 'yearly'  , '' , ''"},
                                     "namsbc_clio": {"sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .true.    , .false. , 'yearly'  , '' , ''",
                                                     "sn_humi": "'humi10m'     ,         6         , 'Q_10_MOD',   .true.    , .false. , 'yearly'  , '' , ''",
                                                     "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .true.    , .false. , 'yearly'  , '' , ''"},
@@ -65,7 +65,11 @@
                         "namelist_top":{
                             "namtrc": {
                                 "ln_rsttr" : ".false.",
-                                "cn_trcrst_in" : "restart_tr_inc"
+                                "cn_trcrst_in" : "restart_tr_in",
+                                "sn_tracer(13)" : "'cfc11   ' , 'CFC-11 concentration                   ',  'molC/m3',   .false.    ,  .true.",
+                                "sn_tracer(14)" : "'cfc12   ' , 'CFC-12 concentration                   ',  'molC/m3',   .false.    ,  .true.",
+                                "sn_tracer(15)" : "'sf6     ' , 'SF6 concentration                      ',  'molC/m3',   .false.    ,  .true.",
+                                "sn_tracer(16)" : "'agessc  ' , 'Ideal Age                              ',  'years' ,    .false.    ,  .true."
                             }
                         }, 
                         "namelist_cfc":{}
