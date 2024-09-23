@@ -10,7 +10,7 @@
             "repository_tag": "v5.1.6",
             "components": {
                 "CanAM": {
-                    "exec" : "canam.exe",
+                    "exec" : "cannemo.exe",
                     "config" : "CanAM51_T63L48",
                     "config_dir" : "atm/CanAM51_T63L48",
                     "resources" : {
