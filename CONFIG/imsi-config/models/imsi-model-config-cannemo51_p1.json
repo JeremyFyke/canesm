@@ -13,8 +13,7 @@
                         "namelist":{"namrun" : {
                                         "cn_exp": "{{runid}}",
                                         "cn_ocerst_in" : "restart",
-                                        "cn_ocerst_out" : "restart",
-                                        "ln_clobber" : ".true."
+                                        "cn_ocerst_out" : "restart"
                                     },
                                     "namdom": {
                                         "nn_closea" : "1",
@@ -38,7 +37,6 @@
                                 }, 
                         "namelist_ice":{
                             "namicerun" : {
-                                "cn_icerst_in" : "restart_ice",
                                 "cn_icerst_out" : "restart_ice"
                             }
                         }, 
@@ -46,8 +44,6 @@
                         "namelist_pisces":{}, 
                         "namelist_top":{
                             "namtrc": {
-                                "ln_rsttr" : ".true.",
-                                "cn_trcrst_in" : "restart_trc",
                                 "cn_trcrst_out" : "restart_trc"
                             }
                         }, 
