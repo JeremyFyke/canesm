@@ -289,7 +289,7 @@
                             "memory" : "480GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "240",
+                            "processors" : "320",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
