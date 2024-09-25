@@ -3,8 +3,9 @@
         "robert" :{
             "inherits_from" : "",
             "nodename_regex" : "sc6.*",
-            "compilers": ["intel"],
-            "modules" :{ "all" : ""     
+            "supported_compilers": ["intel-u2"],
+            "default_compiler" : "intel-u2",
+            "modules" :{ "all" : ""
             },
             "environment_variables" : {
                 "all": {
@@ -102,7 +103,8 @@
                             "nia-login02",
                             "nia-login06"
                             ],
-            "compilers": ["intel"],
+            "supported_compilers" : ["intel-drac-niagara"],
+            "default_compiler": "intel-drac-niagara",
             "modules" :{
                 "all":{
                     "load" :[
