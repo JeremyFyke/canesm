@@ -87,22 +87,22 @@
                         "data_o2_nomask.nc": "omip6_orca1_data_o2_nomask.nc",
                         "data_po4_nomask.nc": "omip6_orca1_data_po4_nomask.nc",
                         "data_si_nomask.nc": "omip6_orca1_data_si_nomask.nc",
-                        "humi10m_y1700.nc": "omip6_orca1_corev2_q_10_y1948.nc",
                         "nemo_cfc_atmhist.nc": "ras003_nemo_cfc_atmhist.nc",
                         "o2.nc": "urdy_fafmip_hfds_orca1_record.nc",
                         "omip6_co2atm.nc": "omip6_co2atm_annual.nc",
                         "omip6_Delta14co2.nc": "omip6_delta14co2.nc",
-                        "precip_y1700.nc": "omip6_orca1_corev2_ncar_precip_y1948.nc",
-                        "qlw_y1700.nc": "omip6_orca1_corev2_ncar_rad_y1948.nc",
-                        "qsw_y1700.nc": "omip6_orca1_corev2_ncar_rad_y1948.nc",
                         "river.orca.nc": "nemo_3.4_orca2_river.orca.nc",
-                        "runoff_y1700.nc": "omip6_orca1_corev2_runoff_y1948.nc",
-                        "snow_y1700.nc": "omip6_orca1_corev2_ncar_precip_y1948.nc",
                         "sss_data.nc": "omip6_orca1_data_sss_nomask.nc",
                         "sst_data.nc": "nemo_3.4_orca1_sst_1m_orca1.nc",
-                        "tair10m_y1700.nc": "omip6_orca1_corev2_t_10_y1948.nc",
-                        "uwnd10m_y1700.nc": "omip6_orca1_corev2_u_10_y1948.nc",
-                        "vwnd10m_y1700.nc": "omip6_orca1_corev2_v_10_y1948.nc"
+                        "humi10m_y${yearc}.nc": "omip6_orca1_corev2_q_10_y${forcing_year}.nc",
+                        "precip_y${yearc}.nc": "omip6_orca1_corev2_ncar_precip_y${forcing_year}.nc",
+                        "qlw_y${yearc}.nc": "omip6_orca1_corev2_ncar_rad_y${forcing_year}.nc",
+                        "qsw_y${yearc}.nc": "omip6_orca1_corev2_ncar_rad_y${forcing_year}.nc",
+                        "runoff_y${yearc}.nc": "omip6_orca1_corev2_runoff_y${forcing_year}.nc",
+                        "snow_y${yearc}.nc": "omip6_orca1_corev2_ncar_precip_y${forcing_year}.nc",
+                        "tair10m_y${yearc}.nc": "omip6_orca1_corev2_t_10_y${forcing_year}.nc",
+                        "uwnd10m_y${yearc}.nc": "omip6_orca1_corev2_u_10_y${forcing_year}.nc",
+                        "vwnd10m_y${yearc}.nc": "omip6_orca1_corev2_v_10_y${forcing_year}.nc"
                     }
                 }
             }
