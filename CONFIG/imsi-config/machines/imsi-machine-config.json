@@ -1,75 +1,5 @@
 {
     "machines" : {
-        "banting" :{
-            "inherits_from" : "",
-            "nodename_regex" : "xc3.*",
-            "compilers": ["intel"],
-            "modules" :{
-                "all":{
-                    "load" :[
-                             "craype-x86-skylake", 
-                             "cray-hdf5/1.10.2.0",
-                             "cray-netcdf/4.6.1.3",
-                             "cray-mpich/7.7.7",
-                             "cray-shmem/7.7.7",
-                             "atp/2.1.3" 
-                            ],
-                    "unload": ["cray-libsci"]
-                },
-                "intel": {
-                    "load" :["PrgEnv-intel/6.0.5"]
-                }        
-            },
-            "environment_variables" : {
-                "all": {
-                    "ATP_ENABLED" : "1",
-                    "FOR_IGNORE_EXCEPTIONS": "true",
-                    "F_UFMTENDIAN" :"big",
-                    "OMP_STACKSIZE" : "1G",
-                    "FORT_BUFFERED" : "TRUE",
-                    "BUFFERED" : "yes",
-                    "KMP_AFFINITY" : "disabled", 
-                    "PMI_NO_FORK" : "1",
-                    "PMI_MMAP_SYNC_WAIT_TIME": "180",
-                    "PMI_CONNECT_RETRIES" :"100",
-                    "PMI_DEBUG":"1",
-                    "MPICH_VERSION_DISPLAY":"1",
-                    "MPICH_ENV_DISPLAY":"1",
-                    "MPICH_CPUMASK_DISPLAY":"1",
-                    "MPICH_RANK_REORDER_DISPLAY":"1",
-                    "MPICH_GNI_MAX_EAGER_MSG_SIZE":"131072"
-                }
-            },
-            "environment_commands" :{
-                "all": {
-                    "ulimit" : "-all -s unlimited || :"
-                }
-            },
-            "input_file_database" : "/space/hall3/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_banting.db",
-            "scratch_dir" : "/space/hall3/work/eccc/crd/ccrn_tmp/${USER}",
-            "storage_dir" : "/space/hall3/work/eccc/crd/ccrn/users/${USER}",
-            "batch_commands" : {
-                "scheduler" : "pbs",
-                "mpi_exec" : "aprun",
-                "directives" : [
-                    "-S /bin/bash",
-                    "-q development",
-                    "-j oe",
-                    "-l walltime=03:00:00",
-                    "-l select=6:vntype=cray_compute,place=scatter"
-                ]
-            },
-            "run_commands" :["chmod +x gcmcpl_script",
-                "PMI_NO_FORK=1 aprun -n 16 -N 16 -S 8 -d 2 -j 1 -cc numa_node env OMP_NUM_THREADS=2 ./gcmcpl_script  : -n 17 -N 17 -S 9 -d 2 -j 1 -cc numa_node env OMP_NUM_THREADS=2 ./gcmcpl_script  : -n ${CanNEMO_MPIPROCS} -N 40 -d 1 -cc none ./${CanNEMO_EXEC}"
-            ]
-        },
-        "daley" :{
-            "inherits_from" : "banting",
-            "nodename_regex" : "xc4.*",
-            "input_file_database" : "/space/hall4/work/eccc/crd/ccrn/canesm_forcing/databases/datapath_daley.db",
-            "scratch_dir" : "/space/hall4/work/eccc/crd/ccrn_tmp/${USER}",
-            "storage_dir" : "/space/hall4/work/eccc/crd/ccrn/users/${USER}"
-        },
         "robert" :{
             "inherits_from" : "",
             "nodename_regex" : "sc6.*",
@@ -139,11 +69,20 @@
                     "-l select=1:mem=100GB",
                     "-j oe"
                 ]
-            },
-            "run_commands" :["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"]
+            }
+        },
+        "underhill" : {
+            "inherits_from" : "robert",
+            "nodename_regex" : "sc5.*",
+            "default_sequencing_suffix" : "hall5",
+            "canam_rtd_staging_dir" : "/space/hall5/sitestore/eccc/crd/ccrn/rtd_files/canam",
+            "cannemo_rtd_staging_dir" : "/space/hall5/sitestore/eccc/crd/ccrn/rtd_files/cannemo",
+            "input_file_database" : "/space/hall5/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db",
+            "scratch_dir" : "/space/hall5/sitestore/eccc/crd/ccrn/ccrn_tmp/${USER}",
+            "storage_dir" : "/space/hall5/sitestore/eccc/crd/ccrn/users/${USER}"
         },
         "ppp5" :{
-            "inherits_from" : "robert",
+            "inherits_from" : "underhill",
             "nodename_regex" : "ppp5.*",
             "default_sequencing_suffix": "hall5"
             },    
@@ -222,32 +161,7 @@
                     "--time=06:00:00",
                     "--nodes=1"
                 ]
-            },
-            "run_commands" :["export OMP_NUM_THREADS=2",
-                "",
-                "hostfile_canam=$(mktemp)",
-                "host_arr=( $(scontrol show hostnames $SLURM_NODELIST) )",
-                "",
-                "CPU_PER_NODE=40",
-                "",
-                "N=${#host_arr[@]}",
-                "N1=$(($N - (${CanNEMO_MPIPROCS} - 1) / ${CPU_PER_NODE} - 1))",
-                "slots=$(((${CanAM_MPIPROCS} + ${CanCPL_MPIPROCS} - 1) / ${N1} + 1))",
-                "host1=(${host_arr[@]:0:${N1}})",
-                "host2_str=${host_arr[@]:${N1}:${N}}",
-                "",
-                "for i in ${host1[@]}",
-                "do",
-                "  echo \"${i} slots=${slots} max_slots=${CPU_PER_NODE}\" >> ${hostfile_canam}",
-                "done",
-                "",
-                "cat ${hostfile_canam}",
-                "",
-                "mpirun --hostfile ${hostfile_canam} --map-by slot -x OMP_NUM_THREADS=${CanAM_OMPTHREADS} -n ${CanAM_MPIPROCS} ./${CanAM_EXEC} : \\",
-                "      --host ${host1[-1]} -x OMP_NUM_THREADS=${CanCPL_OMPTHREADS} -n ${CanCPL_MPIPROCS} ./${CanCPL_EXEC} : \\",
-                "      --host ${host2_str// /,} -x OMP_NUM_THREADS=${CanNEMO_OMPTHREADS} -n ${CanNEMO_MPIPROCS} ./${CanNEMO_EXEC}",
-                "",
-                "rm ${hostfile_canam}"]
+            }
         }
     }
 }

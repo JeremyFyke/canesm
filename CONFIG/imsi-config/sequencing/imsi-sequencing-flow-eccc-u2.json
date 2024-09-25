@@ -211,6 +211,18 @@
                             "machine": "ppp6",
                             "queue": "development"
                         }
+                    },
+                    "amip_pooling": {
+                        "resources": {
+                          "machine": "ppp6",
+                          "queue": "development"
+                        }
+                    },
+                    "amip_plotmix" : {
+                    "resources" : {
+                        "machine": "ppp6",
+                        "queue": "development"
+                        }
                     }
                 }
             },
@@ -276,6 +288,317 @@
                     "clean_loop_files": {
                         "resources" : {
                             "machine": "ppp6",
+                            "queue": "development"
+                        }
+                    }
+                }
+            },
+            "canesm_split_job_flow-hall5" : {
+                "inherits_from" : "canesm_split_job_flow",
+                "jobs" : {
+                    "model_run" : {
+                        "resources" : {
+                            "machine" : "underhill",
+                            "queue": "development",
+                            "model_run_commands" : [
+                                "AGCM_COUPLER_MPI_PROCS=$((CanAM_MPIPROCS + CanCPL_MPIPROCS))",
+                                "NUM_MPI_PROCS=$AGCM_COUPLER_MPI_PROCS",
+                                "# now remove entries from the PBS_NODEFILE (by producing a new one)",
+                                "#   that correspond to the first node such that we only have NUM_MPI_PROCS",
+                                "#   available on it",
+                                "for node in $(sort -u $PBS_NODEFILE); do",
+                                "    for i in $(seq $NUM_MPI_PROCS); do",
+                                "        echo $node >> $PWD/pbs_nodefile.$PBS_JOBID ",
+                                "    done",
+                                "",
+                                "    # after the first node, we reset the number of mpi procs back to the",
+                                "    #   allowed number",
+                                "    if (( NUM_MPI_PROCS == AGCM_COUPLER_MPI_PROCS )); then",
+                                "        NUM_MPI_PROCS=80",
+                                "    fi",
+                                "done",
+                                " ",
+                                "# make it so the updated node file is used",
+                                "export PBS_NODEFILE=$PWD/pbs_nodefile.$PBS_JOBID",
+                                "",
+                                "mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \\",
+                                "       -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : \\",
+                                "       -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : \\",
+                                "       -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"
+                            ]
+                        }
+                    },
+                    "rebuild_agcm_tiles" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "rebuild_ocean_tiles" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "wallclock" : "240",
+                            "queue": "development"
+                        }
+                    },
+                    "agcm_runtime_diag" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "ocean_runtime_diag" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "agcm_diag" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "split_agcm_files" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "ocean_diag" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "netcdf_conv" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "archive_data" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "clean_run_files" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "netcdf_concat" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "clean_exp_workspace": {
+                        "resources" : {
+                            "machine": "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "clean_loop_files": {
+                        "resources" : {
+                            "machine": "ppp5",
+                            "queue": "development"
+                        }
+                    }
+                }
+            },
+            "canesm_two_job_flow-hall5" : {
+                "inherits_from" : "canesm_two_job_flow",
+                "jobs" : {
+                    "model_run" : {
+                        "resources" :{
+                            "model_run_commands" : ["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"],
+                            "machine" : "ppp5",
+                            "memory" : "480GB",
+                            "wallclock" : "180",
+                            "processors" : "240",
+                            "queue": "development"
+                        }
+                    },
+                    "joint_diagnostics" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "processors" : "12",
+                            "memory" : "72GB",
+                            "wallclock" : "180",
+                            "queue": "development"
+                        }
+                    }
+                }
+            },
+            "canam_split_job_flow-hall5": {
+                "inherits_from": "canam_split_job_flow",
+                "base_flow" : "canam_split_job_flow",
+                "jobs" : {
+                    "model_run" : {
+                        "resources" : {
+                            "model_run_commands" : ["mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC}"],
+                            "machine" : "underhill",
+                            "queue": "development"
+                        }
+                    },
+                    "rebuild_agcm_tiles" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "rebuild_ocean_tiles" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "wallclock" : "240",
+                            "queue": "development"
+                        }
+                    },
+                    "agcm_runtime_diag" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "ocean_runtime_diag" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "agcm_diag" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "split_agcm_files" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "ocean_diag" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "netcdf_conv" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "archive_data" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "clean_run_files" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "netcdf_concat" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "clean_exp_workspace": {
+                        "resources" : {
+                            "machine": "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "clean_loop_files": {
+                        "resources" : {
+                            "machine": "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "amip_pooling": {
+                        "resources": {
+                          "machine": "ppp5",
+                          "queue": "development"
+                        }
+                    },
+                    "amip_plotmix" : {
+                    "resources" : {
+                        "machine": "ppp5",
+                        "queue": "development"
+                        }
+                    }
+                }
+            },
+            "cannemo_split_job_flow-hall5" : {
+                "inherits_from" : "",
+                "base_flow" : "cannemo_split_job_flow",
+                "jobs" : {
+                    "model_run" : {
+                        "resources" :{
+                            "model_run_commands" : ["mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"],
+                            "machine" : "underhill",
+                            "queue": "development"
+                        }
+                    },
+                    "rebuild_ocean_tiles" : {
+                        "resources" : {
+                            "machine":"ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "ocean_runtime_diag" : {
+                        "resources" : {
+                            "machine":"ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "ocean_diag" : {
+                        "resources" : {
+                            "machine":"ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "netcdf_conv" : {
+                        "resources" :{
+                            "machine":"ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "archive_data" : {
+                        "resources" : {
+                            "machine":"ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "clean_run_files" : {
+                        "resources" :{
+                            "machine":"ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "netcdf_concat" : {
+                        "resources" :{
+                            "machine":"ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "clean_exp_workspace": {
+                        "resources" : {
+                            "machine": "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "clean_loop_files": {
+                        "resources" : {
+                            "machine": "ppp5",
                             "queue": "development"
                         }
                     }

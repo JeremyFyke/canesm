@@ -161,10 +161,10 @@
                         "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "480GB",
+                            "memory" : "160GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "240",
+                            "processors" : "80",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -196,7 +196,7 @@
                             "memory" : "960GB",
                             "wallclock" : "60",
                             "nodes" : "",
-                            "processors" : "1",
+                            "processors" : "12",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
@@ -259,6 +259,21 @@
                             "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : ""
+                        }
+                    },
+                    "amip_plotmix" : {
+                        "resources" : {
+                            "memory" : "3GB",
+                            "wallclock" : "20",
+                            "nodes" : "",
+                            "processors" : "1",
+                            "mpiprocs" : "",
+                            "ompthreads" : ""
+                        }
+                    },
+                    "amip_pooling" : {
+                        "resources" : {
+                            "wallclock" : "30"
                         }
                     }
                 }
@@ -373,27 +388,6 @@
                     "joint_diagnostics" : {
                         "jobscript" : "canesm_collated_diagnostics.sh",
                         "depends_on" : "model_run"
-                    }
-                }
-            },
-            "canesm_two_job_flow-niagara" : {
-                "inherits_from" : "canesm_two_job_flow",
-                "jobs" : {
-                    "model_run" : {
-                        "resources" :{
-                            "machine" : "niagara",
-                            "memory" : "120GB",
-                            "wallclock" : "360",
-                            "processors" : "240"
-                        }
-                    },
-                    "joint_diagnostics" : {
-                        "resources" :{
-                            "machine" : "niagara",
-                            "processors" : "40",
-                            "memory" : "72GB",
-                            "wallclock" : "120"
-                        }
                     }
                 }
             }
