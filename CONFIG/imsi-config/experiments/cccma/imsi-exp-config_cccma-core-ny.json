@@ -24,6 +24,17 @@
                                 "jpnij": "288"
                             }
                         }
+                    },
+                    "input_files" : {
+                        "humi10m.nc": "uncs_corev2-ny_q_10.15JUNE2009.nc",
+                        "precip.nc": "uncs_corev2-ny_ncar_precip.15JUNE2009.nc",
+                        "qlw.nc": "uncs_corev2-ny_ncar_rad.15JUNE2009.nc",
+                        "qsw.nc": "uncs_corev2-ny_ncar_rad.15JUNE2009.nc",
+                        "runoff_core_monthly.nc": "nemo_3.4_orca1_runoff_1m_orca1.nc",
+                        "snow.nc": "uncs_corev2-ny_ncar_precip.15JUNE2009.nc",
+                        "tair10m.nc": "uncs_corev2-ny_t_10.15JUNE2009.nc",
+                        "uwnd10m.nc": "uncs_corev2-ny_u_10.15JUNE2009.nc",
+                        "vwnd10m.nc": "uncs_corev2-ny_v_10.15JUNE2009.nc"
                     }
                 }
             }
