@@ -24,10 +24,27 @@
                                 "jpnij": "288"
                             }
                         }
+                    },
+                    "input_files" : {
+                        "humi10m_y${yearc}.nc": "omip6_orca1_corev2_q_10_y${forcing_year}.nc",
+                        "precip_y${yearc}.nc": "omip6_orca1_corev2_ncar_precip_y${forcing_year}.nc",
+                        "qlw_y${yearc}.nc": "omip6_orca1_corev2_ncar_rad_y${forcing_year}.nc",
+                        "qsw_y${yearc}.nc": "omip6_orca1_corev2_ncar_rad_y${forcing_year}.nc",
+                        "runoff_y${yearc}.nc": "omip6_orca1_corev2_runoff_y${forcing_year}.nc",
+                        "snow_y${yearc}.nc": "omip6_orca1_corev2_ncar_precip_y${forcing_year}.nc",
+                        "tair10m_y${yearc}.nc": "omip6_orca1_corev2_t_10_y${forcing_year}.nc",
+                        "uwnd10m_y${yearc}.nc": "omip6_orca1_corev2_u_10_y${forcing_year}.nc",
+                        "vwnd10m_y${yearc}.nc": "omip6_orca1_corev2_v_10_y${forcing_year}.nc"
                     }
                 }
             },
-            "postproc_profile" : "postproc_output-level-gt-1"
+            "postproc_profile" : "postproc_output-level-gt-1",
+            "forcing": {
+                "atmos_forcing": {
+                    "iaf_year_offset" : "1947",
+                    "iaf_loop_year" : "2009"
+                }
+            }
         }
     }
 }
