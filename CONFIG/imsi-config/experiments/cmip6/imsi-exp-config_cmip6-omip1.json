@@ -35,16 +35,16 @@
                         "tair10m_y${yearc}.nc": "omip6_orca1_corev2_t_10_y${forcing_year}.nc",
                         "uwnd10m_y${yearc}.nc": "omip6_orca1_corev2_u_10_y${forcing_year}.nc",
                         "vwnd10m_y${yearc}.nc": "omip6_orca1_corev2_v_10_y${forcing_year}.nc"
+                    },
+                    "forcing": {
+                        "atmos_forcing": {
+                            "iaf_year_offset" : "1947",
+                            "iaf_loop_year" : "2009"
+                        }
                     }
                 }
             },
-            "postproc_profile" : "postproc_output-level-gt-4",
-            "forcing": {
-                "atmos_forcing": {
-                    "iaf_year_offset" : "1947",
-                    "iaf_loop_year" : "2009"
-                }
-            }
+            "postproc_profile" : "postproc_output-level-gt-4"
         }
     }
 }
