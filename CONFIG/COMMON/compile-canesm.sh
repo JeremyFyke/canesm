@@ -7,17 +7,19 @@ compile_agcm=0
 compile_nemo=0
 compile_coupler=0
 compile_candiag=0
+clean_compile=0
 
 #~~~~~~~~~~~
 # Functions
 #~~~~~~~~~~~
 function usage(){
-    echo "$(basename $0) [-a] [-c] [-n] [-d] [-h]"
+    echo "$(basename $0) [-a] [-c] [-n] [-d] [-f] [-h]"
     echo "  Flags:"
     echo "      -a compile CanAM"
     echo "      -d compile CanDIAG"
     echo "      -c compile CanCPL"
     echo "      -n compile CanNEMO"
+    echo "      -f force a clean compilation"
     echo "      -h display this usage message"
     return 0
 }
@@ -27,12 +29,13 @@ function parse_args(){
 
     # Flags
     user_defined_comp=0
-    while getopts acnhd opt; do
+    while getopts acnhdf opt; do
         case $opt in
             a) user_defined_comp=1; compile_agcm=1;;
             c) user_defined_comp=1; compile_coupler=1;;
             n) user_defined_comp=1; compile_nemo=1;;
             d) user_defined_comp=1; compile_candiag=1;;
+            f) clean_compile=1      ;;
             h) usage; exit 0;;
             ?) echo "Invalid flag! --> $opt <--"; usage; exit 1;;
         esac
@@ -66,7 +69,7 @@ function check_env(){
     [[ -z $COMPILER ]]                  && { >&2 echo "COMPILER must be defined!"; exit 1; }
     [[ -z $PLATFORM ]]                  && { >&2 echo "PLATFORM must be defined!"; exit 1; }
     if (( compile_agcm == 1 )); then
-        [[ -z $GEM_BUILD_DIR ]]         && { >&2 echo "GEM_BUILD_DIR must be defined!"; exit 1; }
+        [[ -z $GEM_DIR ]]               && { >&2 echo "GEM_DIR must be defined!"; exit 1; }
         [[ -z $GEM_EXEC ]]              && { >&2 echo "GEM_EXEC must be defined!"; exit 1; }
     fi
     if (( compile_coupler == 1 )); then
@@ -134,7 +137,7 @@ function compile_CanDIAG(){
     # if there are diffs, recompile, or use precompiled library
     candiag_build_dir=${CANESM_SRC_ROOT}/CanDIAG/build
     cd $candiag_build_dir
-    if (( candiag_updates == 1 || candiag_ref_exist == 0 )); then
+    if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exist == 0 )); then
         echo "Compiling CanDIAG.."
         source ${WRK_DIR}/config/compilation_environment
 
@@ -185,20 +188,21 @@ function check_CanDIAG_compilation_and_store_execs(){
 
 function compile_CanAM(){
     local build_dir work_dir
-    cd ${CANESM_SRC_ROOT}/CanAM/gem/RPN_GEM
+    cd ${GEM_DIR}
     source .eccc_setup_intel
 
+    # GEM_ARCH and GEM_WORK are defined by .eccc_setup_intel above
+    echo "GEM_WRK_BINDIR=${GEM_DIR}/${GEM_WORK}/bin"
+    
     # check for existing build directories
-    build_dir=$(ls -d build-* 2> /dev/null || :)
-    work_dir=$(ls -d work-* 2> /dev/null || :)
-    if [[ -z $build_dir ]] || [[ -z $work_dir ]]; then
+    build_dir=build-${GEM_ARCH}
+    if (( clean_compile == 1 )); then
+       make distclean
+    fi
+    if [[ ! -d $build_dir ]] || [[ ! -d ${GEM_WORK} ]]; then
         # need to initiate the build directories
         source .initial_setup
     fi
-
-    # get the new build dirs
-    build_dir=$(ls -d build-* 2> /dev/null)
-    work_dir=$(ls -d work-* 2> /dev/null)
 
     # check if the cmake files have been generated and make them if needed
     if [[ ! -d ${build_dir}/CMakeFiles ]]; then
@@ -206,6 +210,7 @@ function compile_CanAM(){
     fi
 
     make -j 16
+    make -j work
     return 0
 }
 
@@ -220,7 +225,11 @@ function check_CanAM_compilation_and_store_execs(){
 
     # first check if the exec exists
     gem_exec_exists=0
-    find ${GEM_BUILD_DIR} -name "${GEM_EXEC}" | grep . > /dev/null && gem_exec_exists=1
+
+    eval "$(grep "GEM_WRK_BINDIR=" $canam_bld_log)"
+    [[ -z $GEM_WRK_BINDIR ]] && { >&2 echo "GEM_WRK_BINDIR must be defined!"; exit 1; }
+
+    find ${GEM_WRK_BINDIR} -name "${GEM_EXEC}" | grep . > /dev/null && gem_exec_exists=1
 
     if (( gem_exec_exists == 1 )); then
         # make sure that this was built in the most recent invocation
@@ -231,7 +240,7 @@ function check_CanAM_compilation_and_store_execs(){
             >&2 echo "Failed to build ${GEM_EXEC}!"
         else
             echo "Built ${GEM_EXEC}"
-            exec_path=$(find ${GEM_BUILD_DIR} -name "${GEM_EXEC}")
+            exec_path=$(find ${GEM_WRK_BINDIR} -name "${GEM_EXEC}")
             store_exec $EXEC_STORAGE_DIR $exec_path
         fi
     else
@@ -243,10 +252,10 @@ function check_CanAM_compilation_and_store_execs(){
     #   NOTE: currently, the build system results in this being a link so we need to account
     #       for that here
     editfst_exists=0
-    find ${GEM_BUILD_DIR} -type l -name "editfst" | grep . > /dev/null && editfst_exists=1
+    find ${GEM_WRK_BINDIR} -type f -name "editfst*" | grep . > /dev/null && editfst_exists=1
     if (( editfst_exists == 1 )); then
         echo "Built editfst!"
-        exec_path=$(find ${GEM_BUILD_DIR} -type l -name "editfst")
+        exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "editfst*")
         exec_path=$(readlink -f $exec_path)
         store_exec $WRK_DIR/bin $exec_path editfst
     else
@@ -256,10 +265,10 @@ function check_CanAM_compilation_and_store_execs(){
     # make sure that pgsm was built, which is used for additional processing of fst files
     #   NOTE: this is ALSO created as a link
     pgsm_exists=0
-    find ${GEM_BUILD_DIR} -type l -name "pgsm" | grep . > /dev/null && pgsm_exists=1
+    find ${GEM_WRK_BINDIR} -type f -name "pgsm*" | grep . > /dev/null && pgsm_exists=1
     if (( pgsm_exists == 1 )); then
         echo "Built pgsm!"
-        exec_path=$(find ${GEM_BUILD_DIR} -type l -name "pgsm")
+        exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "pgsm*")
         exec_path=$(readlink -f $exec_path)
         store_exec $WRK_DIR/bin $exec_path pgsm
     else
@@ -268,10 +277,10 @@ function check_CanAM_compilation_and_store_execs(){
 
     # make sure r.fstinfo exists, which gets used to query gem's fst file
     rfstinfo_exists=0
-    find ${GEM_BUILD_DIR} -name "r.fstinfo" | grep . > /dev/null && rfstinfo_exists=1
+    find ${GEM_WRK_BINDIR} -name "r.fstinfo" | grep . > /dev/null && rfstinfo_exists=1
     if (( rfstinfo_exists == 1 )); then
         echo "Built r.fstinfo"
-        exec_path=$(find ${GEM_BUILD_DIR} -name "r.fstinfo")
+        exec_path=$(find ${GEM_WRK_BINDIR} -name "r.fstinfo")
         store_exec ${WRK_DIR}/bin $exec_path r.fstinfo
     else
         >&2 echo "Failed to build r.fstinfo!"
@@ -282,6 +291,9 @@ function check_CanAM_compilation_and_store_execs(){
 function compile_CanCPL(){
     source ${WRK_DIR}/config/compilation_environment
     cd $CPL_BUILD_DIR
+    if (( clean_compile == 1 )); then
+       make clean
+    fi
     make OPT=1 \
          MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER} \
          USE_GEM=1 \
@@ -321,7 +333,11 @@ function compile_CanNEMO(){
     local nemo_config_path
 
     # build array of arguments for build nemo
-    ARGS=(  srcpath=${CANESM_SRC_ROOT}/CanNEMO )
+    ARGS=(  )
+    if (( clean_compile == 1 )); then
+      ARGS+=( -f )
+    fi
+    ARGS+=(  srcpath=${CANESM_SRC_ROOT}/CanNEMO )
     ARGS+=( exec=$nemo_exec )
     ARGS+=( cfg=$nemo_config )
     ARGS+=( refcfg=$nemo_ref_config )
