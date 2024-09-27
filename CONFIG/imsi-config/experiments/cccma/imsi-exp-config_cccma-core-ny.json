@@ -22,7 +22,25 @@
                                 "jpni": "18",
                                 "jpnj": "16",
                                 "jpnij": "288"
-                            }
+                            },
+                            "namsbc_flx" : {"sn_qsr": "'qsw'         ,        24         , 'SWDN_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''"},
+                            "namsbc_clio": {"sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_humi": "'humi10m'     ,         6         , 'Q_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''"},
+                            "namsbc_core": {"sn_wndi": "'uwnd10m'     ,         6         , 'U_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bic2' , 'Uwnd'",
+                                            "sn_wndj": "'vwnd10m'     ,         6         , 'V_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bic2' , 'Vwnd'",
+                                            "sn_qlw" : "'qlw'         ,        24         , 'LWDN_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_humi": "'humi10m'     ,         6         , 'Q_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_snow": "'snow'        ,        -1         , 'SNOW'    ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''"},
+                            "namsbc_mfs" : {"sn_wndi": "'uwnd10m'     ,         6         , 'U_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bic2' , 'Uwnd'",
+                                            "sn_wndj": "'vwnd10m'     ,         6         , 'V_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bic2' , 'Vwnd'",
+                                            "sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''"},
+                            "namsbc_rnf" : {"sn_rnf": "'runoff_core_monthly',        -1         , 'sorunoff',   .true.     , .true. , 'yearly'  , '', ''",
+                                            "sn_cnf": "'runoff_core_monthly',        -1         , 'sorunoff',   .true.     , .true. , 'yearly'  , '', ''"},
+                            "namptr" : { "ln_diaptr" : ".false." }
                         }
                     },
                     "input_files" : {
