@@ -38,18 +38,11 @@
                     }
                 }
             },
-            "postproc_profile" : "postproc_output-level-gt-1",
+            "postproc_profile" : "postproc_output-level-gt-4",
             "forcing": {
                 "atmos_forcing": {
                     "iaf_year_offset" : "1947",
                     "iaf_loop_year" : "2009"
-                }
-            },
-            "postproc" : {
-                "parameters" : {
-                    "nemo_diagnostics" : {
-                        "output_level": 4
-                    }
                 }
             }
         }

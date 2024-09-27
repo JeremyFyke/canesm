@@ -1,0 +1,12 @@
+{
+    "post-processing" : {
+        "postproc_output-level-gt-4" : { /* this is the diagnostics "profile" name. Different diagnostics profiles 
+                         can be defined and run */
+            "inherits_from" : "postproc_output-level-gt-1",
+
+            "nemo_diagnostics" : {
+                "output_level" : 4 //see default diag for definitions of output_level
+            }
+        }
+    }
+}
