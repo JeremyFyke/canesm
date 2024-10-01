@@ -1,67 +1,24 @@
 {
     "models" : {
         "cannemo51_p1": {
-            "source_id" : "CanESM5-1",
+            "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
-            "short_name": "cannemo51_p1",
+            "short_name": "cannemo6_p1",
             "inherits_from": "basemodel",
-            "description" : "CanNEMO Ocean Model version 5-1",
-            "Scientifically_validated" : "True",
-            "repository_tag": "v5.1.6",
+            "description" : "CanNEMO Ocean Model version 6",
+            "Scientifically_validated" : "False",
+            "repository_tag": "v6.0-a2",
             "components": {
                 "CanNEMO":{
                     "exec" : "nemo.exe",
-                    "config" : "CCC_CANCPL_ORCA1_LIM_CMOC",
-                    "config_dir" : "ocn/CCC_CANCPL_ORCA1_LIM_CMOC/EXP00",
+                    "config" : "CCC_CanCPL_eORCA1_ICE",
+                    "config_dir" : "ocn/CCC_CanCPL_eORCA1_ICE/EXPREF",
                     "resources" : {
                         "mpiprocs" : 160,
                         "ompthreads" : 1
                     },
                     "namelists" : {
-                        "namelist":{"namrun" : {
-                                        "cn_exp": "{{runid}}",
-                                        "cn_ocerst_in" : "restart",
-                                        "cn_ocerst_out" : "restart",
-                                        "ln_clobber" : ".true."
-                                    },
-                                    "namdom": {
-                                        "nn_closea" : "1",
-                                        "nn_msh" : "1"
-                                    },
-                                    "namsbc": {"ln_rnf" : ".true."},
-                                    "namsbc_cpl" :{"sn_snd_co2": "'none' , 'no' , '' , '' , ''",
-                                                   "sn_rcv_co2": "'none' , 'no' , '' , '' , ''" 
-                                    },
-                                    "nammpp" :{
-                                        "jpni" : "16",
-                                        "jpnj" : "10",
-                                        "jpnij" : "160"
-                                    },
-                                    "namctl": {"ln_ctl" : ".true."},
-                                    "namptr":{
-                                        "ln_diaptr" : ".true.",
-                                        "ln_diaznl" : ".false.",
-                                        "nn_fwri" : "24"
-                                    }
-                                }, 
-                        "namelist_ice":{
-                            "namicerun" : {
-                                "cn_icerst_in" : "restart_ice",
-                                "cn_icerst_out" : "restart_ice"
-                            }
-                        }, 
-                        "namelist_cmoc":{}, 
-                        "namelist_pisces":{}, 
-                        "namelist_top":{
-                            "namtrc": {
-                                "ln_rsttr" : ".true.",
-                                "cn_trcrst_in" : "restart_trc",
-                                "cn_trcrst_out" : "restart_trc"
-                            }
-                        }, 
-                        "xmlio_server.def" :{},
-                        "iodef.xml": {}
-                    },
+                        "namelist": {},
                     "cpp_defs" : {
                         "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{}
                     },

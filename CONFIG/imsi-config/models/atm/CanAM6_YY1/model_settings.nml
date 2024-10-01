@@ -1,3 +1,144 @@
+
+&grid
+  Grd_typ_S       = 'GY'       , Grd_nj          = 95
+  Grd_xlat1       = 57.        , Grd_xlon1       = 250.
+  Grd_xlat2       = 56.        , Grd_xlon2       = 291.
+  Grd_overlap     = 2.0        , Grd_maxcfl      = 4
+/
+
+ &step
+  Step_runstrt_S = "20030101.000000"
+  Fcst_nesdt_S   = '12h'
+  Fcst_end_S     = "365d"
+  Fcst_spinphy_S = '365d'
+  Fcst_gstat_s   = '30d'
+  Step_dt        = 1800
+  Step_leapyears_L = .false.
+/
+
+ &vert_layers
+
+  hyb = 0.001080000,
+        0.001440000,
+        0.001900000,
+        0.002500000,
+        0.003270000,
+        0.004260000,
+        0.005500000,
+        0.007080000,
+        0.009040000,
+        0.011000000,
+        0.015000000,
+        0.018000000,
+        0.023000000,
+        0.028000000,
+        0.035000000,
+        0.043000000,
+        0.052000000,
+        0.064000000,
+        0.077000000,
+        0.092000000,
+        0.110000000,
+        0.131000000,
+        0.154000000,
+        0.181000000,
+        0.211000000,
+        0.245000000,
+        0.283000000,
+        0.325000000,
+        0.370000000,
+        0.420000000,
+        0.474000000,
+        0.531000000,
+        0.592000000,
+        0.648000000,
+        0.698000000,
+        0.742000000,
+        0.780000000,
+        0.813000000,
+        0.841000000,
+        0.865000000,
+        0.885000000,
+        0.902000000,
+        0.916000000,
+        0.930000000,
+        0.944000000,
+        0.958000000,
+        0.972000000,
+        0.986000000,
+        0.995000000,
+
+  hyb_rcoef = 3., 15.
+/
+
+ &dyn_kernel
+  dynamics_hydro_l  = .true.
+  dynamics_Kernel_S = 'DYNAMICS_FISL_P'
+/
+
+ &gem_cfgs
+
+  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20',
+/
+
+ &dyn_fisl
+  Cstv_tstr_8     = 240.0
+
+  Schm_nblendyy   = 1
+  Schm_itcn       = 2          ,
+  Schm_itnlh      = 2          ,
+  Schm_hzdadw_L   = .true.
+  Schm_wload_L    = .false.     , Schm_psadj        = 1
+  Schm_dry_mixing_ratio_L = .false.
+/
+
+ &hvdif
+  Hzd_pwr         = 4          , Hzd_lnr       = 0.10
+  Hzd_pwr_theta   = 6          , Hzd_lnr_theta = 0.01
+  Hzd_pwr_tr      = 2          , Hzd_lnr_tr    = 0.03
+  Vspng_coeftop   = 3000000.   , Vspng_nk      = 6  
+
+  Eq_sponge       = 50.0, 46.6, 38.3, 28.2, 18.4, 10.4, 4.6, 1.1
+
+  P_lmvd_weigh_high_lat = 0.0  ,
+/
+
+ &inp
+  Inp_npes   = 49 ,
+/
+
+ &out
+  Out3_etik_s     = "CanAM6"   ,
+  Out3_lieb_levels= 5000., 4900., 4800., 4700., 4600., 4500., 4400., 4300., 4200., 4100.,
+                    4000., 3900., 3800., 3700., 3600., 3500., 3400., 3300., 3200., 3100.,
+                    3000., 2900., 2800., 2700., 2600., 2500., 2400., 2300., 2200., 2100.,
+                    2000., 1900., 1800., 1700., 1600., 1500., 1400., 1300., 1200., 1100.,
+                    1000.,  900.,  800.,  700.,  600.,  500.,  400.,  300.,  200.,  100.,
+  Out3_nbitg      = 32         , Out3_cliph_L     = .false.    ,
+  Out3_postproc_fact= 240      , Out3_close_interval_S = '3h'   ,
+  Out3_linbot     =  3         , Out3_ndigits      = 8        ,
+
+  Out3_npes       = 49
+
+/
+
+ &init
+  Init_balgm_L    = .false.    , Init_dftr_L     = .false.
+  Init_dfwin_L    = .true.     , Init_dflength_S = '6h'
+  Init_dfpl_S     = '6h'
+/
+
+&physics_cfgs
+ indiag_list_s = ' ',
+/
+
+&canam_gem_cfgs
+ run_start_s      = '18500101.000000',
+ zt = 0.0,
+ zu = 0.0,
+ cplocn_l = .true.
+river_routing_l=.false.,
+/
 ! This file contains settings in three large sections
 !
 ! Section 1 (Model configuration)
@@ -26,22 +167,22 @@
       ntwt   = 2
       levoz  = 49
       levox  = 19
-  ioxtyp = 1
-  ioztyp =     6
+      ioxtyp = 1  ! 0 - Use the oxidants from restart file, 1 - Use the oxidants on pressure levels from the external file
+      ioztyp = 6
 /
 
 ! Computation and output frequency settings
 &freq_cfgs
-  iclw = 4
-  icsw = 4
-  isbeg = 12
-  ishf = 4
-  israd = 96
-  istr = 24
+  iclw = 3600
+  icsw = 3600
+  isbeg = 10800
+  ishf = 3600
+  israd = 86400
+  istr = 86400
 ! The following are only needed in the spectral dynamical core
-  isgg = 24
-  isst = 2
-  issp = 24
+  isgg = 21600
+      isst  = 2  ! interval at which site level data should be saved.
+  issp = 21600
       iepr  = 0  ! interval at which energies are printed.
 /
 
@@ -79,7 +220,7 @@
       tracers_inp_list = ' ',
 
       ! Variables related to hybrid transfer for moisture
-      sref=   7.27E-3,
+      sref=   1.0e-12,
       spow=        1.,
       itrvarc="QHYB",
       moistc="QHYB",
@@ -88,6 +229,10 @@
                                 ! (typically the kount value in the 1st restart file of the run)
       reset_tracer_corr = 0     ! reset all tracer corrections computed in ENERSVB if set to 1
       reset_xsfx_corr = 0       ! reset CO2 tracer corrections XC* in GCM18 if set to 1
+tr_monot='QMSL',
+tr_massc='BC  ',
+tr_hzd=.false.,
+tr_min=1.0e-20,
 /
 
 ! Emission scenario modes:
@@ -155,13 +300,13 @@
 !                   =  +N read the forcing data for the year ($year + N)
 !                   =  -N read the forcing data for the year ($year - N)
 &em_scenario_cfgs
-  em_aerosol_scn_mode = -185001
-  em_aerosol_bc_scn_mode = 99999 
+  em_aerosol_scn_mode = -185000
+  em_aerosol_bc_scn_mode = 99999
   em_aerosol_oc_scn_mode = 99999
   em_aerosol_sulf_scn_mode = 99999
-  
-  conc_ozone_scn_mode = -185001
-  em_co2_scn_mode = -185001
+
+  conc_ozone_scn_mode = -185000
+  em_co2_scn_mode = 0
 
   ghg_co2_scn_mode = 18500702
   ghg_ch4_scn_mode = 18500702
@@ -208,19 +353,21 @@
 &phys_options
       ! Controls physics "packages" to use
       gas_chem = .false.                       ! Use gas phase chemistry (.true.) or not (.false.)
-      use_tke = .false.                        ! Use TKE boundary layer scheme (.true.) or standard boundary layer scheme (.false.)
+  use_tke = .false.
       pla = .false.                            ! Use Piecewise Lognormal Approximation (PLA) for aerosols (.true.) or bulk scheme (.false.)
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
+      pam_step_factor = 2                      ! PAM time-step skipping factor
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
-      agcm_classic = .false.                   ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
+  agcm_classic = .false.
+      switch_shallow_convection = .true.       ! Turn on/off the shallow convection scheme (defaul is .true.)
 
        ! Lake model options
       cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
       relax_lake = 0
-      cslm_mod = .false.
+  cslm_mod = .false.
 
      ! Affects physics connecting to dynamic core and other physics
-      use_gem = .false.                        ! Is physics in GEM dynamical model (.true.)
+      use_gem = .true.                         ! Is physics in GEM dynamical model (.true.)
 
       ! Affects GWD
       ilaun = 0                                ! non-orography scheme launching height (for 'MAM').
@@ -229,11 +376,13 @@
       scheme_nogwd="SCINOCCA"                  ! Select non-oro GWD scheme. Other options are HINES and MEDKLA (for Medvedev-Klaassen)
 
       ! Affects mainly radiative transfer
-      scheme_rad="RADDRIV10"                   ! Select the radiative transfer scheme. Other options is "RADDRIV11"
-      rad_flux_nstrm = 0                       ! RT flux approximation type; '0' (Default) Legacy method; '2' for 2-stream approximation; '4' for 4-stream approximation.
+  scheme_rad = "RADDRIV10"
+  rad_flux_nstrm = 0
+      switch_rt_column_sample =.true.          ! Switch between how subcolumns are sampled (true -> common, false -> separate for solar and thermal)
       cfc11_effective = .true.                 ! Use "effective" CFC11 in radiative transfer (.true.)
+  aeromxdata_resoln = "LOW"
       isnoalb = .true.                         ! Use 4-band snow albedo parameterization (.true.) or default CLASS parameterization (.false.)
-      with_solvar = .false.                    ! Account for variability in the incident solar radiation (.true.) or not (.false)
+  with_solvar = .false.
       use_mcica = .true.                       ! Use the McICA method in the radiative transfer (.true.) or use analytic solutions (.false.)
       salbtable = .true.                       ! Use look up table for surface albedo of ocean (.true.)
       salbform1 = .false.                      ! Use something for the surface albedo of something (.true.)
@@ -253,11 +402,21 @@
       decoupled_rad_co2 = .false.              ! Decoupled radiation in free CO2 simulations (.true.).  Radiation see constant CO2.
 
       ! Affects mainly aerosols and chemistry
-      new_duinit = .false.                     ! Control if using updated version of routine to initialize soil fields for dust emission
       transient_aerosol_emissions = .true.     ! Use transient aerosol emissions (.true.)
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
       emists = .true.                          ! Emissions???
-  with_2022_emissions = .false.
+      with_2022_emissions = .true.             ! Use 2022 updated non-transient aerosol emission file
+      fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.) 
+
+      ! Affects vertical diffusion
+      scheme_min_background_vrtdf = "equal"    ! Sets whether the minimal background diffusivties of momentum, heat, moisture, and tracers
+                                               ! are "equal" or can be "variable". When "equal" is chosen all minimal diffusivity values
+                                               ! are set to ap_rkmn (value for momentum). Default is "equal" as of CanAM-5.2
+      
+      ! Affects deep convection scheme
+  scheme_deep_conv = "ZM"
+                                               ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
+
 /
 
 ! Set configurations used to debug CanAM
@@ -277,28 +436,34 @@
 
 ! Adjustable parameters in the parameterizations.  Needs to start with a "ap_"
 &adjustable_parm
-      ap_uicefac = 4200.0       ! Ice fall speed in cond11.f
-      ap_facaut = 0.1203704     ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
-      ap_facacc = 15.0          ! Accretion rate factor for ipam .eq.0 in cond11.f
-      ap_cdnc_fac = 100.0       ! Factor for cloud droplet number concentration in cond11.f
-      ap_cdnc_exp = 0.2         ! Exponent for cloud droplet number concentration in cond11.f
-      ap_cdnc_scale = 0.6       ! Scaling for cloud droplet number concentration in cond11.f
-      ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f
-      ap_scale_scmbf = 0.03     ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
-      ap_weight = 0.75          ! downdraft evaporation efficiency in cldprpc.f
-      ap_fmax = 0.0002          ! maximum updraft fractional entrainment rate in cldprpc.f
-      ap_alf = 5.0E8            ! Prognostic closure limiting value of convective mass flux in closur10.f
-      ap_taus1 = 21600.0        ! dissipation timescale in closur10.f
-      ap_c0fac = 0.02           ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
-      ap_rkxmin = 0.1           ! background vertical diffusivity of tracers in vrtdf22.f
-      ap_rkmn = 0.1             ! background vertical diffusivity of momentum in vrtdf22.f
-      ap_rkhmin = 0.1           ! background vertical diffusivity of temperature in vrtdf22.f
-      ap_rkqmin = 0.1           ! background vertical diffusivity of moisture in vrtdf22.f
-      ap_xlmin = 10.0           ! finite stability cutoff in vrtdf22.f
-      ap_almc_min = 600.0       ! Asymptotic cloudy mixing length in vrtdf22.f
-      ap_csigma = 0.2           ! Large-scale variance in statistical cloud scheme in statcld5.f
-      ap_scale_cvsg = 3.0E-3    ! Convective variance in statistical cloud scheme in statcld5.f
-      ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
+      ! Convection, precipitation, cloud paramters
+      ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
+      ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
+      ap_facacc = 15.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
+      ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
+      ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
+      ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
+      ap_weight = 0.75              ! downdraft evaporation efficiency in cldprpc.f
+      ap_fmax = 0.0002              ! maximum updraft fractional entrainment rate in cldprpc.f
+      ap_alf = 5.0E8                ! Prognostic closure limiting value of convective mass flux in closur10.f
+      ap_taus1 = 21600.0            ! dissipation timescale in closur10.f
+      ap_c0fac = 0.02               ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
+      ap_csigma = 0.2               ! Large-scale variance in statistical cloud scheme in statcld5.f
+      ap_scale_cvsg = 3.0E-3        ! Convective variance in statistical cloud scheme in statcld5.f
+      ap_gamma = 5                  ! (scprp8, transc10)
+      ap_amu = 4.5                  ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
+      ap_aphi = 4.E-04              ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
+      ap_deep_conv_vmasfc = 0.5     ! virtual mass parameter (cldprpcaed.F90)
+      ap_deep_conv_dragfac = 2e-4   ! momentum drag factor caused by the vertical motions of the deep convection cells (cldprpcaed.F90)
+      ap_deep_conv_c0sund = 2e-2    ! inverse length scale to obtain conversion rates of water vapour to liquid (cldprpcaed.F90)
+      ap_deep_conv_qlthres = 5e-4   ! condensate mixing ratio threshold for precipitation production (cldprpcaed.F90)
+      ap_deep_conv_wrkthres = 10.   ! minimal required energy for deep convection (closur10aed.F90)
+      ap_deep_conv_lambda = 5e+5    ! proportionality relating vertically integrated convective kinetic energy to mass base flux (closur10aed.F90)
+      ap_deep_conv_yp_pwr = 0.33333 ! power of the vertically integrated convective kinetic energy and how it relates to the mass base flux (closur10aed.F90)
+      ap_deep_conv_taudis = 2500.   ! Dissipation time scale for fixed decay of convection (closur10aed.F90)
+      ap_deep_conv_tscalfac = 1.0   ! Sacling factor in dynamical depletion timescale of deep convection (closur10aed.F90)
+      ap_deep_conv_mfref = 0.01     ! Reference mass flux through a deep convective cell (closur10aed.F90)
+      ap_deep_conv_depmin = 0       ! Minimal deep convective cloud height in order to initiate the deep convection code (closur10aed.F90)
 
       ! Gravity Wave
       ap_gwd_fcrit = 0.22  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
@@ -306,6 +471,31 @@
       ap_gwd_cdblk2d = 1.0 ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
       ap_gwd_cdblk3d = 0.5 ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
 
+      ! Land module
+      ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f
+      ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
+      
+      ! Vertical diffusion
+      ap_vrtdf_rkxmin = 0.1           ! background vertical diffusivity of tracers in vrtdf22.f
+      ap_vrtdf_rkmn = 0.1             ! background vertical diffusivity of momentum in vrtdf22.f
+      ap_vrtdf_rkhmin = 0.1           ! background vertical diffusivity of temperature in vrtdf22.f
+      ap_vrtdf_rkqmin = 0.1           ! background vertical diffusivity of moisture in vrtdf22.f
+      ap_vrtdf_xlmin = 10.0           ! finite stability cutoff in vrtdf22.f
+      ap_vrtdf_almc_min_land = 600.0  ! Asymptotic cloudy mixing length over land in vrtdf22.f
+      ap_vrtdf_almc_min_ocean = 600.0 ! Asymptotic cloudy mixing length over ocean in vrtdf22.f
+      ap_vrtdf_riinf = 0.25           ! Asymptotic flux Richardson number for stability cut-off (vrtdf22) \f$[]\f$
+      ap_vrtdf_prandtl_max = 3.0      ! Maximum Prandtl number (vrtdf22) \f$[]\f$
+      ap_vrtdftke_c0 = 5.88           ! Proportionality factor to relate surface Reynolds stresses to surface-layer TKE (vrtdftke) \f$[]\f$
+      ap_vrtdftke_an2min = 5e-6       ! (vrtdftke) \f$[]\f$
+      ap_vrtdftke_tkefmin = 10        ! Minimal TKE-value (vrtdftke) \f$[m^{2} s^{-2}]\f$
+
+
+      ! Sea-ice module
+      ap_seaice_cons = 0.3054645  ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
+      ap_seaice_coni = 2.25       ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
+
+      ! Aerosols
+      ap_aero_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
 
 /
 
@@ -344,67 +534,107 @@
 ! NOTE: SI-UNITS ARE REQUIRED.
 
 ! INTERNALLY MIXED AEROSOL
-AINT%ISEC=3
-AINT%RADB=0.008E-06
-AINT%DPST=1.61734342
-AINT%PSIM=2.,2.,2.
-AINT%STICK=1.
+    aint%isec=3
+    aint%radb=0.008E-06
+    aint%dpst=1.61734342
+    aint%psim=2.,2.,2.
+    aint%stick=1.
 
-! FIRST INTERNALLY MIXED AEROSOL TYPE
-AINT%TP(1)%NAME='ORGCARB'
-AINT%TP(1)%DENS=1400.
-AINT%TP(1)%KAPPA=0.2
+    ! first internally mixed aerosol type
+    aint%,
+tp(1)%name='ORGCOMP'
+    aint%,
+tp(1)%dens=1400.
+    aint%,
+tp(1)%kappa=0.2
 
-! SECOND INTERNALLY MIXED AEROSOL TYPE
-AINT%TP(2)%NAME='BLCCARB'
-AINT%TP(2)%DENS=1700.
-AINT%TP(2)%KAPPA=0.
+    ! second internally mixed aerosol type
+    aint%,
+tp(2)%name='BLKCARB'
+    aint%,
+tp(2)%dens=1700.
+    aint%,
+tp(2)%kappa=0.
 
-! THIRD INTERNALLY MIXED AEROSOL TYPE
-AINT%TP(3)%NAME='(NH4)2SO4'
-AINT%TP(3)%DENS=1769.
-AINT%TP(3)%KAPPA=0.61
-AINT%TP(3)%MOLW=.132133
+    ! third internally mixed aerosol type
+    aint%,
+tp(3)%name='SULFCOMP'
+    aint%,
+tp(3)%dens=1769.
+    aint%,
+tp(3)%kappa=0.61
 
-! FIRST EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(1)%NAME='SEASALT'
-AEXT%TP(1)%ISEC=2
-AEXT%TP(1)%RADB=0.017E-06
-AEXT%TP(1)%DPST=2.80000000
-AEXT%TP(1)%PSIM=2.,2.
-AEXT%TP(1)%DENS=2165.
-AEXT%TP(1)%KAPPA=1.28
-AEXT%TP(1)%STICK=1.
+    ! first externally mixed aerosol type
+    aext%,
+tp(1)%name='SEASALT'
+    aext%,
+tp(1)%isec=2
+    aext%,
+tp(1)%radb=0.017E-06
+    aext%,
+tp(1)%dpst=2.80000000
+    aext%,
+tp(1)%psim=2.,2.
+    aext%,
+tp(1)%dens=2165.
+    aext%,
+tp(1)%kappa=1.28
+    aext%,
+tp(1)%stick=1.
 
-! SECOND EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(2)%NAME='MINDUST'
-AEXT%TP(2)%ISEC=2
-AEXT%TP(2)%RADB=0.05E-06
-AEXT%TP(2)%DPST=2.80000000
-AEXT%TP(2)%PSIM=2.,2.
-AEXT%TP(2)%DENS=2650.
-AEXT%TP(2)%KAPPA=0.05
-AEXT%TP(2)%STICK=1.
+    ! second externally mixed aerosol type
+    aext%,
+tp(2)%name='MINDUST'
+    aext%,
+tp(2)%isec=2
+    aext%,
+tp(2)%radb=0.05E-06
+    aext%,
+tp(2)%dpst=2.80000000
+    aext%,
+tp(2)%psim=2.,2.
+    aext%,
+tp(2)%dens=2650.
+    aext%,
+tp(2)%kappa=0.05
+    aext%,
+tp(2)%stick=1.
 
-! THIRD EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(3)%NAME='BLCCARB'
-AEXT%TP(3)%ISEC=1
-AEXT%TP(3)%RADB=0.008E-06
-AEXT%TP(3)%DPST=4.85203026 !2.80000000
-AEXT%TP(3)%PSIM=2.
-AEXT%TP(3)%DENS=1700.
-AEXT%TP(3)%KAPPA=0.
-AEXT%TP(3)%STICK=0.1
+    ! third externally mixed aerosol type
+    aext%,
+tp(3)%name='BLKCARB'
+    aext%,
+tp(3)%isec=1
+    aext%,
+tp(3)%radb=0.008E-06
+    aext%,
+tp(3)%dpst=4.85203026 !2.80000000
+    aext%,
+tp(3)%psim=2.
+    aext%,
+tp(3)%dens=1700.
+    aext%,
+tp(3)%kappa=0.
+    aext%,
+tp(3)%stick=0.1
 
-! FOURTH EXTERNALLY MIXED AEROSOL TYPE
-AEXT%TP(4)%NAME='ORGCARB'
-AEXT%TP(4)%ISEC=1
-AEXT%TP(4)%RADB=0.008E-06
-AEXT%TP(4)%DPST=4.85203026
-AEXT%TP(4)%PSIM=2.
-AEXT%TP(4)%DENS=1400.
-AEXT%TP(4)%KAPPA=0.
-AEXT%TP(4)%STICK=0.1
+    ! fourth externally mixed aerosol type
+    aext%,
+tp(4)%name='ORGCOMP'
+    aext%,
+tp(4)%isec=1
+    aext%,
+tp(4)%radb=0.008E-06
+    aext%,
+tp(4)%dpst=4.85203026
+    aext%,
+tp(4)%psim=2.
+    aext%,
+tp(4)%dens=1400.
+    aext%,
+tp(4)%kappa=0.
+    aext%,
+tp(4)%stick=0.1
 /
 ! End Section 2
 !===============================================================================================
@@ -552,7 +782,7 @@ AEXT%TP(4)%STICK=0.1
 
 ! MODIS
 ! By default the MODIS simulator is turned off
-  Lmodis_sim=.false.
+  Lmodis_sim=.true.
   Lcltmodis=.true.        ! Total cloud fraction
   Lclwmodis=.true.        ! Water cloud fraction
   Lclimodis=.true.        ! Ice cloud fraction
@@ -575,7 +805,7 @@ AEXT%TP(4)%STICK=0.1
   Lcrlmodis=.true.        ! Tau-liquid particle radius histogram
 
   Llcdncmodis=.true.      ! Liquid cloud droplet number concentration
-  Lsimplereffmodis=.true. ! How to compute effective radii in the MODIS simulator
+  Lsimplereffmodis=.false. ! How to compute effective radii in the MODIS simulator
   Ltwotaumodis=.true.     ! How optical thicknesses are passed to the MODIS simulator
 
 ! CERES simulator
