@@ -52,7 +52,9 @@
                         "snow.nc": "uncs_corev2-ny_ncar_precip.15JUNE2009.nc",
                         "tair10m.nc": "uncs_corev2-ny_t_10.15JUNE2009.nc",
                         "uwnd10m.nc": "uncs_corev2-ny_u_10.15JUNE2009.nc",
-                        "vwnd10m.nc": "uncs_corev2-ny_v_10.15JUNE2009.nc"
+                        "vwnd10m.nc": "uncs_corev2-ny_v_10.15JUNE2009.nc",
+                        "weights_bic2.nc": "uncs_orca1_corev2_weights_bicubic.nc",
+                        "weights_bil2.nc": "uncs_orca1_corev2_weights_bilin.nc"
                     }
                 }
             }
