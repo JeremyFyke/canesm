@@ -22,11 +22,6 @@
                                         "jpni" : "18",
                                         "jpnj" : "16",
                                         "jpnij" : "288"
-                                    },
-                                    "namctl": {"ln_ctl" : ".true."},
-                                    "namptr":{
-                                        "ln_diaznl" : ".false.",
-                                        "nn_fwri" : "24"
                                     }
                                 }, 
                         "namelist_ice":{

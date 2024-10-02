@@ -28,14 +28,8 @@
                                     "namsbc_cpl" :{"sn_snd_co2": "'none' , 'no' , '' , '' , ''",
                                                    "sn_rcv_co2": "'none' , 'no' , '' , '' , ''" 
                                     },
-                                    "nammpp" :{
-                                        "jpni" : "16",
-                                        "jpnj" : "10",
-                                        "jpnij" : "160"
-                                    },
                                     "namctl": {"ln_ctl" : ".true."},
                                     "namptr":{
-                                        "ln_diaptr" : ".true.",
                                         "ln_diaznl" : ".false.",
                                         "nn_fwri" : "24"
                                     }
