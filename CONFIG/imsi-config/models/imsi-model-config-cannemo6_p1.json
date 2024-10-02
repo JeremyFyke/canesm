@@ -1,6 +1,6 @@
 {
     "models" : {
-        "cannemo51_p1": {
+        "cannemo6_p1": {
             "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
             "short_name": "cannemo6_p1",
