@@ -38,8 +38,7 @@
                         "namelist_top":{
                             "namtrc": {
                                 "ln_rsttr" : ".false.",
-                                "cn_trcrst_in" : "restart_trc_in",
-                                "sn_tracer(13)": "'cfc11   ' , 'CFC-11 concentration                   ',  'molC/m3',   .false.    ,  .true.\n sn_tracer(14) = 'cfc12   ' , 'CFC-12 concentration                   ',  'molC/m3',   .false.    ,  .true.\n sn_tracer(15) = 'sf6     ' , 'SF6 concentration                      ',  'molC/m3',   .false.    ,  .true.\n sn_tracer(16) = 'agessc  ' , 'Ideal Age                              ',  'years' ,    .false.    ,  .true."
+                                "cn_trcrst_in" : "restart_trc_in"
                             }
                         }, 
                         "namelist_cfc":{}

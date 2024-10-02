@@ -67,8 +67,7 @@
                         "1d_diaptr" : "${model}1d_diaptr"
                     }
                 }
-            },
-            "postproc_profile" : "postproc_output-level-gt-4"
+            }
         }
     }
 }
