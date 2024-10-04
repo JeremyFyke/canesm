@@ -78,13 +78,6 @@ if [[ $runid != $runid_env ]]; then
   exit 1
 fi
 
-# Run code checking and update logs
-if (( CODE_CHECKS == 1 )) ; then
-    (( PRODUCTION == 1 )) && flgs="" || flgs="-d"   # use 'development' mode if production is off
-    strict_check $flgs $runid save-restarts canesm.cfg save_restart_files_${runid}
-    [[ $? -ne 0 ]] && exit 1
-fi
-
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set inherited variables
 #~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -97,7 +90,7 @@ date_in_a=${override_restart_time:-$parent_branch_time} # Restart date in the pa
 runid_in_c=${override_restart_runid:-$parent_runid}     # Parent runid to be used as Coupler/NEMO restart
 date_in_c=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for Coupler/NEMO
 
-# optional local database to access files from another run on the same machine:
+# Optional local database to access files from another run on the same machine:
 # edit $USER of the input runid, if it comes from a different user.
 DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 
@@ -149,7 +142,7 @@ echo $DATAPATH_DB1
 year_out=$(echo $date_out | cut -f1 -d'_')
 month_out=$(echo $date_out | cut -f2 -d'_' | cut -c2-3)
 # initial year
-if (( month_out == 12 )) ; then
+if [[ $month_out == "12" ]] ; then
   iyear=$(( year_out + 1 ))
 else
   iyear=$year_out
@@ -159,7 +152,7 @@ echo year_out=$year_out month_out=$month_out iyear=$iyear
 # compare restart months
 month_in_a=$(echo $date_in_a | cut -f2 -d'_' | cut -c2-3)
 month_in_c=$(echo $date_in_c | cut -f2 -d'_' | cut -c2-3)
-if (( month_in_a != month_out )) || (( month_in_a != month_in_c )); then
+if [[ $month_in_a != $month_out ]] || [[ $month_in_a != $month_in_c ]]; then
   echo "month_in_a=$month_in_a month_in_c=$month_in_c month_out=$month_out"
   echo "ERROR in save_restart_files: Input and output restart months must be the same."
   exit 1

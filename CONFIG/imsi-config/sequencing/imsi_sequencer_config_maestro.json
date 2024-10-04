@@ -1,0 +1,40 @@
+{
+    "sequencing": {
+        "sequencers" : {
+            "comment" : "Information to be used in setup/config maestro (along with others)",
+            "maestro" :{
+                "supported_machines": ["robert", "underhill", "ppp5", "ppp6", "hpcr-vis"],
+                "SEQ_EXP_HOME" : "{{work_dir}}/sequencer",
+                "baseflows" : {
+                    "ESM":{
+                        "canesm_split_job_flow" : {
+                            "src_path" : "CCCma_tools/maestro-suite/default-imsi",
+                            "flow_definitions" : {
+                                "canesm" : "{{src_path}}/defaults/flow_definitions/canesm_flow.xml",
+                                "model" : "{{src_path}}/defaults/flow_definitions/model_flow.xml",
+                                "postproc" : "{{src_path}}/defaults/flow_definitions/esm_postproc_flow.xml"
+                             }
+                        }
+                    },
+                    "AMIP": {
+                        "canam_split_job_flow": {
+                            "inherits_from"     : "canesm_split_job_flow",
+                            "flow_definitions"  : {
+                                "postproc" : "{{src_path}}/defaults/flow_definitions/amip_postproc_flow.xml"
+                            }
+                        }
+                    },
+                    "OMIP": {
+                        "cannemo_split_job_flow": {
+                            "inherits_from"     : "canesm_split_job_flow",
+                            "flow_definitions"  : {
+                                "postproc" : "{{src_path}}/defaults/flow_definitions/omip_postproc_flow.xml"
+                            }
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+}   

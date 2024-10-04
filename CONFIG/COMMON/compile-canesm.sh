@@ -8,6 +8,7 @@ set -e
 Usage='Usage:
 
   compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [opt_lvl=debug/repro/opt]
+                        [candiag_make_target=TARGET_NAME]
 
   Flags:
       -d compile CanDIAG
@@ -22,19 +23,23 @@ Usage='Usage:
   main config file, reusing files that may have already been generated.
 
   Arguments:
-    config_file :   (optional) file containing the configuration parameters to be used in this compilation.
+    config_file         :   (optional) file containing the configuration parameters to be used in this compilation.
                                Defaults to canesm.cfg in the current working directory.
     opt_lvl   :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
                                 "debug" -> use debugging symbols during compilation (for use with DDT or other debuggers)
                                 "repro" -> reduce optimization to allow for reproducible settings 
                                 "opt"   -> use optimization compilation settings 
                                If not specified, compilation defaults to using settings equivalent to "opt".
+    candiag_make_target :   (optional) defines the make target to use for the CanDIAG build process - See
+                                $CANESM_SRC_ROOT/CanDIAG/build/Makefile for appropriate build targets.
+                               When defined, forces the build script to ignore any reference libraries.
 '
 
 #=====================
 # Set Default Options
 #=====================
 compile_diags=0
+default_candiag_make_target="default_bins"
 compile_atmos=0
 compile_cpl=0
 compile_nemo=0
@@ -70,6 +75,7 @@ for arg in "$@"; do
             case $var in
                 config_file) user_defined_canesm_cfg_file="$val"        ;; # user/CLI defined config file
                     opt_lvl) user_defined_optimization_level="$val"     ;; # user/CLI defined optimization level
+        candiag_make_target) user_defined_candiag_make_target="$val"    ;;
                           *) echo "Invalid command line arg --> $arg <--"
                              echo "$Usage"
                              exit 1 ;;
@@ -95,6 +101,13 @@ if ! [[ -z "$user_defined_optimization_level" ]]; then
     optimization_level=$user_defined_optimization_level
 fi
 
+# set CanDIAG build target
+if ! [[ -z "$user_defined_candiag_make_target" ]]; then
+    candiag_make_target=$user_defined_candiag_make_target
+else
+    candiag_make_target=$default_candiag_make_target
+fi
+
 # Make sure the compilation script has the correct variables
 [[ -z "$WRK_DIR" ]]             && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
 [[ -z "$EXEC_STORAGE_DIR" ]]    && { echo "EXEC_STORAGE_DIR must be defined! Check your config/environment files"; exit 1; }
@@ -109,6 +122,15 @@ if [[ $RUNID != $runid_env ]]; then
   echo "ERROR: runid=$RUNID is not the same as runid_env=$runid_env."
   echo "Make sure to source env_setup_file."
   exit 1
+fi
+
+#==========================================================
+# Run code checking and update logs for ECCC platforms
+#==========================================================
+if (( CODE_CHECKS == 1 )) ; then
+    [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
+    strict_check $flgs $runid compilation
+    [[ $? -ne 0 ]] && exit 1
 fi
 
 #=========================
@@ -154,7 +176,6 @@ case $optimization_level in
         ;;
 esac
 
-
 # determine where the compilation will happen
 if (( local_compilation == 1 )); then
     # compile locally
@@ -173,15 +194,7 @@ fi
 compilation_env_file=${WRK_DIR}/config/compilation_environment
 source $compilation_env_file
 
-#==========================================================
-# Run code checking and update logs for ECCC platforms
-#==========================================================
-if (( CODE_CHECKS == 1 )) ; then 
-    [[ $PRODUCTION -eq 1 ]] && flgs="" || flgs="-d"   # use 'development' mode if production is off
-    strict_check $flgs $RUNID compile canesm.cfg compile_${RUNID}
-    [[ $? -ne 0 ]] && exit 1
-fi
-
+# errors counter
 nb_error=0
 
 #===========================
@@ -228,7 +241,8 @@ if (( compile_diags == 1 )) ; then
     # if there are differences, recompile, else use precompiled version
     CanDIAG_build_dir=${canesm_src}/CanDIAG/build
     cd $CanDIAG_build_dir
-    if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exists == 0 )) ; then
+    if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exists == 0 )) ||
+            ! [[ -z "$user_defined_candiag_make_target" ]] ; then
         echo "Compiling CanDIAG..."
 
         # clean the build directory if the reference lib was previously linked in,
@@ -242,7 +256,7 @@ if (( compile_diags == 1 )) ; then
         [[ -e $make_template ]] || ln -s ${WRK_DIR}/config/${make_template}
 
         # compile
-        ( make COMPILER_TEMPLATE=${make_template} \
+        ( make ${candiag_make_target} COMPILER_TEMPLATE=${make_template} \
             -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1                    \
             && echo '  CanDIAG:Compilation Succeed' || ( echo '  CanDIAG:Compilation failed' ; nb_error+=1 ) ) & 
 
@@ -312,7 +326,7 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=( refcfg=${refconfig} )
     nemo_opts+=(    cfg=${nemo_config} )
     nemo_opts+=(    nemo_arch=${nemo_arch} )
-    nemo_opts+=( util_arch=make.template.${COMPILER} )
+    nemo_opts+=( util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
     nemo_opts+=( xios_comp_np=8 xios_arch=$xios_arch xios_comp=$nemo_use_xios_server )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
