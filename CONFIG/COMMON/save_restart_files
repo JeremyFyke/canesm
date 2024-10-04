@@ -97,6 +97,17 @@ if [[ $save_coupler_files == 1 ]] && [[ $cancpl_cpl_use_initial_conditions == ".
     save_coupler_files=0
 fi
 
+# disable the agcm restart grabbing if initialzing AGCM fields
+if [[ $save_agcm_files == 1 ]] && [[ $agcm_init == 1 ]]; then
+    echo "Ignoring agcm save as agcm_init == 1"
+    save_agcm_files=0
+fi
+
+if (( save_agcm_files + save_nemo_files + save_coupler_files == 0 )); then
+    echo "No restarts needed."
+    exit 0
+fi
+
 # derive start_year and start_month
 start_date=(${start_time//:/ })
 start_year=${start_date[0]:-1}
