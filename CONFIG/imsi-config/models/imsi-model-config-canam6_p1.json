@@ -18,7 +18,9 @@
                         "ompthreads" : 1
                     },
                     "namelists" : {
-                        "model_settings.nml": {}
+                        "model_settings.nml"  : {},
+                        "output_settings"     : {},
+                        "physics_input_table" : {}
                     },
                     "input_files" : {}, 
                     "directory_packing":{

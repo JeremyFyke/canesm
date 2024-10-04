@@ -18,31 +18,20 @@
                         "ompthreads" : 1
                     },
                     "namelists" : {
-                        "namelist": {}
+                        "namelist_ref" :        {},
+                        "namelist_ice_ref" :    {},
+                        "namelist_top_ref" :    {},
+                        "namelist_cfg" :        {},
+                        "namelist_ice_cfg" :    {},
+                        "namelist_top_cfg" :    {},
+                        "namelist_cfg" :        {}
                     },
                     "cpp_defs" : {
-                        "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{}
+                        "../cpp_CCC_CanCPL_eORCA1_ICE.fcm" : {}
                     },
                     "input_files" : {
                         "NEMORS_IN":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_nemors na",
-                        "NEMORS_IN_tiled":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_tiled_nemors na",
-                        "ahmcoef":"nemo_3.4_orca1_ahmcoef", 
-                        "bathy_meter.nc":"nemo_3.4_orca1_bathy_meter_050308_ukmo_mod.nc",
-                        "bathy.orca.nc":"uncs_orca1_bathy.orca.nc",
-                        "chlorophyll.nc":"nemo_3.4_orca1_chlorophyll-orca1_1m.nc",
-                        "coordinates.nc":"nemo_3.4_orca1_coordinates_ukorca1.nc",
-                        "dust.orca.nc":"uncs_orca1_dust.orca.nc",
-                        "Eddyengf.nc":"nemo_3.4_orca1_eddy_mix.nc",
-                        "fermask.orca.nc":"nemo_3.4_orca1_femask.orca.nc",
-                        "K1rowdrg.nc":"nemo_3.4_orca1_k1rowdrg_r1_modif.nc",
-                        "M2rowdrg.nc":"nemo_3.4_orca1_m2rowdrg_r1_modif.nc",
-                        "mask_itf.nc":"nemo_3.4_orca1_mask_itf_orca1_new.nc",
-                        "ndeposition.orca.nc":"uncs_orca1_ndeposition.orca.nc",
-                        "runoff_core_monthly.nc":"nemo_3.4_orca1_rout_socoeff_month_r1i1p1_1979-2005-mean.nc",
-                        "subbasins.nc":"nemo_3.4_orca1_basinmask_050308_ukmo_modified.nc",
-                        "data_si_nomask.nc":  "uncs_orca1_data_si_nomask.nc",
-                        "presatm.nc" : "uncs_orca1_presatm.nc",
-                        "data_1m_salinity_nomask.nc":"omip6_orca1_data_salt_nomask.nc"
+                        "NEMORS_IN_tiled":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_tiled_nemors na"
                     },       
                     "directory_packing":{
                         "1m_grid_T" : "${runid}_1m_*[0-9]_*[0-9]*_grid_T_[0-9][0-9][0-9][0-9].nc",
