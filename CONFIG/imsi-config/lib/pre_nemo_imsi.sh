@@ -47,7 +47,7 @@ if [[ "$chunk_date_for_comp" != "$run_start_date" ]]; then
     nn_istate=0
 fi
 
-
+# Update the namelists (depends on CanESM_shell_functions.sh!)
 mod_nl namelist ln_rstart nn_istate
 mod_nl namelist_top ln_rsttr 
 
