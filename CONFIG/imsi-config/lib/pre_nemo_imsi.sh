@@ -40,7 +40,7 @@ else
     chunk_date_for_comp=$( echo $chunk_start_date | sed 's/\([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}\) *.*/\1/' )
 fi 
 
-if [[ "$chunk_date_for_comp" == "$run_start_date" ]]; then
+if [[ "$chunk_date_for_comp" != "$run_start_date" ]]; then
     #Force start NEMO from a set of restart files, regardless of original setting in imsi config json
     ln_rstart=.true.
     ln_rsttr=.true.

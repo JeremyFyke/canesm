@@ -15,7 +15,7 @@
                     "namelists" : {
                         "namelist":{"namrun" : {
                                         "ln_clobber" : ".false.",
-                                        "nn_istate" : 0
+                                        "nn_istate" : 1
                                     },
                                     "namsbc": { "nn_fsbc": 1 },
                                     "nammpp" :{
