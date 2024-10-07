@@ -61,26 +61,21 @@ function check_env(){
     [[ -z $WRK_DIR ]]                   && { >&2 echo "WRK_DIR must be defined!"; exit 1; }
     [[ -z $EXEC_STORAGE_DIR ]]          && { >&2 echo "EXEC_STORAGE_DIR must be defined!"; exit 1; }
     [[ -z $CANESM_SRC_ROOT ]]           && { >&2 echo "CANESM_SRC_ROOT must be defined!"; exit 1; }
-    [[ -z $COMPILER ]]                  && { >&2 echo "COMPILER must be defined!"; exit 1; }
-    [[ -z $PLATFORM ]]                  && { >&2 echo "PLATFORM must be defined!"; exit 1; }
     if (( compile_agcm == 1 )); then
-        [[ -z $GEM_DIR ]]               && { >&2 echo "GEM_DIR must be defined!"; exit 1; }
-        [[ -z $GEM_EXEC ]]              && { >&2 echo "GEM_EXEC must be defined!"; exit 1; }
+        [[ -z $CanAM_EXEC ]]            && { >&2 echo "CanAM_EXEC must be defined!"; exit 1; }
     fi
     if (( compile_coupler == 1 )); then
-        [[ -z $CPL_BUILD_DIR ]]         && { >&2 echo "CPL_BUILD_DIR must be defined!"; exit 1; }
-        [[ -z $coupler_exec ]]          && { >&2 echo "coupler_exec must be defined!"; exit 1; }
+        [[ -z $CanCPL_EXEC ]]           && { >&2 echo "CanCPL_EXEC must be defined!"; exit 1; }
     fi
     if (( compile_nemo == 1 )); then
-        [[ -z $nemo_config ]]           && { >&2 echo "nemo_config must be defined!"; exit 1; }
-        [[ -z $nemo_ref_config ]]       && { >&2 echo "nemo_ref_config must be defined!"; exit 1;}
-        [[ -z $nemo_exec ]]             && { >&2 echo "nemo_exec must be defined!"; exit 1; }
+        [[ -z $CanNEMO_config ]]        && { >&2 echo "CanNEMO_CONFIG must be defined!"; exit 1; }
+        [[ -z $CanNEMO_EXEC ]]          && { >&2 echo "CanNEMO_EXEC must be defined!"; exit 1; }
     fi
     return 0
 }
 
 function load_config(){
-    source ${WRK_DIR}/config/canesm-shell-params.sh
+    source ${WRK_DIR}/config/shell_parameters
     return 0
 }
 
