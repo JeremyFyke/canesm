@@ -30,6 +30,18 @@ sed -i "s/.*cn_ocerst_in.*=.*/cn_ocerst_in=${nemo_restart_prefix}_restart/" name
 sed -i "s/.*cn_icerst_in.*=.*/cn_icerst_in=${nemo_restart_prefix}_restart_ice/" namelist_ice
 sed -i "s/.*cn_trcrst_in.*=.*/cn_trcrst_in=${nemo_restart_prefix}_restart_trc/" namelist_top
 
+if [[ "$chunk_start_date" == "$run_start_date" ]]; then
+    ln_rstart=.false.
+    ln_rsttr=.false.
+    nn_istate=1
+else
+    ln_rstart=.true.
+    ln_rsttr=.true.
+    nn_istate=0
+fi
+
+mod_nl namelist ln_rstart nn_istate
+mod_nl namelist_top ln_rsttr 
 
 # update counters
 update_nemo_counters start_date=${chunk_start_YYYY}-${chunk_start_MM}-${chunk_start_DD} stop_date=${chunk_stop_YYYY}-${chunk_stop_MM}-${chunk_stop_DD} nemo_timestep=3600 ref_date=${run_start_date} namelist_file=namelist
