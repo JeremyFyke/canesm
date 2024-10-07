@@ -30,14 +30,29 @@ sed -i "s/.*cn_ocerst_in.*=.*/cn_ocerst_in=${nemo_restart_prefix}_restart/" name
 sed -i "s/.*cn_icerst_in.*=.*/cn_icerst_in=${nemo_restart_prefix}_restart_ice/" namelist_ice
 sed -i "s/.*cn_trcrst_in.*=.*/cn_trcrst_in=${nemo_restart_prefix}_restart_trc/" namelist_top
 
-if [[ "$chunk_start_date" == "$run_start_date" ]]; then
-    ln_rstart=.false.
-    ln_rsttr=.false.
-    nn_istate=1
-else
-    ln_rstart=.true.
-    ln_rsttr=.true.
-    nn_istate=0
+# Might want a better way to do this, other than using model_config
+# i.e., imsi switch to start model from rest
+if [[ "${model_config}" == "OMIP" ]]; then
+    # Does run_start_date include the time hh:mm:ss? 
+    if [[ $run_start_date =~ [0-9]{2}:[0-9]{2}:[0-9]{2} ]]; then
+        #If yes, we can just use chunk_start_date for comparison
+        chunk_date_for_comp=$chunk_start_date
+    else
+        #If not, we need to pull just the date from chunk_start_date
+        chunk_date_for_comp=$( echo $chunk_start_date | sed 's/\([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}\) *.*/\1/' )
+    fi 
+
+    if [[ "$chunk_date_for_comp" == "$run_start_date" ]]; then
+        #NEMO will be force started from REST (not restart) state 
+        ln_rstart=.false.
+        ln_rsttr=.false.
+        nn_istate=1
+    else
+        #Start NEMO from a set of restart files
+        ln_rstart=.true.
+        ln_rsttr=.true.
+        nn_istate=0
+    fi
 fi
 
 mod_nl namelist ln_rstart nn_istate
