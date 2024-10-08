@@ -31,25 +31,16 @@ sed -i "s/.*cn_icerst_in.*=.*/cn_icerst_in=${nemo_restart_prefix}_restart_ice/" 
 sed -i "s/.*cn_trcrst_in.*=.*/cn_trcrst_in=${nemo_restart_prefix}_restart_trc/" namelist_top
 
 # For cases where we started NEMO from REST, we need to force followup runs to use restart files instead
-# Does run_start_date include the time hh:mm:ss? 
-if [[ $run_start_date =~ [0-9]{2}:[0-9]{2}:[0-9]{2} ]]; then
-    #If yes, we can just use chunk_start_date for comparison
-    chunk_date_for_comp=$chunk_start_date
-else
-    #If not, we need to pull just the date from chunk_start_date
-    chunk_date_for_comp=$( echo $chunk_start_date | sed 's/\([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}\) *.*/\1/' )
-fi 
-
-if [[ "$chunk_date_for_comp" != "$run_start_date" ]]; then
+if [[ "$chunk_start_date" != "$run_start_date" ]]; then
     #Force start NEMO from a set of restart files, regardless of original setting in imsi config json
     ln_rstart=.true.
     ln_rsttr=.true.
     nn_istate=0
-fi
 
-# Update the namelists (depends on CanESM_shell_functions.sh!)
-mod_nl namelist ln_rstart nn_istate
-mod_nl namelist_top ln_rsttr 
+    # Update the namelists (depends on CanESM_shell_functions.sh!)
+    mod_nl namelist ln_rstart nn_istate
+    mod_nl namelist_top ln_rsttr 
+fi 
 
 # update counters
 update_nemo_counters start_date=${chunk_start_YYYY}-${chunk_start_MM}-${chunk_start_DD} stop_date=${chunk_stop_YYYY}-${chunk_stop_MM}-${chunk_stop_DD} nemo_timestep=3600 ref_date=${run_start_date% *} namelist_file=namelist
