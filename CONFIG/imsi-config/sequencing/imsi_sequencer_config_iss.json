@@ -7,8 +7,8 @@
                 "baseflows" : {
                     "ESM" :{
                         "canesm_two_job_flow" : {
-                            "model_run_script": "lib/iss/imsi_run_canesm.sh",
-                            "diagnostic_run_script": "lib/iss/imsi_diag_canesm.sh"
+                            "model_run_script": "{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk",
+                            "diagnostic_run_script": "{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh"
                         }
                     }
                 }
