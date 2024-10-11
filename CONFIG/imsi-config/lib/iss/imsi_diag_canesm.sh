@@ -76,7 +76,7 @@ if [ "$with_netcdf_conv" -eq 1 ]; then
     #-- run the conversion!
     mkdir ncconv
     ( cd ncconv;\
-      export RUNPATH=$RUNPATH_BASE;\ 
+      RUNPATH=$RUNPATH_BASE;\
       source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/postproc/wrap_up_loop/netcdf_conv.tsk )
 fi
 
