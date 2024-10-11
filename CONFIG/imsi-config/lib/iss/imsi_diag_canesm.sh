@@ -7,6 +7,7 @@ set -e
 source $CANESM_SRC_ROOT/CCCma_tools/tools/CanESM_shell_functions.sh
 source ${WRK_DIR}/config/diag_parameters
 
+RUNPATH_BASE=${RUNPATH}
 export RUNPATH=${RUNPATH}/${job_start_YYYY}
 
 # These timing variables are used fairly extensively.
@@ -21,7 +22,6 @@ end_month_of_job_chunk=$(( run_segment_start_month + MODEL_CHUNK_SIZE - 1 ))
 export months_gs="$(seq $run_segment_start_month $MODEL_INTERNAL_CHUNK_SIZE $last_month_in_year                   | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
 export months_rs="$(seq $end_month_of_execution_chunk $MODEL_INTERNAL_CHUNK_SIZE $last_month_in_year  | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
 export months_ab="$(seq $end_month_of_job_chunk $MODEL_CHUNK_SIZE $last_month_in_year                 | awk '{print ($1-1)%12+1}'|tr '\n' ',')"
-
 
 # These are the actual diagnostic shell scripts, submitted to run in parallel
 export cwd=$PWD
@@ -76,9 +76,11 @@ if [ "$with_netcdf_conv" -eq 1 ]; then
     #-- run the conversion!
     mkdir ncconv
     ( cd ncconv;\
+      export RUNPATH=$RUNPATH_BASE;\ 
       source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/postproc/wrap_up_loop/netcdf_conv.tsk )
 fi
 
-# cleanup
-source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/postproc/wrap_up_loop/clean_run_files.tsk
+# cleanup (note, not sourcing the maesto task as it alters RUNPATH, which we do not want. 
+# But the tsk file just sources the script below too, which is the important consistency.)
+source clean_run_files.sh
 
