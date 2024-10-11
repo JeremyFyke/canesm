@@ -68,14 +68,14 @@ function check_env(){
         [[ -z $CanCPL_EXEC ]]           && { >&2 echo "CanCPL_EXEC must be defined!"; exit 1; }
     fi
     if (( compile_nemo == 1 )); then
-        [[ -z $CanNEMO_config ]]        && { >&2 echo "CanNEMO_CONFIG must be defined!"; exit 1; }
+        [[ -z $CanNEMO_CONFIG ]]        && { >&2 echo "CanNEMO_CONFIG must be defined!"; exit 1; }
         [[ -z $CanNEMO_EXEC ]]          && { >&2 echo "CanNEMO_EXEC must be defined!"; exit 1; }
     fi
     return 0
 }
 
 function load_config(){
-    source ${WRK_DIR}/config/shell_parameters
+    source config/shell_parameters
     return 0
 }
 
@@ -129,7 +129,7 @@ function compile_CanDIAG(){
     cd $candiag_build_dir
     if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exist == 0 )); then
         echo "Compiling CanDIAG.."
-        source ${WRK_DIR}/config/compilation_environment
+        source ${WRK_DIR}/config/computational_environment
 
 		# clean the build directory if the reference lib was previously linked in
         if [[ -L "bin" ]]; then
@@ -137,7 +137,7 @@ function compile_CanDIAG(){
         fi
 
         # link in necessary make template
-        make_template=make.template.${COMPILER}
+        make_template=compilation_template
         [[ -e $make_template ]] || ln -s ${WRK_DIR}/config/${make_template}
 
 		# compile (get everything for now)
@@ -177,12 +177,15 @@ function check_CanDIAG_compilation_and_store_execs(){
 }
 
 function compile_CanAM(){
-    local build_dir work_dir
-    cd ${GEM_DIR}
+    # TODO
+    #   - integrate compilation flag/environment configuration with imsi system
+    local build_dir work_dir gem_dir
+    gem_dir=${CANESM_SRC_ROOT}/CanAM/gem/RPN_GEM
+    cd ${gem_dir}
     source .eccc_setup_intel
 
     # GEM_ARCH and GEM_WORK are defined by .eccc_setup_intel above
-    echo "GEM_WRK_BINDIR=${GEM_DIR}/${GEM_WORK}/bin"
+    echo "GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin"
     
     # check for existing build directories
     build_dir=build-${GEM_ARCH}
@@ -205,7 +208,8 @@ function compile_CanAM(){
 }
 
 function check_CanAM_compilation_and_store_execs(){
-    # TODO: DRY PRINCIPLE - there is a lot of repeated jazz here
+    # TODO:
+    #   - do we need the special consideration for the extra diag utils?
     local gem_exec_exists
     local gem_exec_was_built_in_current_invocation
     local editfst_exists
@@ -219,22 +223,22 @@ function check_CanAM_compilation_and_store_execs(){
     eval "$(grep "GEM_WRK_BINDIR=" $canam_bld_log)"
     [[ -z $GEM_WRK_BINDIR ]] && { >&2 echo "GEM_WRK_BINDIR must be defined!"; exit 1; }
 
-    find ${GEM_WRK_BINDIR} -name "${GEM_EXEC}" | grep . > /dev/null && gem_exec_exists=1
+    find ${GEM_WRK_BINDIR} -name "${CanAM_EXEC}" | grep . > /dev/null && gem_exec_exists=1
 
     if (( gem_exec_exists == 1 )); then
         # make sure that this was built in the most recent invocation
         #   (as opposed to a stale one)
         gem_exec_was_built_in_current_invocation=0
-        grep "Built target ${GEM_EXEC}" $canam_bld_log > /dev/null && gem_exec_was_built_in_current_invocation=1
+        grep "Built target ${CanAM_EXEC}" $canam_bld_log > /dev/null && gem_exec_was_built_in_current_invocation=1
         if (( gem_exec_was_built_in_current_invocation == 0 )); then
-            >&2 echo "Failed to build ${GEM_EXEC}!"
+            >&2 echo "Failed to build ${CanAM_EXEC}!"
         else
-            echo "Built ${GEM_EXEC}"
-            exec_path=$(find ${GEM_WRK_BINDIR} -name "${GEM_EXEC}")
+            echo "Built ${CanAM_EXEC}"
+            exec_path=$(find ${GEM_WRK_BINDIR} -name "${CanAM_EXEC}")
             store_exec $EXEC_STORAGE_DIR $exec_path
         fi
     else
-        >&2 echo "Failed to build ${GEM_EXEC}!"
+        >&2 echo "Failed to build ${CanAM_EXEC}!"
     fi
 
     # make sure editfst was built.. as we will need this for handling RPN files and put it in
@@ -279,12 +283,27 @@ function check_CanAM_compilation_and_store_execs(){
 }
 
 function compile_CanCPL(){
-    source ${WRK_DIR}/config/compilation_environment
-    cd $CPL_BUILD_DIR
+    local files2combine_into_template
+    local full_template
+    local cpl_build_dir
+
+    # set local vars
+    files2combine_into_template="$WRK_DIR/config/compilation_template $WRK_DIR/config/CanCPL/compilation/mkmf.template"
+    full_template="$WRK_DIR/config/CanCPL/compilation/mkmf.template.with_flags"
+    cpl_build_dir="$CANESM_SRC_ROOT/CanCPL/build"
+
+    # generate full template file (overwriting if already present)
+    cat $files2combine_into_template > $full_template
+
+    # setup env
+    source ${WRK_DIR}/config/computational_environment
+
+    # build!
+    cd $cpl_build_dir
     make OPT=1 \
-         MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER} \
+         MKMF_TEMPLATE=$full_template \
          USE_GEM=1 \
-         CPL_EXE=${coupler_exec}
+         CPL_EXE=${CanCPL_EXEC}
     return 0
 }
 
@@ -292,10 +311,11 @@ function check_CanCPL_compilation_and_store_execs(){
     local exec_exists
     local exec_was_built_in_current_invocation
     local exec_path
+    local cpl_build_dir="$CANESM_SRC_ROOT/CanCPL/build"
 
     # first check if the exec exists
     exec_exists=0
-    find ${CPL_BUILD_DIR} -name "${coupler_exec}" | grep . > /dev/null && exec_exists=1
+    find ${cpl_build_dir} -name "${CanCPL_EXEC}" | grep . > /dev/null && exec_exists=1
 
     if (( exec_exists == 1 )); then
         # make sure that this was built in the most recent invocation
@@ -303,44 +323,101 @@ function check_CanCPL_compilation_and_store_execs(){
         exec_was_built_in_current_invocation=0
         grep "compilation aborted" $cancpl_bld_log > /dev/null || exec_was_built_in_current_invocation=1
         if (( exec_was_built_in_current_invocation == 0 )); then
-            >&2 echo "Failed to build ${coupler_exec}!"
+            >&2 echo "Failed to build ${CanCPL_EXEC}!"
         else
-            echo "Built ${coupler_exec}"
-            exec_path=$(find ${CPL_BUILD_DIR} -name "${coupler_exec}")
+            echo "Built ${CanCPL_EXEC}"
+            exec_path=$(find ${cpl_build_dir} -name "${CanCPL_EXEC}")
             store_exec $EXEC_STORAGE_DIR $exec_path
         fi
     else
-        >&2 echo "Failed to build ${coupler_exec}"
+        >&2 echo "Failed to build ${CanCPL_EXEC}"
     fi
     return 0
 }
 
 function compile_CanNEMO(){
+    # NOTES:
+    #   - hard coded the switch to avoid trying to compile detached xios
+
+    function _create_fcm_template(){
+		# Convert a shell-like compilation template to the fcm format for NEMO
+		# Certain FLAGS are assumed to be in the input compilation template.
+		#
+		# The first input is the compilation template name / path
+		# The second input the the fcm template output name / path
+		#
+		# This could also be expanded to key of repo/debug settings, like the mkmf templates
+        local comp_template=$1
+        local target_fcm_file=$2
+		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
+		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" )
+
+		# The compilation template variables need to be quoted to use in shell
+		sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > .tmp_compilation_template_bash
+		source .tmp_compilation_template_bash
+		rm .tmp_compilation_template_bash
+
+        # make sure we have the information we need
+		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
+
+        # create the fcm file!
+		touch $target_fcm_file
+		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
+
+        echo "
+            %NCDF_INC           ${FFLAGS_NETCDF}
+            %NCDF_LIB           ${LDFLAGS_NETCDF}
+
+            %XIOS_INC           ${FFLAGS_INCLUDE_XIOS}
+            %XIOS_LIB           ${LDFLAGS_XIOS}
+
+            %CPP                cpp
+            %FC                 ${FC}
+            %FCFLAGS            -free ${FFLAGS_DEFAULT_NEMO}
+            %FFLAGS             -fixed ${FFLAGS_DEFAULT_NEMO}
+            %LD                 ${LD}
+            %LDFLAGS            ${LDFLAGS_DEFAULT}
+            %FPPFLAGS           -P -traditional
+            %AR                 ar
+            %ARFLAGS            rs
+            %MK                 make
+            %USER_INC           %NCDF_INC %XIOS_INC
+            %USER_LIB           %NCDF_LIB %XIOS_LIB
+
+            %CC                 ${CC}
+            %CFLAGS             ${CFLAGS}
+        " | sed 's/^[ ]*//' >> $target_fcm_file
+    }
     local ARGS
     local nemo_config_path
 
+    # generate fcm template file and place in appropriate location
+    _create_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-imsi.fcm
+    cp ${WRK_DIR}/config/arch-imsi.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/arch/CCCMA/
+
+    # apply the extracted cpp def file to the appropriate nemo config
+    cp ${WRK_DIR}/config/CanNEMO/compilation/cpp_${CanNEMO_CONFIG}.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/cfgs/${CanNEMO_CONFIG}
+
     # build array of arguments for build nemo
     ARGS=(  srcpath=${CANESM_SRC_ROOT}/CanNEMO )
-    ARGS+=( exec=$nemo_exec )
-    ARGS+=( cfg=$nemo_config )
-    ARGS+=( refcfg=$nemo_ref_config )
-    ARGS+=( nemo_arch=${COMPILER}.${PLATFORM}-nemo-par${nemo_opt_suffix} )
-    ARGS+=( xios_arch=${COMPILER}.${PLATFORM}-xios-par${nemo_opt_suffix} )
-    ARGS+=( xios_comp_np=8 xios_comp=$nemo_use_xios_server )
-    ARGS+=( util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
-    [[ -n "${nemo_add_cpp_keys}" ]] && ARGS+=( add_key="${nemo_add_cpp_keys}" )
-    [[ -n "${nemo_del_cpp_keys}" ]] && ARGS+=( del_key="${nemo_del_cpp_keys}" )
+    ARGS+=( exec=$CanNEMO_EXEC )
+    ARGS+=( cfg=$CanNEMO_CONFIG )
+    ARGS+=( refcfg=$CanNEMO_CONFIG )
+    ARGS+=( nemo_arch=imsi )
+    ARGS+=( xios_arch="" )
+    ARGS+=( xios_comp_np=8 xios_comp=0 )
+    ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
     build-nemo -s "move" -p $EXEC_STORAGE_DIR "${ARGS[@]}"
     return 0
 }
 
 function check_CanNEMO_compilation(){
     # we only need to check the compilation as build-nemo stores it
-    if is_file_or_valid_link ${EXEC_STORAGE_DIR}/${nemo_exec}; then
-        echo "Built $nemo_exec"
+    if is_file_or_valid_link ${EXEC_STORAGE_DIR}/${CanNEMO_EXEC}; then
+        echo "Built $CanNEMO_EXEC"
         echo "  stored in ${EXEC_STORAGE_DIR} .."
     else
-        >&2 echo "Failed to build ${nemo_exec}"
+        >&2 echo "Failed to build ${CanNEMO_EXEC}"
     fi
     return 0
 }
@@ -415,6 +492,10 @@ cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
 echo "Compiling!"
+compile_agcm=0
+compile_coupler=0
+compile_nemo=1
+compile_candiag=0
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
     ( compile_CanAM   > $canam_bld_log 2>&1)   &
