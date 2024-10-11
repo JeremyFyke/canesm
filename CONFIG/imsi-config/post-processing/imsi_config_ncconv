@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""
+config_ncconv
+=============
+
+An interface between imsi configuration and pop_nc_tables
+(configuaration for netcdf conversion metadata).
+
+This imsi interface takes files that are generated using imsi setup/
+configuration to create a subset of shell environment parameters, which
+are then sourced by downstream commands in `pop_nc_tables`.
+
+For more details, see:
+    python config_ncconv --help
+"""
+import sys
+import os
+import argparse
+import subprocess
+import textwrap
+
+from imsi.config_manager.config_manager import ConfigManager, Configuration
+from imsi.shell_interface.shell_config_parameters import generate_shell_parameters
+from imsi.utils.general import write_shell_script
+from imsi.utils.nml_tools import read_env_file
+
+def load_imsi_config(config_file):
+    """load resolved imsi configuration file (.json)"""
+    cm = ConfigManager()
+    config = cm.load_configuration(config_file)
+    return config
+
+def get_imsi_config_sections(configuration: Configuration) -> dict:
+    """Get configuration sections/parameters required for ncconv config"""
+
+    # from setup_params
+    setup_config = {
+        'runid': configuration.get_subconfig('setup_params')['parameters']['runid']
+    }
+
+    # from model/experiment
+    required_modex = [
+        'activity_id', 'experiment_id', 'parent_branch_time', 'parent_runid',
+        'source_id', 'subexperiment_id', 'variant_id'
+        ]
+    modex_config = dict((k,configuration.get_subconfig('merged_model_experiment')[k]) for k in required_modex)
+
+    # from netcdf postproc
+    ncconv_config = configuration.get_subconfig('postproc')['parameters']['netcdf_conversion']
+
+    configout = {'setup_params': setup_config, 'modex': modex_config, 'postproc': ncconv_config}
+
+    return configout
+
+def get_shell_params(shell_file, required=None):
+    """Get shell parameters required for ncconv config"""
+    if required is None:
+        required = ['CANESM_SRC_ROOT', 'run_start_year', 'run_stop_year']
+    shell_params = read_env_file(shell_file)
+    shell_params_config = dict((k,shell_params[k]) for k in required)
+    return shell_params_config
+
+def parse_args():
+    main_description = """
+    Setup configuration for netcdf conversion (ncconv).
+
+    This program provides an interface between imsi configuration files and
+    the `pop_nc_tables` utility (configuration for netcdf conversion metadata).
+
+    This imsi interface takes files that are generated using imsi setup/
+    configuration to create a subset of shell environment parameters, which
+    are then sourced by downstream commands in `pop_nc_tables`.
+    """
+
+    def assert_path_exists(path):
+        if not os.path.exists(path):
+            raise FileNotFoundError(f"{path} is not valid")
+        return path
+
+    parser = argparse.ArgumentParser(
+        # description='interface to call pop_nc_tables after imsi configuration'
+        description=textwrap.dedent(main_description),
+        formatter_class=argparse.RawTextHelpFormatter
+        )
+
+    parser.add_argument(
+        'config_json', type=assert_path_exists,
+        help="path to resolved imsi configuration (.json)"
+        )
+    parser.add_argument(
+        'shell_file', type=assert_path_exists,
+        help="path to shell_parameters file (produced by imsi setup/config)"
+        )
+
+    return parser.parse_args()
+
+def main(config_file, shell_param_file):
+
+    config = load_imsi_config(config_file)
+
+    # ncconv config is mostly defined in imsi postproc - grab all
+    # TODO this could be improved to only get the parameters needed
+    # for the scripts that are executed
+    postproc_config = config.get_subconfig('postproc')['parameters']
+
+    WRK_DIR = config.get_unique_key_value('work_dir')
+    SRC_DIR = config.setup_params.parameters['source_path']    # /src -> /CanESM super-repo
+    pop_nc_tables_exec = os.path.join(SRC_DIR, 'CCCma_tools', 'scripts', 'comm', 'pop_nc_tables')
+
+    #--------------------
+    # checks
+    #--------------------
+
+    # check if script available
+    if not os.path.exists(pop_nc_tables_exec):
+        raise FileNotFoundError(f"can't find ncconv config script {pop_nc_tables_exec}")
+
+    # check if netcdf conversion needs to run:
+    # this depends on certain bools/flags in the config
+
+    # TODO assumption for this param but check with ncs before finalizing
+    # note: cast to str - currently inconsistent definitions within
+    # imsi json
+    if str(postproc_config['with_postprocessing']) == '1':
+        if str(postproc_config['netcdf_conversion']['with_netcdf_conv']) != '1':
+            # no netcdf conv
+            sys.exit(0)
+    else:
+        # no postproc -> no netcdf conv
+        sys.exit(0)
+
+    #--------------------
+    # get config
+    #--------------------
+
+    # from resolved imsi configuration json
+    config_for_ncconv = get_imsi_config_sections(config)
+
+    # from shell_parameters
+    shell_params_config = get_shell_params(shell_param_file)
+
+    # merge all config together
+    # **CAUTION** the insertion ORDER MATTERS of the parameters
+    # (key-value in ncconv_shell_config) for when the shell file
+    # is sourced downstream (ie variable interpolation)
+    # FIXME not ideal beacause the string interpolation within imsi config
+    # could change and then this could be mangled.
+    ncconv_shell_config = {'WRK_DIR': WRK_DIR}
+    ncconv_shell_config.update(config_for_ncconv['setup_params'])
+    ncconv_shell_config.update(shell_params_config)
+    ncconv_shell_config.update(config_for_ncconv['modex'])
+    ncconv_shell_config.update(config_for_ncconv['postproc'])
+
+    # renaming (imsi -> config-canesm)
+    aliases = {
+        'run_start_year': 'run_start_time',
+        'run_stop_year': 'run_stop_time',
+        'ncconv_exptab_src': 'ncconv_exptab_repo',
+        'ncconv_exptab_commit': 'ncconv_exptab_cmmt',
+        'ncconv_commit': 'ncconv_cmmt',
+        'ncconv_exptab_commit': 'ncconv_exptab_cmmt'
+    }
+
+    ncconv_shell = {}
+    for k,v in ncconv_shell_config.items():
+        k = aliases[k] if k in aliases else k
+        ncconv_shell[k] = v
+
+    #--------------------
+    # write shell file
+    #--------------------
+    shfile_path = os.path.join(
+        config.get_unique_key_value('run_config_path'),'ncconv_shell_parameters'
+        )
+
+    write_shell_script(shfile_path, generate_shell_parameters(ncconv_shell), mode='w')
+
+    #--------------------
+    # call executable
+    #--------------------
+
+    # final check for args passed to pop_nc_tables (redundant)
+    if not all([os.path.exists(shfile_path), os.path.exists(SRC_DIR)]):
+        raise FileNotFoundError("can't execute pop_nc_tables")
+
+    # pop_nc_tables args:
+    #    config  -  config file that containin configuration params (shell)
+    #    srcdir  -  source repo location (source code)
+    try:
+        proc = subprocess.run([pop_nc_tables_exec, f'config={shfile_path}', f'srcdir={SRC_DIR}'])
+        proc.check_returncode()
+    except subprocess.CalledProcessError as e:
+        raise ChildProcessError("Failed call: {cmd}".format(cmd=' '.join(proc.args)))
+
+if __name__ == "__main__":
+
+    args = parse_args()
+    main(args.config_json, args.shell_file)

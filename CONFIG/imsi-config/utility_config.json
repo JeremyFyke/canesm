@@ -2,7 +2,14 @@
     "utility_config" : {
         "files_to_extract": {
             "save_restart_files.sh" : "models/save_restart_files.sh",
-            "imsi-tmp-compile.sh" :  "imsi-tmp-compile.sh"
+            "imsi-tmp-compile.sh" :  "imsi-tmp-compile.sh",
+            "src_usr/imsi_config_ncconv" : "post-processing/imsi_config_ncconv"
+        },
+        "run_post_imsi_config" : {
+            "imsi_config_ncconv" : {
+                "path": "{{work_dir}}/src_usr/imsi_config_ncconv",
+                "args": ["{{work_dir}}/imsi_configuration_{{runid}}.json", "{{work_dir}}/config/shell_parameters"]
+            }
         }
     }
 }
