@@ -137,4 +137,5 @@
  zt = 0.0,
  zu = 0.0,
  cplocn_l = .true.
+ biogeochem_l = .true.
 /

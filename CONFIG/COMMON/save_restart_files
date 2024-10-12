@@ -80,7 +80,7 @@ DATAPATH_DB_OPT=${RUN_TEMP_FILES_STORAGE_DIR}/${runid_in_a}/datapath_local.db
 # what restarts do we need
 case $config in
     ESM)  save_agcm_files=1; save_coupler_files=1; save_nemo_files=1 ;;
-    AMIP) save_agcm_files=1; save_coupler_files=0; save_nemo_files=0 ;;
+    AMIP) save_agcm_files=1; save_coupler_files=0; save_nemo_files=1 ;;
     OMIP) save_agcm_files=0; save_coupler_files=0; save_nemo_files=1 ;;
     *) >&2 echo "Unsupported config!"; exit 1 ;;
 esac
@@ -95,6 +95,17 @@ fi
 if [[ $save_coupler_files == 1 ]] && [[ $cancpl_cpl_use_initial_conditions == ".true." ]]; then
     echo "Ignoring coupler save as cancpl_cpl_use_initial_conditions is .true."
     save_coupler_files=0
+fi
+
+# disable the agcm restart grabbing if initialzing AGCM fields
+if [[ $save_agcm_files == 1 ]] && [[ $agcm_init == 1 ]]; then
+    echo "Ignoring agcm save as agcm_init == 1"
+    save_agcm_files=0
+fi
+
+if (( save_agcm_files + save_nemo_files + save_coupler_files == 0 )); then
+    echo "No restarts needed."
+    exit 0
 fi
 
 # derive start_year and start_month

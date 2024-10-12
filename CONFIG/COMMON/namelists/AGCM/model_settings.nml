@@ -138,6 +138,7 @@
  zt = 2.0,
  zu = 10.0,
  cplocn_l = .true.
+ cpl_gtio_l = .true.
 /
 ! This file contains settings in three large sections
 !
