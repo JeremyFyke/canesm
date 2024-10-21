@@ -27,6 +27,7 @@
         "uxxx": "{{uxxx}}",
         "prefix": "{{prefix}}",
         "model" : "{{model_filename_prefix}}",
-        "model_rs" : "{{model_rs_filename_prefix}}"
+        "model_rs" : "{{model_rs_filename_prefix}}",
+        "IMSI_VENV": "{{imsi_venv}}"
     }
 }
