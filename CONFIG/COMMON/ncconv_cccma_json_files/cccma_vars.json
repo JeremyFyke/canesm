@@ -21,6 +21,28 @@
         "ok_max_mean_abs": ""
     }, 
 
+    "maxAnnualActLyr": {
+        "CMOR table" : "Lmon",
+        "CCCma diag file" : "tp",
+        "CCCma TS var name" : "MALD", 
+        "frequency": "mon", 
+        "modeling_realm": "land", 
+        "standard_name": "maxAnnualActLyr", 
+        "units": "meters",
+        "cell_methods": "area: mean where land time: mean", 
+        "cell_measures": "area: areacella", 
+        "long_name": "max annual active layer depth in an e fold sense",
+        "comment": "in meters",
+        "dimensions": "longitude latitude time", 
+        "out_name": "maxAnnualActLyr", 
+        "type": "real", 
+        "positive": "", 
+        "valid_min": "", 
+        "valid_max": "", 
+        "ok_min_mean_abs": "", 
+        "ok_max_mean_abs": ""
+    },
+
     "smfunc": {
         "CMOR table" : "Lmon",
         "CCCma diag file" : "tp",
