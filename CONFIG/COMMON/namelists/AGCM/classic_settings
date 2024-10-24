@@ -63,16 +63,16 @@
                                         ! (while setting all pools to zero)
 
     ! Nitrogen cycle switches:
-        Ncycle_on = .false. ,  !< set this to true to run all the subroutines associated with nitrogen cycle.
+        Ncycle_on = .true. ,  !< set this to true to run all the subroutines associated with nitrogen cycle.
   
        ! Fertilizer:
           fertilizeron = .true. ,
-          transientFER = .false. ,  ! Read in time varying N fertilizer or if set to false then use only the year of fixedYearFER.
+          transientFER = .true. ,  ! Read in time varying N fertilizer or if set to false then use only the year of fixedYearFER.
           fixedYearFER = 1850 ,
        
        ! Deposition:
           depositionon = .true. ,
-          transientDEP = .false. ,  ! Read in time varying N deposition or if set to false then use only the year of fixedYearDEP.
+          transientDEP = .true. ,  ! Read in time varying N deposition or if set to false then use only the year of fixedYearDEP.
           fixedYearDEP = 1850 ,
 
 ! Physics switches:
