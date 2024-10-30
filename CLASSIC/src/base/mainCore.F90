@@ -1309,6 +1309,7 @@ contains
       fienrow           => vrot%fienrow,                  & !< real, dimension(:,:,:) : Fire energy per PFT \f$J\f$ 
       fabrow            => vrot%fabrow,                   & !< real, dimension(:) : Fire area burned \f$km^2\f$
       elcgrow           => vrot%elcgrow,                  & !< real, dimension(:) : online cloud-to-ground lightning \f$flashes/km^2/year\f$
+      nmfirow           => vrot%nmfirow,                  & !< real, dimension(:,:,:) : Number of fires per grid cell
       burnfracrow       => vrot%burnfrac,                 & !< real, dimension(:,:) : 
       burnvegfrow       => vrot%burnvegf,                 & !< real, dimension(:,:,:) : 
       smfuncvegrow      => vrot%smfuncveg,                & !< real, dimension(:,:,:) : 
@@ -1533,6 +1534,7 @@ contains
       fiengat           => vgat%fiengat,                  & !< real, dimension(:,:) : Fire energy per PFT \f$J\f$ 
       fabgat            => vgat%fabgat,                   & !< real, dimension(:) : Fire area burned \f$km^2\f$   
       elcggat           => vgat%elcggat,                  & !< real, dimension(:) : prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
+      nmfigat           => vgat%nmfigat,                  & !< real, dimension(:,:) : number of fires per grid cell
       burnfracgat       => vgat%burnfrac,                 & !< real, dimension(:) : 
       burnvegfgat       => vgat%burnvegf,                 & !< real, dimension(:,:) : 
       popdingat         => vgat%popdin,                   & !< real, dimension(:) : 
@@ -1796,7 +1798,7 @@ contains
                   emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                   emit_tpmgat, emit_tcgat, emit_bcgat, emit_ocgat, emit_so2gat, &
-                  fiengat, fabgat, elcggat, & ! [CW] for fire plume height and lightning
+                  fiengat, fabgat, elcggat, nmfigat, & ! [CW] for fire plume height and lightning
                   btermgat, ltermgat, mtermgat, &
                   nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                   soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
@@ -1873,7 +1875,7 @@ contains
                   emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                   emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                   emit_tpmrow, emit_tcrow, emit_bcrow, emit_ocrow, emit_so2row, &
-                  fienrow, fabrow, elcgrow, & ! [CW] for fire plume height
+                  fienrow, fabrow, elcgrow, nmfirow, & ! [CW] for fire plume height
                   btermrow, ltermrow, mtermrow, &
                   nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                   soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
@@ -1998,7 +2000,7 @@ contains
                   emit_cogat, emit_nmhcgat, smfuncveggat, &! Out (Secondary)
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &! Out (Secondary)
                   emit_tpmgat, emit_tcgat, emit_bcgat, emit_ocgat, emit_so2gat, &! Out (Secondary)
-                  fiengat, fabgat,  &! Out (Secondary)
+                  fiengat, fabgat, nmfigat,  &! Out (Secondary)
                   btermgat, ltermgat, mtermgat, burnvegfgat, &! Out (Secondary)
                   litrfallveggat, humiftrsveggat, ltstatusgat,  &! Out (Secondary)
                   afrleafgat, afrstemgat, afrrootgat, wtstatusgat, &! Out (Secondary)
@@ -2100,7 +2102,7 @@ contains
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                 emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
                 emit_tpmrow, emit_tcrow, emit_bcrow, emit_ocrow, emit_so2row, &
-		fienrow, fabrow, elcgrow, &  ! [CW] fire energy for plume height
+		fienrow, fabrow, elcgrow, nmfirow, &  ! [CW] fire energy for plume height
                 btermrow, ltermrow, mtermrow, &
                 nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                 soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
@@ -2197,7 +2199,7 @@ contains
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                 emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
                 emit_tpmgat, emit_tcgat, emit_bcgat, emit_ocgat, emit_so2gat, &
-                fiengat, fabgat, elcggat, &
+                fiengat, fabgat, elcggat, nmfigat, &
                 btermgat, ltermgat, mtermgat, &
                 nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                 soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &

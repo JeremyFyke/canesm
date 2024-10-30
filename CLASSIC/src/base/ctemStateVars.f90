@@ -200,7 +200,7 @@ module ctemStateVars
     ! allocated with nlat,nmos:
     real, dimension(nlat,nmos) :: gavglai               !< grid averaged green leaf area index
     real, dimension(nlat,nmos) :: co2conc               !< ATMOS. CO2 CONC. IN PPM
-    real, dimension(nlat,nmos) :: ch4conc               !<
+    real, dimension(nlat,nmos) :: ch4conc               !< atmospheric methane concentration \f$kg c/m^2\f$
     real, dimension(nlat,nmos) :: canres                !<
     real, dimension(nlat,nmos) :: vgbiomas              !< grid averaged vegetation biomass, \f$kg c/m^2\f$
     real, dimension(nlat,nmos) :: gavgltms              !< grid averaged litter mass, \f$kg c/m^2\f$

@@ -79,7 +79,7 @@ contains
                    emit_co, emit_nmhc, smfunc_veg, & ! Out (Secondary)
                    emit_h2, emit_nox, emit_n2o, emit_nh3, emit_pm25, & ! Out (Secondary)
                    emit_tpm, emit_tc, emit_bc, emit_oc, emit_so2, & ! Out (Secondary)
-                   fiengat, fabgat, & ! Out (Secondary)
+                   fiengat, fabgat, nmfigat, & ! Out (Secondary)
                    bterm_veg, lterm, mterm_veg, burnvegf, & ! Out (Secondary)
                    litrfallveg, humtrsvg, ltstatus, & ! Out (Secondary)
                    afrleaf, afrstem, afrroot, wtstatus, & ! Out (Secondary)
@@ -501,7 +501,8 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: fNnetlandveg   !< net terrestrial nitrogen flux, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: redcoeff_vcmax   !< reduction coefficient of V_c,max passed to the photosynthesis subroutine
     real, intent(out), dimension(ilg,icc) :: fiengat          !< fire plume energy per PFT for plume height calculation \f$[J]\f$
-    real, intent(out), dimension(ilg)    :: fabgat           !< total area burned due to fire\f$[km^2]\f$
+    real, intent(out), dimension(ilg)     :: fabgat           !< total area burned due to fire\f$[km^2]\f$
+    real, intent(out), dimension(ilg,icc) :: nmfigat          !< number of fires per PFT in each grid cell
 
     ! ---------------------------------------------
     ! Local variables:
@@ -1050,7 +1051,7 @@ contains
                      emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
                      emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
                      emit_bc, emit_oc, emit_so2, burnvegf, bterm_veg, & ! Out (Secondary)
-                     fiengat, fabgat, & ! Out
+                     fiengat, fabgat, nmfigat, & ! Out
                      mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
 

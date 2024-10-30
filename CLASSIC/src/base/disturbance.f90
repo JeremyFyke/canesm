@@ -40,7 +40,7 @@ contains
                       emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
                       emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
                       emit_bc, emit_oc, emit_so2, burnvegf, bterm_veg, & ! Out (Secondary)
-                      fiengat, burnarea, & ! Out
+                      fiengat, burnarea, num_fires, & ! Out
                       mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
     !     26  Jul 2019  - Add in parts related to the N-cycle
@@ -203,6 +203,7 @@ contains
     real, intent(out) :: emit_so2(ilg,icc) !< sulfur dioxide
     real, intent(out) :: burnarea(ilg)     !< total area burned, \f$km^2\f$
     real, intent(out) :: fiengat(ilg,icc)  !< fire plume energy using CFFEPS method per PFT \f$[J]\f$
+    real, intent(out) :: num_fires(ilg,icc)  !< number of fires per PFT in each grid cell
     
     ! Local
     integer :: i, j, k, m, k1, k2, n
@@ -236,7 +237,6 @@ contains
     real :: anthro_ignitions(ilg)  !<
     real :: fire_supp(ilg)         !<
     real :: num_ignitions(ilg,icc)!<
-    real :: num_fires(ilg,icc)    !< number of fires per PFT in each grid cell
     real :: hb_interm    !< interm calculation
     real :: hbratio(ilg) !< head to back ratio of ellipse
     real :: surface_duff_f(ilg)  !< fraction of biomass that is in the surface duff (grass brown leaves + litter)
