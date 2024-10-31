@@ -107,6 +107,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: fienrow      !< fire energy per PFT \f$J\f$
     real, dimension(nlat)          :: fabrow       !< fire area burned \f$km^2\f$
     real, dimension(nlat)          :: elcgrow      !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
+    real, dimension(nlat,nmos,icc) :: nmfirow      !< number of fires per grid cell
     real, dimension(nlat,nmos,icc) :: burnvegf     !< per PFT fraction burned of that PFT's area
     real, dimension(nlat,nmos,icc) :: smfuncveg    !<
     real, dimension(nlat,nmos,icc) :: bterm        !< biomass term for fire probabilty calc
@@ -437,6 +438,7 @@ module ctemStateVars
     real, dimension(ilg,icc) :: fiengat    !< fire energy per PFT \f$J\f$
     real, dimension(ilg)     :: fabgat     !< fire area burned \f$km^2\f$
     real, dimension(ilg)     :: elcggat    !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
+    real, dimension(ilg,icc) :: nmfigat    !< number of fires per grid cell
     real, dimension(ilg)     :: burnfrac   !< areal :: fraction burned due to fire for every grid cell (%)
     real, dimension(ilg,icc) :: burnvegf   !< per PFT fraction burned of that PFT's area
     real, dimension(ilg,icc) :: smfuncveg  !<
@@ -908,6 +910,7 @@ contains
     vrot%fienrow = 0.0
     vrot%fabrow  = 0.0
     vrot%elcgrow = 0.0 ! [CW] not sure if I need to initialize this input
+    vrot%nmfirow = 0.0
     vrot%burnvegf = 0.0
     vrot%leafns2s = 0.0
     vrot%stemns2s = 0.0
@@ -1227,6 +1230,7 @@ contains
     print *, 'fien ', vrot%fienrow
     print *, 'fab ', vrot%fabrow
     print *, 'elcg ', vrot%elcgrow
+    print *, 'nmfi ', vrot%nmfirow
     print *, 'burnvegf ', vrot%burnvegf
     print *, 'smfuncveg ', vrot%smfuncveg
     print *, 'bterm ', vrot%bterm
@@ -1502,6 +1506,7 @@ contains
     print *, 'fien ', vgat%fiengat
     print *, 'fab ', vgat%fabgat
     print *, 'elcg ', vgat%elcggat
+    print *, 'nmfi ', vgat%nmfigat
     print *, 'burnfrac ', vgat%burnfrac
     print *, 'burnvegf ', vgat%burnvegf
     print *, 'smfuncveg ', vgat%smfuncveg
