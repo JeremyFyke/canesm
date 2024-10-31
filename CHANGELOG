@@ -1,3 +1,5 @@
-- 2024-10-30: Ocean merge to:
+- 2024-10-31: Ocean merge to fix BGC output files in NEMO (!650)
+- 2024-10-30: TAG: v6.0-a3.1
+   - Ocean merge (!646) to:
    - revert latent heat snow melt over sea-ice terms in sbccpl to NEMO defaults (DO count it)
    - add an adjustment to the coupler to account for heat content of E-P-R, controlled by the switch `balance_hc_watermass` (on by default)
