@@ -615,8 +615,12 @@ contains
         !> finally calculate number of fires, noting that not all ignitions turn into fire
         !! because moisture and biomass may now allow that to happen,and some of those
         !! will be suppressed due to fire fighting efforts
-
-         num_fires(i,j) = num_ignitions(i,j)*(1-fire_supp(i))*bterm_veg(i,j)*mterm_veg(i,j)
+        
+	! default:
+        ! num_fires(i,j) = num_ignitions(i,j)*(1-fire_supp(i))*bterm_veg(i,j)*mterm_veg(i,j)
+	! suggested to try by Gesa (extnprob instead of fire_supp):
+         num_fires(i,j) = num_ignitions(i,j)*(1-extnprob(i))*bterm_veg(i,j)*mterm_veg(i,j)
+	 
 	 ! [CW] debugging:
 	 if (num_fires(i,j) > 0.0) then
 	    write(*,*) 'number of fires is ', num_fires(i,j)
