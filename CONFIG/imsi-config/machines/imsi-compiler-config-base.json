@@ -31,13 +31,15 @@
                     "STATIC" : ["-static-intel"],
                     "PIC" : ["-fpic"],
                     "INCLUDE_DEFAULT" : ["-I."],
-                    "INCLUDE_ESMF" : []
+                    "INCLUDE_ESMF" : [],
+                    "INCLUDE_XIOS" : ["-I${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/inc"]
                 },
                 "LDFLAGS" : {
                     "DEFAULT" : ["-mkl"],
                     "OPENMP": ["-qopenmp"],
                     "ESMF" : [],
-                    "NETCDF" : []
+                    "NETCDF" : [],
+                    "XIOS"   : ["-L${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/lib -lxios"]
                 }
             },
             "c":{
@@ -69,12 +71,14 @@
                     "STATIC" : ["-static"],
                     "PIC" : ["-fpic"],
                     "INCLUDE_DEFAULT" : ["-I."],
-                    "INCLUDE_ESMF" : []
+                    "INCLUDE_ESMF" : [],
+                    "INCLUDE_XIOS" : []
                 },
                 "LDFLAGS" : {
                     "DEFAULT" : [],
                     "ESMF" : [],
-                    "NETCDF" : []
+                    "NETCDF" : [],
+                    "XIOS" : []
                 }
             },
             "c": {

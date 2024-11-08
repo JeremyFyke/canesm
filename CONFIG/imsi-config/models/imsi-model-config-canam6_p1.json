@@ -55,7 +55,9 @@
                             }
                         }
                     },     
-                    "cpp_defs" : {},
+                    "cpp_defs" : {
+                        "mkmf.template" :{}
+                        },
                     "input_files" : {
                         "CPLRS_IN":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_cplrs"
                     },
