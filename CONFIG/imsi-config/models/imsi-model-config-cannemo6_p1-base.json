@@ -20,15 +20,14 @@
                         "namelist_ice_ref" :    {},
                         "namelist_top_ref" :    {},
                         "namelist_cfg" : { 
-                                    "ln_zdftmx"  : ".true.",
-                                    "ln_leewmx"  : ".true.",
-                                    "nn_sssr"    : 0,
-                                    "ln_trabbc"  : ".true.",
-                                    "ln_qsr_rgb" : ".true."
+                                    "namzdf" :     { "ln_zdftmx" : ".true." },
+                                    "namzdf_tmx" : { "ln_leewmx" : ".true." },
+                                    "namsbc_ssr" : { "nn_sssr" : 0 },
+                                    "nambbc" :     { "ln_trabbc"  : ".true." },
+                                    "namtra_qsr" : { "ln_qsr_rgb" : ".true." },
+                                    "namsbc" :     { "nn_ice" : 2 }
                                          },
-                        "namelist_ice_cfg" : {
-                                    "nn_ice" : 2
-                                             },
+                        "namelist_ice_cfg" :        {},
                         "namelist_top_cfg" :        {},
                         "namelist_cfg" :            {},
                         "axis_def_nemo_xml" :       {},

@@ -18,11 +18,10 @@
                         "ompthreads" : 1
                     },
                     "namelists" : {
-                        "namelist_cfg" : {},
-                        "namelist_ice_cfg" : {},
-                        "namelist_top_cfg" : { "nn_co2int" : 3, 
-                                               "nn_patmint": 3 },
-                        "namelist_cfg" :     {}
+                        "namelist_top_cfg" : {
+                                "nambgcext" : { "nn_co2int" : 3,
+                                                "nn_patmint": 3 }
+                        }
                     },
                     "cpp_defs" : {
                         "../cpp_CCC_CanCPL_eORCA1_ICE_CMOC.fcm" : {}
