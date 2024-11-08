@@ -30,7 +30,7 @@
                         "namelist_ice_cfg" :        {},
                         "namelist_top_cfg" :        {},
                         "namelist_cfg" :            {},
-                        "axis_def_nemo_xml" :       {},
+                        "axis_def_nemo.xml" :       {},
                         "context_nemo.xml" :        {},
                         "domain_def_nemo.xml" :     {},
                         "field_def_nemo-ice.xml":   {},
