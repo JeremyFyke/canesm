@@ -3,16 +3,14 @@
         "cannemo6_p1": {
             "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
-            "short_name": "cannemo6_p1",
+            "short_name": "cannemo6_p1-base",
             "inherits_from": "basemodel",
-            "description" : "CanNEMO Ocean Model version 6",
+            "description" : "CanNEMO Ocean Model version 6, base config",
             "Scientifically_validated" : "False",
             "repository_tag": "v6.0-a2",
             "components": {
                 "CanNEMO":{
                     "exec" : "nemo.exe",
-                    "config" : "CCC_CanCPL_eORCA1_ICE",
-                    "config_dir" : "ocn/CCC_CanCPL_eORCA1_ICE/EXPREF",
                     "resources" : {
                         "mpiprocs" : 160,
                         "ompthreads" : 1
@@ -21,17 +19,40 @@
                         "namelist_ref" :        {},
                         "namelist_ice_ref" :    {},
                         "namelist_top_ref" :    {},
-                        "namelist_cfg" :        {},
-                        "namelist_ice_cfg" :    {},
-                        "namelist_top_cfg" :    {},
-                        "namelist_cfg" :        {}
-                    },
-                    "cpp_defs" : {
-                        "../cpp_CCC_CanCPL_eORCA1_ICE.fcm" : {}
+                        "namelist_cfg" : { 
+                                    "ln_zdftmx"  : ".true.",
+                                    "ln_leewmx"  : ".true.",
+                                    "nn_sssr"    : 0,
+                                    "ln_trabbc"  : ".true.",
+                                    "ln_qsr_rgb" : ".true."
+                                         },
+                        "namelist_ice_cfg" : {
+                                    "nn_ice" : 2
+                                             },
+                        "namelist_top_cfg" :        {},
+                        "namelist_cfg" :            {},
+                        "axis_def_nemo_xml" :       {},
+                        "context_nemo.xml" :        {},
+                        "domain_def_nemo.xml" :     {},
+                        "field_def_nemo-ice.xml":   {},
+                        "field_def_nemo-oce.xml":   {},
+                        "file_def_nemo-ice.xml":    {},
+                        "file_def_nemo-oce.xml":    {},
+                        "grid_def_nemo.xml":        {},
+                        "iodef.xml":                {}
                     },
                     "input_files" : {
                         "NEMORS_IN":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_nemors na",
-                        "NEMORS_IN_tiled":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_tiled_nemors na"
+                        "NEMORS_IN_tiled":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_tiled_nemors na",
+                        "domain_cfg.nc" : "eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc",
+                        "mask_itf.nc" : "urdy_r1_maskitf_v1.0_jstart.nc",
+                        "M2rowdrg.nc" : "urdy_r1_m2_v1.0_jstart.nc",
+                        "K1rowdrg.nc" : "urdy_r1_k1_v1.0_jstart.nc",
+                        "Eddyengf.nc" : "urdy_eorca1_eddy_mix_js.nc",
+                        "geothermal_heating.nc" : "gh_flux_lucazeau-eorca1.nc",
+                        "subbasins.nc" : "urdy_eorca1_subbasins_cmip6_jstart.nc",
+                        "data_1m_potential_temperature_nomask.nc" : "urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc",
+                        "data_1m_salinity_nomask.nc": "urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc"
                     },       
                     "directory_packing":{
                         "1m_grid_T" : "${runid}_1m_*[0-9]_*[0-9]*_grid_T_[0-9][0-9][0-9][0-9].nc",
