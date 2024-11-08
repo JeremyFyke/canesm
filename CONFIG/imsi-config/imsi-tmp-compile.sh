@@ -492,10 +492,6 @@ cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
 echo "Compiling!"
-compile_agcm=0
-compile_coupler=0
-compile_nemo=1
-compile_candiag=0
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
     ( compile_CanAM   > $canam_bld_log 2>&1)   &
