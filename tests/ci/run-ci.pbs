@@ -62,4 +62,4 @@ restart_month=$( strip_leading_zeros ${restart_date_array[1]} )
 restart_day=$( strip_leading_zeros ${restart_date_array[2]} )
 
 # run the model script!
-source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/model/model_loop/model_run.tsk
+source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-config-canesm/modules/model/model_loop/model_run.tsk
