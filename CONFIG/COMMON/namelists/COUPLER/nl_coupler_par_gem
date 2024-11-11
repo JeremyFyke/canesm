@@ -7,6 +7,7 @@
   cpl_rs_abort_if_missing_field = .false. ! If true, error out if the restart file is missing a field
   bulk_in_cpl = .false.                   ! If true, calculate fluxes within the coupler using the bulk formulae
   zero_runoff_sent_to_ocean = .false.     ! If true, runoff will be set to zero within the coupler
+  balance_hc_watermass = .true.          ! If true, the heat fluxes associated with the water mass transfert get canceled by adjusting O_QnsMix
   ! These are set in cpl_prelude because they might change every resubmission
   env_model = "default"                   ! An identifying string for the model name
   env_start = "default"                   ! An identifying string for the model start date
@@ -155,8 +156,8 @@
     ocn_var_list(19)= "O_Wind10", "NEMO", "10 Meter Wind Speed Over Ocean",                 "m s-1",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
     ocn_var_list(20)= "O_dQnsdT", "NEMO", "Non_solar sensitivity to temp over sea ice",     "W m-2 K-1",      0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
     ocn_var_list(21)= "O_Runoff", "NEMO", "Runoff Into Ocean",                              "kg m-2 s-1",     0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
-    ocn_var_list(22)= "O_AtmCO2", "NEMO", "CO2 Concentration (from Atm)",                   "ppm",            288,  "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
-    ocn_var_list(23)= "O_MSLP",   "NEMO", "Mean Sea Level Pressure",                        "atm",            1,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+    ocn_var_list(22)= "O_AtmCO2", "NEMO", "CO2 Concentration (from Atm)",                   "ppm",          288,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
+    ocn_var_list(23)= "O_MSLP",   "NEMO", "Mean Sea Level Pressure",                        "atm",       101325,    "ocn", "rcv_from_cpl", "bilinear",     "fracarea", .false., .true.
 
     ! GENERAL OCN VARS THAT CANCPL NEEDS TO KNOW ABOUT
     !   - GTICE_ocn is purely diagnostics with CanCPL (it doesn't get sent anywhere) it it is produced
