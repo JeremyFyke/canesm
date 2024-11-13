@@ -101,8 +101,8 @@
         "institution_id":[
             "CCCma"
         ],
-        "label":"CanESM5.2",
-        "label_extended":"CanESM5.2",
+        "label":"CanESM5.3",
+        "label_extended":"CanESM5.3",
         "license_info":{
             "exceptions_contact":"@ec.gc.ca <- f.cccma.info-info.ccmac.f",
             "history":"",
