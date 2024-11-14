@@ -294,7 +294,7 @@
       ! Convection, precipitation, cloud paramters
       ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
       ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
-      ap_facacc = 5.0               ! Accretion rate factor for ipam .eq.0 in cond11.f
+      ap_facacc = 10.0               ! Accretion rate factor for ipam .eq.0 in cond11.f
       ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
       ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
       ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
