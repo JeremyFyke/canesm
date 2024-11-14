@@ -1,4 +1,7 @@
 - 2024-11-14: Updates to enable running CanAM-5.2 Physics settings in ESM mode
+    - added a 'canam_v51_settings' switch that is used to toggle CanAM5.1 and CanAM5.2 physics
+    - Merge Request !658
+- 2024-11.07: Improved error handling with CanDIAG build is interrupted (!653)
 - 2024-10-31: Ocean merge to fix BGC output files in NEMO (!650)
 - 2024-10-30: TAG: v6.0-a3.1
    - Ocean merge (!646) to:
