@@ -1,3 +1,9 @@
+- 2024-11-14: The ocean model got updated to NEMO4.2 which include the changes below:
+              - New 1deg ocean grid, eORCA1, and new CPUs layouts that include the land processors elimination.
+              - New sea ice model, SI3, which uses sea ice categories
+              - Same CMOC & CanOE but adapted to the new code infrastructures. 
+              - New parametrization. 
+
 - 2024-07-04: NEMO rebuild and history save lists were collapsed into single lists formatted like
                 "${freq}_${suffix}" to be consistent with other filelists.
 
