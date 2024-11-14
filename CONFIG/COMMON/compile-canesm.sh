@@ -164,6 +164,8 @@ function check_CanDIAG_compilation_and_store_execs(){
     #   GEM dev system
     local bin_exists
     local target
+    local failures_noted_in_compilation
+    failures_noted_in_compilation=0
     bin_exists=0
     find $CANESM_SRC_ROOT/CanDIAG/build -name "bin" | grep . > /dev/null && bin_exists=1
     if (( bin_exists == 1 )); then
@@ -174,6 +176,12 @@ function check_CanDIAG_compilation_and_store_execs(){
                 >&2 echo "Produced a BROKEN link in CanDIAG/build/bin!"
                 return 0
             fi
+        fi
+
+        grep "compilation aborted" $candiag_bld_log | grep . > /dev/null && failures_noted_in_compilation=1
+        if (( failures_noted_in_compilation == 1 )); then
+            >&2 echo "Failures in CanDIAG compilation!!!!"
+            return 0
         fi
 
         # create link back to CanDIAG/build/bin
