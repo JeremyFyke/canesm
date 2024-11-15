@@ -1,3 +1,8 @@
+- 2024-11-15: Prep for v6.0-a3.2:
+    - made it so the canam_v51_settings is used to set AGCM accretion param to 10 for canam5.1 physics
+      but left as 5 for canam5.2 physics
+    - updated save_restart_files to always set the datestamp in the GEM dynamics restart file
+    - set default restart settings according the canam5.1/canam5.2 physics option
 - 2024-11-14: Update default value for AGCM accretion rate factor for ipam to 10.0
 - 2024-11-14: Updates to enable running CanAM-5.2 Physics settings in ESM mode
     - added a 'canam_v51_settings' switch that is used to toggle CanAM5.1 and CanAM5.2 physics
