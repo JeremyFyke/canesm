@@ -77,7 +77,7 @@
 /
 
  &gem_cfgs
-
+  phy_rstr_anydate_l = .false.
   Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20',
 /
 
