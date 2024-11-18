@@ -17,7 +17,7 @@
                 "with_dump_nc" :  0,
                 "with_del_nc" :  0 ,
                 "ncconv_commit" : "",
-                "ncconv_exptab_src" : "${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt",
+                "ncconv_exptab_src" : "${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt",
                 "ncconv_exptab_commit" : "",
                 "ncconv_exptab" : "${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt",
                 "ncconv_user_table": "cccma_user_input.json",
