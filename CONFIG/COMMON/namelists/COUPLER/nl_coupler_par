@@ -15,6 +15,8 @@
   env_run_stop_year = 5550                ! The last year of the model run
   env_run_stop_month = 12                 ! Last month of the model run
   cpl_use_initial_conditions = .false.    ! If true, the coupler is initialized from initial conditions
+  use_routehandle_files=.false.           ! If true, the coupler is will produce the routing files at the first jobs
+                                          !  and used them to initialize the regrid information for th next job. 
 /
 
 &comm_coupler_par
