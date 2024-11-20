@@ -204,7 +204,7 @@
                 "with_load_tser"    : 0,
                 "with_dump_diag"    : 0,
                 "tser_load_vars"    : "",
-                "keep_old_rtdiag"   : "on",
+                "keep_old_rtdiag"   : "off",
 
                 "canesm_dump_nc_short_term"     :  "on",
                 "canesm_dump_hist_short_term"   :  "on",
