@@ -36,8 +36,11 @@
                             }
                         }
                     }
+                },
+                "experiment.cfg" : {
+                    "MAESTRO_CLEAN_TMPDIRS": 1,
+                    "MAESTRO_CLEANUP_LAG": 0
                 }
-
             }
         }
     }
