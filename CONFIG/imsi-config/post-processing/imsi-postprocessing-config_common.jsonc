@@ -1,0 +1,57 @@
+{
+    "post-processing" : {   // temporary config for amip postproc development
+        "postproc_common" : {
+            "inherits_from" : "postproc_default",
+
+            "file_handling" : {
+                "lists" :{
+                    // "canesm_dump_histRS_prefix" :  ["rs"],
+
+                    "canesm_dump_histRS_suffix_list_common" :  [ "env+months_ab" ],
+
+                    // "canesm_dump_histRS0_prefix" :  ["rs"],
+
+                    "canesm_dump_histRS0_suffix_list_common" :  ["$canesm_dump_histRS_suffix_list_common"],
+                                                    
+                    // "canesm_dump_hist_prefix" :  ["mc"],
+
+                    "canesm_dump_hist_suffix_list_common" :  [ "" ],
+
+                    "canesm_dump_diag_suffix_list_common" :  [ "" ],
+
+                    //"canesm_load_histRS_prefix" :  ["$canesm_dump_histRS_prefix"],
+
+                    "canesm_load_histRS_suffix_list_common" :  ["$canesm_dump_histRS_suffix_list_common"],
+
+                    //"canesm_load_histRS0_prefix" :  ["$canesm_dump_histRS0_prefix" ],
+
+                    "canesm_load_histRS0_suffix_list_common" :  ["$canesm_dump_histRS0_suffix_list_common"],
+
+                    //"canesm_load_hist_prefix" :  ["$canesm_dump_hist_prefix"],        
+
+                    "canesm_load_hist_suffix_list_common" : ["$canesm_dump_hist_suffix_list_common"],
+
+                    // "nemo_rbld_hist_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
+                    //                                         "1m_diad_T"
+                    //                                     ],
+                    // "nemo_diag_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
+                    //                                 "1m_diad_T"
+                    //                             ],
+                    // "nemo_diag_file_1y_suffix_list": [""],
+
+                    //Note this list contains all nemo files, since deleting does not matter
+                    "mdeleteHIST_suffix_list_common" : [ "" ],
+                                            
+                    "mdeleteTILEDHIST_suffix_list_common" : [ "" ],       
+
+
+                    "mdeleteRS_suffix_list_common" : [  "env" ],
+
+                    "mdeleteDIAG_suffix_list_common" :  [ "" ] // agcm only
+
+                  //  "mdeleteDIAG_prefix_list" :  ["dc"]         
+                }
+            }
+        }
+    }
+}

@@ -11,6 +11,7 @@
             "parent_runid":"omip-cmoc08",
             "parent_branch_time":"1699_m12",
             "supported_models": ["cannemo51_p1"],   
+            "postproc_profile" : "postproc_omip",
             "components": {
                 "CanNEMO":{
                     "resources" : {

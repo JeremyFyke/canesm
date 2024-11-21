@@ -1,0 +1,58 @@
+{
+    "post-processing" : {   // temporary config for amip postproc development
+        "postproc_agcm" : {
+            "inherits_from" : "postproc_common",
+
+            "file_handling" : {
+                "lists" :{
+                    //"canesm_dump_histRS_prefix" :  ["rs"],  //could stay in default??
+
+                    "canesm_dump_histRS_suffix_list_agcm" :  ["agcmrs+months_rs", "cplrs+months_rs" ],
+
+                    // "canesm_dump_histRS0_prefix" :  ["rs"],
+
+                    "canesm_dump_histRS0_suffix_list_agcm" :  ["$canesm_dump_histRS_suffix_list_agcm"],
+                                                    
+                    // "canesm_dump_hist_prefix" :  ["mc"],
+
+                    "canesm_dump_hist_suffix_list_agcm" :  ["gs", "ss", "3h", "tm", "cplhist.nc+months_gs" ],
+
+                    "canesm_dump_diag_suffix_list_agcm" :  ["gp", "xp", "zp", "tp", "dd", "dp", "6h", "1h", "dx"], //go to agcm
+
+                    // "canesm_load_histRS_prefix" :  ["$canesm_dump_histRS_prefix"],
+
+                    "canesm_load_histRS_suffix_list_agcm" :  ["$canesm_dump_histRS_suffix_list_agcm"],
+
+                    // "canesm_load_histRS0_prefix" :  ["$canesm_dump_histRS0_prefix" ],
+
+                    "canesm_load_histRS0_suffix_list_agcm" :  ["$canesm_dump_histRS0_suffix_list_agcm"],
+
+                    // "canesm_load_hist_prefix" :  ["$canesm_dump_hist_prefix"],        
+
+                    "canesm_load_hist_suffix_list_agcm" : ["$canesm_dump_hist_suffix_list_agcm"],
+
+                    // "nemo_rbld_hist_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
+                    //                                         "1m_diad_T"
+                    //                                     ],
+                    // "nemo_diag_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
+                    //                                 "1m_diad_T"
+                    //                             ],
+                    // "nemo_diag_file_1y_suffix_list": [""],
+
+                    //Note this list contains all nemo files, since deleting does not matter
+                    "mdeleteHIST_suffix_list_agcm" : [ "gs", "ss", "3h", "tm", "cplhist.nc" ],
+                                            
+                    "mdeleteTILEDHIST_suffix_list_agcm" : ["gcm", "inv", "3hr", "ctm", "tnd", "sit"],       
+
+
+                    "mdeleteRS_suffix_list_agcm" : [ "rs", "ts", "agcmrs", "cplrs", "cplrs.tar", "tracers_info", 
+                                                     "agcm_stdout_stderr", "cpl_stdout_stderr"],
+
+                    "mdeleteDIAG_suffix_list_agcm" :  ["gp", "zp", "tp", "dd", "dp", "6h", "1h", "dx", "xp"]
+
+                    // "mdeleteDIAG_prefix_list" :  ["dc"]
+                }
+            }
+        }
+    }
+}
