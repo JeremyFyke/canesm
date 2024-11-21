@@ -222,53 +222,53 @@
                 "lists" :{
                     "canesm_dump_histRS_prefix" :  ["rs"],
 
-                    "canesm_dump_histRS_suffix_list" :  ["agcmrs+months_rs", "cplrs+months_rs", "nemors+months_rs", "env+months_ab" ],
+                    // "canesm_dump_histRS_suffix_list" :  ["agcmrs+months_rs", "cplrs+months_rs", "nemors+months_rs", "env+months_ab" ],
 
                     "canesm_dump_histRS0_prefix" :  ["rs"],
 
-                    "canesm_dump_histRS0_suffix_list" :  ["$canesm_dump_histRS_suffix_list"],
+                    // "canesm_dump_histRS0_suffix_list" :  ["$canesm_dump_histRS_suffix_list"],
                                                     
                     "canesm_dump_hist_prefix" :  ["mc"],
 
-                    "canesm_dump_hist_suffix_list" :  ["gs", "ss", "3h", "tm", "cplhist.nc+months_gs", "1m_grid_t.nc+months_gs", "1m_grid_u.nc+months_gs", 
-                                                        "1m_grid_v.nc+months_gs", "1m_grid_w.nc+months_gs", "1m_icemod.nc+months_gs", "1m_ptrc_t.nc+months_gs",
-                                                        "1m_diad_t.nc+months_gs", "mesh_mask.nc+months_gs"
-                                                      ],
+                    // "canesm_dump_hist_suffix_list" :  ["gs", "ss", "3h", "tm", "cplhist.nc+months_gs", "1m_grid_t.nc+months_gs", "1m_grid_u.nc+months_gs", 
+                    //                                     "1m_grid_v.nc+months_gs", "1m_grid_w.nc+months_gs", "1m_icemod.nc+months_gs", "1m_ptrc_t.nc+months_gs",
+                    //                                     "1m_diad_t.nc+months_gs", "mesh_mask.nc+months_gs"
+                    //                                   ],
 
-                    "canesm_dump_diag_suffix_list" :  ["gp", "xp", "zp", "tp", "dd", "dp", "6h", "1h", "dx"],
+                    // "canesm_dump_diag_suffix_list" :  ["gp", "xp", "zp", "tp", "dd", "dp", "6h", "1h", "dx"],
 
                     "canesm_load_histRS_prefix" :  ["$canesm_dump_histRS_prefix"],
 
-                    "canesm_load_histRS_suffix_list" :  ["$canesm_dump_histRS_suffix_list"],
+                    // "canesm_load_histRS_suffix_list" :  ["$canesm_dump_histRS_suffix_list"],
 
                     "canesm_load_histRS0_prefix" :  ["$canesm_dump_histRS0_prefix" ],
 
-                    "canesm_load_histRS0_suffix_list" :  ["$canesm_dump_histRS0_suffix_list"],
+                    // "canesm_load_histRS0_suffix_list" :  ["$canesm_dump_histRS0_suffix_list"],
 
                     "canesm_load_hist_prefix" :  ["$canesm_dump_hist_prefix"],        
 
-                    "canesm_load_hist_suffix_list" : ["$canesm_dump_hist_suffix_list"],
+                    // "canesm_load_hist_suffix_list" : ["$canesm_dump_hist_suffix_list"],
 
-                    "nemo_rbld_hist_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
-                                                            "1m_diad_T"
-                                                        ],
-                    "nemo_diag_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
-                                                    "1m_diad_T"
-                                                ],
-                    "nemo_diag_file_1y_suffix_list": [""],
+                    // "nemo_rbld_hist_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
+                    //                                         "1m_diad_T"
+                    //                                     ],
+                    // "nemo_diag_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
+                    //                                 "1m_diad_T"
+                    //                             ],
+                    // "nemo_diag_file_1y_suffix_list": [""],
 
                     //Note this list contains all nemo files, since deleting does not matter
-                    "mdeleteHIST_suffix_list" : [ "gs", "ss", "3h", "tm", "cplhist.nc", "1m_grid_t.nc", "1m_grid_u.nc", "1m_grid_v.nc", "1m_grid_w.nc", "1m_icemod.nc", 
-                                                  "1m_ptrc_t.nc", "1m_diad_t.nc", "mesh_mask.nc"
-                                                ],
+                    // "mdeleteHIST_suffix_list" : [ "gs", "ss", "3h", "tm", "cplhist.nc", "1m_grid_t.nc", "1m_grid_u.nc", "1m_grid_v.nc", "1m_grid_w.nc", "1m_icemod.nc", 
+                    //                               "1m_ptrc_t.nc", "1m_diad_t.nc", "mesh_mask.nc"
+                    //                             ],
                                             
-                    "mdeleteTILEDHIST_suffix_list" : ["gcm", "inv", "3hr", "ctm", "tnd", "sit", "$nemo_rbld_hist_file_suffix_list", "mesh_mask"],       
+                    // "mdeleteTILEDHIST_suffix_list" : ["gcm", "inv", "3hr", "ctm", "tnd", "sit", "$nemo_rbld_hist_file_suffix_list", "mesh_mask"],       
 
 
-                    "mdeleteRS_suffix_list" : [ "rs", "ts", "agcmrs", "cplrs", "cplrs.tar", "nemors", "tiled_nemors", "env", "tracers_info", 
-                                                "ocn_stdout_stderr", "agcm_stdout_stderr", "cpl_stdout_stderr", "ocean_output"],
+                    // "mdeleteRS_suffix_list" : [ "rs", "ts", "agcmrs", "cplrs", "cplrs.tar", "nemors", "tiled_nemors", "env", "tracers_info", 
+                    //                             "ocn_stdout_stderr", "agcm_stdout_stderr", "cpl_stdout_stderr", "ocean_output"],
 
-                    "mdeleteDIAG_suffix_list" :  ["gp", "zp", "tp", "dd", "dp", "6h", "1h", "dx", "xp"],
+                    // "mdeleteDIAG_suffix_list" :  ["gp", "zp", "tp", "dd", "dp", "6h", "1h", "dx", "xp"],
 
                     "mdeleteDIAG_prefix_list" :  ["dc"]
                 }
