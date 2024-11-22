@@ -1,0 +1,13 @@
+{
+    "post-processing" : {   // temporary config for amip postproc development
+        "postproc_omip" : {
+            "inherits_from" : "postproc_ocean",
+
+            "file_handling" : {
+                "lists" : {
+                    "canesm_dump_histRS0_suffix_list_ocean" :  [ "" ]  //we need to clear this out when nemo starts from rest 
+                }
+            }
+        }
+    }
+}
