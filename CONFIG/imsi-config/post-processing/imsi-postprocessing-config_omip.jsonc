@@ -4,6 +4,7 @@
             "inherits_from" : "postproc_ocean",
 
             "file_handling" : {
+                "with_deldiag" : 0,
                 "lists" : {
                     "canesm_dump_histRS0_suffix_list_ocean" :  [ "" ]  //we need to clear this out when nemo starts from rest 
                 }
