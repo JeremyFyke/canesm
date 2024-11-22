@@ -1,3 +1,4 @@
+- 2024-11-24: Move stored executables to sitestore
 - 2024-11-15: Prep for v6.0-a3.2:
     - made it so the canam_v51_settings is used to set AGCM accretion param to 10 for canam5.1 physics
       but left as 5 for canam5.2 physics

@@ -439,6 +439,8 @@ canam_bld_log="${WRK_DIR}/.compile-canam_$$.log"
 cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
+
+# compile
 echo "Compiling!"
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
@@ -457,6 +459,8 @@ if (( compile_candiag == 1 )); then
     ( compile_CanDIAG > $candiag_bld_log 2>&1) &
 fi
 wait
+
+# check status and store execs
 if (( compile_agcm == 1 )); then
     check_CanAM_compilation_and_store_execs
 fi
@@ -468,6 +472,14 @@ if (( compile_nemo == 1 )); then
 fi
 if (( compile_candiag == 1 )); then
     check_CanDIAG_compilation_and_store_execs
+fi
+
+# add link to exec dir in WRK_DIR if not present to
+#   - satisfy RTEXBLS in old envs :(
+#   - give users a way to inspect execs
+exec_dir_name=$(basename $EXEC_STORAGE_DIR)
+if [[ ! -e ${WRK_DIR}/${exec_dir_name} ]]; then
+    ln -s ${EXEC_STORAGE_DIR} ${WRK_DIR}/${exec_dir_name}
 fi
 
 echo "Compilation complete! See .compile_*.log files for errors"
