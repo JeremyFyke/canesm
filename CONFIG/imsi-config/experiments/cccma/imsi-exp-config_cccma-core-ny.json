@@ -1,0 +1,63 @@
+{
+    "experiments" : {
+        "cccma-core-ny":{
+            "experiment_id": "core-ny",
+            "subexperiment_id" : "none", 
+            "activity_id": "CCCma",
+            "inherits_from": "",
+            "start_time": "1700",
+            "end_time":"2009",
+            "model_config":"OMIP",
+            "parent_runid":"omip-cmoc08",
+            "parent_branch_time":"1699_m12",
+            "supported_models": ["cannemo51_p1"],   
+            "components": {
+                "CanNEMO":{
+                    "resources" : {
+                        "mpiprocs" : 288
+                    },
+                    "namelists": {
+                        "namelist": {
+                            "nammpp": {
+                                "jpni": "18",
+                                "jpnj": "16",
+                                "jpnij": "288"
+                            },
+                            "namsbc_flx" : {"sn_qsr": "'qsw'         ,        24         , 'SWDN_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''"},
+                            "namsbc_clio": {"sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_humi": "'humi10m'     ,         6         , 'Q_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''"},
+                            "namsbc_core": {"sn_wndi": "'uwnd10m'     ,         6         , 'U_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bic2' , 'Uwnd'",
+                                            "sn_wndj": "'vwnd10m'     ,         6         , 'V_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bic2' , 'Vwnd'",
+                                            "sn_qlw" : "'qlw'         ,        24         , 'LWDN_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_humi": "'humi10m'     ,         6         , 'Q_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_snow": "'snow'        ,        -1         , 'SNOW'    ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''"},
+                            "namsbc_mfs" : {"sn_wndi": "'uwnd10m'     ,         6         , 'U_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bic2' , 'Uwnd'",
+                                            "sn_wndj": "'vwnd10m'     ,         6         , 'V_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bic2' , 'Vwnd'",
+                                            "sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
+                                            "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''"},
+                            "namsbc_rnf" : {"sn_rnf": "'runoff_core_monthly',        -1         , 'sorunoff',   .true.     , .true. , 'yearly'  , '', ''",
+                                            "sn_cnf": "'runoff_core_monthly',        -1         , 'socoeff',   .true.     , .true. , 'yearly'  , '', ''"},
+                            "namptr" : { "ln_diaptr" : ".false." }
+                        }
+                    },
+                    "input_files" : {
+                        "humi10m.nc": "uncs_corev2-ny_q_10.15JUNE2009.nc",
+                        "precip.nc": "uncs_corev2-ny_ncar_precip.15JUNE2009.nc",
+                        "qlw.nc": "uncs_corev2-ny_ncar_rad.15JUNE2009.nc",
+                        "qsw.nc": "uncs_corev2-ny_ncar_rad.15JUNE2009.nc",
+                        "runoff_core_monthly.nc": "nemo_3.4_orca1_runoff_1m_orca1.nc",
+                        "snow.nc": "uncs_corev2-ny_ncar_precip.15JUNE2009.nc",
+                        "tair10m.nc": "uncs_corev2-ny_t_10.15JUNE2009.nc",
+                        "uwnd10m.nc": "uncs_corev2-ny_u_10.15JUNE2009.nc",
+                        "vwnd10m.nc": "uncs_corev2-ny_v_10.15JUNE2009.nc",
+                        "weights_bic2.nc": "uncs_orca1_corev2_weights_bicubic.nc",
+                        "weights_bil2.nc": "uncs_orca1_corev2_weights_bilin.nc"
+                    }
+                }
+            }
+        }
+    }
+}
