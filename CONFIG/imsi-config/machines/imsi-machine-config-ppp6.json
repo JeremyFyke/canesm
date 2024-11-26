@@ -1,0 +1,8 @@
+{
+    "machines": {
+        "ppp6" :{
+                "inherits_from" : "robert",
+                "nodename_regex" : "ppp6.*"  
+        }
+    }
+}
