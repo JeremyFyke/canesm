@@ -402,7 +402,7 @@ contains
                      n2o_nitveggat, &
                      n2o_denitveggat, n2o_nitdenitveggat, &
                      n2_denitveggat, &
-                     nvolveggat, nleachveggat, fNleachrow, fNvolrow, &
+                     nvolveggat, nleachveggat, fNleachgat, fNvolgat, &
                      appl_fertgat, ndep_nh4gat, ndep_no3gat, &
                      ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s, &
                      nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
