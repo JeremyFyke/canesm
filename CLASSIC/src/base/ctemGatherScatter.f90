@@ -304,7 +304,7 @@ contains
                      n2o_nitvegrow, &
                      n2o_denitvegrow, n2o_nitdenitvegrow, &
                      n2_denitvegrow, &
-                     nvolvegrow, nleachvegrow, &
+                     nvolvegrow, nleachvegrow, fNleachrow, fNvolrow, &
                      appl_fertrow, ndep_nh4row, ndep_no3row, &
                      ngleafmasrow, ngleafmas_NSrow, ngleafmassrow, &
                      nbleafmasrow, nstemmassrow, nstemmass_NSrow, &
@@ -402,7 +402,7 @@ contains
                      n2o_nitveggat, &
                      n2o_denitveggat, n2o_nitdenitveggat, &
                      n2_denitveggat, &
-                     nvolveggat, nleachveggat, &
+                     nvolveggat, nleachveggat, fNleachrow, fNvolrow, &
                      appl_fertgat, ndep_nh4gat, ndep_no3gat, &
                      ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s, &
                      nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
@@ -762,7 +762,7 @@ contains
                         netnmineralveg_gat(ilg,iccp1), &
                         nimmobilveg_nh4gat(ilg,iccp1), &
                         nimmobilveg_no3gat(ilg,iccp1), &
-                        fNnetlandveggat(ilg,iccp1)
+                        fNnetlandveggat(ilg,iccp1), fNleachgat(ilg), fNvolgat(ilg)
 
     real, intent(out) :: bnftotrow(nlat,nmos,iccp1), &
                          bnffreerow(nlat,nmos,iccp1), bnfantrow(nlat,nmos,icc), bnfnatrow(nlat,nmos,icc), &
@@ -819,7 +819,7 @@ contains
                          nimmobilveg_nh4row(nlat,nmos,iccp1), &
                          nimmobilveg_no3row(nlat,nmos,iccp1), &
                          fNnetlandvegrow(nlat,nmos,iccp1), &
-                         redcoeff_vcmaxrow(nlat,nmos,icc)
+                         redcoeff_vcmaxrow(nlat,nmos,icc), fNleachrow(nlat,nmos), fNvolrow(nlat,nmos)
     !----------------------------------------------------------------------
     do k = 1,nml ! loop 100
       sdeprow(ilmos(k),jlmos(k))        = sdepgat(k)
@@ -913,6 +913,9 @@ contains
       soilpHrow(ilmos(k),jlmos(k))      = soilpHgat(k)
       colddays_leaffallrow(ilmos(k),jlmos(k)) = colddays_leaffallgat(k)
       colddays_harvestrow(ilmos(k),jlmos(k)) = colddays_harvestgat(k)
+      fNleachrow(ilmos(k),jlmos(k)) = fNleachgat(k)
+      fNvolrow(ilmos(k),jlmos(k)) = fNvolgat(k)
+
     end do ! loop 100
     !
     do l = 1,icc ! loop 101
@@ -1263,7 +1266,7 @@ contains
                      fNnetlandveggat, &
                      tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, & ! Out
                      tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, & ! Out
-                     tracerMossCMassgat, tracerMossLitrMassgat, & ! Out
+                     tracerMossCMassgat, tracerMossLitrMassgat, fNleachgat, fNvolgat, & ! Out
                      ilmos, jlmos, nml, &
                      canresrow, ch4concrow, sandrow, grclarearow, &
                      anvegrow, rmlvegrow, prbfrhucrow, &
@@ -1311,7 +1314,7 @@ contains
                      n2o_nitvegrow, n2o_denitvegrow, &
                      n2o_nitdenitvegrow, &
                      n2_denitvegrow, nvolvegrow, &
-                     nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row, &
+                     nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row, fNleachrow, fNvolrow, &
                      ngleafmasnsrow, ngleafmassrow, &
                      nbleafmasrow, nstemmassrow, nstemmassnsrow, nstemmasssrow, &
                      nrootmassrow, nrootmassnsrow, nrootmasssrow, nlitrmassrow, &
@@ -1610,7 +1613,7 @@ contains
                          netnmineralveg_gat(ilg,iccp1), &
                          nimmobilveg_nh4gat(ilg,iccp1), &
                          nimmobilveg_no3gat(ilg,iccp1), &
-                         fNnetlandveggat(ilg,iccp1)
+                         fNnetlandveggat(ilg,iccp1), fNleachgat(ilg), fNvolgat(ilg)
      real, intent(in) :: bnftotrow(nlat,nmos,iccp1), &
                          bnffreerow(nlat,nmos,iccp1), bnfantrow(nlat,nmos,icc), bnfnatrow(nlat,nmos,icc), &
                          nstressrow(nlat,nmos,icc), &
@@ -1664,7 +1667,7 @@ contains
                          netnmineralveg_row(nlat,nmos,iccp1), &
                          nimmobilveg_nh4row(nlat,nmos,iccp1), &
                          nimmobilveg_no3row(nlat,nmos,iccp1), & 
-                         fNnetlandvegrow(nlat,nmos,iccp1)
+                         fNnetlandvegrow(nlat,nmos,iccp1), fNleachrow(nlat,nmos), fNvolrow(nlat,nmos)
     
     real, intent(in) :: tracermossCMassrot(nlat,nmos)     !< Tracer mass in moss biomass, \f$kg C/m^2\f$
     real, intent(in) :: tracermossLitrMassrot(nlat,nmos)   !< Tracer mass in moss litter, \f$kg C/m^2\f$
@@ -1744,6 +1747,9 @@ contains
       soilpHgat(k)    = soilpHrow(ilmos(k),jlmos(k))
       nfertilgat(k)   = nfertilrow(ilmos(k),jlmos(k))
       ndepositgat(k)  = ndepositrow(ilmos(k),jlmos(k))
+      fNvolgat(k)   =  fNvolrow(ilmos(k),jlmos(k))
+      fNleachgat(k)   = fNleachrow(ilmos(k),jlmos(k))
+
       do n = 1,8
         slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
       end do
