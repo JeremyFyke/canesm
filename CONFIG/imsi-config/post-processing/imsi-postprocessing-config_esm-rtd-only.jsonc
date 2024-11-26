@@ -1,6 +1,6 @@
 {
     "post-processing" : {   // temporary config for amip postproc development
-        "postproc_esm" : {
+        "postproc_esm-rtd-only" : {
             "inherits_from" : ["postproc_amip-rtd-only", "postproc_omip-rtd-only"]
         }
     }
