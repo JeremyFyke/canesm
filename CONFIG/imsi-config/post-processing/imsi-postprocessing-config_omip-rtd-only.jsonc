@@ -1,0 +1,24 @@
+{
+    "post-processing" : {   // temporary config for amip postproc development
+        "postproc_omip-rtd-only" : {
+            "inherits_from" : "postproc_ocean",
+
+            "file_handling" : {
+                "with_deldiag" : 0,
+                "with_del_tser" : 0, 
+                "lists" : {
+                    "canesm_dump_histRS0_suffix_list_ocean" :  [ "" ]  //we need to clear this out when nemo starts from rest 
+                }
+            },
+            "netcdf_conversion" : {
+                "with_netcdf_conv" : 0
+            },
+            "nemo_diagnostics" : {
+                "with_rbld_nemo" :  1,
+                "with_nemo_diag" :  0,
+                "with_nemo_bgc_diag" :  0,
+                "with_nemoval_diag" :  0
+            }
+        }
+    }
+}
