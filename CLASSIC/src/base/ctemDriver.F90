@@ -1854,26 +1854,26 @@ contains
     implicit none
     real, intent(in) :: a, b, c, d, e
     real, intent(out) :: scaled_a, scaled_b, scaled_c
-    logical :: different_signs
-
-    ! Initialize the warning flag
-    different_signs = .false.
-
-    ! Check if d and e have different signs
-    if (d * e < 0.0) then
-      ! Check if a, b, and c are not of the same sign
-      if ((a > 0.0 .and. b < 0.0 .and. c > 0.0) .or. &
-          (a < 0.0 .and. b > 0.0 .and. c < 0.0) .or. &
-          (a > 0.0 .and. b < 0.0 .and. c < 0.0) .or. &
-          (a < 0.0 .and. b > 0.0 .and. c > 0.0)) then
-        different_signs = .true.
-      end if
-    end if
-
-    ! Print warning if both conditions are met
-    if (different_signs) then
-      print *, "Warning: in scale_numbers in side ctemDriver, d and e have different signs, and a, b, c are not of the same sign!"
-    end if
+!    logical :: different_signs
+!
+!    ! Initialize the warning flag
+!    different_signs = .false.
+!
+!    ! Check if d and e have different signs
+!    if (d * e < 0.0) then
+!      ! Check if a, b, and c are not of the same sign
+!      if ((a > 0.0 .and. b < 0.0 .and. c > 0.0) .or. &
+!          (a < 0.0 .and. b > 0.0 .and. c < 0.0) .or. &
+!          (a > 0.0 .and. b < 0.0 .and. c < 0.0) .or. &
+!          (a < 0.0 .and. b > 0.0 .and. c > 0.0)) then
+!        different_signs = .true.
+!      end if
+!    end if
+!
+!    ! Print warning if both conditions are met
+!    if (different_signs) then
+!      print *, "Warning: in scale_numbers in side ctemDriver, d and e have different signs, and a, b, c are not of the same sign!"
+!    end if
 
     ! Handle the case where all numbers are zero
     if (d == 0.0) then
