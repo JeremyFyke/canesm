@@ -819,6 +819,8 @@ contains
     dmossrow          => vrot%dmoss,                    & !< real, dimension(:,:) : 
     pddrow            => vrot%pdd,                      & !< real, dimension(:,:) : 
     redcoeff_vcmaxrow => vrot%redcoeff_vcmax,           & !< real, dimension(:,:,:) :
+    fNleachrow        => vrot%fNleach,                  & !< real, dimension(:,:) :
+    fNVolrow          => vrot%fNVol,                    & !< real, dimension(:,:) :
 
     ! >>>>>>>>>>>>>>>>>>>>>>>>>>
 
@@ -891,6 +893,8 @@ contains
     avesmfuncgat      => vgat%avesmfunc,                   & !< real, dimension(:,:) : 
     redcoeff_vcmaxgat => vgat%redcoeff_vcmax,           & !< real, dimension(:,:) : 
     pddgat            => vgat%pdd                       & !< real, dimension(:) :
+    fNleachgat        => vgat%fNleach,                  & !< real, dimension(:) :
+    fNVolgat        => vgat%fNVol,                  & !< real, dimension(:) :
     )
     
 
@@ -1860,7 +1864,7 @@ contains
                   n2o_nitveggat, n2o_denitveggat, &
                   n2o_nitdenitveggat, &
                   n2_denitveggat, nvolveggat, &
-                  nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat, &
+                  nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat, fNleachgat, fNvolgat, &
                   ngleafmasgat_ns, ngleafmasgat_s, &
                   nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
                   nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &
@@ -1940,7 +1944,7 @@ contains
                   n2o_nitvegrow, n2o_denitvegrow, &
                   n2o_nitdenitvegrow, &
                   n2_denitvegrow, nvolvegrow, &
-                  nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row, &
+                  nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row, fNleachrow, fNvolrow, &
                   ngleafmas_NSrow, ngleafmassrow, &
                   nbleafmasrow, nstemmassrow, nstemmass_NSrow, nstemmasssrow, &
                   nrootmassrow, nrootmass_NSrow, nrootmasssrow, nlitrmassrow, &
@@ -2062,7 +2066,7 @@ contains
                   nrootmassgat_s, nlitrmassgat, soilnmasgat, &! Out
                   bnffreegat, bnftotgat, &! Out
                   nh4_massgat, no3_massgat, &! Out
-                  nvolveggat, nleachveggat, &! Out
+                  nvolveggat, nleachveggat, fNleachrow, fNvolrow, &! Out
                   nitrifveggat, no_nitveggat, &! Out
                   no_denitveggat, no_nitdenitveggat, &! Out
                   n2o_nitveggat, n2o_denitveggat, &! Out
@@ -2173,7 +2177,7 @@ contains
                 n2o_nitvegrow, &
                 n2o_denitvegrow, n2o_nitdenitvegrow, &
                 n2_denitvegrow, &
-                nvolvegrow, nleachvegrow, &
+                nvolvegrow, nleachvegrow, fNleachrow, fNvolrow, &
                 appl_fertrow, ndep_nh4row, ndep_no3row, &
                 ngleafmasrow, ngleafmas_NSrow, ngleafmassrow, &
                 nbleafmasrow, nstemmassrow, nstemmass_NSrow, &
@@ -2272,7 +2276,7 @@ contains
                 n2o_nitveggat, &
                 n2o_denitveggat, n2o_nitdenitveggat, &
                 n2_denitveggat, &
-                nvolveggat, nleachveggat, &
+                nvolveggat, nleachveggat, fNleachrow, fNvolrow, &
                 appl_fertgat, ndep_nh4gat, ndep_no3gat, &
                 ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s, &
                 nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
