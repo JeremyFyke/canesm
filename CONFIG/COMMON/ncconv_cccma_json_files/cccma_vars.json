@@ -85,5 +85,27 @@
         "valid_max": "", 
         "ok_min_mean_abs": "", 
         "ok_max_mean_abs": ""
+    },
+    
+    "fnvol": {
+        "CMOR table" : "Lmon",
+        "CCCma diag file" : "tp",
+        "CCCma TS var name" : "NFVO", 
+        "frequency": "mon", 
+        "modeling_realm": "land", 
+        "standard_name": "fnvol", 
+        "units": "kg m-2 s-1", 
+        "cell_methods": "area: mean where land time: mean", 
+        "cell_measures": "area: areacella", 
+        "long_name": "nitrogen volatilization", 
+        "comment": "nitrogen volatilization",
+        "dimensions": "longitude latitude time", 
+        "out_name": "fnvol", 
+        "type": "real", 
+        "positive": "", 
+        "valid_min": "", 
+        "valid_max": "", 
+        "ok_min_mean_abs": "", 
+        "ok_max_mean_abs": ""
     }
 }
