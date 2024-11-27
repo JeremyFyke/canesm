@@ -1,3 +1,11 @@
+- 2024-11-25: Tag v6.0-a3.3:
+   - This version is bit identical to v6.0-a3.2, but includes important technical changes.
+   - Alter important ESM mode defaults in canesm.cfg (!667)
+      - **NB**: Set 5-1 physics as default under ESM mode (consistent with AMIP)
+      - Other default changes to restarts (!667) and initialization time (!670)
+   - Switches for excess velocity drag (!663)
+   - Improvement to AGCM (!669) and ocean (!672) diagnostics including RTD
+   - Move stored executables to sitestore (!668)
 - 2024-11-15: Prep for v6.0-a3.2:
     - made it so the canam_v51_settings is used to set AGCM accretion param to 10 for canam5.1 physics
       but left as 5 for canam5.2 physics
