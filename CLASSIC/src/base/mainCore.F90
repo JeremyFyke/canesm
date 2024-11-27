@@ -894,7 +894,7 @@ contains
     redcoeff_vcmaxgat => vgat%redcoeff_vcmax,           & !< real, dimension(:,:) : 
     pddgat            => vgat%pdd                       & !< real, dimension(:) :
     fNleachgat        => vgat%fNleach,                  & !< real, dimension(:) :
-    fNVolgat        => vgat%fNVol,                  & !< real, dimension(:) :
+    fNVolgat        => vgat%fNVol                  & !< real, dimension(:) :
     )
     
 
