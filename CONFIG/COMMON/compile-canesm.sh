@@ -310,7 +310,7 @@ if (( compile_nemo == 1 )) ; then
     NEMO_repo_path=${canesm_src}/CanNEMO
     nemo_opts=(     srcpath=${NEMO_repo_path} )
     nemo_opts+=(    exec=${nemo_exec} )
-    nemo_opts+=(    cfg=${nemo_config} )
+    nemo_opts+=(    cfg=${CanNEMO_CONFIG} )
     nemo_opts+=(    nemo_arch=${COMPILER}.${PLATFORM}${nemo_opt_suffix} )
     nemo_opts+=(    util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
     nemo_opts+=(    comp_env=${compilation_env_file} )
