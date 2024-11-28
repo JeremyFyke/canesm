@@ -195,7 +195,7 @@
                 "with_dump_rs"      : 0,
                 "with_load_hist"    : 0,
                 "with_load_rs"      : 0,
-                "with_delrs"      : 0,
+                "with_delrs"      : 1,
                 "with_deldiag"      : 1,
                 "with_load_diag"    : 0,
                 "with_dump_tser"    : 0,
@@ -203,7 +203,7 @@
                 "with_load_tser"    : 0,
                 "with_dump_diag"    : 0,
                 "tser_load_vars"    : "",
-                "keep_old_rtdiag"   : "on",
+                "keep_old_rtdiag"   : "off",
 
                 "canesm_dump_nc_short_term"     :  "on",
                 "canesm_dump_hist_short_term"   :  "on",
@@ -267,9 +267,8 @@
                     "mdeleteTILEDHIST_suffix_list" : ["gcm", "inv", "3hr", "ctm", "tnd", "sit", "$nemo_rbld_hist_file_suffix_list", "mesh_mask"],       
 
 
-                    "mdeleteRS_suffix_list" : [ "rs", "rs_nmf", "par", "phys_parm", "inline_diag_nl", "ts", "ts_nmf", "cplrs", "cplrs.tar", "nemors.tar", "env", 
-                                                "jobstring", "exes" 
-                                            ],
+                    "mdeleteRS_suffix_list" : [ "rs", "ts", "agcmrs", "cplrs", "cplrs.tar", "nemors", "tiled_nemors", "env", "tracers_info", 
+                                                "ocn_stdout_stderr", "agcm_stdout_stderr", "cpl_stdout_stderr", "ocean_output"],
 
                     "mdeleteDIAG_suffix_list" :  ["gp", "zp", "tp", "dd", "dp", "6h", "1h", "dx", "xp"],
 
