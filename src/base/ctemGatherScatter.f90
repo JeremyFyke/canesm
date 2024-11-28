@@ -402,8 +402,8 @@ contains
                      n2o_nitveggat, &
                      n2o_denitveggat, n2o_nitdenitveggat, &
                      n2_denitveggat, &
-                     nvolveggat, nleachveggat, fNleachgat, fNvolgat, &
-                     appl_fertgat, ndep_nh4gat, ndep_no3gat, &
+                     nvolveggat, nleachveggat, &
+                     appl_fertgat, ndep_nh4gat, ndep_no3gat, fNleachgat, fNvolgat, &
                      ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s, &
                      nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
                      nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &
@@ -1234,7 +1234,7 @@ contains
                      n2o_nitveggat, n2o_denitveggat, &
                      n2o_nitdenitveggat, &
                      n2_denitveggat, nvolveggat, &
-                     nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat, &
+                     nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat, fNleachgat, fNvolgat, &
                      ngleafmasgat_ns, ngleafmasgat_s, &
                      nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
                      nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &
@@ -1266,7 +1266,7 @@ contains
                      fNnetlandveggat, &
                      tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, & ! Out
                      tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, & ! Out
-                     tracerMossCMassgat, tracerMossLitrMassgat, fNleachgat, fNvolgat, & ! Out
+                     tracerMossCMassgat, tracerMossLitrMassgat, & ! Out
                      ilmos, jlmos, nml, &
                      canresrow, ch4concrow, sandrow, grclarearow, &
                      anvegrow, rmlvegrow, prbfrhucrow, &

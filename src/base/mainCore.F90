@@ -892,7 +892,7 @@ contains
     vcmax0gat         => vgat%vcmax0,                   & !< real, dimension(:,:) : 
     avesmfuncgat      => vgat%avesmfunc,                   & !< real, dimension(:,:) : 
     redcoeff_vcmaxgat => vgat%redcoeff_vcmax,           & !< real, dimension(:,:) : 
-    pddgat            => vgat%pdd                       & !< real, dimension(:) :
+    pddgat            => vgat%pdd,                       & !< real, dimension(:) :
     fNleachgat        => vgat%fNleach,                  & !< real, dimension(:) :
     fNVolgat        => vgat%fNVol                  & !< real, dimension(:) :
     )
@@ -2276,8 +2276,8 @@ contains
                 n2o_nitveggat, &
                 n2o_denitveggat, n2o_nitdenitveggat, &
                 n2_denitveggat, &
-                nvolveggat, nleachveggat, fNleachrow, fNvolrow, &
-                appl_fertgat, ndep_nh4gat, ndep_no3gat, &
+                nvolveggat, nleachveggat, &
+                appl_fertgat, ndep_nh4gat, ndep_no3gat, fNleachgat, fNvolgat, &
                 ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s, &
                 nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
                 nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &
