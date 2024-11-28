@@ -1427,7 +1427,7 @@ contains
           fNvegSoil(i) = 0.0 !this is zero in the model at present (i.e. no fluxes from veg to soil)
           fN2o(i) = fN2o(i) + (n2o_nitdenitveg(i,j) + (emit_n2o(i,j)*convertn2o2N)) * fcancmx(i,j) * convertkgN
           fNleach(i) = fNleach(i) + nleachveg(i,j) * fcancmx(i,j) * convertkgN
-          fNVol(i) = fNVol(i) + nvolveg(i,j) * barefrac(i) * convertkgN
+          fNVol(i) = fNVol(i) + nvolveg(i,j) * fcancmx(i,j) * convertkgN
 
         end do
           nMineralNH4(i) = nMineralNH4(i) + nh4_mass(i,iccp1) * barefrac(i) * convertg2kg
