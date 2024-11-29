@@ -2066,7 +2066,7 @@ contains
                   nrootmassgat_s, nlitrmassgat, soilnmasgat, &! Out
                   bnffreegat, bnftotgat, &! Out
                   nh4_massgat, no3_massgat, &! Out
-                  nvolveggat, nleachveggat, fNleachrow, fNvolrow, &! Out
+                  nvolveggat, nleachveggat, fNleachgat, fNvolgat, &! Out
                   nitrifveggat, no_nitveggat, &! Out
                   no_denitveggat, no_nitdenitveggat, &! Out
                   n2o_nitveggat, n2o_denitveggat, &! Out
