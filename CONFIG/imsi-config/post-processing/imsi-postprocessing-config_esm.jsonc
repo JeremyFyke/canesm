@@ -1,5 +1,5 @@
 {
-    "post-processing" : {   // temporary config for amip postproc development
+    "post-processing" : {  
         "postproc_esm" : {
             "inherits_from" : ["postproc_agcm", "postproc_ocean-lev-1"]
         }
