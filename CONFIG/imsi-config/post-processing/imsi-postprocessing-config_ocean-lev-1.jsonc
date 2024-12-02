@@ -1,7 +1,7 @@
 {
     "post-processing" : {   // temporary config for amip postproc development
-        "postproc_ocean" : {
-            "inherits_from" : "postproc_common",
+        "postproc_ocean-lev-1" : {
+            "inherits_from" : "postproc_ocean-lev-0",
 
             "nemo_diagnostics" : {
                 "output_level" : 1, //see default diag for definitions of output_level
@@ -9,17 +9,7 @@
             },
 
             "file_handling" : {
-                "lists" :{
-                    // "canesm_dump_histRS_prefix" :  ["rs"],
-
-                    "canesm_dump_histRS_suffix_list_ocean" :  [ "nemors+months_rs" ],
-
-                    // "canesm_dump_histRS0_prefix" :  ["rs"],
-
-                    "canesm_dump_histRS0_suffix_list_ocean" :  ["$canesm_dump_histRS_suffix_list_ocean"],
-                                                    
-                    // "canesm_dump_hist_prefix" :  ["mc"],
-
+                "lists" :{                                                    
                     "canesm_dump_hist_suffix_list_ocean" :  [ "1m_grid_t.nc+months_gs", "1m_grid_u.nc+months_gs", 
                                                                 "1m_grid_v.nc+months_gs", "1m_grid_w.nc+months_gs", "1m_icemod.nc+months_gs", "1m_ptrc_t.nc+months_gs",
                                                                 "1m_diad_t.nc+months_gs", "mesh_mask.nc+months_gs", "1m_grid_t_ar6.nc+months_gs", "1m_grid_u_ar6.nc+months_gs", 
@@ -27,20 +17,6 @@
                                                                 "1d_grid_t_ar6.nc+months_gs", "1d_grid_u_ar6.nc+months_gs", "1d_grid_v_ar6.nc+months_gs", 
                                                                 "1d_icemod.nc+months_gs", "1d_diaptr.nc+months_gs", "1y_grid_t_ar6.nc+months_gs", "3h_grid_t_ar6.nc+months_gs"
                                                             ],
-
-                    "canesm_dump_diag_suffix_list_ocean" :  [ "" ],
-
-                    // "canesm_load_histRS_prefix" :  ["$canesm_dump_histRS_prefix"],
-
-                    "canesm_load_histRS_suffix_list_ocean" :  ["$canesm_dump_histRS_suffix_list_ocean"],
-
-                    // "canesm_load_histRS0_prefix" :  ["$canesm_dump_histRS0_prefix" ],
-
-                    "canesm_load_histRS0_suffix_list_ocean" :  ["$canesm_dump_histRS0_suffix_list_ocean"],
-
-                    // "canesm_load_hist_prefix" :  ["$canesm_dump_hist_prefix"],        
-
-                    "canesm_load_hist_suffix_list_ocean" : ["$canesm_dump_hist_suffix_list_ocean"],
 
                     "nemo_rbld_hist_file_suffix_list" : ["1m_grid_T", "1m_grid_U", "1m_grid_V", "1m_grid_W", "1m_icemod", "1m_ptrc_T", 
                                                             "1m_diad_T", "1m_grid_T_ar6", "1m_grid_U_ar6", "1m_grid_V_ar6", "1m_grid_W_ar6", 
@@ -54,21 +30,11 @@
                                                    ],
                     "nemo_diag_file_1y_suffix_list": ["1y_grid_t_ar6"],
 
-                    //Note this list contains all nemo files, since deleting does not matter
                     "mdeleteHIST_suffix_list_ocean" : [ "1m_grid_t.nc", "1m_grid_u.nc", "1m_grid_v.nc", "1m_grid_w.nc", "1m_icemod.nc", 
                                                         "1m_ptrc_t.nc", "1m_diad_t.nc", "mesh_mask.nc", "1m_grid_t_ar6.nc", "1m_grid_u_ar6.nc", "1m_grid_v_ar6.nc", 
                                                         "1m_grid_w_ar6.nc", "1m_scalar_ar6.nc", "1d_grid_t_ar6.nc", "1d_grid_u_ar6.nc", "1d_grid_v_ar6.nc", "1d_icemod.nc", 
                                                         "1d_diaptr.nc", "1y_grid_t_ar6.nc", "3h_grid_t_ar6.nc"
-                                                    ],
-                                            
-                    "mdeleteTILEDHIST_suffix_list_ocean" : [ "$nemo_rbld_hist_file_suffix_list", "mesh_mask"],       
-
-
-                    "mdeleteRS_suffix_list_ocean" : [ "nemors", "tiled_nemors", "ocn_stdout_stderr", "ocean_output"],
-
-                    "mdeleteDIAG_suffix_list_ocean" :  [ "" ]
-
-                    // "mdeleteDIAG_prefix_list" :  ["dc"]         
+                                                    ]
                 }
             }
         }

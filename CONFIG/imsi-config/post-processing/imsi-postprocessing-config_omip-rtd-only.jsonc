@@ -1,7 +1,7 @@
 {
     "post-processing" : {   // temporary config for amip postproc development
         "postproc_omip-rtd-only" : {
-            "inherits_from" : "postproc_ocean",
+            "inherits_from" : "postproc_ocean-lev-1",
 
             "file_handling" : {
                 "with_deldiag" : 0,
