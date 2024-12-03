@@ -50,8 +50,8 @@
                         "iodef.xml": {}
                     },
                     "input_files" : {
-                        "NEMORS_IN":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_nemors na",
-                        "NEMORS_IN_tiled":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_tiled_nemors na",
+                        "NEMORS_IN":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_nemors na",
+                        "NEMORS_IN_tiled":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_tiled_nemors na",
                         "ahmcoef":"nemo_3.4_orca1_ahmcoef", 
                         "bathy_meter.nc":"nemo_3.4_orca1_bathy_meter_050308_ukmo_mod.nc",
                         "bathy.orca.nc":"uncs_orca1_bathy.orca.nc",
