@@ -23,15 +23,11 @@ To activate the CLI environments
 
 .. code-block:: bash
 
-    source /home/scrd102/cccma_libs/imsi/pyenv_3.10_imsi-cli-pp_2024-09-25/bin/activate
+    source /home/scrd102/cccma_libs/imsi/pyenv_3.10-uv_imsi_v0.3.2_2024-12-02/bin/activate
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
 overview of how the tools work.
-
-.. warning::
-
-    UPDATE NEEDED ONCE NEW CLI DEPLOYED
 
 Setup a piControl run
 #####################
@@ -85,13 +81,22 @@ Supported Models/Experiments
 ############################
 
 In order to see what models/experiments are supported, you can utilize ``imsi
-list`` after setting up a run. See ``imsi list -h`` for additional details, but simply put:
+list``. You can either call it from within a setup run directory, or
+you can utilize ``--repo /path/to/repo`` to query a specific ondisk repo.
+See ``imsi list -h`` for additional details, but simply put:
 
 .. code-block:: bash
 
     cd /path/to/setup/dir
     imsi list -m # to get models
     imsi list -e # to get experiments
+
+or
+
+.. code-block:: bash
+
+   imsi list --repo /path/to/repo -m
+   imsi list --repo /path/to/repo -e
 
 which will give you output about the supported options!
 
@@ -113,11 +118,6 @@ which will give you output about the supported options!
 
       imsi set -s experiment_name=cmip6-amip -s model_name=canam51_p1 # note the second -s
 
-.. note::
-
-   If you'd like to find the supported models and experiments prior setting up a run, you can
-   refer to the ``models`` and ``experiments`` directories in the canesm `repo <https://gitlab.science.gc.ca/CanESM/CanESM5/-/tree/imsi-integration/CONFIG/imsi-config>`_
-
 .. warning::
 
    Not every experiment supports all models contained in the ``imsi`` configurations. To see what models
@@ -137,19 +137,18 @@ profiles, etc.
 To do this, users are directed to the `imsi documentation for common
 modifcations <nolink>`_, or the more specific links below:
 
-- `changing restarts <nolink>`_, ``parent_runid``/``parent_branchtime``
-- `altering namelist parameters <nolink>`_
-- `changing input files <nolink>`_
-- `altering diagnostic settings <nolink>`_
-- `altering sequencing/resource settings <nolink>`_
-- `adding new experiments and or models <nolink>`_
+- `changing restarts <https://imsi.readthedocs.io/en/main/usage.html#changing-restarts>`_, ``parent_runid``/``parent_branchtime``
+- `altering namelist parameters <https://imsi.readthedocs.io/en/main/usage.html#changing-namelist-parameters>`_
+- `changing input files <https://imsi.readthedocs.io/en/main/usage.html#changing-input-files>`_
+- `altering diagnostic settings <https://imsi.readthedocs.io/en/main/usage.html#altering-post-processing-settings>`_
+- `altering sequencing/resource settings <https://imsi.readthedocs.io/en/main/usage.html#altering-resource-settings>`_
+- `adding new experiments and or models <https://imsi.readthedocs.io/en/main/developing_configurations.html#adding-new-models-or-experiments>`_
 
 Setting up a test ensemble
 ##########################
 
-.. note::
-
-   Placeholder. Add docs when ensemble tool is merged in
+To aid in the setup of test/development/production ensembles, ``imsi`` has full ensemble support integrated directly into the tool.
+Documentation on this useful extension can be found `here <https://imsi.readthedocs.io/en/main/ensemble.html>`_
 
 .. rubric:: Footnotes
 
