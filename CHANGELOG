@@ -21,3 +21,7 @@
    - Ocean merge (!646) to:
    - revert latent heat snow melt over sea-ice terms in sbccpl to NEMO defaults (DO count it)
    - add an adjustment to the coupler to account for heat content of E-P-R, controlled by the switch `balance_hc_watermass` (on by default)
+- 2024-10-22:
+   - A major problem occurred in initial runs with the tag `v6.0-a3.0`. A land cover file was introduced
+    which was incorrect, and then deleted by mistake, preventing new runs. See #466 and #468. The land
+    fraction file was replaced with a newer, more correct one.
