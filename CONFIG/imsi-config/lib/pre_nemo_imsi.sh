@@ -31,7 +31,7 @@ sed -i "s/.*cn_icerst_in.*=.*/cn_icerst_in=${nemo_restart_prefix}_restart_ice/" 
 sed -i "s/.*cn_trcrst_in.*=.*/cn_trcrst_in=${nemo_restart_prefix}_restart_trc/" namelist_top
 
 # For cases where we started NEMO from REST, we need to force followup runs to use restart files instead
-if [[ "$chunk_start_date" != "$run_start_date" ]]; then
+if [[ "$inner_loop_start_date" != "$run_start_date" ]]; then
     #Force start NEMO from a set of restart files, regardless of original setting in imsi config json
     ln_rstart=.true.
     ln_rsttr=.true.
@@ -43,4 +43,5 @@ if [[ "$chunk_start_date" != "$run_start_date" ]]; then
 fi 
 
 # update counters
-update_nemo_counters start_date=${chunk_start_YYYY}-${chunk_start_MM}-${chunk_start_DD} stop_date=${chunk_stop_YYYY}-${chunk_stop_MM}-${chunk_stop_DD} nemo_timestep=3600 ref_date=${run_start_date% *} namelist_file=namelist
+run_start_date_with_space="${run_start_date//T/ }"  
+update_nemo_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} nemo_timestep=3600 ref_date=${run_start_date_with_space% *} namelist_file=namelist
