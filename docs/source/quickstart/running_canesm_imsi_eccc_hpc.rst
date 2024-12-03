@@ -135,7 +135,7 @@ to modify existing configurations to suite their needs or build entirely new exp
 profiles, etc.
 
 To do this, users are directed to the `imsi documentation for common
-modifcations <nolink>`_, or the more specific links below:
+modifcations <https://imsi.readthedocs.io/en/main/usage.html#modifying-basic-run-parameters>`_, or the more specific links below:
 
 - `changing restarts <https://imsi.readthedocs.io/en/main/usage.html#changing-restarts>`_, ``parent_runid``/``parent_branchtime``
 - `altering namelist parameters <https://imsi.readthedocs.io/en/main/usage.html#changing-namelist-parameters>`_
