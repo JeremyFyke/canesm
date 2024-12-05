@@ -127,7 +127,7 @@ contains
                                           ccost_coeff, &
                                           classpfts, ctempfts, iccp2, humicfac_bg, &
                                           deltat, tolrance, convertg2kg, convertkgN, &
-                                          convertn2o2N, convertnh32N, convertnox2N
+                                          convertn2o2N, convertnh32N, convertnox2N, c_switch
     use landuseChange,             only : luc
     use competitionScheme,         only : bioclim, existence, competition, expansion
     use disturbance_scheme,        only : disturbance
@@ -1482,8 +1482,9 @@ contains
     !  print*,'diff',(sum(rootmass) - sum(rootmass_ns + rootmass_s))
     !  call errorHandler('ctemDriver', 3)
     !end if
-    return
 
+    end associate
+    return
   end subroutine ctem
   !! @}
   ! ----------------------------------------------------------------------------
@@ -1505,7 +1506,7 @@ contains
                       gppveg, nppmosstep, nppveg, tracerNPP, tracerRML, tracerGPP) ! Out
 
     use classicParams, only : icc, iccp1, kn, zero, grescoefmoss, deltat, &
-                              grescoef, C_cost_bnf_s, c_switch
+                              grescoef, C_cost_bnf_s
     use autotrophicRespiration, only : growthRespiration
 
     implicit none

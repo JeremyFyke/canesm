@@ -30,7 +30,7 @@ contains
     use classicParams,         only : icc, ignd, zero, tanhq10, &
                                       bsratelt_g, bsratesc_g, r_depthredu, &
                                       tcrit, frozered, kk, bsratelt, bsratesc, &
-                                      tfrez, bsrateltms, iccp2, iccp1, bsratesc_peat
+                                      tfrez, bsrateltms, iccp2, iccp1, bsratesc_peat, c_switch
 
     implicit none
 
@@ -88,6 +88,10 @@ contains
     real :: psi(ilg,ignd)         !< soil matric potential (m)
     real :: reduceatdepth(ilg,ignd) !<
     integer :: i, j, k
+
+    associate( &
+    turbationON => c_switch%turbationON                 & !< logical: true if turbation is on. 
+    )
 
     ! -------------------------------------------------------------------------
 
@@ -320,6 +324,7 @@ contains
       end do 
     end do 
 
+  end associate
   return
 
   end subroutine heterotrophicRespiration
@@ -335,7 +340,7 @@ contains
                           socres_peat, resoxic, resanoxic, & ! Out
                           soCResPeatTracer) ! Out
 
-    use classicParams, only :icc, ignd, tanhq10, dctmin, dcbaset, TFREZ, c_switch
+    use classicParams, only :icc, ignd, tanhq10, dctmin, dcbaset, TFREZ
     use peatlandsMod,  only : peatStorage
     
     
@@ -377,9 +382,6 @@ contains
     integer :: lewtable(ilg)     !< layer index of the water table layer
     integer :: indexLastPermLayer !index of the last permable layer in the ground column 
 
-    associate( &
-    turbationON => c_switch%turbationON                 & !< logical: true if turbation is on. 
-    )
     !    ------------------------------------------------------------------
     
     ! Initialization

@@ -276,10 +276,10 @@ contains
     real :: litterTemp(ilg,icc)   !< temporary total per pft/per tile litter mass for calculation purposes
  
     associate( &
-    Ncycle_on => c_switch%Ncycle_on                     & !< logical: true if nitrogen cycle is on. 
+    Ncycle_on => c_switch%Ncycle_on,                     & !< logical: true if nitrogen cycle is on. 
     turbationON => c_switch%turbationON                 & !< logical: true if turbation is on. 
     )
-    
+
     !
     !> initialize required arrays to zero, or assign value
 
