@@ -219,7 +219,15 @@ contains
         !! soil microbial population dynamics, pore-scale oxygen availability, mineral sorption,
         !! priming effects, and other unrepresented processes. This is following Lawrence et al.
         !! Enviro Res Lett 2015 \cite Lawrence2015-tj. We apply this for all soils.
-        reduceatdepth(i,j) = 1.0 ! exp(-zbotw(i,j) / r_depthredu) FLAG turned off for now.
+        if (turbationON) then
+          !> If turbation is on reduce the respiration at depth due to unresolved depth dependent processes including
+          !! soil microbial population dynamics, pore-scale oxygen availability, mineral sorption,
+          !! priming effects, and other unrepresented processes. This is following Lawrence et al.
+          !! Enviro Res Lett 2015 \cite Lawrence2015-tj. We apply this for all soils.
+          reduceatdepth(i,j) = exp(-zbotw(i,j) / r_depthredu)
+        else
+          reduceatdepth(i,j) = 1.0
+        end if
         
       end do !il1, il2
     end do !ignd
@@ -327,7 +335,7 @@ contains
                           socres_peat, resoxic, resanoxic, & ! Out
                           soCResPeatTracer) ! Out
 
-    use classicParams, only :icc, ignd, tanhq10, dctmin, dcbaset, TFREZ
+    use classicParams, only :icc, ignd, tanhq10, dctmin, dcbaset, TFREZ, c_switch
     use peatlandsMod,  only : peatStorage
     
     
@@ -368,6 +376,10 @@ contains
     real :: soilq10a(ilg)        !< q10 coefficient of anoxic soil
     integer :: lewtable(ilg)     !< layer index of the water table layer
     integer :: indexLastPermLayer !index of the last permable layer in the ground column 
+
+    associate( &
+    turbationON => c_switch%turbationON                 & !< logical: true if turbation is on. 
+    )
     !    ------------------------------------------------------------------
     
     ! Initialization

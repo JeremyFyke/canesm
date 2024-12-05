@@ -215,6 +215,7 @@ contains
     logical, pointer :: doHhOutput      !< Switch for making half hourly output files
     logical, pointer :: doChecksums
     character(:), pointer :: Comment    !< Comment about the run that will be written to the output netcdfs
+    logical, pointer :: turbationON
 
     ! Order of the namelist and order in the file don't have to match.
 
@@ -315,7 +316,8 @@ contains
         JMOSTY, &
         doAnnualOutput, &
         doChecksums, &
-        Comment
+        Comment, &
+        turbationON
 
     ! Point pointers:
     projectedGrid   => c_switch%projectedGrid
@@ -412,6 +414,7 @@ contains
     doHhOutput      => c_switch%doHhOutput
     doChecksums     => c_switch%doChecksums
     Comment         => c_switch%Comment
+    turbationON     => c_switch%turbationON
 
     ! Set defaults (i.e. for CanESM). Overridden when set via job options file.
     lnduseon = .true.

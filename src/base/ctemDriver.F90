@@ -643,6 +643,9 @@ contains
     real :: pgavscms_before_luc(ilg) 
     real :: scaled_nppleaf, scaled_npproot, scaled_nppstem
 
+    associate( &
+    turbationON => c_switch%turbationON                 & !< logical: true if turbation is on. 
+    )
 
     !> initialize required arrays to zero
     do i = il1,il2
@@ -1130,13 +1133,14 @@ contains
                  glcaemls, blcaemls, stcaemls, rtcaemls, ltrcemls, & ! In/Out
                  nbpveg, dstcemls1, dstcemls3, nbp, dstcemls2) ! Out
 
-    !> Allow cryoturbation and bioturbation to move the soil C between
-    !! layers. Since this is neither consuming nor adding C, this does not
-    !! affect our C balance in balcar. There is also an internal C balance check.
-
-    call turbation(il1, il2, delzw, zbotw, isand, &
-                  maxAnnualActLyr, spinfast, ipeatland, &! In
-                  litrmass, soilcmas)! In/Out
+    if (turbationON) then
+      !> Allow cryoturbation and bioturbation to move the soil C between
+      !! layers. Since this is neither consuming nor adding C, this does not
+      !! affect our C balance in balcar. There is also an internal C balance check.
+      call turbation(il1, il2, delzw, zbotw, isand, &
+                    maxAnnualActLyr, spinfast, ipeatland, &! In
+                    litrmass, soilcmas)! In/Out
+    end if
     
     if (useTracer > 0) call turbation(il1, il2, delzw, zbotw, isand, &
                                       maxAnnualActLyr, spinfast, ipeatland, &! In
@@ -1501,7 +1505,7 @@ contains
                       gppveg, nppmosstep, nppveg, tracerNPP, tracerRML, tracerGPP) ! Out
 
     use classicParams, only : icc, iccp1, kn, zero, grescoefmoss, deltat, &
-                              grescoef, C_cost_bnf_s
+                              grescoef, C_cost_bnf_s, c_switch
     use autotrophicRespiration, only : growthRespiration
 
     implicit none
