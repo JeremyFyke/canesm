@@ -74,6 +74,9 @@
           depositionon = .true. ,
           transientDEP = .true. ,  ! Read in time varying N deposition or if set to false then use only the year of fixedYearDEP.
           fixedYearDEP = 1850 ,
+      
+      ! Multi layer soil
+        turbationON = .false. , ! This switch turns on turbation (note the model parameters may need to be changed after you turn on this switch)
 
 ! Physics switches:
 
