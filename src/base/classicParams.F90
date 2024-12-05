@@ -920,6 +920,9 @@ module classicParams
     !< if any of these switches is set to 1, the value of the
     !< corresponding parameter calculated by class is overridden by
     !< a user-supplied input value.
+    character(7) :: fracSnowParam !< Switch for snow cover fraction parameterization schemes in the model.
+                                  !! fracSnowParam = 'Default' means using the original default scheme.
+                                  !! fracSnowParam = 'SL12' means using the SL12 scheme (developed by Swenson and Lawrence, 2012).
     integer :: isnoalb !< if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
     !< if it is set to 1, the new four-band routines are used.
     character(350) :: alb4BandParamsFile ! Look up table file for the 4-band albedo parameterization

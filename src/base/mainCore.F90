@@ -258,6 +258,8 @@ contains
     WTRSGAT => class_gat%WTRSGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
     wtableGAT => class_gat%wtableGAT,                   & !< real, dimension(:) : Depth of water table in soil [m]
     maxAnnualActLyrGAT => class_gat%maxAnnualActLyrGAT, & !< real, dimension(:) : Active layer depth maximum over the e-folding period specified by parameter eftime (m).
+    maxSNOGAT => class_gat%maxSNOGAT,                   & !< real, dimension(:) : Effective maximum snow mass used to reconcile snow accumulation and recession curves [kg m^{-2} ]\f$
+    stddevTopographyGAT => class_gat%stddevTopographyGAT, & !< real, dimension(:) : Standard deviation of elevation [m]
     QLWOGAT => class_gat%QLWOGAT,                       & !< real, dimension(:) :
     SFRHGAT => class_gat%SFRHGAT,                       & !< real, dimension(:) :
     FTEMP   => class_gat%FTEMP,                         & !< real, dimension(:) :
@@ -607,6 +609,8 @@ contains
     wtableROT => class_rot%wtableROT,                   & !< real, dimension(:,:) : Depth of water table in soil [m] 
     maxAnnualActLyrROT => class_rot%maxAnnualActLyrROT, & !< real, dimension(:,:) : Active layer depth maximum over the e-folding period specified by parameter eftime (m). 
     groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:) : Heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    maxSNOROT => class_rot%maxSNOROT,                   & !< real, dimension(:,:) : Effective maximum SWE to reconcile accumulation and ablation curves [kg m^{-2} ]\f$
+    stddevTopographyROT => class_rot%stddevTopographyROT, & !< real, dimension(:,:) : Standard deviation of elevation [m]
 
     ! There are allocated the dimension: 'nlat,nmos,ignd'
 
@@ -751,6 +755,8 @@ contains
                                                           !!          if any of these switches is set to 1, the value of the
                                                           !!          corresponding parameter calculated by class is overridden by
                                                           !!          a user-supplied input value. 
+    fracSnowParam     => c_switch%fracSnowParam,        & !< character: if fracSnowParam = 'Default', the original default snow cover scheme is used. 
+                                                          !!            if fracSnowParam= 'SL12', the SL12 snow cover scheme is used. 
     isnoalb           => c_switch%isnoalb,              & !< integer: if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
                                                           !!          if it is set to 1, the new four-band routines are used.
     blackCdepon       => c_switch%blackCdepon,          & !< logical: If true, include consideration of black carbon deposition in snow processes (4-band scheme)  
@@ -1028,7 +1034,8 @@ contains
                      VPDGAT, TADPGAT, RHOAGAT, RPCPGAT, TRPCGAT, &
                      SPCPGAT, TSPCGAT, RHSIGAT, FCLOGAT, DLONGAT, &
                      GGEOGAT, GUSTGAT, REFGAT, BCSNGAT, DEPBGAT, &
-                     DLATGAT, maxAnnualActLyrGAT, ILMOS, JLMOS, &
+                     DLATGAT, maxAnnualActLyrGAT, FSNOGAT, maxSNOGAT, &
+                     stddevTopographyGAT, ILMOS, JLMOS, &
                      NML, NLAT, NTLD, NMOS, ILG, IGND, ICAN, ICAN + 1, NBS, &
                      TBARROT, THLQROT, THICROT, TPNDROT, ZPNDROT, &
                      TBASROT, ALBSROT, TSNOROT, RHOSROT, SNOROT, &
@@ -1052,7 +1059,8 @@ contains
                      VPDROW, TADPROW, RHOAROW, RPCPROW, TRPCROW, &
                      SPCPROW, TSPCROW, RHSIROW, FCLOROW, DLONROW, &
                      GGEOROW, GUSTROL, REFROT, BCSNROW, DEPBROW, &
-                     DLATROW, maxAnnualActLyrROT)
+                     DLATROW, maxAnnualActLyrROT, FSNOROT, maxSNOROT, &
+                                               stddevTopographyROT)
 
     ! Calculate snow fall flux in kg/m2/s. This is used by the CanESM snow processes subroutines.
     if (isnoalb == 1) then
@@ -1126,7 +1134,7 @@ contains
                          IDAY, ILG, 1, NML, NBS, &
                          JLAT, N, ICAN, ICAN + 1, IGND, IDISP, IZREF, &
                          IWF, IPAI, IHGT, IALC, IALS, IALG, &
-                         ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat, &
+                         fracSnowParam, ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat, &
                          DSL, LAIPAIRatio, LAISPAISRatio)
 
     !-----------------------------------------------------------------------
@@ -1212,7 +1220,8 @@ contains
                            JLAT, IGND, IGND + 1, IGND + 2, &
                            NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
                            RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS, &  
-                           LAIPAIRatio, LAISPAISRatio)  
+                           LAIPAIRatio, LAISPAISRatio,FSNOGAT, maxSNOGAT, &
+                           ZSNLGAT, stddevTopographyGAT, fracSnowParam)  
 
     !========================================================================
 
@@ -2325,7 +2334,7 @@ contains
 
     call classScatter(TBARROT, THLQROT, THICROT, TSFSROT, TPNDROT, & ! Formerly CLASSS
                       ZPNDROT, TBASROT, ALBSROT, TSNOROT, RHOSROT, &
-                      SNOROT, GTROT, TCANROT, RCANROT, SCANROT, &
+                      SNOROT, FSNOROT, maxSNOROT, GTROT, TCANROT, RCANROT, SCANROT, &
                       GROROT, CMAIROT, TACROT, QACROT, WSNOROT, &
                       REFROT, BCSNROW, EMISROT, SALBROT, CSALROT, &
                       groundHeatFluxROT, &
@@ -2333,7 +2342,7 @@ contains
                       ILG, IGND, ICAN, ICAN + 1, NBS, &
                       TBARGAT, THLQGAT, THICGAT, TSFSGAT, TPNDGAT, &
                       ZPNDGAT, TBASGAT, ALBSGAT, TSNOGAT, RHOSGAT, &
-                      SNOGAT, GTGAT, TCANGAT, RCANGAT, SCANGAT, &
+                      SNOGAT, FSNOGAT, maxSNOGAT, GTGAT, TCANGAT, RCANGAT, SCANGAT, &
                       GROGAT, CMAIGAT, TACGAT, QACGAT, WSNOGAT, &
                       REFGAT, BCSNGAT, EMISGAT, SALBGAT, CSALGAT,&
                       groundHeatFlux)
