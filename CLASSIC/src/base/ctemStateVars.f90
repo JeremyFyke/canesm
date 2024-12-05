@@ -1230,6 +1230,7 @@ contains
     print *, 'IALC ', c_switch%IALC
     print *, 'IALS ', c_switch%IALS
     print *, 'IALG ', c_switch%IALG
+    print *, 'fracSnowParam ', c_switch%fracSnowParam
     print *, 'isnoalb ', c_switch%isnoalb
     print *, 'alb4BandParamsFile ', c_switch%alb4BandParamsFile
     print *, 'KsatScalaron ', c_switch%KsatScalaron

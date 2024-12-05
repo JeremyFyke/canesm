@@ -35,7 +35,7 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
                             IDAY, ILG, IL1, IL2, NBS, &
                             JL, N, IC, ICP1, IG, IDISP, IZREF, &
                             IWF, IPAI, IHGT, IALC, IALS, IALG, &
-                            ISNOALB, ALVSCTM, ALIRCTM, ipeatland, &
+                            fracSnowParam, ISNOALB, ALVSCTM, ALIRCTM, ipeatland, &
                             DSL, LAIPAIRatio, LAISPAISRatio) 
 
   !     * APR  4/22 - G.Meyer     Pass additional variables to groundAlbedo for DSL
@@ -130,7 +130,9 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
   use snowAlbedoTransmissMod, only : snowAlbedoTransmiss
-
+  use snowProcesses, only : fsnowSL12, fsnowDefault
+  use classicParams,     only : DELT, PI
+  
   implicit none
   !
   !     * INTEGER CONSTANTS.
@@ -139,6 +141,7 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
                          IPAI, IHGT, IALC, IALS, IALG, N, NBS
   integer :: I, J
 
+  character(7), intent(in) :: fracSnowParam  !< Switch to model snow cover fraction using the default or SL12 scheme
   integer, intent(in) :: ISNOALB !< Switch to model snow albedo in two or more wavelength bands
   !
   !     * OUTPUT ARRAYS.
@@ -219,6 +222,7 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   real, intent(out) :: TRSNOWC(ILG) !< Short-wave transmissivity of snow pack under vegetation  [  ]
   real, intent(out) :: ZSNOW (ILG)  !< Depth of snow pack \f$[m] (z_s)\f$
   real, intent(out) :: WSNOW (ILG)  !< Liquid water content of snow pack \f$[kg m^{-2}]\f$
+  real, intent(inout) :: FSNOW(ILG)   !< Simulated fractional snow coverage [ ]
   real, intent(out) :: ALVS  (ILG)  !< Diagnosed total visible albedo of land surface [ ]
   real, intent(out) :: ALIR  (ILG)  !< Diagnosed total near-infrared albedo of land surface [ ]
   real, intent(out) :: HTCC  (ILG)  !< Diagnosed internal energy change of vegetation
@@ -232,8 +236,6 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   real, intent(out) :: WTRG  (ILG)  !< Diagnosed residual water transferred into or
   !! out of the soil \f$[kg m^{-2} s^{-1}]\f$
   real, intent(out) :: CMAI  (ILG)  !< Aggregated mass of vegetation canopy \f$[kg m^{-2}]\f$
-  real, intent(out) :: FSNOW (ILG)  !< Diagnosed fractional snow coverage [ ]
-  !
   real, intent(out) :: FROOT (ILG,IG)   !< Fraction of total transpiration contributed by soil layer over snow-free subarea  [  ]
   real, intent(out) :: FROOTS(ILG,IG)   !< Fraction of total transpiration contributed
   !! by snow-covered subarea [ ]
@@ -428,21 +430,30 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
   !     * CALCULATION OF SNOW DEPTH ZSNOW AND FRACTIONAL SNOW COVER
   !     * FSNOW; INITIALIZATION OF COMPUTATIONAL ARRAYS.
   !
-  do I = IL1,IL2
-    if (SNO(I) > 0.0) then
-      ZSNOW(I) = SNO(I) / RHOSNO(I)
-      if (ZSNOW(I) >= (SNOLIM(I) - 0.00001)) then
-        FSNOW(I) = 1.0
+
+  if (fracSnowParam == 'Default') &
+    ! use the standard scheme
+    call fsnowDefault(SNO, FSNOW, ZSNOW, WSNOW, RHOSNO, SNOLIM, ILG, IL1, IL2)
+  if (fracSnowParam == 'SL12') then
+    ! prepare to use the SL12 scheme
+    ! this code removes the need to retrieve these values from the previous
+    ! model time step (can eventually be moved into the SL12 subroutine)
+    do I = IL1,IL2
+       if (SNO(I) > 0.0 .and. FSNOW(I) > 0.0) then
+          ZSNOW(I) = SNO(I) / RHOSNO(I)  / FSNOW(I)
+          if (ZSNOW(I) < (SNOLIM(I) - 0.00001)) then
+             FSNOW(I) = MAX(0.,MIN(1.,SNO(I) / RHOSNO(I) / SNOLIM(I)))
+             ZSNOW(I) = SNOLIM(I)
+          end if
+          WSNOW(I) = WSNOW(I) / FSNOW(I)
       else
-        FSNOW(I) = ZSNOW(I) / SNOLIM(I)
-        ZSNOW(I) = SNOLIM(I)
-        WSNOW(I) = WSNOW(I) / FSNOW(I)
+       ZSNOW(I) = 0.0
+       FSNOW(I) = 0.0
       end if
-    else
-      ZSNOW(I) = 0.0
-      FSNOW(I) = 0.0
-    end if
-    !
+    end do  
+  end if
+    
+  do I = IL1,IL2
     ALVSCN(I) = 0.0
     ALIRCN(I) = 0.0
     ALVSCS(I) = 0.0
