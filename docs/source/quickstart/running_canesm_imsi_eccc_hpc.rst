@@ -70,12 +70,12 @@ Submit the run to the batch queue:
 
 By default, ``imsi`` will work with ``maestro``, so this will launch the imsi
 maestro suite, which has the same structure as the regular maestro suite.
-To monitor a run, you can ``export SEQ_EXP_HOME=$(PWD)/sequencer`` and use ``xflow`` as per normal, 
+To monitor a run, you can ``export SEQ_EXP_HOME=$(pwd)/sequencer`` and use ``xflow`` as per normal, 
 or chain together via:
 
 .. code-block:: bash
 
-   export SEQ_EXP_HOME=$(PWD)/sequencer; xflow
+   export SEQ_EXP_HOME=$(pwd)/sequencer; xflow
 
 Supported Models/Experiments
 ############################
