@@ -734,7 +734,7 @@ contains
           ! Burned litter
           if (turbationON) then
             !! If turbation is on burn litter from the top layer only
-           ltrcemls(i,j)= frltrbrn(n) *litrmass(i,j,1) * fractionPFTburned
+           ltrcemls(i,j)= frltrbrn(n) * litrmass(i,j,1) * fractionPFTburned
           else
             !! If not consider the bulk pool across all layers
             ltrcemls(i,j)= frltrbrn(n) * sum(litrmass(i,j,:)) * fractionPFTburned
@@ -784,6 +784,9 @@ contains
               ! With turbation the burned litter is generated and then placed on the top litter layer only
               litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
                             + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
+              do k = 2,ignd
+                litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+              end do
           else
              ! Without turbation the burned litter is generated in every layer but is then placed on the top litter layer only
             litterTemp(i,j) = sum(litrmass(i,j,:))
@@ -794,17 +797,14 @@ contains
               litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
                               + rootltdt(i,j) * rmatctem(i,j,1)
             end if
+            do k = 2,ignd
+              if(litterTemp(i,j) > 0.0) then
+                litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * (litrmass(i,j,k)/litterTemp(i,j))
+              else
+                litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+              end if
+            end do
           end if
-
-          do k = 2,ignd
-            !litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
-            !litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * rmatctem(i,j,k)
-            if(litterTemp(i,j) > 0.0) then
-              litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * (litrmass(i,j,k)/litterTemp(i,j))
-            else
-              litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
-            end if
-          end do
           
           ! end FLAG
           if (Ncycle_on) then
