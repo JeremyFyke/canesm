@@ -435,9 +435,8 @@ subroutine radiationDriver (FC, FG, FCS, FGS, ALVSCN, ALIRCN, & ! Formerly CLASS
     ! use the standard scheme
     call fsnowDefault(SNO, FSNOW, ZSNOW, WSNOW, RHOSNO, SNOLIM, ILG, IL1, IL2)
   if (fracSnowParam == 'SL12') then
-    ! prepare to use the SL12 scheme
-    ! this code removes the need to retrieve these values from the previous
-    ! model time step (can eventually be moved into the SL12 subroutine)
+    ! the sl12 scheme is called at the end of waterbudgetdriver. here fsnow is adjusted 
+    ! to keep zsnow in the snow covered fraction greater than or equal to 0.1 m.
     do I = IL1,IL2
        if (SNO(I) > 0.0 .and. FSNOW(I) > 0.0) then
           ZSNOW(I) = SNO(I) / RHOSNO(I)  / FSNOW(I)

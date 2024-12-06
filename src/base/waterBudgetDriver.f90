@@ -1122,9 +1122,8 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   call classGrowthIndex(GROWTH, TBAR, TA, FC, FCS, ILG, IG, IL1, IL2, JL) ! Formerly CGROW
   !
   if (fracSnowParam == 'SL12') &
-     ! when the SL12 scheme is active call it here this is
-     ! lower down than the original because it has to be
-     ! called after the snow related vars are updated
+     ! when the SL12 scheme is active call it here, because it requires SNO/FSNOW from 
+     ! the previous time step, which are assigned to SNOPRE/FSNOPRE before they are updated above
      call fsnowSL12(SNO, FSNOW,  RHOSNO, SNOLIM, maxSNO, SNOPRE, FSNOPRE, stddevTopography, ISAND, ILG, IG, IL1, IL2)
   !
   return

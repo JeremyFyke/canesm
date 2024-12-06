@@ -194,10 +194,11 @@ contains
  !! @{
  !> \file
  !!
- !!In CLASSIC, the thicknesses of layers are recommended to be greater than 0.1m to avoid numerical instability problems.
- !! The local snow depth over the snow-covered portion of a grid cell is not allowed to decrease below a threshold value of 0.1m,
- !! instead, the fractional snow cover decreases to conserve snow mass. Snow cover is considered complete when SD reaches 0.1 m; 
- !! when SD < 0.1m, SCF is computed as SCF = SD/0.1 m, and SD is reset to 0.1m.  
+ !! In CLASSIC, the thicknesses of layers are recommended to be greater than 0.1 m to avoid numerical 
+ !! instability problems. The local snow depth over the snow-covered portion of a grid cell is not 
+ !! allowed to decrease below a threshold value of 0.1 m, instead, the fractional snow cover decreases
+ !! to conserve snow mass. Snow cover is considered complete when SD reaches 0.1 m; 
+ !! when SD < 0.1 m, SCF is computed as SCF = SD/0.1, and SD is reset to 0.1 m.
 
  subroutine fsnowDefault(SNO, FSNOW, ZSNOW, WSNOW, RHOSNO, SNOLIM, ILG, IL1, IL2)
 
@@ -239,21 +240,24 @@ contains
  !> \ingroup fsnowSL12
  !! @{
  !> \file
-!! Fsnow scheme from Swenson & Lawrence (2012), used in CLM5.The accumulation curve
-!! employs a hyperbolic tangent function of the amount of new snow, while the 
-!! recession curve is a cosine function of the ratio of snow water equivalent (SNO)        
-!! to an effective maximum value maxSNO.FSNOW is now a prognostic variable, as is the 
-!! new variable maxSNO (equation 11 in SL12) which attempts to reconcile the accumulation
-!! and recession curves.
-
- ! If SNO has increased during the time step, employ the accumulation curve for FSNOW
- ! and update maxSNO. If SNO has decreased during the time step apply the recession
- ! curve using maxSNO calculated the last time SNO increased. Both maxSNO and the 
- ! recession curve employ TOPOIND, a topographic index based on stddevTopography, the standard
- ! deviation of elevation in the grid-cell.
- ! To avoid numerical instability issues as mentioned above, the SL12 parameterization is used when 
- ! the local SD over the snow-covered portion of a grid cell is greater than 0.1m. When SD < 0.1m, 
- ! SCF is computed in the same way as in the current default parameterization in CLASSIC.
+ !! Fsnow scheme from Swenson & Lawrence (2012), used in CLM5.The accumulation curve
+ !! employs a hyperbolic tangent function of the amount of new snow, while the 
+ !! recession curve is a cosine function of the ratio of snow water equivalent (SNO)        
+ !! to an effective maximum value maxSNO.FSNOW is now a prognostic variable, as is the 
+ !! new variable maxSNO (equation 11 in SL12) which attempts to reconcile the accumulation
+ !! and recession curves.
+ !! If SNO has increased during the time step, employ the accumulation curve for FSNOW
+ !! and update maxSNO. If SNO has decreased during the time step apply the recession
+ !! curve using maxSNO calculated the last time SNO increased. Both maxSNO and the 
+ !! recession curve employ TOPOIND, a topographic index based on stddevTopography, the 
+ !! standard deviation of elevation in the grid-cell.
+ !! SL12 scheme is found to simulate too little FSNOW on land ice (ISAND=-4), thus the 
+ !! default schem is used for grid cells where ISAND flag equals to -4.
+ !! To avoid numerical instability issues as mentioned above, the SL12 parameterization is 
+ !! used when the local SD over the snow-covered portion of a grid cell is greater than 0.1m. 
+ !! When SD < 0.1m, SCF is computed in the same way as in the current default parameterization
+ !! in CLASSIC. This part is in the beginning of radiationDriver (L. Wang and P. Bartlett, Dec. 2024). 
+ !!
 
  subroutine fsnowSL12(SNO, FSNOW, RHOSNO, SNOLIM, maxSNO, SNOPRE, FSNOPRE, stddevTopography, ISAND, ILG, IG, IL1, IL2)
 
@@ -269,13 +273,13 @@ contains
   !     * INPUT/OUTPUT ARRAYS.
 
   real, intent(in) :: stddevTopography(ILG)  !< Standard deviation of elevation in grid-cell [m]
-  real, intent(in) :: SNO   (ILG)   !< Mass of snow pack \f$[kg m^{-2}]\f$
-  real, intent(in) :: SNOLIM(ILG)   !< Limiting snow depth below which coverage is < 100% \f$[m] (z_{s,lim})\f$
-  real, intent(in) :: SNOPRE(ILG)  !< Mass of snow pack in previous time step \f$[kg m^{-2}]\f$
-  real, intent(in) :: FSNOPRE(ILG) !< Previous time step Fraction of entire grid-cell covered by snow [ ]
-  real, intent(inout) :: maxSNO(ILG)  !< Effective maximum snow mass used in recession curve \f$[kg m^{-2}]\f$
+  real, intent(in) :: SNO   (ILG)  !< Mass of snow pack \f$[kg m^{-2}]\f$
+  real, intent(in) :: SNOLIM(ILG)  !< Limiting snow depth below which coverage is < 100% \f$[m] (z_{s,lim})\f$
+  real, intent(in) :: SNOPRE(ILG)   !< Mass of snow pack in previous time step \f$[kg m^{-2}]\f$
+  real, intent(in) :: FSNOPRE(ILG)  !< Previous time step Fraction of entire grid-cell covered by snow [ ]
+  real, intent(inout) :: maxSNO(ILG) !< Effective maximum snow mass used in recession curve \f$[kg m^{-2}]\f$
   real, intent(out) :: FSNOW (ILG)  !< Fraction of entire grid-cell covered by snow [ ]
-  real, intent(in) :: RHOSNO(ILG)  !< Density of snow pack \f$[kg m^{-3}] (\rho_s)\f$
+  real, intent(in) :: RHOSNO(ILG)   !< Density of snow pack \f$[kg m^{-3}] (\rho_s)\f$
   integer, intent(in) :: ISAND (ILG,IG) !< Sand content flag
 !
 ! * TEMPORARY VARIABLE FOR TOPOGRAPHIC INDEX
@@ -312,6 +316,7 @@ contains
                      MAX(FSNOW(I),1.E-5))** (1. / TOPOIND)) + 1.)))
           endif
        FSNOW(I)=MAX(FSNOW(I),1.E-5)
+       maxSNO(I) = MAX(0.,MIN(maxSNO(I),1.E+6))
        else !(ISAND == -4)
           ZSNOW(I) = SNO(I) / RHOSNO(I)
           if (ZSNOW(I) >= (SNOLIM(I) - 0.00001)) then
@@ -322,6 +327,9 @@ contains
           end if   
        end if   
        FSNOW(I)=MAX(FSNOW(I),1.E-5)
+      else
+         ZSNOW(I) = 0.0
+         FSNOW(I) = 0.0   
     end if
 
   end do
