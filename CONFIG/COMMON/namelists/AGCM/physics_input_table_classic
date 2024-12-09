@@ -37,6 +37,7 @@ in=SCN0; freq=0; search=GEOP;      hinterp=near;
 
 in=WETS; freq=0; search=ANAL;      hinterp=near;   tinterp=any; levels= 1,8;
 in=LGT1; freq=0; search=ANAL;      hinterp=near;   tinterp=any; levels= 1,12;
+in=SOPH; freq=0; search=ANAL;      hinterp=near;   tinterp=any;
 
 in=ESCV; freq=0; search=ANAL;      hinterp=near;   tinterp=any;
 in=EHCV; freq=0; search=ANAL;      hinterp=near;   tinterp=any;
