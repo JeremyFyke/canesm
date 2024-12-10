@@ -1,4 +1,6 @@
-- 2024012-05:
+- 2024-12-10: make it so data directories are no longer linked across halls and store execs on ords
+    - see MR !674
+- 2024-12-05:
    - Makes AMIP mode funcitonal with 5.2 physics through updates to AMIP initialization file
    - Maintains bit identity with v6.0-a3.3 for 51/52 coupled runs and 51 AMIP runs
 - 2024-11-25: Tag v6.0-a3.3:
