@@ -40,8 +40,7 @@
                                             "sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
                                             "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''"},
                             "namsbc_rnf" : {"sn_rnf": "'runoff_core_monthly',        -1         , 'sorunoff',   .true.     , .true. , 'yearly'  , '', ''",
-                                            "sn_cnf": "'runoff_core_monthly',        -1         , 'socoeff',   .true.     , .true. , 'yearly'  , '', ''"},
-                            "namptr" : { "ln_diaptr" : ".true." }
+                                            "sn_cnf": "'runoff_core_monthly',        -1         , 'socoeff',   .true.     , .true. , 'yearly'  , '', ''"}
                         }
                     },
                     "input_files" : {
