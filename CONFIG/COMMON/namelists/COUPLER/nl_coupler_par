@@ -31,10 +31,11 @@
 !   conservative, conserve_2nd, bilinear, patch, nearest_stod, nearest_dtos
 !   Reference:http://www.earthsystemmodeling.org/esmf_releases/last_built/esmpy_doc/html/RegridMethod.html
 &ocean_regrid
-  momentum_flux = "bilinear"     ! Wind stresses
+  momentum_flux = "bilinear_vec"     ! Wind stresses
   water_flux    = "conservative" ! Freshwater fluxes
   heat_flux     = "conserve_2nd" ! Heat fluxes
   windspeed     = "bilinear" ! Wind speed modulus
+  ice_sens      = "bilinear_dyn_ice_mask" ! non-Solar sensitivity over ice
   ice_melt      = "conserve_2nd" ! Top and bottom ice melt
   pressure      = "bilinear" ! Surface pressure
   tracer        = "bilinear" ! Atmospheric tracer concentrations

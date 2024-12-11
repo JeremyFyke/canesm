@@ -29,8 +29,7 @@ Model description
 +++++++++++++++++
 
 A complete description of CanESM5 and its components is given in
-`Swart et al. (2019) <https://gmd.copernicus.org/articles/12/4823/2019/>`_,
-and references therein. A brief summary is provided here:
+`Swart et al. (2019) <https://gmd.copernicus.org/articles/12/4823/2019/>`. A brief summary is provided here:
 
 =========  ===============================================================================================
 Component  Description
@@ -114,6 +113,7 @@ references can be found in the :ref:`component-documentation` section.
 **Coupled Model and CanESM5 updates**
 
 * `Swart et al. (2019) <https://gmd.copernicus.org/articles/12/4823/2019/>`_
+* `GMD special issue on CanESM5 <https://gmd.copernicus.org/articles/special_issue989.html>`_
 
 **CanAM**
 

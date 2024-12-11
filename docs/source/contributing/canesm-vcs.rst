@@ -67,12 +67,14 @@ Code changes
 - Developers must follow the :ref:`Fortran Style Guide <Fortran Style Guide>` when implementing code changes.
 
 - Developers must also isolate any bit-pattern altering code changes using namelist switches and in-code branches. 
-  This allows the original (official minor version) bit pattern to be preserved when a new feature is merged back to ``develop_canesm``.
+  This allows the original bit pattern to be preserved when a new feature is merged back to ``develop_canesm``.
   That is, changes that alter the bit pattern of the model will generally not be accepted. Here, bit-identity means bit-identical 
   with the same simulation from the current official minor version of the model, under the production level compilation flags. 
   Changes that maintain the bit pattern using a lower (non-optimized) compilation, will be considered, but might experience
   delays in their integration. Bit-altering changes at the debug-optimization level will require significantly more extensive 
-  vetting and justification before being accepted, and this will only occur in exceptional cases. 
+  vetting and justification before being accepted, and this will only occur in cases where switching a change is not possible.
+  When such changes are accepted (e.g. array handling updates), the patch version number will be incremented to signal the change 
+  to users. 
 
 Merging back
 ^^^^^^^^^^^^
@@ -90,7 +92,7 @@ Merging back
   `feature branch`, to ``develop_canesm`` in the central repository.
   
 - Before being merged back, feature branches will have their code reviewed, normally by experts from the relevant area. Developers 
-  should expect feedback. MR's must pass Continuous Integration testing prior to being merged (must be functional and bit identical). 
+  should expect feedback. MR's must pass Continuous Integration testing prior to being merged (must be functional and ideally bit identical). 
   Ultimately, acceptance of a feature into the code base falls to the lead of the relevant model component working group.
      
 Interacting with the CanESM submodules

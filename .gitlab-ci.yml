@@ -335,7 +335,7 @@ comp-ans-AMIP-mamdev:
     variables:
         IDENTIFIER: omip
         RUN_CONFIG: OMIP
-        RUNMODE: OMIP
+        RUNMODE: OMIP1
         START_YEAR: 1700
         RESTART_RUNID: omip-cmoc08
         RESTART_BRANCH_TIME: 1699_m12
