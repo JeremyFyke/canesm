@@ -217,6 +217,7 @@ contains
     logical, pointer :: doChecksums
     character(:), pointer :: Comment    !< Comment about the run that will be written to the output netcdfs
     logical, pointer :: turbationON
+    logical, pointer :: perlayerfireON
 
     ! Order of the namelist and order in the file don't have to match.
 
@@ -319,6 +320,7 @@ contains
         doAnnualOutput, &
         doChecksums, &
         Comment, &
+        perlayerfireON, &
         turbationON
 
     ! Point pointers:
@@ -418,6 +420,7 @@ contains
     doChecksums     => c_switch%doChecksums
     Comment         => c_switch%Comment
     turbationON     => c_switch%turbationON
+    perlayerfireON  => c_switch%perlayerfireON
 
     ! Set defaults (i.e. for CanESM). Overridden when set via job options file.
     lnduseon = .true.

@@ -277,7 +277,7 @@ contains
  
     associate( &
     Ncycle_on => c_switch%Ncycle_on,                     & !< logical: true if nitrogen cycle is on. 
-    turbationON => c_switch%turbationON                 & !< logical: true if turbation is on. 
+    perlayerfireON => c_switch%perlayerfireON                 & !< logical: true if per-layer fire is on. 
     )
 
     !
@@ -415,8 +415,8 @@ contains
           !> Here we ignore the LUC litrmass on iccp2 and the litter on the bare ground
           !> (iccp1). We only consider the litrmass on layer 1 as the rest are buried.
           
-          if (turbationON) then
-            !! If turbation is on consider litter from the top layer only
+          if (perlayerfireON) then
+            !! If per layer fire is on consider litter from the top layer only
             biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) + litrmass(i,j,1)
           else
             biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) + sum(litrmass(i,j,:))
@@ -505,8 +505,8 @@ contains
       do i = il1,il2
         !> duff fraction for each PFT, Vivek
         if (biomass(i,j) > 0. .and. fsnow(i) == 0.) then
-          if (turbationON) then
-            !! If turbation is on consider only the first layer of litter mass
+          if (perlayerfireON) then
+            !! If per layer fire is on consider only the first layer of litter mass
             duff_frac_veg(i,j) = (bleafmas(i,j)+litrmass(i,j,1)) / biomass(i,j)
           else
             !! If not consider all layers
@@ -732,9 +732,9 @@ contains
           rtcaemls_s(i,j)  = frco2rt(n)  * rootmass_s(i,j)  * fractionPFTburned
 
           ! Burned litter
-          if (turbationON) then
-            !! If turbation is on burn litter from the top layer only
-           ltrcemls(i,j)= frltrbrn(n) * litrmass(i,j,1) * fractionPFTburned
+          if (perlayerfireON) then
+            !! If per layer fire is on burn litter from the top layer only
+            ltrcemls(i,j)= frltrbrn(n) * litrmass(i,j,1) * fractionPFTburned
           else
             !! If not consider the bulk pool across all layers
             ltrcemls(i,j)= frltrbrn(n) * sum(litrmass(i,j,:)) * fractionPFTburned
@@ -780,15 +780,15 @@ contains
           rootmass_s(i,j)  = rootmass_s(i,j) - rootltdt_s(i,j) - rtcaemls_s(i,j)
           rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
 
-          if (turbationON) then
-              ! With turbation the burned litter is generated and then placed on the top litter layer only
+          if (perlayerfireON) then
+              ! With per layer fire the burned litter is generated and then placed on the top litter layer only
               litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
                             + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
               do k = 2,ignd
                 litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
               end do
           else
-             ! Without turbation the burned litter is generated in every layer but is then placed on the top litter layer only
+             ! Without per layer fire the burned litter is generated in every layer but is then placed on the top litter layer only
             litterTemp(i,j) = sum(litrmass(i,j,:))
             if(litterTemp(i,j) > 0.0) then
               litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
