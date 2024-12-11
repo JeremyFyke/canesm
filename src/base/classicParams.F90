@@ -932,6 +932,7 @@ module classicParams
     integer :: fixedYearBCDep       ! set the year to use for black carbon deposition flux if blackCtransientDep is false.
     logical :: KsatScalaron         ! If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT)
     logical :: turbationON
+    logical :: perlayerfireON
 
   end type ctem_switches
 
