@@ -109,6 +109,7 @@ contains
 
     ! ctem model switches
 
+    logical, pointer :: EcTResistancePart
     integer, pointer :: metLoop
     logical, pointer :: ctem_on
     logical, pointer :: Ncycle_on
@@ -223,6 +224,7 @@ contains
 
     namelist /joboptions/ &
         projectedGrid, &
+        EcTResistancePart, &
         metLoop, &
         readMetStartYear, &
         readMetEndYear, &
@@ -326,6 +328,7 @@ contains
     ! Point pointers:
     projectedGrid   => c_switch%projectedGrid
     metLoop         => c_switch%metLoop
+    EcTResistancePart => c_switch%EcTResistancePart
     readMetStartYear=> c_switch%readMetStartYear
     readMetEndYear  => c_switch%readMetEndYear
     ctem_on         => c_switch%ctem_on

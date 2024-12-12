@@ -731,6 +731,7 @@ module classicParams
     !! regions referenced by the indexes, not coordinates, when running a sub-region
     logical :: ctem_on          !< True if this run includes the biogeochemistry parameterizations (CTEM)
     logical :: Ncycle_on        !< True if this run includes Nitrogen Cycle processes
+    logical :: EcTResistancePart        !< True to turn the ect resistance switch on
     integer :: metLoop          !< no. of times the meteorological data is to be looped over. this
     !< option is useful to equilibrate CTEM's C pools
     logical :: leap             !< set to true if the meteorological file includes leap years
