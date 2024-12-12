@@ -138,4 +138,5 @@
  zu = 0.0,
  cplocn_l = .true.
  biogeochem_l = .true.
+ phy_fst_restart_l = .false.
 /
