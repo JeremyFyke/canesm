@@ -23,7 +23,7 @@ init:
     stage: init
     script:
         - rm -rf ci_log* # first clean old pipeline ci logs
-        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-${CI_JOB_ID}-CanESM-Repo
         - git clone $CI_REPOSITORY_URL $REPO_PATH
         - cd $REPO_PATH
         - git checkout $CI_COMMIT_SHA
