@@ -43,7 +43,7 @@ subroutine canopyWaterUpdate (EVAP, SUBL, RAICAN, SNOCAN, TCAN, THLIQ, TBAR, ZSN
   !     *                         VEGETATION CANOPY.
   !
   use classicParams,       only : DELT, TFREZ, HCPW, SPHW, SPHICE, SPHVEG, &
-                                  RHOW, CLHMLT, CLHVAP
+                                  RHOW, CLHMLT, CLHVAP, c_switch
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
 
