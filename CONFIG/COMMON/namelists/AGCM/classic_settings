@@ -78,6 +78,11 @@
       ! Multi layer soil
         turbationON = .false. , ! This switch turns on turbation (note the model parameters may need to be changed after you turn on this switch)
         perlayerfireON = .false. , ! This switch makes it so fire only burns the top layer (note the model parameters may need to be changed after you turn on this switch)
+  
+      ! Switch for partitioning into canopy evaporation (Ec) and transpiration (T)
+        EcTResistancePart = .false. ,  ! Switch determining whether to use the leaf boundary layer and stomatal resistances to determine the partitioning 
+                                       ! into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
+                                       ! there is no intercepted water on the canopy; set to false for original calculation in canopyWaterUpdate.f90
 
 ! Physics switches:
 
