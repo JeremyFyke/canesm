@@ -20,9 +20,6 @@
                                         "jpni" : "16",
                                         "jpnj" : "10",
                                         "jpnij" : "160"
-                                    },
-                                    "namptr":{
-                                        "ln_diaptr" : ".true."
                                     }
                                 }, 
                         "namelist_ice":{

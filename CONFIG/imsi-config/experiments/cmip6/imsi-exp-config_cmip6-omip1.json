@@ -11,6 +11,7 @@
             "parent_runid":"omip-cmoc08",
             "parent_branch_time":"1699_m12",
             "supported_models": ["cannemo51_p1"],   
+            "postproc_profile" : "postproc_omip",
             "components": {
                 "CanNEMO":{
                     "resources" : {
@@ -39,8 +40,7 @@
                                             "sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .true.    , .false. , 'yearly'  , '' , ''",
                                             "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .true.    , .false. , 'yearly'  , '' , ''"},
                             "namsbc_rnf" : {"sn_rnf": "'runoff'       ,        -1         , 'runoff'  ,   .true.    , .false. , 'yearly'  , '', ''",
-                                            "sn_cnf": "'runoff'       ,        -1         , 'socoeff' ,   .true.    , .false. , 'yearly'  , '', ''"},
-                            "namptr" : { "ln_diaptr" : ".true." }
+                                            "sn_cnf": "'runoff'       ,        -1         , 'socoeff' ,   .true.    , .false. , 'yearly'  , '', ''"}
                         }
                     },
                     "input_files" : {
