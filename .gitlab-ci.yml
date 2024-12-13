@@ -142,9 +142,9 @@ init:
         IDENTIFIER: pict
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-pi
-        START_YEAR: 6000
-        RESTART_RUNID: v510-pict
-        RESTART_BRANCH_TIME: 5999_m12
+        START_YEAR: 1950
+        RESTART_RUNID: 
+        RESTART_BRANCH_TIME: 
 
 setup-ESM-piControl:
     <<: *ESM-piControl_config
