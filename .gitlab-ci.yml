@@ -143,8 +143,8 @@ init:
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-pi
         START_YEAR: 1950
-        RESTART_RUNID: 
-        RESTART_BRANCH_TIME: 
+        RESTART_RUNID: " "
+        RESTART_BRANCH_TIME: " "
 
 setup-ESM-piControl:
     <<: *ESM-piControl_config
