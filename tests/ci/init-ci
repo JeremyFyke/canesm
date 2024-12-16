@@ -27,10 +27,7 @@ echo ""
 # Fetch changes from central repo
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 export PATH=${REPO_PATH}/CCCma_tools/tools:${PATH}
-if ! git remote | grep central; then
-    #only add central if it isn't present
-    git sremote $CENTRAL_NAMESPACE central
-fi 
+git sremote $CENTRAL_NAMESPACE central
 git sfetch central $UPSTREAM_BRANCH
 central_repo=$(git remote -v | grep central | grep push | awk '{print $2}')
 
