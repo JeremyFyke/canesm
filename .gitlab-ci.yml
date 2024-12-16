@@ -5,7 +5,7 @@ stages:
     - build
     # - run
     # - compare_outputs
-    # - cleanup
+    - cleanup
 
 workflow:
     rules:
