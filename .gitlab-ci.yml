@@ -23,8 +23,6 @@ variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/scrd108/CanESM-CI-Repos'
 
-
-
 # Setup the source repository
 init:
     stage: init
