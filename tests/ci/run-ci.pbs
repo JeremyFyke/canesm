@@ -42,7 +42,7 @@ cd $SCRATCH_SPACE
 
 # setup the environment
 source ${WRK_DIR}/env_setup_file
-source ${WRK_DIR}/config/model_run_basefile_defaults.cfg
+#source ${WRK_DIR}/config/model_run_basefile_defaults.cfg
 source ${WRK_DIR}/config/canesm-shell-params.sh
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
