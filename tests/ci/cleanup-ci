@@ -26,7 +26,7 @@ for clean_entry in $CLEAN_LOCATIONS; do
         chmod -R +w ${path_to_clean}
         rm -rf ${path_to_clean}/${FILE_PATTERN}
     else
-        ssh $host "chmod -R +w ${path_to_clean}/${FILE_PATTERN}; rm -rf ${path_to_clean}/${FILE_PATTERN}"
+        ssh $host "chmod -R +w ${path_to_clean}; rm -rf ${path_to_clean}/${FILE_PATTERN}"
     fi
 done
 echo ""
