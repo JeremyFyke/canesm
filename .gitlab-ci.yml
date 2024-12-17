@@ -1,6 +1,6 @@
 stages:
     - init
-    # - lint
+    - lint
     - setup
     - build
     # - run
@@ -46,15 +46,17 @@ init:
     #     - triggers
 
 # Make sure CanAM passes linter standards
-# lint:
-#     stage: lint
-#     script:
-#         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
-#         - cd $REPO_PATH
-#         - source ./tests/ci/lint-ci
-#     only:
-#         - v6.0_ci
-#         - triggers
+lint:
+    stage: lint
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/lint-ci
+    rules:
+        - allow_failure: true
+    # only:
+    #     - v6.0_ci
+    #     - triggers
 
 # template for setting up test runs
 .setup_template: &setup_definition
