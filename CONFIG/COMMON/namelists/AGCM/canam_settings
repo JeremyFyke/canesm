@@ -309,7 +309,7 @@
       ap_gamma = 5                  ! (scprp8, transc10)
       ap_amu = 4.5                  ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
       ap_aphi = 4.E-04              ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
-      ap_deep_conv_vmasfc = 0.5     ! virtual mass parameter (cldprpcaed.F90)
+      ap_deep_conv_vmasfc = 1.0     ! virtual mass parameter (cldprpcaed.F90)
       ap_deep_conv_dragfac = 2e-4   ! momentum drag factor caused by the vertical motions of the deep convection cells (cldprpcaed.F90)
       ap_deep_conv_c0sund = 2e-2    ! inverse length scale to obtain conversion rates of water vapour to liquid (cldprpcaed.F90)
       ap_deep_conv_qlthres = 5e-4   ! condensate mixing ratio threshold for precipitation production (cldprpcaed.F90)
