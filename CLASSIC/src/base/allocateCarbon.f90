@@ -121,6 +121,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
               tot_rmat_ctem(i,j) = tot_rmat_ctem(i,j) + rmatctem(i,j,n)
             end if
           end do ! loop 215
+          if (tot_rmat_ctem(i,j) == 0.0) cycle
           avTHLW(i,j) = avTHLW(i,j) / tot_rmat_ctem(i,j)
           aTHFC(i,j) = aTHFC(i,j) / tot_rmat_ctem(i,j)
           avthliq(i,j)  = avthliq(i,j) / tot_rmat_ctem(i,j)
