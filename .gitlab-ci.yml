@@ -10,7 +10,7 @@ stages:
 workflow:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
-        - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+        - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
 
 # NOTE: we generally use tests/ci/ci.conf for global config vars, but we need to
