@@ -149,6 +149,20 @@ fi
 # done
 # echo "Stored!"
 
+# get the rank.0.oe log for answer checking
+stored_answer_dir=${RUN_DIRECTORY}/answers
+mkdir $stored_answer_dir
+echo ""
+echo "Storing rank.0.oe at ${stored_answer_dir}..."
+echo ""
+scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/rank.0.oe ${stored_answer_dir}/
+
+# this or the above might be temporary. not sure yet
+echo ""
+echo "Storing rank.0.oe at ${CI_PROJECT_DIR}..."
+echo ""
+scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/rank.0.oe ${CI_PROJECT_DIR}/
+
 echo ""
 echo "Run stage successful!"
 echo ""
