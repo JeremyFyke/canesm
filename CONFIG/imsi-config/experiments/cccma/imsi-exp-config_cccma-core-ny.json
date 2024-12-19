@@ -10,7 +10,8 @@
             "model_config":"OMIP",
             "parent_runid":"omip-cmoc08",
             "parent_branch_time":"1699_m12",
-            "supported_models": ["cannemo51_p1"],   
+            "supported_models": ["cannemo51_p1"], 
+            "postproc_profile" : "postproc_omip",  
             "components": {
                 "CanNEMO":{
                     "resources" : {
@@ -39,8 +40,7 @@
                                             "sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''",
                                             "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .false.    , .true. , 'yearly'  , 'weights_bil2' , ''"},
                             "namsbc_rnf" : {"sn_rnf": "'runoff_core_monthly',        -1         , 'sorunoff',   .true.     , .true. , 'yearly'  , '', ''",
-                                            "sn_cnf": "'runoff_core_monthly',        -1         , 'socoeff',   .true.     , .true. , 'yearly'  , '', ''"},
-                            "namptr" : { "ln_diaptr" : ".false." }
+                                            "sn_cnf": "'runoff_core_monthly',        -1         , 'socoeff',   .true.     , .true. , 'yearly'  , '', ''"}
                         }
                     },
                     "input_files" : {
@@ -55,6 +55,12 @@
                         "vwnd10m.nc": "uncs_corev2-ny_v_10.15JUNE2009.nc",
                         "weights_bic2.nc": "uncs_orca1_corev2_weights_bicubic.nc",
                         "weights_bil2.nc": "uncs_orca1_corev2_weights_bilin.nc"
+                    },
+                    "directory_packing":{
+                        "1d_diaptr" : "${runid}_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc"
+                    },
+                    "output_files" : {
+                        "1d_diaptr" : "${model}1d_diaptr"
                     }
                 }
             }

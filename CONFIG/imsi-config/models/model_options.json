@@ -4,7 +4,7 @@
             "0" : {},
             "1" :{
                 "merged_model_experiment" : { 
-                    "postproc_profile" : "postproc_output-level-gt-1",
+                    "postproc_profile" : "postproc_esm",
                     "components": {
                         "CanNEMO":{
                             "namelists" : {
