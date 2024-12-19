@@ -59,6 +59,7 @@ sed -i "s/^stop_time=.*/stop_time=${START_YEAR}/" canesm.cfg
 sed -i "s/^runmode=.*/runmode=${RUNMODE}/" canesm.cfg
 sed -i "s/^parent_runid=.*/parent_runid=${RESTART_RUNID}/" canesm.cfg
 sed -i "s/^parent_branch_time=.*/parent_branch_time=${RESTART_BRANCH_TIME}/" canesm.cfg
+sed -i "s/^canam_v51_settings=.*/canam_v51_settings=${CANAM_V51_SETTINGS}/" canesm.cfg
 config-canesm
 
 #~~~~~~~~~~~~~~~~~~

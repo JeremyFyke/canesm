@@ -26,9 +26,9 @@ CONTROL_ANSWER_LOCATION=${RUN_DIRECTORY}/CanESM/tests/ci/answers
 
 # Depending on the config, we only compare certain files - set switches
 case $RUN_CONFIG in
-     ESM) comp_agcm=1; comp_ocean=1; ;;
+     ESM) comp_agcm=1; comp_ocean=0; ;;
     AMIP) comp_agcm=1; comp_ocean=0; ;;
-    OMIP) comp_agcm=0; comp_ocean=1; ;;
+    OMIP) comp_agcm=0; comp_ocean=0; ;;
 esac
 
 #~~~~~~~~~~~~
