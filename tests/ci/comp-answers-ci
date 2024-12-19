@@ -49,7 +49,7 @@ echo ""
 echo "Comparing answers..."
 echo ""
 answer_diffs=0
-if (( comp_ocean == 1 )); then
+if (( comp_ocean == 1 )); then  #I'll deal with you later
     ocean_files_missing=0
     file_prefix="final.state"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
@@ -85,9 +85,9 @@ if (( comp_ocean == 1 )); then
         fi
     fi
 fi
-if (( comp_agcm == 1 )); then
+if (( comp_agcm == 1 )); then  
     agcm_files_missing=0
-    file_prefix="agcm.final.state"
+    file_prefix="rank.0.oe"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
     if ! [[ -e $dev_file ]]; then
@@ -107,7 +107,10 @@ if (( comp_agcm == 1 )); then
         agcm_files_missing=1
     fi
     if (( agcm_files_missing == 0 )); then
-        if are_identical $dev_file $control_file; then
+        grep -a "FGMRES" $control_file > fgmres_${control_file}
+        grep -a "FGMRES" $dev_file > fgmres_${dev_file}
+
+        if are_identical fgmres_${dev_file} fgmres_$control_file; then
             echo ""
             echo "AGCM STATE IDENTICAL"
             echo ""

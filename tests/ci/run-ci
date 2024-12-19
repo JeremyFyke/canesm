@@ -157,6 +157,12 @@ echo "Storing rank.0.oe at ${stored_answer_dir}..."
 echo ""
 scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/rank.0.oe ${stored_answer_dir}/
 
+# # rename them with the run duration for clarity
+for f in $(ls ${stored_answer_dir}/rank.0.oe); do
+    mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
+done
+echo "Stored!"
+
 # this or the above might be temporary. not sure yet
 echo ""
 echo "Storing rank.0.oe at ${CI_PROJECT_DIR}..."
