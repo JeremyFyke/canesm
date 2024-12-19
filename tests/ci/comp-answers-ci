@@ -110,7 +110,7 @@ if (( comp_agcm == 1 )); then
         grep -a "FGMRES" $control_file > fgmres_${CONTROL_ID}
         grep -a "FGMRES" $dev_file > fgmres_${DEV_ID}
 
-        if are_identical fgmres_${dev_file} fgmres_$control_file; then
+        if are_identical fgmres_${DEV_ID} fgmres_${CONTROL_ID}; then
             echo ""
             echo "AGCM STATE IDENTICAL"
             echo ""
