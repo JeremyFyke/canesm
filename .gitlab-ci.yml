@@ -144,7 +144,7 @@ clean_up:
         START_YEAR: 1950
         RESTART_RUNID: " "
         RESTART_BRANCH_TIME: " "
-        CANAM_V51_SETTINGS: on
+        CANAM_V51_SETTINGS: "on"
 
 setup-ESM-piControl_v51:
     <<: *ESM-piControl_v51_config
@@ -173,7 +173,7 @@ comp-ans-ESM-piControl_v51:
         START_YEAR: 1950
         RESTART_RUNID: " "
         RESTART_BRANCH_TIME: " "
-        CANAM_V51_SETTINGS: off
+        CANAM_V51_SETTINGS: "off"
 
 setup-ESM-piControl_v52:
     <<: *ESM-piControl_v52_config
@@ -202,7 +202,7 @@ comp-ans-ESM-piControl_v52:
         START_YEAR: 2003
         RESTART_RUNID: " "
         RESTART_BRANCH_TIME: 0001_m12
-        CANAM_V51_SETTINGS: on
+        CANAM_V51_SETTINGS: "on"
 
 setup-AMIP-dev_v51:
     <<: *AMIP-dev_v51_config
@@ -231,7 +231,7 @@ comp-ans-AMIP-dev_v51:
         START_YEAR: 2003
         RESTART_RUNID: " "
         RESTART_BRANCH_TIME: 0001_m12
-        CANAM_v51_SETTINGS: off
+        CANAM_v51_SETTINGS: "off"
 
 setup-AMIP-dev_v52:
     <<: *AMIP-dev_v52_config
