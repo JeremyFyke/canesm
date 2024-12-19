@@ -163,12 +163,6 @@ for f in $(ls ${stored_answer_dir}/rank.0.oe); do
 done
 echo "Stored!"
 
-# this or the above might be temporary. not sure yet
-echo ""
-echo "Storing rank.0.oe at ${CI_PROJECT_DIR}..."
-echo ""
-scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/rank.0.oe ${CI_PROJECT_DIR}/
-
 echo ""
 echo "Run stage successful!"
 echo ""
