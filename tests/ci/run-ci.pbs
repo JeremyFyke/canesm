@@ -62,9 +62,10 @@ restart_month=$( strip_leading_zeros ${restart_date_array[1]} )
 restart_day=$( strip_leading_zeros ${restart_date_array[2]} )
 
 #preemptively handling some directory stuff needed for GEM
-tmp_rundir=$(pwd)/..    # above the "work" directory created by maestro
+tmp_rundir=$(pwd)    # above the "work" directory created by maestro
 tmp_workspace=${tmp_rundir}/work
 mkdir -p $tmp_workspace
+cd $tmp_workspace
 
 # run the model script!
 source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/modules/model/model_loop/model_run.tsk
