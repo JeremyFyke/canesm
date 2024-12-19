@@ -176,7 +176,7 @@ comp-ans-ESM-piControl_v51:
         CANAM_V51_SETTINGS: off
 
 setup-ESM-piControl_v52:
-    <<: *ESM-piControl_config
+    <<: *ESM-piControl_v52_config
     <<: *setup_definition
 
 build-ESM-piControl_v52:
