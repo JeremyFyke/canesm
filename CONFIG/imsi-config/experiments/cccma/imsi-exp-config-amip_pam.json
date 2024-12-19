@@ -1,0 +1,52 @@
+{
+    "experiments" : {
+        "amip_pam":{
+            "experiment_id": "amip",
+            "subexperiment_id" : "none",
+            "activity_id": "CMIP",
+            "mip_era": "CMIP6",
+            "inherits_from": "cmip6-amip",
+            "start_time": "2003",
+            "end_time":"2008",
+            "parent_runid" : "restart-canesm5d1rc1-01",
+            "parent_branch_time" : "0001_m12",
+            "model_config" : "AMIP",
+            "supported_models": ["canam51_p1_pam"],
+            "postproc_profile": "postproc_amip_pam",
+            "components": {
+                "CanAM": {
+                    "namelists" : {
+                        "canam_settings": {
+                            "CTEM_PARAMS" : {
+                               "initpool" : "-1000",
+                               "lndcvr_offset" : "00000"
+                            },
+                            "diag_switches" : {
+                                "aodpth_masked": ".true.",
+                                "xtrapla1": ".true.",
+                                "xtrapla2": ".true."
+                            },
+                            "phys_options" : {
+                                "pla": ".true.",
+                                "pam": ".true.",
+                                "with_2022_emissions": ".true."
+                            },
+                            "phys_dims" : {
+                                "ioztyp": "6"
+                            },
+                            "em_scenario_cfgs" : {
+                                "vtaufile_type": 2
+                            }
+                        }
+                    },
+                    "input_files": {
+                        "GHG_SCENARIO":"mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip_scenariomip_uom-message-globiom-ssp245-1-2-0_gr1-gmnhsh_0000-2500_v1",
+                        "HISTOZ_RAD":"cmip6_radozone_ccmi-histo-ssp245-1-0_1850_2100_c1-0_t63_${year}",
+                        "LNDCVR18502100":"uva_cmip6_luh_v2h_land_cover_1850_2100_linear_128_64_hist_ssp2-4.5_feb_2019_${year}",
+                        "VTAU":"cmip_canesm_strat_aerosol_radiation_185001-250012_v3.0.1_v1_${year}"
+                    }
+                }
+            }
+        }
+    }
+}
