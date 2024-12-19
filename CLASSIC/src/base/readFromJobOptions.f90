@@ -431,13 +431,13 @@ contains
     blackCdepon = .true.
     KsatScalaron = .true.
 
+    ! Read the job options.
+    read(input_unit,nml = joboptions)
+
     if(fracSnowParam /= 'SL12' .and. fracSnowParam /= 'Default') then
        write(6,*)'illegal fracSnowParam: ',fracSnowParam
       call errorHandler('readFromJobOptions',-1)
     end if
-
-    ! Read the job options.
-    read(input_unit,nml = joboptions)
 
     ! Assign some vars that are passed out
     runParamsFile = runparams_file
