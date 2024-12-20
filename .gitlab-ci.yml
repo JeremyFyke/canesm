@@ -17,7 +17,6 @@ stages:
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/scrd108/CanESM-CI-Repos'
-    ALLOW_FAILURES: false
 
 # Setup the source repository
 init:
@@ -41,7 +40,7 @@ init:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    allow_failure: ${ALLOW_FAILURES}
+    # allow_failure: true
 
 
 # Make sure CanAM passes linter standards
@@ -75,7 +74,7 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    allow_failure: ${ALLOW_FAILURES}
+    # allow_failure: true
 
 
 # template for building the executables
@@ -96,7 +95,7 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    allow_failure: ${ALLOW_FAILURES}
+    # allow_failure: true
 
 
 # template for running the model
@@ -117,7 +116,7 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    allow_failure: ${ALLOW_FAILURES}
+    # allow_failure: true
 
 
 # template for comparing answers
@@ -138,7 +137,8 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    allow_failure: true${ALLOW_FAILURES}
+    # allow_failure: true
+
 
 # clean up job
 clean_up:
