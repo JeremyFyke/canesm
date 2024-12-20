@@ -200,8 +200,8 @@ comp-ans-ESM-piControl_v52:
         RUN_CONFIG: AMIP
         RUNMODE: CanAM-Dev-2003-2008
         START_YEAR: 2003
-        RESTART_RUNID: " "
-        RESTART_BRANCH_TIME: 0001_m12
+        RESTART_RUNID: c6a1-amip-dyn-init
+        RESTART_BRANCH_TIME: 2002_m12
         CANAM_V51_SETTINGS: "on"
 
 setup-AMIP-dev_v51:
@@ -229,8 +229,8 @@ comp-ans-AMIP-dev_v51:
         RUN_CONFIG: AMIP
         RUNMODE: CanAM-Dev-2003-2008
         START_YEAR: 2003
-        RESTART_RUNID: " "
-        RESTART_BRANCH_TIME: 0001_m12
+        RESTART_RUNID: c6a1-amip-dyn-init
+        RESTART_BRANCH_TIME: 2002_m12
         CANAM_v51_SETTINGS: "off"
 
 setup-AMIP-dev_v52:
@@ -259,8 +259,8 @@ comp-ans-AMIP-dev_v52:
         RUN_CONFIG: OMIP
         RUNMODE: OMIP1
         START_YEAR: 1900
-        RESTART_RUNID: " "
-        RESTART_BRANCH_TIME: 1900_m12
+        RESTART_RUNID: omip1-nemo4.2 
+        RESTART_BRANCH_TIME: 1700_m12
 
 setup-OMIP:
     <<: *OMIP_config
