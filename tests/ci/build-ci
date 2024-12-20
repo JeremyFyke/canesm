@@ -25,7 +25,7 @@ AGCM_EXECS="maingemdm"
 COUPLER_EXECS="cancpl_gem"
 case $RUN_CONFIG in
      ESM) need_agcm=1; need_ocean=1; need_coupler=1; need_agcm_diags=1 ;;
-    AMIP) need_agcm=1; need_ocean=0; need_coupler=1; need_agcm_diags=1 ;;
+    AMIP) need_agcm=1; need_ocean=0; need_coupler=0; need_agcm_diags=1 ;;
     OMIP) need_agcm=0; need_ocean=1; need_coupler=0; need_agcm_diags=0 ;;
 esac
 
