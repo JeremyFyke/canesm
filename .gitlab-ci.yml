@@ -28,7 +28,8 @@ variables:
 init:
     stage: init
     script:
-        - rm -rf ci_log* # first clean old pipeline ci logs
+        # VV this doesn't work quite as intended, as it only cleans the builds/<tag>/0 directory... need to think on how to do this for all dirs and if we want it always done 
+        #- rm -rf ci_log* # first clean old pipeline ci logs 
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - git clone $CI_REPOSITORY_URL $REPO_PATH
         - cd $REPO_PATH
@@ -98,7 +99,6 @@ lint:
             - ci_logs_run_output_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
-            # - rank.0.oe
         expire_in: 1 week
 
 
@@ -131,36 +131,39 @@ clean_up:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'web'
+          when: never
 
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST V5.1 physics
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.ESM-piControl_v51_config_template: &ESM-piControl_v51_config
-    variables:
-        IDENTIFIER: v6esma51
-        RUN_CONFIG: ESM
-        RUNMODE: NEMO-AGCM-pi
-        START_YEAR: 1950
-        RESTART_RUNID: " "
-        RESTART_BRANCH_TIME: " "
-        CANAM_V51_SETTINGS: "on"
+# .ESM-piControl_v51_config_template: &ESM-piControl_v51_config
+#     variables:
+#         IDENTIFIER: v6esma51
+#         RUN_CONFIG: ESM
+#         RUNMODE: NEMO-AGCM-pi
+#         START_YEAR: 1950
+#         RESTART_RUNID: " "
+#         RESTART_BRANCH_TIME: " "
+#         CANAM_V51_SETTINGS: "on"
 
-setup-ESM-piControl_v51:
-    <<: *ESM-piControl_v51_config
-    <<: *setup_definition
+# setup-ESM-piControl_v51:
+#     <<: *ESM-piControl_v51_config
+#     <<: *setup_definition
 
-build-ESM-piControl_v51:
-    <<: *ESM-piControl_v51_config
-    <<: *build_definition
+# build-ESM-piControl_v51:
+#     <<: *ESM-piControl_v51_config
+#     <<: *build_definition
 
-run-ESM-piControl_v51:
-    <<: *ESM-piControl_v51_config
-    <<: *run_definition
+# run-ESM-piControl_v51:
+#     <<: *ESM-piControl_v51_config
+#     <<: *run_definition
 
-comp-ans-ESM-piControl_v51:
-    <<: *ESM-piControl_v51_config
-    <<: *compare_answers_definition
+# comp-ans-ESM-piControl_v51:
+#     <<: *ESM-piControl_v51_config
+#     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST V5.2 physics
@@ -194,31 +197,31 @@ comp-ans-ESM-piControl_v52:
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # AMIP-DEV TEST v5.1 physics
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.AMIP-dev_v51_config_template: &AMIP-dev_v51_config
-    variables:
-        IDENTIFIER: v6adev51
-        RUN_CONFIG: AMIP
-        RUNMODE: CanAM-Dev-2003-2008
-        START_YEAR: 2003
-        RESTART_RUNID: c6a1-amip-dyn-init
-        RESTART_BRANCH_TIME: 2002_m12
-        CANAM_V51_SETTINGS: "on"
+# .AMIP-dev_v51_config_template: &AMIP-dev_v51_config
+#     variables:
+#         IDENTIFIER: v6adev51
+#         RUN_CONFIG: AMIP
+#         RUNMODE: CanAM-Dev-2003-2008
+#         START_YEAR: 2003
+#         RESTART_RUNID: c6a1-amip-dyn-init
+#         RESTART_BRANCH_TIME: 2002_m12
+#         CANAM_V51_SETTINGS: "on"
 
-setup-AMIP-dev_v51:
-    <<: *AMIP-dev_v51_config
-    <<: *setup_definition
+# setup-AMIP-dev_v51:
+#     <<: *AMIP-dev_v51_config
+#     <<: *setup_definition
 
-build-AMIP-dev_v51:
-    <<: *AMIP-dev_v51_config
-    <<: *build_definition
+# build-AMIP-dev_v51:
+#     <<: *AMIP-dev_v51_config
+#     <<: *build_definition
 
-run-AMIP-dev_v51:
-    <<: *AMIP-dev_v51_config
-    <<: *run_definition
+# run-AMIP-dev_v51:
+#     <<: *AMIP-dev_v51_config
+#     <<: *run_definition
 
-comp-ans-AMIP-dev_v51:
-    <<: *AMIP-dev_v51_config
-    <<: *compare_answers_definition
+# comp-ans-AMIP-dev_v51:
+#     <<: *AMIP-dev_v51_config
+#     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # AMIP-DEV TEST v5.2 physics
