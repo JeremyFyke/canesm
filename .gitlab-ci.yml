@@ -17,7 +17,7 @@ stages:
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/scrd108/CanESM-CI-Repos'
-    ALLOW_FAILURES: 'false'
+    ALLOW_FAILURES: false
 
 # Setup the source repository
 init:
