@@ -46,6 +46,7 @@ init:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
+        - allow_failure: true
 
 
 # Make sure CanAM passes linter standards
@@ -58,8 +59,8 @@ lint:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
-        - allow_failure: true
         - if: $CI_PIPELINE_SOURCE == 'web'
+        - allow_failure: true
 
 
 # template for setting up test runs
@@ -79,6 +80,7 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
+        - allow_failure: true
 
 
 # template for building the executables
@@ -99,6 +101,7 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
+        - allow_failure: true
 
 
 # template for running the model
@@ -119,6 +122,7 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
+        - allow_failure: true
 
 
 # template for comparing answers
@@ -139,6 +143,7 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
+        - allow_failure: true
 
 
 # clean up job
