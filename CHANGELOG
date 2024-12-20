@@ -1,5 +1,11 @@
 - 2024-12-18: Added CLASSIC Ncycle_on capability
     - see CanESM5 #500
+- 2024-12-17: Various QOL updates:
+    - by default, ESM and AMIP runs now only execute a portion of the cmorization. The full conversion
+      can be executed by toggling the new full_cmorization switch in canesm.cfg
+    - add full option switching between CanAM 51/52 physics, to make it easier to switch back and forth (reducing user error)
+    - correct bug in coupler counter update function
+    - bump padding requirements of archive-files to robustly archive smaller archives
 - 2024-12-10: make it so data directories are no longer linked across halls and store execs on ords
     - see MR !674
 - 2024-12-05:
