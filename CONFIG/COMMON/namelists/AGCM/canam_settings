@@ -259,8 +259,9 @@
       ! Affects mainly aerosols and chemistry
       transient_aerosol_emissions = .true.     ! Use transient aerosol emissions (.true.)
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
-      emists = .true.                          ! Emissions???
+      emists = .true.                          ! Use prescibed transient anthro + biomass burning aerosol emissions?
       with_2022_emissions = .true.             ! Use 2022 updated non-transient aerosol emission file
+      switch_new_lltrans = .false.             ! Use new transient aerosol emission sectors (.true.) or old sectors (.false.) 
       fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.) 
 
       ! Affects vertical diffusion
@@ -328,7 +329,7 @@
 
       ! Land module
       ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f
-      ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
+      ap_drngat = 1.0           ! soil drainage parameter in sfcproc2.f
       
       ! Vertical diffusion
       ap_vrtdf_rkxmin = 0.1           ! background vertical diffusivity of tracers in vrtdf22.f
