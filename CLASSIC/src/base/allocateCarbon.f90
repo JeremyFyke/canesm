@@ -121,6 +121,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
               tot_rmat_ctem(i,j) = tot_rmat_ctem(i,j) + rmatctem(i,j,n)
             end if
           end do ! loop 215
+          if (tot_rmat_ctem(i,j) == 0.0) cycle
           avTHLW(i,j) = avTHLW(i,j) / tot_rmat_ctem(i,j)
           aTHFC(i,j) = aTHFC(i,j) / tot_rmat_ctem(i,j)
           avthliq(i,j)  = avthliq(i,j) / tot_rmat_ctem(i,j)
@@ -758,81 +759,265 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
 
         !> Preventing negative pools for two situations that happens during positive
         !! and negative net change. This does not happen very frequently.
+        !! the below assigns priority to ntchlveg and applies ntchlveg and the ns -> s 
+        !! while maintaining mass balance the logic here is that net changes in vegetation
+        !! biomass must be satisfied ideally with carbon from the more labile non structural pool
+        !! if the vegetation is rapidly decreasing in size and the non structural pool is depleted
+        !! net changes in vegetaiton biomass will come from the structural pool and investment of 
+        !! more labile non structural carbon into the less labile structural carbon pool will be paused
+        !! until the non structural pool re accumulates these routines will resolve any such
+        !! inconsitensies and warn the user while ensuring mass balance
 
-        !A) negative non-structural pool when leafns2s = 0 & netchange < 0
-        if (gleafmas_ns(i,j) - leafns2s_stp(i,j) + ntchlveg(i,j) < 0. .and. &
-           leafns2s_stp(i,j) < zero .and. ntchlveg(i,j) < 0. ) then
-           if ((gleafmas_s(i,j) + ntchlveg(i,j)) >= 0.) then
-              !gleafmas_ns(i,j) = gleafmas_ns(i,j)
-              gleafmas_s(i,j)  = gleafmas_s(i,j) + ntchlveg(i,j)
-           else if ((gleafmas_s(i,j) + ntchlveg(i,j)) < 0.0 .and. abs(ntchlveg(i,j)) < zero) then
-              gleafmas(i,j)    = gleafmas(i,j) - ntchlveg(i,j)
-              ntchlveg(i,j)    = 0.0
-             ! gleafmas_ns(i,j) = gleafmas_ns(i,j)
-             ! gleafmas_s(i,j)  = gleafmas_s(i,j)
-           end if
-        !B) negative non-structural pool pool when leafns2s > netchange
-        else if (gleafmas_ns(i,j) - leafns2s_stp(i,j) + ntchlveg(i,j) < 0. .and. &
-           leafns2s_stp(i,j) > zero .and. ntchlveg(i,j) > 0.) then
-           leafns2s_stp(i,j)= ntchlveg(i,j)
-           gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j) + ntchlveg(i,j)
-           gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j)
-        !C) normal situation: net change will be subtracted out from non-structural pool
+        !> First apply ntchlveg
+        !> check is ntchlveg(i,j) is negative and there is not enough ns leaf mass to flux
+        if (ntchlveg(i,j) < 0.0 .and. (gleafmas_ns(i,j) + ntchlveg(i,j)) < 0.0) then
+          !> case 1
+          !> check if the remainder can be taken from the s leaf mass
+          if (((gleafmas_ns(i,j) + gleafmas_s(i,j)) + ntchlveg(i,j)) < 0.0) then
+            !> case 1a
+            !write(6,*)'warning ntchlveg(i,j) exceeds total leaf mass at i = ',i,' for pft = ',j
+            !here we zero the pools and reduce the flux
+            ntchlveg(i,j) = -(gleafmas_s(i,j) + gleafmas_ns(i,j))
+            gleafmas_s(i,j) = 0.0
+            gleafmas_ns(i,j) = 0.0
+          else
+            !> case 1b
+            !> it can so take from the s pool and zero the ns pool
+            gleafmas_s(i,j) = gleafmas_s(i,j) + (ntchlveg(i,j) + gleafmas_ns(i,j))  
+            gleafmas_ns(i,j) = 0.0
+          end if
         else
-           gleafmas_ns(i,j) = gleafmas_ns(i,j)- leafns2s_stp(i,j) + ntchlveg(i,j)
-           gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j)
+          !> case 2 (default)
+          !> if not run the standard case (there is enough ns leaf mass to flux or mass is being added)
+          gleafmas_ns(i,j) = gleafmas_ns(i,j) + ntchlveg(i,j)
         end if
-        !
+
+        !> apply similar logic for tracers
+        if (useTracer > 0) then
+          if (ntchlTracer < 0.0 .and. (tracerGLeafMass(i,j) + ntchlTracer) < 0.0) then
+            !> case 1
+            !write(6,*)'warning ntchlTracer exceeds total leaf mass at i = ',i,' for pft = ',j
+            !> alt method there is not enough leaf mass to flux so take whatever there is and reduce the flux
+            ntchrTracer = -(tracerGleafmass(i,j))
+            tracerGleafmass(i,j) = 0.0 
+          else
+            !> case 2 (default)
+            !> there is enough leaf mass to flux
+            tracerGLeafMass(i,j) = tracerGLeafMass(i,j) + ntchlTracer
+          end if
+        end if
+
+        !> Second deal with leafns2s_stp(i,j)
+        !>make sure leafns2s_stp(i,j) is zero or greater
+        if (leafns2s_stp(i,j) < 0.0) leafns2s_stp(i,j) = 0.0
+
+        !> Recreate the total leaf pool in prep for the next step
+        gleafmas(i,j) = gleafmas_ns(i,j) + gleafmas_s(i,j)
+
+        !>check if there is enough gleafmas_ns to accommodate leafns2s_stp
+        if (gleafmas_ns(i,j) < leafns2s_stp(i,j)) then
+          !> case 1
+          !>if not take what ever there is respecting min_ns2t_l(sort(j)) and reduce the flux 
+          if(gleafmas_ns(i,j) == 0.0) then
+            !> case 1b-1 the ns pool is already empty
+            !write(6,*)'warning gleafmas_ns(i,j) = 0.0 at i = ',i,' for pft = ',j,' no ns->s flux can occur'
+            leafns2s_stp(i,j) = 0.0
+          else if (gleafmas_ns(i,j) < (min_ns2t_l(sort(j)) * gleafmas(i,j))) then
+            if(ntchlveg(i,j) < 0.0 .and. -ntchlveg(i,j) > ((min_ns2t_l(sort(j)) * gleafmas(i,j)) - gleafmas_ns(i,j))) then
+              !> case 1b-2 there's not enough ns green leaf mass, but we can revise the way ntchlveg(i,j) was applied
+              !write(6,*)'warning ntchlveg(i,j) revised at i = ',i,' for pft = ',j
+              gleafmas_s(i,j) = gleafmas_s(i,j) -  ((min_ns2t_l(sort(j)) * gleafmas(i,j)) - gleafmas_ns(i,j))
+              gleafmas_ns(i,j) = gleafmas_ns(i,j) + ((min_ns2t_l(sort(j)) * gleafmas(i,j)) - gleafmas_ns(i,j))
+              leafns2s_stp(i,j) = 0.0
+            else if(ntchlveg(i,j) > 0.0) then
+              !write(6,*)'warning min_ns2t_l(sort(j)) not satisfied at i = ',i,' for pft = ',j,'but ntchlveg is positive ... continuing'
+              leafns2s_stp(i,j) = 0.0
+            else
+              !> case 1b-3 there's not enough ns green leaf mass and we can't revise so warn 
+              !write(6,*)'warning min_ns2t_l(sort(j)) not satisfied at i = ',i,' for pft = ',j
+              leafns2s_stp(i,j) = 0.0
+            end if
+          else
+            !> case 1c take whatever can be taken
+            leafns2s_stp(i,j) = gleafmas_ns(i,j) - (min_ns2t_l(sort(j)) * gleafmas(i,j))
+            gleafmas_s(i,j)  = gleafmas_s(i,j) + (gleafmas_ns(i,j) - (min_ns2t_l(sort(j)) * gleafmas(i,j)))
+            gleafmas_ns(i,j) = (min_ns2t_l(sort(j)) * gleafmas(i,j))
+          end if
+        else
+          !> case 2
+          !> if there is then run the standard case
+          gleafmas_ns(i,j) = gleafmas_ns(i,j) - leafns2s_stp(i,j)
+          gleafmas_s(i,j)  = gleafmas_s(i,j) + leafns2s_stp(i,j)
+        end if
+
         !> Leaf updates are now complete so recreate the total leaf pool
         gleafmas(i,j) = gleafmas_ns(i,j) + gleafmas_s(i,j)
 
-        if (stemmass_ns(i,j) - stemns2s_stp(i,j) + ntchsveg(i,j) < 0.0 .and. &
-           stemns2s_stp(i,j) == 0.0 .and. ntchsveg(i,j) < 0.0 ) then
-           if ((stemmass_s(i,j) + ntchsveg(i,j)) >= 0.0) then
-              stemmass_ns(i,j) = stemmass_ns(i,j)
-              stemmass_s(i,j)  = stemmass_s(i,j) + ntchsveg(i,j)
-           else if ((stemmass_s(i,j) + ntchsveg(i,j)) < 0.0 .and. abs(ntchsveg(i,j)) < zero) then
-              stemmass(i,j)    = stemmass(i,j) - ntchsveg(i,j)
-              ntchsveg(i,j)    = 0.0
-              stemmass_ns(i,j) = stemmass_ns(i,j)
-              stemmass_s(i,j)  = stemmass_s(i,j)
-           end if
-        else if (stemmass_ns(i,j) - stemns2s_stp(i,j) + ntchsveg(i,j) < 0.0 .and. &
-           stemns2s_stp(i,j) > 0.0 .and. ntchsveg(i,j) > 0.0 ) then
-           stemns2s_stp(i,j)= ntchsveg(i,j)
-           stemmass_ns(i,j) = stemmass_ns(i,j) - stemns2s_stp(i,j) + ntchsveg(i,j)
-           stemmass_s(i,j)  = stemmass_s(i,j)  + stemns2s_stp(i,j)
+        !> Then apply ntchrveg
+        !> check is ntchrveg(i,j) is negative and there is not enough ns root mass to flux
+        if (ntchrveg(i,j) < 0.0 .and. (rootmass_ns(i,j) + ntchrveg(i,j)) < 0.0) then
+          !> case 1
+          !> check if the remainder can be taken from the s root mass
+          if (((rootmass_ns(i,j) + rootmass_s(i,j)) + ntchrveg(i,j)) < 0.0) then
+            !> case 1a
+            !write(6,*)'warning ntchrveg(i,j) exceeds total root mass at i = ',i,' for pft = ',j
+            !alt method there's not enough so zero the pools and reduce the flux
+            ntchrveg(i,j) = -(rootmass_s(i,j) + rootmass_ns(i,j))
+            rootmass_s(i,j) = 0.0
+            rootmass_ns(i,j) = 0.0
+          else
+            !> case 1b
+            !> it can so take from the s pool and zero the ns pool
+            rootmass_s(i,j) = rootmass_s(i,j) + (ntchrveg(i,j) + rootmass_ns(i,j))  
+            rootmass_ns(i,j) = 0.0
+          end if
         else
-           stemmass_ns(i,j) = stemmass_ns(i,j) - stemns2s_stp(i,j) + ntchsveg(i,j)
-           stemmass_s(i,j)  = stemmass_s(i,j)  + stemns2s_stp(i,j)
+          !> case 2 (default)
+          !> if not run the standard case (there is enough ns root mass to flux or mass is being added)
+          rootmass_ns(i,j) = rootmass_ns(i,j) + ntchrveg(i,j)
         end if
-        !
-        !> Stem updates are now complete so recreate the total stem pool
+
+        !> apply similar logic for tracers
+        if (useTracer > 0) then
+          if (ntchrTracer < 0.0 .and. (tracerrootmass(i,j) + ntchrTracer) < 0.0) then
+            !> case 1
+            !write(6,*)'warning ntchrTracer exceeds total root mass at i = ',i,' for pft = ',j
+            !> alt method there is not enough root mass to flux so take whatever there is and reduce the flux
+            ntchrTracer = -(tracerrootmass(i,j))
+            tracerrootmass(i,j) = 0.0 
+          else
+            !> case 2 (default)
+            !> there is enough root mass to flux
+            tracerrootmass(i,j) = tracerrootmass(i,j) + ntchrTracer
+          end if
+        end if
+
+        !> Second deal with rootns2s_stp(i,j)
+        !>make sure rootns2s_stp(i,j) is zero or greater
+        if (rootns2s_stp(i,j) < 0.0) rootns2s_stp(i,j) = 0.0
+
+        !> Recreate the total root pool in prep for the next step
+        rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
+
+        !>check if there is enough rootmass_ns to accommodate rootns2s_stp
+        if (rootmass_ns(i,j) < rootns2s_stp(i,j)) then
+          !> case 1
+          !>if not take what ever there is respecting min_ns2t_r(sort(j)) and reduce the flux 
+          if(rootmass_ns(i,j) == 0.0) then
+            !> case 1b-1 the ns pool is already empty
+            !write(6,*)'warning rootmass_ns(i,j) = 0.0 at i = ',i,' for pft = ',j,' no ns->s flux can occur'
+            rootns2s_stp(i,j) = 0.0
+          else if (rootmass_ns(i,j) < (min_ns2t_r(sort(j)) * rootmass(i,j))) then
+            if(ntchrveg(i,j) < 0.0 .and. -ntchrveg(i,j) > ((min_ns2t_r(sort(j)) * rootmass(i,j)) - rootmass_ns(i,j))) then
+              !> case 1b-2 there's not enough ns green root mass, but we can revise the way ntchrveg(i,j) was applied
+              !write(6,*)'warning ntchrveg(i,j) revised at i = ',i,' for pft = ',j
+              rootmass_s(i,j) = rootmass_s(i,j) -  ((min_ns2t_r(sort(j)) * rootmass(i,j)) - rootmass_ns(i,j))
+              rootmass_ns(i,j) = rootmass_ns(i,j) + ((min_ns2t_r(sort(j)) * rootmass(i,j)) - rootmass_ns(i,j))
+              rootns2s_stp(i,j) = 0.0
+            else if(ntchrveg(i,j) > 0.0) then
+              !write(6,*)'warning min_ns2t_r(sort(j)) not satisfied at i = ',i,' for pft = ',j,' but ntchrveg is positive ... continuing'
+              rootns2s_stp(i,j) = 0.0
+            else
+              !> case 1b-3 there's not enough ns root mass and we can't revise so warn
+              write(6,*)'min_ns2t_r(sort(j)) not satisfied at i = ',i,' for pft = ',j
+              rootns2s_stp(i,j) = 0.0
+            end if
+          else
+            !> case 1c take whatever can be taken
+            rootns2s_stp(i,j) = rootmass_ns(i,j) - (min_ns2t_r(sort(j)) * rootmass(i,j))
+            rootmass_s(i,j)  = rootmass_s(i,j) + (rootmass_ns(i,j) - (min_ns2t_r(sort(j)) * rootmass(i,j)))
+            rootmass_ns(i,j) = (min_ns2t_r(sort(j)) * rootmass(i,j))
+          end if
+        else
+          !> case 2
+          !> if there is then run the standard case
+          rootmass_ns(i,j) = rootmass_ns(i,j) - rootns2s_stp(i,j)
+          rootmass_s(i,j)  = rootmass_s(i,j) + rootns2s_stp(i,j)
+        end if
+
+        !> root updates are now complete so recreate the total root pool
+        rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
+
+        !> First apply ntchsveg
+        !> check is ntchsveg(i,j) is negative and there is not enough ns stem mass to flux
+        if (ntchsveg(i,j) < 0.0 .and. (stemmass_ns(i,j) + ntchsveg(i,j)) < 0.0) then
+          !> case 1
+          !> check if the remainder can be taken from the s stem mass
+          if (((stemmass_ns(i,j) + stemmass_s(i,j)) + ntchsveg(i,j)) < 0.0) then
+            !> case 1a
+            !write(6,*)'warning ntchsveg(i,j) exceeds total stem mass at i = ',i,' for pft = ',j
+            !there's not enough so zero the pools and reduce the flux
+            ntchsveg(i,j) = -(stemmass_s(i,j) + stemmass_ns(i,j))
+            stemmass_s(i,j) = 0.0
+            stemmass_ns(i,j) = 0.0
+          else
+            !> case 1b
+            !> it can so take from the s pool and zero the ns pool
+            stemmass_s(i,j) = stemmass_s(i,j) + (ntchsveg(i,j) + stemmass_ns(i,j))  
+            stemmass_ns(i,j) = 0.0
+          end if
+        else
+          !> case 2 (default)
+          !> if not run the standard case (there is enough ns stem mass to flux or mass is being added)
+          stemmass_ns(i,j) = stemmass_ns(i,j) + ntchsveg(i,j)
+        end if
+
+        !> apply similar logic for tracers
+        if (useTracer > 0) then
+          if (ntchsTracer < 0.0 .and. (tracerstemmass(i,j) + ntchsTracer) < 0.0) then
+            !> case 1
+            !write(6,*)'warning ntchsTracer exceeds total stem mass at i = ',i,' for pft = ',j
+            !> there is not enough stem mass to flux so take whatever there is and reduce the flux
+            ntchrTracer = -(tracerstemmass(i,j))
+            tracerstemmass(i,j) = 0.0 
+          else
+            !> case 2 (default)
+            !> there is enough stem mass to flux
+            tracerstemmass(i,j) = tracerstemmass(i,j) + ntchsTracer
+          end if
+        end if
+
+        !> Second deal with stemns2s_stp(i,j)
+        !>make sure stemns2s_stp(i,j) is zero or greater
+        if (stemns2s_stp(i,j) < 0.0) stemns2s_stp(i,j) = 0.0
+
+        !> Recreate the total stem pool in prep for the next step
         stemmass(i,j) = stemmass_ns(i,j) + stemmass_s(i,j)
 
-        if (rootmass_ns(i,j) - rootns2s_stp(i,j) + ntchrveg(i,j) < 0.0 .and. &
-           rootns2s_stp(i,j) == 0.0 .and. ntchrveg(i,j) < 0.0 ) then
-           if ((rootmass_s(i,j) + ntchrveg(i,j)) >= 0.0) then
-              rootmass_ns(i,j) = rootmass_ns(i,j)
-              rootmass_s(i,j)  = rootmass_s(i,j) + ntchrveg(i,j)
-           else if ((rootmass_s(i,j)+ntchrveg(i,j)) < 0.0 .and. abs(ntchrveg(i,j)) < zero) then
-              rootmass(i,j)    = rootmass(i,j)- ntchrveg(i,j)
-              ntchrveg(i,j)    = 0.0
-              rootmass_ns(i,j) = rootmass_ns(i,j)
-              rootmass_s(i,j)  = rootmass_s(i,j)
-           end if
-        else if(rootmass_ns(i,j) - rootns2s_stp(i,j) + ntchrveg(i,j) < 0.0 .and. &
-           rootns2s_stp(i,j) > 0.0 .and. ntchrveg(i,j) > 0.0 ) then
-           rootns2s_stp(i,j)= ntchrveg(i,j)
-           rootmass_ns(i,j) = rootmass_ns(i,j)- rootns2s_stp(i,j)+ ntchrveg(i,j)
-           rootmass_s(i,j)  = rootmass_s(i,j) + rootns2s_stp(i,j)
+        !>check if there is enough stemmass_ns to accommodate stemns2s_stp
+        if (stemmass_ns(i,j) < stemns2s_stp(i,j)) then
+          !> case 1
+          !>if not take what ever there is respecting min_ns2t_s(sort(j)) and reduce the flux 
+          if(stemmass_ns(i,j) == 0.0) then
+            !> case 1b-1 the ns pool is already empty
+            stemns2s_stp(i,j) = 0.0
+          else if (stemmass_ns(i,j) < (min_ns2t_s(sort(j)) * stemmass(i,j))) then
+            if(ntchsveg(i,j) < 0.0 .and. -ntchsveg(i,j) > ((min_ns2t_s(sort(j)) * stemmass(i,j)) - stemmass_ns(i,j))) then
+              !> case 1b-2 there's not enough ns green stem mass, but we can revise the way ntchsveg(i,j) was applied
+              stemmass_s(i,j) = stemmass_s(i,j) -  ((min_ns2t_s(sort(j)) * stemmass(i,j)) - stemmass_ns(i,j))
+              stemmass_ns(i,j) = stemmass_ns(i,j) + ((min_ns2t_s(sort(j)) * stemmass(i,j)) - stemmass_ns(i,j))
+              stemns2s_stp(i,j) = 0.0
+            else if(ntchsveg(i,j) > 0.0) then
+              stemns2s_stp(i,j) = 0.0
+            else
+              !> case 1b-3 there's not enough ns stem mass and we can't revise so warn
+              stemns2s_stp(i,j) = 0.0
+            end if
+          else
+            !> case 1c take whatever can be taken
+            stemns2s_stp(i,j) = stemmass_ns(i,j) - (min_ns2t_s(sort(j)) * stemmass(i,j))
+            stemmass_s(i,j)  = stemmass_s(i,j) + (stemmass_ns(i,j) - (min_ns2t_s(sort(j)) * stemmass(i,j)))
+            stemmass_ns(i,j) = (min_ns2t_s(sort(j)) * stemmass(i,j))
+          end if
         else
-           rootmass_ns(i,j) = rootmass_ns(i,j)- rootns2s_stp(i,j)+ ntchrveg(i,j)
-           rootmass_s(i,j)  = rootmass_s(i,j) + rootns2s_stp(i,j)
+          !> case 2
+          !> if there is then run the standard case
+          stemmass_ns(i,j) = stemmass_ns(i,j) - stemns2s_stp(i,j)
+          stemmass_s(i,j)  = stemmass_s(i,j) + stemns2s_stp(i,j)
         end if
-        !
-        !> Root updates are now complete so recreate the total root pool
-        rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
+
+        !> stem updates are now complete so recreate the total stem pool
+        stemmass(i,j) = stemmass_ns(i,j) + stemmass_s(i,j)
 
         ! Converting  to u-mol c/m^2.day
            leafns2s(i,j) = leafns2s_stp(i,j) * 963.62

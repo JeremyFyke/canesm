@@ -1,3 +1,5 @@
+- 2024-12-18: Added CLASSIC Ncycle_on capability
+    - see CanESM5 #500
 - 2024-12-17: Various QOL updates:
     - by default, ESM and AMIP runs now only execute a portion of the cmorization. The full conversion
       can be executed by toggling the new full_cmorization switch in canesm.cfg
