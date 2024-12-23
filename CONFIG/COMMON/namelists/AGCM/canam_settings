@@ -273,6 +273,8 @@
       scheme_deep_conv = "ZM"                  ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
                                                ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
 
+      phys_init_mode = .false.                 ! If true, the Physics runs in initialization mode (no restart)
+
 /
 
 ! Set configurations used to debug CanAM
