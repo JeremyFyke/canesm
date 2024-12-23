@@ -44,7 +44,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
                                rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
                                iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_GA, &
-                               PSISAT, BI, DSL, DSLC, RB, AVE_SM_FUNC)  
+                               PSISAT, BI, DSL, DSLC, RB, AVE_SM_FUNC, use_tke)  
 
   !
   !     * SEP 16/20 - G.Meyer.    Pass additional variables to energyBudgetPrep, 
@@ -490,6 +490,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   !
   real, intent(inout) :: RB(ILG) !< Leaf boundary resistance of vegetation \f$[s m^{-1}]\f$
   !     * INTERNAL WORK ARRAYS FOR THIS ROUTINE.
+
+  logical, intent(in) :: use_tke
   !
   real :: VA    (ILG), ZRSLDM(ILG), ZRSLDH(ILG), ZRSLFM(ILG), &
           ZRSLFH(ILG), ZDSLM (ILG), ZDSLH (ILG), TPOTA (ILG), &
@@ -991,7 +993,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancsmoss, rmlcsmoss, iday, pdd, REDCOEFF_VCMAX, &
                           GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CS, &
-                          CEVAPC, RSOILC, AVE_SM_FUNC_CS)	
+                          CEVAPC, RSOILC, AVE_SM_FUNC_CS, use_tke)	
 
     call snowTempUpdate(GSNOWC, TSNOCS, WSNOCS, RHOSCS, QMELTC, & ! Formerly TSPOST
                         GZROCS, TSNBOT, HTCS, HMFN, &
@@ -1166,7 +1168,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                             DCFLXM, CFLUXM, WZERO, TRTOPG, AC, BC, &
                             LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
                             ipeatland, co2conc, pressg, Cmossmas, dmoss, &
-                            angsmoss, rmlgsmoss, iday, DAYL, pdd, RSOIL)
+                            angsmoss, rmlgsmoss, iday, DAYL, pdd, RSOIL, use_tke)
     !
     call snowTempUpdate(GSNOWG, TSNOGS, WSNOGS, RHOSGS, QMELTG, & ! Formerly TSPOST
                         GZROGS, TSNBOT, HTCS, HMFN, &
@@ -1350,7 +1352,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                           ancmoss, rmlcmoss, iday, pdd, REDCOEFF_VCMAX, &
                           GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_CG, &
-                          CEVAPC, RSOILC, AVE_SM_FUNC_CG)
+                          CEVAPC, RSOILC, AVE_SM_FUNC_CG, use_tke)
 
     !
     !  * CALCULATE GRID AVERAGED VCMAX0 and AVE_SM_FUNC USING VALUES FROM CANOPY/SNOW AND CANOPY/GROUND
@@ -1526,7 +1528,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                             DCFLXM, CFLUXM, WZERO, TRTOPG, AC, BC, &
                             LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
                             ipeatland, co2conc, pressg, Cmossmas, dmoss, &
-                            angmoss, rmlgmoss, iday, DAYL, pdd, RSOIL)
+                            angmoss, rmlgmoss, iday, DAYL, pdd, RSOIL, use_tke)
     !
     call soilHeatFluxCleanup(TBARG, G12G, G23G, TPONDG, GZEROG, QFREZG, GCONST, & ! Formerly TNPOST
                              GCOEFF, TBAR, TCTOPG, TCBOTG, HCPG, ZPOND, TSURX, &
