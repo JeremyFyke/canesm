@@ -1,3 +1,10 @@
+- 2024-12-23: Prep for v6.0-a4.0
+   - GEM merges !683, !686, !717 (below)
+   - !683 introduces climate changes due to fixing bus alignment issues in GEM
+   - !686 alters the setting of the random seed, and the ability to differentiate run_start from start
+   - NEMO merges: !707, !708, !709, !722, !671, !721 (see below)
+      - Important is that !671 changes flux distribution over sea-ice categories, which appears to lead to dramatic growth,
+        under current tuning, but is physically more correct (realistic GTIs). 
 - 2024-12-23: Ocean changes for v6.0-a3.4:
    - runoff vertical distribution `ln_rn_depth = true`
    - Heat correction of E-P-R now works by warming P and cooling E
@@ -7,8 +14,8 @@
    - Quadratic bottom drag `ln_non_lin = true`
    - increase viscosity `rn_Uv` to 0.2
    - 3D viscosity scheme `nn_ahm_ijk_t = 30`, with `rn_ahm_ratio = 0.5`
-- 2024-12-18: Added CLASSIC Ncycle_on capability
-    - see CanESM5 #500
+- 2024-12-18: Added CLASSIC Ncycle_on capability and some parameter changes 
+    - see CanESM5 #500  / !717
 - 2024-12-17: Various QOL updates:
     - by default, ESM and AMIP runs now only execute a portion of the cmorization. The full conversion
       can be executed by toggling the new full_cmorization switch in canesm.cfg
