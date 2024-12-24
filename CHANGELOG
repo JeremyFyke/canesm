@@ -1,3 +1,9 @@
+- 2024-12-24: Ocean changes for v6.0-a3.4:
+  - Internal Wave Mixing (IWM) and deactivate `ln_zdftmx` and `ln_zdflwm`
+  - Quadratic bottom drag `ln_non_lin = true`
+  - increase viscosity `rn_Uv` to 0.2
+  - 3D viscosity scheme `nn_ahm_ijk_t = 30`, with `rn_ahm_ratio = 0.5`
+
 - 2024-07-04: NEMO rebuild and history save lists were collapsed into single lists formatted like
                 "${freq}_${suffix}" to be consistent with other filelists.
 
