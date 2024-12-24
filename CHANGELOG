@@ -1,5 +1,9 @@
-- 2024-12-18: Added CLASSIC Ncycle_on capability
-    - see CanESM5 #500
+- 2024-12-23: Prep for v6.0-a4.0
+   - Merges !683, !686, !717 (below)
+   - !683 introduces climate changes due to fixing bus alignment issues in GEM
+   - !686 alters the setting of the random seed, and the ability to differentiate run_start from start
+- 2024-12-18: Added CLASSIC Ncycle_on capability and some parameter changes 
+    - see CanESM5 #500  / !717
 - 2024-12-17: Various QOL updates:
     - by default, ESM and AMIP runs now only execute a portion of the cmorization. The full conversion
       can be executed by toggling the new full_cmorization switch in canesm.cfg
