@@ -75,12 +75,12 @@ subroutine DRCOEF2(cdm,cdh,rib,cflux,qg,qa,zomin,zohin, &
 
   !     * output arrays.
 
-  real, intent(inout) :: cdm    (ilg) !< stability-dependent drag coefficient for momentum
+  real, intent(out) :: cdm    (ilg) !< stability-dependent drag coefficient for momentum
  ! real, intent(inout) :: z0_momentum    (ilg) !< surface roughness length for momentum
  ! real, intent(inout) :: z0_heat    (ilg) !< surface roughness length for heat
-  real, intent(inout) :: cdh    (ilg) !< stability-dependent drag coefficient for heat
+  real, intent(out) :: cdh    (ilg) !< stability-dependent drag coefficient for heat
   real, intent(inout) :: rib    (ilg) !< Bulk Richardson number
-  real, intent(inout) :: cflux  (ilg) !< cd * mod(v), bounded by free-convective limit: term in momentum flux (surface stress) calculations
+  real, intent(out) :: cflux  (ilg) !< cd * mod(v), bounded by free-convective limit: term in momentum flux (surface stress) calculations
 
   !     * input arrays.
 
@@ -290,7 +290,7 @@ subroutine DRCOEF2(cdm,cdh,rib,cflux,qg,qa,zomin,zohin, &
           else
             zom(i)=zomin(i)
             zoh(i)=zohin(i)
-      end if
+          end if
           zoln=log(zoh(i))
           zmln=log(zom(i))
           if (rib(i)<0.0) then
