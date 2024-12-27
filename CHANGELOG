@@ -1,3 +1,5 @@
+- 2025-01-03: Ground temperature over the sea ice is now calculated within the sea ice module `SI3` during ESM and AMIP simulations.
+
 - 2024-12-20: New river routing scheme (#390) that is implemented in the coupler and uses a higher resolution 0.5 degree grid.
 
 - 2024-11-14: The ocean model got updated to NEMO4.2 which include the changes below:
