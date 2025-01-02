@@ -257,7 +257,7 @@ comp-ans-ESM-piControl_v52:
         START_YEAR: 2003
         RESTART_RUNID: c6a1-amip-dyn-init
         RESTART_BRANCH_TIME: 2002_m12
-        CANAM_v51_SETTINGS: "off"
+        CANAM_V51_SETTINGS: "off"
 
 setup-AMIP-dev_v52:
     <<: *AMIP-dev_v52_config
