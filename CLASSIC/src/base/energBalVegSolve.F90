@@ -29,7 +29,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                              DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                              anmoss, rmlmoss, iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, &
                              NGLEAFMAS, Ncycle_on, VCMAX0, &
-                             CEVAPC, RSOILC, AVE_SM_FUNC, use_tke)
+                             CEVAPC, RSOILC, AVE_SM_FUNC)
   !
   !     * APR  1/22 - G.Meyer     Include effects of dry surface layer (DSL) parameterization
   !     *                         on latent heat flux and thermal conductivity (loop 125).
@@ -361,8 +361,6 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real, intent(in) :: REDCOEFF_VCMAX(ILG,ICTEM) !< Reduction coefficient of the VCMAX0
   logical, intent(in) :: Ncycle_on              !< True if simulation includes Nitrogen Cycle processes
   real, intent(out) :: AVE_SM_FUNC(ILG,ICTEM)  !< Soil mositure stress function, (unitless) FOR EACH PFT
-
-  logical, intent(in) :: use_tke
 
 
   !-----------------------------------------------------------------------
@@ -1087,7 +1085,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
     if (ISLFD < 2) then
       call DRCOEF2(CDM, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
                    CRIB, TVRTAC, TVIRTA, VA, FI, ITER, &
-                   ILG, IL1, IL2, use_tke)
+                   ILG, IL1, IL2)
     else
       call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
                      UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
@@ -1474,7 +1472,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
       if (ISLFD < 2) then
         call DRCOEF2(CDM, CDH, RIB, CFLUX, QA, QA, ZOSCLM, ZOSCLH, &
                      CRIB, TVIRTC, TVIRTA, VA, FI, IEVAPC, &
-                     ILG, IL1, IL2, use_tke)
+                     ILG, IL1, IL2)
       else
         call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
                        UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
@@ -1626,7 +1624,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
     if (ISLFD < 2) then
       call DRCOEF2(CDM, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
                    CRIB, TVRTAC, TVIRTA, VA, FI, ITER, &
-                   ILG, IL1, IL2, use_tke)
+                   ILG, IL1, IL2)
     else
       call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
                      UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &

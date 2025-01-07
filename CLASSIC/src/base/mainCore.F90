@@ -45,7 +45,7 @@ contains
   !!     through use statements for modules:
 
   subroutine main_core_driver(class_gat, class_rot, vrot, vgat, ctem_tile, tracer, &
-                              nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N, use_tke)
+                              nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N)
 
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
                                    c_switch
@@ -74,7 +74,6 @@ contains
     integer, intent(in) :: lastDOY !< Initialized to 365 days, can be overwritten later if leap = true and it is a leap year.
     logical, intent(in) :: leapnow !< Leap year flag
     integer, intent(inout) :: N    !< Time loop counter
-    logical, intent(in) :: use_tke !< switch to turn on TKE-boundary layer scheme
 
     type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
     type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
@@ -1173,7 +1172,7 @@ contains
                             rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, &
                             Cmossmasgat, dmossgat, iday, pddgat, redcoeff_vcmaxgat, &
                             GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat, PSISGAT, BIGAT, &
-                            DSL, DSLC, RB, avesmfuncgat, use_tke)
+                            DSL, DSLC, RB, avesmfuncgat)
 
     !-----------------------------------------------------------------------
     !          * WATER BUDGET CALCULATIONS.

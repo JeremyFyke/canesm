@@ -19,7 +19,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
                                LZZ0, LZZ0T, FM, FH, ITER, NITER, JEVAP, KF, &
                                ipeatland, co2conc, pressg, Cmossmas, &
                                dmoss, anmoss, rmlmoss, iday, daylength, pdd, &
-                               RSOIL, use_tke) 
+                               RSOIL) 
   !
   !     * OCT 29/20 - G. MEYER. Include effects of dry surface layer (DSL)
   !                             parameterization on  latent heat flux.
@@ -235,9 +235,6 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
                          WZERO (ILG)
   !
   integer, intent(inout) :: ITER(ILG), NITER(ILG), JEVAP (ILG), KF(ILG)
-
-  ! Logicals
-  logical, intent(in) :: use_tke
   !
   !     * TEMPORARY VARIABLES.
   !
@@ -506,7 +503,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     if (ISLFD < 2) then
       call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
                    CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
-                   ILG, IL1, IL2, use_tke)
+                   ILG, IL1, IL2)
     else
       call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
                      UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
@@ -771,7 +768,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
       if (ISLFD < 2) then
         call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
                      CRIB, TVIRTS, TVIRTA, VA, FI, JEVAP, &
-                     ILG, IL1, IL2, use_tke)
+                     ILG, IL1, IL2)
       else
         call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
                        UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
@@ -851,7 +848,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     if (ISLFD < 2) then
       call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
                    CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
-                   ILG, IL1, IL2, use_tke)
+                   ILG, IL1, IL2)
     else
       call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
                      UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &

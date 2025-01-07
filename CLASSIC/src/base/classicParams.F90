@@ -159,6 +159,8 @@ module classicParams
   ! these can be removed here
   real, parameter :: rmos1 = 16.0
   real, parameter :: rmos2 = 16.0
+
+  logical :: use_tke = .false.
   ! --------------------------------------------------------------
 
   ! Originally read from netcdf initialization now made static
