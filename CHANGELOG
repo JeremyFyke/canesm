@@ -1,3 +1,7 @@
+- 2025-01-08: CanAM Physics updates (RT scheme updates, new (AED) convective, and new aerosols emission sectors)
+   - Merge latest (as of 2025-01-07) v5.2_release branch into v6.0_release (via prep-v60a4_gem branch)
+   - Updated Physics model namelist settings; now features AED convective scheme and new aerosols emission sectors by default
+   - Add new forcing files for the new aerosols emission sectors (for use with "switch_new_lltrans=.true.")
 - 2024-12-23: Prep for v6.0-a4.0
    - Merges !683, !686, !717 (below)
    - !683 introduces climate changes due to fixing bus alignment issues in GEM
