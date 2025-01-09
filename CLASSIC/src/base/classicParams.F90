@@ -150,7 +150,17 @@ module classicParams
 
   !> Logical switch for using constant allocation factors (default value is false)
   logical :: consallo = .false.
-  
+
+
+  ! * Monin-Obukov stability theory parameters.
+  ! * These are used in routines vrtdftke.f and drcoef.f.
+  ! COMMENT: CARSTEN will move these in the new atmospheric surface layer module in which 
+  ! stability functions are defined. Once that is harmonized with CLASSIC drag coefficient calculations 
+  ! these can be removed here
+  real, parameter :: rmos1 = 16.0
+  real, parameter :: rmos2 = 16.0
+
+  logical :: use_tke = .false.
   ! --------------------------------------------------------------
 
   ! Originally read from netcdf initialization now made static
