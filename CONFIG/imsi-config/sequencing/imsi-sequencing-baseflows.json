@@ -9,7 +9,7 @@
                         "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "480GB",
+                            "memory" : "430GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "240",
@@ -286,7 +286,7 @@
                         "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "480GB",
+                            "memory" : "430GB",
                             "wallclock" : "120",
                             "nodes" : "",
                             "processors" : "320",
