@@ -741,6 +741,7 @@ module classicParams
     !! regions referenced by the indexes, not coordinates, when running a sub-region
     logical :: ctem_on          !< True if this run includes the biogeochemistry parameterizations (CTEM)
     logical :: Ncycle_on        !< True if this run includes Nitrogen Cycle processes
+    logical :: EcTResistancePart        !< True to turn the ect resistance switch on
     integer :: metLoop          !< no. of times the meteorological data is to be looped over. this
     !< option is useful to equilibrate CTEM's C pools
     logical :: leap             !< set to true if the meteorological file includes leap years
@@ -930,6 +931,9 @@ module classicParams
     !< if any of these switches is set to 1, the value of the
     !< corresponding parameter calculated by class is overridden by
     !< a user-supplied input value.
+    character(7) :: fracSnowParam !< Switch for snow cover fraction parameterization schemes in the model.
+                                  !! fracSnowParam = 'Default' means using the original default scheme.
+                                  !! fracSnowParam = 'SL12' means using the SL12 scheme (developed by Swenson and Lawrence, 2012).
     integer :: isnoalb !< if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
     !< if it is set to 1, the new four-band routines are used.
     character(350) :: alb4BandParamsFile ! Look up table file for the 4-band albedo parameterization
@@ -938,6 +942,8 @@ module classicParams
     logical :: blackCtransientDep   ! If true, allow time-varying black carbon deposition flux in snow processes (4-band scheme)
     integer :: fixedYearBCDep       ! set the year to use for black carbon deposition flux if blackCtransientDep is false.
     logical :: KsatScalaron         ! If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT)
+    logical :: turbationON
+    logical :: perlayerfireON
 
   end type ctem_switches
 
