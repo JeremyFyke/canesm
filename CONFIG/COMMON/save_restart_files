@@ -193,67 +193,62 @@ if (( save_agcm_files == 1 )); then
     env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} ${uxxx}_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} nocp=no na >> ${access_log_file} 2>&1
 
     # alter the timestamps as necessary
-    #   TODO: refactor this into its own script, so we can potentially have different
-    #           restart prep spectral/GEM
-    if [[ ${date_out} != ${date_in_a} ]]; then
 
-        # Process the Physics Restart (Physics Bus)
-        #------------------------------------------
-        # NOTES:
-        #   all that is required for the physics restart is that we change the date
-        #   in the file name
+    # Process the Physics Restart (Physics Bus)
+    #------------------------------------------
+    # NOTES:
+    #   all that is required for the physics restart is that we change the date
+    #   in the file name. Check if needed before we do
+    gem_date_string=$(printf "%04d%02d%02d.000000" $start_year $start_month 1)
+    phys_input_files=$(find ${agcm_restart} -name "${gemphys_rstrt_inp_prefix}*")
+    for f in ${phys_input_files}; do
+        [[ $f == *"_${gem_date_string}" ]] || mv $f ${f%_*}_${gem_date_string}
+    done
 
-        gem_date_string=$(printf "%04d%02d%02d.000000" $start_year $start_month 1)
-        phys_input_files=$(find ${agcm_restart} -name "${gemphys_rstrt_inp_prefix}*")
-        for f in ${phys_input_files}; do
-            mv $f ${f%_*}_${gem_date_string}
-        done
+    # Process the Dyanamics Restart
+    #-------------------------------
+    # NOTES:
+    #   - this currently requires r.date, which isn't in the source tree
+    #       We will either need to bring in, or think of some other way to handle this
+    #   - FST files rely on "date of origin" and "hour of forecast" (ip2) to determine the actual
+    #       date stamp - "date of validity". When modifying the files, we are able to modify
+    #       the date of origin. Currently, we don't know of a way to consistently reset the hour
+    #       of forecast back to 0, so we need to set the date of origin N hours back, where N is
+    #       the hour of forecast in the parent's file. It IS possible modify ip2 explicitly, but
+    #       when looking at fst2nc or when the model loads the file, it doesn't seem to respect it.
+    #       This is likely cuz there is another combination of vars tha get used (deet and npas
+    #       which represent timestep, and num of time steps, repsectively in the parent run)
+    gemdyn_file=$(find -name "${gemdyn_rstrt_bundle}")
 
-        # Process the Dyanamics Restart
-        #-------------------------------
-        # NOTES:
-        #   - this currently requires r.date, which isn't in the source tree
-        #       We will either need to bring in, or think of some other way to handle this
-        #   - FST files rely on "date of origin" and "hour of forecast" (ip2) to determine the actual
-        #       date stamp - "date of validity". When modifying the files, we are able to modify
-        #       the date of origin. Currently, we don't know of a way to consistently reset the hour
-        #       of forecast back to 0, so we need to set the date of origin N hours back, where N is
-        #       the hour of forecast in the parent's file. It IS possible modify ip2 explicitly, but
-        #       when looking at fst2nc or when the model loads the file, it doesn't seem to respect it.
-        #       This is likely cuz there is another combination of vars tha get used (deet and npas
-        #       which represent timestep, and num of time steps, repsectively in the parent run)
-        gemdyn_file=$(find -name "${gemdyn_rstrt_bundle}")
+    # extract the hour of sim, for the last datestamp, using 'P0' as a representative dyanmics variable
+    hour_of_sim_values=( $( r.fstliste -izfst ${gemdyn_file} -nomvar "P0" -col 4 ) )
+    final_hour_of_sim_in_parent=0
+    for hr in "${hour_of_sim_values[@]}"; do
+        if (( hr > final_hour_of_sim_in_parent )); then
+            final_hour_of_sim_in_parent=${hr}
+        fi
+    done
+    echo "Final hour of sim. in parent gemdyn file : $final_hour_of_sim_in_parent"
 
-        # extract the hour of sim, for the last datestamp, using 'P0' as a representative dyanmics variable
-        hour_of_sim_values=( $( r.fstliste -izfst ${gemdyn_file} -nomvar "P0" -col 4 ) )
-        final_hour_of_sim_in_parent=0
-        for hr in "${hour_of_sim_values[@]}"; do
-            if (( hr > final_hour_of_sim_in_parent )); then
-                final_hour_of_sim_in_parent=${hr}
-            fi
-        done
-        echo "Final hour of sim. in parent gemdyn file : $final_hour_of_sim_in_parent"
+    # get the offset date (desired timestemp - hour of sim)
+    offset_date=$(r.date $gem_date_string -${final_hour_of_sim_in_parent}H)
+    echo "Setting date of origin to $offset_date in gemdyn file"
 
-        # get the offset date (desired timestemp - hour of sim)
-        offset_date=$(r.date $gem_date_string -${final_hour_of_sim_in_parent}H)
-        echo "Setting date of origin to $offset_date in gemdyn file"
+    # now encode the offset date into a cmc date stamp
+    gem_encoded_date_stamp=$(r.date $offset_date)
 
-        # now encode the offset date into a cmc date stamp
-        gem_encoded_date_stamp=$(r.date $offset_date)
+    # create an editfst directive to modify the date of origin
+    directive_file=tmp_gemdyn_datestamp_change.directive
+    echo " desire("P",-1,-1,-1,-1,-1)"                          >  $directive_file # select all non-positional fields
+    echo " zap(-1,-1,-1,${gem_encoded_date_stamp},-1,-1,-1)"    >> $directive_file # change the date
+    echo " stdcopi(-1)"                                         >> $directive_file # copy fields
+    echo " desire("X",-1,-1,-1,-1,-1)"                          >> $directive_file # select positional fields
+    echo " stdcopi(-1)"                                         >> $directive_file # add them to file
 
-        # create an editfst directive to modify the date of origin
-        directive_file=tmp_gemdyn_datestamp_change.directive
-        echo " desire("P",-1,-1,-1,-1,-1)"                          >  $directive_file # select all non-positional fields
-        echo " zap(-1,-1,-1,${gem_encoded_date_stamp},-1,-1,-1)"    >> $directive_file # change the date
-        echo " stdcopi(-1)"                                         >> $directive_file # copy fields
-        echo " desire("X",-1,-1,-1,-1,-1)"                          >> $directive_file # select positional fields
-        echo " stdcopi(-1)"                                         >> $directive_file # add them to file
-
-        # modify the file, creating a new one, and then overwrite the old one
-        editfst -s $gemdyn_file -d ${gemdyn_file}.new -i $directive_file > .editfst$$.log 2>&1
-        rm $directive_file $gemdyn_file
-        mv ${gemdyn_file}.new ${gemdyn_file}
-    fi
+    # modify the file, creating a new one, and then overwrite the old one
+    editfst -s $gemdyn_file -d ${gemdyn_file}.new -i $directive_file > .editfst$$.log 2>&1
+    rm $directive_file $gemdyn_file
+    mv ${gemdyn_file}.new ${gemdyn_file}
 
     # save
     save ${agcm_restart} ${agcm_restart}

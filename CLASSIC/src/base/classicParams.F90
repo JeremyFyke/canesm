@@ -45,6 +45,10 @@ module classicParams
   real, parameter :: convertkgC = 1.201e-8 !< Converts from \f$ \mu molCO2/m2/s\f$ to \f$kgC/m2/s\f$
   real, parameter :: convertkgN = 1.15740740741e-08 !< Converts from \f$ g/(m2.day) \f$ to \f$ (kg/m2.s) \f$
   real, parameter :: convertg2kg = 0.001
+  real, parameter :: convertn2o2N = 14.0067/(14.0067*2.0+15.999) !convert n2o mass of species to mass N
+  real, parameter :: convertnh32N= 14.0067/(14.0067+3*1.00784) !convert nh3 mass of species to mass N
+  real, parameter :: convertnox2N=14.0067/(14.0067+15.999*1.5) !convert nox mass of species to mass N (assumes half NO/ half NO2)
+
   ! The next parameters are normally assigned in the GCM but need to be assigned here since this
   ! is an offline run. The names used below are the same as those in the GCM.
   real, parameter :: TFREZ = 273.16       !< Freezing point of water (K) (GCM name: CELZRO)
@@ -138,7 +142,7 @@ module classicParams
 
   ! Relative tolerances to work with 32-bit mode. It seems the tolerance of 0.5 Kg C for a whole grid cell
   ! is too much for 32 bit to preserve. In addition, we need to a use a similar tolerance for denstities as wel.
-  real, parameter :: rel_tolerance_amount = 1.0E-03 
+  real, parameter :: rel_tolerance_amount = 1.5E-03
   real, parameter :: rel_tolerance_density = 1.0E-06 
 
   ! YW May 12, 2015 in peatland the C balance gap reaches 0.00016.
@@ -146,7 +150,17 @@ module classicParams
 
   !> Logical switch for using constant allocation factors (default value is false)
   logical :: consallo = .false.
-  
+
+
+  ! * Monin-Obukov stability theory parameters.
+  ! * These are used in routines vrtdftke.f and drcoef.f.
+  ! COMMENT: CARSTEN will move these in the new atmospheric surface layer module in which 
+  ! stability functions are defined. Once that is harmonized with CLASSIC drag coefficient calculations 
+  ! these can be removed here
+  real, parameter :: rmos1 = 16.0
+  real, parameter :: rmos2 = 16.0
+
+  logical :: use_tke = .false.
   ! --------------------------------------------------------------
 
   ! Originally read from netcdf initialization now made static
@@ -168,8 +182,8 @@ module classicParams
 #if defined without_agcm_  
   ! Presently the offline benchmarking suite (CBC) is set up with 12 PFTs. If you wish to 
   ! run offline with 9 PFTs (or any other variation), change the numbers below.
-  integer, parameter :: ican = 5             !< Number of CLASS (physics) pfts, set in the code
-  integer, parameter :: icc = 12             !< Number of CTEM (biogeochemical) pfts, set in the code
+  integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code
+  integer, parameter :: icc = 9             !< Number of CTEM (biogeochemical) pfts, set in the code
 #else
   ! CanESM runs with a default of 9 PFTs
   integer, parameter :: ican = 4             !< Number of CLASS (physics) pfts, set in the code

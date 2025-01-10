@@ -164,6 +164,8 @@ function check_CanDIAG_compilation_and_store_execs(){
     #   GEM dev system
     local bin_exists
     local target
+    local failures_noted_in_compilation
+    failures_noted_in_compilation=0
     bin_exists=0
     find $CANESM_SRC_ROOT/CanDIAG/build -name "bin" | grep . > /dev/null && bin_exists=1
     if (( bin_exists == 1 )); then
@@ -174,6 +176,12 @@ function check_CanDIAG_compilation_and_store_execs(){
                 >&2 echo "Produced a BROKEN link in CanDIAG/build/bin!"
                 return 0
             fi
+        fi
+
+        grep "compilation aborted" $candiag_bld_log | grep . > /dev/null && failures_noted_in_compilation=1
+        if (( failures_noted_in_compilation == 1 )); then
+            >&2 echo "Failures in CanDIAG compilation!!!!"
+            return 0
         fi
 
         # create link back to CanDIAG/build/bin
@@ -431,6 +439,8 @@ canam_bld_log="${WRK_DIR}/.compile-canam_$$.log"
 cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
+
+# compile
 echo "Compiling!"
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
@@ -449,6 +459,8 @@ if (( compile_candiag == 1 )); then
     ( compile_CanDIAG > $candiag_bld_log 2>&1) &
 fi
 wait
+
+# check status and store execs
 if (( compile_agcm == 1 )); then
     check_CanAM_compilation_and_store_execs
 fi
@@ -460,6 +472,14 @@ if (( compile_nemo == 1 )); then
 fi
 if (( compile_candiag == 1 )); then
     check_CanDIAG_compilation_and_store_execs
+fi
+
+# add link to exec dir in WRK_DIR if not present to
+#   - satisfy RTEXBLS in old envs :(
+#   - give users a way to inspect execs
+exec_dir_name=$(basename $EXEC_STORAGE_DIR)
+if [[ ! -e ${WRK_DIR}/${exec_dir_name} ]]; then
+    ln -s ${EXEC_STORAGE_DIR} ${WRK_DIR}/${exec_dir_name}
 fi
 
 echo "Compilation complete! See .compile_*.log files for errors"
