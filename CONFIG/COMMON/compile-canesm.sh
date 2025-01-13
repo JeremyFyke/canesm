@@ -453,7 +453,7 @@ if (( compile_nemo == 1 )); then
     build_pids="$build_pids $!:OCN"
 fi
 if (( compile_candiag == 1 )); then
-    echo "  compiling CanDIAG lib ..."
+    echo "  linking to reference or compiling CanDIAG lib ..."
     ( compile_CanDIAG > $candiag_bld_log 2>&1) &
     build_pids="$build_pids $!:CanDIAG"
 fi
