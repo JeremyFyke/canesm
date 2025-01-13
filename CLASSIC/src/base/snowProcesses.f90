@@ -294,43 +294,42 @@ contains
             FSNOW(I) = MAX(0.,MIN(1.,1. - ((1.0 - TANH(0.1 * &
                     (SNO(I) - SNOPRE(I)))) * (1. - FSNOPRE(I)))))
             maxSNO(I) = MAX(0.,SNO(I) / (0.5 * (COS(PI * (1. - &
-                     MAX(FSNOW(I),1.E-5))** (1. / TOPOIND)) + 1.)))
+                     MAX(FSNOW(I),2.0E-3))** (1. / TOPOIND)) + 1.)))
           else if (SNO(I) < SNOPRE(I)) then
             if (SNO(I) > 0. .and. maxSNO(I) < 1.E-5) then 
                maxSNO(I) = MAX(0.,SNOPRE(I) / (0.5 * (COS(PI * (1. - &
-                      MAX(FSNOW(I),1.E-5)) ** (1. / TOPOIND)) + 1.)))
+                      MAX(FSNOW(I),2.E-3)) ** (1. / TOPOIND)) + 1.)))
             end if
             if (SNO(I) > maxSNO(I)) then 
                FSNOW(I) = MAX(0.,MIN(1.,1. - ((1.0 - TANH(0.1 * &
                    (SNO(I) - maxSNO(I)))) * (1. - FSNOPRE(I)))))
                maxSNO(I) = MAX(0.,SNO(I) / (0.5 * (COS(PI * (1. - &
-                      MAX(FSNOW(I),1.E-5)) ** (1. / TOPOIND)) + 1.)))
+                      MAX(FSNOW(I),2.E-3)) ** (1. / TOPOIND)) + 1.)))
             endif
                 
         !Use recession curve        
-          FSNOW(I) = MAX(0.,MIN(1.,1. - ((1./PI) * ACOS(2. * SNO(I) / &
-                   maxSNO(I) - 1.)) ** TOPOIND))
+            FSNOW(I) = MAX(0.,MIN(1.,1. - ((1./PI) * ACOS(2. * SNO(I) / &
+                       maxSNO(I) - 1.)) ** TOPOIND))
           else 
-          FSNOW(I) = FSNOPRE(I)
-          maxSNO(I) = MAX(0.,SNO(I) / (0.5 * (COS(PI * (1. - &
-                     MAX(FSNOW(I),1.E-5))** (1. / TOPOIND)) + 1.)))
+            FSNOW(I) = FSNOPRE(I)
+            maxSNO(I) = MAX(0.,SNO(I) / (0.5 * (COS(PI * (1. - &
+                      MAX(FSNOW(I),2.E-3))** (1. / TOPOIND)) + 1.)))
           endif
-       FSNOW(I)=MAX(FSNOW(I),1.E-5)
-       maxSNO(I) = MAX(0.,MIN(maxSNO(I),1.E+6))
+          maxSNO(I) = MAX(0.,MIN(maxSNO(I),1.E+6))
        else !(ISAND == -4)
           ZSNOW(I) = SNO(I) / RHOSNO(I)
           if (ZSNOW(I) >= (SNOLIM(I) - 0.00001)) then
-          FSNOW(I) = 1.0
+             FSNOW(I) = 1.0
           else
-          FSNOW(I) = ZSNOW(I) / SNOLIM(I)
-          ZSNOW(I) = SNOLIM(I)
+             FSNOW(I) = ZSNOW(I) / SNOLIM(I)
+             ZSNOW(I) = SNOLIM(I)
           end if   
        end if   
        FSNOW(I)=MAX(FSNOW(I),1.E-5)
-      else
+     else
          ZSNOW(I) = 0.0
          FSNOW(I) = 0.0   
-    end if
+     end if
 
   end do
 
