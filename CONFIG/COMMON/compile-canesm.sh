@@ -476,7 +476,8 @@ if ! [[ -z "$failures" ]]; then
     exit 1
 fi
 
-# check status and store execs
+# check for specific executables and directories and store them in the
+#   proper location
 if (( compile_agcm == 1 )); then
     check_CanAM_compilation_and_store_execs
 fi
