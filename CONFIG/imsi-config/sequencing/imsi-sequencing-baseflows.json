@@ -18,19 +18,17 @@
                         }
                     },
                     "rebuild_agcm_tiles" : {
-                        "jobscript" : "gcmpak.sh",
                         "depends_on" : "model_run",
                         "resources" : {
-                            "memory" : "32GB",
+                            "memory" : "183GB",
                             "wallclock" : "120",
                             "nodes" : "",
-                            "processors" : "1",
+                            "processors" : "80",
                             "mpiprocs" : "",
                             "ompthreads" : ""
                         }
                     },
                     "rebuild_ocean_tiles" : {
-                        "jobscript" : "nemo_rebuild.sh",
                         "depends_on" : "model_run",
                         "resources" :{
                             "memory" : "4GB",
@@ -39,6 +37,14 @@
                             "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : ""
+                        }
+                    },
+                    "convert_agcm_data_format" : {
+                        "depends_on" : "rebuild_agcm_tiles",
+                        "resources": {
+                            "memory" : "30GB",
+                            "wallclock" : "120",
+                            "processors" : "30"
                         }
                     },
                     "agcm_runtime_diag" : {
@@ -158,7 +164,6 @@
                 "base_flow" : "canam_split_job_flow",
                 "jobs" : {
                     "model_run" : {
-                        "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
                             "memory" : "160GB",
@@ -170,7 +175,6 @@
                         }
                     },
                     "rebuild_agcm_tiles" : {
-                        "jobscript" : "gcmpak.sh",
                         "depends_on" : "model_run",
                         "resources" : {
                             "memory" : "32GB",
@@ -179,6 +183,14 @@
                             "processors" : "1",
                             "mpiprocs" : "",
                             "ompthreads" : ""
+                        }
+                    },
+                    "convert_agcm_data_format" : {
+                        "depends_on" : "rebuild_agcm_tiles",
+                        "resources": {
+                            "memory" : "30GB",
+                            "wallclock" : "120",
+                            "processors" : "30"
                         }
                     },
                     "agcm_runtime_diag" : {

@@ -49,6 +49,12 @@
                             "queue": "development"
                         }
                     },
+                    "convert_agcm_data_format" : {
+                        "resources" : {
+                            "machine" : "ppp6",
+                            "queue" : "development"
+                        }
+                    },
                     "agcm_runtime_diag" : {
                         "resources" : {
                             "machine" : "ppp6",
@@ -156,6 +162,12 @@
                         "resources" : {
                             "machine" : "ppp6",
                             "queue": "development"
+                        }
+                    },
+                    "convert_agcm_data_format" : {
+                        "resources" : {
+                            "machine" : "ppp6",
+                            "queue" : "development"
                         }
                     },
                     "agcm_runtime_diag" : {
@@ -341,6 +353,12 @@
                             "queue": "development"
                         }
                     },
+                    "convert_agcm_data_format" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue" : "development"
+                        }
+                    },
                     "agcm_runtime_diag" : {
                         "resources" : {
                             "machine" : "ppp5",
@@ -450,11 +468,10 @@
                             "queue": "development"
                         }
                     },
-                    "rebuild_ocean_tiles" : {
-                        "resources" :{
+                    "convert_agcm_data_format" : {
+                        "resources" : {
                             "machine" : "ppp5",
-                            "wallclock" : "240",
-                            "queue": "development"
+                            "queue" : "development"
                         }
                     },
                     "agcm_runtime_diag" : {
