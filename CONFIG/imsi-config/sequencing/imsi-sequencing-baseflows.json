@@ -6,14 +6,11 @@
                 "base_flow" : "canesm_split_job_flow",
                 "jobs" : {
                     "model_run" : {
-                        "jobscript" : "gcmrun.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "430GB",
-                            "wallclock" : "120",
-                            "nodes" : "",
-                            "processors" : "240",
-                            "mpiprocs" : "",
+                            "memory" : "3029GB",
+                            "wallclock" : "180",
+                            "processors" : "560",
                             "ompthreads" : ""
                         }
                     },
