@@ -178,12 +178,6 @@ function check_CanDIAG_compilation_and_store_execs(){
             fi
         fi
 
-        grep "compilation aborted" $candiag_bld_log | grep . > /dev/null && failures_noted_in_compilation=1
-        if (( failures_noted_in_compilation == 1 )); then
-            >&2 echo "Failures in CanDIAG compilation!!!!"
-            return 0
-        fi
-
         # create link back to CanDIAG/build/bin
         echo "Produced CanDIAG/build/bin!"
         echo "  creating link in ${EXEC_STORAGE_DIR}.."
@@ -442,25 +436,50 @@ candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
 
 # compile
 echo "Compiling!"
+build_pids=""
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
     ( compile_CanAM   > $canam_bld_log 2>&1)   &
+    build_pids="$build_pids $!:AGCM"
 fi
 if (( compile_coupler == 1)); then
     echo "  compiling Coupler ..."
     ( compile_CanCPL  > $cancpl_bld_log 2>&1)  &
+    build_pids="$build_pids $!:CPL"
 fi
 if (( compile_nemo == 1 )); then
     echo "  compiling Ocean ..."
     ( compile_CanNEMO > $cannemo_bld_log 2>&1) &
+    build_pids="$build_pids $!:OCN"
 fi
 if (( compile_candiag == 1 )); then
-    echo "  compiling CanDIAG lib ..."
+    echo "  linking to reference or compiling CanDIAG lib ..."
     ( compile_CanDIAG > $candiag_bld_log 2>&1) &
+    build_pids="$build_pids $!:CanDIAG"
 fi
-wait
 
-# check status and store execs
+# check for any failures
+failures=""
+for build_pid in $build_pids; do
+    pid=${build_pid%:*}
+    buildname=${build_pid#*:}
+    if ! wait "$pid"; then
+        failures="$failures $buildname"
+    fi
+done
+if ! [[ -z "$failures" ]]; then
+	>&2 echo ""
+    >&2 echo "!!!! Failures detected in build process(es) !!!!"
+    for f in $failures; do
+        >&2 echo "  $f"
+    done
+	>&2 echo ""
+    >&2 echo "See .compile_*.log files for errors"
+    exit 1
+fi
+
+# check for specific executables and directories and store them in the
+#   proper location
 if (( compile_agcm == 1 )); then
     check_CanAM_compilation_and_store_execs
 fi
@@ -482,4 +501,4 @@ if [[ ! -e ${WRK_DIR}/${exec_dir_name} ]]; then
     ln -s ${EXEC_STORAGE_DIR} ${WRK_DIR}/${exec_dir_name}
 fi
 
-echo "Compilation complete! See .compile_*.log files for errors"
+echo "Compilation complete!"
