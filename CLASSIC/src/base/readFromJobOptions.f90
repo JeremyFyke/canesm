@@ -109,6 +109,7 @@ contains
 
     ! ctem model switches
 
+    logical, pointer :: EcTResistancePart
     integer, pointer :: metLoop
     logical, pointer :: ctem_on
     logical, pointer :: Ncycle_on
@@ -187,6 +188,7 @@ contains
     integer, pointer :: IALC
     integer, pointer :: IALS
     integer, pointer :: IALG
+    character(:), pointer :: fracSnowParam
     integer, pointer :: isnoalb
     character(:), pointer :: alb4BandParamsFile
     character(:), pointer :: blackCarbonFile
@@ -215,11 +217,14 @@ contains
     logical, pointer :: doHhOutput      !< Switch for making half hourly output files
     logical, pointer :: doChecksums
     character(:), pointer :: Comment    !< Comment about the run that will be written to the output netcdfs
+    logical, pointer :: turbationON
+    logical, pointer :: perlayerfireON
 
     ! Order of the namelist and order in the file don't have to match.
 
     namelist /joboptions/ &
         projectedGrid, &
+        EcTResistancePart, &
         metLoop, &
         readMetStartYear, &
         readMetEndYear, &
@@ -290,6 +295,7 @@ contains
         IALC, &
         IALS, &
         IALG, &
+        fracSnowParam, &
         isnoalb, &
         alb4BandParamsFile, &
         blackCdepon, &
@@ -315,11 +321,14 @@ contains
         JMOSTY, &
         doAnnualOutput, &
         doChecksums, &
-        Comment
+        Comment, &
+        perlayerfireON, &
+        turbationON
 
     ! Point pointers:
     projectedGrid   => c_switch%projectedGrid
     metLoop         => c_switch%metLoop
+    EcTResistancePart => c_switch%EcTResistancePart
     readMetStartYear=> c_switch%readMetStartYear
     readMetEndYear  => c_switch%readMetEndYear
     ctem_on         => c_switch%ctem_on
@@ -387,6 +396,7 @@ contains
     IALC            => c_switch%IALC
     IALS            => c_switch%IALS
     IALG            => c_switch%IALG
+    fracSnowParam   => c_switch%fracSnowParam
     isnoalb         => c_switch%isnoalb
     alb4BandParamsFile => c_switch%alb4BandParamsFile
     blackCarbonFile => c_switch% blackCarbonFile
@@ -412,6 +422,8 @@ contains
     doHhOutput      => c_switch%doHhOutput
     doChecksums     => c_switch%doChecksums
     Comment         => c_switch%Comment
+    turbationON     => c_switch%turbationON
+    perlayerfireON  => c_switch%perlayerfireON
 
     ! Set defaults (i.e. for CanESM). Overridden when set via job options file.
     lnduseon = .true.
@@ -421,6 +433,11 @@ contains
 
     ! Read the job options.
     read(input_unit,nml = joboptions)
+
+    if(fracSnowParam /= 'SL12' .and. fracSnowParam /= 'Default') then
+       write(6,*)'illegal fracSnowParam: ',fracSnowParam
+      call errorHandler('readFromJobOptions',-1)
+    end if
 
     ! Assign some vars that are passed out
     runParamsFile = runparams_file

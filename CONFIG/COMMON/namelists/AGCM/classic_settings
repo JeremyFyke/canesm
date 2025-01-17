@@ -67,13 +67,22 @@
   
        ! Fertilizer:
           fertilizeron = .true. ,
-          transientFER = .false. ,  ! Read in time varying N fertilizer or if set to false then use only the year of fixedYearFER.
+          transientFER = .true. ,  ! Read in time varying N fertilizer or if set to false then use only the year of fixedYearFER.
           fixedYearFER = 1850 ,
        
        ! Deposition:
           depositionon = .true. ,
-          transientDEP = .false. ,  ! Read in time varying N deposition or if set to false then use only the year of fixedYearDEP.
+          transientDEP = .true. ,  ! Read in time varying N deposition or if set to false then use only the year of fixedYearDEP.
           fixedYearDEP = 1850 ,
+      
+      ! Multi layer soil
+        turbationON = .false. , ! This switch turns on turbation (note the model parameters may need to be changed after you turn on this switch)
+        perlayerfireON = .false. , ! This switch makes it so fire only burns the top layer (note the model parameters may need to be changed after you turn on this switch)
+  
+      ! Switch for partitioning into canopy evaporation (Ec) and transpiration (T)
+        EcTResistancePart = .false. ,  ! Switch determining whether to use the leaf boundary layer and stomatal resistances to determine the partitioning 
+                                       ! into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
+                                       ! there is no intercepted water on the canopy; set to false for original calculation in canopyWaterUpdate.f90
 
 ! Physics switches:
 
@@ -108,6 +117,9 @@
                   ! a polynomial curve between 0 C and 6 C.
     IWF = 0 ,     ! if iwf->0, only overland flow and baseflow are modelled, and the ground surface slope is not modelled. if iwf->n (0<n<4),
                   ! the watflood calculations of overland flow and interflow are performed; interflow is drawn from the top n soil layers.
+! Fractional snow cover switches:
+    fracSnowParam = 'Default' , !Default', ! Two options: 'Default' uses the original default CLASS scheme, SCF=SD/0.1.
+                                ! while 'SL12' uses the SL12 scheme (Swenson and Lawrence, 2012).
     isnoalb = 1 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used. 
                   ! if it is set to 1, the new four-band routines are used. 
                   ! At present, the four band algorithm is NOT recommended to be used offline.
@@ -694,6 +706,12 @@ kn(10:12) = 0.46, 0.44, 0.00,
     humicfac(7:9)   = 0.10, 0.10, 0.00,
     humicfac(10:12)   = 0.42, 0.42, 0.00,
 
+    !with turbation 
+    !humicfac(1:3) = 0.58, 0.47, 0.00,
+    !humicfac(4:6) = 0.44, 0.33, 0.68,
+    !humicfac(7:9) = 0.10, 0.10, 0.00,
+    !humicfac(10:12)  = 0.26, 0.55, 0.00,
+
     !> Humification factor - used for transferring carbon from litter into soil c pool. This is the
     !! value used for bare ground or LUC pools.
     humicfac_bg = 0.45,
@@ -852,10 +870,15 @@ kn(10:12) = 0.46, 0.44, 0.00,
     max_frac_bnf(10:12)            = 0.1,  0.1,  0.,
 
   !< coeff. for active nitrogen uptake, (\f$g N/g rootC day\f$)
-    coeff_a(1:3)              = 0.25,  0.25,  0.,
-    coeff_a(4:6)              = 0.25,  0.25,  0.25,
-    coeff_a(7:9)              = 0.05,  0.05,  0.,
-    coeff_a(10:12)            = 0.05,  0.05,  0.,
+    !coeff_a(1:3)              = 0.25,  0.25,  0.,
+    !coeff_a(4:6)              = 0.25,  0.25,  0.25,
+    !coeff_a(7:9)              = 0.05,  0.05,  0.,
+    !coeff_a(10:12)            = 0.05,  0.05,  0.,
+
+    coeff_a(1:3)              = 0.425,  0.425,  0.,
+    coeff_a(4:6)              = 0.425,  0.425,  0.425,
+    coeff_a(7:9)              = 0.0875,  0.0875,  0.,
+    coeff_a(10:12)            = 0.0875,  0.0875,  0.,
 
     ! nitrogen cycle parameters: -------------------------------------------------
     fertstd  = 80,             !< start day of applying fertilizer (or end day if Southern Hemisphere)
@@ -879,8 +902,10 @@ kn(10:12) = 0.46, 0.44, 0.00,
     ntolerance  = 1.E-2,       !< our tolerance for balancing N budget in g N/m2 used to be 10^-4. Only for runs with luc, balnitro.f90 fails.
                               !! of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.
     nleach_coeff= 1.15E-3,     !< coeff. for nitrogen leaching
-    coeff_p_nh4 = 0.1,         !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
-    coeff_p_no3 = 0.1,         !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
+    !coeff_p_nh4 = 0.1,         !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
+    !coeff_p_no3 = 0.1,         !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
+    coeff_p_nh4 = 0.188,         !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
+    coeff_p_no3 = 0.188,         !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
     b_nh4       = 1.0,         !< sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
     b_no3       = 1.0,         !< sorption/desorption buffer factor for NO3-, following Wania et al. (2012)
     kphalf      = 10.0,        !< half-saturation constant for nitrogen uptake, following Wania et al. (2012)
@@ -1133,13 +1158,31 @@ kn(10:12) = 0.46, 0.44, 0.00,
     bsratelt(7:9)   = 0.6000, 0.6000, 0.0000,
     bsratelt(10:12)   = 0.5260, 0.5260, 0.0000,
 
+    !with turbation
+    !bsratelt(1:3) = 0.3597, 0.3084, 0.0000,
+    !bsratelt(4:6) = 0.7322, 0.9489, 0.8000,
+    !bsratelt(7:9) = 0.6000, 0.6000, 0.0000,
+    !bsratelt(10:12) = 0.3481, 0.6701, 0.0000,
+
     !> soil carbon respiration rates at 15 c in kg c/kg c.year
-    bsratesc(1:3)     = 0.0260, 0.0260, 0.0000,
-    bsratesc(4:6)    = 0.0208, 0.0208, 0.0208,
-    bsratesc(7:9)   = 0.0350, 0.0350, 0.0000,
-    bsratesc(10:12)   = 0.0125, 0.0125, 0.0000,
+    !bsratesc(1:3)     = 0.0260, 0.0260, 0.0000,
+    !bsratesc(4:6)    = 0.0208, 0.0208, 0.0208,
+    !bsratesc(7:9)   = 0.0350, 0.0350, 0.0000,
+    !bsratesc(10:12)   = 0.0125, 0.0125, 0.0000,
+
+    bsratesc(1:3)     = 0.02002, 0.02002, 0.0,
+    bsratesc(4:6)    = 0.016016, 0.016016, 0.016016,
+    bsratesc(7:9)   = 0.02695, 0.02695, 0.0,
+    bsratesc(10:12)   = 0.009625, 0.009625, 0.0,
+
+    !with turbation
+    !bsratesc(1:3)     = 0.0281, 0.0135, 0.0,
+    !bsratesc(4:6)    = 0.0205, 0.0120, 0.0137,
+    !bsratesc(7:9)   = 0.0350, 0.0350, 0.0,  !FLAG these are different than in offline!
+    !bsratesc(10:12)   = 0.0155, 0.0076, 0.0,
 
     !> Constants used in tanh formulation of respiration Q10 determination
+    !tanhq10= 2.16, 0.67, 0.075, 28.1, ! with turbation
     tanhq10= 1.44, 0.56, 0.075, 46.0,
             !   a     b      c     d
             ! q10 = a + b * tanh[ c (d-temperature) ]
@@ -1154,7 +1197,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
     
     !< Following Lawrence et al. Environ. Res. Lett.,2015. we adopt 10.0 as our value, controls
     !!  decomposition at depth to account for observed reductions that are independent of temp and moisture.
-    r_depthredu = 10.0, ! FLAG this is turned off in the code for now JM 
+    r_depthredu = 8.3, ! This is only active when the turbation switch is on 
 
     !< Temperature below which respiration is inhibited. [ C ]
     tcrit = -1.0,
@@ -1445,11 +1488,11 @@ kn(10:12) = 0.46, 0.44, 0.00,
 
     !< Diffusivity (or simply the rate of the cryoturbation) \f$(m^2/d)\f$
     !! value from \cite Koven2011-796 - 5 cm2/yr. 
-    cryodiffus = 0. ! 1.36986E-6,  FLAG turn off for now JM
+    cryodiffus = 1.26873E-6, ! this is only active when the turbation switch is on
 
     !< Diffusivity (or simply the rate of the bioturbation) \f$(m^2/d)\f$
     !! value from \cite Koven2011-796 - 1 cm2/yr. 
-    biodiffus = 0. ! 2.73972E-7,   FLAG turn off for now JM
+    biodiffus = 3.57059E-7, ! this is only active when the turbation switch is on
                                                             
     !< Constant used in determination of depth at which cryoturbation ceases                                                            
     kterm = 3.0,       
@@ -1475,16 +1518,26 @@ kn(10:12) = 0.46, 0.44, 0.00,
 ! turnover.f parameters: ---------------------------------
 
     !> Stemlife, turnover time scale for stem for different pfts
-    stemlife(1:3)     = 86.3, 86.3, 0.00,
-    stemlife(4:6)    = 80.5, 80.5, 75.8,
-    stemlife(7:9)   = 20.0, 20.0, 0.00,
+    !stemlife(1:3)     = 86.3, 86.3, 0.00,
+    !stemlife(4:6)    = 80.5, 80.5, 75.8,
+    !stemlife(7:9)   = 20.0, 20.0, 0.00,
+    !stemlife(10:12)   = 0.00, 0.00, 0.00,
+
+    stemlife(1:3)     = 114.0, 114.0, 0.00,
+    stemlife(4:6)    = 107.0, 107.5, 101.0,
+    stemlife(7:9)   = 26.0, 26.0, 0.00,
     stemlife(10:12)   = 0.00, 0.00, 0.00,
 
     !> Rootlife, turnover time scale for root for different pfts
-    rootlife(1:3)     = 13.8,13.2, 0.0,
-    rootlife(4:6)    = 12.7,10.9, 9.8,
-    rootlife(7:9)   = 3.0, 3.0, 0.0,
-    rootlife(10:12)   = 3.0, 3.0, 0.0,
+    !rootlife(1:3)     = 13.8,13.2, 0.0,
+    !rootlife(4:6)    = 12.7,10.9, 9.8,
+    !rootlife(7:9)   = 3.0, 3.0, 0.0,
+    !rootlife(10:12)   = 3.0, 3.0, 0.0,
+
+    rootlife(1:3)     = 18.0,17.6, 0.0,
+    rootlife(4:6)    = 17.0,14.5, 13.0,
+    rootlife(7:9)   = 4.0, 4.0, 0.0,
+    rootlife(10:12)   = 4.0, 4.0, 0.0,
 
     !< Stem harvest span. same as crop harvest span. period in days over which crops are harvested.
     stmhrspn = 17.0,
