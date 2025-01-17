@@ -156,8 +156,8 @@ clean_up:
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-pi
         START_YEAR: 1950
-        RESTART_RUNID: " "
-        RESTART_BRANCH_TIME: " "
+        RESTART_RUNID: "None"
+        RESTART_BRANCH_TIME: "0000_m12"
         CANAM_V51_SETTINGS: "off"
 
 setup-ESM-piControl_v52:
