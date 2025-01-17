@@ -40,8 +40,6 @@ init:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    # allow_failure: true
-
 
 # Make sure CanAM passes linter standards
 lint:
@@ -54,8 +52,6 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    # allow_failure: true
-
 
 # template for setting up test runs
 .setup_template: &setup_definition
@@ -76,8 +72,6 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    # allow_failure: true
-
 
 # template for building the executables
 .build_template: &build_definition
@@ -97,8 +91,6 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    # allow_failure: true
-
 
 # template for running the model
 .run_template: &run_definition
@@ -118,8 +110,6 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    # allow_failure: true
-
 
 # template for comparing answers
 .compare_answers_template: &compare_answers_definition
@@ -139,8 +129,6 @@ lint:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    # allow_failure: true
-
 
 # clean up job
 clean_up:
@@ -158,35 +146,6 @@ clean_up:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
-
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# ESM-PICONTROL TEST V5.1 physics
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# .ESM-piControl_v51_config_template: &ESM-piControl_v51_config
-#     variables:
-#         IDENTIFIER: v6esma51
-#         RUN_CONFIG: ESM
-#         RUNMODE: NEMO-AGCM-pi
-#         START_YEAR: 1950
-#         RESTART_RUNID: " "
-#         RESTART_BRANCH_TIME: " "
-#         CANAM_V51_SETTINGS: "on"
-
-# setup-ESM-piControl_v51:
-#     <<: *ESM-piControl_v51_config
-#     <<: *setup_definition
-
-# build-ESM-piControl_v51:
-#     <<: *ESM-piControl_v51_config
-#     <<: *build_definition
-
-# run-ESM-piControl_v51:
-#     <<: *ESM-piControl_v51_config
-#     <<: *run_definition
-
-# comp-ans-ESM-piControl_v51:
-#     <<: *ESM-piControl_v51_config
-#     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST V5.2 physics
@@ -216,35 +175,6 @@ run-ESM-piControl_v52:
 comp-ans-ESM-piControl_v52:
     <<: *ESM-piControl_v52_config
     <<: *compare_answers_definition
-
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# AMIP-DEV TEST v5.1 physics
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# .AMIP-dev_v51_config_template: &AMIP-dev_v51_config
-#     variables:
-#         IDENTIFIER: v6adev51
-#         RUN_CONFIG: AMIP
-#         RUNMODE: CanAM-Dev-2003-2008
-#         START_YEAR: 2003
-#         RESTART_RUNID: c6a1-amip-dyn-init
-#         RESTART_BRANCH_TIME: 2002_m12
-#         CANAM_V51_SETTINGS: "on"
-
-# setup-AMIP-dev_v51:
-#     <<: *AMIP-dev_v51_config
-#     <<: *setup_definition
-
-# build-AMIP-dev_v51:
-#     <<: *AMIP-dev_v51_config
-#     <<: *build_definition
-
-# run-AMIP-dev_v51:
-#     <<: *AMIP-dev_v51_config
-#     <<: *run_definition
-
-# comp-ans-AMIP-dev_v51:
-#     <<: *AMIP-dev_v51_config
-#     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # AMIP-DEV TEST v5.2 physics
@@ -300,6 +230,7 @@ run-OMIP:
     <<: *OMIP_config
     <<: *run_definition
 
+# todo: get BI check for omip, add here
 # comp-ans-OMIP:
 #     <<: *OMIP_config
 #     <<: *compare_answers_definition
