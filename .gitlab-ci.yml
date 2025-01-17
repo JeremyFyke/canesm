@@ -16,7 +16,7 @@ stages:
 #   using the already cloned code
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
-    SOURCE_REPO_STORAGE_DIR: '/home/scrd108/CanESM-CI-Repos'
+    SOURCE_REPO_STORAGE_DIR: '/home/${USER}/CanESM-CI-Repos'
 
 # Setup the source repository
 init:
@@ -155,7 +155,7 @@ clean_up:
         IDENTIFIER: v6esma52
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-pi
-        START_YEAR: 1950
+        START_YEAR: 1850
         RESTART_RUNID: "None"
         RESTART_BRANCH_TIME: "0000_m12"
         CANAM_V51_SETTINGS: "off"
