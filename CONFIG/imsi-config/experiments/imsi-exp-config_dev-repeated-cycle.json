@@ -9,8 +9,11 @@
             "inherits_from": "",
             "start_time": "1850",
             "end_time":"1900",
-            "parent_runid" : "c6a1-updt",
-            "parent_branch_time" : "1900_m12",
+            "parent_runid" : "none",
+            "parent_branch_time" : "0000_m12",
+            "ocean_from_initialization" : "on",
+            "coupler_from_initialization": "on",
+            "agcm_from_initialization" : "on",
             "supported_models": ["canesm6_p1"],            
             "components": {}
         }

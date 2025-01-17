@@ -16,7 +16,7 @@ Usage='
                         for this run (i.e. parent runid) defaults to `canesm.cfg` in the
                         working directory.
 '
-config_file="canesm.cfg" # unless user specifies this file assume it is present in calling directory
+config_file="config/shell_parameters" # unless user specifies this file assume it is present in calling directory
 call_dir=$(pwd)
 access_log_file="${call_dir}/.save_restarts_$$_access.log"
 #~~~~~~~~~~~~~~~
@@ -52,17 +52,6 @@ source ${config_file}
 # get useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Perform some sanity checks
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-# check that $runid=$runid_env
-if [[ $runid != $runid_env ]]; then
-  echo "ERROR: runid=$runid is not the same as runid_env=$runid_env."
-  echo "Make sure to source env_setup_file."
-  exit 1
-fi
-
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set inherited variables
 #~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -86,19 +75,19 @@ case $config in
 esac
 
 # disable the save_nemo_files if NEMO start from rest (no restart)
-if [[ $save_nemo_files == 1 ]] && [[ $nemo_from_rest == 'on' ]]; then
-    echo "Ignoring nemo save as nemo_from_rest is on"
+if [[ $save_nemo_files == 1 ]] && [[ $ocean_from_initialization == "on" ]]; then
+    echo "Ignoring nemo save as ocean_from_initialization is on"
     save_nemo_files=0
 fi
 
 # disable coupler save if initial conditions are to be used
-if [[ $save_coupler_files == 1 ]] && [[ $cancpl_cpl_use_initial_conditions == ".true." ]]; then
-    echo "Ignoring coupler save as cancpl_cpl_use_initial_conditions is .true."
+if [[ $save_coupler_files == 1 ]] && [[ $coupler_from_initialization == "on" ]]; then
+    echo "Ignoring coupler save as coupler_from_initialization is on"
     save_coupler_files=0
 fi
 
 # disable the agcm restart grabbing if initialzing AGCM fields
-if [[ $save_agcm_files == 1 ]] && [[ $agcm_init == 1 ]]; then
+if [[ $save_agcm_files == 1 ]] && [[ $agcm_from_initialization == "on" ]]; then
     echo "Ignoring agcm save as agcm_init == 1"
     save_agcm_files=0
 fi
