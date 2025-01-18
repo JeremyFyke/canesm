@@ -16,9 +16,7 @@ stages:
 #   using the already cloned code
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
-    SOURCE_REPO_STORAGE_DIR: 
-        value: /home/${USER}/CanESM-CI-Repos
-        expand: false
+    SOURCE_REPO_STORAGE_DIR: /home/scrd105/CanESM-CI-Repos
 
 # Setup the source repository
 init:
