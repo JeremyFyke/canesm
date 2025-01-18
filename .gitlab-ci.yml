@@ -17,7 +17,7 @@ stages:
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: 
-        value: '/home/${USER}/CanESM-CI-Repos'
+        value: /home/${USER}/CanESM-CI-Repos
         expand: false
 
 # Setup the source repository
