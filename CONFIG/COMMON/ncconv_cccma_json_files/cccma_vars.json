@@ -1,4 +1,25 @@
 {
+    "apr": {
+        "CMOR table" : "Omon",
+        "CCCma diag file" : "1m_grid_t",
+        "CCCma TS var name" : "apr", 
+        "frequency": "mon", 
+        "modeling_realm": "ocean", 
+        "standard_name": "apr", 
+        "units": "Pa", 
+        "cell_methods": "area: mean where sea time: mean", 
+        "cell_measures": "area: areacello", 
+        "long_name": "Sea surface height", 
+        "comment": "Comment",
+        "dimensions": "longitude latitude time", 
+        "out_name": "apr", 
+        "type": "real", 
+        "positive": "", 
+        "valid_min": "", 
+        "valid_max": "", 
+        "ok_min_mean_abs": "", 
+        "ok_max_mean_abs": ""
+    },
     "qsrtot": {
         "CMOR table" : "Omon",
         "CCCma diag file" : "1m_grid_t",
