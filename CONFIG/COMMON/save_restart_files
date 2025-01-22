@@ -106,6 +106,7 @@ esac
 
 # disable the save_nemo_files if NEMO start from rest (no restart)
 [[ $save_nemo_files == 1 ]] && [[ $nemo_from_rest == 'on' ]] && save_nemo_files=0
+[[ $save_coupler_files == 1 ]] && [[ $cancpl_cpl_use_initial_conditions == '.true.' ]] && save_coupler_files=0
 
 # derive start_year and start_month
 start_date=(${start_time//:/ })
