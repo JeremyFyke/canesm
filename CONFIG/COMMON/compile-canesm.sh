@@ -152,10 +152,6 @@ case $CONFIG in
          [[ $user_defined_compilation -eq 0 ]] && { compile_nemo=1; } ;;
       *) echo "Unknown 'CONFIG' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
 esac
-echo "compile_diags=$compile_diags"
-echo "compile_atmos=$compile_atmos"
-echo "compile_cpl=$compile_cpl"
-echo "compile_nemo=$compile_nemo"
 
 # Detect the optimization level for mkmf-based builds
 case $optimization_level in
@@ -357,7 +353,7 @@ fi
 (( compile_diags == 1 )) && { rm -rf $diag_bin_dir; mv ${CanDIAG_build_dir}/bin $diag_bin_dir; }
 if (( local_compilation == 1 )); then
     # clean up temporary local repo
-    rm -rf ${canesm_src} 
+    rm -rf ${canesm_src}
 fi
 
 #=======================================================================
