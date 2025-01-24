@@ -49,7 +49,11 @@ echo ""
 echo "Comparing answers..."
 echo ""
 answer_diffs=0
-if (( comp_ocean == 1 )); then  #I'll deal with you later
+
+#The block below is currently unused because we don't have an easy BI check in 
+#the ocean in v6. This will need to be updated and tested once the BI check is
+#in place. Also, set the flag comp_ocean = 1 for ESM and OMIP above.
+if (( comp_ocean == 1 )); then  
     ocean_files_missing=0
     file_prefix="final.state"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
