@@ -143,6 +143,8 @@ module classStateVars
     real, dimension(ilg) :: FSGSGAT !< Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
     real, dimension(ilg) :: FSGVGAT !< Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
     real, dimension(ilg) :: FSNOGAT !< Diagnosed fractional snow coverage [ ]
+    real, dimension(ilg) :: maxSNOGAT !< Effective maximum SWE to reconcile accumulation and recession curves [kg m^{-2} ]\f$
+    real, dimension(ilg) :: stddevTopographyGAT !< Standard deviation of elevation [m]
     real, dimension(ilg) :: GAGAT   !< Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$
     real, dimension(ilg) :: GTGAT   !< Diagnosed effective surface black-body temperature [K]
     real, dimension(ilg) :: HBLGAT  !< Height of the atmospheric boundary layer [m]
@@ -203,6 +205,9 @@ module classStateVars
     real, dimension(ilg) :: FGS     !< Subarea fractional coverage of modelled area - snow-covered bare ground [ ]
     real, dimension(ilg) :: RBCOEF  !<
     real, dimension(ilg) :: ZSNOW   !<
+    real, dimension(ilg) :: FSNOW   !<
+    real, dimension(ilg) :: maxSNO  !<
+    real, dimension(ilg) :: stddevTopography  !< standadrd deviation of elevation \f$[m]\f$ 
     real, dimension(ilg) :: FSVF    !<
     real, dimension(ilg) :: FSVFS   !<
     real, dimension(ilg) :: ALVSCN  !<
@@ -577,7 +582,9 @@ module classStateVars
     real, dimension(nlat,nmos) :: FSGGROT !<
     real, dimension(nlat,nmos) :: FSGSROT !<
     real, dimension(nlat,nmos) :: FSGVROT !<
-    real, dimension(nlat,nmos) :: FSNOROT !<
+    real, dimension(nlat,nmos) :: FSNOROT !< Fractional snow coverage
+    real, dimension(nlat,nmos) :: maxSNOROT !< Effective maximum SWE to reconcile accumulation and recession curves
+    real, dimension(nlat,nmos) :: stddevTopographyROT !< Standard deviation of elevation [m]
     real, dimension(nlat,nmos) :: GAROT   !<
     real, dimension(nlat,nmos) :: GTROT   !<
     real, dimension(nlat,nmos) :: HBLROT  !<
@@ -1064,7 +1071,7 @@ contains
       class_gat%SFCVGAT(K) = 0.0
       class_gat%SFCQGAT(K) = 0.0
       class_gat%SFRHGAT(K) = 0.0
-      class_gat%FSNOGAT(K) = 0.0
+!!!!!!!     class_gat%FSNOGAT(K) = 0.0
       class_gat%FSGVGAT(K) = 0.0
       class_gat%FSGSGAT(K) = 0.0
       class_gat%FSGGGAT(K) = 0.0
@@ -1208,7 +1215,7 @@ contains
     class_rot%WSNOROW = 0.
     class_rot%TPNDROW = 0.
     class_rot%ZPNDROW = 0.
-
+    class_rot%BCSNROW = 0.
     class_rot%ILMOROW = 0.
     class_rot%UEROW = 0.
     class_rot%HBLROW = 0.
@@ -1226,6 +1233,7 @@ contains
 
     ! Initialize to 0 for the start of a run.
     class_rot%actLyrThisYrROT = 0.
+    class_rot%REFROT = 0.
 
   end subroutine initRowVarsPhysics
   !! @}

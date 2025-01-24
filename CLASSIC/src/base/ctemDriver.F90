@@ -94,7 +94,7 @@ contains
                    nrootmass, nrootmass_ns, nrootmass_s, & ! Out
                    nlitrmass, soilnmas, & ! Out
                    bnf_free, bnf_tot, & !Out
-                   nh4_mass, no3_mass, nvolveg, nleachveg, & ! Out
+                   nh4_mass, no3_mass, nvolveg, nleachveg, fNleach, fNvol, & ! Out
                    nitrifveg, no_nitveg, no_denitveg, & ! Out
                    no_nitdenitveg, n2o_nitveg, n2o_denitveg, & ! Out
                    n2o_nitdenitveg, n2_denitveg, appl_fert, & ! Out
@@ -127,7 +127,7 @@ contains
                                           ccost_coeff, &
                                           classpfts, ctempfts, iccp2, humicfac_bg, &
                                           deltat, tolrance, convertg2kg, convertkgN, &
-                                          convertn2o2N, convertnh32N, convertnox2N
+                                          convertn2o2N, convertnh32N, convertnox2N, c_switch
     use landuseChange,             only : luc
     use competitionScheme,         only : bioclim, existence, competition, expansion
     use disturbance_scheme,        only : disturbance
@@ -485,6 +485,8 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: n2_denitveg    !< N2 loss from denitrification for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: nvolveg        !< NH3 volatilization loss from NH4+, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: nleachveg      !< nitrogen leaching from NO3-, \f$g N m^{-2} day^{-1}\f$
+    real,intent(out), dimension(ilg) :: fNleach      !< grid averaged total N leaching \f$(kg N m^{-2} s^{-1}\f$
+    real,intent(out), dimension(ilg) :: fNvol      !< grid averaged total N volatilization from ammonium pool (\f$(kg N m^{-2} s^{-1}\f$)
     real,intent(out), dimension(ilg,iccp1) :: appl_fert      !< daily nitrogen fertilizer for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: ndep_nh4       !< daily nitrogen deposition into NH4+ for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: ndep_no3       !< daily nitrogen deposition into NO3- for individual PFTs + bare soil, \f$g N m^{-2} day^{-1}\f$
@@ -641,6 +643,9 @@ contains
     real :: pgavscms_before_luc(ilg) 
     real :: scaled_nppleaf, scaled_npproot, scaled_nppstem
 
+    associate( &
+    turbationON => c_switch%turbationON                 & !< logical: true if turbation is on. 
+    )
 
     !> initialize required arrays to zero
     do i = il1,il2
@@ -650,6 +655,8 @@ contains
        soilnmas_g(i) = 0.0
        nh4_mass_g(i) = 0.0
        no3_mass_g(i) = 0.0
+       fNleach(i) = 0.0
+       fNvol(i) = 0.0
        do j = 1,icc
            vgbiomas_veg(i,j) = 0.0
            nvgbiomas_veg(i,j) = 0.0
@@ -1126,13 +1133,14 @@ contains
                  glcaemls, blcaemls, stcaemls, rtcaemls, ltrcemls, & ! In/Out
                  nbpveg, dstcemls1, dstcemls3, nbp, dstcemls2) ! Out
 
-    !> Allow cryoturbation and bioturbation to move the soil C between
-    !! layers. Since this is neither consuming nor adding C, this does not
-    !! affect our C balance in balcar. There is also an internal C balance check.
-
-    call turbation(il1, il2, delzw, zbotw, isand, &
-                  maxAnnualActLyr, spinfast, ipeatland, &! In
-                  litrmass, soilcmas)! In/Out
+    if (turbationON) then
+      !> Allow cryoturbation and bioturbation to move the soil C between
+      !! layers. Since this is neither consuming nor adding C, this does not
+      !! affect our C balance in balcar. There is also an internal C balance check.
+      call turbation(il1, il2, delzw, zbotw, isand, &
+                    maxAnnualActLyr, spinfast, ipeatland, &! In
+                    litrmass, soilcmas)! In/Out
+    end if
     
     if (useTracer > 0) call turbation(il1, il2, delzw, zbotw, isand, &
                                       maxAnnualActLyr, spinfast, ipeatland, &! In
@@ -1422,6 +1430,8 @@ contains
           fNup(i) = fNup(i) + nuptakeveg(i,j) * fcancmx(i,j) * convertkgN
           fNvegSoil(i) = 0.0 !this is zero in the model at present (i.e. no fluxes from veg to soil)
           fN2o(i) = fN2o(i) + (n2o_nitdenitveg(i,j) + (emit_n2o(i,j)*convertn2o2N)) * fcancmx(i,j) * convertkgN
+          fNleach(i) = fNleach(i) + nleachveg(i,j) * fcancmx(i,j) * convertkgN
+          fNVol(i) = fNVol(i) + nvolveg(i,j) * fcancmx(i,j) * convertkgN
 
         end do
           nMineralNH4(i) = nMineralNH4(i) + nh4_mass(i,iccp1) * barefrac(i) * convertg2kg
@@ -1437,6 +1447,9 @@ contains
           fNnetmin(i) = fNnetmin(i) + netnmineralveg(i,iccp1) * barefrac(i) * convertkgN
           fNOx(i) = fNOx(i) + n2o_nitdenitveg(i,iccp1) * barefrac(i) * convertkgN !emit_nox omitted because emit_* variables don't include bare ground
           fN2o(i) = fN2o(i) + n2o_nitdenitveg(i,iccp1) * barefrac(i) * convertkgN !emit_n2o omitted because emit_* variables don't include bare ground
+          fNleach(i) = fNleach(i) + nleachveg(i,iccp1) * barefrac(i) * convertkgN
+          fNVol(i) = fNVol(i) + nvolveg(i,iccp1) * barefrac(i) * convertkgN
+
       enddo
 
     end if ! N cycle
@@ -1469,8 +1482,9 @@ contains
     !  print*,'diff',(sum(rootmass) - sum(rootmass_ns + rootmass_s))
     !  call errorHandler('ctemDriver', 3)
     !end if
-    return
 
+    end associate
+    return
   end subroutine ctem
   !! @}
   ! ----------------------------------------------------------------------------

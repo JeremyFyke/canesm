@@ -258,6 +258,8 @@ contains
     WTRSGAT => class_gat%WTRSGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
     wtableGAT => class_gat%wtableGAT,                   & !< real, dimension(:) : Depth of water table in soil [m]
     maxAnnualActLyrGAT => class_gat%maxAnnualActLyrGAT, & !< real, dimension(:) : Active layer depth maximum over the e-folding period specified by parameter eftime (m).
+    maxSNOGAT => class_gat%maxSNOGAT,                   & !< real, dimension(:) : Effective maximum snow mass used to reconcile snow accumulation and recession curves [kg m^{-2} ]\f$
+    stddevTopographyGAT => class_gat%stddevTopographyGAT, & !< real, dimension(:) : Standard deviation of elevation [m]
     QLWOGAT => class_gat%QLWOGAT,                       & !< real, dimension(:) :
     SFRHGAT => class_gat%SFRHGAT,                       & !< real, dimension(:) :
     FTEMP   => class_gat%FTEMP,                         & !< real, dimension(:) :
@@ -607,6 +609,8 @@ contains
     wtableROT => class_rot%wtableROT,                   & !< real, dimension(:,:) : Depth of water table in soil [m] 
     maxAnnualActLyrROT => class_rot%maxAnnualActLyrROT, & !< real, dimension(:,:) : Active layer depth maximum over the e-folding period specified by parameter eftime (m). 
     groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:) : Heat flux at soil surface \f$[W m^{-2} ]\f$ 
+    maxSNOROT => class_rot%maxSNOROT,                   & !< real, dimension(:,:) : Effective maximum SWE to reconcile accumulation and ablation curves [kg m^{-2} ]\f$
+    stddevTopographyROT => class_rot%stddevTopographyROT, & !< real, dimension(:,:) : Standard deviation of elevation [m]
 
     ! There are allocated the dimension: 'nlat,nmos,ignd'
 
@@ -751,6 +755,8 @@ contains
                                                           !!          if any of these switches is set to 1, the value of the
                                                           !!          corresponding parameter calculated by class is overridden by
                                                           !!          a user-supplied input value. 
+    fracSnowParam     => c_switch%fracSnowParam,        & !< character: if fracSnowParam = 'Default', the original default snow cover scheme is used. 
+                                                          !!            if fracSnowParam= 'SL12', the SL12 snow cover scheme is used. 
     isnoalb           => c_switch%isnoalb,              & !< integer: if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
                                                           !!          if it is set to 1, the new four-band routines are used.
     blackCdepon       => c_switch%blackCdepon,          & !< logical: If true, include consideration of black carbon deposition in snow processes (4-band scheme)  
@@ -819,6 +825,8 @@ contains
     dmossrow          => vrot%dmoss,                    & !< real, dimension(:,:) : 
     pddrow            => vrot%pdd,                      & !< real, dimension(:,:) : 
     redcoeff_vcmaxrow => vrot%redcoeff_vcmax,           & !< real, dimension(:,:,:) :
+    fNleachrow        => vrot%fNleach,                  & !< real, dimension(:,:) :
+    fNVolrow          => vrot%fNVol,                    & !< real, dimension(:,:) :
 
     ! >>>>>>>>>>>>>>>>>>>>>>>>>>
 
@@ -890,7 +898,9 @@ contains
     vcmax0gat         => vgat%vcmax0,                   & !< real, dimension(:,:) : 
     avesmfuncgat      => vgat%avesmfunc,                   & !< real, dimension(:,:) : 
     redcoeff_vcmaxgat => vgat%redcoeff_vcmax,           & !< real, dimension(:,:) : 
-    pddgat            => vgat%pdd                       & !< real, dimension(:) :
+    pddgat            => vgat%pdd,                       & !< real, dimension(:) :
+    fNleachgat        => vgat%fNleach,                  & !< real, dimension(:) :
+    fNVolgat        => vgat%fNVol                  & !< real, dimension(:) :
     )
     
 
@@ -1024,7 +1034,8 @@ contains
                      VPDGAT, TADPGAT, RHOAGAT, RPCPGAT, TRPCGAT, &
                      SPCPGAT, TSPCGAT, RHSIGAT, FCLOGAT, DLONGAT, &
                      GGEOGAT, GUSTGAT, REFGAT, BCSNGAT, DEPBGAT, &
-                     DLATGAT, maxAnnualActLyrGAT, ILMOS, JLMOS, &
+                     DLATGAT, maxAnnualActLyrGAT, FSNOGAT, maxSNOGAT, &
+                     stddevTopographyGAT, ILMOS, JLMOS, &
                      NML, NLAT, NTLD, NMOS, ILG, IGND, ICAN, ICAN + 1, NBS, &
                      TBARROT, THLQROT, THICROT, TPNDROT, ZPNDROT, &
                      TBASROT, ALBSROT, TSNOROT, RHOSROT, SNOROT, &
@@ -1048,7 +1059,8 @@ contains
                      VPDROW, TADPROW, RHOAROW, RPCPROW, TRPCROW, &
                      SPCPROW, TSPCROW, RHSIROW, FCLOROW, DLONROW, &
                      GGEOROW, GUSTROL, REFROT, BCSNROW, DEPBROW, &
-                     DLATROW, maxAnnualActLyrROT)
+                     DLATROW, maxAnnualActLyrROT, FSNOROT, maxSNOROT, &
+                                               stddevTopographyROT)
 
     ! Calculate snow fall flux in kg/m2/s. This is used by the CanESM snow processes subroutines.
     if (isnoalb == 1) then
@@ -1122,7 +1134,7 @@ contains
                          IDAY, ILG, 1, NML, NBS, &
                          JLAT, N, ICAN, ICAN + 1, IGND, IDISP, IZREF, &
                          IWF, IPAI, IHGT, IALC, IALS, IALG, &
-                         ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat, &
+                         fracSnowParam, ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat, &
                          DSL, LAIPAIRatio, LAISPAISRatio)
 
     !-----------------------------------------------------------------------
@@ -1208,7 +1220,8 @@ contains
                            JLAT, IGND, IGND + 1, IGND + 2, &
                            NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
                            RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS, &  
-                           LAIPAIRatio, LAISPAISRatio)  
+                           LAIPAIRatio, LAISPAISRatio,FSNOGAT, maxSNOGAT, &
+                           ZSNLGAT, stddevTopographyGAT, fracSnowParam)  
 
     !========================================================================
 
@@ -1860,7 +1873,7 @@ contains
                   n2o_nitveggat, n2o_denitveggat, &
                   n2o_nitdenitveggat, &
                   n2_denitveggat, nvolveggat, &
-                  nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat, &
+                  nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat, fNleachgat, fNvolgat, &
                   ngleafmasgat_ns, ngleafmasgat_s, &
                   nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
                   nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &
@@ -1940,7 +1953,7 @@ contains
                   n2o_nitvegrow, n2o_denitvegrow, &
                   n2o_nitdenitvegrow, &
                   n2_denitvegrow, nvolvegrow, &
-                  nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row, &
+                  nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row, fNleachrow, fNvolrow, &
                   ngleafmas_NSrow, ngleafmassrow, &
                   nbleafmasrow, nstemmassrow, nstemmass_NSrow, nstemmasssrow, &
                   nrootmassrow, nrootmass_NSrow, nrootmasssrow, nlitrmassrow, &
@@ -2062,7 +2075,7 @@ contains
                   nrootmassgat_s, nlitrmassgat, soilnmasgat, &! Out
                   bnffreegat, bnftotgat, &! Out
                   nh4_massgat, no3_massgat, &! Out
-                  nvolveggat, nleachveggat, &! Out
+                  nvolveggat, nleachveggat, fNleachgat, fNvolgat, &! Out
                   nitrifveggat, no_nitveggat, &! Out
                   no_denitveggat, no_nitdenitveggat, &! Out
                   n2o_nitveggat, n2o_denitveggat, &! Out
@@ -2173,7 +2186,7 @@ contains
                 n2o_nitvegrow, &
                 n2o_denitvegrow, n2o_nitdenitvegrow, &
                 n2_denitvegrow, &
-                nvolvegrow, nleachvegrow, &
+                nvolvegrow, nleachvegrow, fNleachrow, fNvolrow, &
                 appl_fertrow, ndep_nh4row, ndep_no3row, &
                 ngleafmasrow, ngleafmas_NSrow, ngleafmassrow, &
                 nbleafmasrow, nstemmassrow, nstemmass_NSrow, &
@@ -2273,7 +2286,7 @@ contains
                 n2o_denitveggat, n2o_nitdenitveggat, &
                 n2_denitveggat, &
                 nvolveggat, nleachveggat, &
-                appl_fertgat, ndep_nh4gat, ndep_no3gat, &
+                appl_fertgat, ndep_nh4gat, ndep_no3gat, fNleachgat, fNvolgat, &
                 ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s, &
                 nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
                 nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &
@@ -2321,7 +2334,7 @@ contains
 
     call classScatter(TBARROT, THLQROT, THICROT, TSFSROT, TPNDROT, & ! Formerly CLASSS
                       ZPNDROT, TBASROT, ALBSROT, TSNOROT, RHOSROT, &
-                      SNOROT, GTROT, TCANROT, RCANROT, SCANROT, &
+                      SNOROT, FSNOROT, maxSNOROT, GTROT, TCANROT, RCANROT, SCANROT, &
                       GROROT, CMAIROT, TACROT, QACROT, WSNOROT, &
                       REFROT, BCSNROW, EMISROT, SALBROT, CSALROT, &
                       groundHeatFluxROT, &
@@ -2329,7 +2342,7 @@ contains
                       ILG, IGND, ICAN, ICAN + 1, NBS, &
                       TBARGAT, THLQGAT, THICGAT, TSFSGAT, TPNDGAT, &
                       ZPNDGAT, TBASGAT, ALBSGAT, TSNOGAT, RHOSGAT, &
-                      SNOGAT, GTGAT, TCANGAT, RCANGAT, SCANGAT, &
+                      SNOGAT, FSNOGAT, maxSNOGAT, GTGAT, TCANGAT, RCANGAT, SCANGAT, &
                       GROGAT, CMAIGAT, TACGAT, QACGAT, WSNOGAT, &
                       REFGAT, BCSNGAT, EMISGAT, SALBGAT, CSALGAT,&
                       groundHeatFlux)
