@@ -1111,6 +1111,16 @@ contains
         end do
       end if
 
+      if (Ncycle_on) then
+         !> check over soil ph
+         do i = il1,il2
+             if (soilpH(i) < 4.0 .or. soilpH(i) > 8.5) then
+                 write(6,*)'warning: soil ph=',soilpH(i),' and is outside normal range at i=',i,' setting to 6.3'
+                 soilpH(i) = 6.3
+             end if
+         end do
+      end if
+
     end if ! ctem_on
 
     end associate

@@ -1,3 +1,7 @@
+- 2025-01-21: Set CanAM lake model to use reduced lake levels (10-levels), and enable Nitrogen cycle in CLASSIC by default.
+   - Merges !745
+- 2025-01-16: CLASSIC updates: Set fracSnowParam="\'SL12\'" by default
+   - Merges !743
 - 2025-01-08: CanAM Physics updates (RT scheme updates, new (AED) convective, and new aerosols emission sectors)
    - Merge latest (as of 2025-01-07) v5.2_release branch into v6.0_release (via prep-v60a4_gem branch)
    - Updated Physics model namelist settings; now features AED convective scheme and new aerosols emission sectors by default
