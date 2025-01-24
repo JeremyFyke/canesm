@@ -10,63 +10,12 @@
             "repository_tag": "v6.0-a2",
             "components": {
                 "CanAM": {
-                    "exec" : "maingemdm",
-                    "config" : "CanAM6_YY1_CLASSIC",
-                    "config_dir" : "atm/CanAM6_YY1_CLASSIC",
-                    "resources" : {
-                        "mpiprocs" : 352,
-                        "ompthreads" : 1
-                    },
-                    "namelists" : {
-                        "model_settings.nml"  : {},
-                        "output_settings"     : {},
-                        "physics_input_table" : {}
-                    },
-                    "input_files" : {}, 
-                    "directory_packing":{
-                        "AGCMRS": "agcmrs_OLDRS agcmrs_OLDTS agcmrs_${CanAM_EXEC} agcmrs_agcm.final.state agcmrs_modl.dat agcmrs_canam_settings"
-                    },
-                    "output_files" : {
-                        "AGCMRS" : "${model_rs}agcmrs",
-                        "TRACERS_INFO" : "${model_rs}tracers_info"
-                    }             
-                },
-                "CanCPL": {
-                    "exec" : "cancpl_gem",
-                    "config" : "CanCPL6_YY1_ORCA1",
-                    "config_dir" : "cpl/CanCPL6_YY1_ORCA1",
-                    "resources" : {
-                        "mpiprocs" : 1,
-                        "ompthreads" : 1
-                    },
-                    "namelists" : {
-                        "nl_coupler_par":{
-                            "main_coupler_par" : {
-                                "landfrac_bug":                  ".false.",
-                                "windstress_remap":              "bilinear",
-                                "cancpl_use_gem":                ".true.",
-                                "cancpl_use_initial_conditions": ".true.",
-                                "cancpl_write_history":          ".true.",
-                                "cancpl_use_nemo":               ".true.",
-                                "cancpl_yyg_correction_type":    "goddard_weighting",
-                                "cancpl_atm_forcing_from_file":  ".false",
-                                "cancpl_river_route":            ".true.",
-                                "cancpl_river_param_file":       "trip_river_parameters_05deg_Oct_2023_slingshot.nc"
-                            }
-                        }
-                    },     
-                    "cpp_defs" : {
-                        "mkmf.template" :{}
-                        },
                     "input_files" : {
-                        "CPLRS_IN":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_cplrs"
-                    },
-                    "directory_packing":{
-                        "CPLRS" : "cplrs_cpl_restart.nc cplrs_nl_coupler_par cplrs_atm_grid.nc cplrs_ocn_grid.nc cplrs_${CanCPL_EXEC}"
-                    },
-                    "output_files" : {
-                        "CPLRS" : "${model_rs}cplrs"
-                    } 
+                        "landcover_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist/${job_start_YYYY}.fst",
+                        "population_dens_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/population_histsoc_annual_${job_start_YYYY}.fst",
+                        "n_deposition_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_${job_start_YYYY}.fst",
+                        "n_fertilizer_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_${job_start_YYYY}.fst"
+                    }
                 }
             }
         }

@@ -11,18 +11,35 @@
             "components": {
                 "CanAM": {
                     "exec" : "maingemdm",
-                    "config" : "CanAM6_YY1_CLASSV3",
-                    "config_dir" : "atm/CanAM6_YY1_CLASSV3",
+                    "config" : "CanAM6_YY1_CLASSIC",
+                    "config_dir" : "atm/CanAM6_YY1_CLASSIC",
                     "resources" : {
                         "mpiprocs" : 352,
                         "ompthreads" : 1
+                    },
+                    "env_params" : {
+                        "GEM_NPEX": 22,
+                        "GEM_NPEY": 8,
+                        "GEM_NGRIDS": 2
                     },
                     "namelists" : {
                         "model_settings.nml"  : {},
                         "output_settings"     : {},
                         "physics_input_table" : {}
                     },
-                    "input_files" : {}, 
+                    "input_files" : {
+                        "aerosol_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a4/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_${job_start_YYYY}.fst",
+                        "ozone_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/ozone/cmip6_oz_yinyang_${job_start_YYYY}.fst",
+                        "vtau_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_${job_start_YYYY}.fst",
+                        "srf_aux_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/classic_wetf_lightning_soilph.fst",
+                        "albedo_table" : "${CANAMG_FORCINGS_DIR}/v6_a3/albtable_snow_ghg",
+                        "solvar_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/varsolar",
+                        "ipemi_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/pemi_cgem_bnds_yinyang_.fst",
+                        "srf_analysis_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/classic_soil_and_lake_init_v3.fst",
+                        "oxidants_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/iphoxlp_CanAM-GEM.fst",
+                        "geophy_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/Gem_geophy_classic_v2.fst",
+                        "gem_constants_inputs": "${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts"
+                    },
                     "directory_packing":{
                         "AGCMRS": "agcmrs_OLDRS agcmrs_OLDTS agcmrs_${CanAM_EXEC} agcmrs_agcm.final.state agcmrs_modl.dat agcmrs_canam_settings"
                     },
