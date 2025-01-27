@@ -4,7 +4,7 @@
             "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
             "short_name": "canesm6_p1",
-            "inherits_from": ["basemodel", "canam6_p1-classic", "cannemo6_p1-esm"],
+            "inherits_from": ["basemodel", "canam6_p1-classic", "cannemo6_p1"],
             "description" : "Canadian Earth System Model version 6",
             "Scientifically_validated" : "False",
             "repository_tag": "v6.0-a2",
