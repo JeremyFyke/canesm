@@ -120,23 +120,36 @@
             "canesm_two_job_flow-hall6" : {
                 "inherits_from" : "canesm_two_job_flow",
                 "jobs" : {
-                    "model_run" : {
+                    "model" : {
                         "resources" :{
                             "model_run_commands" : ["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"],
                             "machine" : "ppp6",
                             "memory" : "480GB",
                             "wallclock" : "180",
                             "processors" : "240",
-                            "queue": "development"
+                            "queue": "development",
+                            "directives": [
+                                "-S /bin/bash",
+                                "-q development",
+                                "-j oe",
+                                "-l walltime=03:00:00",
+                                "-lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb"
+                            ]
                         }
                     },
-                    "joint_diagnostics" : {
+                    "postproc" : {
                         "resources" :{
                             "machine" : "ppp6",
                             "processors" : "12",
                             "memory" : "72GB",
                             "wallclock" : "180",
-                            "queue": "development"
+                            "queue": "development",
+                            "resources": "",
+                            "directives": [
+                                "-l walltime=03:00:00",
+                                "-l select=1:mem=100GB",
+                                "-j oe"
+                            ]
                         }
                     }
                 }
@@ -222,6 +235,43 @@
                     "resources" : {
                         "machine": "ppp6",
                         "queue": "development"
+                        }
+                    }
+                }
+            },
+            "canam_two_job_flow-hall6" : {
+                "inherits_from" : "canam_two_job_flow",
+                "jobs" : {
+                    "model" : {
+                        "resources" :{
+                            "model_run_commands" : ["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC}"],
+                            "machine" : "ppp6",
+                            "memory" : "130GB",
+                            "wallclock" : "180",
+                            "processors" : "80",
+                            "queue": "development",
+                            "directives": [
+                                "-S /bin/bash",
+                                "-q development",
+                                "-j oe",
+                                "-l walltime=03:00:00",
+                                "-lplace=scatter -lselect=1:ncpus=80:mpiprocs=80:ompthreads=1:mem=433gb"
+                            ]
+                        }
+                    },
+                    "postproc" : {
+                        "resources" :{
+                            "machine" : "ppp6",
+                            "processors" : "12",
+                            "memory" : "72GB",
+                            "wallclock" : "180",
+                            "queue": "development",
+                            "resources": "",
+                            "directives": [
+                                "-l walltime=03:00:00",
+                                "-l select=1:mem=100GB",
+                                "-j oe"
+                            ]
                         }
                     }
                 }
@@ -412,23 +462,35 @@
             "canesm_two_job_flow-hall5" : {
                 "inherits_from" : "canesm_two_job_flow",
                 "jobs" : {
-                    "model_run" : {
+                    "model" : {
                         "resources" :{
                             "model_run_commands" : ["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"],
                             "machine" : "ppp5",
                             "memory" : "480GB",
                             "wallclock" : "180",
                             "processors" : "240",
-                            "queue": "development"
+                            "queue": "development",
+                            "directives": [
+                                "-S /bin/bash",
+                                "-q development",
+                                "-j oe",
+                                "-l walltime=03:00:00",
+                                "-lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb"
+                            ]
                         }
                     },
-                    "joint_diagnostics" : {
+                    "postproc" : {
                         "resources" :{
                             "machine" : "ppp5",
                             "processors" : "12",
                             "memory" : "72GB",
                             "wallclock" : "180",
-                            "queue": "development"
+                            "queue": "development",
+                            "directives": [
+                                "-l walltime=03:00:00",
+                                "-l select=1:mem=100GB",
+                                "-j oe"
+                            ]
                         }
                     }
                 }
@@ -533,6 +595,43 @@
                     "resources" : {
                         "machine": "ppp5",
                         "queue": "development"
+                        }
+                    }
+                }
+            },
+            "canam_two_job_flow-hall5" : {
+                "inherits_from" : "canam_two_job_flow",
+                "jobs" : {
+                    "model" : {
+                        "resources" :{
+                            "model_run_commands" : ["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC}"],
+                            "machine" : "ppp5",
+                            "memory" : "130GB",
+                            "wallclock" : "180",
+                            "processors" : "80",
+                            "queue": "development",
+                            "directives": [
+                                "-S /bin/bash",
+                                "-q development",
+                                "-j oe",
+                                "-l walltime=03:00:00",
+                                "-lplace=scatter -lselect=1:ncpus=80:mpiprocs=80:ompthreads=1:mem=433gb"
+                            ]
+                        }
+                    },
+                    "postproc" : {
+                        "resources" :{
+                            "machine" : "ppp5",
+                            "processors" : "12",
+                            "memory" : "72GB",
+                            "wallclock" : "180",
+                            "queue": "development",
+                            "resources": "",
+                            "directives": [
+                                "-l walltime=03:00:00",
+                                "-l select=1:mem=100GB",
+                                "-j oe"
+                            ]
                         }
                     }
                 }

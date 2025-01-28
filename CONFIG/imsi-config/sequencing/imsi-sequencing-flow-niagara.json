@@ -4,7 +4,7 @@
             "canesm_two_job_flow-niagara" : {
                 "inherits_from" : "canesm_two_job_flow",
                 "jobs" : {
-                    "model_run" : {
+                    "model" : {
                         "resources" :{
                             "machine" : "niagara",
                             "memory" : "120GB",
@@ -36,15 +36,17 @@
                                 "      --host ${host2_str// /,} -x OMP_NUM_THREADS=${CanNEMO_OMPTHREADS} -n ${CanNEMO_MPIPROCS} ./${CanNEMO_EXEC}",
                                 "",
                                 "rm ${hostfile_canam}"
-                            ]
+                            ],
+                            "directives" : ["--time=03:00:00", "--nodes=6", "--ntasks-per-node=40"]
                         }
                     },
-                    "joint_diagnostics" : {
+                    "postproc" : {
                         "resources" :{
                             "machine" : "niagara",
                             "processors" : "40",
                             "memory" : "72GB",
-                            "wallclock" : "120"
+                            "wallclock" : "120",
+                            "directives": ["--time=06:00:00", "--nodes=1"]
                         }
                     }
                 }
