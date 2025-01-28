@@ -182,6 +182,7 @@ module classStateVars
     real, dimension(ilg) :: ROVGGAT !< Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(ilg) :: SFCQGAT !< Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
     real, dimension(ilg) :: SFCTGAT !< Diagnosed screen-level air temperature [K]
+    real, dimension(ilg) :: sfctdgat !< Diagnosed screen-level dew point temperature [K]
     real, dimension(ilg) :: SFCUGAT !< Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
     real, dimension(ilg) :: SFCVGAT !< Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
     real, dimension(ilg) :: TFXGAT  !< Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$
@@ -506,6 +507,7 @@ module classStateVars
     real, dimension(nlat) :: ROVGROW !<
     real, dimension(nlat) :: SFCQROW !<
     real, dimension(nlat) :: SFCTROW !<
+    real, dimension(nlat) :: sfctdrow !<
     real, dimension(nlat) :: SFCUROW !<
     real, dimension(nlat) :: SFCVROW !<
     real, dimension(nlat) :: TFXROW  !<
@@ -624,6 +626,7 @@ module classStateVars
     real, dimension(nlat,nmos) :: ROVGROT !<
     real, dimension(nlat,nmos) :: SFCQROT !<
     real, dimension(nlat,nmos) :: SFCTROT !<
+    real, dimension(nlat,nmos) :: sfctdrot !<
     real, dimension(nlat,nmos) :: SFCUROT !<
     real, dimension(nlat,nmos) :: SFCVROT !<
     real, dimension(nlat,nmos) :: TFXROT  !<
@@ -1067,6 +1070,7 @@ contains
       class_gat%ALVSGAT(K) = 0.0
       class_gat%ALIRGAT(K) = 0.0
       class_gat%SFCTGAT(K) = 0.0
+      class_gat%sfctdgat(K) = 0.0
       class_gat%SFCUGAT(K) = 0.0
       class_gat%SFCVGAT(K) = 0.0
       class_gat%SFCQGAT(K) = 0.0
@@ -1166,6 +1170,7 @@ contains
     class_rot%ALVSROW = 0.
     class_rot%ALIRROW = 0.
     class_rot%SFCTROW = 0.
+    class_rot%sfctdrow = 0.
     class_rot%SFCUROW = 0.
     class_rot%SFCVROW = 0.
     class_rot%SFCQROW = 0.
@@ -1320,6 +1325,7 @@ contains
     print *, 'ROFOGAT ', class_gat%ROFOGAT
     print *, 'ROVGGAT ', class_gat%ROVGGAT
     print *, 'SFCTGAT ', class_gat%SFCTGAT
+    print *, 'sfctdgat ', class_gat%sfctdgat
     print *, 'SFCVGAT ', class_gat%SFCVGAT
     print *, 'TROBGAT ', class_gat%TROBGAT
     print *, 'TROOGAT ', class_gat%TROOGAT
@@ -1462,6 +1468,7 @@ contains
     print *, 'ROFOROW ', class_rot%ROFOROW
     print *, 'ROVGROW ', class_rot%ROVGROW
     print *, 'SFCTROW ', class_rot%SFCTROW
+    print *, 'sfctdrow ', class_rot%sfctdrow
     print *, 'SFCVROW ', class_rot%SFCVROW
     print *, 'UEROW ', class_rot%UEROW
     print *, 'WTRGROW ', class_rot%WTRGROW
