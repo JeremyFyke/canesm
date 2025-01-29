@@ -354,7 +354,7 @@ contains
         emit_so2(i,j) = 0.0
         burnvegf(i,j) = 0.0
         fiengat(i,j) = 0.0        
-
+        num_fires(i,j) = 0.0
         bterm_veg(i,j) = 0.0
         mterm_veg(i,j) = 0.0
         probfire_veg(i,j) = 0.0
