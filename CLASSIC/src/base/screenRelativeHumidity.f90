@@ -72,7 +72,7 @@ subroutine screenRelativeHumidity (SRH, stda, ST, SQ, PRESSG, FMASK, ILG, IL1, I
       !
       QSW = EPS1 * ESAT / (0.01 * PRESSG(IL) - EPS2 * ESAT)
       SRH(IL) = MIN(MAX((SQ(IL) * (1. + QSW * FACTE)) &
-                / (QSW * (1. + SQ(IL) * FACTE)),0.),1.)
+                / (QSW * (1. + SQ(IL) * FACTE)),0.001),1.)
 
       temp_C = ST(IL) - TFREZ
       fac_A = log(SRH(IL)) + (b * temp_C) / (a + temp_C)
