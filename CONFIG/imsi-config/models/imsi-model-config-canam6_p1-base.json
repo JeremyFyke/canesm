@@ -20,7 +20,8 @@
                     "env_params" : {
                         "GEM_NPEX": 22,
                         "GEM_NPEY": 8,
-                        "GEM_NGRIDS": 2
+                        "GEM_NGRIDS": 2,
+                        "NEWDATE_OPTIONS": "year=365_day"
                     },
                     "namelists" : {
                         "model_settings.nml"  : {},
