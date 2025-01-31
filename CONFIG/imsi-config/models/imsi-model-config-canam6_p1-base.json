@@ -28,9 +28,11 @@
                         "physics_input_table" : {}
                     },
                     "input_files" : {
+                        "input_agcm_restart" : "mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_agcmrs na",
+                        "gemdyn_init_file" : "${CANAMG_FORCINGS_DIR}/canam_init1850010100.rpn",
                         "aerosol_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a4/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_${job_start_YYYY}.fst",
                         "ozone_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/ozone/cmip6_oz_yinyang_${job_start_YYYY}.fst",
-                        "vtau_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_${job_start_YYYY}.fst",
+                        "vtau_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_${job_start_YYYY}.fst",
                         "srf_aux_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/classic_wetf_lightning_soilph.fst",
                         "albedo_table" : "${CANAMG_FORCINGS_DIR}/v6_a3/albtable_snow_ghg",
                         "solvar_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/varsolar",
@@ -63,7 +65,7 @@
                         "mkmf.template" :{}
                         },
                     "input_files" : {
-                        "CPLRS_IN":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_cplrs",
+                        "CPLRS_IN":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_cplrs na",
                         "river_params": "trip_river_parameters_05deg_Oct_2023_slingshot.nc"
                     },
                     "directory_packing":{
