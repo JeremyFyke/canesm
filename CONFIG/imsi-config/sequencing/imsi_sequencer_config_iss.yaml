@@ -1,0 +1,16 @@
+sequencing:
+  sequencers:
+    iss:
+      supported_machines:
+      - robert
+      - underhill
+      - ppp5
+      - ppp6
+      - hpcr-vis
+      - niagara
+      sequencer_dir: '{{work_dir}}/sequencer'
+      baseflows:
+        ESM:
+          canesm_two_job_flow:
+            model_run_script: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk'
+            diagnostic_run_script: '{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh'

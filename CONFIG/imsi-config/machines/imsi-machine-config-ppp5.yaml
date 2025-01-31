@@ -1,0 +1,5 @@
+machines:
+  ppp5:
+    inherits_from: underhill
+    nodename_regex: ppp5.*
+    default_sequencing_suffix: hall5
