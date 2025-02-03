@@ -1111,6 +1111,16 @@ contains
         end do
       end if
 
+      if (Ncycle_on) then
+         !> check over soil ph
+         do i = il1,il2
+             if (soilpH(i) < 4.0 .or. soilpH(i) > 8.5) then
+                 write(6,*)'warning: soil ph=',soilpH(i),' and is outside normal range at i=',i,' setting to 6.3'
+                 soilpH(i) = 6.3
+             end if
+         end do
+      end if
+
     end if ! ctem_on
 
     end associate
@@ -2690,6 +2700,7 @@ contains
     VMODROW(I) = UVROW(I)
     FSSBROL(I,:,1) = FSVHROW(I,:)
     FSSBROL(I,:,2) = FSIHROW(I,:)
+    FSSBROL(I,:,3:4) = 0.0
 
    ! if ISNOALB=1, 4-band albedo requires direct and diffuse components for each band. Both are partitioned 50:50 between the
    ! incoming visible and near-infrared, and the near-infrared is splitted into the 3-band using 0.75, 0.23, and 0.02 provided by
