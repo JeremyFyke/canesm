@@ -63,7 +63,7 @@
                                         ! (while setting all pools to zero)
 
     ! Nitrogen cycle switches:
-        Ncycle_on = .false. ,  !< set this to true to run all the subroutines associated with nitrogen cycle.
+        Ncycle_on = .true. ,  !< set this to true to run all the subroutines associated with nitrogen cycle.
   
        ! Fertilizer:
           fertilizeron = .true. ,
