@@ -245,6 +245,7 @@ contains
     ROVGGAT => class_gat%ROVGGAT,                       & !< real, dimension(:) : Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$
     SFCQGAT => class_gat%SFCQGAT,                       & !< real, dimension(:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
     SFCTGAT => class_gat%SFCTGAT,                       & !< real, dimension(:) : Diagnosed screen-level air temperature [K]
+    sfctdgat => class_gat%sfctdgat,                       & !< real, dimension(:) : Diagnosed screen-level dew point temperature [K]
     SFCUGAT => class_gat%SFCUGAT,                       & !< real, dimension(:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
     SFCVGAT => class_gat%SFCVGAT,                       & !< real, dimension(:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
     TFXGAT  => class_gat%TFXGAT,                        & !< real, dimension(:) : Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$
@@ -594,6 +595,7 @@ contains
     ROVGROT => class_rot%ROVGROT,                       & !< real, dimension(:,:) : 
     SFCQROT => class_rot%SFCQROT,                       & !< real, dimension(:,:) : 
     SFCTROT => class_rot%SFCTROT,                       & !< real, dimension(:,:) : 
+    sfctdrot => class_rot%sfctdrot,                     & !< real, dimension(:,:) : 
     SFCUROT => class_rot%SFCUROT,                       & !< real, dimension(:,:) : 
     SFCVROT => class_rot%SFCVROT,                       & !< real, dimension(:,:) : 
     TFXROT  => class_rot%TFXROT,                        & !< real, dimension(:,:) : 
@@ -1154,7 +1156,7 @@ contains
                             TPNDCS, TPNDGS, TSNOCS, TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS, &
                             ITCTGAT, CDHGAT, CDMGAT, HFSGAT, TFXGAT, QEVPGAT, QFSGAT, &
                             PETGAT, GAGAT, EFGAT, GTGAT, QGGAT, &
-                            SFCTGAT, SFCUGAT, SFCVGAT, SFCQGAT, SFRHGAT, &
+                            SFCTGAT, sfctdgat, SFCUGAT, SFCVGAT, SFCQGAT, SFRHGAT, &
                             GTBS, SFCUBS, SFCVBS, USTARBS, USTARBS_GA, &
                             FSGVGAT, FSGSGAT, FSGGGAT, FLGVGAT, FLGSGAT, FLGGGAT, &
                             HFSCGAT, HFSSGAT, HFSGGAT, HEVCGAT, HEVSGAT, HEVGGAT, HMFCGAT, HMFNGAT, &
@@ -2366,6 +2368,7 @@ contains
       ALVSROT(ILMOS(K),JLMOS(K)) = ALVSGAT(K)
       ALIRROT(ILMOS(K),JLMOS(K)) = ALIRGAT(K)
       SFCTROT(ILMOS(K),JLMOS(K)) = SFCTGAT(K)
+      sfctdrot(ILMOS(K),JLMOS(K)) = sfctdgat(K)
       SFCUROT(ILMOS(K),JLMOS(K)) = SFCUGAT(K)
       SFCVROT(ILMOS(K),JLMOS(K)) = SFCVGAT(K)
       SFCQROT(ILMOS(K),JLMOS(K)) = SFCQGAT(K)
