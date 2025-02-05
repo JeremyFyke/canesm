@@ -29,7 +29,7 @@
                                 "ioztyp": "    6"
                             },
                             "phys_options": {
-                                "specified_co2": ".false"
+                                "specified_co2": ".false."
                             }
                         }
                     },

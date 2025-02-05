@@ -27,6 +27,9 @@
                             "phys_dims":
                             {
                                 "ioztyp": "    6"
+                            },
+                            "phys_options": {
+                                "specified_co2": ".false."
                             }
                         }
                     },
