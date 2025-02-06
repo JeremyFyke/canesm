@@ -191,19 +191,31 @@ if (( save_agcm_files == 1 )); then
     # get restart
     agcm_restart=${uxxx}_${runid_out}_${date_out}_${agcm_restart_identifier}
     env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} ${uxxx}_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} nocp=no na >> ${access_log_file} 2>&1
+    gem_date_string=$(printf "%04d%02d%02d.000000" $start_year $start_month 1)
 
     # alter the timestamps as necessary
-
-    # Process the Physics Restart (Physics Bus)
-    #------------------------------------------
-    # NOTES:
-    #   all that is required for the physics restart is that we change the date
-    #   in the file name. Check if needed before we do
-    gem_date_string=$(printf "%04d%02d%02d.000000" $start_year $start_month 1)
-    phys_input_files=$(find ${agcm_restart} -name "${gemphys_rstrt_inp_prefix}*")
-    for f in ${phys_input_files}; do
-        [[ $f == *"_${gem_date_string}" ]] || mv $f ${f%_*}_${gem_date_string}
-    done
+    if [[ "$phys_restart_type" == "binary" ]]; then
+        # Process the Physics Restart (Physics Bus)
+        #------------------------------------------
+        # NOTES:
+        #   all that is required for the physics restart is that we change the date
+        #   in the file name. Check if needed before we do
+        phys_input_files=$(find ${agcm_restart} -name "${gemphys_rstrt_inp_prefix}*")
+        [[ -z $phys_input_files ]] &&
+            { >&2 echo "No binary files found in ${agcm_restart}! Is this the right restart type?"; exit 1; }
+        for f in ${phys_input_files}; do
+            [[ $f == *"_${gem_date_string}" ]] || mv $f ${f%_*}_${gem_date_string}
+        done
+    elif [[ "$phys_restart_type" == "fst" ]]; then
+        # For now we simply confirm that the fst file is present
+        # TODO: make it so the model can be configured to be flexible on dates
+        phys_input_file=$(find ${agcm_restart} -name "${gemphys_rstrt_bundle}")
+        [[ -z $phys_input_file ]] &&
+            { >&2 echo "No physics fst restart file found in ${agcm_restart}! This this the right restart type?"; exit 1; }
+    else
+        >&2 echo "Unsupported physics restart type! --> $phys_restart_type <--"
+        exit 1
+    fi
 
     # Process the Dyanamics Restart
     #-------------------------------
