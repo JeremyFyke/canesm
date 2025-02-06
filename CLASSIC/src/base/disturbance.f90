@@ -624,9 +624,9 @@ contains
          num_fires(i,j) = num_ignitions(i,j)*(1-extnprob(i))*bterm_veg(i,j)*mterm_veg(i,j)
 	 
 	 ! [CW] debugging:
-	 if (num_fires(i,j) > 0.0) then
-	    write(*,*) 'number of fires is ', num_fires(i,j)
-	 end if 
+	! if (num_fires(i,j) > 0.0) then
+	!    write(*,*) 'number of fires is ', num_fires(i,j)
+	! end if 
         !>
         !> ----------------------- Number of fire calculations ----------------------//
 
