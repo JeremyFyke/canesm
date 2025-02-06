@@ -1,5 +1,10 @@
+- 2025-02-06: Revert AGCM adjustable params to 5.2 starting place to reflect improvements caused
+                by fixes to the AGCM restarting.
+   - Merges !768
 - 2025-02-06: Fixes the Physics binary restart and updates to the FST restart mechanism
    - Merges !763
+- 2025-02-04: turns off ice category based flux distribution and nitrogen cycle by default:
+   - Merges !761
 - 2025-01-25: Update defaults to reflect knowledge from ESM dev run pre-v60a40-all-pi-7g, with the following extra changes:
    - bilinear remapping of O_dQnsdT in the coupler, as opposed to conserve_2nd
    - ap_uicefac = 6500.0 as opposed to 7000
