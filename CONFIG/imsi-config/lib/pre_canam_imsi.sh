@@ -37,7 +37,7 @@ issp=$( get_namelist_var issp $config_namelist )
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Determine if initialization chunk or not
 phys_from_rest=.false.
-if [[ $agcm_from_initialization == "on" ]] && [[ $chunk_start_date == $run_start_date ]]; then
+if [[ $agcm_from_initialization == "on" ]] && [[ $inner_loop_start_date == $run_start_date ]]; then
     phys_from_rest=.true.
 fi
 
@@ -48,8 +48,8 @@ source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_restart.sh
 
 #~~~~~~~~~~~~~~~~~
 # Update counters
-update_gem_counters start_date=${chunk_start_YYYY}-${chunk_start_MM}-${chunk_start_DD} \
-                    stop_date=${chunk_stop_YYYY}-${chunk_stop_MM}-${chunk_stop_DD} \
+update_gem_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} \
+                    stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} \
                     namelist_file=$config_namelist \
                     output_settings_file=$config_output_settings \
                     phys_from_rest_switch=$phys_from_rest \
