@@ -276,8 +276,10 @@ contains
     real :: litterTemp(ilg,icc)   !< temporary total per pft/per tile litter mass for calculation purposes
  
     associate( &
-    Ncycle_on => c_switch%Ncycle_on                     & !< logical: true if nitrogen cycle is on. 
+    Ncycle_on => c_switch%Ncycle_on,                     & !< logical: true if nitrogen cycle is on. 
+    perlayerfireON => c_switch%perlayerfireON                 & !< logical: true if per-layer fire is on. 
     )
+
     !
     !> initialize required arrays to zero, or assign value
 
@@ -413,15 +415,12 @@ contains
           !> Here we ignore the LUC litrmass on iccp2 and the litter on the bare ground
           !> (iccp1). We only consider the litrmass on layer 1 as the rest are buried.
           
-          ! FLAG COMBAK: perlayC. Here we would ideally use the top layer litter mass only
-          ! since that is the only one that is at the surface. However that requires retuning
-          ! the sensitivity to biomass since that would decrease the amount available to be 
-          ! burnt. So until we have the per layer soil C scheme parameters finalized we want to 
-          ! keep the model performance the same (while tracking per layer C) so leave as all 
-          ! litter able to be considered here. JM Jul 7 2020.
-          biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) &
-                      ! + litrmass(i,j,1) 
-                        + sum(litrmass(i,j,:)) ! temp change.         
+          if (perlayerfireON) then
+            !! If per layer fire is on consider litter from the top layer only
+            biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) + litrmass(i,j,1)
+          else
+            biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) + sum(litrmass(i,j,:))
+          end if
           
           !> Find average biomass over the vegetated fraction
           avgbmass(i) = avgbmass(i) + biomass(i,j) * fcancmx(i,j)
@@ -505,11 +504,14 @@ contains
     do j = 1,icc
       do i = il1,il2
         !> duff fraction for each PFT, Vivek
-        !> We only consider the first layer litter
         if (biomass(i,j) > 0. .and. fsnow(i) == 0.) then
-          !FLAG COMBAK perLayC: Consider all layers of litrmass for now.
-          !duff_frac_veg(i,j) = (bleafmas(i,j)+litrmass(i,j,1)) / biomass(i,j)
-          duff_frac_veg(i,j) = (bleafmas(i,j) + sum(litrmass(i,j,:))) / biomass(i,j)
+          if (perlayerfireON) then
+            !! If per layer fire is on consider only the first layer of litter mass
+            duff_frac_veg(i,j) = (bleafmas(i,j)+litrmass(i,j,1)) / biomass(i,j)
+          else
+            !! If not consider all layers
+            duff_frac_veg(i,j) = (bleafmas(i,j) + sum(litrmass(i,j,:))) / biomass(i,j)
+          end if
         end if
 
         !> \f$drgtstrs(i,j)\f$ is \f$\phi_{root}\f$ in Melton and Arora GMDD (2015) paper
@@ -729,11 +731,14 @@ contains
           rtcaemls_ns(i,j) = frco2rt(n)  * rootmass_ns(i,j) * fractionPFTburned
           rtcaemls_s(i,j)  = frco2rt(n)  * rootmass_s(i,j)  * fractionPFTburned
 
-          ! The burned litter comes from the first layer
-          ! FLAG COMBAK perlayC, here again we temporarily want to mimic the bulk C pools behaviour
-          ! so take the burnt litter from all soil depths 
-          ! ltrcemls(i,j)= frltrbrn(n) *litrmass(i,j,1) * fractionPFTburned
-          ltrcemls(i,j)= frltrbrn(n) * sum(litrmass(i,j,:)) * fractionPFTburned
+          ! Burned litter
+          if (perlayerfireON) then
+            !! If per layer fire is on burn litter from the top layer only
+            ltrcemls(i,j)= frltrbrn(n) * litrmass(i,j,1) * fractionPFTburned
+          else
+            !! If not consider the bulk pool across all layers
+            ltrcemls(i,j)= frltrbrn(n) * sum(litrmass(i,j,:)) * fractionPFTburned
+          end if
           ! end FLAG 
 
           if (Ncycle_on) then
@@ -775,35 +780,31 @@ contains
           rootmass_s(i,j)  = rootmass_s(i,j) - rootltdt_s(i,j) - rtcaemls_s(i,j)
           rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
 
-          ! The burned litter is placed on the top litter layer except for the root litter which
-          ! goes into litter layers according to the root distribution.
-          !FLAG COMBAK perLayC need to remove the litter burned in proportion to the rootmass 
-          ! proportion per layer. This is temporary until we use the per layer detrital pools
-          ! fully.      
-          ! litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-          !                 + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
-          !litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-          !                + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * rmatctem(i,j,1)
-          !ltrcemls is now distributed across the layers based on the fraction of the total
-          !per-pft and per-tile litter fraction in each layer rather than using rmatctem
-          litterTemp(i,j) = sum(litrmass(i,j,:))
-          if(litterTemp(i,j) > 0.0) then
-            litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-                            + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * (litrmass(i,j,1)/litterTemp(i,j))
+          if (perlayerfireON) then
+              ! With per layer fire the burned litter is generated and then placed on the top litter layer only
+              litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+                            + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
+              do k = 2,ignd
+                litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+              end do
           else
-            litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-                            + rootltdt(i,j) * rmatctem(i,j,1)
-          end if
-
-          do k = 2,ignd
-            !litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
-            !litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * rmatctem(i,j,k)
+             ! Without per layer fire the burned litter is generated in every layer but is then placed on the top litter layer only
+            litterTemp(i,j) = sum(litrmass(i,j,:))
             if(litterTemp(i,j) > 0.0) then
-              litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * (litrmass(i,j,k)/litterTemp(i,j))
+              litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+                              + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * (litrmass(i,j,1)/litterTemp(i,j))
             else
-              litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+              litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+                              + rootltdt(i,j) * rmatctem(i,j,1)
             end if
-          end do
+            do k = 2,ignd
+              if(litterTemp(i,j) > 0.0) then
+                litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * (litrmass(i,j,k)/litterTemp(i,j))
+              else
+                litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+              end if
+            end do
+          end if
           
           ! end FLAG
           if (Ncycle_on) then

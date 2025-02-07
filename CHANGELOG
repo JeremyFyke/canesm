@@ -1,3 +1,23 @@
+- 2025-02-07: Update ocean infrastructure to support quarter degree dev
+    - Merges !757 & !746
+- 2025-02-07: Update default AGCM restart method to fst
+   - Mergest !769
+- 2025-02-06: Revert AGCM adjustable params to 5.2 starting place to reflect improvements caused
+                by fixes to the AGCM restarting.
+   - Merges !768
+- 2025-02-06: Fixes the Physics binary restart and updates to the FST restart mechanism
+   - Merges !763
+- 2025-02-04: turns off ice category based flux distribution and nitrogen cycle by default:
+   - Merges !761
+- 2025-01-25: Update defaults to reflect knowledge from ESM dev run pre-v60a40-all-pi-7g, with the following extra changes:
+   - bilinear remapping of O_dQnsdT in the coupler, as opposed to conserve_2nd
+   - ap_uicefac = 6500.0 as opposed to 7000
+- 2025-01-25: Add ability to configure any job resources from canesm.cfg
+   - Merges !748
+- 2025-01-21: Set CanAM lake model to use reduced lake levels (10-levels), and enable Nitrogen cycle in CLASSIC by default.
+   - Merges !745
+- 2025-01-16: CLASSIC updates: Set fracSnowParam="\'SL12\'" by default
+   - Merges !743
 - 2025-01-08: CanAM Physics updates (RT scheme updates, new (AED) convective, and new aerosols emission sectors)
    - Merge latest (as of 2025-01-07) v5.2_release branch into v6.0_release (via prep-v60a4_gem branch)
    - Updated Physics model namelist settings; now features AED convective scheme and new aerosols emission sectors by default
