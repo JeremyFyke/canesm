@@ -1,3 +1,5 @@
+- 2025-02-07: Update ocean infrastructure to support quarter degree dev
+    - Merges !757 & !746
 - 2025-02-07: Update default AGCM restart method to fst
    - Mergest !769
 - 2025-02-06: Revert AGCM adjustable params to 5.2 starting place to reflect improvements caused
