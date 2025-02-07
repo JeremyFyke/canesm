@@ -12,7 +12,7 @@
                 "CanNEMO":{
                     "exec" : "nemo.exe",
                     "config" : "CCC_CanCPL_eORCA1_ICE_CMOC",
-                    "config_dir" : "ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXP00",
+                    "config_dir" : "ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF",
                     "resources" : {
                         "mpiprocs" : 160,
                         "ompthreads" : 1
