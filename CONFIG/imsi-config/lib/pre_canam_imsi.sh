@@ -19,7 +19,7 @@ CANAM_SRC_ROOT=${CANESM_SRC_ROOT}/CanAM
 #   TODO: could do this better (looping/getting a list from the config)
 config_namelist=${gem_config_dir}/model_settings.nml
 config_output_settings=${gem_config_dir}/output_settings
-config_phys_inp_table=${gem_config_dir}/physics_input_table
+config_phys_inp_table=${gem_input_dir}/cfg_0000/physics_input_table
 [[ -e $config_namelist ]]        || mv model_settings.nml $config_namelist
 [[ -e $config_output_settings ]] || mv output_settings $config_output_settings
 [[ -e $config_phys_inp_table ]]  || mv physics_input_table $config_phys_inp_table
@@ -46,6 +46,18 @@ fi
 # Process inputs for GEM to pick up
 source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_physics_forcings.sh
 source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_restart.sh
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Store GEM's GEOPHY file in the expected location
+# TODO: Assess what can be linked here
+geophy_target=$gem_input_dir/cfg_0000/GEOPHY/Gem_geophy.fst
+analysis_target=${gem_input_dir}/cfg_0000/ANALYSIS
+climatmo_target=${gem_input_dir}/cfg_0000/CLIMATO
+mkdir -p $(dirname $geophy_target)
+mkdir -p $(dirname $analysis_target)
+cp -L geophy_inputs $geophy_target
+ln -s $(pwd)/analysis.fst $analysis_target
+ln -s $(pwd)/canam_gem_climato.fst $climatmo_target
 
 #~~~~~~~~~~~~~~~~~
 # Update counters
