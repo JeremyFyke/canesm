@@ -33,6 +33,7 @@ vtau_scn_mode=$( get_namelist_var vtau_scn_mode $config_namelist )
 agcm_classic=$( get_namelist_var agcm_classic $config_namelist )
 lndcvrmod=$( get_namelist_var lndcvrmod $config_namelist )
 issp=$( get_namelist_var issp $config_namelist )
+Ncycle_on=$( get_namelist_var Ncycle_on $config_namelist )
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Determine if initialization chunk or not
