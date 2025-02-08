@@ -395,9 +395,6 @@ function compile_CanNEMO(){
     _create_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-imsi.fcm
     cp ${WRK_DIR}/config/arch-imsi.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/arch/CCCMA/
 
-    # apply the extracted cpp def file to the appropriate nemo config
-    cp ${WRK_DIR}/config/CanNEMO/compilation/cpp_${CanNEMO_CONFIG}.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/cfgs/${CanNEMO_CONFIG}
-
     # build array of arguments for build nemo
     ARGS=(  srcpath=${CANESM_SRC_ROOT}/CanNEMO )
     ARGS+=( exec=$CanNEMO_EXEC )
