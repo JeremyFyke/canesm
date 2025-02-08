@@ -6,21 +6,21 @@ echo "#################### Start NEMO pre-processing #################"
 
 # Toggle initial conditions
 if [[ "$ocean_from_initialization" == "on" ]] && [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
-    ln_rstart=.true.
-    ln_rsttr=.true.
-    nn_istate=0
-    nemo_from_rest="off"
-else
     ln_rstart=.false.
     ln_rsttr=.false.
     nn_istate=1
     nemo_from_rest="on"
+else
+    ln_rstart=.true.
+    ln_rsttr=.true.
+    nn_istate=0
+    nemo_from_rest="off"
 fi
 mod_nl namelist_cfg ln_rstart nn_istate
 mod_nl namelist_top_cfg ln_rsttr
 
 
-if [[ "$nemo_from_rest" == "on" ]]; then
+if [[ "$nemo_from_rest" == "off" ]]; then
     if [[ -d NEMORS_IN_tiled ]]; then
         restart_dir=NEMORS_IN_tiled
     elif [[ -d NEMORS_IN ]]; then
