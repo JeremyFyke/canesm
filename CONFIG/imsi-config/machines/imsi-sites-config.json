@@ -1,0 +1,7 @@
+{
+    "sites": {
+        "eccc-u2-hall5": ["underhill", "ppp5"],
+        "eccc-u2-hall6": ["robert", "ppp6"],
+        "drac-niagara": ["niagara"]
+    }
+}

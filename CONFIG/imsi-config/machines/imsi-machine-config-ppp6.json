@@ -2,7 +2,7 @@
     "machines": {
         "ppp6" :{
                 "inherits_from" : "robert",
-                "nodename_regex" : "ppp6.*"  
+                "nodename_regex" : "ppp6.*"
         }
     }
 }
