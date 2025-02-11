@@ -125,7 +125,8 @@
 !              = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100
 !              =    0   turn it off
 !
-! The ghg_xxx_scn_mode parameters determine how the data in ghg_scenario is to be interpolated.
+! The ghg_xxx_scn_mode and ods_mode parameters determine how the data in ghg_scenario 
+! or ods_transient is to be interpolated. ODS parameters are only used for gas-phase chemistry runs.
 !  ghg_xxx is one of ghg_co2, ghg_ch4, ghg_n2o, ghg_f11, ghg_f12, ghg_f113, ghg_f114
 !
 ! ghg_xxx_scn_mode =   -1     continuously update GHG time series from data in the file
@@ -178,6 +179,9 @@
     ghg_f12_scn_offset = 0.d0
    ghg_f113_scn_offset = 0.d0
    ghg_f114_scn_offset = 0.d0
+
+    ods_mode = 0
+  ods_offset = 0.d0
 
   vtau_scn_mode=0
   vtaufile_type=2

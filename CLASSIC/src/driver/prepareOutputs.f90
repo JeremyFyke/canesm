@@ -98,6 +98,7 @@ contains
     ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ] 
     SFCQROT => class_rot%SFCQROT,                       & !< real, dimension(:,:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$ 
     SFCTROT => class_rot%SFCTROT,                       & !< real, dimension(:,:) : Diagnosed screen-level air temperature [K] 
+    sfctdrot => class_rot%sfctdrot,                       & !< real, dimension(:,:) : Diagnosed screen-level dew point temperature [K] 
     SFCUROT => class_rot%SFCUROT,                       & !< real, dimension(:,:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$ 
     SFCVROT => class_rot%SFCVROT,                       & !< real, dimension(:,:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$ 
     SFRHROT => class_rot%SFRHROT,                       & !< real, dimension(:,:) : 
@@ -186,6 +187,7 @@ contains
     ALVSROW => class_rot%ALVSROW,                       & !< real, dimension(:) : Diagnosed total visible albedo of land surface [ ]
     SFCQROW => class_rot%SFCQROW,                       & !< real, dimension(:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
     SFCTROW => class_rot%SFCTROW,                       & !< real, dimension(:) : Diagnosed screen-level air temperature [K]
+    sfctdrow => class_rot%sfctdrow,                       & !< real, dimension(:) : Diagnosed screen-level dew point temperature [K]
     SFCUROW => class_rot%SFCUROW,                       & !< real, dimension(:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
     SFCVROW => class_rot%SFCVROW,                       & !< real, dimension(:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
     SFRHROW => class_rot%SFRHROW,                       & !< real, dimension(:) : Diagnosed screen-level relative humidity [%]
@@ -272,6 +274,7 @@ contains
         ALVSROW(I) = ALVSROW(I) + ALVSROT(I,M) * FAREROT(I,M)
         ALIRROW(I) = ALIRROW(I) + ALIRROT(I,M) * FAREROT(I,M)
         SFCTROW(I) = SFCTROW(I) + SFCTROT(I,M) * FAREROT(I,M)
+        sfctdrow(I) = sfctdrow(I) + sfctdrot(I,M) * FAREROT(I,M)
         SFCUROW(I) = SFCUROW(I) + SFCUROT(I,M) * FAREROT(I,M)
         SFCVROW(I) = SFCVROW(I) + SFCVROT(I,M) * FAREROT(I,M)
         SFCQROW(I) = SFCQROW(I) + SFCQROT(I,M) * FAREROT(I,M)
