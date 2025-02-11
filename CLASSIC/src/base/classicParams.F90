@@ -162,6 +162,7 @@ module classicParams
 
   logical :: use_tke = .false.
   logical :: switch_lightning = .false.
+  logical :: switch_ctem_fire = .false.
   logical :: switch_cffeps_plume = .false.
   ! --------------------------------------------------------------
 
