@@ -161,6 +161,8 @@ module classicParams
   real, parameter :: rmos2 = 16.0
 
   logical :: use_tke = .false.
+  logical :: switch_lightning = .false.
+  logical :: switch_cffeps_plume = .false.
   ! --------------------------------------------------------------
 
   ! Originally read from netcdf initialization now made static

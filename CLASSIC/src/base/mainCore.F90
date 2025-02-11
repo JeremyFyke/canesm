@@ -45,11 +45,10 @@ contains
   !!     through use statements for modules:
 
   subroutine main_core_driver(class_gat, class_rot, vrot, vgat, ctem_tile, tracer, &
-                              nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N, &
-			      switch_lightning, switch_cffeps_plume)
+                              nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N) 			   
 
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
-                                   c_switch
+                                   c_switch, switch_lightning, switch_cffeps_plume
     use ctemStateVars,      only : veg_rot, veg_gat, ctem_tile_level, tracersType, &
                                    resetMosaicAccum
     use classStateVars,     only : class_gather, class_rowtile, class_moyr_output, initDiagnosticVars
@@ -75,10 +74,7 @@ contains
     integer, intent(in) :: lastDOY !< Initialized to 365 days, can be overwritten later if leap = true and it is a leap year.
     logical, intent(in) :: leapnow !< Leap year flag
     integer, intent(inout) :: N    !< Time loop counter
-
-    logical, intent(in) :: switch_lightning !< switch to use online lightning instead of climatological input
-    logical, intent(in) :: switch_cffeps_plume !< switch to calculate fire energy for cffeps plume height
-
+    
     type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
     type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
     type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
