@@ -125,8 +125,7 @@
 !              = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100
 !              =    0   turn it off
 !
-! The ghg_xxx_scn_mode and ods_mode parameters determine how the data in ghg_scenario 
-! or ods_transient is to be interpolated. ODS parameters are only used for gas-phase chemistry runs.
+! The ghg_xxx_scn_mode parameters determine how the data in ghg_scenario is to be interpolated.
 !  ghg_xxx is one of ghg_co2, ghg_ch4, ghg_n2o, ghg_f11, ghg_f12, ghg_f113, ghg_f114
 !
 ! ghg_xxx_scn_mode =   -1     continuously update GHG time series from data in the file
@@ -179,9 +178,6 @@
     ghg_f12_scn_offset = 0.d0
    ghg_f113_scn_offset = 0.d0
    ghg_f114_scn_offset = 0.d0
-
-    ods_mode = 0
-  ods_offset = 0.d0
 
   vtau_scn_mode=0
   vtaufile_type=2
@@ -263,9 +259,8 @@
       ! Affects mainly aerosols and chemistry
       transient_aerosol_emissions = .true.     ! Use transient aerosol emissions (.true.)
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
-      emists = .true.                          ! Use prescibed transient anthro + biomass burning aerosol emissions?
+      emists = .true.                          ! Emissions???
       with_2022_emissions = .true.             ! Use 2022 updated non-transient aerosol emission file
-      switch_new_lltrans = .false.             ! Use new transient aerosol emission sectors (.true.) or old sectors (.false.) 
       fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.) 
 
       ! Affects vertical diffusion
@@ -313,20 +308,18 @@
       ap_gamma = 5                  ! (scprp8, transc10)
       ap_amu = 4.5                  ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
       ap_aphi = 4.E-04              ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
-      ap_deep_conv_vmasfc = 1.0     ! virtual mass parameter (cldprpcaed.F90)
+      ap_deep_conv_vmasfc = 0.5     ! virtual mass parameter (cldprpcaed.F90)
       ap_deep_conv_dragfac = 2e-4   ! momentum drag factor caused by the vertical motions of the deep convection cells (cldprpcaed.F90)
       ap_deep_conv_c0sund = 2e-2    ! inverse length scale to obtain conversion rates of water vapour to liquid (cldprpcaed.F90)
       ap_deep_conv_qlthres = 5e-4   ! condensate mixing ratio threshold for precipitation production (cldprpcaed.F90)
       ap_deep_conv_wrkthres = 10.   ! minimal required energy for deep convection (closur10aed.F90)
-      ap_deep_conv_lambda = 2.4e+6  ! proportionality relating vertically integrated convective kinetic energy to mass base flux (closur10aed.F90)
-      ap_deep_conv_yp_pwr = 0.2     ! power of the vertically integrated convective kinetic energy and how it relates to the mass base flux (closur10aed.F90)
-      ap_deep_conv_taudis = 18000.  ! Dissipation time scale for fixed decay of convection (closur10aed.F90)
+      ap_deep_conv_lambda = 5e+5    ! proportionality relating vertically integrated convective kinetic energy to mass base flux (closur10aed.F90)
+      ap_deep_conv_yp_pwr = 0.33333 ! power of the vertically integrated convective kinetic energy and how it relates to the mass base flux (closur10aed.F90)
+      ap_deep_conv_taudis = 2500.   ! Dissipation time scale for fixed decay of convection (closur10aed.F90)
       ap_deep_conv_tscalfac = 1.0   ! Sacling factor in dynamical depletion timescale of deep convection (closur10aed.F90)
-      ap_deep_conv_mfref = 0.005    ! Reference mass flux through a deep convective cell (closur10aed.F90)
+      ap_deep_conv_mfref = 0.01     ! Reference mass flux through a deep convective cell (closur10aed.F90)
       ap_deep_conv_depmin = 0       ! Minimal deep convective cloud height in order to initiate the deep convection code (closur10aed.F90)
-      ap_deep_conv_scale_cvmc = 1.0 ! Scaling factor to scale the contribution of deep convection to the variance of statistical cloud scheme (conv17.F90)
-      ap_deep_conv_mudyn = 0.5      ! dynamical entrainment scaling in updraft (cldprpcaed.F90)
-      
+
       ! Gravity Wave
       ap_gwd_fcrit = 0.22  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
       ap_gwd_gphil = 1.0   ! topographic sharpness parameter (gwdfl17) \f$[]\f$
@@ -335,7 +328,7 @@
 
       ! Land module
       ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f
-      ap_drngat = 1.0           ! soil drainage parameter in sfcproc2.f
+      ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
       
       ! Vertical diffusion
       ap_vrtdf_rkxmin = 0.1           ! background vertical diffusivity of tracers in vrtdf22.f

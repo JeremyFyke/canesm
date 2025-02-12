@@ -7,7 +7,7 @@ set -e
 #==============
 Usage='Usage:
 
-  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [opt_level=debug/repro/opt]
+  compile-canesm.sh [-d] [-a] [-c] [-n] [-f] [-h] [config_file=/path/to/config/file] [opt_lvl=debug/repro/opt]
                         [candiag_make_target=TARGET_NAME]
 
   Flags:
@@ -25,7 +25,7 @@ Usage='Usage:
   Arguments:
     config_file         :   (optional) file containing the configuration parameters to be used in this compilation.
                                Defaults to canesm.cfg in the current working directory.
-    opt_level           :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
+    opt_lvl   :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
                                 "debug" -> use debugging symbols during compilation (for use with DDT or other debuggers)
                                 "repro" -> reduce optimization to allow for reproducible settings 
                                 "opt"   -> use optimization compilation settings 
@@ -147,15 +147,11 @@ case $CONFIG in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
          [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; } ;;
    AMIP) targets="$agcm_target $cpl_target";
-         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_diags=1; } ;;
+         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; } ;;
    OMIP) targets="$nemo_target";
          [[ $user_defined_compilation -eq 0 ]] && { compile_nemo=1; } ;;
       *) echo "Unknown 'CONFIG' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
 esac
-echo "compile_diags=$compile_diags"
-echo "compile_atmos=$compile_atmos"
-echo "compile_cpl=$compile_cpl"
-echo "compile_nemo=$compile_nemo"
 
 # Detect the optimization level for mkmf-based builds
 case $optimization_level in
@@ -193,6 +189,9 @@ fi
 #==================================
 compilation_env_file=${WRK_DIR}/config/compilation_environment
 source $compilation_env_file
+
+# errors counter
+nb_error=0
 
 #===========================
 # Compile Desired Components
@@ -253,12 +252,16 @@ if (( compile_diags == 1 )) ; then
         [[ -e $make_template ]] || ln -s ${WRK_DIR}/config/${make_template}
 
         # compile
-        make ${candiag_make_target} COMPILER_TEMPLATE=${make_template} \
-            -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1 &
+        ( make ${candiag_make_target} COMPILER_TEMPLATE=${make_template} \
+            -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1                    \
+            && echo '  CanDIAG:Compilation Succeed' || ( echo '  CanDIAG:Compilation failed' ; nb_error+=1 ) ) & 
+
     else
         echo "Using CanDIAG Reference Library..."
-        make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
-        ln -s ${CANDIAG_REF_PATH}/build/bin bin
+        # clean existing links/dirs and swallow warnings about no arguments
+        ( make clean 2>&1                    \
+              && echo '  CanDIAG:Compilation Succeed' || ( echo '  CanDIAG:Compilation failed' ; nb_error+=1 ) 
+        ln -s ${CANDIAG_REF_PATH}/build/bin bin ) & 
     fi
     cd $WRK_DIR
 fi
@@ -279,6 +282,7 @@ if (( compile_atmos == 1 )) ; then
         $MAKE_CMD agcm32bit=$agcm32bit                                          \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
+             && echo '  CanAM:Compilation Suceed' || (echo '  CanAM:Compilation failed' ; nb_error+=1 )
     ) &
 fi
 
@@ -297,6 +301,7 @@ if (( compile_cpl == 1 )) ; then
     (   cd $CPL_build_dir;                                                      \
         $MAKE_CMD MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}     \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
+             && echo '  CanCPL:Compilation Suceed' || ( echo '  CanCPL:Compilation failed' ; nb_error+=1 )
     ) &
 fi
 
@@ -304,27 +309,40 @@ fi
 # Compile CanNEMO
 #-----------------
 if (( compile_nemo == 1 )) ; then
-    echo "Compiling CanNEMO..."
+    (( nemo_use_xios_server == 1 )) && echo "Compiling CanNEMO+XIOS..." || echo "Compiling CanNEMO..."
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${canesm_src}/CanNEMO
-    nemo_opts=(     srcpath=${NEMO_repo_path} )
+    nemo_arch=${COMPILER}.${PLATFORM}-nemo-par${nemo_opt_suffix}
+    xios_arch=${COMPILER}.${PLATFORM}-xios-par${nemo_opt_suffix}
+
+    nemo_opts=("-p ${EXEC_STORAGE_DIR}" "-j 12" )
+    nemo_opts+=(     srcpath=${NEMO_repo_path} )
     nemo_opts+=(    exec=${nemo_exec} )
+    nemo_opts+=( refcfg=${refconfig} )
     nemo_opts+=(    cfg=${nemo_config} )
-    nemo_opts+=(    nemo_arch=${COMPILER}.${PLATFORM}${nemo_opt_suffix} )
-    nemo_opts+=(    util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
-    nemo_opts+=(    comp_env=${compilation_env_file} )
+    nemo_opts+=(    nemo_arch=${nemo_arch} )
+    nemo_opts+=( util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
+    nemo_opts+=( xios_comp_np=8 xios_arch=$xios_arch xios_comp=$nemo_use_xios_server )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
+    (( local_compilation == 1 ))  && nemo_opts=( "-c" "${nemo_opts[@]}")
 
     # compile nemo executable
-    echo 'build-nemo -p $EXEC_STORAGE_DIR '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
-    build-nemo -s "move" -p $EXEC_STORAGE_DIR "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &
+    echo 'build-nemo '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
+    build-nemo -s "move" "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 && 
+    echo '  CanNEMO:Compilation Suceed' || ( echo '  CanNEMO:Compilation failed' ; nb_error+=1 ) & 
 fi
 
 wait
-echo "Compiling ALL - DONE!"
+if (( nb_error == 0  )); then
+    echo "Compiling ALL - DONE!" 
+    echo "Check for compilation logs in .compile-canesm-*$$.log !"
+else
+    echo "Compiling ALL - FAILED!" 
+    echo "Check for compilation errors in .compile-canesm-*$$.log !"
+fi
 
 #================================================
 # Store Executables (ocean done within build-nemo)
@@ -335,7 +353,7 @@ echo "Compiling ALL - DONE!"
 (( compile_diags == 1 )) && { rm -rf $diag_bin_dir; mv ${CanDIAG_build_dir}/bin $diag_bin_dir; }
 if (( local_compilation == 1 )); then
     # clean up temporary local repo
-    rm -rf ${canesm_src} 
+    rm -rf ${canesm_src}
 fi
 
 #=======================================================================
@@ -375,4 +393,3 @@ fi
 if (( compile_diags == 1 )); then
     is_file_or_valid_link ${diag_bin_dir} || echo "Failed to build candiag binaries!"
 fi
-echo "Check for compilation errors in .compile-canesm-* !"

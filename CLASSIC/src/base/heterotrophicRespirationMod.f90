@@ -30,7 +30,7 @@ contains
     use classicParams,         only : icc, ignd, zero, tanhq10, &
                                       bsratelt_g, bsratesc_g, r_depthredu, &
                                       tcrit, frozered, kk, bsratelt, bsratesc, &
-                                      tfrez, bsrateltms, iccp2, iccp1, bsratesc_peat, c_switch
+                                      tfrez, bsrateltms, iccp2, iccp1, bsratesc_peat
 
     implicit none
 
@@ -88,10 +88,6 @@ contains
     real :: psi(ilg,ignd)         !< soil matric potential (m)
     real :: reduceatdepth(ilg,ignd) !<
     integer :: i, j, k
-
-    associate( &
-    turbationON => c_switch%turbationON                 & !< logical: true if turbation is on. 
-    )
 
     ! -------------------------------------------------------------------------
 
@@ -223,15 +219,7 @@ contains
         !! soil microbial population dynamics, pore-scale oxygen availability, mineral sorption,
         !! priming effects, and other unrepresented processes. This is following Lawrence et al.
         !! Enviro Res Lett 2015 \cite Lawrence2015-tj. We apply this for all soils.
-        if (turbationON) then
-          !> If turbation is on reduce the respiration at depth due to unresolved depth dependent processes including
-          !! soil microbial population dynamics, pore-scale oxygen availability, mineral sorption,
-          !! priming effects, and other unrepresented processes. This is following Lawrence et al.
-          !! Enviro Res Lett 2015 \cite Lawrence2015-tj. We apply this for all soils.
-          reduceatdepth(i,j) = exp(-zbotw(i,j) / r_depthredu)
-        else
-          reduceatdepth(i,j) = 1.0
-        end if
+        reduceatdepth(i,j) = 1.0 ! exp(-zbotw(i,j) / r_depthredu) FLAG turned off for now.
         
       end do !il1, il2
     end do !ignd
@@ -324,7 +312,6 @@ contains
       end do 
     end do 
 
-  end associate
   return
 
   end subroutine heterotrophicRespiration
@@ -381,7 +368,6 @@ contains
     real :: soilq10a(ilg)        !< q10 coefficient of anoxic soil
     integer :: lewtable(ilg)     !< layer index of the water table layer
     integer :: indexLastPermLayer !index of the last permable layer in the ground column 
-
     !    ------------------------------------------------------------------
     
     ! Initialization

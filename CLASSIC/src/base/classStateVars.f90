@@ -143,8 +143,6 @@ module classStateVars
     real, dimension(ilg) :: FSGSGAT !< Diagnosed net shortwave radiation at snow surface \f$[W m^{-2} ]\f$
     real, dimension(ilg) :: FSGVGAT !< Diagnosed net shortwave radiation on vegetation canopy \f$[W m^{-2} ]\f$
     real, dimension(ilg) :: FSNOGAT !< Diagnosed fractional snow coverage [ ]
-    real, dimension(ilg) :: maxSNOGAT !< Effective maximum SWE to reconcile accumulation and recession curves [kg m^{-2} ]\f$
-    real, dimension(ilg) :: stddevTopographyGAT !< Standard deviation of elevation [m]
     real, dimension(ilg) :: GAGAT   !< Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$
     real, dimension(ilg) :: GTGAT   !< Diagnosed effective surface black-body temperature [K]
     real, dimension(ilg) :: HBLGAT  !< Height of the atmospheric boundary layer [m]
@@ -182,7 +180,6 @@ module classStateVars
     real, dimension(ilg) :: ROVGGAT !< Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(ilg) :: SFCQGAT !< Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
     real, dimension(ilg) :: SFCTGAT !< Diagnosed screen-level air temperature [K]
-    real, dimension(ilg) :: sfctdgat !< Diagnosed screen-level dew point temperature [K]
     real, dimension(ilg) :: SFCUGAT !< Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
     real, dimension(ilg) :: SFCVGAT !< Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
     real, dimension(ilg) :: TFXGAT  !< Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$
@@ -206,9 +203,6 @@ module classStateVars
     real, dimension(ilg) :: FGS     !< Subarea fractional coverage of modelled area - snow-covered bare ground [ ]
     real, dimension(ilg) :: RBCOEF  !<
     real, dimension(ilg) :: ZSNOW   !<
-    real, dimension(ilg) :: FSNOW   !<
-    real, dimension(ilg) :: maxSNO  !<
-    real, dimension(ilg) :: stddevTopography  !< standadrd deviation of elevation \f$[m]\f$ 
     real, dimension(ilg) :: FSVF    !<
     real, dimension(ilg) :: FSVFS   !<
     real, dimension(ilg) :: ALVSCN  !<
@@ -507,7 +501,6 @@ module classStateVars
     real, dimension(nlat) :: ROVGROW !<
     real, dimension(nlat) :: SFCQROW !<
     real, dimension(nlat) :: SFCTROW !<
-    real, dimension(nlat) :: sfctdrow !<
     real, dimension(nlat) :: SFCUROW !<
     real, dimension(nlat) :: SFCVROW !<
     real, dimension(nlat) :: TFXROW  !<
@@ -584,9 +577,7 @@ module classStateVars
     real, dimension(nlat,nmos) :: FSGGROT !<
     real, dimension(nlat,nmos) :: FSGSROT !<
     real, dimension(nlat,nmos) :: FSGVROT !<
-    real, dimension(nlat,nmos) :: FSNOROT !< Fractional snow coverage
-    real, dimension(nlat,nmos) :: maxSNOROT !< Effective maximum SWE to reconcile accumulation and recession curves
-    real, dimension(nlat,nmos) :: stddevTopographyROT !< Standard deviation of elevation [m]
+    real, dimension(nlat,nmos) :: FSNOROT !<
     real, dimension(nlat,nmos) :: GAROT   !<
     real, dimension(nlat,nmos) :: GTROT   !<
     real, dimension(nlat,nmos) :: HBLROT  !<
@@ -626,7 +617,6 @@ module classStateVars
     real, dimension(nlat,nmos) :: ROVGROT !<
     real, dimension(nlat,nmos) :: SFCQROT !<
     real, dimension(nlat,nmos) :: SFCTROT !<
-    real, dimension(nlat,nmos) :: sfctdrot !<
     real, dimension(nlat,nmos) :: SFCUROT !<
     real, dimension(nlat,nmos) :: SFCVROT !<
     real, dimension(nlat,nmos) :: TFXROT  !<
@@ -834,8 +824,6 @@ module classStateVars
     real, dimension(nlat) :: FSINACC_YR  !< Downwelling shortwave radiation above surface \f$[W m^{-2} ]\f$
     real, dimension(nlat) :: FLINACC_YR  !< Downwelling longwave radiation above surface \f$[W m^{-2} ]\f$
     real, dimension(nlat) :: HFSACC_YR   !< Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$
-    real, dimension(nlat) :: ROFBACC_YR   !< Base flow from bottom of the soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
-    real, dimension(nlat) :: OVRACC_YR   !< Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     real, dimension(nlat) :: QEVPACC_YR  !< Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$
     real, dimension(nlat) :: ROFACC_YR   !< Total runoff from soil \f$[kg m^{-2} s^{-1} ]\f$
     real, dimension(nlat) :: PREACC_YR   !< Surface precipitation rate \f$[kg m^{-2} s^{-1}]\f$
@@ -944,8 +932,6 @@ contains
       class_out%FSINACC_YR(I) = 0.
       class_out%FLINACC_YR(I) = 0.
       class_out%HFSACC_YR(I) = 0.
-      class_out%ROFBACC_YR(I) = 0.
-      class_out%OVRACC_YR(I) = 0.
       class_out%QEVPACC_YR(I) = 0.
       class_out%ROFACC_YR(I) = 0.
       class_out%PREACC_YR(I) = 0.
@@ -1030,9 +1016,6 @@ contains
     class_rot%THLQACC_M = 0.
     class_rot%THICACC_M = 0.
 
-    class_rot%BCSNROW = 0.
-    class_rot%REFROT = 0.
-
   end subroutine resetAccVars
   !! @}
   !==================================================
@@ -1070,12 +1053,11 @@ contains
       class_gat%ALVSGAT(K) = 0.0
       class_gat%ALIRGAT(K) = 0.0
       class_gat%SFCTGAT(K) = 0.0
-      class_gat%sfctdgat(K) = 0.0
       class_gat%SFCUGAT(K) = 0.0
       class_gat%SFCVGAT(K) = 0.0
       class_gat%SFCQGAT(K) = 0.0
       class_gat%SFRHGAT(K) = 0.0
-!!!!!!!     class_gat%FSNOGAT(K) = 0.0
+      class_gat%FSNOGAT(K) = 0.0
       class_gat%FSGVGAT(K) = 0.0
       class_gat%FSGSGAT(K) = 0.0
       class_gat%FSGGGAT(K) = 0.0
@@ -1170,7 +1152,6 @@ contains
     class_rot%ALVSROW = 0.
     class_rot%ALIRROW = 0.
     class_rot%SFCTROW = 0.
-    class_rot%sfctdrow = 0.
     class_rot%SFCUROW = 0.
     class_rot%SFCVROW = 0.
     class_rot%SFCQROW = 0.
@@ -1220,7 +1201,7 @@ contains
     class_rot%WSNOROW = 0.
     class_rot%TPNDROW = 0.
     class_rot%ZPNDROW = 0.
-    class_rot%BCSNROW = 0.
+
     class_rot%ILMOROW = 0.
     class_rot%UEROW = 0.
     class_rot%HBLROW = 0.
@@ -1238,7 +1219,6 @@ contains
 
     ! Initialize to 0 for the start of a run.
     class_rot%actLyrThisYrROT = 0.
-    class_rot%REFROT = 0.
 
   end subroutine initRowVarsPhysics
   !! @}
@@ -1325,7 +1305,6 @@ contains
     print *, 'ROFOGAT ', class_gat%ROFOGAT
     print *, 'ROVGGAT ', class_gat%ROVGGAT
     print *, 'SFCTGAT ', class_gat%SFCTGAT
-    print *, 'sfctdgat ', class_gat%sfctdgat
     print *, 'SFCVGAT ', class_gat%SFCVGAT
     print *, 'TROBGAT ', class_gat%TROBGAT
     print *, 'TROOGAT ', class_gat%TROOGAT
@@ -1468,7 +1447,6 @@ contains
     print *, 'ROFOROW ', class_rot%ROFOROW
     print *, 'ROVGROW ', class_rot%ROVGROW
     print *, 'SFCTROW ', class_rot%SFCTROW
-    print *, 'sfctdrow ', class_rot%sfctdrow
     print *, 'SFCVROW ', class_rot%SFCVROW
     print *, 'UEROW ', class_rot%UEROW
     print *, 'WTRGROW ', class_rot%WTRGROW

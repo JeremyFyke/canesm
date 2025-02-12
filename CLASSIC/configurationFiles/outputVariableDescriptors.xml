@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<variableSet type="CLASS" version="1.2" created="2024/4/12">
+<variableSet type="CLASS" version="1.2" created="2023/9/11">
     <group type="class">
         <variable id="0" includeBareGround="false" dormant="false">
             <standardName>Net Shortwave Surface Radiation</standardName>
@@ -967,12 +967,6 @@
             <shortName>mrros</shortName>
             <defaultUnits>kg m$^{-2}$ s$^{-1}$</defaultUnits>
             <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>ovracc_yr</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
-            <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
                 <nameInCode>ovracc_mo</nameInCode>
@@ -1026,12 +1020,6 @@
             <longName>Subsurface runoff (baseflow, not including interflow)</longName>
             <shortName>mrrob</shortName>
             <defaultUnits>kg m$^{-2}$ s$^{-1}$</defaultUnits>
-            <variant>
-                <timeFrequency>annually</timeFrequency>
-                <outputForm>grid</outputForm>
-                <nameInCode>rofbacc_yr</nameInCode>
-                <units>kg m$^{-2}$ s$^{-1}$</units>
-            </variant>
             <variant>
                 <timeFrequency>monthly</timeFrequency>
                 <outputForm>grid</outputForm>
@@ -3577,7 +3565,7 @@
                 <outputForm>pft</outputForm>
                 <nameInCode>mm_mo</nameInCode>
                 <units>day$^{-1}$</units>
-            </variant>
+            </variant>       
         </variable>
         <variable id="162" includeBareGround="false" dormant="false">
             <standardName>colonization rate</standardName>

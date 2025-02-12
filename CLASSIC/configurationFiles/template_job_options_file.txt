@@ -171,20 +171,7 @@
                   ! a polynomial curve between 0 C and 6 C. 
     IWF = 0 ,     ! if iwf=0, only overland flow and baseflow are modelled, and the ground surface slope is not modelled. if iwf=n (0<n<4),
                   ! the watflood calculations of overland flow and interflow are performed; interflow is drawn from the top n soil layers.
-
-    ! Multi layer soil
-    turbationON = .false. , ! This switch turns on turbation (note the model parameters may need to be changed after you turn on this switch)
-    perlayerfireON = .false. , ! This switch makes it so fire only burns the top layer (note the model parameters may need to be changed after you turn on this switch)
-
-    ! Switch for partitioning into canopy evaporation (Ec) and transpiration (T)
-    EcTResistancePart = .false. ,  ! Switch determining whether to use the leaf boundary layer and stomatal resistances to determine the partitioning 
-                                   ! into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
-                                   ! there is no intercepted water on the canopy; set to false for original calculation in canopyWaterUpdate.f90
-
-    ! Fractional snow cover switches:
-    fracSnowParam = 'Default', ! Two options: 'Default' uses the original default CLASS scheme, SCF=SD/0.1.
-                                ! while 'SL12" uses the SL12 scheme (Swenson and Lawrence, 2012). 
-
+    
     ! Albedo scheme switches:
     isnoalb = 0 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used. 
                   ! if it is set to 1, the four-band routines are used. It also then requires the 

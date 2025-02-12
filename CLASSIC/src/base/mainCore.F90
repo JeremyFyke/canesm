@@ -245,7 +245,6 @@ contains
     ROVGGAT => class_gat%ROVGGAT,                       & !< real, dimension(:) : Diagnosed liquid/frozen water runoff from vegetation to ground surface \f$[kg m^{-2} s^{-1} ]\f$
     SFCQGAT => class_gat%SFCQGAT,                       & !< real, dimension(:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
     SFCTGAT => class_gat%SFCTGAT,                       & !< real, dimension(:) : Diagnosed screen-level air temperature [K]
-    sfctdgat => class_gat%sfctdgat,                       & !< real, dimension(:) : Diagnosed screen-level dew point temperature [K]
     SFCUGAT => class_gat%SFCUGAT,                       & !< real, dimension(:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
     SFCVGAT => class_gat%SFCVGAT,                       & !< real, dimension(:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
     TFXGAT  => class_gat%TFXGAT,                        & !< real, dimension(:) : Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$
@@ -259,8 +258,6 @@ contains
     WTRSGAT => class_gat%WTRSGAT,                       & !< real, dimension(:) : Diagnosed residual water transferred into or out of the snow pack \f$[kg m^{-2} s^{-1} ]\f$
     wtableGAT => class_gat%wtableGAT,                   & !< real, dimension(:) : Depth of water table in soil [m]
     maxAnnualActLyrGAT => class_gat%maxAnnualActLyrGAT, & !< real, dimension(:) : Active layer depth maximum over the e-folding period specified by parameter eftime (m).
-    maxSNOGAT => class_gat%maxSNOGAT,                   & !< real, dimension(:) : Effective maximum snow mass used to reconcile snow accumulation and recession curves [kg m^{-2} ]\f$
-    stddevTopographyGAT => class_gat%stddevTopographyGAT, & !< real, dimension(:) : Standard deviation of elevation [m]
     QLWOGAT => class_gat%QLWOGAT,                       & !< real, dimension(:) :
     SFRHGAT => class_gat%SFRHGAT,                       & !< real, dimension(:) :
     FTEMP   => class_gat%FTEMP,                         & !< real, dimension(:) :
@@ -595,7 +592,6 @@ contains
     ROVGROT => class_rot%ROVGROT,                       & !< real, dimension(:,:) : 
     SFCQROT => class_rot%SFCQROT,                       & !< real, dimension(:,:) : 
     SFCTROT => class_rot%SFCTROT,                       & !< real, dimension(:,:) : 
-    sfctdrot => class_rot%sfctdrot,                     & !< real, dimension(:,:) : 
     SFCUROT => class_rot%SFCUROT,                       & !< real, dimension(:,:) : 
     SFCVROT => class_rot%SFCVROT,                       & !< real, dimension(:,:) : 
     TFXROT  => class_rot%TFXROT,                        & !< real, dimension(:,:) : 
@@ -611,8 +607,6 @@ contains
     wtableROT => class_rot%wtableROT,                   & !< real, dimension(:,:) : Depth of water table in soil [m] 
     maxAnnualActLyrROT => class_rot%maxAnnualActLyrROT, & !< real, dimension(:,:) : Active layer depth maximum over the e-folding period specified by parameter eftime (m). 
     groundHeatFluxROT => class_rot%groundHeatFluxROT,   & !< real, dimension(:,:) : Heat flux at soil surface \f$[W m^{-2} ]\f$ 
-    maxSNOROT => class_rot%maxSNOROT,                   & !< real, dimension(:,:) : Effective maximum SWE to reconcile accumulation and ablation curves [kg m^{-2} ]\f$
-    stddevTopographyROT => class_rot%stddevTopographyROT, & !< real, dimension(:,:) : Standard deviation of elevation [m]
 
     ! There are allocated the dimension: 'nlat,nmos,ignd'
 
@@ -757,8 +751,6 @@ contains
                                                           !!          if any of these switches is set to 1, the value of the
                                                           !!          corresponding parameter calculated by class is overridden by
                                                           !!          a user-supplied input value. 
-    fracSnowParam     => c_switch%fracSnowParam,        & !< character: if fracSnowParam = 'Default', the original default snow cover scheme is used. 
-                                                          !!            if fracSnowParam= 'SL12', the SL12 snow cover scheme is used. 
     isnoalb           => c_switch%isnoalb,              & !< integer: if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
                                                           !!          if it is set to 1, the new four-band routines are used.
     blackCdepon       => c_switch%blackCdepon,          & !< logical: If true, include consideration of black carbon deposition in snow processes (4-band scheme)  
@@ -821,14 +813,11 @@ contains
     cfluxcgrow        => vrot%cfluxcg,                  & !< real, dimension(:,:) : 
     cfluxcsrow        => vrot%cfluxcs,                  & !< real, dimension(:,:) : 
     vcmax0row         => vrot%vcmax0,                   & !< real, dimension(:,:,:) :
-    avesmfuncrow      => vrot%avesmfunc,                   & !< real, dimension(:,:,:) :
     ipeatlandrow      => vrot%ipeatland,                & !< integer, dimension(:,:) :! This is first set in read_from_ctm. 
     Cmossmasrow       => vrot%Cmossmas,                 & !< real, dimension(:,:) : 
     dmossrow          => vrot%dmoss,                    & !< real, dimension(:,:) : 
     pddrow            => vrot%pdd,                      & !< real, dimension(:,:) : 
     redcoeff_vcmaxrow => vrot%redcoeff_vcmax,           & !< real, dimension(:,:,:) :
-    fNleachrow        => vrot%fNleach,                  & !< real, dimension(:,:) :
-    fNVolrow          => vrot%fNVol,                    & !< real, dimension(:,:) :
 
     ! >>>>>>>>>>>>>>>>>>>>>>>>>>
 
@@ -898,11 +887,8 @@ contains
     rmlcmoss          => vgat%rmlcmoss,                 & !< real, dimension(:) : 
     rmlgmoss          => vgat%rmlgmoss,                 & !< real, dimension(:) : 
     vcmax0gat         => vgat%vcmax0,                   & !< real, dimension(:,:) : 
-    avesmfuncgat      => vgat%avesmfunc,                   & !< real, dimension(:,:) : 
     redcoeff_vcmaxgat => vgat%redcoeff_vcmax,           & !< real, dimension(:,:) : 
-    pddgat            => vgat%pdd,                       & !< real, dimension(:) :
-    fNleachgat        => vgat%fNleach,                  & !< real, dimension(:) :
-    fNVolgat        => vgat%fNVol                  & !< real, dimension(:) :
+    pddgat            => vgat%pdd                       & !< real, dimension(:) :
     )
     
 
@@ -958,7 +944,7 @@ contains
                 co2concgat, co2i1cggat, co2i1csgat, co2i2cggat, & ! Out
                 co2i2csgat, xdiffusgat, cfluxcggat, & ! Out
                 cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, & ! Out
-                rmlcgveggat, vcmax0gat, avesmfuncgat, daylgat, dayl_maxgat, & ! Out
+                rmlcgveggat, vcmax0gat, daylgat, dayl_maxgat, & ! Out
                 Cmossmasgat, dmossgat, pddgat, ngleafmasgat, redcoeff_vcmaxgat, & ! Out
                 alvsctmgat, alirctmgat, zolncgat, paicgat, & ! Out
                 cmasvegcgat, slaicgat, ailcggat, & ! Out  
@@ -973,7 +959,7 @@ contains
                 co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, & ! In
                 co2i2csrow, xdiffus, cfluxcgrow, & ! In
                 cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, & ! In
-                rmlcgvegrow, vcmax0row, avesmfuncrow, daylrow, dayl_maxrow, & ! In
+                rmlcgvegrow, vcmax0row, daylrow, dayl_maxrow, & ! In
                 Cmossmasrow, dmossrow, pddrow, ngleafmasrow, redcoeff_vcmaxrow, &
                 alvsctmrow, alirctmrow, zolncrow, paicrow, & ! In
                 cmasvegcrow, slaicrow, ailcgrow, & ! In  
@@ -1036,8 +1022,7 @@ contains
                      VPDGAT, TADPGAT, RHOAGAT, RPCPGAT, TRPCGAT, &
                      SPCPGAT, TSPCGAT, RHSIGAT, FCLOGAT, DLONGAT, &
                      GGEOGAT, GUSTGAT, REFGAT, BCSNGAT, DEPBGAT, &
-                     DLATGAT, maxAnnualActLyrGAT, FSNOGAT, maxSNOGAT, &
-                     stddevTopographyGAT, ILMOS, JLMOS, &
+                     DLATGAT, maxAnnualActLyrGAT, ILMOS, JLMOS, &
                      NML, NLAT, NTLD, NMOS, ILG, IGND, ICAN, ICAN + 1, NBS, &
                      TBARROT, THLQROT, THICROT, TPNDROT, ZPNDROT, &
                      TBASROT, ALBSROT, TSNOROT, RHOSROT, SNOROT, &
@@ -1061,8 +1046,7 @@ contains
                      VPDROW, TADPROW, RHOAROW, RPCPROW, TRPCROW, &
                      SPCPROW, TSPCROW, RHSIROW, FCLOROW, DLONROW, &
                      GGEOROW, GUSTROL, REFROT, BCSNROW, DEPBROW, &
-                     DLATROW, maxAnnualActLyrROT, FSNOROT, maxSNOROT, &
-                                               stddevTopographyROT)
+                     DLATROW, maxAnnualActLyrROT)
 
     ! Calculate snow fall flux in kg/m2/s. This is used by the CanESM snow processes subroutines.
     if (isnoalb == 1) then
@@ -1136,7 +1120,7 @@ contains
                          IDAY, ILG, 1, NML, NBS, &
                          JLAT, N, ICAN, ICAN + 1, IGND, IDISP, IZREF, &
                          IWF, IPAI, IHGT, IALC, IALS, IALG, &
-                         fracSnowParam, ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat, &
+                         ISNOALB, alvsctmgat, alirctmgat, ipeatlandgat, &
                          DSL, LAIPAIRatio, LAISPAISRatio)
 
     !-----------------------------------------------------------------------
@@ -1156,7 +1140,7 @@ contains
                             TPNDCS, TPNDGS, TSNOCS, TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS, &
                             ITCTGAT, CDHGAT, CDMGAT, HFSGAT, TFXGAT, QEVPGAT, QFSGAT, &
                             PETGAT, GAGAT, EFGAT, GTGAT, QGGAT, &
-                            SFCTGAT, sfctdgat, SFCUGAT, SFCVGAT, SFCQGAT, SFRHGAT, &
+                            SFCTGAT, SFCUGAT, SFCVGAT, SFCQGAT, SFRHGAT, &
                             GTBS, SFCUBS, SFCVBS, USTARBS, USTARBS_GA, &
                             FSGVGAT, FSGSGAT, FSGGGAT, FLGVGAT, FLGSGAT, FLGGGAT, &
                             HFSCGAT, HFSSGAT, HFSGGAT, HEVCGAT, HEVSGAT, HEVGGAT, HMFCGAT, HMFNGAT, &
@@ -1186,7 +1170,7 @@ contains
                             rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, &
                             Cmossmasgat, dmossgat, iday, pddgat, redcoeff_vcmaxgat, &
                             GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat, PSISGAT, BIGAT, &
-                            DSL, DSLC, RB, avesmfuncgat)
+                            DSL, DSLC, RB)
 
     !-----------------------------------------------------------------------
     !          * WATER BUDGET CALCULATIONS.
@@ -1222,8 +1206,7 @@ contains
                            JLAT, IGND, IGND + 1, IGND + 2, &
                            NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
                            RB, RC, RCS, FRAINC, FSNOWC, FRAICS, FSNOCS, &  
-                           LAIPAIRatio, LAISPAISRatio,FSNOGAT, maxSNOGAT, &
-                           ZSNLGAT, stddevTopographyGAT, fracSnowParam)  
+                           LAIPAIRatio, LAISPAISRatio)  
 
     !========================================================================
 
@@ -1353,33 +1336,6 @@ contains
       lucemcomrow       => vrot%lucemcom,                 & !< real, dimension(:,:) : 
       lucltrinrow       => vrot%lucltrin,                 & !< real, dimension(:,:) : 
       lucsocinrow       => vrot%lucsocin,                 & !< real, dimension(:,:) : 
-      cproductrow       => vrot%cproduct,                 & !< real, dimension(:,:) : 
-      fproductdecomprow => vrot%fproductdecomp,           & !< real, dimension(:,:) : 
-      cleafrow          => vrot%cleaf,                    & !< real, dimension(:,:) :
-      cstemrow          => vrot%cstem,                    & !< real, dimension(:,:) :
-      crootrow          => vrot%croot,                    & !< real, dimension(:,:) :
-      nppleafrow        => vrot%nppleaf,                  & !< real, dimension(:,:) :
-      nppstemrow        => vrot%nppstem,                  & !< real, dimension(:,:) :
-      npprootrow        => vrot%npproot,                  & !< real, dimension(:,:) :
-      nMineralNH4row    => vrot%nMineralNH4,              & !< real, dimension(:,:) :
-      nMineralNO3row    => vrot%nMineralNO3,              & !< real, dimension(:,:) :
-      nVegrow           => vrot%nVeg,                     & !< real, dimension(:,:) :
-      nLitterrow        => vrot%nLitter,                  & !< real, dimension(:,:) :
-      nSoilrow          => vrot%nSoil,                    & !< real, dimension(:,:) :
-      nLeafrow          => vrot%nLeaf,                    & !< real, dimension(:,:) :
-      nStemrow          => vrot%nStem,                    & !< real, dimension(:,:) :
-      nRootrow          => vrot%nRoot,                    & !< real, dimension(:,:) :
-      fBNFrow           => vrot%fBNF,                     & !< real, dimension(:,:) :
-      fNdeprow          => vrot%fNdep,                    & !< real, dimension(:,:) :
-      fNfertrow         => vrot%fNfert,                   & !< real, dimension(:,:) :
-      fNgasNonFirerow   => vrot%fNgasNonFire,             & !< real, dimension(:,:) :
-      fNgasFirerow      => vrot%fNgasFire,                & !< real, dimension(:,:) :
-      fNgasrow          => vrot%fNgas,                    & !< real, dimension(:,:) :
-      fNnetminrow       => vrot%fNnetmin,                 & !< real, dimension(:,:) :
-      fNOxrow           => vrot%fNOx,                     & !< real, dimension(:,:) :
-      fNuprow           => vrot%fNup,                     & !< real, dimension(:,:) :
-      fNvegSoilrow      => vrot%fNvegSoil,                & !< real, dimension(:,:) :
-      fN2orow           => vrot%fN2o,                     & !< real, dimension(:,:) :
       lucemcomnrow      => vrot%lucemcomn,                & !< real, dimension(:,:) : 
       lucltrinnrow      => vrot%lucltrinn,                & !< real, dimension(:,:) : 
       lucsocinnrow      => vrot%lucsocinn,                & !< real, dimension(:,:) : 
@@ -1613,33 +1569,6 @@ contains
       lucemcomgat       => vgat%lucemcom,                 & !< real, dimension(:) : 
       lucltringat       => vgat%lucltrin,                 & !< real, dimension(:) : 
       lucsocingat       => vgat%lucsocin,                 & !< real, dimension(:) : 
-      cproductgat       => vgat%cproduct,                 & !< real, dimension(:,:) : 
-      fproductdecompgat => vgat%fproductdecomp,           & !< real, dimension(:,:) : 
-      cleafgat          => vgat%cleaf,                    & !< real, dimension(:,:) :
-      cstemgat          => vgat%cstem,                    & !< real, dimension(:,:) :
-      crootgat          => vgat%croot,                    & !< real, dimension(:,:) :
-      nppleafgat        => vgat%nppleaf,                  & !< real, dimension(:,:) :
-      nppstemgat        => vgat%nppstem,                  & !< real, dimension(:,:) :
-      npprootgat        => vgat%npproot,                  & !< real, dimension(:,:) :
-      nMineralNH4gat    => vgat%nMineralNH4,              & !< real, dimension(:,:) :
-      nMineralNO3gat    => vgat%nMineralNO3,              & !< real, dimension(:,:) :
-      nVeggat           => vgat%nVeg,                     & !< real, dimension(:,:) :
-      nLittergat        => vgat%nLitter,                  & !< real, dimension(:,:) :
-      nSoilgat          => vgat%nSoil,                    & !< real, dimension(:,:) :
-      nLeafgat          => vgat%nLeaf,                    & !< real, dimension(:,:) :
-      nStemgat          => vgat%nStem,                    & !< real, dimension(:,:) :
-      nRootgat          => vgat%nRoot,                    & !< real, dimension(:,:) :
-      fBNFgat           => vgat%fBNF,                     & !< real, dimension(:,:) :
-      fNdepgat          => vgat%fNdep,                    & !< real, dimension(:,:) :
-      fNfertgat         => vgat%fNfert,                   & !< real, dimension(:,:) :
-      fNgasNonFiregat   => vgat%fNgasNonFire,             & !< real, dimension(:,:) :
-      fNgasFiregat      => vgat%fNgasFire,                & !< real, dimension(:,:) :
-      fNgasgat          => vgat%fNgas,                    & !< real, dimension(:,:) :
-      fNnetmingat       => vgat%fNnetmin,                 & !< real, dimension(:,:) :
-      fNOxgat           => vgat%fNOx,                     & !< real, dimension(:,:) :
-      fNupgat           => vgat%fNup,                     & !< real, dimension(:,:) :
-      fNvegSoilgat      => vgat%fNvegSoil,                & !< real, dimension(:,:) :
-      fN2ogat           => vgat%fN2o,                     & !< real, dimension(:,:) :
       lucemcomngat       => vgat%lucemcomn,               & !< real, dimension(:) : 
       lucltrinngat       => vgat%lucltrinn,               & !< real, dimension(:) : 
       lucsocinngat       => vgat%lucsocinn,               & !< real, dimension(:) : 
@@ -1848,9 +1777,6 @@ contains
                   tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                   afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                   burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
-                  cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, &
-                  fBNFgat, fNdepgat, fNfertgat, fNgasNonFiregat, fNgasFiregat, fNgasgat, fNnetmingat, fNOxgat, fNupgat, fNvegSoilgat, fN2ogat, &
-                  cleafgat, cstemgat, crootgat, nppleafgat, nppstemgat, npprootgat, &
                   lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
                   gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
                   rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
@@ -1875,7 +1801,7 @@ contains
                   n2o_nitveggat, n2o_denitveggat, &
                   n2o_nitdenitveggat, &
                   n2_denitveggat, nvolveggat, &
-                  nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat, fNleachgat, fNvolgat, &
+                  nleachveggat, appl_fertgat, ndep_nh4gat, ndep_no3gat, &
                   ngleafmasgat_ns, ngleafmasgat_s, &
                   nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
                   nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &
@@ -1927,9 +1853,6 @@ contains
                   tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                   afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                   burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
-                  cproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
-                  fBNFrow, fNdeprow, fNfertrow, fNgasNonFirerow, fNgasFirerow, fNgasrow, fNnetminrow, fNOxrow, fNuprow, fNvegSoilrow, fN2orow, &
-                  cleafrow, cstemrow, crootrow, nppleafrow, nppstemrow, npprootrow, &
                   lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
                   gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
                   rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
@@ -1955,7 +1878,7 @@ contains
                   n2o_nitvegrow, n2o_denitvegrow, &
                   n2o_nitdenitvegrow, &
                   n2_denitvegrow, nvolvegrow, &
-                  nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row, fNleachrow, fNvolrow, &
+                  nleachvegrow, appl_fertrow, ndep_nh4row, ndep_no3row, &
                   ngleafmas_NSrow, ngleafmassrow, &
                   nbleafmasrow, nstemmassrow, nstemmass_NSrow, nstemmasssrow, &
                   nrootmassrow, nrootmass_NSrow, nrootmasssrow, nlitrmassrow, &
@@ -2050,9 +1973,6 @@ contains
                   rmlgat, rmsgat, rmrgat, tltrleafgat, &! Out (Primary)
                   tltrstemgat, tltrrootgat, leaflitrgat, roottempgat, &! Out (Primary)
                   burnfracgat, lucemcomgat, lucltringat, &! Out (Primary)
-                  cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, & ! Out (Primary)
-                  fBNFgat, fNdepgat, fNfertgat, fNgasNonFiregat, fNgasFiregat, fNgasgat, fNnetmingat, fNOxgat, fNupgat, fNvegSoilgat, fN2ogat, &  ! Out (Primary)
-                  cleafgat, cstemgat, crootgat, nppleafgat, nppstemgat, npprootgat, & ! Out (Secondary)
                   lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, &! Out (Primary)
                   ch4WetSpecgat, ch4WetDyngat, wetfdyngat, ch4soillsgat, &! Out (Primary)
                   paicgat, slaicgat, &! Out (Primary)
@@ -2077,7 +1997,7 @@ contains
                   nrootmassgat_s, nlitrmassgat, soilnmasgat, &! Out
                   bnffreegat, bnftotgat, &! Out
                   nh4_massgat, no3_massgat, &! Out
-                  nvolveggat, nleachveggat, fNleachgat, fNvolgat, &! Out
+                  nvolveggat, nleachveggat, &! Out
                   nitrifveggat, no_nitveggat, &! Out
                   no_denitveggat, no_nitdenitveggat, &! Out
                   n2o_nitveggat, n2o_denitveggat, &! Out
@@ -2153,14 +2073,11 @@ contains
                 tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                 afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                 burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
-                cproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
-                fBNFrow, fNdeprow, fNfertrow, fNgasNonFirerow, fNgasFirerow, fNgasrow, fNnetminrow, fNOxrow, fNuprow, fNvegSoilrow, fN2orow, &
-                cleafrow, cstemrow, crootrow, nppleafrow, nppstemrow, npprootrow, &
                 lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, nppvegrow, dstcemls3row, &
                 gavgscmsrow, &
                 rmlvegaccrow, rmsvegrow, rmrvegrow, rgvegrow, &
                 vgbiomas_vegrow, &
-                gppvegrow, vcmax0row, avesmfuncrow, nepvegrow, &
+                gppvegrow, vcmax0row, nepvegrow, &
                 FCANROT, pftexistrow, ccrow, mmrow, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                 emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
@@ -2188,7 +2105,7 @@ contains
                 n2o_nitvegrow, &
                 n2o_denitvegrow, n2o_nitdenitvegrow, &
                 n2_denitvegrow, &
-                nvolvegrow, nleachvegrow, fNleachrow, fNvolrow, &
+                nvolvegrow, nleachvegrow, &
                 appl_fertrow, ndep_nh4row, ndep_no3row, &
                 ngleafmasrow, ngleafmas_NSrow, ngleafmassrow, &
                 nbleafmasrow, nstemmassrow, nstemmass_NSrow, &
@@ -2252,14 +2169,11 @@ contains
                 tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                 afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                 burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
-                cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, &
-                fBNFgat, fNdepgat, fNfertgat, fNgasNonFiregat, fNgasFiregat, fNgasgat, fNnetmingat, fNOxgat, fNupgat, fNvegSoilgat, fN2ogat, &  ! Out (Primary)
-                cleafgat, cstemgat, crootgat, nppleafgat, nppstemgat, npprootgat, &
                 lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, nppveggat, dstcemls3gat, &
                 gavgscmsgat, &
                 rmlvegaccgat, rmsveggat, rmrveggat, rgveggat, &
                 vgbiomas_veggat, &
-                gppveggat, vcmax0gat, avesmfuncgat, nepveggat, &
+                gppveggat, vcmax0gat, nepveggat, &
                 fcangat, pftexistgat, ccgat, mmgat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                 emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
@@ -2288,7 +2202,7 @@ contains
                 n2o_denitveggat, n2o_nitdenitveggat, &
                 n2_denitveggat, &
                 nvolveggat, nleachveggat, &
-                appl_fertgat, ndep_nh4gat, ndep_no3gat, fNleachgat, fNvolgat, &
+                appl_fertgat, ndep_nh4gat, ndep_no3gat, &
                 ngleafmasgat, ngleafmasgat_ns, ngleafmasgat_s, &
                 nbleafmasgat, nstemmassgat, nstemmassgat_ns, &
                 nstemmassgat_s, nrootmassgat, nrootmassgat_ns, &
@@ -2336,7 +2250,7 @@ contains
 
     call classScatter(TBARROT, THLQROT, THICROT, TSFSROT, TPNDROT, & ! Formerly CLASSS
                       ZPNDROT, TBASROT, ALBSROT, TSNOROT, RHOSROT, &
-                      SNOROT, FSNOROT, maxSNOROT, GTROT, TCANROT, RCANROT, SCANROT, &
+                      SNOROT, GTROT, TCANROT, RCANROT, SCANROT, &
                       GROROT, CMAIROT, TACROT, QACROT, WSNOROT, &
                       REFROT, BCSNROW, EMISROT, SALBROT, CSALROT, &
                       groundHeatFluxROT, &
@@ -2344,7 +2258,7 @@ contains
                       ILG, IGND, ICAN, ICAN + 1, NBS, &
                       TBARGAT, THLQGAT, THICGAT, TSFSGAT, TPNDGAT, &
                       ZPNDGAT, TBASGAT, ALBSGAT, TSNOGAT, RHOSGAT, &
-                      SNOGAT, FSNOGAT, maxSNOGAT, GTGAT, TCANGAT, RCANGAT, SCANGAT, &
+                      SNOGAT, GTGAT, TCANGAT, RCANGAT, SCANGAT, &
                       GROGAT, CMAIGAT, TACGAT, QACGAT, WSNOGAT, &
                       REFGAT, BCSNGAT, EMISGAT, SALBGAT, CSALGAT,&
                       groundHeatFlux)
@@ -2368,7 +2282,6 @@ contains
       ALVSROT(ILMOS(K),JLMOS(K)) = ALVSGAT(K)
       ALIRROT(ILMOS(K),JLMOS(K)) = ALIRGAT(K)
       SFCTROT(ILMOS(K),JLMOS(K)) = SFCTGAT(K)
-      sfctdrot(ILMOS(K),JLMOS(K)) = sfctdgat(K)
       SFCUROT(ILMOS(K),JLMOS(K)) = SFCUGAT(K)
       SFCVROT(ILMOS(K),JLMOS(K)) = SFCVGAT(K)
       SFCQROT(ILMOS(K),JLMOS(K)) = SFCQGAT(K)

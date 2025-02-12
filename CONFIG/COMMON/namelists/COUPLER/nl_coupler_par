@@ -1,12 +1,13 @@
 &main_coupler_par
-  ! The following values are set by the make_job script and are static over the course of a run, and
-  ! are only required by cpl_main
+  ! The following values are static over the course of a run and only needed by the coupler exec
   env_runid = "default"                   ! The model's runid
   windstress_remap = "bilinear"           ! The regridding option to use for windstress
   landfrac_bug = .false.                  ! If true, retain the CanESM5, p1 land fraction errors in Antarctica
   cpl_rs_abort_if_missing_field = .false. ! If true, error out if the restart file is missing a field
   bulk_in_cpl = .false.                   ! If true, calculate fluxes within the coupler using the bulk formulae
   zero_runoff_sent_to_ocean = .false.     ! If true, runoff will be set to zero within the coupler
+  balance_hc_watermass = .true.           ! If true, the heat fluxes associated with the water mass transfert get canceled by adjusting O_QnsMix
+  use_runoff_spreading = .false.          ! If true, activate runoff_spreading (Antarctica spreading of one-half of the runoff south of 60S)
   ! These are set in cpl_prelude because they might change every resubmission
   env_model = "default"                   ! An identifying string for the model name
   env_start = "default"                   ! An identifying string for the model start date
@@ -15,13 +16,16 @@
   env_run_stop_year = 5550                ! The last year of the model run
   env_run_stop_month = 12                 ! Last month of the model run
   cpl_use_initial_conditions = .false.    ! If true, the coupler is initialized from initial conditions
+  use_routehandle_files=.false.           ! If true, the coupler is will produce the routing files at the first jobs
+                                          !  and used them to initialize the regrid information for th next job. 
+  cpl_river_route = .false.               ! If true, do river routing calculations in CanCPL (instead of getting ocean outflow from agcm)
 /
 
 &comm_coupler_par
   ! the follow values are configuration parameters that are required across multiple programs
   couple_serial = .false.                           ! If true, the AGCM and ocean are stepped sequentially
-  atm_forcing_from_file = .false.                   ! False for ESM runs (forcing comes from ocean, True for AMIP
-  use_nemo = .true.                                 ! True for ESM runs, False for AMIP
+  atm_forcing_from_file = .false.                   ! False for ESM runs (forcing comes from ocean), False for AMIP (forcing comes from SI3)
+  use_nemo = .true.                                 ! True for ESM runs (full nemo), true for AMIP (SI3 only)
   specified_bc_file = 'coupler_specified_bc_file'   !
   specified_bc_year_offset = 1                      ! (AMIP-only) Value added to the year in the specified boundary conditions (AMIP-only)
   specified_bc_type = 3                             ! (AMIP-only) Define the TYPE of data that is fed to the AGCM for its bcs (1 = monthly climatology, 2 = daily climatology, 3 = multi-year monthly data, 4 = multi-year daily data
@@ -48,9 +52,9 @@
   nlat_a = 64               ! number of poitns in the meridional direction for the atmosphere
   olap_a = 1                ! number of points that overlap in the zonal direction for the atmosphere
   nlon_o = 360              ! number of points in the zonal direction for the ocean
-  nlat_o = 292              ! number of points in meridional direction for the ocean
-  olap_o = 2                ! number of points that overlap in the zonal direction for the ocean
+  nlat_o = 331              ! number of points in meridional direction for the ocean
+  olap_o = 0                ! number of points that overlap in the zonal direction for the ocean
   nlon_i = 360              ! number of points in the zonal direction for the ice
-  nlat_i = 292              ! number of points in meridional direction for the ice
+  nlat_i = 331              ! number of points in meridional direction for the ice
   olap_i = 0                ! number of points that overlap in the zonal direction for the ice
 /

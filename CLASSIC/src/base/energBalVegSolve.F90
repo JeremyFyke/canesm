@@ -29,7 +29,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                              DAYL, DAYL_MAX, ipeatland, Cmossmas, dmoss, &
                              anmoss, rmlmoss, iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, &
                              NGLEAFMAS, Ncycle_on, VCMAX0, &
-                             CEVAPC, RSOILC, AVE_SM_FUNC)
+                             CEVAPC, RSOILC) 
   !
   !     * APR  1/22 - G.Meyer     Include effects of dry surface layer (DSL) parameterization
   !     *                         on latent heat flux and thermal conductivity (loop 125).
@@ -360,8 +360,6 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real, intent(in) :: VCMAX0(ILG,ICTEM)         !< max. N-related photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
   real, intent(in) :: REDCOEFF_VCMAX(ILG,ICTEM) !< Reduction coefficient of the VCMAX0
   logical, intent(in) :: Ncycle_on              !< True if simulation includes Nitrogen Cycle processes
-  real, intent(out) :: AVE_SM_FUNC(ILG,ICTEM)  !< Soil mositure stress function, (unitless) FOR EACH PFT
-
 
   !-----------------------------------------------------------------------
   !     * INITIALIZATION AND PRE-ITERATION SEQUENCE.
@@ -551,7 +549,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                                REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, & ! In
                                DAYL, DAYL_MAX, ipeatland, & ! In 
                                VCMAX0, CO2I1, CO2I2, & ! In/Out
-                               RCPHTSYN, ANVEG, RMLVEG, AVE_SM_FUNC) ! Out
+                               RCPHTSYN, ANVEG, RMLVEG) ! Out
     !
     !       * KEEP CLASS RC FOR BONEDRY POINTS (DIANA'S FLAG OF 1.E20) SUCH
     !       * THAT WE GET (BALT-BEG) CONSERVATION.
