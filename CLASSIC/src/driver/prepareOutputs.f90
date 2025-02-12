@@ -98,6 +98,7 @@ contains
     ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : Diagnosed total visible albedo of land surface [ ] 
     SFCQROT => class_rot%SFCQROT,                       & !< real, dimension(:,:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$ 
     SFCTROT => class_rot%SFCTROT,                       & !< real, dimension(:,:) : Diagnosed screen-level air temperature [K] 
+    sfctdrot => class_rot%sfctdrot,                       & !< real, dimension(:,:) : Diagnosed screen-level dew point temperature [K] 
     SFCUROT => class_rot%SFCUROT,                       & !< real, dimension(:,:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$ 
     SFCVROT => class_rot%SFCVROT,                       & !< real, dimension(:,:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$ 
     SFRHROT => class_rot%SFRHROT,                       & !< real, dimension(:,:) : 
@@ -186,6 +187,7 @@ contains
     ALVSROW => class_rot%ALVSROW,                       & !< real, dimension(:) : Diagnosed total visible albedo of land surface [ ]
     SFCQROW => class_rot%SFCQROW,                       & !< real, dimension(:) : Diagnosed screen-level specific humidity \f$[kg kg^{-1} ]\f$
     SFCTROW => class_rot%SFCTROW,                       & !< real, dimension(:) : Diagnosed screen-level air temperature [K]
+    sfctdrow => class_rot%sfctdrow,                       & !< real, dimension(:) : Diagnosed screen-level dew point temperature [K]
     SFCUROW => class_rot%SFCUROW,                       & !< real, dimension(:) : Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
     SFCVROW => class_rot%SFCVROW,                       & !< real, dimension(:) : Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
     SFRHROW => class_rot%SFRHROW,                       & !< real, dimension(:) : Diagnosed screen-level relative humidity [%]
@@ -272,6 +274,7 @@ contains
         ALVSROW(I) = ALVSROW(I) + ALVSROT(I,M) * FAREROT(I,M)
         ALIRROW(I) = ALIRROW(I) + ALIRROT(I,M) * FAREROT(I,M)
         SFCTROW(I) = SFCTROW(I) + SFCTROT(I,M) * FAREROT(I,M)
+        sfctdrow(I) = sfctdrow(I) + sfctdrot(I,M) * FAREROT(I,M)
         SFCUROW(I) = SFCUROW(I) + SFCUROT(I,M) * FAREROT(I,M)
         SFCVROW(I) = SFCVROW(I) + SFCVROT(I,M) * FAREROT(I,M)
         SFCQROW(I) = SFCQROW(I) + SFCQROT(I,M) * FAREROT(I,M)
@@ -1543,6 +1546,8 @@ contains
     ROFROT          => class_rot%ROFROT,                & !< real, dimension(:,:):
     QFSROT          => class_rot%QFSROT,                & !< real, dimension(:,:):
     QFCROT          => class_rot%QFCROT,                & !< real, dimension(:,:,:):
+    ROFOROT         => class_rot%ROFOROT,               & !< real, dimension(:,:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$
+    ROFBROT         => class_rot%ROFBROT,               & !< real, dimension(:,:) : Base flow from bottom of soil column \f$[kg m^{-2} s^{-1} ]\f$ 
     FSGVROT         => class_rot%FSGVROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on vegetation canopy
     FSGSROT         => class_rot%FSGSROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on ground snow surface
     FSGGROT         => class_rot%FSGGROT,               & !< real, dimension(:,:): Diagnosed net shortwave radiation on ground surface
@@ -1563,6 +1568,8 @@ contains
     FSINACC_YR        => class_out%FSINACC_YR,          & !< real, dimension(:) :
     FLINACC_YR        => class_out%FLINACC_YR,          & !< real, dimension(:) :
     HFSACC_YR         => class_out%HFSACC_YR,           & !< real, dimension(:) :
+    ROFBACC_YR        => class_out%ROFBACC_YR,          & !< real, dimension(:) : Base flow from bottom of the soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
+    OVRACC_YR         => class_out%OVRACC_YR,           & !< real, dimension(:) : Overland flow from top of soil column \f$[kg m^{-2} s^{-1} ]\f$ (accumulated)
     QEVPACC_YR        => class_out%QEVPACC_YR,          & !< real, dimension(:) :
     ROFACC_YR         => class_out%ROFACC_YR,           & !< real, dimension(:) :
     PREACC_YR         => class_out%PREACC_YR,           & !< real, dimension(:) :
@@ -1601,6 +1608,8 @@ contains
       FSINACC_YR(I) = FSINACC_YR(I) + FSSROW(I) * FAREROT(I,M)
       FLINACC_YR(I) = FLINACC_YR(I) + FDLROW(I) * FAREROT(I,M)
       HFSACC_YR(I) = HFSACC_YR(I) + HFSROT(I,M) * FAREROT(I,M)
+      ROFBACC_YR(I) = ROFBACC_YR(I) + ROFBROT(I,M) * FAREROT(I,M)
+      OVRACC_YR(I) = OVRACC_YR(I) + ROFOROT(I,M) * FAREROT(I,M)
       QEVPACC_YR(I) = QEVPACC_YR(I) + QEVPROT(I,M) * FAREROT(I,M)
       TAACC_YR(I) = TAACC_YR(I) + TAROW(I) * FAREROT(I,M)
       ROFACC_YR(I) = ROFACC_YR(I) + ROFROT(I,M) * FAREROT(I,M)
@@ -1647,6 +1656,8 @@ contains
       FSINACC_YR(I) = FSINACC_YR(I)/(real(NDAY) * real(lastDOY))
       FLINACC_YR(I) = FLINACC_YR(I)/(real(NDAY) * real(lastDOY))
       HFSACC_YR(I) = HFSACC_YR(I)/(real(NDAY) * real(lastDOY))
+      ROFBACC_YR(I) = ROFBACC_YR(I)/(real(NDAY) * real(lastDOY))
+      OVRACC_YR(I) = OVRACC_YR(I)/(real(NDAY) * real(lastDOY))
       QEVPACC_YR(I) = QEVPACC_YR(I)/(real(NDAY) * real(lastDOY))
       ROFACC_YR(I) = ROFACC_YR(I)/(real(NDAY) * real(lastDOY))
       PREACC_YR(I) = PREACC_YR(I)/(real(NDAY) * real(lastDOY))
@@ -1678,6 +1689,8 @@ contains
       call writeOutput1D(lonLocalIndex,latLocalIndex,'fsstar_yr' ,timeStamp,'rss', [FSSTAR_YR])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'flstar_yr' ,timeStamp,'rls', [FLSTAR_YR])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'qh_yr'     ,timeStamp,'hfss', [QH_YR])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'rofbacc_yr' ,timeStamp,'mrrob', [ROFBACC_YR(i)])
+      call writeOutput1D(lonLocalIndex,latLocalIndex,'ovracc_yr' ,timeStamp,'mrros', [OVRACC_YR(i)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'qe_yr'     ,timeStamp,'hfls', [QE_YR])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'rofacc_yr' ,timeStamp,'mrro', [ROFACC_YR(i)])
       call writeOutput1D(lonLocalIndex,latLocalIndex,'preacc_yr' ,timeStamp,'pr', [PREACC_YR(i)])
