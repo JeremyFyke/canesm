@@ -43,7 +43,7 @@
                     "ulimit" : "-all -s unlimited || :",
                     ". /fs/ssm/main/env/ordenv-boot-20231110.sh > /dev/null 2>&1" : "",                    
                     ". ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl" : "",
-                    ". ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01" : "",
+                    ". ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2022.1.2/static/inteloneapi-2022.1.2/01" : "",
                     ". ssmuse-sh -x eccc/cmd/cmds/ext/20220331" : "",
                     ". ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20220509" : "",
                     ". ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/diag/20220420" : "",
