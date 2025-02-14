@@ -4,17 +4,17 @@
   Grd_xlat1       = 57.        , Grd_xlon1       = 250.
   Grd_xlat2       = 56.        , Grd_xlon2       = 291.
   Grd_overlap     = 2.0        , Grd_maxcfl      = 4
-/
+
 
  &step
-  Step_runstrt_S = "20030101.000000"
+  Step_runstrt_S = "18500101.000000"
   Fcst_nesdt_S   = '12h'
-  Fcst_end_S     = "365d"
-  Fcst_spinphy_S = '365d'
+  Fcst_end_S = "365d"
+  Fcst_spinphy_S = "365d"
   Fcst_gstat_s   = '30d'
   Step_dt        = 1800
   Step_leapyears_L = .false.
-/
+
 
  &vert_layers
 
@@ -69,17 +69,17 @@
         0.995000000,
 
   hyb_rcoef = 3., 15.
-/
+
 
  &dyn_kernel
   dynamics_hydro_l  = .true.
   dynamics_Kernel_S = 'DYNAMICS_FISL_P'
-/
+
 
  &gem_cfgs
   phy_rstr_anydate_l = .true.
   Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20',
-/
+
 
  &dyn_fisl
   Cstv_tstr_8     = 240.0
@@ -90,7 +90,7 @@
   Schm_hzdadw_L   = .true.
   Schm_wload_L    = .false.     , Schm_psadj        = 1
   Schm_dry_mixing_ratio_L = .false.
-/
+
 
  &hvdif
   Hzd_pwr         = 4          , Hzd_lnr       = 0.10
@@ -101,11 +101,11 @@
   Eq_sponge       = 50.0, 46.6, 38.3, 28.2, 18.4, 10.4, 4.6, 1.1
 
   P_lmvd_weigh_high_lat = 0.0  ,
-/
+
 
  &inp
   Inp_npes   = 49 ,
-/
+
 
  &out
   Out3_etik_s     = "CanAM5"   ,
@@ -120,17 +120,17 @@
 
   Out3_npes       = 49
 
-/
+
 
  &init
   Init_balgm_L    = .false.    , Init_dftr_L     = .false.
   Init_dfwin_L    = .true.     , Init_dflength_S = '6h'
   Init_dfpl_S     = '6h'
-/
+
 
 &physics_cfgs
  indiag_list_s = ' ',
-/
+
 
 &canam_gem_cfgs
  zt = 0.0,
@@ -139,7 +139,7 @@
  biogeochem_l = .true.
  phy_fst_restart_l = .true.
 cpl_gtio_l=.true.,
-/
+
 ! This file contains settings in three large sections
 !
 ! Section 1 (Model configuration)
@@ -170,22 +170,22 @@ cpl_gtio_l=.true.,
       levox  = 19
       ioxtyp = 1  ! 0 - Use the oxidants from restart file, 1 - Use the oxidants on pressure levels from the external file
       ioztyp = 6
-/
+
 
 ! Computation and output frequency settings
 &freq_cfgs
-      iclw = 3600
-      icsw = 3600
-      isbeg = 10800
-      ishf = 3600
-      israd = 86400
-      istr = 86400
+  iclw = 3600
+  icsw = 3600
+  isbeg = 10800
+  ishf = 3600
+  israd = 86400
+  istr = 86400
 ! The following are only needed in the spectral dynamical core
-      isgg = 21600
-      isst  = 2  ! interval at which site level data should be saved.
-      issp = 21600
-      iepr  = 0  ! interval at which energies are printed.
-/
+  isgg = 21600
+  isst  = 2  ! interval at which site level data should be saved.
+  issp = 21600
+  iepr  = 0  ! interval at which energies are printed.
+
 
 ! The following namelist is related to surface tiling
 &surface_tiles_list
@@ -198,7 +198,7 @@ cpl_gtio_l=.true.,
 ! Tile indices for ocean(open ocean and sea-ice)
   iwtwat=1,
   iwtsic=2,
-/
+
 
 ! The following namelist is related to tracers specifications in CanAM
 ! Configurations related to tracers' attributes and corrections
@@ -234,7 +234,7 @@ tr_monot='QMSL',
 tr_massc='BC  ',
 tr_hzd=.false.,
 tr_min=1.0e-20,
-/
+
 
 ! Emission scenario modes:
 ! The "em_aerosol_*_scn_mode" parameters determines the emissions to be used from sources
@@ -309,13 +309,13 @@ tr_min=1.0e-20,
   conc_ozone_scn_mode = -185000
   em_co2_scn_mode = 0
 
-   ghg_co2_scn_mode = 18500702
-   ghg_ch4_scn_mode = 18500702
-   ghg_n2o_scn_mode = 18500702
-   ghg_f11_scn_mode = 18500702
-   ghg_f12_scn_mode = 18500702
-   ghg_f113_scn_mode = 0
-   ghg_f114_scn_mode = 0
+  ghg_co2_scn_mode = 18500702
+  ghg_ch4_scn_mode = 18500702
+  ghg_n2o_scn_mode = 18500702
+  ghg_f11_scn_mode = 18500702
+  ghg_f12_scn_mode = 18500702
+  ghg_f113_scn_mode = 0
+  ghg_f114_scn_mode = 0
 
     ghg_co2_scn_offset = 0.d0
     ghg_ch4_scn_offset = 0.d0
@@ -329,7 +329,7 @@ tr_min=1.0e-20,
   vtaufile_type = 2
   vtau_offset_year=0
 
-/
+
 
       !--- Set the lake relaxation parameters
 &relax_cslm_param
@@ -341,7 +341,7 @@ tr_min=1.0e-20,
       tau_lake_bref=24.  ! lake base-layer relaxation time scale [hr]
       ithresh=0.05 ! ice threshold below which which reference temperature is set to tfrez
       llak_max=0.  ! if llak_max > 0., llak=min(llak,llak_max).  unaltered otherwise
-/
+
 ! End Section 1
 !===============================================================================================
 
@@ -368,10 +368,10 @@ tr_min=1.0e-20,
       cslm_mod = .true.
       reduced_lake_levels = .true.
 
-     ! Affects physics connecting to dynamic core and other physics
-     use_gem = .true.                         ! Is physics in GEM dynamical model (.true.)
+      ! Affects physics connecting to dynamic core and other physics
+      use_gem = .true.                         ! Is physics in GEM dynamical model (.true.)
 
-     ! Affects GWD
+      ! Affects GWD
       ilaun = 0                                ! non-orography scheme launching height (for 'MAM').
       envelop = .true.                         ! envelop indicates whether envelope orography field is to be used
                                                ! (should always be true, since old gravity wave drag scheme has been removed !).
@@ -409,7 +409,7 @@ tr_min=1.0e-20,
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
       emists = .true.                          ! Use prescibed transient anthro + biomass burning aerosol emissions?
       with_2022_emissions = .true.             ! Use 2022 updated non-transient aerosol emission file
-  switch_new_lltrans = .true.
+      switch_new_lltrans = .true.
       fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.)
 
       ! Affects vertical diffusion
@@ -421,14 +421,14 @@ tr_min=1.0e-20,
       scheme_deep_conv = "AED"
                                                ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
 
-      phys_init_mode = .false.                 ! If true, the Physics runs in initialization mode (no restart)
+      phys_init_mode = .true.
 
-/
+
 
 ! Set configurations used to debug CanAM
 &phys_debug
       print_phys_checksums = .false.           ! Turn on checksumming of fields in CanAM (.true.)
-/
+
 
 ! Physical parameters used in the model.  Needs to start with "pp_"
 &phys_parm
@@ -438,14 +438,14 @@ tr_min=1.0e-20,
       pp_vtau_background = 1.0E-4              ! Target background stratospheric optical depth at 550 nm, unitless
       pp_ext_sa_background = 14.0E-5           ! Target background stratospheric extinction at 550 nm, m^-1
       pp_e_folding_strat_aerosol = 31536000.0  ! e-folding for decay of stratospheric aerosols. Default value is 1 year, seconds
-/
+
 
 ! Adjustable parameters in the parameterizations.  Needs to start with a "ap_"
 &adjustable_parm
       ! Convection, precipitation, cloud paramters
       ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
       ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
-      ap_facacc = 1.0
+      ap_facacc = 5.0
       ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
       ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
       ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
@@ -506,13 +506,13 @@ tr_min=1.0e-20,
       ! Aerosols
       ap_aero_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
 
-/
+
 
 ! Parameters for CTEM
 &CTEM_PARAMS
       lndcvrmod = 01850
       lndcvr_offset = 00000,                   ! offset between model year and calendar year
-/
+
 
 !Aerosol properties needed for PAM
 &SDBPAR
@@ -549,60 +549,60 @@ tr_min=1.0e-20,
     aint%stick=1.
 
     ! first internally mixed aerosol type
-    aint%tp(1)%name='ORGCOMP',
-    aint%tp(1)%dens=1400.,
-    aint%tp(1)%kappa=0.2,
+    aint%tp(1)%name='ORGCOMP'
+    aint%tp(1)%dens=1400.
+    aint%tp(1)%kappa=0.2
 
     ! second internally mixed aerosol type
-    aint%tp(2)%name='BLKCARB',
-    aint%tp(2)%dens=1700.,
-    aint%tp(2)%kappa=0.,
+    aint%tp(2)%name='BLKCARB'
+    aint%tp(2)%dens=1700.
+    aint%tp(2)%kappa=0.
 
     ! third internally mixed aerosol type
-    aint%tp(3)%name='SULFCOMP',
-    aint%tp(3)%dens=1769.,
-    aint%tp(3)%kappa=0.61,
+    aint%tp(3)%name='SULFCOMP'
+    aint%tp(3)%dens=1769.
+    aint%tp(3)%kappa=0.61
 
     ! first externally mixed aerosol type
-    aext%tp(1)%name='SEASALT',
-    aext%tp(1)%isec=2,
-    aext%tp(1)%radb=0.017E-06,
-    aext%tp(1)%dpst=2.80000000,
-    aext%tp(1)%psim=2.,2.,
-    aext%tp(1)%dens=2165.,
-    aext%tp(1)%kappa=1.28,
-    aext%tp(1)%stick=1.,
+    aext%tp(1)%name='SEASALT'
+    aext%tp(1)%isec=2
+    aext%tp(1)%radb=0.017E-06
+    aext%tp(1)%dpst=2.80000000
+    aext%tp(1)%psim=2.,2.
+    aext%tp(1)%dens=2165.
+    aext%tp(1)%kappa=1.28
+    aext%tp(1)%stick=1.
 
     ! second externally mixed aerosol type
-    aext%tp(2)%name='MINDUST',
-    aext%tp(2)%isec=2,
-    aext%tp(2)%radb=0.05E-06,
-    aext%tp(2)%dpst=2.80000000,
-    aext%tp(2)%psim=2.,2.,
-    aext%tp(2)%dens=2650.,
-    aext%tp(2)%kappa=0.05,
-    aext%tp(2)%stick=1.,
+    aext%tp(2)%name='MINDUST'
+    aext%tp(2)%isec=2
+    aext%tp(2)%radb=0.05E-06
+    aext%tp(2)%dpst=2.80000000
+    aext%tp(2)%psim=2.,2.
+    aext%tp(2)%dens=2650.
+    aext%tp(2)%kappa=0.05
+    aext%tp(2)%stick=1.
 
     ! third externally mixed aerosol type
-    aext%tp(3)%name='BLKCARB',
-    aext%tp(3)%isec=1,
-    aext%tp(3)%radb=0.008E-06,
-    aext%tp(3)%dpst=4.85203026 !2.80000000,
-    aext%tp(3)%psim=2.,
-    aext%tp(3)%dens=1700.,
-    aext%tp(3)%kappa=0.,
-    aext%tp(3)%stick=0.1,
+    aext%tp(3)%name='BLKCARB'
+    aext%tp(3)%isec=1
+    aext%tp(3)%radb=0.008E-06
+    aext%tp(3)%dpst=4.85203026 !2.80000000
+    aext%tp(3)%psim=2.
+    aext%tp(3)%dens=1700.
+    aext%tp(3)%kappa=0.
+    aext%tp(3)%stick=0.1
 
     ! fourth externally mixed aerosol type
-    aext%tp(4)%name='ORGCOMP',
-    aext%tp(4)%isec=1,
-    aext%tp(4)%radb=0.008E-06,
-    aext%tp(4)%dpst=4.85203026,
-    aext%tp(4)%psim=2.,
-    aext%tp(4)%dens=1400.,
-    aext%tp(4)%kappa=0.,
+    aext%tp(4)%name='ORGCOMP'
+    aext%tp(4)%isec=1
+    aext%tp(4)%radb=0.008E-06
+    aext%tp(4)%dpst=4.85203026
+    aext%tp(4)%psim=2.
+    aext%tp(4)%dens=1400.
+    aext%tp(4)%kappa=0.
     aext%tp(4)%stick=0.1
-/
+
 ! End Section 2
 !===============================================================================================
 
@@ -675,7 +675,7 @@ tr_min=1.0e-20,
     x07 = .false.                            ! Saving of particular array (.true.)
     x08 = .false.                            ! Saving of particular array (.true.)
     x09 = .false.                            ! Saving of particular array (.true.)
-/
+
 
 ! ----------------- Radiative Transfer -------------------------------
 ! Initialization of and parameters for instantaneous radiative forcing could go here
@@ -688,7 +688,7 @@ tr_min=1.0e-20,
    !--- Diagnostic height levels for planetary boundary layer state variables (maximum of 20)
    z_pbl_thermo_state    = 2,10,50,100,150,200,250,300  ! Predefined heights (m) to evaluate thermodynamic state variables in the planetary boundary layer.
    z_pbl_momentum_state  = 10,50,100,150,200,250,300    ! Predefined heights (m) to evaluate momentum state variables in the planetary boundary layer.
-/
+
 
 ! ----------------- COSP ----------------------------------------------------
 &cosp_diag_param
@@ -786,7 +786,7 @@ tr_min=1.0e-20,
 
 ! COSP calling frequency, can be multiples of ISRAD
   ISCOSP=4
-/
+
 
 ! End Section 3
 !===============================================================================================
@@ -857,22 +857,22 @@ tr_min=1.0e-20,
     ! Nitrogen cycle switches:
     Ncycle_on = .false.
 
-    ! Fertilizer:
-    fertilizeron = .true. ,
-    transientFER = .false.
-    fixedYearFER = 1850
+       ! Fertilizer:
+          fertilizeron = .true. ,
+          transientFER = .false.
+          fixedYearFER = 1850
 
-    ! Deposition:
-    depositionon = .true. ,
-    transientDEP = .false.
-    fixedYearDEP = 1850
+       ! Deposition:
+          depositionon = .true. ,
+          transientDEP = .false.
+          fixedYearDEP = 1850
 
-    ! Multi layer soil
-    turbationON = .false. , ! This switch turns on turbation (note the model parameters may need to be changed after you turn on this switch)
-    perlayerfireON = .false. , ! This switch makes it so fire only burns the top layer (note the model parameters may need to be changed after you turn on this switch)
+      ! Multi layer soil
+        turbationON = .false. , ! This switch turns on turbation (note the model parameters may need to be changed after you turn on this switch)
+        perlayerfireON = .false. , ! This switch makes it so fire only burns the top layer (note the model parameters may need to be changed after you turn on this switch)
 
-    ! Switch for partitioning into canopy evaporation (Ec) and transpiration (T)
-    EcTResistancePart = .false.
+      ! Switch for partitioning into canopy evaporation (Ec) and transpiration (T)
+          EcTResistancePart = .false.
                                        ! into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
                                        ! there is no intercepted water on the canopy; set to false for original calculation in canopyWaterUpdate.f90
 
@@ -936,7 +936,7 @@ tr_min=1.0e-20,
     IALS = 0 ,  ! Snow albedo
     IALG = 0 ,  ! Soil albedo
 
- /
+
 
 ! End Section 1
 !===============================================================================================
@@ -958,7 +958,7 @@ tr_min=1.0e-20,
 ! Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs associated with a single CLASS PFT. This is just a test and must match classicParams.f90.
 !testl2max = 3 ,
 
-/
+
 
 &classicparams
 
@@ -2464,7 +2464,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
 
     ! equivalent co2 fertilization effect that model actually gives without any photosynthesis down-regulation
       gamma_m = 0.95,
-/
+
 
 ! End Section 2
 !===============================================================================================
