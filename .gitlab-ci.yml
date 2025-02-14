@@ -129,8 +129,10 @@ lint:
         #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    allow_failure: true  #This allows the clean up to proceed. The main point being keeping the directories from filling up. 
+    #allow_failure: true  #This allows the clean up to proceed. The main point being keeping the directories from filling up. 
                          # Answers (as rank.0.oe files) are copied to the $CI_PROJECT_DIR and so are preserved
+    # I am commenting out the above because the gitlab runner is sometimes flaky and needs to be manually retried. 
+    # If I can resolve that issue, it would be good to re-enable allow_failure
 
 # clean up job
 clean_up:
