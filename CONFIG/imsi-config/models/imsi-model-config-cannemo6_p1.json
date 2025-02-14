@@ -22,7 +22,29 @@
                         "namelist_ice_ref" :    {},
                         "namelist_top_ref" :    {},
                         "namelist_cmoc_ref":    {},
-                        "namelist_cfg" :        {},
+                        "namelist_cfg" :        {
+                            "namdom" : {
+                                "ln_meshmask" : ".true."
+                                },
+                            "namcfg" : {
+                                "ln_closea" : ".true."
+                                },
+                            "namsbc" : {
+                                "nn_fsbc" : "4",
+                                "ln_rnf" : ".true.",
+                                "ln_apr_dyn" : ".true."
+                                },
+                            "nambbc" : {
+                                "ln_trabbc" : ".false."
+                                },
+                            "namzdf_tmx" : {
+                                "ln_leewmx" : ".false."
+                                },
+                            "nammpp" : {
+                                "jpni" : 16,
+                                "jpnj" : 10
+                                }
+                            },
                         "namelist_ice_cfg" :        {},
                         "namelist_top_cfg" :        {},
                         "namelist_cmoc_cfg":        {},
