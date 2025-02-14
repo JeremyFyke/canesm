@@ -18,7 +18,7 @@ Usage='Usage:
       -l copy the code compile code locally, as opposed to in the source repository
       -h display this usage message!
 
-  If none of the flags are specified, compile all components for the config specified in the 
+  If none of the flags are specified, compile all components for the config specified in the
   main config file, reusing files that may have already been generated.
 
   Arguments:
@@ -26,8 +26,8 @@ Usage='Usage:
                                Defaults to canesm.cfg in the current working directory.
     opt_level   :   (optional) specify additional optimization level information for component (agcm/nemo/coupler) compilation
                                 "debug" -> use debugging symbols during compilation (for use with DDT or other debuggers)
-                                "repro" -> reduce optimization to allow for reproducible settings 
-                                "opt"   -> use optimization compilation settings 
+                                "repro" -> reduce optimization to allow for reproducible settings
+                                "opt"   -> use optimization compilation settings
                                If not specified, compilation defaults to using settings equivalent to "opt".
 '
 
@@ -81,7 +81,7 @@ for arg in "$@"; do
 done
 
 #===================================
-# Source high level config settings 
+# Source high level config settings
 #===================================
 
 source config/shell_parameters
@@ -151,7 +151,7 @@ if (( local_compilation == 1 )); then
     canesm_src="$(pwd)/tmp_canesm_build"
     echo "compiling in a local, temporary, source location: $canesm_src"
     cp -rp $(readlink -f ${CANESM_SRC_ROOT}) ${canesm_src}
-else 
+else
     # compile in the source location
     canesm_src=${CANESM_SRC_ROOT}
 fi
@@ -290,19 +290,19 @@ function make_to_fcm_template () {
     [ -f "$2" ] || ( echo "make to_fcm:  Could not create output file $2" ; exit 1 )
 
 cat > $2 << EOM
-%NCDF_INC           ${FFLAGS_NETCDF} 
+%NCDF_INC           ${FFLAGS_NETCDF}
 %NCDF_LIB           ${LDFLAGS_NETCDF}
 %FC                 ${FC}
-%FCFLAGS            -free ${FFLAGS_DEFAULT_NEMO} 
-%FFLAGS             -fixed ${FFLAGS_DEFAULT_NEMO} 
+%FCFLAGS            ${FFLAGS_DEFAULT_NEMO}
+%FFLAGS             ${FFLAGS_DEFAULT_NEMO}
 %LD                 ${LD}
 %LDFLAGS            ${LDFLAGS_DEFAULT}
 %FPPFLAGS           -P -C
-%AR                 ar  
+%AR                 ar
 %ARFLAGS            rs
-%MK                 make 
+%MK                 make
 %USER_INC           %NCDF_INC
-%USER_LIB           %NCDF_LIB    
+%USER_LIB           %NCDF_LIB
 EOM
 
 }
@@ -314,7 +314,7 @@ if (( compile_nemo == 1 )) ; then
     echo "Compiling CanNEMO..."
 
     # Convert the standard shell make template to one usable by NEMOs FCM build
-    # System. 
+    # System.
     make_to_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-imsi.fcm
     cp ${WRK_DIR}/config/arch-imsi.fcm ${canesm_src}/CanNEMO/nemo/ARCH
     # build array of arguments for build-nemo
@@ -345,13 +345,13 @@ echo "Check for compilation errors in .compile-canesm-* !"
 # Store Executables (ocean done within build-nemo)
 #================================================
 if (( local_compilation == 1 )); then
-    # hard copy executables 
+    # hard copy executables
     (( compile_atmos == 1 )) && cp -f ${AGCM_build_dir}/bin/${CanAM_EXEC} $agcm_target
     (( compile_cpl == 1 ))   && cp -f ${CPL_build_dir}/${CanCPL_EXEC} $cpl_target
     (( compile_diags == 1 )) && cp -rf ${CanDIAG_build_dir}/bin $diag_bin_dir
 
     # clean up temporary local repo
-    rm -rf ${canesm_src} 
+    rm -rf ${canesm_src}
 else
     # use links
     (( compile_atmos == 1 )) && { rm -f $agcm_target  ; ln -s ${AGCM_build_dir}/bin/${CanAM_EXEC} $agcm_target ; }

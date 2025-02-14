@@ -72,7 +72,8 @@
                 }
             },
             "c" : {
-                "CC" : "cc"
+                "CC" : "icc",
+                "CFLAGS" : ["-O0"]
             }
         },
         "intel-drac-niagara" : {
