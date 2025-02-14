@@ -17,6 +17,11 @@
             "input_file_database" : "/space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db",
             "scratch_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/${USER}",
             "storage_dir" : "/space/hall6/sitestore/eccc/crd/ccrn/users/${USER}",
+            "resources" : {
+                "cores_per_node": 80,
+                "mem_per_node": "512GB",
+                "max_mem_per_node": "443GB"
+            },
             "computational_environment": {
                 "modules" :{ "all" : ""
                 },
