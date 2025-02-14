@@ -33,7 +33,7 @@
                     "INCLUDE_XIOS" : ["-I${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/inc"]
                 },
                 "LDFLAGS" : {
-                    "DEFAULT" : ["-mkl"],
+                    "DEFAULT" : [],
                     "OPENMP": ["-qopenmp"],
                     "ESMF" : [],
                     "NETCDF" : [],
@@ -66,13 +66,14 @@
                     "INCLUDE_ESMF" : ["-I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/include"]
                 },
                 "LDFLAGS" :{
-                    "DEFAULT" : ["-mkl"],
+                    "DEFAULT" : [],
                     "ESMF" : ["-L/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib -lesmf"],
                     "NETCDF" : ["-L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/lib -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm"]
                 }
             },
             "c" : {
-                "CC" : "cc"
+                "CC" : "icc",
+                "CFLAGS" : ["-O0"]
             }
         },
         "intel-drac-niagara" : {
@@ -91,7 +92,7 @@
                     "INCLUDE_ESMF": ["-I/cvmfs/soft.computecanada.ca/easybuild/software/2020/avx512/MPI/intel2020/openmpi4/esmf/8.0.1/mod/ -I/cvmfs/soft.computecanada.ca/easybuild/software/2020/avx512/MPI/intel2020/openmpi4/esmf/8.0.1/include"]
                 },
                 "LDFLAGS" : {
-                    "DEFAULT" : ["-mkl"],
+                    "DEFAULT" : [],
                     "ESMF" : ["-lesmf"],
                     "NETCDF" : ["-lnetcdff"]
                 }

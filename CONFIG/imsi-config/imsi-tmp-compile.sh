@@ -373,8 +373,8 @@ function compile_CanNEMO(){
 
             %CPP                cpp
             %FC                 ${FC}
-            %FCFLAGS            -free ${FFLAGS_DEFAULT_NEMO}
-            %FFLAGS             -fixed ${FFLAGS_DEFAULT_NEMO}
+            %FCFLAGS            ${FFLAGS_DEFAULT_NEMO}
+            %FFLAGS             ${FFLAGS_DEFAULT_NEMO}
             %LD                 ${LD}
             %LDFLAGS            ${LDFLAGS_DEFAULT}
             %FPPFLAGS           -P -traditional
