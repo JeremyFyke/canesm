@@ -4,7 +4,7 @@
   Grd_xlat1       = 57.        , Grd_xlon1       = 250.
   Grd_xlat2       = 56.        , Grd_xlon2       = 291.
   Grd_overlap     = 2.0        , Grd_maxcfl      = 4
-
+/
 
  &step
   Step_runstrt_S = "18500101.000000"
@@ -14,7 +14,7 @@
   Fcst_gstat_s   = '30d'
   Step_dt        = 1800
   Step_leapyears_L = .false.
-
+/
 
  &vert_layers
 
@@ -69,17 +69,17 @@
         0.995000000,
 
   hyb_rcoef = 3., 15.
-
+/
 
  &dyn_kernel
   dynamics_hydro_l  = .true.
   dynamics_Kernel_S = 'DYNAMICS_FISL_P'
-
+/
 
  &gem_cfgs
   phy_rstr_anydate_l = .true.
   Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20',
-
+/
 
  &dyn_fisl
   Cstv_tstr_8     = 240.0
@@ -90,22 +90,22 @@
   Schm_hzdadw_L   = .true.
   Schm_wload_L    = .false.     , Schm_psadj        = 1
   Schm_dry_mixing_ratio_L = .false.
-
+/
 
  &hvdif
   Hzd_pwr         = 4          , Hzd_lnr       = 0.10
   Hzd_pwr_theta   = 6          , Hzd_lnr_theta = 0.01
   Hzd_pwr_tr      = 2          , Hzd_lnr_tr    = 0.03
-  Vspng_coeftop   = 3000000.   , Vspng_nk      = 6
+  Vspng_coeftop   = 3000000.   , Vspng_nk      = 6  
 
   Eq_sponge       = 50.0, 46.6, 38.3, 28.2, 18.4, 10.4, 4.6, 1.1
 
   P_lmvd_weigh_high_lat = 0.0  ,
-
+/
 
  &inp
   Inp_npes   = 49 ,
-
+/
 
  &out
   Out3_etik_s     = "CanAM5"   ,
@@ -120,17 +120,17 @@
 
   Out3_npes       = 49
 
-
+/
 
  &init
   Init_balgm_L    = .false.    , Init_dftr_L     = .false.
   Init_dfwin_L    = .true.     , Init_dflength_S = '6h'
   Init_dfpl_S     = '6h'
-
+/
 
 &physics_cfgs
  indiag_list_s = ' ',
-
+/
 
 &canam_gem_cfgs
  zt = 0.0,
@@ -139,7 +139,7 @@
  biogeochem_l = .true.
  phy_fst_restart_l = .true.
 cpl_gtio_l=.true.,
-
+/
 ! This file contains settings in three large sections
 !
 ! Section 1 (Model configuration)
@@ -170,7 +170,7 @@ cpl_gtio_l=.true.,
       levox  = 19
       ioxtyp = 1  ! 0 - Use the oxidants from restart file, 1 - Use the oxidants on pressure levels from the external file
       ioztyp = 6
-
+/
 
 ! Computation and output frequency settings
 &freq_cfgs
@@ -182,10 +182,10 @@ cpl_gtio_l=.true.,
   istr = 86400
 ! The following are only needed in the spectral dynamical core
   isgg = 21600
-  isst  = 2  ! interval at which site level data should be saved.
+      isst  = 2  ! interval at which site level data should be saved.
   issp = 21600
-  iepr  = 0  ! interval at which energies are printed.
-
+      iepr  = 0  ! interval at which energies are printed.
+/
 
 ! The following namelist is related to surface tiling
 &surface_tiles_list
@@ -198,7 +198,7 @@ cpl_gtio_l=.true.,
 ! Tile indices for ocean(open ocean and sea-ice)
   iwtwat=1,
   iwtsic=2,
-
+/
 
 ! The following namelist is related to tracers specifications in CanAM
 ! Configurations related to tracers' attributes and corrections
@@ -234,7 +234,7 @@ tr_monot='QMSL',
 tr_massc='BC  ',
 tr_hzd=.false.,
 tr_min=1.0e-20,
-
+/
 
 ! Emission scenario modes:
 ! The "em_aerosol_*_scn_mode" parameters determines the emissions to be used from sources
@@ -329,7 +329,7 @@ tr_min=1.0e-20,
   vtaufile_type = 2
   vtau_offset_year=0
 
-
+/
 
       !--- Set the lake relaxation parameters
 &relax_cslm_param
@@ -341,7 +341,7 @@ tr_min=1.0e-20,
       tau_lake_bref=24.  ! lake base-layer relaxation time scale [hr]
       ithresh=0.05 ! ice threshold below which which reference temperature is set to tfrez
       llak_max=0.  ! if llak_max > 0., llak=min(llak,llak_max).  unaltered otherwise
-
+/
 ! End Section 1
 !===============================================================================================
 
@@ -368,7 +368,7 @@ tr_min=1.0e-20,
       cslm_mod = .true.
       reduced_lake_levels = .true.
 
-      ! Affects physics connecting to dynamic core and other physics
+     ! Affects physics connecting to dynamic core and other physics
       use_gem = .true.                         ! Is physics in GEM dynamical model (.true.)
 
       ! Affects GWD
@@ -410,7 +410,7 @@ tr_min=1.0e-20,
       emists = .true.                          ! Use prescibed transient anthro + biomass burning aerosol emissions?
       with_2022_emissions = .true.             ! Use 2022 updated non-transient aerosol emission file
       switch_new_lltrans = .true.
-      fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.)
+      fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.) 
 
       ! Affects vertical diffusion
       scheme_min_background_vrtdf = "equal"    ! Sets whether the minimal background diffusivties of momentum, heat, moisture, and tracers
@@ -423,12 +423,12 @@ tr_min=1.0e-20,
 
       phys_init_mode = .true.
 
-
+/
 
 ! Set configurations used to debug CanAM
 &phys_debug
       print_phys_checksums = .false.           ! Turn on checksumming of fields in CanAM (.true.)
-
+/
 
 ! Physical parameters used in the model.  Needs to start with "pp_"
 &phys_parm
@@ -438,7 +438,7 @@ tr_min=1.0e-20,
       pp_vtau_background = 1.0E-4              ! Target background stratospheric optical depth at 550 nm, unitless
       pp_ext_sa_background = 14.0E-5           ! Target background stratospheric extinction at 550 nm, m^-1
       pp_e_folding_strat_aerosol = 31536000.0  ! e-folding for decay of stratospheric aerosols. Default value is 1 year, seconds
-
+/
 
 ! Adjustable parameters in the parameterizations.  Needs to start with a "ap_"
 &adjustable_parm
@@ -506,13 +506,13 @@ tr_min=1.0e-20,
       ! Aerosols
       ap_aero_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
 
-
+/
 
 ! Parameters for CTEM
 &CTEM_PARAMS
       lndcvrmod = 01850
       lndcvr_offset = 00000,                   ! offset between model year and calendar year
-
+/
 
 !Aerosol properties needed for PAM
 &SDBPAR
@@ -549,60 +549,101 @@ tr_min=1.0e-20,
     aint%stick=1.
 
     ! first internally mixed aerosol type
-    aint%tp(1)%name='ORGCOMP'
-    aint%tp(1)%dens=1400.
-    aint%tp(1)%kappa=0.2
+    aint%,
+tp(1)%name='ORGCOMP'
+    aint%,
+tp(1)%dens=1400.
+    aint%,
+tp(1)%kappa=0.2
 
     ! second internally mixed aerosol type
-    aint%tp(2)%name='BLKCARB'
-    aint%tp(2)%dens=1700.
-    aint%tp(2)%kappa=0.
+    aint%,
+tp(2)%name='BLKCARB'
+    aint%,
+tp(2)%dens=1700.
+    aint%,
+tp(2)%kappa=0.
 
     ! third internally mixed aerosol type
-    aint%tp(3)%name='SULFCOMP'
-    aint%tp(3)%dens=1769.
-    aint%tp(3)%kappa=0.61
+    aint%,
+tp(3)%name='SULFCOMP'
+    aint%,
+tp(3)%dens=1769.
+    aint%,
+tp(3)%kappa=0.61
 
     ! first externally mixed aerosol type
-    aext%tp(1)%name='SEASALT'
-    aext%tp(1)%isec=2
-    aext%tp(1)%radb=0.017E-06
-    aext%tp(1)%dpst=2.80000000
-    aext%tp(1)%psim=2.,2.
-    aext%tp(1)%dens=2165.
-    aext%tp(1)%kappa=1.28
-    aext%tp(1)%stick=1.
+    aext%,
+tp(1)%name='SEASALT'
+    aext%,
+tp(1)%isec=2
+    aext%,
+tp(1)%radb=0.017E-06
+    aext%,
+tp(1)%dpst=2.80000000
+    aext%,
+tp(1)%psim=2.,2.
+    aext%,
+tp(1)%dens=2165.
+    aext%,
+tp(1)%kappa=1.28
+    aext%,
+tp(1)%stick=1.
 
     ! second externally mixed aerosol type
-    aext%tp(2)%name='MINDUST'
-    aext%tp(2)%isec=2
-    aext%tp(2)%radb=0.05E-06
-    aext%tp(2)%dpst=2.80000000
-    aext%tp(2)%psim=2.,2.
-    aext%tp(2)%dens=2650.
-    aext%tp(2)%kappa=0.05
-    aext%tp(2)%stick=1.
+    aext%,
+tp(2)%name='MINDUST'
+    aext%,
+tp(2)%isec=2
+    aext%,
+tp(2)%radb=0.05E-06
+    aext%,
+tp(2)%dpst=2.80000000
+    aext%,
+tp(2)%psim=2.,2.
+    aext%,
+tp(2)%dens=2650.
+    aext%,
+tp(2)%kappa=0.05
+    aext%,
+tp(2)%stick=1.
 
     ! third externally mixed aerosol type
-    aext%tp(3)%name='BLKCARB'
-    aext%tp(3)%isec=1
-    aext%tp(3)%radb=0.008E-06
-    aext%tp(3)%dpst=4.85203026 !2.80000000
-    aext%tp(3)%psim=2.
-    aext%tp(3)%dens=1700.
-    aext%tp(3)%kappa=0.
-    aext%tp(3)%stick=0.1
+    aext%,
+tp(3)%name='BLKCARB'
+    aext%,
+tp(3)%isec=1
+    aext%,
+tp(3)%radb=0.008E-06
+    aext%,
+tp(3)%dpst=4.85203026 !2.80000000
+    aext%,
+tp(3)%psim=2.
+    aext%,
+tp(3)%dens=1700.
+    aext%,
+tp(3)%kappa=0.
+    aext%,
+tp(3)%stick=0.1
 
     ! fourth externally mixed aerosol type
-    aext%tp(4)%name='ORGCOMP'
-    aext%tp(4)%isec=1
-    aext%tp(4)%radb=0.008E-06
-    aext%tp(4)%dpst=4.85203026
-    aext%tp(4)%psim=2.
-    aext%tp(4)%dens=1400.
-    aext%tp(4)%kappa=0.
-    aext%tp(4)%stick=0.1
-
+    aext%,
+tp(4)%name='ORGCOMP'
+    aext%,
+tp(4)%isec=1
+    aext%,
+tp(4)%radb=0.008E-06
+    aext%,
+tp(4)%dpst=4.85203026
+    aext%,
+tp(4)%psim=2.
+    aext%,
+tp(4)%dens=1400.
+    aext%,
+tp(4)%kappa=0.
+    aext%,
+tp(4)%stick=0.1
+/
 ! End Section 2
 !===============================================================================================
 
@@ -675,7 +716,7 @@ tr_min=1.0e-20,
     x07 = .false.                            ! Saving of particular array (.true.)
     x08 = .false.                            ! Saving of particular array (.true.)
     x09 = .false.                            ! Saving of particular array (.true.)
-
+/
 
 ! ----------------- Radiative Transfer -------------------------------
 ! Initialization of and parameters for instantaneous radiative forcing could go here
@@ -688,7 +729,7 @@ tr_min=1.0e-20,
    !--- Diagnostic height levels for planetary boundary layer state variables (maximum of 20)
    z_pbl_thermo_state    = 2,10,50,100,150,200,250,300  ! Predefined heights (m) to evaluate thermodynamic state variables in the planetary boundary layer.
    z_pbl_momentum_state  = 10,50,100,150,200,250,300    ! Predefined heights (m) to evaluate momentum state variables in the planetary boundary layer.
-
+/
 
 ! ----------------- COSP ----------------------------------------------------
 &cosp_diag_param
@@ -786,7 +827,7 @@ tr_min=1.0e-20,
 
 ! COSP calling frequency, can be multiples of ISRAD
   ISCOSP=4
-
+/
 
 ! End Section 3
 !===============================================================================================
@@ -796,7 +837,7 @@ tr_min=1.0e-20,
 ! Section 1 (Job Options)
 ! =======================
 ! Contains settings that define the options and switches used for CanESM/CLASSIC.
-!
+! 
 ! *** NB: Since CanESM reads a separate set of input files, all settings related to netCDF I/O have been removed
 !         with the following exceptions:
 !
@@ -814,7 +855,7 @@ tr_min=1.0e-20,
 ! ======================
 ! Set parameters that are used by CLASSIC.
 !
-! The classicPFTbasic namelist is not used for CanESM but is retained for information purposes with the settings commented out.
+! The classicPFTbasic namelist is not used for CanESM but is retained for information purposes with the settings commented out. 
 
 !===============================================================================================
 ! Section 1 (Job Options)
@@ -830,11 +871,11 @@ tr_min=1.0e-20,
 
     ! Model tracer
         useTracer = 0 ,     ! **NOT OPERATIONAL -> keep useTracer -> 0.
-                            ! useTracer -> 0, the tracer code is not used.
-                            ! useTracer -> 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the
+                            ! useTracer -> 0, the tracer code is not used. 
+                            ! useTracer -> 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the 
                             !               tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.
-                            ! useTracer -> 2 [Not implemented yet] means the tracer is 14C and will then call a 14C decay scheme.
-                            ! useTracer -> 3 [Not implemented yet] means the tracer is 13C and will then call a 13C fractionation scheme.
+                            ! useTracer -> 2 [Not implemented yet] means the tracer is 14C and will then call a 14C decay scheme. 
+                            ! useTracer -> 3 [Not implemented yet] means the tracer is 13C and will then call a 13C fractionation scheme. 
 
     !CH4 switches:
 
@@ -859,20 +900,20 @@ tr_min=1.0e-20,
 
        ! Fertilizer:
           fertilizeron = .true. ,
-          transientFER = .false.
-          fixedYearFER = 1850
+        transientFER = .false.
+        fixedYearFER = 1850
 
        ! Deposition:
-          depositionon = .true. ,
-          transientDEP = .false.
-          fixedYearDEP = 1850
+        depositionon = .true. ,
+        transientDEP = .false.
+        fixedYearDEP = 1850
 
       ! Multi layer soil
         turbationON = .false. , ! This switch turns on turbation (note the model parameters may need to be changed after you turn on this switch)
         perlayerfireON = .false. , ! This switch makes it so fire only burns the top layer (note the model parameters may need to be changed after you turn on this switch)
 
       ! Switch for partitioning into canopy evaporation (Ec) and transpiration (T)
-          EcTResistancePart = .false.
+  EcTResistancePart = .false.
                                        ! into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
                                        ! there is no intercepted water on the canopy; set to false for original calculation in canopyWaterUpdate.f90
 
@@ -880,15 +921,15 @@ tr_min=1.0e-20,
 
     IDISP = 0 ,   !  This switch controls the calculation of the vegetation displacement height. In most
                   !atmospheric models a "terrain-following" coordinate system is used, in which the vegetation
-                  !displacement height is considered to be part of the "terrain", and is therefore neglected.
+                  !displacement height is considered to be part of the "terrain", and is therefore neglected. 
                   ! For such applications IDISP is set to 0. For studies making use of field data, it should be set to 1.
     IZREF = 2 ,   !This switch indicates where the bottom of the atmosphere is conceptually located. In
-                  !most atmospheric models the bottom is assumed to lie at the local surface roughness length,
-                  ! i.e. where the horizontal wind speed is zero; for such simulations IZREF is set to 2. For
+                  !most atmospheric models the bottom is assumed to lie at the local surface roughness length, 
+                  ! i.e. where the horizontal wind speed is zero; for such simulations IZREF is set to 2. For 
                   ! all other cases, including sites using field data, it should be set to 1.
-   !ZRFH = 40.0,  ! The reference heights at which the energy variables (air temperature and specific humidity) are provided. When
-                  ! using field data this is the measurement height.
-   !ZRFM = 40.0,  ! The reference heights at which the momentum variables (wind speed) are provided. When using field data this is the measurement height.
+   !ZRFH = 40.0,  ! The reference heights at which the energy variables (air temperature and specific humidity) are provided. When 
+                  ! using field data this is the measurement height. 
+   !ZRFM = 40.0,  ! The reference heights at which the momentum variables (wind speed) are provided. When using field data this is the measurement height. 
    !ZBLD = 50.0,  ! The atmospheric blending height.  Technically this variable depends on the length scale of the
                   ! patches of roughness elements on the land surface, but this is difficult to ascertain.  Usually it is assigned a value of 50 m.
     ISLFD = 0 ,   ! This switch indicates which surface layer flux stability
@@ -900,7 +941,7 @@ tr_min=1.0e-20,
                   ! for the screen level diagnostic calculations. If ISLFD->2, the
                   ! RPN stability correction subroutine FLXSURFZ is used with the
                   ! companion RPN subroutine DIASURFZ for the screen level
-                  ! diagnostics. (When running CLASS coupled to an atmospheric
+                  ! diagnostics. (When running CLASS coupled to an atmospheric 
                   ! model with staggered vertical thermodynamic and momentum
                   ! levels, ISLFD must be set to 2, since FLXSURFZ allows inputs
                   ! on staggered levels and DRCOEF does not.)
@@ -912,14 +953,14 @@ tr_min=1.0e-20,
 ! Fractional snow cover switches:
   fracSnowParam = "SL12"
                                 ! while 'SL12' uses the SL12 scheme (Swenson and Lawrence, 2012).
-    isnoalb = 1 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used.
-                  ! if it is set to 1, the new four-band routines are used.
+    isnoalb = 1 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used. 
+                  ! if it is set to 1, the new four-band routines are used. 
                   ! At present, the four band algorithm is NOT recommended to be used offline.
 
  ! Iteration scheme
     ! ITC, ITCG and ITG are switches to choose the iteration scheme to be used in calculating the canopy or ground surface temperature
     ! respectively.  if the switch is set to 1, a bisection method is used; if to 2, the newton-raphson method is used. (Note: Recently
-    ! problems have been discovered with the Newton-Raphson scheme, involving instabilities and occasional failure to converge, so
+    ! problems have been discovered with the Newton-Raphson scheme, involving instabilities and occasional failure to converge, so 
     ! currently users are advised not to select this option.)
 
     ITC = 1 ,   ! Canopy
@@ -936,7 +977,7 @@ tr_min=1.0e-20,
     IALS = 0 ,  ! Snow albedo
     IALG = 0 ,  ! Soil albedo
 
-
+ /
 
 ! End Section 1
 !===============================================================================================
@@ -958,7 +999,7 @@ tr_min=1.0e-20,
 ! Maximum number of level 2 CTEM PFTs. This is the maximum number of CTEM PFTs associated with a single CLASS PFT. This is just a test and must match classicParams.f90.
 !testl2max = 3 ,
 
-
+/
 
 &classicparams
 
@@ -1194,7 +1235,7 @@ DELT = 1800.0,
 
 ! CLASSB parameters:
 
-  ! Look up tables for wet (w) and dry (d) visible (v) and NIR (n) soil albedos based on soil colour index
+  ! Look up tables for wet (w) and dry (d) visible (v) and NIR (n) soil albedos based on soil colour index 
   !ALWV(1:10)  = 0.25,0.23,0.21,0.20,0.19,0.18,0.17,0.16,0.15,0.14,
   !ALWV(11:20) = 0.13,0.12,0.11,0.10,0.09,0.08,0.07,0.06,0.05,0.04,
 
@@ -1228,13 +1269,13 @@ DELT = 1800.0,
 
   ! NOTE: If IWF > 0 in joboptions file, indicating that lateral flow of soil
   ! water is being modelled, externally derived user-specified values of the
-  ! ponding limit for the four subareas are assigned and the parameters below
+  ! ponding limit for the four subareas are assigned and the parameters below 
   ! will be ignored!
-
+  
   ! Bare soil ponding limit for rock surface or glacier (m)
   nonSoilPondLim = 0.001
 
-  ! Bare soil ponding limit for soils (m)
+  ! Bare soil ponding limit for soils (m)  
   bareSoilPondLim = 0.002
 
   ! Buried grass under snow ponding limit (m)
@@ -1245,24 +1286,24 @@ DELT = 1800.0,
 
   ! Grass area ponding  limit (m)
   grassPondLim = 0.003
-
+  
   ! Interception capacity of canopy over bare ground for liquid water (unitless)
   ICAPCWL = 0.20
 
 ! Four-band albedo parameters:
 
-  ! "climatological" snow grain size, SSA = 60 m^2/kg
+  ! "climatological" snow grain size, SSA = 60 m^2/kg   
   REFF0_LAND = 5.452563E-5,
-
+  
   ZSNMIN = 5.E-2
   ZSNMAX1=10.E-2,        !FLAG - JM adding in Jason Cole's Albedo.
   ZSNMAX2=25.E-2,        !FLAG - JM adding in Jason Cole's Albedo.
-
+  
 ! Dry surface layer (DSL) parameters: (G. Meyer, Dec 2021)
   ! Fraction of the porosity that determines at which moisture value the DSL initiates (unitless)
-  !DSLinit = 0.8
+  !DSLinit = 0.8   
    ! Maximum DSL thickness (m) following Swenson and Lawrence (2014)
-  !DELTAZ = 0.015
+  !DELTAZ = 0.015 
   ! If you do not want to use the DSL parameterization and replicate results using the original CEVAP
   ! formulation, set DSLinit and DELTAZ = 0.0
   DSLinit = 0.0
@@ -1498,7 +1539,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
     humicfac(7:9)   = 0.10, 0.10, 0.00,
     humicfac(10:12)   = 0.42, 0.42, 0.00,
 
-    !with turbation
+    !with turbation 
     !humicfac(1:3) = 0.58, 0.47, 0.00,
     !humicfac(4:6) = 0.44, 0.33, 0.68,
     !humicfac(7:9) = 0.10, 0.10, 0.00,
@@ -1605,7 +1646,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
     c2n_lmax(4:6)   = 33.5, 33.1, 33.5,
     c2n_lmax(7:9)   = 21.2, 21.2, 0.00,
     c2n_lmax(10:12) = 21.2, 21.2, 0.00,
-
+    
     c2n_lmin(1:3)   = 25.5, 25.5, 0.00,
     c2n_lmin(4:6)   = 15.2, 15.05, 15.2,
     c2n_lmin(7:9)   = 9.64, 9.64, 0.00,
@@ -1616,7 +1657,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
     c2n_smax(4:6)   = 253.4, 253.4, 253.4,
     c2n_smax(7:9)   = 21.2, 21.2, 00.00,
     c2n_smax(10:12) = 00.00, 00.00, 00.00,
-
+    
     c2n_smin(1:3)   = 252.4, 252.4, 0.000,
     c2n_smin(4:6)   = 115.2, 115.2, 115.2,
     c2n_smin(7:9)   = 9.64,  9.64, 0.000,
@@ -1627,7 +1668,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
     c2n_rmax(4:6)   = 62.0, 62.0, 62.0,
     c2n_rmax(7:9)   = 62.0, 62.0, 0.00,
     c2n_rmax(10:12) = 62.0, 62.0, 0.00,
-
+    
     c2n_rmin(1:3)   = 28.2, 28.2, 0.0,
     c2n_rmin(4:6)   = 28.2, 28.2, 28.2,
     c2n_rmin(7:9)   = 28.2, 28.2, 0.00,
@@ -1638,7 +1679,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
     alpha_vcmax(4:6)      = 24.6E-6, 30.4E-6, 25.9E-6,
     alpha_vcmax(7:9)      = 41.3E-6, 30.0E-6, 0.00,
     alpha_vcmax(10:12)    = 28.2E-6, 14.1E-6, 0.00,
-
+    
     beta_vcmax(1:3)       = 34.1E-6, 34.1E-6, 0.00,
     beta_vcmax(4:6)       = 6.4E-6,  30.0E-6, 20.0E-6,
     beta_vcmax(7:9)       = 22.2E-6, 16.1E-6, 0.00,
@@ -1649,7 +1690,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
     r_bnf_s(4:6)              = 0.02, 0.02,  0.02,
     r_bnf_s(7:9)              = 0.02, 0.02,  0.,
     r_bnf_s(10:12)            = 0.02, 0.02,  0.,
-
+    
     b_bnf(1:3)              = -0.25, -0.25,  0.,
     b_bnf(4:6)              = -0.25, -0.25,  -0.25,
     b_bnf(7:9)              =  0.,   0.,   0.,
@@ -1986,14 +2027,14 @@ kn(10:12) = 0.46, 0.44, 0.00,
 
     !< bare ground soil c respiration rates at 15 c in kg c/kg c.year
     bsratesc_g = 0.02258,
-
+    
     !< Following Lawrence et al. Environ. Res. Lett.,2015. we adopt 10.0 as our value, controls
     !!  decomposition at depth to account for observed reductions that are independent of temp and moisture.
     r_depthredu = 8.3, ! This is only active when the turbation switch is on
 
     !< Temperature below which respiration is inhibited. [ C ]
     tcrit = -1.0,
-
+    
     !< Factor to reduce respiration by for temps below tcrit
     frozered = 0.1,
 
@@ -2180,7 +2221,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
     harvthrs(7:9)   = 4.5, 3.5, 0.0,
     harvthrs(10:12)   = 0.0, 0.0, 0.0,
 
-    !>Specific leaf areas (SLA; m2/kg C). These are the defined values. An option exists to leave these
+    !>Specific leaf areas (SLA; m2/kg C). These are the defined values. An option exists to leave these 
     ! as 0 values and then the leaf life span is used to calculate the SLA (in ctemUtilities.f90:calcSLA)
     specsla(1:3)     = 11.18, 25.00, 0.0,
     specsla(4:6)    = 20.41, 20.00, 25.00,
@@ -2279,31 +2320,31 @@ kn(10:12) = 0.46, 0.44, 0.00,
 ! turbation (in soilC_processes.f90) parameters: ---------------------------------
 
     !< Diffusivity (or simply the rate of the cryoturbation) \f$(m^2/d)\f$
-    !! value from \cite Koven2011-796 - 5 cm2/yr.
+    !! value from \cite Koven2011-796 - 5 cm2/yr. 
     cryodiffus = 1.26873E-6, ! this is only active when the turbation switch is on
 
     !< Diffusivity (or simply the rate of the bioturbation) \f$(m^2/d)\f$
-    !! value from \cite Koven2011-796 - 1 cm2/yr.
+    !! value from \cite Koven2011-796 - 1 cm2/yr. 
     biodiffus = 3.57059E-7, ! this is only active when the turbation switch is on
 
     !< Constant used in determination of depth at which cryoturbation ceases
-    kterm = 3.0,
-
+    kterm = 3.0,       
+    
     !< e-folding time scale for updating mean active layer depth used in determining the depth
     !! roots can penetrate. (years)
     eftime = 10.0,
-
+                                  
 ! soil_ch4uptake parameters: -----------------------------
 
     !< Diffusivity of CH4 in air (cm^2 s^-1) @ STP
     D_air = 0.196
-
+    
     !< Scaling factor takes CH4_soills to mg CH4 m^-2 s^-1 (units: \f$mg CH_4 ppmv^{-1} s^{-1} m^{-2} cm{-1}\f$)
     g_0 = 6.79051E-3   ! 586.7 / 86400.
-
+    
     !< Constant derived in Curry (2007) from comparison against measurements (-)
     betaCH4 = 0.8
-
+      
     !< Base oxidation rate derived in Curry (2007) from comparison against measurements \f$(s^{-1})\f$
     k_o = 5.03E-5
 
@@ -2423,8 +2464,8 @@ kn(10:12) = 0.46, 0.44, 0.00,
       smscale(10:12) = 0.0, 0.0, 0.0,
 
     ! max. photosynthetic rate, mol co2 m^-2 s^-1 values are mainly derived
-    ! from \cite alton2017-pd which doesn't include c4.
-    ! vmax(4:6)   = 35.0e-06, 57.0e-06, 40.0e-06,
+    ! from \cite alton2017-pd which doesn't include c4.  
+    ! vmax(4:6)   = 35.0e-06, 57.0e-06, 40.0e-06, 
 
       vmax(1:3)   = 42.0e-06, 47.0e-06, 0.00e-06,
       vmax(4:6)   = 40.0e-06, 57.0e-06, 40.0e-06,
@@ -2464,7 +2505,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
 
     ! equivalent co2 fertilization effect that model actually gives without any photosynthesis down-regulation
       gamma_m = 0.95,
-
+/
 
 ! End Section 2
 !===============================================================================================
