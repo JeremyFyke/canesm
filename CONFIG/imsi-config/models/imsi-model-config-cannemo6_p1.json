@@ -35,7 +35,7 @@
                                 "ln_apr_dyn" : ".true."
                                 },
                             "nambbc" : {
-                                "ln_trabbc" : ".false."
+                                "ln_trabbc" : ".true."
                                 },
                             "namzdf_tmx" : {
                                 "ln_leewmx" : ".false."
