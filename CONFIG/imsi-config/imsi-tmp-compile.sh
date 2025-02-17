@@ -75,6 +75,7 @@ function check_env(){
 }
 
 function load_config(){
+    source config/computational_environment
     source config/shell_parameters
     return 0
 }
