@@ -21,7 +21,11 @@
                         "GEM_NPEX": 22,
                         "GEM_NPEY": 8,
                         "GEM_NGRIDS": 2,
-                        "NEWDATE_OPTIONS": "year=365_day"
+                        "NEWDATE_OPTIONS": "year=365_day",
+                        "gemdyn_rstrt_bundle": "GEMDYN_RESTART.fst",
+                        "gemdyn_rstrt_inp_prefix_list": "dm",
+                        "gemphys_rstrt_bundle": "GEMPHYS_RESTART.fst",
+                        "gemphys_rstrt_inp_prefix": "rs"
                     },
                     "namelists" : {
                         "model_settings.nml"  : {},

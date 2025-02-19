@@ -64,7 +64,7 @@ fi
 nemo_timestep=$( get_namelist_var rn_Dt namelist_cfg | sed 's/\.$//' )
 
 # counters
-update_nemo_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_stop_DD} \
+update_nemo_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} \
 					 stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} \
 					 nemo_timestep=$nemo_timestep \
 					 namelist_file=namelist_cfg \
