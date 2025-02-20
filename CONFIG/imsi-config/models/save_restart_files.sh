@@ -52,6 +52,9 @@ source ${config_file}
 # get useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
+# make sure the RUNPATH is created
+mkdir -p $RUNPATH
+
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set inherited variables
 #~~~~~~~~~~~~~~~~~~~~~~~~~
