@@ -1,20 +1,43 @@
 #!/bin/bash
+#########################################################
+# Perform post simulation operations on CanAM-GEM files
+#########################################################
 
-# Rename restarts to stick to old convention 
-# The list could come from a variable, but better, the useless renaming could be 
-# avoided altogether with a minial refactor. RS files should ideally contain a counter in the name to be unique.
-# For all other files, the fact that they are in the restart tells you there are "agcmrs" files. Renaming is not needed
-# or beneficial in any obvious way other than that it was arbitrarily done for NEMO once years ago.
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Make sure we have the expected inputs
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# is_defined $inner_loop_start_date     || { >&2 echo "inner_loop_start_date must be defined!"; exit 1; }
+# is_defined $inner_loop_stop_date      || { >&2 echo "inner_loop_stop_date must be defined!"; exit 1; }
 
-rm -f  OLDRS
-mv NEWRS OLDRS
-rm -f OLDTS
-mv NEWTS OLDTS
+#~~~~~~~~~~~~~~~~~
+# Set environment
+#~~~~~~~~~~~~~~~~~
+unset CCARD_ARGS # this needs to be cleared to avoid messing with other RPN tools
+export chunk_start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} # used by gem_bundle_restart.sh
+export chunk_stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD}     # used by gem_bundle_restart.sh
+export gemdyn_rstrt_bundle=GEMDYN_RESTART.fst
+export gemdyn_rstrt_inp_prefix_list=dm
+export gemphys_rstrt_bundle=GEMPHYS_RESTART.fst
+export gemphys_rstrt_inp_prefix=rs
+export agcm_restart_identifier=agcmrs
 
-agcm_restart_files="OLDRS OLDTS ${CanAM_EXEC} agcm.final.state modl.dat canam_settings"
+#~~~~~~~~~~~~~~~~~~~~~~~
+# Prep GEM restart files
+#~~~~~~~~~~~~~~~~~~~~~~~
+source $CANESM_SRC_ROOT/CanAM/scripts/gem_bundle_restart.sh
 
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Bundle the AGCM restart and save it
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agcm_restart_files="${gemphys_rstrt_bundle} ${gemdyn_rstrt_bundle}"
+rm -rf ${model_rs}${agcm_restart_identifier}
+mkdir ${model_rs}${agcm_restart_identifier}
 for f in $agcm_restart_files; do
-    rm -f agcmrs_${f}
-    mv ${f} agcmrs_${f}
+    mv ${f} ${model_rs}${agcm_restart_identifier}/
 done
+save ${model_rs}${agcm_restart_identifier} ${model_rs}${agcm_restart_identifier}
 
+#~~~~~~~~~~~~~~~~~~~
+# Save output files
+#~~~~~~~~~~~~~~~~~~~
+source $CANESM_SRC_ROOT/CanAM/scripts/gem_save_output.sh
