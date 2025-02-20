@@ -13,8 +13,13 @@
 # Set environment
 #~~~~~~~~~~~~~~~~~
 unset CCARD_ARGS # this needs to be cleared to avoid messing with other RPN tools
-chunk_start_date=$inner_loop_start_date   # used by gem_bundle_restart.sh
-chunk_stop_date=$inner_loop_stop_date  # used by gem_bundle_restart.sh
+export chunk_start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} # used by gem_bundle_restart.sh
+export chunk_stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD}     # used by gem_bundle_restart.sh
+export gemdyn_rstrt_bundle=GEMDYN_RESTART.fst
+export gemdyn_rstrt_inp_prefix_list=dm
+export gemphys_rstrt_bundle=GEMPHYS_RESTART.fst
+export gemphys_rstrt_inp_prefix=rs
+export agcm_restart_identifier=agcmrs
 
 #~~~~~~~~~~~~~~~~~~~~~~~
 # Prep GEM restart files
