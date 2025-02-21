@@ -45,6 +45,9 @@
                                 "jpnj" : 10
                                 }
                             },
+                            "namrun": {
+                                "cn_exp": "{{runid}}"
+                            },
                         "namelist_ice_cfg" :        {},
                         "namelist_top_cfg" :        {},
                         "namelist_cmoc_cfg":        {},
@@ -90,26 +93,17 @@
                         "data_1m_salinity_nomask.nc" : "urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc"
                     },       
                     "directory_packing":{
-                        "1m_grid_T" : "${runid}_1m_*[0-9]_*[0-9]*_grid_T_[0-9][0-9][0-9][0-9].nc",
-                        "1m_grid_U" : "${runid}_1m_*[0-9]_*[0-9]*_grid_U_[0-9][0-9][0-9][0-9].nc",
-                        "1m_grid_V" : "${runid}_1m_*[0-9]_*[0-9]*_grid_V_[0-9][0-9][0-9][0-9].nc",
-                        "1m_grid_W" : "${runid}_1m_*[0-9]_*[0-9]*_grid_W_[0-9][0-9][0-9][0-9].nc",
-                        "1m_ptrc_T" : "${runid}_1m_*[0-9]_*[0-9]*_ptrc_T_[0-9][0-9][0-9][0-9].nc",
-                        "1m_diad_T" : "${runid}_1m_*[0-9]_*[0-9]*_diad_T_[0-9][0-9][0-9][0-9].nc",
-                        "1m_icemod" : "${runid}_1m_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc",
-                        "1m_grid_T_ar6" : "${runid}_1m_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc",
-                        "1m_grid_U_ar6" : "${runid}_1m_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc",
-                        "1m_grid_V_ar6" : "${runid}_1m_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc",
-                        "1m_grid_W_ar6" : "${runid}_1m_*[0-9]_*[0-9]_grid_W_ar6_[0-9][0-9][0-9][0-9].nc",
-                        "1d_grid_T_ar6" : "${runid}_1d_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc",
-                        "1d_grid_U_ar6" : "${runid}_1d_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc",
-                        "1d_grid_V_ar6" : "${runid}_1d_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc",
-                        "1y_grid_T_ar6" : "${runid}_1y_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc",
-                        "3h_grid_T_ar6" : "${runid}_3h_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc",
-                        "1d_icemod" : "${runid}_1d_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc",
-                        "1d_diaptr" : "${runid}_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc",
+                        "1m_grid_T": "${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc",
+                        "1m_grid_U": "${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc",
+                        "1m_grid_V": "${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc",
+                        "1m_grid_W": "${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc",
+                        "1m_ptrc_T": "${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc",
+                        "1m_diad_T": "${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc",
+                        "1m_icemod": "${runid}_1m_*[0-9]_*[0-9]_icemod.nc",
+                        "1m_scalar": "${runid}_1m_*[0-9]_*[0-9]_scalar.nc",
+                        "1m_diaptr": "${runid}_1m_*[0-9]_*[0-9]_diaptr.nc",
                         "mesh_mask" : "mesh_mask_[0-9][0-9][0-9][0-9].nc",
-                        "tiled_nemors" : "${runid}_*[0]${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc ${runid}_*[0]${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc ${runid}_*[0]${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc rs_ocean.output rs_namelist* rs_timing.output rs_final.state rs_${CanNEMO_EXEC} rs_time.step"
+                        "tiled_nemors" : "${runid}_*[0]${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc ${runid}_*[0]${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc ${runid}_*[0]${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc rs_ocean.output rs_namelist* rs_timing.output rs_${CanNEMO_EXEC} rs_time.step"
                     },       
                     "output_files" : {
                         "1m_grid_T" : "${model}1m_grid_t",
