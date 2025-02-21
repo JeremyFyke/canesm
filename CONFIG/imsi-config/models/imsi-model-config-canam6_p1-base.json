@@ -48,7 +48,9 @@
                         "AGCMRS": "agcmrs_${CanAM_EXEC}"
                     },
                     "output_files" : {
-                        "AGCMRS" : "${model_rs}agcmrs"
+                        "AGCMRS" : "${model_rs}agcmrs",
+                        "TRACERS_INFO": "${model_rs}tracers_info",
+                        "GEM_OUTPUT": "${model}tiled_gem"
                     }             
                 },
                 "CanCPL": {

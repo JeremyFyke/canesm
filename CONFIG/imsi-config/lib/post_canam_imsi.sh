@@ -20,7 +20,7 @@ export agcm_restart_identifier=agcmrs
 #~~~~~~~~~~~~~~~~~~~~~~~
 # Prep GEM restart files
 #~~~~~~~~~~~~~~~~~~~~~~~
-source $CANESM_SRC_ROOT/CanAM/scripts/gem_bundle_restart.sh
+source $CANESM_SRC_ROOT/CanAM/scripts/imsi/gem_bundle_restart.sh
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Bundle the AGCM restart and save it
@@ -36,7 +36,15 @@ save ${model_rs}agcmrs ${model_rs}agcmrs
 #~~~~~~~~~~~~~~~~~~~
 # Save output files
 #~~~~~~~~~~~~~~~~~~~
-source $CANESM_SRC_ROOT/CanAM/scripts/gem_save_output.sh
+# source $CANESM_SRC_ROOT/CanAM/scripts/gem_save_output.sh
+# Tracers info file
+#   Note: this file is constant throughout the simulation so we only need one
+tracers_info_file=$(find ${gem_output_dir}/cfg_0000 -name "TRACERS_INFO" | head -n 1)
+mv $tracers_info_file .
+
+# Raw Gem Output 
+mkdir GEM_OUTPUT
+mv ${gem_output_dir}/cfg_0000/laststep_* GEM_OUTPUT
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Additional files to be picked up by imsi_directory_packing
