@@ -43,10 +43,10 @@
                             "nammpp" : {
                                 "jpni" : 16,
                                 "jpnj" : 10
-                                }
-                            },
+                                },
                             "namrun": {
                                 "cn_exp": "{{runid}}"
+                                }
                             },
                         "namelist_ice_cfg" :        {},
                         "namelist_top_cfg" :        {},
