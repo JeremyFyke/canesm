@@ -52,12 +52,12 @@ source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_restart.sh
 # TODO: Assess what can be linked here
 geophy_target=$gem_input_dir/cfg_0000/GEOPHY/Gem_geophy.fst
 analysis_target=${gem_input_dir}/cfg_0000/ANALYSIS
-climatmo_target=${gem_input_dir}/cfg_0000/CLIMATO
+climato_target=${gem_input_dir}/cfg_0000/CLIMATO
 mkdir -p $(dirname $geophy_target)
 mkdir -p $(dirname $analysis_target)
 cp -L geophy_inputs $geophy_target
 ln -s $(pwd)/analysis.fst $analysis_target
-ln -s $(pwd)/canam_gem_climato.fst $climatmo_target
+ln -s $(pwd)/canam_gem_climato.fst $climato_target
 
 #~~~~~~~~~~~~~~~~~
 # Update counters
