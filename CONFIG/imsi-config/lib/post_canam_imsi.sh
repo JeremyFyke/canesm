@@ -41,3 +41,14 @@ save ${model_rs}${agcm_restart_identifier} ${model_rs}${agcm_restart_identifier}
 # Save output files
 #~~~~~~~~~~~~~~~~~~~
 source $CANESM_SRC_ROOT/CanAM/scripts/gem_save_output.sh
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Additional files to be picked up by imsi_directory_packing
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+agcm_restart_files="${CanAM_EXEC}"  #TODO: is there anything else we want saved?
+
+for f in $agcm_restart_files; do
+    rm -f agcmrs_${f}
+    mv ${f} agcmrs_${f}
+done
+

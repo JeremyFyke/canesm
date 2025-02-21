@@ -45,11 +45,10 @@
                         "gem_constants_inputs": "${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts"
                     },
                     "directory_packing":{
-                        "AGCMRS": "agcmrs_OLDRS agcmrs_OLDTS agcmrs_${CanAM_EXEC} agcmrs_agcm.final.state agcmrs_modl.dat agcmrs_canam_settings"
+                        "AGCMRS": "agcmrs_${CanAM_EXEC}"
                     },
                     "output_files" : {
-                        "AGCMRS" : "${model_rs}agcmrs",
-                        "TRACERS_INFO" : "${model_rs}tracers_info"
+                        "AGCMRS" : "${model_rs}agcmrs"
                     }             
                 },
                 "CanCPL": {
