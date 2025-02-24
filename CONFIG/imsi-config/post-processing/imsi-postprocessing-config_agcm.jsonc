@@ -7,6 +7,8 @@
                 "with_diag" :  1,
                 "with_dpar" :  0,
                 "with_gcmpak" :  1,
+                "with_fst2cccma": 1,
+                "GEM_TICTAC_FILE": "{CANAMG_FORCINGS_DIR}/v6_a3/gem.tictac_lonlat.rpn",
                 "with_time_series" :  1,
                 "diag2ts_prefix_list" :  "dc:mc",
                 "diag2ts_suffix_list" :  "gp zp tp dd dp 6h 1h dx:3h",
