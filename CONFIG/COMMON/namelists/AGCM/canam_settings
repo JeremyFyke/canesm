@@ -220,7 +220,7 @@
       cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
       relax_lake = 0
       cslm_mod = .true.
-      reduced_lake_levels = .false.
+      reduced_lake_levels = .true.
 
      ! Affects physics connecting to dynamic core and other physics
       use_gem = .true.                         ! Is physics in GEM dynamical model (.true.)
@@ -297,9 +297,9 @@
 ! Adjustable parameters in the parameterizations.  Needs to start with a "ap_"
 &adjustable_parm
       ! Convection, precipitation, cloud paramters
-      ap_uicefac = 6500.0           ! Ice fall speed in cond11.f
+      ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
       ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
-      ap_facacc = 1.0               ! Accretion rate factor for ipam .eq.0 in cond11.f
+      ap_facacc = 5.0               ! Accretion rate factor for ipam .eq.0 in cond11.f
       ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
       ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
       ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
@@ -318,7 +318,7 @@
       ap_deep_conv_c0sund = 2e-2    ! inverse length scale to obtain conversion rates of water vapour to liquid (cldprpcaed.F90)
       ap_deep_conv_qlthres = 5e-4   ! condensate mixing ratio threshold for precipitation production (cldprpcaed.F90)
       ap_deep_conv_wrkthres = 10.   ! minimal required energy for deep convection (closur10aed.F90)
-      ap_deep_conv_lambda = 1.e+5  ! proportionality relating vertically integrated convective kinetic energy to mass base flux (closur10aed.F90)
+      ap_deep_conv_lambda = 2.4e+6  ! proportionality relating vertically integrated convective kinetic energy to mass base flux (closur10aed.F90)
       ap_deep_conv_yp_pwr = 0.2     ! power of the vertically integrated convective kinetic energy and how it relates to the mass base flux (closur10aed.F90)
       ap_deep_conv_taudis = 18000.  ! Dissipation time scale for fixed decay of convection (closur10aed.F90)
       ap_deep_conv_tscalfac = 1.0   ! Sacling factor in dynamical depletion timescale of deep convection (closur10aed.F90)
