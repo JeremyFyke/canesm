@@ -119,19 +119,19 @@ in=EL55; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels=
 in=EL11; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,70;
 in=PRES; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,70;
 
-in=DMSL; freq=hour,0,24; search=CLIM;      hinterp=near;   tinterp=next;
-in=EDML; freq=hour,0,24; search=CLIM;      hinterp=near;   tinterp=next;
-in=OSTL; freq=hour,0,24; search=CLIM;      hinterp=near;   tinterp=next;
-in=UZ0L; freq=hour,0,24; search=CLIM;      hinterp=near;   tinterp=next;
-in=PDSL; freq=hour,0,24; search=CLIM;      hinterp=near;   tinterp=next;
-in=TROL; freq=hour,0,24; search=CLIM;      hinterp=near;   tinterp=next;
-in=FWAL; freq=hour,0,24; search=CLIM;      hinterp=near;   tinterp=next; levels= 1,6;
-in=FAIR; freq=hour,0,24; search=CLIM;      hinterp=near;   tinterp=next; levels= 1,25;
+in=DMSL; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
+in=EDML; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
+in=OSTL; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
+in=UZ0L; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
+in=PDSL; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
+in=FWAL; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,6;
+in=FAIR; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,25;
 
-in=H2OL; freq=hour,0,24; search=CLIM;      hinterp=near; tinterp=next; levels= 1,19;
-in=HNOL; freq=hour,0,24; search=CLIM;      hinterp=near; tinterp=next; levels= 1,19;
-in=NH3L; freq=hour,0,24; search=CLIM;      hinterp=near; tinterp=next; levels= 1,19;
-in=NH4L; freq=hour,0,24; search=CLIM;      hinterp=near; tinterp=next; levels= 1,19;
-in=NO3L; freq=hour,0,24; search=CLIM;      hinterp=near; tinterp=next; levels= 1,19;
-in=O3L ; freq=hour,0,24; search=CLIM;      hinterp=near; tinterp=next; levels= 1,19;
-in=OHL ; freq=hour,0,24; search=CLIM;      hinterp=near; tinterp=next; levels= 1,19;
+in=TROL; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
+in=H2OL; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,19;
+in=HNOL; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,19;
+in=NH3L; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,19;
+in=NH4L; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,19;
+in=NO3L; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,19;
+in=O3L ; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,19;
+in=OHL ; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,19;
