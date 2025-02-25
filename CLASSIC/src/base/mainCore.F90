@@ -55,7 +55,7 @@ contains
     use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
     use classGatherScatter, only : classGather, classScatter
     use ctemGatherScatter,  only : ctems2, ctemg1, ctemg2
-    use ctemUtilities,      only : dayEndCTEMPreparation, accumulateForCTEM, ctemInit
+    use ctemUtilities,      only : dayEndCTEMPreparation, accumulateForCTEM
     use ctemDriver,         only : ctem
     use tracerModule,       only : decay14C
     use applyAllometry,     only : allometry
@@ -928,17 +928,6 @@ contains
       ! Occurs once per day, usually, but need a value to start off run with.
       call findPermafrostVars(nmtest, nltest, iday, class_rot, class_gat)
   
-      ! ctem initializations. FLAG: EC - CLASS only runs won't work properly w/o 
-      !                             at least some of what is included in the if-block.
-      !                             E.g. ipeatlandgat is used in CLASS routines.
-      !                             Should review what can be skipped when running CLASS only.
-      !if (ctem_on) then
-  
-        call ctemInit(class_rot, vrot, vgat, ctem_tile, nltest, nmtest)
-        call resetMosaicAccum(vgat, ctem_tile, ilg, ignd)
-  
-      !end if   ! if (ctem_on)
-
     end if ! if (N == 0)
     
     ! ctemg1 converts variables from the 'row' format (nlat, nmos, ...)
@@ -1845,12 +1834,12 @@ contains
                   rmsgat, rmrgat, tltrleafgat, tltrstemgat, &
                   tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                   afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
-                  burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+                  burnfracgat, smfuncveggat, &
                   cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, &
                   fBNFgat, fNdepgat, fNfertgat, fNgasNonFiregat, fNgasFiregat, fNgasgat, fNnetmingat, fNOxgat, fNupgat, fNvegSoilgat, fN2ogat, &
                   cleafgat, cstemgat, crootgat, nppleafgat, nppstemgat, npprootgat, &
-                  lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
-                  gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
+                  dstcemls3gat, popdingat, &
+                  gavgscmsgat, rmlvegaccgat, pftexistgat, &
                   rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
                   gppveggat, nepveggat, nppveggat, &
                   emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
@@ -1924,12 +1913,12 @@ contains
                   rmsrow, rmrrow, tltrleafrow, tltrstemrow, &
                   tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                   afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
-                  burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+                  burnfracrow, smfuncvegrow, &
                   cproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
                   fBNFrow, fNdeprow, fNfertrow, fNgasNonFirerow, fNgasFirerow, fNgasrow, fNnetminrow, fNOxrow, fNuprow, fNvegSoilrow, fN2orow, &
                   cleafrow, cstemrow, crootrow, nppleafrow, nppstemrow, npprootrow, &
-                  lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
-                  gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
+                  dstcemls3row, popdinrow, &
+                  gavgscmsrow, rmlvegaccrow, pftexistrow, &
                   rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
                   gppvegrow, nepvegrow, nppvegrow, &
                   emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
@@ -1990,6 +1979,8 @@ contains
       call accumulateForCTEM(class_gat, vgat, ctem_tile, nml)
 
       if (ncount == nday) then
+
+        todfrac(:, :) = 0.0
 
         ! Find daily averages of accumulated variables for CTEM
         call dayEndCTEMPreparation(vgat, ctem_tile, nml, nday)

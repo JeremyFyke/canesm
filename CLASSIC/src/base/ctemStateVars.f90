@@ -1102,13 +1102,13 @@ contains
     vgat%flinacc_gat(:) = 0.
     vgat%flutacc_gat(:) = 0.
     vgat%preacc_gat(:) = 0.
-    ctem_tile%fsnowacc_t(:) = 0.0
+    ctem_tile%fsnowacc_t(:) = 0.0      ! daily accu. fraction of snow
     ctem_tile%taaccgat_t(:) = 0.0
     ctem_tile%vvaccgat_t(:) = 0.0
     ctem_tile%uvaccgat_t(:) = 0.0
-    ctem_tile%CFLUX_GAacc_t(:) = 0.0
-    ctem_tile%USTARBS_GAacc_t(:) = 0.0
-    ctem_tile%ROFBacc_t(:) = 0.0
+    ctem_tile%CFLUX_GAacc_t(:) = 0.0   ! daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
+    ctem_tile%USTARBS_GAacc_t(:) = 0.0 ! daily accu. friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
+    ctem_tile%ROFBacc_t(:) = 0.0       ! daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
     vgat%altotacc_gat(:) = 0.0
     vgat%altotcount_ctm(:) = 0
     ctem_tile%QFCacc_t(:,:) = 0.0
@@ -1116,10 +1116,10 @@ contains
     ctem_tile%thliqacc_t(:,:) = 0.0
     ctem_tile%thiceacc_t(:,:) = 0.0
 
-    ctem_tile%ancgvgac_t(:,:) = 0.0
-    ctem_tile%rmlcgvga_t(:,:) = 0.0
+    ctem_tile%ancgvgac_t(:,:) = 0.0    ! daily accu. net photosyn.
+    ctem_tile%rmlcgvga_t(:,:) = 0.0    ! daily accu. leaf respiration
 
-    !-reset peatland accumulators-------------------------------
+    !-reset the accumulators for moss daily C fluxes-------------------------------
     ctem_tile%anmossac_t(:)  = 0.0
     ctem_tile%rmlmossac_t(:) = 0.0
     ctem_tile%gppmossac_t(:) = 0.0
