@@ -17,7 +17,7 @@ contains
   !> @author V. Arora, J. Melton, A. Asaadi
 
   subroutine disturbance (thliq, THLW, THFC, uwind, useTracer, & ! In
-                      vwind, lightng, elcggat, switch_lightning, cffeps_plume, & ! In
+                      vwind, lightng, elcggat, & ! In
                       fcancmx, isand, & ! In
                       rmatctem, ilg, il1, il2, sort, & ! In
                       grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
@@ -91,7 +91,8 @@ contains
                               frltrglf, frltrblf, frco2stm, frltrstm, frco2rt, frltrrt, frltrbrn, &
                               emif_co2, emif_co, emif_ch4, emif_nmhc, emif_h2, emif_nox, emif_n2o, &
                               emif_nh3, emif_pm25, emif_tpm, emif_tc, emif_bc, emif_oc, emif_so2, &
-                              grass, extnmois_veg, extnmois_duff, iccp1, nol2pfts, c_switch
+                              grass, extnmois_veg, extnmois_duff, iccp1, nol2pfts, c_switch, &
+                              switch_lightning, switch_cffeps_plume
 
     implicit none
 
@@ -117,8 +118,6 @@ contains
     real, intent(in) :: lightng(ilg)       !< total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
     !< to ground lightning is some fixed fraction of total lightning.
     real, intent(in)  :: elcggat(ilg)      !< cloud-to-ground lightning from CanAM \f$[flashes/(cm^2.sec)]\f$
-    logical, intent(in) :: switch_lightning  !< switch to use online lightning scheme instead of climatological lightning file
-    logical, intent(in) :: cffeps_plume   !< switch to turn on the CFFEPS fire energy and plume injection height calculations
     real, intent(in) :: rmatctem(ilg,icc,ignd) !< fraction of roots in each soil layer for each pft
     real, intent(in) :: thice(ilg,ignd)   !< frozen soil moisture content over canopy fraction
     real, intent(in) :: popdin(ilg)       !< population density \f$(people / km^2)\f$
@@ -607,7 +606,7 @@ contains
         !> ----------------------- Number of fire calculations ----------------------\\
         !!
         !! This is not used in CTEM in general but we keep the code here for testing purposes
-	!! [CW] Note: uncommenting this and using it for fire energy/plume height calculations is desired.
+        !! [CW] Note: uncommenting this and using it for fire energy/plume height calculations is desired.
         !!
         !! calculate total number of ignitions based natural and anthropogenic ignitions
         !! for the whole grid cell
@@ -618,15 +617,11 @@ contains
         !! because moisture and biomass may now allow that to happen,and some of those
         !! will be suppressed due to fire fighting efforts
         
-	! default:
+        ! default:
         ! num_fires(i,j) = num_ignitions(i,j)*(1-fire_supp(i))*bterm_veg(i,j)*mterm_veg(i,j)
-	! suggested to try by Gesa (extnprob instead of fire_supp):
+        ! suggested to try by Gesa (extnprob instead of fire_supp):
          num_fires(i,j) = num_ignitions(i,j)*(1-extnprob(i))*bterm_veg(i,j)*mterm_veg(i,j)
-	 
-	 ! [CW] debugging:
-	! if (num_fires(i,j) > 0.0) then
-	!    write(*,*) 'number of fires is ', num_fires(i,j)
-	! end if 
+
         !>
         !> ----------------------- Number of fire calculations ----------------------//
 
@@ -976,7 +971,7 @@ contains
         emit_so2(i,j)  = emif_so2(n) * tot_emit_dom * 1.1574e-8
 
 
-       if(cffeps_plume) then
+       if(switch_cffeps_plume) then
            !> calculate the fire plume energy per PFT from tot_emit_dom (which is per PFT) and burnarea
            call fireenergycl(tot_emit_dom,burnarea_veg(i,j),fien,icc,num_fires(i,j)) ! burnveg(i,j)
            ! write(*,*) 'fiengat =',fien

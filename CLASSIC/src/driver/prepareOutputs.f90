@@ -2171,8 +2171,6 @@ contains
     emit_bcrow        => vrot%emit_bc,                        & !< real, dimension(:,:,:) :
     emit_ocrow        => vrot%emit_oc,                        & !< real, dimension(:,:,:) :
     emit_so2row       => vrot%emit_so2,                       & !< real, dimension(:,:,:) :
-   ! fienrow           => vrot%fien,                           & !< real, dimension(:) :
-   ! fabrow            => vrot%fab,                            & !< real, dimension(:) :
     burnfracrow       => vrot%burnfrac,                       & !< real, dimension(:,:) :
     smfuncvegrow      => vrot%smfuncveg,                      & !< real, dimension(:,:,:) :
     btermrow          => vrot%bterm,                          & !< real, dimension(:,:,:) :
@@ -3354,8 +3352,6 @@ contains
     emit_bcrow        => vrot%emit_bc,                             & !< real, dimension(:,:,:) :
     emit_ocrow        => vrot%emit_oc,                             & !< real, dimension(:,:,:) :
     emit_so2row       => vrot%emit_so2,                            & !< real, dimension(:,:,:) :
- !   fienrow           => vrot%fien,                                & !< real, dimension(:) :
-  !  fabrow            => vrot%fab,                                 & !< real, dimension(:) :
     burnfracrow       => vrot%burnfrac,                            & !< real, dimension(:,:) :
     burnvegfrow       => vrot%burnvegf,                            & !< real, dimension(:,:,:) :
     smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) :
@@ -5092,8 +5088,6 @@ contains
     emit_bcrow        => vrot%emit_bc,                             & !< real, dimension(:,:,:) :
     emit_ocrow        => vrot%emit_oc,                             & !< real, dimension(:,:,:) :
     emit_so2row       => vrot%emit_so2,                            & !< real, dimension(:,:,:) :
-  !  fienrow           => vrot%fien,                                &
-  !  fabrow            => vrot%fab,                                 &
     burnfracrow       => vrot%burnfrac,                            & !< real, dimension(:,:) :
     burnvegfrow       => vrot%burnvegf,                            & !< real, dimension(:,:,:) :
     smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) :

@@ -104,10 +104,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: emit_bc      !< black carbon
     real, dimension(nlat,nmos,icc) :: emit_oc      !< organic carbon
     real, dimension(nlat,nmos,icc) :: emit_so2     !< sulfur dioxide
-    real, dimension(nlat,nmos,icc) :: fienrow      !< fire energy per PFT \f$J\f$
-    real, dimension(nlat)          :: fabrow       !< fire area burned \f$km^2\f$
     real, dimension(nlat)          :: elcgrow      !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
-    real, dimension(nlat,nmos,icc) :: nmfirow      !< number of fires per grid cell
     real, dimension(nlat,nmos,icc) :: burnvegf     !< per PFT fraction burned of that PFT's area
     real, dimension(nlat,nmos,icc) :: smfuncveg    !<
     real, dimension(nlat,nmos,icc) :: bterm        !< biomass term for fire probabilty calc
@@ -997,10 +994,6 @@ contains
     vrot%emit_bc = 0.0
     vrot%emit_oc = 0.0
     vrot%emit_so2 = 0.0
-    vrot%fienrow = 0.0
-    vrot%fabrow  = 0.0
-    vrot%elcgrow = 0.0 ! [CW] not sure if I need to initialize this input
-    vrot%nmfirow = 0.0
     vrot%burnvegf = 0.0
     vrot%leafns2s = 0.0
     vrot%stemns2s = 0.0
@@ -1318,10 +1311,7 @@ contains
     print *, 'emit_bc ', vrot%emit_bc
     print *, 'emit_oc ', vrot%emit_oc
     print *, 'emit_so2 ', vrot%emit_so2
-    print *, 'fien ', vrot%fienrow
-    print *, 'fab ', vrot%fabrow
     print *, 'elcg ', vrot%elcgrow
-    print *, 'nmfi ', vrot%nmfirow
     print *, 'burnvegf ', vrot%burnvegf
     print *, 'smfuncveg ', vrot%smfuncveg
     print *, 'bterm ', vrot%bterm
