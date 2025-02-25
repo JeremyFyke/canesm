@@ -290,7 +290,7 @@ contains
                      annsrplsrow, annpcprow, dry_season_lengthrow, &
                      leafns2srow, stemns2srow, rootns2srow, &
                      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
-                     anmossrow, rmlmossrow, gppmossrow, armossrow, &
+                     armossrow, &
                      nppmossrow, peatdeprow, litrmsmossrow, Cmossmasrow, &
                      dmossrow, peatSoilCrow, pddrow, wetfrac_presrow, & 
                      tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
@@ -388,7 +388,7 @@ contains
                      annsrplsgat, annpcpgat, dry_season_lengthgat, &
                      leafns2sgat, stemns2sgat, rootns2sgat, &
                      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
-                     anmossgat, rmlmossgat, gppmossgat, armossgat, &
+                     armossgat, &
                      nppmossgat, peatdepgat, litrmsmossgat, Cmossmasgat, &
                      dmossgat, peatSoilCgat, pddgat, wetfrac_presgat, &
                      tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
@@ -673,14 +673,12 @@ contains
                         dry_season_lengthgat(ilg)
 
     !   Peatland variables
-    real, intent(out) :: anmossrow(nlat,nmos), rmlmossrow(nlat,nmos),  &
-                         gppmossrow(nlat,nmos), armossrow(nlat,nmos),  &
+    real, intent(out) :: armossrow(nlat,nmos),  &
                          nppmossrow(nlat,nmos), peatdeprow(nlat,nmos),  &
                          litrmsmossrow(nlat,nmos), Cmossmasrow(nlat,nmos),  &
                          dmossrow(nlat,nmos), peatSoilCrow(nlat,nmos), pddrow(nlat,nmos)
                          
-    real, intent(in) :: anmossgat(ilg), rmlmossgat(ilg), gppmossgat(ilg), &
-                        armossgat(ilg), nppmossgat(ilg), peatdepgat(ilg), &
+    real, intent(in) :: armossgat(ilg), nppmossgat(ilg), peatdepgat(ilg), &
                         litrmsmossgat(ilg), Cmossmasgat(ilg), dmossgat(ilg), &
                         peatSoilCgat(ilg), pddgat(ilg)
 
@@ -1154,9 +1152,6 @@ contains
 
     !    scatter peatland variables----------------------------------------\
     do k = 1,nml ! loop 400
-      anmossrow(ilmos(k),jlmos(k)) = anmossgat(k)
-      rmlmossrow(ilmos(k),jlmos(k)) = rmlmossgat(k)
-      gppmossrow(ilmos(k),jlmos(k)) = gppmossgat(k)
       armossrow(ilmos(k),jlmos(k)) = armossgat(k)
       nppmossrow(ilmos(k),jlmos(k)) = nppmossgat(k)
       peatdeprow (ilmos(k),jlmos(k))  = peatdepgat(k)
@@ -1224,7 +1219,6 @@ contains
                      wetfdyngat, ch4WetDyngat, ch4soillsgat, &
                      leafns2sgat, stemns2sgat, rootns2sgat, &
                      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
-                     anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
                      litrmsmossgat, peatdepgat, peatSoilCgat, tracerCO2gat, &
                      bnffreegat, bnfnatgat, bnfantgat, bnftotgat, nstressgat, &
                      soilpHgat, nfertilgat, ndepositgat, nh4_massgat, &
@@ -1303,7 +1297,6 @@ contains
                      wetfdynrow, ch4WetDynrow, ch4soillsrow, &
                      leafns2srow, stemns2srow,  rootns2srow, &
                      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
-                     anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
                      litrmsmossrow, peatdeprow, peatSoilCrow, tracerCO2rot, &
                      bnffreerow, bnfnatrow, &
                      bnfantrow, bnftotrow, nstressrow, &
@@ -1551,12 +1544,10 @@ contains
     real, intent(out) :: slopefracgat(ilg,8), ch4WetSpecgat(ilg), wetfdyngat(ilg), &
                          ch4WetDyngat(ilg), ch4soillsgat(ilg)
     !    --peatland variables
-    real, intent(in)  :: anmossrow(nlat,nmos), rmlmossrow(nlat,nmos), gppmossrow(nlat,nmos), &
-                         armossrow(nlat,nmos), nppmossrow(nlat,nmos), peatdeprow(nlat,nmos), &
+    real, intent(in)  :: peatdeprow(nlat,nmos), &
                          litrmsmossrow(nlat,nmos), peatSoilCrow(nlat,nmos)
 
-    real, intent(out) :: anmossgat(ilg), rmlmossgat(ilg), gppmossgat(ilg), &
-                         armossgat(ilg), nppmossgat(ilg), peatdepgat(ilg), &
+    real, intent(out) :: peatdepgat(ilg), &
                          litrmsmossgat(ilg), peatSoilCgat(ilg)
 
     ! Nitrogen-cycle related variables
@@ -1923,11 +1914,6 @@ contains
     !
     do k = 1,nml ! loop 300
       ! If peatlands are not present these just gather regardless.
-      anmossgat(k) =  anmossrow(ilmos(k),jlmos(k))
-      rmlmossgat(k) = rmlmossrow(ilmos(k),jlmos(k))
-      gppmossgat(k) = gppmossrow(ilmos(k),jlmos(k))
-      armossgat(k) =  armossrow(ilmos(k),jlmos(k))
-      nppmossgat(k) = nppmossrow(ilmos(k),jlmos(k))
       peatdepgat(k)    =  peatdeprow(ilmos(k),jlmos(k))
       litrmsmossgat(k) =  litrmsmossrow(ilmos(k),jlmos(k))
       peatSoilCgat(k) = peatSoilCrow(ilmos(k),jlmos(k))

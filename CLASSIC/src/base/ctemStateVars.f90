@@ -292,9 +292,6 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: dmoss
     real, dimension(nlat,nmos) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
     real, dimension(nlat,nmos) :: nppmoss
-    real, dimension(nlat,nmos) :: rmlmoss
-    real, dimension(nlat,nmos) :: gppmoss
-    real, dimension(nlat,nmos) :: anmoss
     real, dimension(nlat,nmos) :: armoss
     real, dimension(nlat,nmos) :: peatdep
     real, dimension(nlat,nmos) :: pdd
@@ -633,9 +630,6 @@ module ctemStateVars
 
     integer, dimension(ilg) :: ipeatland !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
     real, dimension(ilg) :: peatdep      !< Depth of peat column (m)
-    real, dimension(ilg) :: anmoss     !< net photosynthetic rate of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
-    real, dimension(ilg) :: rmlmoss    !< maintenance respiration rate of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
-    real, dimension(ilg) :: gppmoss    !< gross primaray production of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg) :: nppmoss    !< net primary production of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg) :: armoss     !< autotrophic respiration of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg) :: litrmsmoss !< moss litter mass, \f$kg C/m^2\f$
@@ -900,9 +894,6 @@ contains
     vrot%ch4WetDyn = 0.0
     vrot%ch4_soills = 0.0
     vrot%nppmoss = 0.0
-    vrot%rmlmoss = 0.0
-    vrot%gppmoss = 0.0
-    vrot%anmoss = 0.0
     vrot%armoss = 0.0
     vrot%peatdep = 0.0
     vrot%peatSoilC = 0.0
@@ -1458,9 +1449,6 @@ contains
     print *, 'dmoss ', vrot%dmoss
     print *, 'peatSoilC ', vrot%peatSoilC
     print *, 'nppmoss ', vrot%nppmoss
-    print *, 'rmlmoss ', vrot%rmlmoss
-    print *, 'gppmoss ', vrot%gppmoss
-    print *, 'anmoss ', vrot%anmoss
     print *, 'armoss ', vrot%armoss
     print *, 'peatdep ', vrot%peatdep
     print *, 'pdd ', vrot%pdd
@@ -1710,9 +1698,6 @@ contains
     print *, 'redcoeff_vcmax ', vgat%redcoeff_vcmax
     print *, 'ipeatland ', vgat%ipeatland
     print *, 'peatdep ', vgat%peatdep
-    print *, 'anmoss ', vgat%anmoss
-    print *, 'rmlmoss ', vgat%rmlmoss
-    print *, 'gppmoss ', vgat%gppmoss
     print *, 'nppmoss ', vgat%nppmoss
     print *, 'armoss ', vgat%armoss
     print *, 'litrmsmoss ', vgat%litrmsmoss

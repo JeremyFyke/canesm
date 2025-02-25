@@ -189,6 +189,7 @@ contains
     
     integer :: i, j
     real :: fssgat
+    real :: anmossgat, gppmossgat, rmlmossgat
 
     associate( &
     anmossac_t        => ctem_tile%anmossac_t,          & !< real(:): 
@@ -251,10 +252,7 @@ contains
     ancsveggat        => vgat%ancsveg,                  & !< real(:,:): 
     ancgveggat        => vgat%ancgveg,                  & !< real(:,:): 
     rmlcsveggat       => vgat%rmlcsveg,                 & !< real(:,:): 
-    rmlcgveggat       => vgat%rmlcgveg,                 & !< real(:,:): 
-    anmossgat         => vgat%anmoss,                   & !< real(:): 
-    rmlmossgat        => vgat%rmlmoss,                  & !< real(:): 
-    gppmossgat        => vgat%gppmoss                   & !< real(:): 
+    rmlcgveggat       => vgat%rmlcgveg                  & !< real(:,:):
     )
 
     do i = 1,nml
@@ -293,13 +291,13 @@ contains
 
       !   Accumulate moss C fluxes to tile level then daily
       if (ipeatlandgat(i) > 0) then
-        anmossgat(i) = fcs(i) * ancsmoss(i) + fgs(i) * angsmoss(i) + fc(i) * ancmoss(i) + fg(i) * angmoss(i)
-        rmlmossgat(i) = fcs(i) * rmlcsmoss(i) + fgs(i) * rmlgsmoss(i) + fc(i) * rmlcmoss(i) + fg(i) * rmlgmoss(i)
-        gppmossgat(i) = anmossgat(i) + rmlmossgat(i)
+        anmossgat = fcs(i) * ancsmoss(i) + fgs(i) * angsmoss(i) + fc(i) * ancmoss(i) + fg(i) * angmoss(i)
+        rmlmossgat = fcs(i) * rmlcsmoss(i) + fgs(i) * rmlgsmoss(i) + fc(i) * rmlcmoss(i) + fg(i) * rmlgmoss(i)
+        gppmossgat = anmossgat + rmlmossgat
 
-        anmossac_t(i) = anmossac_t(i)   + anmossgat(i)
-        rmlmossac_t(i) = rmlmossac_t(i)  + rmlmossgat(i)
-        gppmossac_t(i) = gppmossac_t(i)  + gppmossgat(i)
+        anmossac_t(i) = anmossac_t(i)   + anmossgat
+        rmlmossac_t(i) = rmlmossac_t(i)  + rmlmossgat
+        gppmossac_t(i) = gppmossac_t(i)  + gppmossgat
 
       end if
     end do

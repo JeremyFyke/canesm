@@ -1422,9 +1422,6 @@ contains
       annpcprow            => vrot%annpcp,                & !< real, dimension(:,:) : 
       dry_season_lengthrow => vrot%dry_season_length,     & !< real, dimension(:,:) : 
       
-      anmossrow        => vrot%anmoss,                    & !< real, dimension(:,:) : 
-      rmlmossrow       => vrot%rmlmoss,                   & !< real, dimension(:,:) : 
-      gppmossrow       => vrot%gppmoss,                   & !< real, dimension(:,:) : 
       nppmossrow       => vrot%nppmoss,                   & !< real, dimension(:,:) : 
       armossrow        => vrot%armoss,                    & !< real, dimension(:,:) : 
       litrmsmossrow    => vrot%litrmsmoss,                & !< real, dimension(:,:) : 
@@ -1779,10 +1776,7 @@ contains
       gppmossac_t      => ctem_tile%gppmossac_t,       & !< real, dimension(:) : 
       
       peatdepgat       => vgat%peatdep,                & !< real, dimension(:) : 
-      anmossgat        => vgat%anmoss,                 & !< real, dimension(:) : 
-      rmlmossgat       => vgat%rmlmoss,                & !< real, dimension(:) : 
-      gppmossgat       => vgat%gppmoss,                & !< real, dimension(:) : 
-      nppmossgat       => vgat%nppmoss,                & !< real, dimension(:) : 
+      nppmossgat       => vgat%nppmoss,                & !< real, dimension(:) :
       armossgat        => vgat%armoss,                 & !< real, dimension(:) : 
       litrmsmossgat    => vgat%litrmsmoss,             & !< real, dimension(:) : 
       peatSoilCgat     => vgat%peatSoilC,              & !< real, dimension(:) :
@@ -1852,7 +1846,6 @@ contains
                   wetfdyngat, ch4WetDyngat, ch4soillsgat, &
                   leafns2sgat, stemns2sgat, rootns2sgat, &
                   re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
-                  anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
                   litrmsmossgat, peatdepgat, peatSoilCgat, tracerCO2gat, &
                   bnffreegat, bnfnatgat, bnfantgat, bnftotgat, nstressgat, &
                   soilpHgat, nfertilgat, ndepositgat, nh4_massgat, &
@@ -1931,7 +1924,6 @@ contains
                   wetfdynrow, ch4WetDynrow, ch4soillsrow, &
                   leafns2srow, stemns2srow,  rootns2srow, &
                   re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
-                  anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
                   litrmsmossrow, peatdeprow, peatSoilCrow, tracerCO2rot, &
                   bnffreerow, bnfnatrow, &
                   bnfantrow, bnftotrow, nstressrow, &
@@ -2163,7 +2155,7 @@ contains
                 annsrplsrow, annpcprow, dry_season_lengthrow, &
                 leafns2srow, stemns2srow, rootns2srow, &
                 re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
-                anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
+                armossrow, nppmossrow, &
                 peatdeprow, litrmsmossrow, Cmossmasrow, dmossrow, &
                 peatSoilCrow, pddrow, wetfrac_presrow, &
                 tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
@@ -2262,7 +2254,7 @@ contains
                 annsrplsgat, annpcpgat, dry_season_lengthgat, &
                 leafns2sgat, stemns2sgat, rootns2sgat, &
                 re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
-                anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
+                armossgat, nppmossgat, &
                 peatdepgat, litrmsmossgat, Cmossmasgat, dmossgat, &
                 peatSoilCgat, pddgat, wetfrac_presgat, &
                 tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
