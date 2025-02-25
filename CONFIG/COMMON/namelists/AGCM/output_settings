@@ -29,9 +29,9 @@
  sortie_p([ALMC,ALMX,GTL,LWC,IWC,HPO,H2O,CLD,RH,CLW,CIC,CVAR,
            OMET,TROP,SICN,SIC,FARE,GTT,SNOT,ANT,FNT,TNT,RHNT,
            BCNT,REFT,LUIN,LUIM,LRIM,TSLK,T0LK,LZIC,ECO2,GR,TBAS,
-           GT,GTA,SNO,WSNO,ZPND,REF,BCSN,DEPB,AN,RHON,TV,TN,TT,
+           GT,GTA,SNO,WSNO,ZPND,REF,BCSN,DEPB,AN,RHON,TV,TN,
            WVL,WVF,MV,TFX,QFX,CHFX,CQFX,CBML,PBLT,TCV,PBLH,TG,
-           WGL,WGF,VSXX,FTOX,FTOY,TDOX,TDOY]                    , grid, 1, levels, 1, steps, 6)
+           WGL,WGF,VSXX,FTOX,FTOY,TDOX,TDOY,FCOO]                , grid, 1, levels, 1, steps, 6)
 
 sortie_p([SWI,SRHI,PCPI,PCNI,PCCI,QFSI,QFNI,QFVI,UFII,VFII,HFLI,
           HFSI,FDLL,FLGI,FSSI,FSIG,FSCI,FGCI,FLCI,FSOI,FSRI,OLRI,
@@ -71,7 +71,7 @@ sortie_p([SWI,SRHI,PCPI,PCNI,PCCI,QFSI,QFNI,QFVI,UFII,VFII,HFLI,
 
  sortie_p([QFSL,BEGL,BWGL]                                         , grid, 1, levels, 1, steps, 5, accum)
   
- sortie_p([VTAU,FCOO]                                              , grid, 1, levels, 1, steps, 6, accum)
+ sortie_p([VTAU]                                                  , grid, 1, levels, 1, steps, 6, accum)
  
  sortie_p([3H01,3H02,3H03,3H04,3H05,3H06,3H07,3H08,3H09,3H10,3H11,
            3H12,3H13,3H14,3H15,3H16,3H17,3H18,3H19,3H20,3H21,3H22,
