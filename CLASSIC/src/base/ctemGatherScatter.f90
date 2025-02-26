@@ -6,11 +6,52 @@ module ctemGatherScatter
 
   implicit none
 
+  public :: ctems1
   public :: ctemg1
   public :: ctems2
   public :: ctemg2
 
 contains
+
+  !> \ingroup ctemgatherscatter_ctems1
+  !! @{
+  !> Performs subsequent scatter operation on biogeochemical variables
+  !!
+  !! ctems1 converts variables from the 'gat' format to the
+  !! 'row' format, which is suitable for writing to output/restart
+  !! files for CTEM fields that are used outside of CTEM intervals.
+  !!
+
+  subroutine ctems1 (ancsvegrow, ancgvegrow, rmlcsvegrow, rmlcgvegrow, &
+                     ilmos, jlmos, nml, &
+                     ancsveggat, ancgveggat, rmlcsveggat, rmlcgveggat)
+
+    use classicParams, only : nlat, nmos, icc, ilg
+
+    implicit none
+    !
+    !
+    real, intent(out) :: ancsvegrow(nlat,nmos,icc), ancgvegrow(nlat,nmos,icc), &
+                         rmlcsvegrow(nlat,nmos,icc), rmlcgvegrow(nlat,nmos,icc)
+
+    real, intent(in)  :: ancsveggat(ilg,icc), ancgveggat(ilg,icc), &
+                         rmlcsveggat(ilg,icc), rmlcgveggat(ilg,icc)
+    integer, intent(in) :: nml
+    integer, intent(in) :: ilmos(ilg), jlmos(ilg) !     gather-scatter index arrays.
+    !
+    integer ::  k,l
+
+    do l = 1,icc
+      do k = 1,nml
+        ancsvegrow(ilmos(k),jlmos(k),l) = ancsveggat(k,l)
+        ancgvegrow(ilmos(k),jlmos(k),l) = ancgveggat(k,l)
+        rmlcsvegrow(ilmos(k),jlmos(k),l) = rmlcsveggat(k,l)
+        rmlcgvegrow(ilmos(k),jlmos(k),l) = rmlcgveggat(k,l)
+      end do
+    end do
+    !
+    return
+  end subroutine ctems1
 
   !> \ingroup ctemgatherscatter_ctemg1
   !! @{
@@ -32,8 +73,7 @@ contains
                      ailcgsgat, fcancsgat, fcancgat, & ! Out
                      co2concgat, co2i1cggat, co2i1csgat, co2i2cggat, & ! Out
                      co2i2csgat, xdiffusgat, cfluxcggat, & ! Out
-                     cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, & ! Out
-                     rmlcgveggat, vcmax0gat, avesmfuncgat, daylgat, dayl_maxgat, & ! Out
+                     cfluxcsgat, vcmax0gat, avesmfuncgat, daylgat, dayl_maxgat, & ! Out
                      Cmossmasgat, dmossgat, pddgat, ngleafmasgat, redcoeff_vcmaxgat, & ! Out
                      alvsctmgat, alirctmgat, zolncgat, paicgat, & ! Out
                      cmasvegcgat, slaicgat, ailcggat, & ! Out  
@@ -47,8 +87,7 @@ contains
                      ailcgsrow, fcancsrow, fcancrow, & ! In
                      co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, & ! In
                      co2i2csrow, xdiffus, cfluxcgrow, & ! In
-                     cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, & ! In
-                     rmlcgvegrow, vcmax0row, avesmfuncrow, daylrow, dayl_maxrow, & ! In
+                     cfluxcsrow, vcmax0row, avesmfuncrow, daylrow, dayl_maxrow, & ! In
                      Cmossmasrow, dmossrow, pddrow, ngleafmasrow, redcoeff_vcmaxrow, & ! In
                      alvsctmrow, alirctmrow, zolncrow, paicrow, & ! In
                      cmasvegcrow, slaicrow, ailcgrow, & ! In  
@@ -78,9 +117,7 @@ contains
                          co2i1csgat(ilg,icc), co2i2cggat(ilg,icc), &
                          co2i2csgat(ilg,icc), xdiffusgat(ilg), &
                          cfluxcggat(ilg), &
-                         cfluxcsgat(ilg), ancsveggat(ilg,icc), &
-                         ancgveggat(ilg,icc), rmlcsveggat(ilg,icc), &
-                         rmlcgveggat(ilg,icc)
+                         cfluxcsgat(ilg)
     real, intent(out) :: daylgat(ilg), dayl_maxgat(ilg)
     real, intent(out) :: vcmax0gat(ilg,icc), avesmfuncgat(ilg,icc)
     real, intent(out) :: Cmossmasgat(ilg), dmossgat(ilg), pddgat(ilg)
@@ -116,10 +153,7 @@ contains
                         co2concrow(nlat,nmos), co2i1cgrow(nlat,nmos,icc), &
                         co2i1csrow(nlat,nmos,icc), co2i2cgrow(nlat,nmos,icc), &
                         co2i2csrow(nlat,nmos,icc), xdiffus(nlat,nmos), &
-                        cfluxcgrow(nlat,nmos), &
-                        cfluxcsrow(nlat,nmos), ancsvegrow(nlat,nmos,icc), &
-                        ancgvegrow(nlat,nmos,icc), rmlcsvegrow(nlat,nmos,icc), &
-                        rmlcgvegrow(nlat,nmos,icc)
+                        cfluxcgrow(nlat,nmos), cfluxcsrow(nlat,nmos)
     !
     real, intent(in) :: daylrow(nlat), dayl_maxrow(nlat)
     real, intent(in) :: vcmax0row(nlat,nmos,icc), avesmfuncrow(nlat,nmos,icc)
@@ -161,10 +195,6 @@ contains
         co2i1csgat(k,l)  = co2i1csrow(ilmos(k),jlmos(k),l)
         co2i2cggat(k,l)  = co2i2cgrow(ilmos(k),jlmos(k),l)
         co2i2csgat(k,l)  = co2i2csrow(ilmos(k),jlmos(k),l)
-        ancsveggat(k,l)  = ancsvegrow(ilmos(k),jlmos(k),l)
-        ancgveggat(k,l)  = ancgvegrow(ilmos(k),jlmos(k),l)
-        rmlcsveggat(k,l) = rmlcsvegrow(ilmos(k),jlmos(k),l)
-        rmlcgveggat(k,l) = rmlcgvegrow(ilmos(k),jlmos(k),l)
         ngleafmasgat(k,l)     = ngleafmasrow(ilmos(k),jlmos(k),l)
         gleafmasgat(k,l) = gleafmasrow(ilmos(k),jlmos(k),l)
         gleafmasgat_ns(k,l) = gleafmas_NSrow(ilmos(k),jlmos(k),l)
@@ -245,8 +275,7 @@ contains
                      ailcgsrow, rmatctemrow, &
                      co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, &
                      co2i2csrow, xdiffus, slairow, cfluxcgrow, &
-                     cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, &
-                     rmlcgvegrow, canresrow, sdeprow, ch4concrow, &
+                     cfluxcsrow, canresrow, sdeprow, ch4concrow, &
                      anvegrow, rmlvegrow, prbfrhucgrd, &
                      extnprobgrd, pfcancmxrow, nfcancmxrow, &
                      stemmassrow, stemmass_NSrow, stemmasssrow, rootmassrow, &
@@ -342,8 +371,7 @@ contains
                      ailcgsgat, rmatctemgat, &
                      co2concgat, co2i1cggat, co2i1csgat, co2i2cggat, &
                      co2i2csgat, xdiffusgat, slaigat, cfluxcggat, &
-                     cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, &
-                     rmlcgveggat, canresgat, sdepgat, ch4concgat, &
+                     cfluxcsgat, canresgat, sdepgat, ch4concgat, &
                      anveggat, rmlveggat, prbfrhucgat, &
                      extnprobgat, pfcancmxgat, nfcancmxgat, &
                      stemmassgat, stemmassgat_ns, stemmassgat_s, &
@@ -451,9 +479,7 @@ contains
                          co2i1csrow(nlat,nmos,icc), co2i2cgrow(nlat,nmos,icc), &
                          co2i2csrow(nlat,nmos,icc), xdiffus(nlat,nmos), &
                          slairow(nlat,nmos,icc), cfluxcgrow(nlat,nmos), &
-                         cfluxcsrow(nlat,nmos), ancsvegrow(nlat,nmos,icc), &
-                         ancgvegrow(nlat,nmos,icc), rmlcsvegrow(nlat,nmos,icc), &
-                         rmlcgvegrow(nlat,nmos,icc), canresrow(nlat,nmos), &
+                         cfluxcsrow(nlat,nmos), canresrow(nlat,nmos), &
                          sdeprow(nlat,nmos), fcanrow(nlat,nmos,icp1), &
                          ch4concrow(nlat,nmos), wetfrac_presrow(nlat,nmos)
     !
@@ -560,9 +586,7 @@ contains
                         co2i1csgat(ilg,icc), co2i2cggat(ilg,icc), &
                         co2i2csgat(ilg,icc), xdiffusgat(ilg), &
                         slaigat(ilg,icc), cfluxcggat(ilg), &
-                        cfluxcsgat(ilg), ancsveggat(ilg,icc), &
-                        ancgveggat(ilg,icc), rmlcsveggat(ilg,icc), &
-                        rmlcgveggat(ilg,icc), canresgat(ilg), &
+                        cfluxcsgat(ilg), canresgat(ilg), &
                         sdepgat(ilg), fcangat(ilg,icp1), &
                         ch4concgat(ilg), wetfrac_presgat(ilg)
     !
@@ -995,10 +1019,6 @@ contains
         pftexistrow(ilmos(k),jlmos(k),l) = pftexistgat(k,l)
         ccrow(ilmos(k),jlmos(k),l) = ccgat(k,l)
         mmrow(ilmos(k),jlmos(k),l) = mmgat(k,l)
-        ancsvegrow(ilmos(k),jlmos(k),l) = ancsveggat(k,l)
-        ancgvegrow(ilmos(k),jlmos(k),l) = ancgveggat(k,l)
-        rmlcsvegrow(ilmos(k),jlmos(k),l) = rmlcsveggat(k,l)
-        rmlcgvegrow(ilmos(k),jlmos(k),l) = rmlcgveggat(k,l)
         litrfallvegrow(ilmos(k),jlmos(k),l) = litrfallveggat(k,l)
 
         ngleafmasrow(ilmos(k),jlmos(k),l)   = ngleafmasgat(k,l)
