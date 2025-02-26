@@ -50,6 +50,34 @@
                         }
                     }
                 }
+            },
+            "canam_two_job_flow-niagara" : {
+                "inherits_from" : "canam_two_job_flow",
+                "jobs" : {
+                    "model" : {
+                        "resources" :{
+                            "model_run_commands" : ["mpirun -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC}"],
+                            "machine" : "niagara",
+                            "memory" : "130GB",
+                            "wallclock" : "180",
+                            "processors" : "80",
+                            "directives": [
+                                "--time=03:00:00",
+                                "--nodes=2",
+                                "--ntasks-per-node=40"
+                            ]
+                        }
+                    },
+                    "postproc" : {
+                        "resources" :{
+                            "machine" : "niagara",
+                            "processors" : "12",
+                            "memory" : "72GB",
+                            "wallclock" : "180",
+                            "directives": ["--time=06:00:00", "--nodes=1"]
+                        }
+                    }
+                }
             }
         }
     }
