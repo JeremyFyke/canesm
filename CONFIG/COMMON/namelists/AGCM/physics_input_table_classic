@@ -4,7 +4,6 @@ in=ALIC; freq=0; search=GEOP;      hinterp=near; levels= 1,5;
 in=ALVC; freq=0; search=GEOP;      hinterp=near; levels= 1,5;
 in=CMAS; freq=0; search=GEOP;      hinterp=near; levels= 1,4;
 in=DPTT; freq=0; search=GEOP;      hinterp=near;
-in=FCAN; freq=0; search=GEOP;      hinterp=near; levels= 1,5;
 in=LAMN; freq=0; search=GEOP;      hinterp=near; levels= 1,4;
 in=LAMX; freq=0; search=GEOP;      hinterp=near; levels= 1,4;
 in=LNZ0; freq=0; search=GEOP;      hinterp=near; levels= 1,5;
