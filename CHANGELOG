@@ -1,3 +1,4 @@
+- 2025-02-27: CHange the ocean time step from 45 minutes to 60 minutes (Merge !777).
 - 2025-02-07: Update ocean infrastructure to support quarter degree dev
     - Merges !757 & !746
 - 2025-02-07: Update default AGCM restart method to fst
