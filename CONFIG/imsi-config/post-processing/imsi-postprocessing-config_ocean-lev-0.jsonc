@@ -30,7 +30,9 @@
                 "with_rtd_nemo" :  1,
                 "nemo_physical_rtd_exe" :  "nemo_physical_rtd.exe",
                 "nemo_ice_rtd_exe" :  "nemo_ice_rtd.exe",
-                "nemo_carbon_rtd_exe" :  "nemo_carbon-cmoc_rtd.exe"
+                "nemo_carbon": "on",
+                "nemo_carbon_rtd_exe": "nemo_carbon-cmoc_rtd.exe",
+                "nemo_config": "CCC_CanCPL_eORCA1_ICE_CMOC"
             },
 
             "file_handling" : {

@@ -30,7 +30,7 @@
                                         */
                 "trac" : " BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4  CO2",
                 "stat2nd" : "off",
-                "datatype" : "specsig",
+                "datatype" : "gridsig",
                 "gcmtsav" : "on",
                 "gcm2plus" : "on",
                 "wxstats" : "on",
