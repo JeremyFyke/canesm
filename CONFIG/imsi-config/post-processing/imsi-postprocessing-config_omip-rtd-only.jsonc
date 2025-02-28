@@ -1,7 +1,7 @@
 {
     "post-processing" : {  
         "postproc_omip-rtd-only" : {
-            "inherits_from" : "postproc_ocean-lev-1",
+            "inherits_from" : "postproc_ocean-lev-0",
 
             "file_handling" : {
                 "with_deldiag" : 0,
