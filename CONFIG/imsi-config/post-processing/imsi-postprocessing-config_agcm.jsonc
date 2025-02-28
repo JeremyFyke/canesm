@@ -5,21 +5,23 @@
             
             "canam_diagnostics" : {
                 "with_diag" :  1,
-                "with_dpar" :  0,
+                //"with_dpar" :  0,
                 "with_gcmpak" :  1,
                 "with_fst2cccma": 1,
                 "GEM_TICTAC_FILE": "${CANAMG_FORCINGS_DIR}/v6_a3/gem.tictac_lonlat.rpn",
                 "with_time_series" :  1,
-                "diag2ts_prefix_list" :  "dc:mc",
-                "diag2ts_suffix_list" :  "gp zp tp dd dp 6h 1h dx:3h",
+                "diag2ts_prefix_list" :  "dc",
+                "diag2ts_suffix_list" :  "gp",
                 "agcm_diag_parallel" : 1,
-                "parallel_io": "on",
-                "diag_basefile" : "canesm_diag_parallel",
+                // "parallel_io": "on",
+                // "diag_basefile" : "canesm_diag_parallel",
                 "diag_uxxx" : "dc",
                 "AWK" : "awk", // legacy should be removed from scripting
-                "canesm_diag_decks": "delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk cleanall.dk",
-                // Everything below is from an older file called `agcm_basefile_defaults.cfg and should be reviewed
-                "year_offset" : 0,
+                "canam_diag_decks": "delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh xtrachem.sh xtraconv2.sh xtradust_bulk.sh cleanall.sh",
+                    // "canesm_diag_decks": "delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk cleanall.dk",
+                "allow_candiag_deck_failures": "yes",
+                    // Everything below is from an older file called `agcm_basefile_defaults.cfg and should be reviewed
+                // "year_offset" : 0,
                 "nsavesgw_per_day"  : "   4", // Options for gwdiag_cmip6.dk : number of saves per day (4 => 6hr data)
                 "nbands"  : "0",
                 // Options for epflux_cmip6.dk : to process all zonal wavenumbers (k)
@@ -28,26 +30,26 @@
                                             1: all 2-D variables requested for CMIP6, saved in _dd file
                                             2: all 3-D/zonal mean variables on pressure levels, saved in _dp and _dx files
                                         */
-                "trac" : " BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4  CO2",
+                "canam_diag_trac" : " BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4 ",
                 "stat2nd" : "off",
                 "datatype" : "gridsig",
                 "gcmtsav" : "on",
                 "gcm2plus" : "on",
                 "wxstats" : "on",
-                "splitfiles" : "on",  //     # switch on the splitting mode.
-                "vorstat" : "on",     // # =on to save vorticity (to output rv850 in CMIP6 6hrPlevPt table)
-                "gssave" : "off",     // # =on to save subdaily main prognostic gridded variables on eta levels (in gpintstats2.sh)
-                "spsave" : "off",     // # =on to save subdaily main prognostic spectral variables on pressure levels (in gpintstats2.sh)
-                "gpxsave" : "off",    // # =on to save subdaily traces on pressure levels (in xstats5.sh)
-                "dxsave" : "on",      // # =on to save daily zonal (mean) data (in epflux_cmip6.sh and gwdiag_cmip6.sh)
-                "nocleanup" : "off",  // # =on to deactivate cleanall.sh and leave all subdaily files saved as ${flabel}_* on disk
-                "tdfiles" : "off",    // # =on means AGCM creates tendency files, =off does not create them
+                "splitfiles" : "off",  //     # switch on the splitting mode.
+                // "vorstat" : "on",     // # =on to save vorticity (to output rv850 in CMIP6 6hrPlevPt table)
+                "gssave" : "on",     // # =on to save subdaily main prognostic gridded variables on eta levels (in gpintstats2.sh)
+                // "spsave" : "off",     // # =on to save subdaily main prognostic spectral variables on pressure levels (in gpintstats2.sh)
+                "gpxsave" : "on",    // # =on to save subdaily traces on pressure levels (in xstats5.sh)
+                // "dxsave" : "on",      // # =on to save daily zonal (mean) data (in epflux_cmip6.sh and gwdiag_cmip6.sh)
+                // "nocleanup" : "off",  // # =on to deactivate cleanall.sh and leave all subdaily files saved as ${flabel}_* on disk
+                // "tdfiles" : "off",    // # =on means AGCM creates tendency files, =off does not create them
                 // Model related properies
                 "lrt" : "   63" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "lmt" : "   63" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "typ" : "    2",// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
-                "lon" : "  128" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
-                "lat" : "   64" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
+                "canam_diag_lon" : "360" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
+                "canam_diag_lat" : "180" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "npg" : "    2",// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 // undocumented settings from basefile
                 "t1" : "        1",
@@ -57,8 +59,8 @@
                 "r1" : "        1",
                 "r2" : "999999999",
                 "r3" : "   1",
-                "g1" : "        1",
-                "g2" : "999999999",
+                "g1": "0.001080000",
+                "g2": "0.001440000",
                 "g3" : "   1",
                 "a1" : "        1",
 		    	"a2" : "999999999",
@@ -68,8 +70,8 @@
                 "lay" : "    2",
 		    	"coord" : " ET15",
 		    	"topsig" : "-1.00",
-		    	"plid" : "      50.0",
-                "m01" : "  012",
+		    	// "plid" : "      50.0",
+                // "m01" : "  012",
                 // Specify the pressure levels to use
                 "plv" : "   44",
                 "p01" : "-0100",
