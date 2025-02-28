@@ -122,7 +122,8 @@
                         "1y_heat_budget"   : "${model}1y_heat_budget",
                         "1y_mass_budget"   : "${model}1y_mass_budget",
                         "mesh_mask" : "${model}mesh_mask",
-                        "tiled_nemors" : "${model_rs}tiled_nemors"
+                        "tiled_nemors" : "${model_rs}tiled_nemors",
+                        "domain_cfg.nc": "${model}domain_cfg.nc"
                     }
                 }
             }
