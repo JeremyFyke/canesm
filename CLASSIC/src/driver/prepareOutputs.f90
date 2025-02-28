@@ -2168,8 +2168,9 @@ contains
     emit_pm25row      => vrot%emit_pm25,                      & !< real, dimension(:,:,:) :
     emit_tpmrow       => vrot%emit_tpm,                       & !< real, dimension(:,:,:) :
     emit_tcrow        => vrot%emit_tc,                        & !< real, dimension(:,:,:) :
-    emit_ocrow        => vrot%emit_oc,                        & !< real, dimension(:,:,:) :
     emit_bcrow        => vrot%emit_bc,                        & !< real, dimension(:,:,:) :
+    emit_ocrow        => vrot%emit_oc,                        & !< real, dimension(:,:,:) :
+    emit_so2row       => vrot%emit_so2,                       & !< real, dimension(:,:,:) :
     burnfracrow       => vrot%burnfrac,                       & !< real, dimension(:,:) :
     smfuncvegrow      => vrot%smfuncveg,                      & !< real, dimension(:,:,:) :
     btermrow          => vrot%bterm,                          & !< real, dimension(:,:,:) :
@@ -3122,8 +3123,9 @@ contains
     emit_pm25_mo          =>ctem_mo%emit_pm25_mo,                  & !< real, dimension(:,:,:) :
     emit_tpm_mo           =>ctem_mo%emit_tpm_mo,                   & !< real, dimension(:,:,:) :
     emit_tc_mo            =>ctem_mo%emit_tc_mo,                    & !< real, dimension(:,:,:) :
-    emit_oc_mo            =>ctem_mo%emit_oc_mo,                    & !< real, dimension(:,:,:) :
     emit_bc_mo            =>ctem_mo%emit_bc_mo,                    & !< real, dimension(:,:,:) :
+    emit_oc_mo            =>ctem_mo%emit_oc_mo,                    & !< real, dimension(:,:,:) :
+    emit_s02_mo           =>ctem_mo%emit_so2_mo,                   & !< real, dimension(:,:,:) :
     bterm_mo              =>ctem_mo%bterm_mo,                      & !< real, dimension(:,:,:) :
     mterm_mo              =>ctem_mo%mterm_mo,                      & !< real, dimension(:,:,:) :
     burnfrac_mo           =>ctem_mo%burnfrac_mo,                   & !< real, dimension(:,:,:) :
@@ -3244,8 +3246,9 @@ contains
     emit_pm25_mo_t        =>ctem_tile_mo%emit_pm25_mo_t,           & !< real, dimension(:,:) :
     emit_tpm_mo_t         =>ctem_tile_mo%emit_tpm_mo_t,            & !< real, dimension(:,:) :
     emit_tc_mo_t          =>ctem_tile_mo%emit_tc_mo_t,             & !< real, dimension(:,:) :
-    emit_oc_mo_t          =>ctem_tile_mo%emit_oc_mo_t,             & !< real, dimension(:,:) :
     emit_bc_mo_t          =>ctem_tile_mo%emit_bc_mo_t,             & !< real, dimension(:,:) :
+    emit_oc_mo_t          =>ctem_tile_mo%emit_oc_mo_t,             & !< real, dimension(:,:) :
+    emit_so2_mo_t         =>ctem_tile_mo%emit_so2_mo_t,            & !< real, dimension(:,:) :
     burnfrac_mo_t         =>ctem_tile_mo%burnfrac_mo_t,            & !< real, dimension(:,:) :
     smfuncveg_mo_t        =>ctem_tile_mo%smfuncveg_mo_t,           & !< real, dimension(:,:) :
     bterm_mo_t            =>ctem_tile_mo%bterm_mo_t,               & !< real, dimension(:,:) :
@@ -3346,8 +3349,9 @@ contains
     emit_pm25row      => vrot%emit_pm25,                           & !< real, dimension(:,:,:) :
     emit_tpmrow       => vrot%emit_tpm,                            & !< real, dimension(:,:,:) :
     emit_tcrow        => vrot%emit_tc,                             & !< real, dimension(:,:,:) :
-    emit_ocrow        => vrot%emit_oc,                             & !< real, dimension(:,:,:) :
     emit_bcrow        => vrot%emit_bc,                             & !< real, dimension(:,:,:) :
+    emit_ocrow        => vrot%emit_oc,                             & !< real, dimension(:,:,:) :
+    emit_so2row       => vrot%emit_so2,                            & !< real, dimension(:,:,:) :
     burnfracrow       => vrot%burnfrac,                            & !< real, dimension(:,:) :
     burnvegfrow       => vrot%burnvegf,                            & !< real, dimension(:,:,:) :
     smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) :
@@ -3532,8 +3536,9 @@ contains
     emit_pm25_mo_g      =>ctem_grd_mo%emit_pm25_mo_g,              & !< real, dimension(:) :
     emit_tpm_mo_g       =>ctem_grd_mo%emit_tpm_mo_g,               & !< real, dimension(:) :
     emit_tc_mo_g        =>ctem_grd_mo%emit_tc_mo_g,                & !< real, dimension(:) :
-    emit_oc_mo_g        =>ctem_grd_mo%emit_oc_mo_g,                & !< real, dimension(:) :
     emit_bc_mo_g        =>ctem_grd_mo%emit_bc_mo_g,                & !< real, dimension(:) :
+    emit_oc_mo_g        =>ctem_grd_mo%emit_oc_mo_g,                & !< real, dimension(:) :
+    emit_so2_mo_g       =>ctem_grd_mo%emit_so2_mo_g,               & !< real, dimension(:) :
     smfuncveg_mo_g      =>ctem_grd_mo%smfuncveg_mo_g,              & !< real, dimension(:) :
     luc_emc_mo_g        =>ctem_grd_mo%luc_emc_mo_g,                & !< real, dimension(:) :
     lucltrin_mo_g       =>ctem_grd_mo%lucltrin_mo_g,               & !< real, dimension(:) :
@@ -3670,8 +3675,9 @@ contains
         emit_pm25_mo(i,m,j) = emit_pm25_mo(i,m,j) + emit_pm25row(i,m,j) * oneOverDPM
         emit_tpm_mo(i,m,j) = emit_tpm_mo(i,m,j) + emit_tpmrow(i,m,j) * oneOverDPM
         emit_tc_mo(i,m,j) = emit_tc_mo(i,m,j) + emit_tcrow(i,m,j) * oneOverDPM
-        emit_oc_mo(i,m,j) = emit_oc_mo(i,m,j) + emit_ocrow(i,m,j) * oneOverDPM
         emit_bc_mo(i,m,j) = emit_bc_mo(i,m,j) + emit_bcrow(i,m,j) * oneOverDPM
+        emit_oc_mo(i,m,j) = emit_oc_mo(i,m,j) + emit_ocrow(i,m,j) * oneOverDPM
+        emit_so2_mo(i,m,j) = emit_so2_mo(i,m,j) + emit_so2row(i,m,j) * oneOverDPM
         bterm_mo(i,m,j) = bterm_mo(i,m,j) + btermrow(i,m,j) * oneOverDPM
         mterm_mo(i,m,j) = mterm_mo(i,m,j) + mtermrow(i,m,j) * oneOverDPM
         smfuncveg_mo(i,m,j) = smfuncveg_mo(i,m,j) + smfuncvegrow(i,m,j) * oneOverDPM
@@ -4034,8 +4040,9 @@ contains
             emit_pm25_mo_t(i,m) = emit_pm25_mo_t(i,m) + emit_pm25_mo(i,m,j) * fcancmxrow(i,m,j)
             emit_tpm_mo_t(i,m) = emit_tpm_mo_t(i,m) + emit_tpm_mo(i,m,j) * fcancmxrow(i,m,j)
             emit_tc_mo_t(i,m) = emit_tc_mo_t(i,m) + emit_tc_mo(i,m,j) * fcancmxrow(i,m,j)
-            emit_oc_mo_t(i,m) = emit_oc_mo_t(i,m) + emit_oc_mo(i,m,j) * fcancmxrow(i,m,j)
             emit_bc_mo_t(i,m) = emit_bc_mo_t(i,m) + emit_bc_mo(i,m,j) * fcancmxrow(i,m,j)
+            emit_oc_mo_t(i,m) = emit_oc_mo_t(i,m) + emit_oc_mo(i,m,j) * fcancmxrow(i,m,j)
+            emit_so2_mo_t(i,m) = emit_so2_mo_t(i,m) + emit_so2_mo(i,m,j) * fcancmxrow(i,m,j)
             bterm_mo_t(i,m) = bterm_mo_t(i,m) + bterm_mo(i,m,j) * fcancmxrow(i,m,j)
             mterm_mo_t(i,m) = mterm_mo_t(i,m) + mterm_mo(i,m,j) * fcancmxrow(i,m,j)
             smfuncveg_mo_t(i,m) = smfuncveg_mo_t(i,m) + smfuncveg_mo(i,m,j) * fcancmxrow(i,m,j)
@@ -4193,8 +4200,9 @@ contains
           emit_pm25_mo_g(i) = emit_pm25_mo_g(i) + emit_pm25_mo_t(i,m) * FAREROT(i,m)
           emit_tpm_mo_g(i) = emit_tpm_mo_g(i) + emit_tpm_mo_t(i,m) * FAREROT(i,m)
           emit_tc_mo_g(i) = emit_tc_mo_g(i) + emit_tc_mo_t(i,m) * FAREROT(i,m)
-          emit_oc_mo_g(i) = emit_oc_mo_g(i) + emit_oc_mo_t(i,m) * FAREROT(i,m)
           emit_bc_mo_g(i) = emit_bc_mo_g(i) + emit_bc_mo_t(i,m) * FAREROT(i,m)
+          emit_oc_mo_g(i) = emit_oc_mo_g(i) + emit_oc_mo_t(i,m) * FAREROT(i,m)
+          emit_so2_mo_g(i) = emit_so2_mo_g(i) + emit_so2_mo_t(i,m) * FAREROT(i,m)
           burnfrac_mo_g(i) = burnfrac_mo_g(i) + burnfrac_mo_t(i,m) * FAREROT(i,m)
           luc_emc_mo_g(i) = luc_emc_mo_g(i) + luc_emc_mo_t(i,m) * FAREROT(i,m)
           lucsocin_mo_g(i) = lucsocin_mo_g(i) + lucsocin_mo_t(i,m) * FAREROT(i,m)
@@ -4417,6 +4425,7 @@ contains
           call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_co2_mo_g' ,timeStamp,'fFire',[emit_co2_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_bc_mo_g' ,timeStamp,'fFireBC',[emit_bc_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_oc_mo_g' ,timeStamp,'fFireOC',[emit_oc_mo_g(i)])
+          call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_so2_mo_g' ,timeStamp,'fFireSO2',[emit_so2_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_nox_mo_g' ,timeStamp,'fFireNOX',[emit_nox_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_n2o_mo_g' ,timeStamp,'fFireN2O',[emit_n2o_mo_g(i)])
           call writeOutput1D(lonLocalIndex,latLocalIndex,'emit_nh3_mo_g' ,timeStamp,'fFireNH3',[emit_nh3_mo_g(i)])
@@ -4843,8 +4852,9 @@ contains
     emit_pm25_yr        =>ctem_yr%emit_pm25_yr,                    & !< real, dimension(:,:,:) :
     emit_tpm_yr         =>ctem_yr%emit_tpm_yr,                     & !< real, dimension(:,:,:) :
     emit_tc_yr          =>ctem_yr%emit_tc_yr,                      & !< real, dimension(:,:,:) :
-    emit_oc_yr          =>ctem_yr%emit_oc_yr,                      & !< real, dimension(:,:,:) :
     emit_bc_yr          =>ctem_yr%emit_bc_yr,                      & !< real, dimension(:,:,:) :
+    emit_oc_yr          =>ctem_yr%emit_oc_yr,                      & !< real, dimension(:,:,:) :
+    emit_so2_yr         =>ctem_yr%emit_so2_yr,                     & !< real, dimension(:,:,:) :
     bterm_yr            =>ctem_yr%bterm_yr,                        & !< real, dimension(:,:,:) :
     mterm_yr            =>ctem_yr%mterm_yr,                        & !< real, dimension(:,:,:) :
     burnfrac_yr         =>ctem_yr%burnfrac_yr,                     & !< real, dimension(:,:,:) :
@@ -4960,8 +4970,9 @@ contains
     emit_pm25_yr_t        =>ctem_tile_yr%emit_pm25_yr_t,           & !< real, dimension(:,:) :
     emit_tpm_yr_t         =>ctem_tile_yr%emit_tpm_yr_t,            & !< real, dimension(:,:) :
     emit_tc_yr_t          =>ctem_tile_yr%emit_tc_yr_t,             & !< real, dimension(:,:) :
-    emit_oc_yr_t          =>ctem_tile_yr%emit_oc_yr_t,             & !< real, dimension(:,:) :
     emit_bc_yr_t          =>ctem_tile_yr%emit_bc_yr_t,             & !< real, dimension(:,:) :
+    emit_oc_yr_t          =>ctem_tile_yr%emit_oc_yr_t,             & !< real, dimension(:,:) :
+    emit_so2_yr_t         =>ctem_tile_yr%emit_so2_yr_t,            & !< real, dimension(:,:) :
     burnfrac_yr_t         =>ctem_tile_yr%burnfrac_yr_t,            & !< real, dimension(:,:) :
     smfuncveg_yr_t        =>ctem_tile_yr%smfuncveg_yr_t,           & !< real, dimension(:,:) :
     bterm_yr_t            =>ctem_tile_yr%bterm_yr_t,               & !< real, dimension(:,:) :
@@ -5074,8 +5085,9 @@ contains
     emit_pm25row      => vrot%emit_pm25,                           & !< real, dimension(:,:,:) :
     emit_tpmrow       => vrot%emit_tpm,                            & !< real, dimension(:,:,:) :
     emit_tcrow        => vrot%emit_tc,                             & !< real, dimension(:,:,:) :
-    emit_ocrow        => vrot%emit_oc,                             & !< real, dimension(:,:,:) :
     emit_bcrow        => vrot%emit_bc,                             & !< real, dimension(:,:,:) :
+    emit_ocrow        => vrot%emit_oc,                             & !< real, dimension(:,:,:) :
+    emit_so2row       => vrot%emit_so2,                            & !< real, dimension(:,:,:) :
     burnfracrow       => vrot%burnfrac,                            & !< real, dimension(:,:) :
     burnvegfrow       => vrot%burnvegf,                            & !< real, dimension(:,:,:) :
     smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) :
@@ -5240,8 +5252,9 @@ contains
     emit_pm25_yr_g        =>ctem_grd_yr%emit_pm25_yr_g,            & !< real, dimension(:) :
     emit_tpm_yr_g         =>ctem_grd_yr%emit_tpm_yr_g,             & !< real, dimension(:) :
     emit_tc_yr_g          =>ctem_grd_yr%emit_tc_yr_g,              & !< real, dimension(:) :
-    emit_oc_yr_g          =>ctem_grd_yr%emit_oc_yr_g,              & !< real, dimension(:) :
     emit_bc_yr_g          =>ctem_grd_yr%emit_bc_yr_g,              & !< real, dimension(:) :
+    emit_oc_yr_g          =>ctem_grd_yr%emit_oc_yr_g,              & !< real, dimension(:) :
+    emit_so2_yr_g         =>ctem_grd_yr%emit_so2_yr_g,             & !< real, dimension(:) :
     smfuncveg_yr_g        =>ctem_grd_yr%smfuncveg_yr_g,            & !< real, dimension(:) :
     luc_emc_yr_g          =>ctem_grd_yr%luc_emc_yr_g,              & !< real, dimension(:) :
     lucltrin_yr_g         =>ctem_grd_yr%lucltrin_yr_g,             & !< real, dimension(:) :
@@ -5350,8 +5363,9 @@ contains
         emit_pm25_yr(i,m,j) = emit_pm25_yr(i,m,j) + emit_pm25row(i,m,j) * oneOverDPY
         emit_tpm_yr(i,m,j) = emit_tpm_yr(i,m,j) + emit_tpmrow(i,m,j) * oneOverDPY
         emit_tc_yr(i,m,j) = emit_tc_yr(i,m,j) + emit_tcrow(i,m,j) * oneOverDPY
-        emit_oc_yr(i,m,j) = emit_oc_yr(i,m,j) + emit_ocrow(i,m,j) * oneOverDPY
         emit_bc_yr(i,m,j) = emit_bc_yr(i,m,j) + emit_bcrow(i,m,j) * oneOverDPY
+        emit_oc_yr(i,m,j) = emit_oc_yr(i,m,j) + emit_ocrow(i,m,j) * oneOverDPY
+        emit_so2_yr(i,m,j) = emit_so2_yr(i,m,j) + emit_so2row(i,m,j) * oneOverDPY
 
         bterm_yr(i,m,j) = bterm_yr(i,m,j) + btermrow(i,m,j) * oneOverDPY
         mterm_yr(i,m,j) = mterm_yr(i,m,j) + mtermrow(i,m,j) * oneOverDPY
@@ -5677,8 +5691,9 @@ contains
           emit_pm25_yr_t(i,m) = emit_pm25_yr_t(i,m) + emit_pm25_yr(i,m,j) * fcancmxrow(i,m,j)
           emit_tpm_yr_t(i,m) = emit_tpm_yr_t(i,m) + emit_tpm_yr(i,m,j) * fcancmxrow(i,m,j)
           emit_tc_yr_t(i,m) = emit_tc_yr_t(i,m) + emit_tc_yr(i,m,j) * fcancmxrow(i,m,j)
-          emit_oc_yr_t(i,m) = emit_oc_yr_t(i,m) + emit_oc_yr(i,m,j) * fcancmxrow(i,m,j)
           emit_bc_yr_t(i,m) = emit_bc_yr_t(i,m) + emit_bc_yr(i,m,j) * fcancmxrow(i,m,j)
+          emit_oc_yr_t(i,m) = emit_oc_yr_t(i,m) + emit_oc_yr(i,m,j) * fcancmxrow(i,m,j)
+          emit_so2_yr_t(i,m) = emit_so2_yr_t(i,m) + emit_so2_yr(i,m,j) * fcancmxrow(i,m,j)
           bterm_yr_t(i,m) = bterm_yr_t(i,m) + bterm_yr(i,m,j) * fcancmxrow(i,m,j)
           mterm_yr_t(i,m) = mterm_yr_t(i,m) + mterm_yr(i,m,j) * fcancmxrow(i,m,j)
           smfuncveg_yr_t(i,m) = smfuncveg_yr_t(i,m) + smfuncveg_yr(i,m,j) * fcancmxrow(i,m,j)
@@ -5797,8 +5812,9 @@ contains
         emit_pm25_yr_g(i) = emit_pm25_yr_g(i) + emit_pm25_yr_t(i,m) * FAREROT(i,m)
         emit_tpm_yr_g(i) = emit_tpm_yr_g(i) + emit_tpm_yr_t(i,m) * FAREROT(i,m)
         emit_tc_yr_g(i) = emit_tc_yr_g(i) + emit_tc_yr_t(i,m) * FAREROT(i,m)
-        emit_oc_yr_g(i) = emit_oc_yr_g(i) + emit_oc_yr_t(i,m) * FAREROT(i,m)
         emit_bc_yr_g(i) = emit_bc_yr_g(i) + emit_bc_yr_t(i,m) * FAREROT(i,m)
+        emit_oc_yr_g(i) = emit_oc_yr_g(i) + emit_oc_yr_t(i,m) * FAREROT(i,m)
+        emit_so2_yr_g(i) = emit_so2_yr_g(i) + emit_so2_yr_t(i,m) * FAREROT(i,m)
         hetrores_yr_g(i) = hetrores_yr_g(i) + hetrores_yr_t(i,m) * FAREROT(i,m)
         autores_yr_g(i) = autores_yr_g(i) + autores_yr_t(i,m) * FAREROT(i,m)
         rmrveg_yr_g(i) = rmrveg_yr_g(i) + rmrveg_yr_t(i,m) * FAREROT(i,m)

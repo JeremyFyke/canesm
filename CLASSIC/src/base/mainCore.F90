@@ -45,7 +45,7 @@ contains
   !!     through use statements for modules:
 
   subroutine main_core_driver(class_gat, class_rot, vrot, vgat, ctem_tile, tracer, &
-                              nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N)
+                              nltest, NML, NDAY, ncount, IDAY, lastDOY, leapnow, N) 			   
 
     use classicParams,      only : nlat, nmos, ilg, ican, ignd, icc, l2max, NBS, nol2pfts, &
                                    c_switch
@@ -74,7 +74,7 @@ contains
     integer, intent(in) :: lastDOY !< Initialized to 365 days, can be overwritten later if leap = true and it is a leap year.
     logical, intent(in) :: leapnow !< Leap year flag
     integer, intent(inout) :: N    !< Time loop counter
-
+    
     type(class_gather(ilg, ignd, nbs)),         intent(inout) :: class_gat
     type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
     type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
@@ -1316,8 +1316,10 @@ contains
       emit_pm25row      => vrot%emit_pm25,                & !< real, dimension(:,:,:) : 
       emit_tpmrow       => vrot%emit_tpm,                 & !< real, dimension(:,:,:) : 
       emit_tcrow        => vrot%emit_tc,                  & !< real, dimension(:,:,:) : 
-      emit_ocrow        => vrot%emit_oc,                  & !< real, dimension(:,:,:) : 
       emit_bcrow        => vrot%emit_bc,                  & !< real, dimension(:,:,:) : 
+      emit_ocrow        => vrot%emit_oc,                  & !< real, dimension(:,:,:) : 
+      emit_so2row       => vrot%emit_so2,                 & !< real, dimension(:,:,:) :
+      elcgrow           => vrot%elcgrow,                  & !< real, dimension(:) : online cloud-to-ground lightning \f$flashes/km^2/year\f$
       burnfracrow       => vrot%burnfrac,                 & !< real, dimension(:,:) : 
       burnvegfrow       => vrot%burnvegf,                 & !< real, dimension(:,:,:) : 
       smfuncvegrow      => vrot%smfuncveg,                & !< real, dimension(:,:,:) : 
@@ -1563,8 +1565,13 @@ contains
       emit_pm25gat      => vgat%emit_pm25,                & !< real, dimension(:,:) : 
       emit_tpmgat       => vgat%emit_tpm,                 & !< real, dimension(:,:) : 
       emit_tcgat        => vgat%emit_tc,                  & !< real, dimension(:,:) : 
-      emit_ocgat        => vgat%emit_oc,                  & !< real, dimension(:,:) : 
       emit_bcgat        => vgat%emit_bc,                  & !< real, dimension(:,:) : 
+      emit_ocgat        => vgat%emit_oc,                  & !< real, dimension(:,:) : 
+      emit_so2gat       => vgat%emit_so2,                 & !< real, dimension(:,:) : 
+      fiengat           => vgat%fiengat,                  & !< real, dimension(:,:) : Fire energy per PFT \f$J\f$ 
+      fabgat            => vgat%fabgat,                   & !< real, dimension(:) : Fire area burned \f$km^2\f$   
+      elcggat           => vgat%elcggat,                  & !< real, dimension(:) : prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
+      nmfigat           => vgat%nmfigat,                  & !< real, dimension(:,:) : number of fires per grid cell
       burnfracgat       => vgat%burnfrac,                 & !< real, dimension(:) : 
       burnvegfgat       => vgat%burnvegf,                 & !< real, dimension(:,:) : 
       popdingat         => vgat%popdin,                   & !< real, dimension(:) : 
@@ -1857,7 +1864,7 @@ contains
                   gppveggat, nepveggat, nppveggat, &
                   emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
-                  emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
+                  emit_tpmgat, emit_tcgat, emit_bcgat, emit_ocgat, elcggat, &
                   btermgat, ltermgat, mtermgat, &
                   nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                   soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
@@ -1936,7 +1943,7 @@ contains
                   gppvegrow, nepvegrow, nppvegrow, &
                   emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                   emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
-                  emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
+                  emit_tpmrow, emit_tcrow, emit_bcrow, emit_ocrow, elcgrow, &
                   btermrow, ltermrow, mtermrow, &
                   nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                   soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
@@ -2002,7 +2009,8 @@ contains
                   ilg, 1, nml, iday, radjgat, &! In
                   taaccgat_t, ancgvgac_t, rmlcgvga_t, & ! In
                   zbtwgat, doMethane, & ! In
-                  uvaccgat_t, vvaccgat_t, lightng, tbaraccgat_t, &! In
+                  uvaccgat_t, vvaccgat_t, lightng, & ! In
+                  elcggat, tbaraccgat_t, &! In
                   spinfast, todfrac, & ! In
                   netrad_gat, preacc_gat, PSISGAT, &! In
                   grclarea, popdingat, isndgat, &! In
@@ -2061,7 +2069,8 @@ contains
                   ntchlveg, ntchsveg, ntchrveg, &  ! Out (Primary)
                   emit_cogat, emit_nmhcgat, smfuncveggat, &! Out (Secondary)
                   emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &! Out (Secondary)
-                  emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &! Out (Secondary)
+                  emit_tpmgat, emit_tcgat, emit_bcgat, emit_ocgat, emit_so2gat, &! Out (Secondary)
+                  fiengat, fabgat, nmfigat,  &! Out (Secondary)
                   btermgat, ltermgat, mtermgat, burnvegfgat, &! Out (Secondary)
                   litrfallveggat, humiftrsveggat, ltstatusgat,  &! Out (Secondary)
                   afrleafgat, afrstemgat, afrrootgat, wtstatusgat, &! Out (Secondary)
@@ -2109,6 +2118,7 @@ contains
                   nimmobilveg_no3gat, &! Out
                   nvgbiomas_veggat, &! InOut
                   fNnetlandveggat, redcoeff_vcmaxgat) ! Out
+
 
         ! Once a year,calculate the 14C lost to decay if using the 14C tracer.
         if (useTracer == 2 .and. &
@@ -2164,7 +2174,7 @@ contains
                 FCANROT, pftexistrow, ccrow, mmrow, &
                 emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
                 emit_h2row, emit_noxrow, emit_n2orow, emit_nh3row, emit_pm25row, &
-                emit_tpmrow, emit_tcrow, emit_ocrow, emit_bcrow, &
+                emit_tpmrow, emit_tcrow, emit_bcrow, emit_ocrow, emit_so2row, &
                 btermrow, ltermrow, mtermrow, &
                 nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                 soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
@@ -2263,7 +2273,7 @@ contains
                 fcangat, pftexistgat, ccgat, mmgat, &
                 emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
                 emit_h2gat, emit_noxgat, emit_n2ogat, emit_nh3gat, emit_pm25gat, &
-                emit_tpmgat, emit_tcgat, emit_ocgat, emit_bcgat, &
+                emit_tpmgat, emit_tcgat, emit_bcgat, emit_ocgat, emit_so2gat, &
                 btermgat, ltermgat, mtermgat, &
                 nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                 soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
@@ -2319,7 +2329,8 @@ contains
                 nimmobilveg_nh4gat, &
                 nimmobilveg_no3gat, &
                 fNnetlandveggat, redcoeff_vcmaxgat)
-    
+   
+      
       end associate
     end if  ! if (ctem_on)
 
