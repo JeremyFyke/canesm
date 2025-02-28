@@ -8,7 +8,7 @@
                 "with_dpar" :  0,
                 "with_gcmpak" :  1,
                 "with_fst2cccma": 1,
-                "GEM_TICTAC_FILE": "{CANAMG_FORCINGS_DIR}/v6_a3/gem.tictac_lonlat.rpn",
+                "GEM_TICTAC_FILE": "${CANAMG_FORCINGS_DIR}/v6_a3/gem.tictac_lonlat.rpn",
                 "with_time_series" :  1,
                 "diag2ts_prefix_list" :  "dc:mc",
                 "diag2ts_suffix_list" :  "gp zp tp dd dp 6h 1h dx:3h",
@@ -43,17 +43,12 @@
                 "nocleanup" : "off",  // # =on to deactivate cleanall.sh and leave all subdaily files saved as ${flabel}_* on disk
                 "tdfiles" : "off",    // # =on means AGCM creates tendency files, =off does not create them
                 // Model related properies
-                "delt" : "    900.0",// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "lrt" : "   63" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "lmt" : "   63" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "typ" : "    2",// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "lon" : "  128" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "lat" : "   64" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "npg" : "    2",// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
-                "issp" : "   24",// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
-                "isgg" : "   24",// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
-                "israd" : "   12" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
-                "isbeg" : "   12",// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 // undocumented settings from basefile
                 "t1" : "        1",
                 "t2" : "999999999",
