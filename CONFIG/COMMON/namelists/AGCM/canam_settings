@@ -336,6 +336,7 @@
       ap_deep_conv_wmin = 0.5       ! Minimum vertical wind speed
 
       ap_shallow_conv_vmasfc = 1.5
+    
       
       ! Gravity Wave
       ap_gwd_fcrit = 0.35  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
