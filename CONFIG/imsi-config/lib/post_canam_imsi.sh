@@ -26,12 +26,12 @@ source $CANESM_SRC_ROOT/CanAM/scripts/imsi/gem_bundle_restart.sh
 # Bundle the AGCM restart and save it
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 agcm_restart_files="${gemphys_rstrt_bundle} ${gemdyn_rstrt_bundle}"
-rm -rf ${model_rs}agcmrs
-mkdir ${model_rs}agcmrs
+rm -rf AGCMRS
+mkdir AGCMRS
 for f in $agcm_restart_files; do
-    mv ${f} ${model_rs}agcmrs/
+    mv ${f} AGCMRS
 done
-save ${model_rs}agcmrs ${model_rs}agcmrs
+# save ${model_rs}agcmrs ${model_rs}agcmrs
 
 #~~~~~~~~~~~~~~~~~~~
 # Save output files
