@@ -40,7 +40,7 @@
 
             "file_handling" : {
                 "with_delhist"    : 1,
-                "with_del_tiled_hist": 1,
+                "with_del_tiled_hist": 0,
                 "with_dump_hist"    : 0,
                 "with_dump_rs"      : 1,
                 "with_load_hist"    : 0,
@@ -83,22 +83,8 @@
 
                     "canesm_dump_diag_suffix_list_common" :  [ "" ],
                   
-                    "canesm_load_histRS_prefix" :  ["$canesm_dump_histRS_prefix"],
-
-                    "canesm_load_histRS_suffix_list_common" :  ["$canesm_dump_histRS_suffix_list_common"],
-
-                    "canesm_load_histRS0_prefix" :  ["$canesm_dump_histRS0_prefix" ],
-
-                    "canesm_load_histRS0_suffix_list_common" :  ["$canesm_dump_histRS0_suffix_list_common"],
-
-                    "canesm_load_hist_prefix" :  ["$canesm_dump_hist_prefix"],        
-                    
-                    "canesm_load_hist_suffix_list_common" : ["$canesm_dump_hist_suffix_list_common"],
-
                     "mdeleteHIST_suffix_list_common" : [ "" ],
                                             
-                    "mdeleteTILEDHIST_suffix_list_common" : [ "" ],       
-
                     "mdeleteRS_suffix_list_common" : [  "env" ],
 
                     "mdeleteDIAG_suffix_list_common" :  [ "" ],

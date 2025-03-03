@@ -128,28 +128,21 @@
 
             "file_handling" : {
                 "lists" :{
-                    "canesm_dump_histRS_suffix_list_agcm" :  ["agcmrs+months_rs", "cplrs+months_rs" ],
+                    "canesm_dump_histRS_suffix_list_agcm" :  ["agcmrs+months_rs", "cplrs+months_rs",
+                                                              "agcm_stdout_stderr+months_rs", "cpl_stdout_stderr+months_rs" ],
 
                     "canesm_dump_histRS0_suffix_list_agcm" :  ["$canesm_dump_histRS_suffix_list_agcm"],
                                                     
                     "canesm_dump_hist_suffix_list_agcm" :  ["gs", "ss", "3h", "tm", "cplhist.nc+months_gs" ],
 
-                    "canesm_dump_diag_suffix_list_agcm" :  ["gp", "xp", "zp", "tp", "dd", "dp", "6h", "1h", "dx"],
+                    "canesm_dump_diag_suffix_list_agcm" :  ["gp", "xp"],
 
-                    "canesm_load_histRS_suffix_list_agcm" :  ["$canesm_dump_histRS_suffix_list_agcm"],
-
-                    "canesm_load_histRS0_suffix_list_agcm" :  ["$canesm_dump_histRS0_suffix_list_agcm"],
-
-                    "canesm_load_hist_suffix_list_agcm" : ["$canesm_dump_hist_suffix_list_agcm"],
-
-                    "mdeleteHIST_suffix_list_agcm" : [ "gs", "ss", "3h", "tm", "cplhist.nc" ],
+                    "mdeleteHIST_suffix_list_agcm" : [ "gs", "cplhist.nc", "cplhist_riv.nc", "gem", "tiled_gem"],
                                             
-                    "mdeleteTILEDHIST_suffix_list_agcm" : ["gcm", "inv", "3hr", "ctm", "tnd", "sit"],       
-
-                    "mdeleteRS_suffix_list_agcm" : [ "rs", "ts", "agcmrs", "cplrs", "cplrs.tar", "tracers_info", 
+                    "mdeleteRS_suffix_list_agcm" : [ "agcmrs", "cplrs", "tracers_info", 
                                                      "agcm_stdout_stderr", "cpl_stdout_stderr"],
 
-                    "mdeleteDIAG_suffix_list_agcm" :  ["gp", "zp", "tp", "dd", "dp", "6h", "1h", "dx", "xp"]
+                    "mdeleteDIAG_suffix_list_agcm" :  ["gp", "xp"]
                 }
             }
         }
