@@ -128,8 +128,7 @@
 
             "file_handling" : {
                 "lists" :{
-                    "canesm_dump_histRS_suffix_list_agcm" :  ["agcmrs+months_rs", "cplrs+months_rs",
-                                                              "agcm_stdout_stderr+months_rs", "cpl_stdout_stderr+months_rs" ],
+                    "canesm_dump_histRS_suffix_list_agcm" :  ["agcmrs+months_rs", "cplrs+months_rs" ],
 
                     "canesm_dump_histRS0_suffix_list_agcm" :  ["$canesm_dump_histRS_suffix_list_agcm"],
                                                     
@@ -139,8 +138,7 @@
 
                     "mdeleteHIST_suffix_list_agcm" : [ "gs", "cplhist.nc", "cplhist_riv.nc", "gem", "tiled_gem"],
                                             
-                    "mdeleteRS_suffix_list_agcm" : [ "agcmrs", "cplrs", "tracers_info", 
-                                                     "agcm_stdout_stderr", "cpl_stdout_stderr"],
+                    "mdeleteRS_suffix_list_agcm" : [ "agcmrs", "cplrs", "tracers_info" ],
 
                     "mdeleteDIAG_suffix_list_agcm" :  ["gp", "xp"]
                 }

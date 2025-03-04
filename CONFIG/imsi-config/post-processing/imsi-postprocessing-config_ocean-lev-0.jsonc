@@ -67,7 +67,7 @@
                                                         "domain_cfg.nc", "1m_btrc_t.nc", "1m_diad_t.nc", "1m_diaptr.nc"
                                                     ],
                                             
-                    "mdeleteRS_suffix_list_ocean" : [ "nemors", "tiled_nemors", "ocn_stdout_stderr" ],
+                    "mdeleteRS_suffix_list_ocean" : [ "nemors", "tiled_nemors" ],
 
                     "mdeleteDIAG_suffix_list_ocean" :  [ "" ]
                 }
