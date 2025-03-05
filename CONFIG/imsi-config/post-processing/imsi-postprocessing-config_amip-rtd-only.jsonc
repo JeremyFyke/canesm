@@ -12,7 +12,7 @@
             },
             "canam_diagnostics" : {
                 "with_diag" :  0,
-                "with_dpar" :  0,
+                "with_dpar" :  0, // remove?
                 "with_gcmpak" :  1,
                 "with_time_series" :  0            
             }

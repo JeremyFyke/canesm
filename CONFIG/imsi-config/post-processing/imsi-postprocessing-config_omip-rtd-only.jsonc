@@ -17,7 +17,7 @@
                 "with_rbld_nemo" :  1,
                 "with_nemo_diag" :  0,
                 "with_nemo_bgc_diag" :  0,
-                "with_nemoval_diag" :  0
+                "with_nemoval_diag" :  0  // remove?
             }
         }
     }

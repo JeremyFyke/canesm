@@ -5,7 +5,7 @@
 
             "nemo_diagnostics" : {
                 "output_level" : 1, //see default diag for definitions of output_level
-                "nemo_calc_diag" : 1 //run the actual nemo fortran diagnostics
+                "nemo_calc_diag" : 1 // remove? //run the actual nemo fortran diagnostics
             },
 
             "file_handling" : {

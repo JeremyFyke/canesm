@@ -7,17 +7,17 @@
             "float1" : "on",
 
             "netcdf_conversion" : {
-                "with_netcdf_conv" :  "1",
+                "with_netcdf_conv" :  "1", 
                 "variant_label" :  "r1${variant_id}",
                 "override_source_id" :  "",                 
                 "override_activity_id" :  "",               
                 "override_experiment_id" :  "",             
                 "override_subexperiment_id" :  "",          
                 "add_cccma_vars" :  "0" ,
-                "with_dump_nc" :  0,
-                "with_del_nc" :  0 ,
-                "ncconv_commit" : "",
-                "ncconv_exptab_src" : "${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt",
+                "with_dump_nc" :  0,  // should go in file_handling?
+                "with_del_nc" :  0 ,  // should go in file_handling?
+                "ncconv_commit" : "",  // remove?
+                "ncconv_exptab_src" : "${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt", 
                 "ncconv_exptab_commit" : "",
                 "ncconv_exptab" : "${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt",
                 "ncconv_user_table": "cccma_user_input.json",
@@ -33,32 +33,32 @@
                 "rtd_ssvars" :  "off",
                 "rtd_sstrac" :  "off",
                 "keep_old_rtdiag" :  "off",
-                "with_rtd_cpl" :  0,
+                "with_rtd_cpl" :  0, // remove?
                 "year_rtdiag_start" : "${run_start_year}",
                 "month_rtdiag_start" : "${run_start_month}"
             },
 
             "file_handling" : {
                 "with_delhistFE"    : 1,
-                "with_del_tiled_hist": 0,
+                "with_del_tiled_hist": 0, // remove?
                 "with_dump_hist"    : 0,
                 "with_dump_rs"      : 1,
-                "with_load_hist"    : 0,
-                "with_load_rs"      : 0,
+                "with_load_hist"    : 0,  // remove?
+                "with_load_rs"      : 0,  // remove?
                 "with_delrsFE"      : 1,
                 "with_deldiag"      : 1,
-                "with_load_diag"    : 0,
+                "with_load_diag"    : 0,  // remove?
                 "with_dump_tser"    : 0,
                 "with_del_tser"     : 1,
-                "with_load_tser"    : 0,
+                "with_load_tser"    : 0,  // remove?
                 "with_dump_diag"    : 0,
-                "tser_load_vars"    : "",
-                "keep_old_rtdiag"   : "off",
+                "tser_load_vars"    : "",  // remove?
+                "keep_old_rtdiag"   : "off", // duplicate with runtime_diagnostics? where should this go?
 
                 "canesm_dump_nc_short_term"     :  "on",
                 "canesm_dump_hist_short_term"   :  "on",
                 "canesm_dump_histRS_short_term" :  "on",
-                "hpcarc_user"                   :  "unknown",
+                "hpcarc_user"                   :  "unknown",  // remove?
                 "canesm_dump_diag_short_term"   :  "on",
                 "canesm_dump_tser_short_term"   :  "on",
 
@@ -66,7 +66,7 @@
                 "mdeleteHIST_leave_last_mon" :  "off",
                 "mdeleteRS_leave_last_mon" :  "on", 
                 "mdeleteDIAG_leave_last_mon" :"off", 
-                "mdeleteTILEDHIST_leave_last_mon" : "off", 
+                "mdeleteTILEDHIST_leave_last_mon" : "off", // remove?
 
                 "lists" :{
                     "canesm_dump_histRS_prefix" :  ["rs"],

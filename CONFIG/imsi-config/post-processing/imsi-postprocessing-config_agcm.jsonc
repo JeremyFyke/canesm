@@ -5,7 +5,7 @@
             
             "canam_diagnostics" : {
                 "with_diag" :  1,
-                //"with_dpar" :  0,
+                //"with_dpar" :  0,  // remove?
                 "with_gcmpak" :  1,
                 "with_fst2cccma": 1,
                 "GEM_TICTAC_FILE": "${CANAMG_FORCINGS_DIR}/v6_a3/gem.tictac_lonlat.rpn",
@@ -13,15 +13,14 @@
                 "diag2ts_prefix_list" :  "dc",
                 "diag2ts_suffix_list" :  "gp",
                 "agcm_diag_parallel" : 1,
-                // "parallel_io": "on",
-                // "diag_basefile" : "canesm_diag_parallel",
+                // "parallel_io": "on",  // remove?
+                // "diag_basefile" : "canesm_diag_parallel",  // remove?
                 "diag_uxxx" : "dc",
                 "AWK" : "awk", // legacy should be removed from scripting
                 "canam_diag_decks": "delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh xtrachem.sh xtraconv2.sh xtradust_bulk.sh cleanall.sh",
-                    // "canesm_diag_decks": "delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk cleanall.dk",
                 "allow_candiag_deck_failures": "yes",
                     // Everything below is from an older file called `agcm_basefile_defaults.cfg and should be reviewed
-                // "year_offset" : 0,
+                "year_offset" : 0,
                 "nsavesgw_per_day"  : "   4", // Options for gwdiag_cmip6.dk : number of saves per day (4 => 6hr data)
                 "nbands"  : "0",
                 // Options for epflux_cmip6.dk : to process all zonal wavenumbers (k)
@@ -37,13 +36,13 @@
                 "gcm2plus" : "on",
                 "wxstats" : "on",
                 "splitfiles" : "off",  //     # switch on the splitting mode.
-                // "vorstat" : "on",     // # =on to save vorticity (to output rv850 in CMIP6 6hrPlevPt table)
+                "vorstat" : "on",     // # =on to save vorticity (to output rv850 in CMIP6 6hrPlevPt table)
                 "gssave" : "on",     // # =on to save subdaily main prognostic gridded variables on eta levels (in gpintstats2.sh)
-                // "spsave" : "off",     // # =on to save subdaily main prognostic spectral variables on pressure levels (in gpintstats2.sh)
+                "spsave" : "off",     // # =on to save subdaily main prognostic spectral variables on pressure levels (in gpintstats2.sh)
                 "gpxsave" : "on",    // # =on to save subdaily traces on pressure levels (in xstats5.sh)
-                // "dxsave" : "on",      // # =on to save daily zonal (mean) data (in epflux_cmip6.sh and gwdiag_cmip6.sh)
-                // "nocleanup" : "off",  // # =on to deactivate cleanall.sh and leave all subdaily files saved as ${flabel}_* on disk
-                // "tdfiles" : "off",    // # =on means AGCM creates tendency files, =off does not create them
+                "dxsave" : "on",      // # =on to save daily zonal (mean) data (in epflux_cmip6.sh and gwdiag_cmip6.sh)
+                "nocleanup" : "off",  // # =on to deactivate cleanall.sh and leave all subdaily files saved as ${flabel}_* on disk
+                // "tdfiles" : "off",  // remove?  // # =on means AGCM creates tendency files, =off does not create them
                 // Model related properies
                 "lrt" : "   63" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "lmt" : "   63" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
@@ -70,8 +69,8 @@
                 "lay" : "    2",
 		    	"coord" : " ET15",
 		    	"topsig" : "-1.00",
-		    	// "plid" : "      50.0",
-                // "m01" : "  012",
+		    	"plid" : "      50.0",
+                "m01" : "  012",
                 // Specify the pressure levels to use
                 "plv" : "   44",
                 "p01" : "-0100",
