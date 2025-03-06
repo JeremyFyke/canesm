@@ -1,0 +1,21 @@
+{
+    "experiments" : {
+        "dev-amip-v6":{
+            "experiment_id": "amip",
+            "subexperiment_id" : "none", 
+            "activity_id": "CMIP",
+            "mip_era": "CMIP6",
+            "model_config" : "AMIP",    
+            "inherits_from": "",
+            "start_time": "2003",
+            "end_time":"2008",
+            "parent_runid" : "c6a1-amip-dyn-init",
+            "parent_branch_time" : "2002_m12",
+            "ocean_from_initialization" : "on",
+            "coupler_from_initialization": "on",
+            "agcm_from_initialization" : "on",
+            "supported_models": ["canesm6_p1"],            
+            "components": {}
+        }
+    }
+}
