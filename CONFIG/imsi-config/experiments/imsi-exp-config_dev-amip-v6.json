@@ -14,8 +14,77 @@
             "ocean_from_initialization" : "on",
             "coupler_from_initialization": "on",
             "agcm_from_initialization" : "on",
-            "supported_models": ["canesm6_p1"],            
-            "components": {}
+            "supported_models": ["canesm6_p1"],   
+            "postproc_profile" : "postproc_amip",         
+            "components": {
+                "CanAM": {
+                    "namelists" : {
+                        "model_settings.nml" : {
+                            "em_scenario_cfgs": {
+                                "em_aerosol_scn_mode" : -1,
+                                "conc_ozone_scn_mode" : -1,
+                                "ghg_co2_scn_mode" : -1,
+                                "ghg_ch4_scn_mode" : -1,
+                                "ghg_n2o_scn_mode" : -1,
+                                "ghg_f11_scn_mode" : -1,
+                                "ghg_f12_scn_mode" : -1,
+                                "vtau_scn_mode" : -1
+                            },
+                            "CTEM_PARAMS": {
+                                "lndcvrmod": "12345"
+                            },
+                            "phys_options" : {
+                                "with_solvar" : ".true."
+                            },
+                            "job_options": {
+                                "transientPOPD": ".true.",
+                                "transientDEP" : ".true.",
+                                "transientFER" : ".true."
+                            },
+                            "adjustable_parm": {
+                                "ap_facacc": 5.0,
+                                "ap_drngat": 0.1
+                            }
+                        }
+                    },
+                    "input_files" : {
+                        "srf_analysis_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/classic_ctem_init_4amip.fst"
+                    }
+                },
+                "CanCPL": {
+                    "namelists" : {
+                        "nl_coupler_par":{
+                            "main_coupler_par" : {
+                                "cancpl_river_route": ".false.",
+                                "cancpl_river_param_file": ""
+                            }
+                        }
+                    }
+                },
+                "CanNEMO": {
+                    "config" : "CCC_CanCPL_eORCA1_SAS",
+                    "config_dir" : "ocn/CCC_CanCPL_eORCA1_SAS/EXPREF",
+                    "namelists": {
+                        "namelist_cfg" : {
+                            "nammpp" : {
+                                "jpni" : -1,
+                                "jpnj" : -1
+                            },
+                            "namdom": {
+                                "rn_Dt": 2700
+                            }
+                        }
+                    },
+                    "input_files" : {
+                        "sst_data_y${yearc}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_sst_gp_eorca1_y${yearc}.nc",
+                        "siconc_data_y${yearc}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_siconc_gp_eorca1_y${yearc}.nc",
+                        "simass_data_y${yearc}.nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y${yearc}.nc"
+                    },
+                    "output_files": {
+                        "${runid}_1m_*[0-9]_*[0-9]*_sas.nc": "1m_sas"
+                    }
+                }
+            }
         }
     }
 }
