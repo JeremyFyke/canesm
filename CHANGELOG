@@ -1,3 +1,4 @@
+- 2025-03-07: Set default ap_facacc=1.0 for v5.2 physics
 - 2025-02-07: Update ocean infrastructure to support quarter degree dev
     - Merges !757 & !746
 - 2025-02-07: Update default AGCM restart method to fst
