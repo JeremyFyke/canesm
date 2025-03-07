@@ -14,7 +14,7 @@
             "ocean_from_initialization" : "on",
             "coupler_from_initialization": "on",
             "agcm_from_initialization" : "on",
-            "supported_models": ["canesm6_p1"],   
+            "supported_models": ["canesm6_p1-amip"],   
             "postproc_profile" : "postproc_amip",         
             "components": {
                 "CanAM": {
@@ -59,29 +59,6 @@
                                 "cancpl_river_param_file": ""
                             }
                         }
-                    }
-                },
-                "CanNEMO": {
-                    "config" : "CCC_CanCPL_eORCA1_SAS",
-                    "config_dir" : "ocn/CCC_CanCPL_eORCA1_SAS/EXPREF",
-                    "namelists": {
-                        "namelist_cfg" : {
-                            "nammpp" : {
-                                "jpni" : -1,
-                                "jpnj" : -1
-                            },
-                            "namdom": {
-                                "rn_Dt": 2700
-                            }
-                        }
-                    },
-                    "input_files" : {
-                        "sst_data_y${yearc}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_sst_gp_eorca1_y${yearc}.nc",
-                        "siconc_data_y${yearc}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_siconc_gp_eorca1_y${yearc}.nc",
-                        "simass_data_y${yearc}.nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y${yearc}.nc"
-                    },
-                    "output_files": {
-                        "${runid}_1m_*[0-9]_*[0-9]*_sas.nc": "1m_sas"
                     }
                 }
             }
