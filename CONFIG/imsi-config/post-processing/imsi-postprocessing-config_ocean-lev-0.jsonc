@@ -32,8 +32,7 @@
                 "nemo_physical_rtd_exe" :  "nemo_physical_rtd.exe",  // remove? (hardcoded in canesm_nemo_runtime_diag.sh)
                 "nemo_ice_rtd_exe" :  "nemo_ice_rtd.exe", // remove? (hardcoded in canesm_nemo_runtime_diag.sh)
                 "nemo_carbon": "on",
-                "nemo_carbon_rtd_exe": "nemo_carbon-cmoc_rtd.exe", // remove? (hardcoded in canesm_nemo_runtime_diag.sh)
-                "nemo_config": "CCC_CanCPL_eORCA1_ICE_CMOC"  // duplicate with config in cannemo6_p1 - remove??
+                "nemo_carbon_rtd_exe": "nemo_carbon-cmoc_rtd.exe" // remove? (hardcoded in canesm_nemo_runtime_diag.sh)
             },
 
             "file_handling" : {
