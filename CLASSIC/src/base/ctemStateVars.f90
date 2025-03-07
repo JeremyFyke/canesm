@@ -101,8 +101,10 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: emit_pm25    !< particulate matter less than 2.5 um in diameter
     real, dimension(nlat,nmos,icc) :: emit_tpm     !< total particulate matter
     real, dimension(nlat,nmos,icc) :: emit_tc      !< total carbon
-    real, dimension(nlat,nmos,icc) :: emit_oc      !< organic carbon
     real, dimension(nlat,nmos,icc) :: emit_bc      !< black carbon
+    real, dimension(nlat,nmos,icc) :: emit_oc      !< organic carbon
+    real, dimension(nlat,nmos,icc) :: emit_so2     !< sulfur dioxide
+    real, dimension(nlat)          :: elcgrow      !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
     real, dimension(nlat,nmos,icc) :: burnvegf     !< per PFT fraction burned of that PFT's area
     real, dimension(nlat,nmos,icc) :: smfuncveg    !<
     real, dimension(nlat,nmos,icc) :: bterm        !< biomass term for fire probabilty calc
@@ -199,7 +201,7 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: fNvol                 !< grid averaged total N volatilization from ammonium pool (\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos) :: gavglai               !< grid averaged green leaf area index
     real, dimension(nlat,nmos) :: co2conc               !< ATMOS. CO2 CONC. IN PPM
-    real, dimension(nlat,nmos) :: ch4conc               !<
+    real, dimension(nlat,nmos) :: ch4conc               !< atmospheric methane concentration \f$kg c/m^2\f$
     real, dimension(nlat,nmos) :: canres                !<
     real, dimension(nlat,nmos) :: vgbiomas              !< grid averaged vegetation biomass, \f$kg c/m^2\f$
     real, dimension(nlat,nmos) :: gavgltms              !< grid averaged litter mass, \f$kg c/m^2\f$
@@ -457,9 +459,14 @@ module ctemStateVars
     real, dimension(ilg,icc) :: emit_pm25  !< particulate matter less than 2.5 um in diameter (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_tpm   !< total particulate matter (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_tc    !< total carbon (kg <species> $m^{-2}$$s^{-1}$)
-    real, dimension(ilg,icc) :: emit_oc    !< organic carbon (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_bc    !< black carbon (kg <species> $m^{-2}$$s^{-1}$)
-    real, dimension(ilg)   :: burnfrac   !< areal :: fraction burned due to fire for every grid cell (%)
+    real, dimension(ilg,icc) :: emit_oc    !< organic carbon (kg <species> $m^{-2}$$s^{-1}$)
+    real, dimension(ilg,icc) :: emit_so2   !< sulfur dioxide (kg <species> $m^{-2}$$s^{-1}$)
+    real, dimension(ilg,icc) :: fiengat    !< fire energy per PFT \f$J\f$
+    real, dimension(ilg)     :: fabgat     !< fire area burned \f$km^2\f$
+    real, dimension(ilg)     :: elcggat    !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
+    real, dimension(ilg,icc) :: nmfigat    !< number of fires per grid cell
+    real, dimension(ilg)     :: burnfrac   !< areal :: fraction burned due to fire for every grid cell (%)
     real, dimension(ilg,icc) :: burnvegf   !< per PFT fraction burned of that PFT's area
     real, dimension(ilg,icc) :: smfuncveg  !<
     real, dimension(ilg)   :: popdin     !< population density (people / \f$km^2\f$)
@@ -984,8 +991,9 @@ contains
     vrot%emit_pm25 = 0.0
     vrot%emit_tpm = 0.0
     vrot%emit_tc = 0.0
-    vrot%emit_oc = 0.0
     vrot%emit_bc = 0.0
+    vrot%emit_oc = 0.0
+    vrot%emit_so2 = 0.0
     vrot%burnvegf = 0.0
     vrot%leafns2s = 0.0
     vrot%stemns2s = 0.0
@@ -1300,8 +1308,10 @@ contains
     print *, 'emit_pm25 ', vrot%emit_pm25
     print *, 'emit_tpm ', vrot%emit_tpm
     print *, 'emit_tc ', vrot%emit_tc
-    print *, 'emit_oc ', vrot%emit_oc
     print *, 'emit_bc ', vrot%emit_bc
+    print *, 'emit_oc ', vrot%emit_oc
+    print *, 'emit_so2 ', vrot%emit_so2
+    print *, 'elcg ', vrot%elcgrow
     print *, 'burnvegf ', vrot%burnvegf
     print *, 'smfuncveg ', vrot%smfuncveg
     print *, 'bterm ', vrot%bterm
@@ -1579,8 +1589,13 @@ contains
     print *, 'emit_pm25 ', vgat%emit_pm25
     print *, 'emit_tpm ', vgat%emit_tpm
     print *, 'emit_tc ', vgat%emit_tc
-    print *, 'emit_oc ', vgat%emit_oc
     print *, 'emit_bc ', vgat%emit_bc
+    print *, 'emit_oc ', vgat%emit_oc
+    print *, 'emit_so2 ', vgat%emit_so2
+    print *, 'fien ', vgat%fiengat
+    print *, 'fab ', vgat%fabgat
+    print *, 'elcg ', vgat%elcggat
+    print *, 'nmfi ', vgat%nmfigat
     print *, 'burnfrac ', vgat%burnfrac
     print *, 'burnvegf ', vgat%burnvegf
     print *, 'smfuncveg ', vgat%smfuncveg
