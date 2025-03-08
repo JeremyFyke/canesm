@@ -60,6 +60,11 @@
                             }
                         }
                     }
+                },
+                "CanNEMO": {
+                    "forcing": {
+                        "ocean_forcing": ""
+                    }
                 }
             }
         }
