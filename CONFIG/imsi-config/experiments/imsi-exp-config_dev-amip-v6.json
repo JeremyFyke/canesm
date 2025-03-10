@@ -14,7 +14,7 @@
             "ocean_from_initialization" : "on",
             "coupler_from_initialization": "on",
             "agcm_from_initialization" : "on",
-            "supported_models": ["canesm6_p1-amip"],   
+            "supported_models": ["canam6_p1-sas"],   
             "postproc_profile" : "postproc_amip",         
             "components": {
                 "CanAM": {
