@@ -1,10 +1,10 @@
 {
     "models" : {
-        "canesm6_p1-amip": {
+        "canam6_p1-sas": {
             "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
-            "short_name": "canesm6_p1-amip",
-            "inherits_from": ["basemodel", "canam6_p1-classic", "cannemo6_p1-amip"],
+            "short_name": "canam6_p1-sas",
+            "inherits_from": ["basemodel", "canam6_p1-classic", "cannemo6_p1-sas"],
             "description" : "Canadian Earth System Model version 6",
             "Scientifically_validated" : "False",
             "repository_tag": "v6.0-a2",

@@ -17,8 +17,10 @@ else
     nemo_from_rest="off"
 fi
 mod_nl namelist_cfg ln_rstart nn_istate
-mod_nl namelist_top_cfg ln_rsttr
-
+if [ -e namelist_top_cfg ]; then
+    # we don't use the top file in AMIP + SAS mode
+    mod_nl namelist_top_cfg ln_rsttr
+fi
 
 if [[ "$nemo_from_rest" == "off" ]]; then
     if [[ -d NEMORS_IN_tiled ]]; then
