@@ -58,8 +58,7 @@
                     "namelists" : {
                         "nl_coupler_par":{
                             "main_coupler_par" : {
-                                "cancpl_river_route": ".false.",
-                                "cancpl_river_param_file": ""
+                                "cpl_river_route": ".false."
                             }
                         }
                     }
