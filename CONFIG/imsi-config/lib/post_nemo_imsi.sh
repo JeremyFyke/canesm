@@ -3,5 +3,7 @@ nemo_restart_files="ocean.output timing.output ${CanNEMO_EXEC} time.step namelis
 
 for f in $nemo_restart_files; do
     rm -f rs_${f}
-    mv ${f} rs_${f}
+    if [ -e ${f} ]; then
+        mv ${f} rs_${f}
+    fi
 done
