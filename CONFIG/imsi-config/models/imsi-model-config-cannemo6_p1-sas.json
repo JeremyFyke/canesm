@@ -44,18 +44,15 @@
                         "iodef.xml":                {}
                     },
                     "input_files" : {
-                        "sst_data_y${yearc_m1}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_sst_gp_eorca1_y${yearc_m1}.nc",
-                        "siconc_data_y${yearc_m1}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_siconc_gp_eorca1_y${yearc_m1}.nc",
-                        "icemass_data_y${yearc_m1}.nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y${yearc_m1}.nc",
-                        "sst_data_y${yearc}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_sst_gp_eorca1_y${yearc}.nc",
-                        "siconc_data_y${yearc}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_siconc_gp_eorca1_y${yearc}.nc",
-                        "icemass_data_y${yearc}.nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y${yearc}.nc",
-                        "sst_data_y${yearc_p1}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_sst_gp_eorca1_y${yearc_p1}.nc",
-                        "siconc_data_y${yearc_p1}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_siconc_gp_eorca1_y${yearc_p1}.nc",
-                        "icemass_data_y${yearc_p1}.nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y${yearc_p1}.nc",
-                        "NEMORS_IN":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_nemors na",
-                        "NEMORS_IN_tiled":"mc_${runid}_${chunk_restart_YYYY}_m${chunk_restart_MM}_tiled_nemors na",
-                        "domain_cfg.nc" : "eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc"
+                        "sst_data_y$(( job_start_YYYY - 1 )).nc": "td_pcmdi-amip-1-1-9-v1-inf99_sst_gp_eorca1_y$(( job_start_YYYY - 1 )).nc",
+                        "siconc_data_y$(( job_start_YYYY - 1 )).nc": "td_pcmdi-amip-1-1-9-v1-inf99_siconc_gp_eorca1_y$(( job_start_YYYY - 1 )).nc",
+                        "icemass_data_y$(( job_start_YYYY - 1 )).nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y$(( job_start_YYYY - 1 )).nc",
+                        "sst_data_y${job_start_YYYY}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_sst_gp_eorca1_y${job_start_YYYY}.nc",
+                        "siconc_data_y${job_start_YYYY}.nc": "td_pcmdi-amip-1-1-9-v1-inf99_siconc_gp_eorca1_y${job_start_YYYY}.nc",
+                        "icemass_data_y${job_start_YYYY}.nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y${job_start_YYYY}.nc",
+                        "sst_data_y$(( job_start_YYYY + 1 )).nc": "td_pcmdi-amip-1-1-9-v1-inf99_sst_gp_eorca1_y$(( job_start_YYYY + 1 )).nc",
+                        "siconc_data_y$(( job_start_YYYY + 1 )).nc": "td_pcmdi-amip-1-1-9-v1-inf99_siconc_gp_eorca1_y$(( job_start_YYYY + 1 )).nc",
+                        "icemass_data_y$(( job_start_YYYY + 1 )).nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y$(( job_start_YYYY + 1 )).nc"
                     },
                     "output_files": {
                         "${runid}_1m_*[0-9]_*[0-9]*_sas.nc": "1m_sas"
