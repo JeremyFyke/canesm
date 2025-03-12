@@ -277,9 +277,12 @@
                                                ! are set to ap_rkmn (value for momentum). Default is "equal" as of CanAM-5.2
       
       ! Affects deep convection scheme
-      scheme_deep_conv = "ZM"                  ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
-                                               ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
-
+      scheme_deep_conv = "AED"                  ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
+                                                ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
+      ! Affecrs shallow convection scheme 
+      scheme_shallow_conv = "AM"                ! Character string indicating the choice of the shallow convection scheme.
+                                                ! Options are VSM (von Salzen & McFarlane scheme), 
+                                                ! AM (Abraham & McFarlane scheme)
 /
 
 ! Set configurations used to debug CanAM
@@ -317,7 +320,7 @@
       ap_amu = 4.5                  ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
       ap_aphi = 4.E-04              ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
       ap_deep_conv_vmasfc = 1.0     ! virtual mass parameter (cldprpcaed.F90)
-      ap_deep_conv_dragfac = 2e-4   ! momentum drag factor caused by the vertical motions of the deep convection cells (cldprpcaed.F90)
+      ap_deep_conv_dragfac = 1e-4   ! momentum drag factor caused by the vertical motions of the deep convection cells (cldprpcaed.F90)
       ap_deep_conv_c0sund = 2e-2    ! inverse length scale to obtain conversion rates of water vapour to liquid (cldprpcaed.F90)
       ap_deep_conv_qlthres = 5e-4   ! condensate mixing ratio threshold for precipitation production (cldprpcaed.F90)
       ap_deep_conv_wrkthres = 10.   ! minimal required energy for deep convection (closur10aed.F90)
@@ -327,12 +330,17 @@
       ap_deep_conv_tscalfac = 1.0   ! Sacling factor in dynamical depletion timescale of deep convection (closur10aed.F90)
       ap_deep_conv_mfref = 0.005    ! Reference mass flux through a deep convective cell (closur10aed.F90)
       ap_deep_conv_depmin = 0       ! Minimal deep convective cloud height in order to initiate the deep convection code (closur10aed.F90)
-      ap_deep_conv_scale_cvmc = 1.0 ! Scaling factor to scale the contribution of deep convection to the variance of statistical cloud scheme (conv17.F90)
-      ap_deep_conv_mudyn = 0.5      ! dynamical entrainment scaling in updraft (cldprpcaed.F90)
+      ap_deep_conv_scale_cvmc = 0.0 ! Scaling factor to scale the contribution of deep convection to the variance of statistical cloud scheme (conv17.F90)
+      ap_deep_conv_mudyn = 0.33333  ! dynamical entrainment scaling in updraft (cldprpcaed.F90)
+      ap_deep_conv_lambw = 2.5      ! Minimum is 4/pi, Maximum 12/pi
+      ap_deep_conv_wmin = 0.5       ! Minimum vertical wind speed
+
+      ap_shallow_conv_vmasfc = 1.5
+    
       
       ! Gravity Wave
-      ap_gwd_fcrit = 0.22  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
-      ap_gwd_gphil = 1.0   ! topographic sharpness parameter (gwdfl17) \f$[]\f$
+      ap_gwd_fcrit = 0.35  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
+      ap_gwd_gphil = 2.0   ! topographic sharpness parameter (gwdfl17) \f$[]\f$
       ap_gwd_cdblk2d = 1.0 ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
       ap_gwd_cdblk3d = 0.5 ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
 
