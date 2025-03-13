@@ -78,7 +78,19 @@
 
  &gem_cfgs
   phy_rstr_anydate_l = .false.
-  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20',
+  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'SSA,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'SSC,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'DUA,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'DUC,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'DMS,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'SO2,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'SO4,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'BCO,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'BCY,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'OCO,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'OCY,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+                'CO2,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
 /
 
  &dyn_fisl
