@@ -44,6 +44,8 @@
                         "iodef.xml":                {}
                     },
                     "input_files" : {
+                        "NEMORS_IN": "mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_nemors na nocp=off",
+                        "NEMORS_IN_tiled": "mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_tiled_nemors na nocp=off",
                         "sst_data_y$(( job_start_YYYY - 1 )).nc": "td_pcmdi-amip-1-1-9-v1-inf99_sst_gp_eorca1_y$(( job_start_YYYY - 1 )).nc",
                         "siconc_data_y$(( job_start_YYYY - 1 )).nc": "td_pcmdi-amip-1-1-9-v1-inf99_siconc_gp_eorca1_y$(( job_start_YYYY - 1 )).nc",
                         "icemass_data_y$(( job_start_YYYY - 1 )).nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y$(( job_start_YYYY - 1 )).nc",
