@@ -56,7 +56,9 @@ climato_target=${gem_input_dir}/cfg_0000/CLIMATO
 mkdir -p $(dirname $geophy_target)
 mkdir -p $(dirname $analysis_target)
 cp -L geophy_inputs $geophy_target
-ln -s $(pwd)/analysis.fst $analysis_target
+if [ -e tmp_emis_anal ]; then
+    ln -s $(pwd)/analysis.fst $analysis_target
+fi
 ln -s $(pwd)/canam_gem_climato.fst $climato_target
 
 #~~~~~~~~~~~~~~~~~
