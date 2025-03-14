@@ -512,20 +512,7 @@
                             "queue": "development"
                         }
                     },
-                    "rebuild_ocean_tiles" : {
-                        "resources" :{
-                            "machine" : "ppp5",
-                            "wallclock" : "240",
-                            "queue": "development"
-                        }
-                    },
                     "agcm_runtime_diag" : {
-                        "resources" : {
-                            "machine" : "ppp5",
-                            "queue": "development"
-                        }
-                    },
-                    "ocean_runtime_diag" : {
                         "resources" : {
                             "machine" : "ppp5",
                             "queue": "development"
@@ -538,12 +525,6 @@
                         }
                     },
                     "split_agcm_files" : {
-                        "resources" : {
-                            "machine" : "ppp5",
-                            "queue": "development"
-                        }
-                    },
-                    "ocean_diag" : {
                         "resources" : {
                             "machine" : "ppp5",
                             "queue": "development"
