@@ -64,8 +64,8 @@
                         "iodef.xml":                {}
                     },
                     "input_files" : {
-                        "NEMORS_IN":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_nemors na",
-                        "NEMORS_IN_tiled":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_tiled_nemors na",
+                        "NEMORS_IN":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_nemors na nocp=off",
+                        "NEMORS_IN_tiled":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_tiled_nemors na nocp=off",
                         "domain_cfg.nc" : "eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc",
                         "runoffs.nc" : "friver_omon_canesm5-nemo4-picontrol_120101-125012_clim.nc",
                         "zdfiwm_forcing.nc": "urdy_eorca1_zdfiwm.nc",
