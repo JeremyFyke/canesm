@@ -20,7 +20,7 @@ if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
     # check if river routing is running
     # NOTE: this could be avoided if we make assuptions about filenaming in the
     #   the coupler restart
-    cancpl_river_route=$( get_namelist_var cancpl_river_route nl_coupler_par )
+    cancpl_river_route=$( get_namelist_var cpl_river_route nl_coupler_par )
     if [[ "$cancpl_river_route" == ".true." ]]; then
         # get the river restart file
         rm -f cpl_river_restart.nc

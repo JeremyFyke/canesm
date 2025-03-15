@@ -56,7 +56,9 @@ climato_target=${gem_input_dir}/cfg_0000/CLIMATO
 mkdir -p $(dirname $geophy_target)
 mkdir -p $(dirname $analysis_target)
 cp -L geophy_inputs $geophy_target
-ln -s $(pwd)/analysis.fst $analysis_target
+if [ -e tmp_emis_anal ]; then  #def a hack that I don't like too much as it won't report failures for times we expect tmp_emis_anal to exist
+    ln -s $(pwd)/analysis.fst $analysis_target
+fi
 ln -s $(pwd)/canam_gem_climato.fst $climato_target
 
 #~~~~~~~~~~~~~~~~~
