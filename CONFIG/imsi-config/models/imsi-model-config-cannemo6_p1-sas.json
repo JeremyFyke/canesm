@@ -54,7 +54,8 @@
                         "icemass_data_y${job_start_YYYY}.nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y${job_start_YYYY}.nc",
                         "sst_data_y$(( job_start_YYYY + 1 )).nc": "td_pcmdi-amip-1-1-9-v1-inf99_sst_gp_eorca1_y$(( job_start_YYYY + 1 )).nc",
                         "siconc_data_y$(( job_start_YYYY + 1 )).nc": "td_pcmdi-amip-1-1-9-v1-inf99_siconc_gp_eorca1_y$(( job_start_YYYY + 1 )).nc",
-                        "icemass_data_y$(( job_start_YYYY + 1 )).nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y$(( job_start_YYYY + 1 )).nc"
+                        "icemass_data_y$(( job_start_YYYY + 1 )).nc": "td_orap5-piomas-v1_icemass_gp_eorca1_y$(( job_start_YYYY + 1 )).nc",
+                        "domain_cfg.nc": "eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc"
                     },
                     "directory_packing": {
                         "nemors": "${runid}_*[0]${nemo_end_step}_restart.nc ${runid}_*[0]${nemo_end_step}_restart_ice.nc rs_ocean.output rs_namelist* rs_timing.output rs_${CanNEMO_EXEC} rs_time.step"

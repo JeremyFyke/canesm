@@ -51,7 +51,7 @@
                         "srf_analysis_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/classic_ctem_init_4amip.fst"
                     },
                     "env_params" : {
-                        "amip_bc_mode": -1
+                        "cpl_bc_to_gem": ".true."
                     }
                 },
                 "CanCPL": {
