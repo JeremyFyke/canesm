@@ -10,15 +10,17 @@
  steps=5,hour,<0,laststep,isbeg_hr>;
  steps=6,hour,<0,laststep,outfreq>;
  steps=7,hour,<0,laststep,3>;
+ steps=8,hour,<0,laststep,6>;
 
  sortie([ME,P0,PN,TT,GZ,HU,HR,UU,VV,WW,PX,SSA,SSC,DUA,DUC,DMS,SO2,
-         SO4,BCO,BCY,OCO,OCY,CO2]                               , grid, 1, levels, 1, steps, 6)
+         SO4,BCO,BCY,OCO,OCY,CO2]                               , grid, 1, levels, 1, steps, 8)
 
  sortie_p([LA,LO,DX,GMSK,FLND,FLKU,FLKR,DZG,PORG,DPTH]          , grid, 1, levels, 1, steps, 1)
 
  sortie_p([SRHN,SRHX,STMX,STMN,SWX,SWXU,SWXV,BEGK,BWGK,HBL,ILMO,
            WTAB,BDTF,BETF,BRFR,C3CR,C3GR,C3PF,C4CR,
-           C4GR,C4PF,CLND,CRPF,GRSF,NDTF,NETF,TREE,VEGF]         , grid, 1, levels, 1, steps, 2)
+           C4GR,C4PF,CLND,CRPF,GRSF,NDTF,NETF,TREE,VEGF,
+           LUIN,LUIM,LRIM,TSLK,T0LK,LZIC]                       , grid, 1, levels, 1, steps, 2)
 
  sortie_p([CVEG,CDEB,CHUM,CLAI,CVGL,CVGS,CVGR,CURF,CPRD,NNH4,
            NNO3,NVEG,NDEB,NHUM,NVLE,NVRO,NVST,VMAX,SMFC]             , grid, 1, levels, 1, steps, 3)
@@ -26,17 +28,18 @@
  sortie_p([QFSO,FSGI,FSGO,BEGO,BEGI,BWGO,QFSL,PSLL,RAIL,RFOL,
            ROFL,SLIM,SNOL,UFSI,UFSO,VFSO,VFSI,CO2L]             , grid, 1, levels, 1, steps, 5)
 
- sortie_p([ALMC,ALMX,GTL,LWC,IWC,HPO,H2O,CLD,RH,CLW,CIC,CVAR,
-           OMET,TROP,SICN,SIC,FARE,GTT,SNOT,ANT,FNT,TNT,RHNT,
-           BCNT,REFT,LUIN,LUIM,LRIM,TSLK,T0LK,LZIC,ECO2,GR,TBAS,
-           GT,GTA,SNO,WSNO,ZPND,REF,BCSN,DEPB,AN,RHON,TV,TN,
-           WVL,WVF,MV,TFX,QFX,CHFX,CQFX,CBML,PBLT,TCV,PBLH,TG,
-           WGL,WGF,VSXX,FTOX,FTOY,TDOX,TDOY,FCOO]                , grid, 1, levels, 1, steps, 6)
+ sortie_p([GTL,SICN,SIC,FARE,GTT,SNOT,ANT,FNT,TNT,RHNT,
+           BCNT,REFT,ECO2,GR,FCOO]                              , grid, 1, levels, 1, steps, 6)
 
 sortie_p([SWI,SRHI,PCPI,PCNI,PCCI,QFSI,QFNI,QFVI,UFII,VFII,HFLI,
           HFSI,FDLL,FLGI,FSSI,FSIG,FSCI,FGCI,FLCI,FSOI,FSRI,OLRI,
           OLCI,FRCI,PWTI,CLDL,CLWI,CICI,BLTI,PSMI,CDCI,CSCI,GTL,
           TCDI,BCDI,STL,STDL,SUL,SVL]                           , grid, 1, levels, 1, steps, 7)
+
+ sortie_p([CLD,RH,CLW,CIC,OMET,TBAS,TN,TV,
+           WVL,WVF,MV,TFX,QFX,CHFX,CQFX,CBML,PBLT,TCV,PBLH,TG,WGL,WGF,
+           VSXX,TROP,FTOX,FTOY,TDOX,TDOY,SNO,WSNO,ZPND,REF,BCSN,DEPB,AN,
+           RHON,GT,GTA]                                       , grid, 1, levels, 1, steps, 8)
 
  sortie_p([DR,FSO,FSG,FSD,FSV,FSS,FSDC,FSSC,FDLC,OLR,OLRC,FLAM,
            FLAN,OFSG,HSEA,FDL,FLG,FSLO,CLDT,CLDO,CLDA,FSR,FSRC,
@@ -72,7 +75,8 @@ sortie_p([SWI,SRHI,PCPI,PCNI,PCCI,QFSI,QFNI,QFVI,UFII,VFII,HFLI,
  sortie_p([QFSL,BEGL,BWGL]                                         , grid, 1, levels, 1, steps, 5, accum)
   
  sortie_p([VTAU]                                                  , grid, 1, levels, 1, steps, 6, accum)
- 
- sortie_p([3H01,3H02,3H03,3H04,3H05,3H06,3H07,3H08,3H09,3H10,3H11,
+
+  sortie_p([3H01,3H02,3H03,3H04,3H05,3H06,3H07,3H08,3H09,3H10,3H11,
            3H12,3H13,3H14,3H15,3H16,3H17,3H18,3H19,3H20,3H21,3H22,
            3H23,3H24,3H25,3H26,3H27,3H28,3H29,3H30,3H31,3H32,3H33] , grid, 1, levels, 1, steps, 7, accum)
+ 
