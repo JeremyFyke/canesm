@@ -14,8 +14,6 @@
                 "override_experiment_id" :  "",             
                 "override_subexperiment_id" :  "",          
                 "add_cccma_vars" :  "0" ,
-                "with_dump_nc" :  0,  // should go in file_handling?
-                "with_del_nc" :  0 ,  // should go in file_handling?
                 "ncconv_commit" : "",  // remove?
                 "ncconv_exptab_src" : "${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt", 
                 "ncconv_exptab_commit" : "",
@@ -52,6 +50,8 @@
                 "with_del_tser"     : 1,
                 "with_load_tser"    : 0,  // remove?
                 "with_dump_diag"    : 0,
+                "with_dump_nc" :  0,  // should go in file_handling?
+                "with_del_nc" :  0 ,  // should go in file_handling?
                 "tser_load_vars"    : "",  // remove?
                 "keep_old_rtdiag"   : "off", // duplicate with runtime_diagnostics? where should this go?
 

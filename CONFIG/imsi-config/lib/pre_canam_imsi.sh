@@ -45,7 +45,6 @@ fi
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Process inputs for GEM to pick up
 source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_physics_forcings.sh
-source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_restart.sh
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Store GEM's GEOPHY file in the expected location
@@ -56,10 +55,10 @@ climato_target=${gem_input_dir}/cfg_0000/CLIMATO
 mkdir -p $(dirname $geophy_target)
 mkdir -p $(dirname $analysis_target)
 cp -L geophy_inputs $geophy_target
-if [ -e tmp_emis_anal ]; then  #def a hack that I don't like too much as it won't report failures for times we expect tmp_emis_anal to exist
-    ln -s $(pwd)/analysis.fst $analysis_target
-fi
+ln -s $(pwd)/analysis.fst $analysis_target
 ln -s $(pwd)/canam_gem_climato.fst $climato_target
+
+source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_restart.sh
 
 #~~~~~~~~~~~~~~~~~
 # Update counters

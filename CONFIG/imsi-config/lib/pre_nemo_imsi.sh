@@ -46,8 +46,7 @@ if [[ "$nemo_from_rest" == "off" ]]; then
     #   echo filelist | get first entry in list | using '_' as the deliminter, get first two fields, joined
     #   rs_files="EXP1_00000008_restart_00001.nc EXP1_00000008_restart_00002.nc .."
     #       rs_prefix=EXP1_00000008
-    rs_prefix_list=$(echo "$rs_files" | cut -d' ' -f1 | cut -d'_' -f1-2)
-    rs_prefix=($rs_prefix_list)
+    rs_prefix=$(echo $rs_files | cut -d' ' -f1 | cut -d'_' -f1-2)
 
     # apply to namelists so nemo picks up the right restart files
     cn_ocerst_in=${rs_prefix}_restart
