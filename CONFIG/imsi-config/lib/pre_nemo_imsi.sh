@@ -53,7 +53,7 @@ if [[ "$nemo_from_rest" == "off" ]]; then
     cn_icerst_in=${rs_prefix}_restart_ice
     mod_nl namelist_cfg cn_ocerst_in
     mod_nl namelist_ice_cfg cn_icerst_in
-    if [ -e namelist_top_cfg ]; then  #def a hack that I don't like too much as it won't report failures for times we expect namelist_top_cfg to exist
+    if (( USE_SAS == 0 )); then
         cn_trcrst_in=${rs_prefix}_restart_trc
         mod_nl namelist_top_cfg cn_trcrst_in
     fi

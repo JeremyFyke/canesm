@@ -23,7 +23,8 @@
                         "GEM_NGRIDS": 2,
                         "NEWDATE_OPTIONS": "year=365_day",
                         "phys_restart_type": "fst",
-                        "ilev": 49
+                        "ilev": 49,
+                        "USE_SAS": 0
                     },
                     "namelists" : {
                         "model_settings.nml"  : {},

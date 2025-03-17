@@ -12,6 +12,9 @@
                 "CanAM": {
                     "input_files":{
                         "gemdyn_init_file" : "/space/hall5/sitestore/eccc/crd/ccrn/forcing/data/CanRCM/era5data/era5_6hr_${job_start_YYYY}0101.rpn"
+                    },
+                    "env_params":{
+                        "USE_SAS": 1
                     }
                 },
                 "CanCPL": {

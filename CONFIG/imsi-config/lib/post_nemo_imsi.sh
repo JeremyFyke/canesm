@@ -3,7 +3,9 @@ nemo_restart_files="ocean.output timing.output ${CanNEMO_EXEC} time.step namelis
 
 for f in $nemo_restart_files; do
     rm -f rs_${f}
-    if [ -e ${f} ]; then
+    if [ -f ${f} ]; then
         mv ${f} rs_${f}
+    elif [ -L ${f} ]; then
+        cp -f ${f} rs_${f}  #does this work to pick up links and turn into files??
     fi
 done

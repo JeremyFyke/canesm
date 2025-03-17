@@ -49,7 +49,7 @@ function determine_required_compilation(){
         # only use the config if the user hasn't defined the compilation explicitly at the CLI
         case $config in
             ESM)  compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1 ;;
-            AMIP) if [[ "${CanNEMO_CONFIG}" == *"SAS"* ]]; then
+            AMIP) if (( USE_SAS == 1 )) ; then
                      compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1  
                   else
                      compile_agcm=1; compile_coupler=0; compile_candiag=1; compile_nemo=0  
