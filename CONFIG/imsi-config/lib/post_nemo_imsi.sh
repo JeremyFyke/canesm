@@ -3,9 +3,11 @@ nemo_restart_files="ocean.output timing.output ${CanNEMO_EXEC} time.step namelis
 
 for f in $nemo_restart_files; do
     rm -f rs_${f}
-    if [ -f ${f} ]; then
-        mv ${f} rs_${f}
-    elif [ -L ${f} ]; then
-        cp -f ${f} rs_${f}  #does this work to pick up links and turn into files??
+    if [ -e ${f} ]; then  #Might want to rethink this. Only needed because some configs don't have all of the above. If we ditch the rs_ prefix we can specify the file list in directory packing
+        if [ -L ${f} ]; then  #Needed because when SAS is used the log files are symlinks
+            cp -f ${f} rs_${f}
+        else
+            mv ${f} rs_${f}
+        fi
     fi
 done
