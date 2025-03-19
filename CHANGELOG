@@ -1,3 +1,5 @@
+- 2025-03-25: CHange the ocean time step from 45 minutes to 60 minutes
+   - Merges !777
 - 2025-03-25: Further corrections to AGCM restart discontinuities
    - Merges !793
 - 2025-02-20: Fix bug in CLASSIC forcing prep script
