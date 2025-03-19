@@ -1,4 +1,6 @@
-- 2025-03-25: CHange the ocean time step from 45 minutes to 60 minutes
+- 2025-03-25: Add land mask check in coupler and correct grid errors being used by the coupler for NEMO
+   - Merges !765
+- 2025-03-25: Change the ocean time step from 45 minutes to 60 minutes
    - Merges !777
 - 2025-03-25: Further corrections to AGCM restart discontinuities
    - Merges !793
