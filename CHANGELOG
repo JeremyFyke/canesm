@@ -1,9 +1,9 @@
-- 2025-03-25: Set default BACK to ap_facacc=1.0 for v5.2 physics
-- 2025-03-25: Add land mask check in coupler and correct grid errors being used by the coupler for NEMO
+- 2025-03-19: Set default BACK to ap_facacc=1.0 for v5.2 physics
+- 2025-03-19: Add land mask check in coupler and correct grid errors being used by the coupler for NEMO
    - Merges !765
-- 2025-03-25: Change the ocean time step from 45 minutes to 60 minutes
+- 2025-03-19: Change the ocean time step from 45 minutes to 60 minutes
    - Merges !777
-- 2025-03-25: Further corrections to AGCM restart discontinuities
+- 2025-03-19: Further corrections to AGCM restart discontinuities
    - Merges !793
 - 2025-02-20: Fix bug in CLASSIC forcing prep script
    - See https://gitlab.science.gc.ca/CanESM/CanAM/-/commit/3ee50529322589bcdedd5620e1e5467a11d1bc93
