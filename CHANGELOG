@@ -1,5 +1,18 @@
+- 2025-03-19: Set default BACK to ap_facacc=1.0 for v5.2 physics
+- 2025-03-19: Add land mask check in coupler and correct grid errors being used by the coupler for NEMO
+   - Merges !765
+- 2025-03-19: Change the ocean time step from 45 minutes to 60 minutes
+   - Merges !777
+- 2025-03-19: Further corrections to AGCM restart discontinuities
+   - Merges !793
+- 2025-02-20: Fix bug in CLASSIC forcing prep script
+   - See https://gitlab.science.gc.ca/CanESM/CanAM/-/commit/3ee50529322589bcdedd5620e1e5467a11d1bc93
+- 2025-02-18: Add CanESM6 CI
+   - Merges !744
+- 2025-02-11: Correct configuration miss in CONFIG/ESM/canesm.cfg that was resulting in incorrect ap_facacc settings:
+   - See https://gitlab.science.gc.ca/CanESM/CanESM5/-/commit/dbbac2d9f817f5905fcbdf45fce9556581f18043
 - 2025-02-07: Update ocean infrastructure to support quarter degree dev
-    - Merges !757 & !746
+   - Merges !757 & !746
 - 2025-02-07: Update default AGCM restart method to fst
    - Mergest !769
 - 2025-02-06: Revert AGCM adjustable params to 5.2 starting place to reflect improvements caused
