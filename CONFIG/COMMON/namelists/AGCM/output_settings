@@ -1,0 +1,59 @@
+ grid=1,model;
+
+ levels=1,eta,-1;
+ levels=2,pres,[1000.,925.,850.,775.,700.,600.,500.,400.,300.,250.,200.,150.,100.,70.,50.,30.,20.,15.,10.,6.,4.,2.,1.];
+
+ steps=1,hour,0;
+ steps=2,hour,<0,laststep,israd_hr>;
+ steps=3,hour,<0,laststep,24>;
+ steps=4,month,<0,24,1>;
+ steps=5,hour,<0,laststep,isbeg_hr>;
+ steps=6,hour,<0,laststep,outfreq>;
+
+ sortie([P0,PN,TT,GZ,HU,HR,UU,VV,WW,PX]                         , grid, 1, levels, 1, steps, 6)
+
+ sortie([SSA,SSC,DUA,DUC,DMS,SO2,SO4,BCO,BCY,OCO,OCY,CO2]       , grid, 1, levels, 1, steps, 3)
+
+ sortie_p([LA,LO,DX,GMSK,FLND,FLKU,FLKR,DZG,PORG,DPTH]          , grid, 1, levels, 1, steps, 1)
+
+ sortie_p([SICN,TBAS,GT,GTA,SNO,SIC,AN,RHON,TV,TN,WVL,WVF,MV,TFX,GR,
+           BCSN,GTT,SNOT,REF,QFX,FTOX,FTOY,TDOX,TDOY,FARE,
+           LUIN,LUIM,LRIM,TSLK,T0LK,LZIC,ECO2,FCOO,PHIS,
+           PBLT,TCV,PBLH,TG,WGL,WGF,GTL]                        , grid, 1, levels, 1, steps, 6)
+
+ sortie_p([LWC,IWC,HPO,H2O,CLD,RH,CLW,CIC,CVAR,OMET,ALMC,ALMX,
+           STMX,STMN,SRHN,SRHX,SWX,SWXU,SWXV]                   , grid, 1, levels, 1, steps, 3)
+
+ sortie_p([UFSO,VFSO,UFSI,VFSI,FSGO,FSGI,BEGO,BEGI,RFOL,ROFL,
+           RAIL,SNOL,BWGO,BWGI,SLIM,SWAL,PSLL,CO2L,
+           QFSL,BEGL,BWGL]                                      , grid, 1, levels, 1, steps, 5, accum)
+ sortie_p([SRH,SWA,PWAT,QTPH,QTPF,DR,FSO,FSG,FSD,FSV,FSS,FSSC,FDLC,
+           FSR,FSRC,OLR,OLRC,FSAM,FLAM,FSAN,FLAN,OFSG,
+           FDL,FLG,FSLO,CLDT,CLDO,FSGC,FLGC,FN,SMLT,CLWT,CICT,HFL,HFS,PCP,
+           PCPC,PIVF,PCPN,PIVL,PIN,PIG,QFS,BEG,BWG,UFS,VFS,ST,SQ,SU,SV,
+           FSDC,FSGV,FSGG,FLGV,FLGG,HFSV,HFSG,HFSN,HMFV,HMFN,HFCV,HFCN,
+           QFG,QFN,QFVL,QFVF,BCD,BCS,CAPE,CDCB,CINH,CSCB,TCD,TCS,
+           FSGN,FLGN,ROF,ROFO,ROFV,ROFN,ROVG,WTRV,WTRN,WTRG,OUFS,OVFS,
+           HFLV,HFLN,HFLG,ZN,PSA,FVN,FVG,HSEA,WSNO,
+           SKYG,SKYN,HFCG,QFVG,HMFG,BEGK,W055,W110]             , grid, 1, levels, 1, steps, 2, accum)
+ sortie_p([EAIO,EAIS,EDSL,EDSO,ESFB,ESFO,ESFS,ESTB,ESTO,ESTS,ESVC,ESVE,
+           EAIB,EFIS,EFIB,EFIO,SDHP,SDO3,SLHP,SLO3,SSHP,SSO3,
+           WDD4,WDD6,WDDB,WDDD,WDDO,WDDS,WDL4,WDL6,WDLB,WDLD,WDLO,WDLS,
+           WDS4,WDS6,WDSB,WDSD,WDSO,WDSS,WDDA,WDDC,WDLA,WDLC,WDSA,WDSC,
+           DD4,DD6,DDB,DDD,DDO,DDS,DDA,DDC,DOX4,DOXD,NOXD,
+           ESD,ESDA,ESDC,DUWD,DUST,DUTH,USMK,FALL,FA10,FA1,FA2,
+           GUST,ZSPD,VGFR,SMFR,
+           ZPND,GA,GFLX,HBL,ILMO,PET,ROFB,ROFS,UE,WTAB,
+           VIXX,XFXX,XKXX,XLXX]                                 , grid, 1, levels, 1, steps, 2, accum)
+ sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+           CFLV,CFLD,CFLH,CBRN,CFRH,CFHT,CFLF,CFRD,CFRG,CFRM,CVGL,
+           CVGS,CVGR,CFNL,CFNS,CFNR,CH4H,WFRA,CW1D,FCOL,CURF,BRFR,
+           C3CR,C4CR,CRPF,C3GR,C4GR,GRSF,BDTF,BETF,NDTF,NETF,TREE,
+           VEGF,C3PF,C4PF,CLND,CPRD,CFPD,NH4M,NO3M,NVEG,NDEB,NHUM,
+           NVLE,NVRO,NVST,NFBN,NFDE,NFFE,NFGN,NFGF,NFGA,NFNM,NFOX,
+           NFUP,NFVS,NF2O,NFVO,NFLH,MALD,VMAX,SMFC,CH4N,CW2D]   , grid, 1, levels, 1, steps, 3)
+
+ sortie_p([DMC,DMCD,DMCU,SMC]                                   , grid, 1, levels, 1, steps, 3, accum)
+
+ sortie_p([PWM,VMXX]                                            , grid, 1, levels, 1, steps, 4, accum)
+ sortie_p([VSXX]                                                , grid, 1, levels, 1, steps, 4)
