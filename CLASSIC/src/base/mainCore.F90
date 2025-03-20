@@ -54,8 +54,8 @@ contains
     use classStateVars,     only : class_gather, class_rowtile, class_moyr_output, initDiagnosticVars
     use generalUtils,       only : findDaylength, findLeapYears, findCloudiness
     use classGatherScatter, only : classGather, classScatter
-    use ctemGatherScatter,  only : ctems2, ctemg1, ctemg2
-    use ctemUtilities,      only : dayEndCTEMPreparation, accumulateForCTEM, ctemInit
+    use ctemGatherScatter,  only : ctems1, ctems2, ctemg1, ctemg2
+    use ctemUtilities,      only : dayEndCTEMPreparation, accumulateForCTEM
     use ctemDriver,         only : ctem
     use tracerModule,       only : decay14C
     use applyAllometry,     only : allometry
@@ -928,17 +928,6 @@ contains
       ! Occurs once per day, usually, but need a value to start off run with.
       call findPermafrostVars(nmtest, nltest, iday, class_rot, class_gat)
   
-      ! ctem initializations. FLAG: EC - CLASS only runs won't work properly w/o 
-      !                             at least some of what is included in the if-block.
-      !                             E.g. ipeatlandgat is used in CLASS routines.
-      !                             Should review what can be skipped when running CLASS only.
-      !if (ctem_on) then
-  
-        call ctemInit(class_rot, vrot, vgat, ctem_tile, nltest, nmtest)
-        call resetMosaicAccum(vgat, ctem_tile, ilg, ignd)
-  
-      !end if   ! if (ctem_on)
-
     end if ! if (N == 0)
     
     ! ctemg1 converts variables from the 'row' format (nlat, nmos, ...)
@@ -955,8 +944,7 @@ contains
                 ailcgsgat, fcancsgat, fcancgat, & ! Out
                 co2concgat, co2i1cggat, co2i1csgat, co2i2cggat, & ! Out
                 co2i2csgat, xdiffusgat, cfluxcggat, & ! Out
-                cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, & ! Out
-                rmlcgveggat, vcmax0gat, avesmfuncgat, daylgat, dayl_maxgat, & ! Out
+                cfluxcsgat, vcmax0gat, avesmfuncgat, daylgat, dayl_maxgat, & ! Out
                 Cmossmasgat, dmossgat, pddgat, ngleafmasgat, redcoeff_vcmaxgat, & ! Out
                 alvsctmgat, alirctmgat, zolncgat, paicgat, & ! Out
                 cmasvegcgat, slaicgat, ailcggat, & ! Out  
@@ -970,8 +958,7 @@ contains
                 ailcgsrow, fcancsrow, fcancrow, & ! In
                 co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, & ! In
                 co2i2csrow, xdiffus, cfluxcgrow, & ! In
-                cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, & ! In
-                rmlcgvegrow, vcmax0row, avesmfuncrow, daylrow, dayl_maxrow, & ! In
+                cfluxcsrow, vcmax0row, avesmfuncrow, daylrow, dayl_maxrow, & ! In
                 Cmossmasrow, dmossrow, pddrow, ngleafmasrow, redcoeff_vcmaxrow, &
                 alvsctmrow, alirctmrow, zolncrow, paicrow, & ! In
                 cmasvegcrow, slaicrow, ailcgrow, & ! In  
@@ -1176,12 +1163,12 @@ contains
                             CO2I1CSGAT, CO2I2CGGAT, CO2I2CSGAT, CSZGAT, XDIFFUSGAT, SLAIGAT, ICC, &
                             ctem_on, RMATCTEMGAT, FCANCMXGAT, L2MAX, NOL2PFTS, CFLUXCGGAT, &
                             CFLUXCSGAT, CFLUX_GAgat, &
-                            ANCSVEGGAT, ANCGVEGGAT, RMLCSVEGGAT, RMLCGVEGGAT, &
+                            ANCSVEGGAT, ANCGVEGGAT, RMLCSVEGGAT, RMLCGVEGGAT, & !out
                             TCSNOW, GSNOW, ITC, ITCG, ITG, ILG, 1, NML, JLAT, N, ICAN, &
                             IGND, IZREF, ISLFD, NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
-                            NBS, ISNOALB, daylgat, dayl_maxgat, &
-                            ipeatlandgat, ancsmoss, angsmoss, ancmoss, angmoss, &
-                            rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, &
+                            NBS, ISNOALB, daylgat, dayl_maxgat, ipeatlandgat, &
+                            ancsmoss, angsmoss, ancmoss, angmoss, & !out
+                            rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, & !out
                             Cmossmasgat, dmossgat, iday, pddgat, redcoeff_vcmaxgat, &
                             GLEAFMASGAT, NGLEAFMASGAT, Ncycle_on, vcmax0gat, PSISGAT, BIGAT, &
                             DSL, DSLC, RB, avesmfuncgat)
@@ -1243,6 +1230,9 @@ contains
 #endif
 
     if (ctem_on) then
+
+      !> Accumulate variables not already accumulated but which are required by CTEM.
+      call accumulateForCTEM(class_gat, vgat, ctem_tile, nml)
 
       associate( &
       todfrac           => vgat%todfrac,                  & !< real, dimension(:,:)  :!(ilg,icc) 
@@ -1433,9 +1423,6 @@ contains
       annpcprow            => vrot%annpcp,                & !< real, dimension(:,:) : 
       dry_season_lengthrow => vrot%dry_season_length,     & !< real, dimension(:,:) : 
       
-      anmossrow        => vrot%anmoss,                    & !< real, dimension(:,:) : 
-      rmlmossrow       => vrot%rmlmoss,                   & !< real, dimension(:,:) : 
-      gppmossrow       => vrot%gppmoss,                   & !< real, dimension(:,:) : 
       nppmossrow       => vrot%nppmoss,                   & !< real, dimension(:,:) : 
       armossrow        => vrot%armoss,                    & !< real, dimension(:,:) : 
       litrmsmossrow    => vrot%litrmsmoss,                & !< real, dimension(:,:) : 
@@ -1790,10 +1777,7 @@ contains
       gppmossac_t      => ctem_tile%gppmossac_t,       & !< real, dimension(:) : 
       
       peatdepgat       => vgat%peatdep,                & !< real, dimension(:) : 
-      anmossgat        => vgat%anmoss,                 & !< real, dimension(:) : 
-      rmlmossgat       => vgat%rmlmoss,                & !< real, dimension(:) : 
-      gppmossgat       => vgat%gppmoss,                & !< real, dimension(:) : 
-      nppmossgat       => vgat%nppmoss,                & !< real, dimension(:) : 
+      nppmossgat       => vgat%nppmoss,                & !< real, dimension(:) :
       armossgat        => vgat%armoss,                 & !< real, dimension(:) : 
       litrmsmossgat    => vgat%litrmsmoss,             & !< real, dimension(:) : 
       peatSoilCgat     => vgat%peatSoilC,              & !< real, dimension(:) :
@@ -1845,12 +1829,12 @@ contains
                   rmsgat, rmrgat, tltrleafgat, tltrstemgat, &
                   tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                   afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
-                  burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+                  burnfracgat, smfuncveggat, &
                   cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, &
                   fBNFgat, fNdepgat, fNfertgat, fNgasNonFiregat, fNgasFiregat, fNgasgat, fNnetmingat, fNOxgat, fNupgat, fNvegSoilgat, fN2ogat, &
                   cleafgat, cstemgat, crootgat, nppleafgat, nppstemgat, npprootgat, &
-                  lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, popdingat, &
-                  gavgscmsgat, rmlvegaccgat, pftexistgat, ccgat, mmgat, &
+                  dstcemls3gat, popdingat, &
+                  gavgscmsgat, rmlvegaccgat, pftexistgat, &
                   rmsveggat, rmrveggat, rgveggat, vgbiomas_veggat, &
                   gppveggat, nepveggat, nppveggat, &
                   emit_co2gat, emit_cogat, emit_ch4gat, emit_nmhcgat, &
@@ -1863,7 +1847,6 @@ contains
                   wetfdyngat, ch4WetDyngat, ch4soillsgat, &
                   leafns2sgat, stemns2sgat, rootns2sgat, &
                   re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
-                  anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
                   litrmsmossgat, peatdepgat, peatSoilCgat, tracerCO2gat, &
                   bnffreegat, bnfnatgat, bnfantgat, bnftotgat, nstressgat, &
                   soilpHgat, nfertilgat, ndepositgat, nh4_massgat, &
@@ -1924,12 +1907,12 @@ contains
                   rmsrow, rmrrow, tltrleafrow, tltrstemrow, &
                   tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                   afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
-                  burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+                  burnfracrow, smfuncvegrow, &
                   cproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
                   fBNFrow, fNdeprow, fNfertrow, fNgasNonFirerow, fNgasFirerow, fNgasrow, fNnetminrow, fNOxrow, fNuprow, fNvegSoilrow, fN2orow, &
                   cleafrow, cstemrow, crootrow, nppleafrow, nppstemrow, npprootrow, &
-                  lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, dstcemls3row, popdinrow, &
-                  gavgscmsrow, rmlvegaccrow, pftexistrow, ccrow, mmrow, &
+                  dstcemls3row, popdinrow, &
+                  gavgscmsrow, rmlvegaccrow, pftexistrow, &
                   rmsvegrow, rmrvegrow, rgvegrow, vgbiomas_vegrow, &
                   gppvegrow, nepvegrow, nppvegrow, &
                   emit_co2row, emit_corow, emit_ch4row, emit_nmhcrow, &
@@ -1942,7 +1925,6 @@ contains
                   wetfdynrow, ch4WetDynrow, ch4soillsrow, &
                   leafns2srow, stemns2srow,  rootns2srow, &
                   re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
-                  anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
                   litrmsmossrow, peatdeprow, peatSoilCrow, tracerCO2rot, &
                   bnffreerow, bnfnatrow, &
                   bnfantrow, bnftotrow, nstressrow, &
@@ -1986,10 +1968,9 @@ contains
                   tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &! In
                   tracerMossCMassrot, tracerMossLitrMassrot)
       
-      !> Accumulate variables not already accumulated but which are required by CTEM.
-      call accumulateForCTEM(class_gat, vgat, ctem_tile, nml)
-
       if (ncount == nday) then
+
+        todfrac(:, :) = 0.0
 
         ! Find daily averages of accumulated variables for CTEM
         call dayEndCTEMPreparation(vgat, ctem_tile, nml, nday)
@@ -2127,8 +2108,7 @@ contains
                 ailcgsrow, rmatctemrow, &
                 co2concrow, co2i1cgrow, co2i1csrow, co2i2cgrow, &
                 co2i2csrow, xdiffus, slairow, cfluxcgrow, &
-                cfluxcsrow, ancsvegrow, ancgvegrow, rmlcsvegrow, &
-                rmlcgvegrow, canresrow, SDEPROT, ch4concrow, &
+                cfluxcsrow, canresrow, SDEPROT, ch4concrow, &
                 anvegrow, rmlvegrow, prbfrhucrow, &
                 extnprobrow, pfcancmxrow, nfcancmxrow, &
                 stemmassrow, stemmass_NSrow, stemmasssrow, rootmassrow, &
@@ -2172,7 +2152,7 @@ contains
                 annsrplsrow, annpcprow, dry_season_lengthrow, &
                 leafns2srow, stemns2srow, rootns2srow, &
                 re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
-                anmossrow, rmlmossrow, gppmossrow, armossrow, nppmossrow, &
+                armossrow, nppmossrow, &
                 peatdeprow, litrmsmossrow, Cmossmasrow, dmossrow, &
                 peatSoilCrow, pddrow, wetfrac_presrow, &
                 tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
@@ -2225,8 +2205,7 @@ contains
                 ailcgsgat, rmatctemgat, &
                 co2concgat, co2i1cggat, co2i1csgat, co2i2cggat, &
                 co2i2csgat, xdiffusgat, slaigat, cfluxcggat, &
-                cfluxcsgat, ancsveggat, ancgveggat, rmlcsveggat, &
-                rmlcgveggat, canresgat, sdepgat, ch4concgat, &
+                cfluxcsgat, canresgat, sdepgat, ch4concgat, &
                 anveggat, rmlveggat, prbfrhucgat, &
                 extnprobgat, pfcancmxgat, nfcancmxgat, &
                 stemmassgat, stemmassgat_ns, stemmassgat_s, &
@@ -2271,7 +2250,7 @@ contains
                 annsrplsgat, annpcpgat, dry_season_lengthgat, &
                 leafns2sgat, stemns2sgat, rootns2sgat, &
                 re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
-                anmossgat, rmlmossgat, gppmossgat, armossgat, nppmossgat, &
+                armossgat, nppmossgat, &
                 peatdepgat, litrmsmossgat, Cmossmasgat, dmossgat, &
                 peatSoilCgat, pddgat, wetfrac_presgat, &
                 tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
@@ -2319,6 +2298,10 @@ contains
                 fNnetlandveggat, redcoeff_vcmaxgat)
     
       end associate
+
+      call ctems1(ancsvegrow, ancgvegrow, rmlcsvegrow, rmlcgvegrow, &
+                  ilmos, jlmos, nml, &
+                  ancsveggat, ancgveggat, rmlcsveggat, rmlcgveggat)
     end if  ! if (ctem_on)
 
     if (isnoalb == 1) then

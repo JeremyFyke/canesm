@@ -249,44 +249,21 @@ function check_CanAM_compilation_and_store_execs(){
         >&2 echo "Failed to build ${GEM_EXEC}!"
     fi
 
-    # make sure editfst was built.. as we will need this for handling RPN files and put it in
-    #   infrastructure bin directory
-    #   NOTE: currently, the build system results in this being a link so we need to account
-    #       for that here
-    editfst_exists=0
-    find ${GEM_WRK_BINDIR} -type f -name "editfst*" | grep . > /dev/null && editfst_exists=1
-    if (( editfst_exists == 1 )); then
-        echo "Built editfst!"
-        exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "editfst*")
-        exec_path=$(readlink -f $exec_path)
-        store_exec $WRK_DIR/bin $exec_path editfst
-    else
-        >&2 echo "Failed to build editfst!"
-    fi
+   # check if needed FST utilities are built successffully, and if so, save them to appropriate paths
+    fst_tools="editfst pgsm r.fstinfo yydecode yyencode"
+    for fst_tool in ${fst_tools} ; do
+       tool_exists=0
+       find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*" | grep . > /dev/null && tool_exists=1
+       if (( tool_exists == 1 )); then
+          exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
+          exec_path=$(readlink -f $exec_path)
+          store_exec $WRK_DIR/bin $exec_path ${fst_tool}
+          echo "Built ${fst_tool}"
+       else
+          echo "Failed to build ${fst_tool}!"
+       fi
+    done
 
-    # make sure that pgsm was built, which is used for additional processing of fst files
-    #   NOTE: this is ALSO created as a link
-    pgsm_exists=0
-    find ${GEM_WRK_BINDIR} -type f -name "pgsm*" | grep . > /dev/null && pgsm_exists=1
-    if (( pgsm_exists == 1 )); then
-        echo "Built pgsm!"
-        exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "pgsm*")
-        exec_path=$(readlink -f $exec_path)
-        store_exec $WRK_DIR/bin $exec_path pgsm
-    else
-        >&2 echo "Failed to build pgsm!"
-    fi
-
-    # make sure r.fstinfo exists, which gets used to query gem's fst file
-    rfstinfo_exists=0
-    find ${GEM_WRK_BINDIR} -name "r.fstinfo" | grep . > /dev/null && rfstinfo_exists=1
-    if (( rfstinfo_exists == 1 )); then
-        echo "Built r.fstinfo"
-        exec_path=$(find ${GEM_WRK_BINDIR} -name "r.fstinfo")
-        store_exec ${WRK_DIR}/bin $exec_path r.fstinfo
-    else
-        >&2 echo "Failed to build r.fstinfo!"
-    fi
     return 0
 }
 
