@@ -18,12 +18,12 @@
  sortie([ME]                                                    , grid, 1, levels, 1, steps, 1)
  sortie_p([LA,LO,DX,GMSK,FLND,FLKU,FLKR,DZG,PORG,DPTH]          , grid, 1, levels, 1, steps, 1)
 
- sortie_p([SRHN,SRHX,STMX,STMN,SWX,SWXU,SWXV,BEGK,BWGK,HBL,ILMO,
+ sortie_p([SRHN,SRHX,STMX,STMN,SWX,SWXU,SWXV,HBL,ILMO,
            WTAB,LUIN,LUIM,LRIM,TSLK,T0LK,LZIC]                  , grid, 1, levels, 1, steps, 2)
 
- sortie_p([QFSO,FSGI,FSGO,BEGO,BEGI,BWGO,QFSL,PSLL,RAIL,RFOL,
-           ROFL,SLIM,SNOL,UFSI,UFSO,VFSO,VFSI,CO2L,
-           BEGL,BWGL]                                           , grid, 1, levels, 1, steps, 5, accum)
+ sortie_p([UFSO,VFSO,UFSI,VFSI,FSGO,FSGI,BEGO,BEGI,RFOL,ROFL,
+           RAIL,SNOL,BWGO,BWGI,SLIM,SWAL,PSLL,CO2L,
+           QFSL,BEGL,BWGL,QFSO,BEGK,BWGK]                       , grid, 1, levels, 1, steps, 5, accum)
 
  sortie_p([GTL,SICN,SIC,FARE,GTT,SNOT,ANT,FNT,TNT,RHNT,
            BCNT,REFT,ECO2,GR,FCOO]                              , grid, 1, levels, 1, steps, 6)
@@ -67,3 +67,4 @@
  sortie_p([PWM,QHM,QFM,QTM,VMXX]                                   , grid, 1, levels, 1, steps, 4, accum)
 
  sortie_p([VTAU]                                                   , grid, 1, levels, 1, steps, 6, accum)
+
