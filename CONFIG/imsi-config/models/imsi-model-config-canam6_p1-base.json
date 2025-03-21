@@ -27,7 +27,11 @@
                         "USE_SAS": 0
                     },
                     "namelists" : {
-                        "model_settings.nml"  : {},
+                        "model_settings.nml"  : {
+                            "adjustable_parm": {
+                                "ap_facacc": 1.0
+                            }
+                        },
                         "output_settings"     : {},
                         "physics_input_table" : {}
                     },

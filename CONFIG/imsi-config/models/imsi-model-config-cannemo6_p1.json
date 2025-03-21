@@ -30,7 +30,7 @@
                                 "ln_closea" : ".true."
                                 },
                             "namsbc" : {
-                                "nn_fsbc" : "4",
+                                "nn_fsbc" : "3",
                                 "ln_rnf" : ".true.",
                                 "ln_apr_dyn" : ".true."
                                 },

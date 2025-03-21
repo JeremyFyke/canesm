@@ -5,16 +5,12 @@
             
             "canam_diagnostics" : {
                 "with_diag" :  1,
-                //"with_dpar" :  0,  // remove?
                 "with_gcmpak" :  1,
                 "with_fst2cccma": 1,
-                "GEM_TICTAC_FILE": "${CANAMG_FORCINGS_DIR}/v6_a3/gem.tictac_lonlat.rpn",
                 "with_time_series" :  1,
                 "diag2ts_prefix_list" :  "dc",
                 "diag2ts_suffix_list" :  "gp",
                 "agcm_diag_parallel" : 1,
-                // "parallel_io": "on",  // remove?
-                // "diag_basefile" : "canesm_diag_parallel",  // remove?
                 "diag_uxxx" : "dc",
                 "AWK" : "awk", // legacy should be removed from scripting
                 "canam_diag_decks": "delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh xtrachem.sh xtraconv2.sh xtradust_bulk.sh cleanall.sh",
@@ -42,7 +38,6 @@
                 "gpxsave" : "on",    // # =on to save subdaily traces on pressure levels (in xstats5.sh)
                 "dxsave" : "on",      // # =on to save daily zonal (mean) data (in epflux_cmip6.sh and gwdiag_cmip6.sh)
                 "nocleanup" : "off",  // # =on to deactivate cleanall.sh and leave all subdaily files saved as ${flabel}_* on disk
-                // "tdfiles" : "off",  // remove?  // # =on means AGCM creates tendency files, =off does not create them
                 // Model related properies
                 "lrt" : "   63" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
                 "lmt" : "   63" ,// WARNING: These are properties of the model, and must be consistent with what was used. Should be read from a model generated file and not specified here!!
