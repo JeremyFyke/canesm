@@ -26,7 +26,7 @@
            QFSL,BEGL,BWGL,QFSO,BEGK,BWGK]                       , grid, 1, levels, 1, steps, 5, accum)
 
  sortie_p([GTL,SICN,SIC,FARE,GTT,SNOT,ANT,FNT,TNT,RHNT,
-           BCNT,REFT,ECO2,GR,FCOO]                              , grid, 1, levels, 1, steps, 6)
+           BCNT,REFT,ECO2,GR,FCOO,PHIS]                         , grid, 1, levels, 1, steps, 6)
 
  sortie_p([SWI,SRHI,PCPI,PCNI,PCCI,QFSI,QFNI,QFVI,UFII,VFII,HFLI,
            HFSI,FDLL,FLGI,FSSI,FSIG,FSCI,FGCI,FLCI,FSOI,FSRI,OLRI,
