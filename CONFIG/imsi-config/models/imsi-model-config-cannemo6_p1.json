@@ -71,7 +71,7 @@
                         "zdfiwm_forcing.nc": "urdy_eorca1_zdfiwm.nc",
                         "geothermal_heating.nc" : "gh_flux_lucazeau-eorca1.nc",
                         "chlorophyll.nc" : "urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc",
-                        "subbasins.nc" : "urdy_eorca1_subbasins_cmip6_jstart.nc",
+                        "subbasins.nc" : "urgs_eorca1_subbasins.nc",
                         "presatm.nc" : "uncs_orca1_presatm.nc",
                         "bathy.orca.nc" : "uror_nemo4_eorca1_bathy_nomask.nc",
                         "dust.orca.nc" : "uror_nemo4_eorca1_surf_dust_nomask.nc",
