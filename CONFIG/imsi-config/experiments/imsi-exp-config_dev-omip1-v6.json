@@ -10,7 +10,7 @@
             "model_config":"OMIP",
             "parent_runid":"omip1-nemo4.2",
             "parent_branch_time":"1700_m12",
-            "supported_models": ["cannemo51_p1"],   
+            "supported_models": ["cannemo6_p1"],   
             "postproc_profile" : "postproc_omip",
             "components": {
                 "CanNEMO":{
@@ -44,28 +44,40 @@
                             }
                         }
                     },
+
                     "input_files" : {
-                        "humi10m_y${yearc}.nc": "omip6_orca1_corev2_q_10_y${forcing_year}.nc",
-                        "precip_y${yearc}.nc": "omip6_orca1_corev2_ncar_precip_y${forcing_year}.nc",
-                        "qlw_y${yearc}.nc": "omip6_orca1_corev2_ncar_rad_y${forcing_year}.nc",
-                        "qsw_y${yearc}.nc": "omip6_orca1_corev2_ncar_rad_y${forcing_year}.nc",
-                        "runoff_y${yearc}.nc": "omip6_orca1_corev2_runoff_y${forcing_year}.nc",
-                        "snow_y${yearc}.nc": "omip6_orca1_corev2_ncar_precip_y${forcing_year}.nc",
-                        "tair10m_y${yearc}.nc": "omip6_orca1_corev2_t_10_y${forcing_year}.nc",
-                        "uwnd10m_y${yearc}.nc": "omip6_orca1_corev2_u_10_y${forcing_year}.nc",
-                        "vwnd10m_y${yearc}.nc": "omip6_orca1_corev2_v_10_y${forcing_year}.nc"
+                        "apr_y${yearc}.nc": "urdy_eorca1_corev2_slp_nomask_js_y${forcing_year}.nc",
+                        "apr_y$(( yearc + 1 )).nc": "urdy_eorca1_corev2_slp_nomask_js_y$(( forcing_year + 1 )).nc",
+                        "data_1m_potential_temperature_nomask.nc": "urdy_eorca1_omip1_ic_nomask_js.nc",
+                        "data_1m_salinity_nomask.nc" : "urdy_eorca1_omip1_ic_nomask_js.nc",
+                        "humi10m_y${yearc}.nc": "urdy_eorca1_corev2_q_10_nomask_js_y${forcing_year}.nc",
+                        "humi10m_y$(( yearc + 1 )).nc": "urdy_eorca1_corev2_q_10_nomask_js_y$(( forcing_year + 1 )).nc",
+                        "precip_y${yearc}.nc": "urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y${forcing_year}.nc",
+                        "precip_y$(( yearc + 1 )).nc": "urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y$(( forcing_year + 1 )).nc",
+                        "qlw_y${yearc}.nc": "urdy_eorca1_corev2_ncar_rad_nomask_js_y${forcing_year}.nc",
+                        "qlw_y$(( yearc + 1 )).nc": "urdy_eorca1_corev2_ncar_rad_nomask_js_y$(( forcing_year + 1 )).nc",
+                        "qsr_y${yearc}.nc": "urdy_eorca1_corev2_ncar_rad_nomask_js_y${forcing_year}.nc",
+                        "qsr_y$(( yearc + 1 )).nc": "urdy_eorca1_corev2_ncar_rad_nomask_js_y$(( forcing_year + 1 )).nc",
+                        "runoffs.nc": "runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc.001",
+                        "runoff_y${yearc}.nc": "eorca1_corev2_runoff_nomask_js_y${forcing_year}.nc",
+                        "runoff_y$(( yearc + 1 )).nc": "eorca1_corev2_runoff_nomask_js_y$(( forcing_year + 1 )).nc",
+                        "slp_y${yearc}.nc": "urdy_eorca1_corev2_slp_nomask_js_y${forcing_year}.nc",
+                        "slp_y$(( yearc + 1 )).nc": "urdy_eorca1_corev2_slp_nomask_js_y$(( forcing_year + 1 )).nc",
+                        "snow_y${yearc}.nc": "urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y${forcing_year}.nc",
+                        "snow_y$(( yearc + 1 )).nc": "urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y$(( forcing_year + 1 )).nc",
+                        "sss_data": "urdy_eorca1_sss_phc22.2004_08_03_nomask_js.nc",
+                        "tair10m_y${yearc}.nc": "urdy_eorca1_corev2_t_10_nomask_js_y${forcing_year}.nc",
+                        "tair10m_y$(( yearc + 1 )).nc": "urdy_eorca1_corev2_t_10_nomask_js_y$(( forcing_year + 1 )).nc",
+                        "uwnd10m_y${yearc}.nc": "urdy_eorca1_corev2_u_10_nomask_js_y${forcing_year}.nc",
+                        "uwnd10m_y$(( yearc + 1 )).nc": "urdy_eorca1_corev2_u_10_nomask_js_y$(( forcing_year + 1 )).nc",
+                        "vwnd10m_y${yearc}.nc": "urdy_eorca1_corev2_v_10_nomask_js_y${forcing_year}.nc",
+                        "vwnd10m_y$(( yearc + 1 )).nc": "urdy_eorca1_corev2_v_10_nomask_js_y$(( forcing_year + 1 )).nc"
                     },
                     "forcing": {
                         "atmos_forcing": {
                             "iaf_year_offset" : "1947",
                             "iaf_loop_year" : "2009"
                         }
-                    },
-                    "directory_packing":{
-                        "1d_diaptr" : "${runid}_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc"
-                    },
-                    "output_files" : {
-                        "1d_diaptr" : "${model}1d_diaptr"
                     }
                 }
             }
