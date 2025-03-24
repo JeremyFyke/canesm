@@ -1,0 +1,74 @@
+{
+    "experiments" : {
+        "cmip6-omip1":{
+            "experiment_id": "omip1",
+            "subexperiment_id" : "none", 
+            "activity_id": "OMIP",
+            "inherits_from": "",
+            "start_time": "0001",
+            "end_time":"0310",
+            "model_config":"OMIP",
+            "parent_runid":"omip1-nemo4.2",
+            "parent_branch_time":"1700_m12",
+            "supported_models": ["cannemo51_p1"],   
+            "postproc_profile" : "postproc_omip",
+            "components": {
+                "CanNEMO":{
+                    "resources" : {
+                        "mpiprocs" : 320
+                    },
+                    "namelists": {
+                        "namelist": {
+                            "nammpp": {
+                                "jpni": "-1",
+                                "jpnj": "-1"
+                            },
+                            "namsbc_blk" : {
+                                "sn_qsr": "'qsw'         ,        24         , 'SWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '', ''",
+                                "sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .true.    , .false. , 'yearly'  , '' , '', ''",
+                                "sn_humi": "'humi10m'     ,         6         , 'Q_10_MOD',   .true.    , .false. , 'yearly'  , '' , '', ''",
+                                "sn_prec": "'precip'      ,        -1         , 'PRC_MOD' ,   .true.    , .false. , 'yearly'  , '' , '', ''",
+                                "sn_wndi": "'uwnd10m'     ,         6         , 'U_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Uwnd', ''",
+                                "sn_wndj": "'vwnd10m'     ,         6         , 'V_10_MOD',   .true.    , .false. , 'yearly'  , '' , 'Vwnd', ''",
+                                "sn_qlw" : "'qlw'         ,        24         , 'LWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '', ''",
+                                "sn_snow": "'snow'        ,        -1         , 'SNOW'    ,   .true.    , .false. , 'yearly'  , '' , '', ''"},
+                                "sn_slp" : "'slp'          ,          6        , 'SLP'     ,    .true.    , .false. , 'yearly'  , ''        , ''           , '' "
+                            },
+                            "namsbc_apr" : {"sn_apr": " 'apr'          ,          6        , 'SLP'     ,    .true.    , .false. , 'yearly'  , ''        , ''           , '' "},
+                            "namsbc_rnf" : {"sn_rnf": "'runoff'       ,        -1         , 'runoff'  ,   .true.    , .false. , 'yearly'  , '', '', ''",
+                                            "sn_cnf": "'runoff'       ,        -1         , 'socoeff' ,   .true.    , .false. , 'yearly'  , '', '', ''"},
+                            "namsbc_ssr" : {"sn_sss": "'sss_data'              ,        -1.        , 'salinity',    .true.   , .true. , 'yearly'  ,    ''            ,    ''    ,     '' "},
+                            "namtsd"     : {
+                                "sn_tem" : "'data_1m_potential_temperature_nomask',     -1.     ,'votemper',   .true.    , .true. , 'yearly'  ,    ''    ,    ''    ,    '' ",
+                                "sn_sal" : "'data_1m_salinity_nomask'             ,     -1.     ,'vosaline'   ,   .true.    , .true. , 'yearly'  ,    ''    ,    ''    ,    '' "           
+                            }
+                        }
+                    },
+                    "input_files" : {
+                        "humi10m_y${yearc}.nc": "omip6_orca1_corev2_q_10_y${forcing_year}.nc",
+                        "precip_y${yearc}.nc": "omip6_orca1_corev2_ncar_precip_y${forcing_year}.nc",
+                        "qlw_y${yearc}.nc": "omip6_orca1_corev2_ncar_rad_y${forcing_year}.nc",
+                        "qsw_y${yearc}.nc": "omip6_orca1_corev2_ncar_rad_y${forcing_year}.nc",
+                        "runoff_y${yearc}.nc": "omip6_orca1_corev2_runoff_y${forcing_year}.nc",
+                        "snow_y${yearc}.nc": "omip6_orca1_corev2_ncar_precip_y${forcing_year}.nc",
+                        "tair10m_y${yearc}.nc": "omip6_orca1_corev2_t_10_y${forcing_year}.nc",
+                        "uwnd10m_y${yearc}.nc": "omip6_orca1_corev2_u_10_y${forcing_year}.nc",
+                        "vwnd10m_y${yearc}.nc": "omip6_orca1_corev2_v_10_y${forcing_year}.nc"
+                    },
+                    "forcing": {
+                        "atmos_forcing": {
+                            "iaf_year_offset" : "1947",
+                            "iaf_loop_year" : "2009"
+                        }
+                    },
+                    "directory_packing":{
+                        "1d_diaptr" : "${runid}_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc"
+                    },
+                    "output_files" : {
+                        "1d_diaptr" : "${model}1d_diaptr"
+                    }
+                }
+            }
+        }
+    }
+
