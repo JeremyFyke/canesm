@@ -7,13 +7,14 @@
             "components": {
                 "CanNEMO":{
                     "config" : "CCC_ORCA1_LIM_CMOC",
-                    "config_dir" : "ocn/CCC_ORCA1_LIM_CMOC/EXP00",
+                    "config_dir" : "models/ocn/CCC_ORCA1_LIM_CMOC/",
                     "resources" : {
                         "mpiprocs" : 288,
                         "ompthreads" : 1
                     },
                     "namelists" : {
-                        "namelist":{"namrun" : {
+                        "EXP00/namelist":{
+                            "namrun" : {
                                         "ln_clobber" : ".false.",
                                         "nn_istate" : 1
                                     },
@@ -24,27 +25,27 @@
                                         "jpnij" : "288"
                                     }
                                 }, 
-                        "namelist_ice":{
+                        "EXP00/namelist_ice":{
                             "namicerun" : {
                                 "cn_icerst_in" : "restart_ice_in"
                             }
                         }, 
-                        "namelist_cmoc":{}, 
-                        "namelist_pisces":{
+                        "EXP00/namelist_cmoc":{}, 
+                        "EXP00/namelist_pisces":{
                             "nampisext" : {                    
                                 "ln_c14int": ".true."
                             }
                         },
-                        "namelist_top":{
+                        "EXP00/namelist_top":{
                             "namtrc": {
                                 "ln_rsttr" : ".false.",
                                 "cn_trcrst_in" : "restart_trc_in"
                             }
                         }, 
-                        "namelist_cfc":{}
+                        "EXP00/namelist_cfc":{}
                     },
-                    "cpp_defs" : {
-                        "../cpp_CCC_ORCA1_LIM_CMOC.fcm" :{}
+                    "compilation" : {
+                        "cpp_CCC_ORCA1_LIM_CMOC.fcm": {}
                     },
                     "input_files" : {
                         "data_1m_potential_temperature_nomask.nc": "omip6_orca1_data_ptmp_nomask.nc",

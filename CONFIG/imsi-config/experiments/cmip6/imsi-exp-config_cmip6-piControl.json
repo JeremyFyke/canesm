@@ -5,7 +5,7 @@
             "subexperiment_id" : "none", 
             "activity_id": "CMIP",
             "mip_era": "CMIP6",
-            "model_config" : "ESM",    
+            "model_type" : "ESM",    
             "inherits_from": "",
             "start_time": "6000",
             "end_time":"6010",

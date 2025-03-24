@@ -63,7 +63,7 @@ done
 [[ -z $config_file ]] && { echo "save_restart_files needs to know the config file"; exit 1;}
 source ${config_file}
 
-config=${model_config} 
+config=${model_type} 
 echo
 echo config: $config
 echo 
