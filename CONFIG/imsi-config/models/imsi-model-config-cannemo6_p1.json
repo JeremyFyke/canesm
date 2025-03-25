@@ -19,11 +19,17 @@
                         "namelist_top_ref" :    {},
                         "namelist_cfg" :        {
                             "namsbc": {
-                                "nn_fsbc": "1"
+                                "nn_fsbc": "1",
+                                "ln_ssr" : ".true.",
+                                "nn_fwb" : "3"
                                 },
                             "nammpp" : {
                                 "jpni" : -1,
                                 "jpnj" : -1
+                                },
+                            "namsbc_ssr" : {
+                                "ln_rnf_depth" : ".true.",
+                                "ln_rnf_mouth" : ".false."
                                 }
                             },
                         "namelist_top_cfg" :        {}
