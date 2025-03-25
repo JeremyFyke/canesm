@@ -49,10 +49,10 @@
   nlat_a = 115
   olap_a = 0
   nlon_o = 360
-  nlat_o = 332
-  olap_o = 2
+  nlat_o = 331
+  olap_o = 0
   nlon_i = 360
-  nlat_i = 332
+  nlat_i = 331
   olap_i = 0
   nlon_r = 720
   nlat_r = 360
