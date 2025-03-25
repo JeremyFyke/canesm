@@ -387,7 +387,7 @@
                     },
                     "netcdf_concat" : {
                         "resources" :{
-                            "memory" : "2000GB",
+                            "memory": "50GB",
                             "wallclock" : "240",
                             "nodes" : "",
                             "processors" : "40",
