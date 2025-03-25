@@ -10,6 +10,7 @@
                 "with_time_series" :  1,
                 "diag2ts_prefix_list" :  "dc",
                 "diag2ts_suffix_list" :  "gp",
+                "nprocs_rebuild_agcm_tiles" : "80",
                 "agcm_diag_parallel" : 1,
                 "diag_uxxx" : "dc",
                 "AWK" : "awk", // legacy should be removed from scripting
