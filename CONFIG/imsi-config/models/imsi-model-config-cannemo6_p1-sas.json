@@ -4,22 +4,18 @@
             "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
             "short_name": "cannemo6_p1-sas",
-            "inherits_from": "basemodel",
-            "description" : "CanNEMO Ocean Model version 6, AMIP config",
+            "inherits_from": "cannemo6_p1-base",
+            "description" : "CanNEMO Ocean Model version 6 for AMIP+SAS config",
             "Scientifically_validated" : "False",
             "repository_tag": "v6.0-a2",
             "components": {
                 "CanNEMO":{
-                    "exec" : "nemo.exe",
                     "config" : "CCC_CanCPL_eORCA1_SAS",
                     "config_dir" : "ocn/CCC_CanCPL_eORCA1_SAS/EXPREF",
                     "resources" : {
-                        "mpiprocs" : 1,
-                        "ompthreads" : 1
+                        "mpiprocs" : 1
                     },
                     "namelists" : {
-                        "namelist_ref" :        {},
-                        "namelist_ice_ref" :    {},
                         "namelist_cfg" :        {
                             "namsbc" : {
                                 "nn_fsbc" : "4"

@@ -1,0 +1,120 @@
+{
+    "models" : {
+        "cannemo6_p1-base": {
+            "source_id" : "CanESM6",
+            "variant_id" : "i1p1f1",
+            "short_name": "cannemo6_p1-base",
+            "inherits_from": "basemodel",
+            "description" : "CanNEMO Ocean Model version 6, base config",
+            "Scientifically_validated" : "False",
+            "repository_tag": "v6.0-a2",
+            "components": {
+                "CanNEMO":{
+                    "exec" : "nemo.exe",
+                    "config" : "CCC_CanCPL_eORCA1_ICE_CMOC",
+                    "config_dir" : "ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF",
+                    "resources" : {
+                        "mpiprocs" : 160,
+                        "ompthreads" : 1
+                    },
+                    "namelists" : {
+                        "namelist_ref" :        {},
+                        "namelist_ice_ref" :    {},
+                        "namelist_top_ref" :    {},
+                        "namelist_cmoc_ref":    {},
+                        "namelist_cfg" :        {
+                            "namdom" : {
+                                "ln_meshmask" : ".true."
+                                },
+                            "namcfg" : {
+                                "ln_closea" : ".true."
+                                },
+                            "namsbc" : {
+                                "nn_fsbc" : "3",
+                                "ln_rnf" : ".true.",
+                                "ln_apr_dyn" : ".true."
+                                },
+                            "nambbc" : {
+                                "ln_trabbc" : ".true."
+                                },
+                            "namzdf_tmx" : {
+                                "ln_leewmx" : ".false."
+                                },
+                            "nammpp" : {
+                                "jpni" : 16,
+                                "jpnj" : 10
+                                },
+                            "namrun": {
+                                "cn_exp": "{{runid}}"
+                                }
+                            },
+                        "namelist_ice_cfg" :        {},
+                        "namelist_top_cfg" :        {},
+                        "namelist_cmoc_cfg":        {},
+                        "axis_def_nemo.xml" :       {},
+                        "context_nemo.xml" :        {},
+                        "domain_def_nemo.xml" :     {},
+                        "field_def_nemo-ice.xml":   {},
+                        "field_def_nemo-oce.xml":   {},
+                        "field_def_nemo-cmoc.xml":  {},
+                        "file_def_nemo-ice.xml":    {},
+                        "file_def_nemo-oce.xml":    {},
+                        "file_def_nemo-cmoc.xml":   {},
+                        "grid_def_nemo.xml":        {},
+                        "iodef.xml":                {}
+                    },
+                    "input_files" : {
+                        "NEMORS_IN":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_nemors na nocp=off",
+                        "NEMORS_IN_tiled":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_tiled_nemors na nocp=off",
+                        "domain_cfg.nc" : "eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc",
+                        "runoffs.nc" : "friver_omon_canesm5-nemo4-picontrol_120101-125012_clim.nc",
+                        "zdfiwm_forcing.nc": "urdy_eorca1_zdfiwm.nc",
+                        "geothermal_heating.nc" : "gh_flux_lucazeau-eorca1.nc",
+                        "chlorophyll.nc" : "urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc",
+                        "subbasins.nc" : "urgs_eorca1_subbasins.nc",
+                        "presatm.nc" : "uncs_orca1_presatm.nc",
+                        "bathy.orca.nc" : "uror_nemo4_eorca1_bathy_nomask.nc",
+                        "dust.orca.nc" : "uror_nemo4_eorca1_surf_dust_nomask.nc",
+                        "river.orca.nc" : "uror_nemo4_eorca1_surf_rivercarbon_nomask.nc",
+                        "par.orca.nc" : "uror_nemo4_eorca1_surf_par_nomask.nc",
+                        "solubility.orca.nc" : "uror_nemo4_eorca1_surf_fesolub_nomask.nc",
+                        "hydrofe.orca.nc" : "uror_nemo4_eorca1_epsdb_nomask.nc",
+                        "ndeposition.orca.nc" : "uror_nemo4_eorca1_surf_ndepo_nomask.nc",
+                        "data_DIC_nomask.nc" : "uror_nemo4_eorca1_dic_nomask.nc",
+                        "data_Alkalini_nomask.nc" : "uror_nemo4_eorca1_alkalini_nomask.nc",
+                        "data_O2_nomask.nc" : "uror_nemo4_eorca1_o2_nomask.nc",
+                        "data_PO4_nomask.nc" : "uror_nemo4_eorca1_po4_nomask.nc",
+                        "data_Si_nomask.nc" : "uror_nemo4_eorca1_si_nomask.nc",
+                        "data_DOC_nomask.nc" : "uror_nemo4_eorca1_doc_nomask.nc",
+                        "data_Fer_nomask.nc" : "uror_nemo4_eorca1_fer_nomask.nc",
+                        "femask.nc" : "uror_nemo4_eorca1_surf_femask_nomask.nc",
+                        "data_NO3_nomask.nc" : "uror_nemo4_eorca1_no3_nomask.nc",
+                        "data_1m_potential_temperature_nomask.nc": "urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc",
+                        "data_1m_salinity_nomask.nc" : "urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc"
+                    },       
+                    "directory_packing": {
+                        "mesh_mask": "mesh_mask_[0-9][0-9][0-9][0-9].nc",
+                        "tiled_nemors": "${runid}_*[0]${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc ${runid}_*[0]${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc ${runid}_*[0]${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc rs_ocean.output rs_namelist* rs_timing.output rs_${CanNEMO_EXEC} rs_time.step"
+                    },
+                    "output_files": {
+                        "${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc": "${model}1m_grid_t.nc",
+                        "${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc": "${model}1m_grid_u.nc",
+                        "${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc": "${model}1m_grid_v.nc",
+                        "${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc": "${model}1m_grid_w.nc",
+                        "${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc": "${model}1m_btrc_t.nc",
+                        "${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc": "${model}1m_diad_t.nc",
+                        "${runid}_1m_*[0-9]_*[0-9]_icemod.nc": "${model}1m_icemod.nc",
+                        "${runid}_1m_*[0-9]_*[0-9]_scalar.nc": "${model}1m_scalar.nc",
+                        "${runid}_1m_*[0-9]_*[0-9]_diaptr.nc": "${model}1m_diaptr.nc",
+                        "${runid}_1ts_*[0-9]_*[0-9]_cfg.nc": "${model}1ts_cfg.nc",
+                        "${runid}_1y_*[0-9]_*[0-9]_heat_budget.nc": "${model}1y_heat_budget.nc",
+                        "${runid}_1y_*[0-9]_*[0-9]_mass_budget.nc": "${model}1y_mass_budget.nc",
+                        "mesh_mask": "${model}mesh_mask",
+                        "tiled_nemors": "${model_rs}tiled_nemors",
+                        "domain_cfg.nc": "${model}domain_cfg.nc"
+                    }
+                }
+            }
+        }
+    }   
+}

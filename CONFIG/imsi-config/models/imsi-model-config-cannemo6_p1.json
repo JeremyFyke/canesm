@@ -4,24 +4,20 @@
             "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
             "short_name": "cannemo6_p1",
-            "inherits_from": "basemodel",
-            "description" : "CanNEMO Ocean Model version 6, base config",
+            "inherits_from": "cannemo6_p1-base",
+            "description" : "CanNEMO Ocean Model version 6 for ocean only configs",
             "Scientifically_validated" : "False",
             "repository_tag": "v6.0-a2",
             "components": {
                 "CanNEMO":{
                     "exec" : "nemo.exe",
-                    "config" : "CCC_CanCPL_eORCA1_ICE_CMOC",
-                    "config_dir" : "ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF",
+                    "config" : "CCC_eORCA1_ICE",
+                    "config_dir" : "ocn/CCC_eORCA1_ICE/EXPREF",
                     "resources" : {
-                        "mpiprocs" : 160,
-                        "ompthreads" : 1
+                        "mpiprocs" : 320
                     },
                     "namelists" : {
-                        "namelist_ref" :        {},
-                        "namelist_ice_ref" :    {},
                         "namelist_top_ref" :    {},
-                        "namelist_cmoc_ref":    {},
                         "namelist_cfg" :        {
                             "namdom" : {
                                 "ln_meshmask" : ".true."
@@ -48,9 +44,7 @@
                                 "cn_exp": "{{runid}}"
                                 }
                             },
-                        "namelist_ice_cfg" :        {},
                         "namelist_top_cfg" :        {},
-                        "namelist_cmoc_cfg":        {},
                         "axis_def_nemo.xml" :       {},
                         "context_nemo.xml" :        {},
                         "domain_def_nemo.xml" :     {},
