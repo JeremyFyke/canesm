@@ -38,7 +38,7 @@
                             }
                         }
                     },
-                    "cpp_defs" : {
+                    "compilation": {
                         "cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm" :{}
                     },
                     "input_files" : {
