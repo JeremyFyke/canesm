@@ -1,3 +1,42 @@
+
+- 2025-03-25
+
+## RELEASE NOTES for CanESM5-2
+
+### Overview and appropriate use
+CanESM5-2 is an intermediate model version between CanESM5-1 and CanESM6-0. It largely comprises of new physical parameterizations in the atmosphere, CanAM, and an update to the land surface scheme, CLASSIC. CanESM5-2 has not participated in any major model intercomparisons, nor has it been thoroughly tuned or evaluated within CCCma. The CanESM development team view this model as a stepping stone to CanESM6-0 and as a basis for incremental physics development. For these reasons, we strongly recommend against using CanESM5-2 for any scientific applications.
+
+### Changes by component:
+
+   - CLASSIC land surface
+   
+      - The land component of CanESM has been updated from CLASS-CTEM to CLASSIC. 
+      - CLASSIC is still based on CLASS and CTEM models but has evolved over a decade due mostly to its offline evaluation. 
+      - Compared to CLASS-CTEM, which had only three soil layers of thicknesses 0.10, 0.25, and 3.75 m, CLASSIC includes 20 layers. 15 of these 20 layers are in the top 4 m permeable soil depth and the remaining 5 layers are in the bedrock from 4 to 62 m. This provides a high resolution in the top 4 m, and the thermal inertia from 58 m of bedrock, both of which are needed to model permafrost more realistically. 
+      - CLASSIC also includes wildfires and simulates area burned and fire CO2 emissions.
+   
+   - CanAM 5.2
+      - The radiative transfer has been updated to use 4-stream solvers for solar and thermal radiation.  The optics for gases use an improved correlated k-distribution model and optics for aerosols have been updated to improve mixing of multiple species and the refractive index for black carbon.
+      - A new deep convection parameterization -  Adaptive Entrainment and Detrainment (AED) parameterization is included in the code base but is not used nor stable. The Zhang-McFarlane (ZM-scheme) parameterization is still the defefault in this version.
+      - Vertical mixing in the atmospheric boundary layer has been updated from using a first-order closure to an approach based on equilibrated turbulence kinetic energy.
+      - Bulk aerosols have been updated with improved non-transient dust emissions.
+      - The Canadian Small Lakes Model improved its treatment of ice, snow fraction and fluxes over open water.
+   
+   - Ocean / CanNEMO:
+      - The background vertical diffusivity in the NEMO ocean (namelist rn_avt0) was increased from 0.5E-5 m^2/s to 1.0E-5 m^2/s, to help improve the deep ocean cold bias, and to better reflect realistic values.
+      - Turning off energy penetration below the mixed ocean layer (nn_etau=0) to reduce sea-ice bias over the Labrador Sea and increase Meridional Overturning Circulation (MOC).
+   
+   - Coupler:
+   
+      - New method in the coupler for remapping momentum flux (O_OTau*) at the North Pole and the non-solar sensitivity over ice (O_dQnsdT) for the entire globe. Both changes were mainly made to avoid numerical instability.
+   
+   - Technical infrastructure:
+      - The netcdf conversion pipeline has been updated to support project specific conversions. Notably a user can specify ncconv_conv_project in canesm.cfg and that will cause the ncconv 
+      configuration to extract the relevant "project specific conversion tables" from CanESM_source_link/CCCma_tools/data_conv/ncconv/projects and set them up for the conversion. This table structure 
+      within the the ncconv subtree is a significant alteration from the previous version. Internal users are encouraged to consult the updated pycmor documentation - specifically : 
+      https://goc-dx.science.gc.ca/~scrd104/documentation/pycmor/project_conversions.html
+
+
 - 2024-04-18: Runmodes were added to the OMIP configuration and the previous runmode OMIP was renamed
                 to OMIP1 to clarify that this is the official OMIP1 experiement and to remove the confusion
                 between the config=OMIP and the runmode=OMIP. 
