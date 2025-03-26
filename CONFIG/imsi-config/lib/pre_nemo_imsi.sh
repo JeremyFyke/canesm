@@ -73,3 +73,16 @@ update_nemo_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-
 					 nemo_timestep=$nemo_timestep \
 					 namelist_file=namelist_cfg \
 					 ref_date=${run_start_date%%T*}
+
+# rename input files with "CurrentYear" token
+current_year_list=$(find . -name "*CurrentYear*")
+for current_year_file in $current_year_list; do
+    mv $current_year_file ${current_year_file/CurrentYear/${inner_loop_start_YYYY}}
+done
+
+# rename input files with "NextYear" token
+next_year_YYYY=`echo $(( inner_loop_start_YYYY + 1 )) | awk '{printf "%04d",$1}'`
+next_year_list=$(find . -name "*NextYear*")
+for next_year_file in $next_year_list; do
+    mv $next_year_file ${next_year_file/NextYear/${next_year_YYYY}}
+done
