@@ -2,7 +2,9 @@
     "post-processing" : {  
         "postproc_omip" : {
             "inherits_from" : "postproc_ocean-lev-0",
-
+            "runtime_diagnostics" : {
+                "nemo_carbon": "off"
+            },
             "file_handling" : {
                 "with_deldiag" : 0,
                 "lists" : {
