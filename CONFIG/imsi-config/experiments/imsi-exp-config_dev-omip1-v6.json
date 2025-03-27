@@ -10,6 +10,7 @@
             "model_config":"OMIP",
             "parent_runid":"omip1-nemo4.2",
             "parent_branch_time":"1700_m12",
+            "ocean_from_initialization" : "on",
             "supported_models": ["cannemo6_p1"],   
             "postproc_profile" : "postproc_omip",
             "components": {
@@ -17,7 +18,7 @@
                     "namelists": {
                         "namelist_cfg": {
                             "namsbc_blk" : {
-                                "sn_qsr": "'qsw'         ,        24         , 'SWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '', ''",
+                                "sn_qsr": "'qsr'         ,        24         , 'SWDN_MOD',   .true.    , .false. , 'yearly'  , '' , '', ''",
                                 "sn_tair": "'tair10m'     ,         6         , 'T_10_MOD',   .true.    , .false. , 'yearly'  , '' , '', ''",
                                 "sn_humi": "'humi10m'     ,         6         , 'Q_10_MOD',   .true.    , .false. , 'yearly'  , '' , '', ''",
                                 "sn_prec": "'precip'      ,        -1         , 'TPRECIP' ,   .true.    , .false. , 'yearly'  , '' , '', ''",
