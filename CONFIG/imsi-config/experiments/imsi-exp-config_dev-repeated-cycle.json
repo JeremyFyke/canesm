@@ -18,8 +18,8 @@
             "components": {
                 "CanAM": {
                     "input_files" : {
-                        "aerosol_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a4/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_1850.fst",
-                        "ozone_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/ozone/cmip6_oz_yinyang_1850.fst",
+                        "aerosol_inputs" : "${CANAMG_FORCINGS_DIR}/v6_b1/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_1850.fst",
+                        "ozone_inputs" : "${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_1850.fst",
                         "vtau_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst",
                         "landcover_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_1850.fst",
                         "population_density_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_1850.fst",
