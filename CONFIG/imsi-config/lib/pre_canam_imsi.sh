@@ -21,6 +21,13 @@ config_namelist=${gem_config_dir}/model_settings.nml
 config_output_settings=${gem_config_dir}/output_settings
 config_phys_inp_table=${gem_input_dir}/cfg_0000/physics_input_table
 [[ -e $config_namelist ]]        || mv model_settings.nml $config_namelist
+
+# if the output settings file has a suffix, remove it and set to expected name
+specific_output_settings_file=$(ls output_settings_* 2>&1 || :)
+if [[ -e $specific_output_settings_file ]]; then
+    mv $specific_output_settings_file output_settings
+fi
+
 [[ -e $config_output_settings ]] || mv output_settings $config_output_settings
 [[ -e $config_phys_inp_table ]]  || mv physics_input_table $config_phys_inp_table
 

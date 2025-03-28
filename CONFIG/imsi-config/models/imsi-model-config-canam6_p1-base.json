@@ -32,7 +32,7 @@
                                 "ap_facacc": 1.0
                             }
                         },
-                        "output_settings"     : {},
+                        "output_settings_monthly"     : {},
                         "physics_input_table" : {}
                     },
                     "input_files" : {

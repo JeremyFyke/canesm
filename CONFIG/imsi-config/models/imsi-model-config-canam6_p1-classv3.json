@@ -17,12 +17,6 @@
                         "mpiprocs" : 352,
                         "ompthreads" : 1
                     },
-                    "namelists" : {
-                        "model_settings.nml"  : {},
-                        "output_settings"     : {},
-                        "physics_input_table" : {}
-                    },
-                    "input_files" : {}, 
                     "directory_packing":{
                         "AGCMRS": "agcmrs_OLDRS agcmrs_OLDTS agcmrs_${CanAM_EXEC} agcmrs_agcm.final.state agcmrs_modl.dat agcmrs_canam_settings"
                     },
