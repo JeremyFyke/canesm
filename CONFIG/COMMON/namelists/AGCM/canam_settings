@@ -321,7 +321,7 @@
       ap_deep_conv_depmin = 0       ! Minimal deep convective cloud height in order to initiate the deep convection code (closur10aed.F90)
 
       ! Gravity Wave
-      ap_gwd_fcrit = 0.0.857855  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
+      ap_gwd_fcrit = 0.857855    ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
       ap_gwd_gphil = 0.659936    ! topographic sharpness parameter (gwdfl17) \f$[]\f$
       ap_gwd_cdblk2d = 1.0       ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
       ap_gwd_cdblk3d = 0.5       ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
