@@ -73,9 +73,8 @@ update_gem_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-$
                     stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} \
                     namelist_file=$config_namelist \
                     output_settings_file=$config_output_settings \
-                    phys_from_rest_switch=$phys_from_rest \
-                    prefinal_output_step_offset=$(( issp / 3600 ))
-
+                    phys_from_rest_switch=$phys_from_rest 
+                    
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set GEM Specific environment
 #   NOTE: it seems this needs to be unset when editfst (maybe other fst utils?) is ran, else
