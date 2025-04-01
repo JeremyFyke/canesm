@@ -32,7 +32,8 @@
                                 "ln_rnf_mouth" : ".false."
                                 }
                             },
-                        "namelist_top_cfg" :        {}
+                        "namelist_top_cfg" :        {},
+                        "file_def_nemo-ice.xml":    {}
                     },
                     "input_files" : {
                         "chlorophyll.nc": "urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc",
