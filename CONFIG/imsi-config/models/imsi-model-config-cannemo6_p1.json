@@ -39,7 +39,7 @@
                         "data_1m_potential_temperature_nomask.nc": "urdy_eorca1_omip1_ic_nomask_js.nc",
                         "data_1m_salinity_nomask.nc" : "urdy_eorca1_omip1_ic_nomask_js.nc",
                         "geothermal_heating.nc": "gh_flux_lucazeau-eorca1.nc",
-                        "runoffs.nc": "runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc.001",
+                        "runoffs.nc": "runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc",
                         "sss_data.nc": "urdy_eorca1_sss_phc22.2004_08_03_nomask_js.nc",
                         "subbasins.nc": "urgs_eorca1_subbasins.nc",
                         "zdfiwm_forcing.nc": "urdy_eorca1_zdfiwm.nc"     
