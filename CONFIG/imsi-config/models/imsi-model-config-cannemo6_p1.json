@@ -33,6 +33,7 @@
                                 }
                             },
                         "namelist_top_cfg" :        {},
+                        "file_def_nemo-oce.xml":    {},
                         "file_def_nemo-ice.xml":    {}
                     },
                     "input_files" : {
