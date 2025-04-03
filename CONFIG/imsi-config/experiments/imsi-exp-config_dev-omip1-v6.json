@@ -29,7 +29,7 @@
                                 "sn_slp" : "'slp'          ,          6        , 'SLP'     ,    .true.    , .false. , 'yearly'  , ''        , ''           , '' "
                             },
                             "namsbc_apr" : {"sn_apr": " 'apr'          ,          6        , 'SLP'     ,    .true.    , .false. , 'yearly'  , ''        , ''           , '' "},
-                            "namsbc_rnf" : {"sn_rnf": "'runoffs'       ,        -1         , 'runoff'  ,   .true.    , .false. , 'yearly'  , '', '', ''",
+                            "namsbc_rnf" : {"sn_rnf": "'runoffs'       ,        -1         , 'runoff'  ,   .true.    , .true. , 'yearly'  , '', '', ''",
                                             "sn_cnf": "'runoffs'       ,        0        , 'riv_mask' ,   .false.    , .true. , 'yearly'  , '', '', ''"},
                             "namtsd"     : {
                                 "sn_tem" : "'data_1m_potential_temperature_nomask',     -1.     ,'votemper',   .true.    , .true. , 'yearly'  ,    ''    ,    ''    ,    '' ",
