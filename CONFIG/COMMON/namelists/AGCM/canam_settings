@@ -226,6 +226,7 @@
       cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
       relax_lake = 0
       cslm_mod = .true.
+      reduced_lake_levels = .false.
 
      ! Affects physics connecting to dynamic core and other physics
       use_gem = .false.                        ! Is physics in GEM dynamical model (.true.)
@@ -235,6 +236,8 @@
       envelop = .true.                         ! envelop indicates whether envelope orography field is to be used
                                                ! (should always be true, since old gravity wave drag scheme has been removed !).
       scheme_nogwd="SCINOCCA"                  ! Select non-oro GWD scheme. Other options are HINES and MEDKLA (for Medvedev-Klaassen)
+      switch_gwd_sponge = .true.               ! Switch to turn on (true) or off (false) the zonal momentum sponge for gravity wave drag parameterization
+
 
       ! Affects mainly radiative transfer
       scheme_rad="RADDRIV11"                   ! Select the radiative transfer scheme. Other options is "RADDRIV11"
@@ -339,10 +342,12 @@
     
       
       ! Gravity Wave
-      ap_gwd_fcrit = 0.35  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
-      ap_gwd_gphil = 2.0   ! topographic sharpness parameter (gwdfl17) \f$[]\f$
-      ap_gwd_cdblk2d = 1.0 ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
-      ap_gwd_cdblk3d = 0.5 ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
+      ap_gwd_fcrit = 0.35     ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
+      ap_gwd_gphil = 2.0      ! topographic sharpness parameter (gwdfl17) \f$[]\f$
+      ap_gwd_cdblk2d = 1.0    ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
+      ap_gwd_cdblk3d = 0.5    ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
+      ap_gwd_qvcrit = 90.     ! critical wind speed that the excess velocity drag does not allow to surpass
+      ap_gwd_mam_qvcrit = 50. ! critical wind speed that the excess velocity drag does not allow to surpass in MAM mode/spin-up
 
       ! Land module
       ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f
