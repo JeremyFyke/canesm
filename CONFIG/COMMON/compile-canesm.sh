@@ -50,19 +50,16 @@ function parse_args(){
                 var=$(echo $arg | awk -F\= '{printf "%s",$1}')
                 val=$(echo $arg | awk -F\= '{printf "%s",$2}')
                 case $var in
-                    # config_file) user_defined_canesm_cfg_file="$val"        ;; # user/CLI defined config file
-                        opt_lvl) user_defined_optimization_level="$val"     ;; # user/CLI defined optimization level
-            # candiag_make_target) user_defined_candiag_make_target="$val"    ;;
-                            *) echo "Invalid command line arg --> $arg <--"
-                                echo "$Usage"
-                                exit 1 ;;
+                    opt_lvl) user_defined_optimization_level="$val"     ;; # user/CLI defined optimization level
+                    *) echo "Invalid command line arg --> $arg <--"
+                    echo "$Usage"
+                    exit 1 ;;
                 esac ;;
             *) echo "Invalid command line arg --> $arg <--"
-                echo "$Usage"
-                exit 1 ;;
+            echo "$Usage"
+            exit 1 ;;
         esac
     done
-
     return 0
 }
 
@@ -92,7 +89,7 @@ function determine_required_compilation(){
         'debug'|'none')
             MAKE_CMD="make DEBUG=1"
             nemo_opt_suffix="-debug"
-            gem_cmake_command="cmake-all-debug"
+            gem_cmake_command="make cmake-all-debug"
             ;;
         # 'repro')
         #     MAKE_CMD="make REPRO=1"
@@ -103,7 +100,7 @@ function determine_required_compilation(){
         'opt'|'default')
             MAKE_CMD="make OPT=1"
             nemo_opt_suffix=""
-            gem_cmake_command="cmake-all"
+            gem_cmake_command="make cmake-all"
             ;;
         *)
             echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
@@ -259,7 +256,7 @@ function compile_CanAM(){
 
     # check if the cmake files have been generated and make them if needed
     if [[ ! -d ${build_dir}/CMakeFiles ]]; then
-        make cmake-all
+        $gem_cmake_command
     fi
 
     make -j 16
