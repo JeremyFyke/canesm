@@ -7,6 +7,8 @@
   cpl_rs_abort_if_missing_field = .false. ! If true, error out if the restart file is missing a field
   bulk_in_cpl = .false.                   ! If true, calculate fluxes within the coupler using the bulk formulae
   zero_runoff_sent_to_ocean = .false.     ! If true, runoff will be set to zero within the coupler
+  balance_hc_watermass = .true.           ! If true, the heat fluxes associated with the water mass transfert get canceled by adjusting O_QnsMix
+  use_runoff_spreading = .false.          ! If true, activate runoff_spreading (Antarctica spreading of one-half of the runoff south of 60S)
   ! These are set in cpl_prelude because they might change every resubmission
   env_model = "default"                   ! An identifying string for the model name
   env_start = "default"                   ! An identifying string for the model start date
@@ -49,9 +51,9 @@
   nlat_a = 64               ! number of poitns in the meridional direction for the atmosphere
   olap_a = 1                ! number of points that overlap in the zonal direction for the atmosphere
   nlon_o = 360              ! number of points in the zonal direction for the ocean
-  nlat_o = 292              ! number of points in meridional direction for the ocean
-  olap_o = 2                ! number of points that overlap in the zonal direction for the ocean
+  nlat_o = 331              ! number of points in meridional direction for the ocean
+  olap_o = 0                ! number of points that overlap in the zonal direction for the ocean
   nlon_i = 360              ! number of points in the zonal direction for the ice
-  nlat_i = 292              ! number of points in meridional direction for the ice
+  nlat_i = 331              ! number of points in meridional direction for the ice
   olap_i = 0                ! number of points that overlap in the zonal direction for the ice
 /
