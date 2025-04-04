@@ -3,6 +3,7 @@
 \#*#
 *.swo
 *.swp
+*.mod
 tests/default_test_ver.yaml
 tests/__pycache__/
 docs/build/

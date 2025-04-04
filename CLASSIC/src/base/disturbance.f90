@@ -17,7 +17,8 @@ contains
   !> @author V. Arora, J. Melton, A. Asaadi
 
   subroutine disturbance (thliq, THLW, THFC, uwind, useTracer, & ! In
-                      vwind, lightng, fcancmx, isand, & ! In
+                      vwind, lightng, elcggat, & ! In
+                      fcancmx, isand, & ! In
                       rmatctem, ilg, il1, il2, sort, & ! In
                       grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
                       dofire, currlat, iday, fsnow, & ! In
@@ -38,7 +39,8 @@ contains
                       pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
                       emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
                       emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
-                      emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
+                      emit_bc, emit_oc, emit_so2, burnvegf, bterm_veg, & ! Out (Secondary)
+                      fiengat, burnarea, num_fires, & ! Out
                       mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
 
     !     26  Jul 2019  - Add in parts related to the N-cycle
@@ -86,10 +88,11 @@ contains
                               iccp2, standreplace, tolrance, bmasthrs_fire, &
                               lwrlthrs, hgrlthrs, parmlght, parblght, reparea, popdthrshld, &
                               f0, maxsprd, frco2glf, frco2blf, &
-                              frltrglf, frltrblf, frco2stm, frltrstm, frco2rt, frltrrt, &
-                              frltrbrn, emif_co2, emif_co, emif_ch4, emif_nmhc, emif_h2, &
-                              emif_nox, emif_n2o, emif_nh3, emif_pm25, emif_tpm, emif_tc, emif_oc, emif_bc, &
-                              grass, extnmois_veg, extnmois_duff, iccp1, nol2pfts, c_switch
+                              frltrglf, frltrblf, frco2stm, frltrstm, frco2rt, frltrrt, frltrbrn, &
+                              emif_co2, emif_co, emif_ch4, emif_nmhc, emif_h2, emif_nox, emif_n2o, &
+                              emif_nh3, emif_pm25, emif_tpm, emif_tc, emif_bc, emif_oc, emif_so2, &
+                              grass, extnmois_veg, extnmois_duff, iccp1, nol2pfts, c_switch, &
+                              switch_lightning, switch_cffeps_plume
 
     implicit none
 
@@ -114,11 +117,12 @@ contains
     real, intent(in) :: fcancmx(ilg,icc)   !< fractional coverages of ctem's 9 pfts
     real, intent(in) :: lightng(ilg)       !< total \f$lightning, flashes/(km^2 . year)\f$ it is assumed that cloud
     !< to ground lightning is some fixed fraction of total lightning.
+    real, intent(in)  :: elcggat(ilg)      !< cloud-to-ground lightning from CanAM \f$[flashes/(cm^2.sec)]\f$
     real, intent(in) :: rmatctem(ilg,icc,ignd) !< fraction of roots in each soil layer for each pft
     real, intent(in) :: thice(ilg,ignd)   !< frozen soil moisture content over canopy fraction
     real, intent(in) :: popdin(ilg)       !< population density \f$(people / km^2)\f$
     real, intent(in) :: lucemcom(ilg)     !< land use change (luc) carbon related combustion emission losses, \f$u-mol co2/m2.sec\f$
-    real, intent(in) :: lucemcomn(ilg)     !< land use change (luc) nitrogen related combustion emission losses of N, \f$g n/m^2.day\f$
+    real, intent(in) :: lucemcomn(ilg)    !< land use change (luc) nitrogen related combustion emission losses of N, \f$g n/m^2.day\f$
     real, intent(in) :: currlat(ilg)      !<
     real, intent(in) :: fsnow(ilg)        !< fraction of snow simulated by class
 
@@ -193,14 +197,17 @@ contains
     real, intent(out) :: emit_pm25(ilg,icc)!< particulate matter less than 2.5 um in diameter
     real, intent(out) :: emit_tpm(ilg,icc) !< total particulate matter
     real, intent(out) :: emit_tc(ilg,icc)  !< total carbon
+    real, intent(out) :: emit_bc(ilg,icc)  !< black carbon fire emissions \f$[kg{species}/m2/s]\f$
     real, intent(out) :: emit_oc(ilg,icc)  !< organic carbon
-    real, intent(out) :: emit_bc(ilg,icc)  !< black carbon
-
+    real, intent(out) :: emit_so2(ilg,icc) !< sulfur dioxide
+    real, intent(out) :: burnarea(ilg)     !< total area burned, \f$km^2\f$
+    real, intent(out) :: fiengat(ilg,icc)  !< fire plume energy using CFFEPS method per PFT \f$[J]\f$
+    real, intent(out) :: num_fires(ilg,icc)  !< number of fires per PFT in each grid cell
+    
     ! Local
     integer :: i, j, k, m, k1, k2, n
     real :: prbfrhuc(ilg)      !< probability of fire due to human causes
     real :: extnprob(ilg)      !< fire extinguishing probability
-    real :: burnarea(ilg)     !< total area burned, \f$km^2\f$
     real :: biomass(ilg,icc)  !< total biomass for fire purposes
     real :: drgtstrs(ilg,icc) !< soil dryness factor for pfts
     real :: betadrgt(ilg,ignd)!< dryness term for soil layers
@@ -223,12 +230,12 @@ contains
     real :: grclarea(ilg)     !< gcm grid cell area, \f$km^2\f$
     real :: tot_emit          !< sum of all C pools to be converted to emissions/aerosols \f$(g c/m^2/d)\f$
     real :: tot_emit_dom      !< tot_emit converted to \f$kg dom / m^2 / d\f$
-    !real :: tot_emitN         !< sum of all N pools to be converted to emissions/aerosols \f$(g n/m^2/d)\f$
+    real :: fien              !< fire energy \f$(J)\f$
+    !real :: tot_emitN        !< sum of all N pools to be converted to emissions/aerosols \f$(g n/m^2/d)\f$
     real :: natural_ignitions(ilg) !<
     real :: anthro_ignitions(ilg)  !<
     real :: fire_supp(ilg)         !<
     real :: num_ignitions(ilg,icc)!<
-    real :: num_fires(ilg,icc)    !<
     real :: hb_interm    !< interm calculation
     real :: hbratio(ilg) !< head to back ratio of ellipse
     real :: surface_duff_f(ilg)  !< fraction of biomass that is in the surface duff (grass brown leaves + litter)
@@ -276,8 +283,10 @@ contains
     real :: litterTemp(ilg,icc)   !< temporary total per pft/per tile litter mass for calculation purposes
  
     associate( &
-    Ncycle_on => c_switch%Ncycle_on                     & !< logical: true if nitrogen cycle is on. 
+    Ncycle_on => c_switch%Ncycle_on,                     & !< logical: true if nitrogen cycle is on. 
+    perlayerfireON => c_switch%perlayerfireON                 & !< logical: true if per-layer fire is on. 
     )
+
     !
     !> initialize required arrays to zero, or assign value
 
@@ -339,10 +348,12 @@ contains
         emit_pm25(i,j) = 0.0
         emit_tpm(i,j) = 0.0
         emit_tc(i,j) = 0.0
-        emit_oc(i,j) = 0.0
         emit_bc(i,j) = 0.0
+        emit_oc(i,j) = 0.0
+        emit_so2(i,j) = 0.0
         burnvegf(i,j) = 0.0
-
+        fiengat(i,j) = 0.0        
+        num_fires(i,j) = 0.0
         bterm_veg(i,j) = 0.0
         mterm_veg(i,j) = 0.0
         probfire_veg(i,j) = 0.0
@@ -413,15 +424,12 @@ contains
           !> Here we ignore the LUC litrmass on iccp2 and the litter on the bare ground
           !> (iccp1). We only consider the litrmass on layer 1 as the rest are buried.
           
-          ! FLAG COMBAK: perlayC. Here we would ideally use the top layer litter mass only
-          ! since that is the only one that is at the surface. However that requires retuning
-          ! the sensitivity to biomass since that would decrease the amount available to be 
-          ! burnt. So until we have the per layer soil C scheme parameters finalized we want to 
-          ! keep the model performance the same (while tracking per layer C) so leave as all 
-          ! litter able to be considered here. JM Jul 7 2020.
-          biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) &
-                      ! + litrmass(i,j,1) 
-                        + sum(litrmass(i,j,:)) ! temp change.         
+          if (perlayerfireON) then
+            !! If per layer fire is on consider litter from the top layer only
+            biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) + litrmass(i,j,1)
+          else
+            biomass(i,j) = gleafmas(i,j) + bleafmas(i,j) + stemmass(i,j) + sum(litrmass(i,j,:))
+          end if
           
           !> Find average biomass over the vegetated fraction
           avgbmass(i) = avgbmass(i) + biomass(i,j) * fcancmx(i,j)
@@ -505,11 +513,14 @@ contains
     do j = 1,icc
       do i = il1,il2
         !> duff fraction for each PFT, Vivek
-        !> We only consider the first layer litter
         if (biomass(i,j) > 0. .and. fsnow(i) == 0.) then
-          !FLAG COMBAK perLayC: Consider all layers of litrmass for now.
-          !duff_frac_veg(i,j) = (bleafmas(i,j)+litrmass(i,j,1)) / biomass(i,j)
-          duff_frac_veg(i,j) = (bleafmas(i,j) + sum(litrmass(i,j,:))) / biomass(i,j)
+          if (perlayerfireON) then
+            !! If per layer fire is on consider only the first layer of litter mass
+            duff_frac_veg(i,j) = (bleafmas(i,j)+litrmass(i,j,1)) / biomass(i,j)
+          else
+            !! If not consider all layers
+            duff_frac_veg(i,j) = (bleafmas(i,j) + sum(litrmass(i,j,:))) / biomass(i,j)
+          end if
         end if
 
         !> \f$drgtstrs(i,j)\f$ is \f$\phi_{root}\f$ in Melton and Arora GMDD (2015) paper
@@ -532,11 +543,16 @@ contains
     !! few lightning flashes.
 
     do i = il1,il2
-
-      !> New approximation of Price and Rind equation. It was developed from a more complete dataset than Prentice and Mackerras.
-      !! Lightning comes in in units of \f$flashes/km^2/yr\f$ so divide by 12 to make per month.
-      c2glgtng(i)=lightng(i) ! FLAG FireMIP lightning is already C2G ! If using 'normal' lightning climatology use line below.
-      ! c2glgtng(i) = 0.219913 * exp(0.0058899 * abs(currlat(i))) * lightng(i)
+      if(switch_lightning) then
+         ! use CanAM's new lightning scheme as lightning instead of the climatological input    
+         c2glgtng(i)=elcggat(i) * 3.154E17 ! factor to convert flashes/cm2/sec to flashes/km2/year ! [CW] I think CLASSIC expects per day.
+      else
+         !use climatological lightning
+         !> New approximation of Price and Rind equation. It was developed from a more complete dataset than Prentice and Mackerras.
+         !! Lightning comes in in units of \f$flashes/km^2/yr\f$ so divide by 12 to make per month.
+         c2glgtng(i)=lightng(i) ! FLAG FireMIP lightning is already C2G ! If using 'normal' lightning climatology use line below.
+         ! c2glgtng(i) = 0.219913 * exp(0.0058899 * abs(currlat(i))) * lightng(i)
+      end if
 
       betalght(i) = min(1.0,max(0.0,(c2glgtng(i) - lwrlthrs)/(hgrlthrs - lwrlthrs)))
       y(i) = 1.0/( 1.0 + exp((parmlght - betalght(i))/parblght) )
@@ -559,15 +575,15 @@ contains
       !>
       !> This is not used in CTEM in general but we keep the code here for testing purposes
       !!
-      !! calculate natural and anthorpogenic ignitions/km2.day
+      !! calculate natural and anthropogenic ignitions/km2.day
       !! the constant 0.25 assumes not all c2g lightning hits causes ignitions, only 0.25 of them do
       !! the constant (1/30.4) converts c2g lightning from flashes/km2.month to flashes/km2.day
       !! MAKE SURE LIGHTNING IS IN UNITS OF FLASHES/KM2.MONTH
       !!
       !! Eqs. (4) and (5) of Li et al. 2012 doi:10.5194/bg-9-2761-2012 + also see corrigendum
 
-      ! natural_ignitions(i)=c2glgtng(i) * 0.25 * (1/30.4)
-      ! anthro_ignitions(i)=9.72E-4 * (1/30.4) * popdin(i) * (6.8 * (popdin(i)**(-0.6)) )
+       natural_ignitions(i)=c2glgtng(i) * 0.25 * (1/30.4)
+       anthro_ignitions(i)=9.72E-4 * (1/30.4) * popdin(i) * (6.8 * (popdin(i)**(-0.6)) )
 
       !> calculate fire suppression also as a function of population density.
       !! Li et al. (2012) formulation is quite similar to what we already use based
@@ -575,7 +591,7 @@ contains
       !! with our fire extingishing probability. Here, the fire suppression formulation
       !! is just by itself
 
-      ! fire_supp(i)=0.99 - ( 0.98*exp(-0.025*popdin(i)*(i)) )
+       fire_supp(i)=0.99 - ( 0.98*exp(-0.025*popdin(i)*(i)) )
 
       !> ----------------------- Number of fire calculations ----------------------//
     end do ! loop 400
@@ -590,17 +606,22 @@ contains
         !> ----------------------- Number of fire calculations ----------------------\\
         !!
         !! This is not used in CTEM in general but we keep the code here for testing purposes
+        !! [CW] Note: uncommenting this and using it for fire energy/plume height calculations is desired.
         !!
-        !! calculate total number of ignitions based natural and anthorpogenic ignitions
+        !! calculate total number of ignitions based natural and anthropogenic ignitions
         !! for the whole grid cell
 
-        ! num_ignitions(i,j) = ( natural_ignitions(i) + anthro_ignitions(i) ) * fcancmx(i,j)*grclarea(i)
+         num_ignitions(i,j) = ( natural_ignitions(i) + anthro_ignitions(i) ) * fcancmx(i,j)*grclarea(i)
 
-        !> finally calculate number of fire,noting that not all ignitions turn into fire
+        !> finally calculate number of fires, noting that not all ignitions turn into fire
         !! because moisture and biomass may now allow that to happen,and some of those
         !! will be suppressed due to fire fighting efforts
-
+        
+        ! default:
         ! num_fires(i,j) = num_ignitions(i,j)*(1-fire_supp(i))*bterm_veg(i,j)*mterm_veg(i,j)
+        ! suggested to try by Gesa (extnprob instead of fire_supp):
+         num_fires(i,j) = num_ignitions(i,j)*(1-extnprob(i))*bterm_veg(i,j)*mterm_veg(i,j)
+
         !>
         !> ----------------------- Number of fire calculations ----------------------//
 
@@ -729,11 +750,14 @@ contains
           rtcaemls_ns(i,j) = frco2rt(n)  * rootmass_ns(i,j) * fractionPFTburned
           rtcaemls_s(i,j)  = frco2rt(n)  * rootmass_s(i,j)  * fractionPFTburned
 
-          ! The burned litter comes from the first layer
-          ! FLAG COMBAK perlayC, here again we temporarily want to mimic the bulk C pools behaviour
-          ! so take the burnt litter from all soil depths 
-          ! ltrcemls(i,j)= frltrbrn(n) *litrmass(i,j,1) * fractionPFTburned
-          ltrcemls(i,j)= frltrbrn(n) * sum(litrmass(i,j,:)) * fractionPFTburned
+          ! Burned litter
+          if (perlayerfireON) then
+            !! If per layer fire is on burn litter from the top layer only
+            ltrcemls(i,j)= frltrbrn(n) * litrmass(i,j,1) * fractionPFTburned
+          else
+            !! If not consider the bulk pool across all layers
+            ltrcemls(i,j)= frltrbrn(n) * sum(litrmass(i,j,:)) * fractionPFTburned
+          end if
           ! end FLAG 
 
           if (Ncycle_on) then
@@ -775,35 +799,31 @@ contains
           rootmass_s(i,j)  = rootmass_s(i,j) - rootltdt_s(i,j) - rtcaemls_s(i,j)
           rootmass(i,j) = rootmass_ns(i,j) + rootmass_s(i,j)
 
-          ! The burned litter is placed on the top litter layer except for the root litter which
-          ! goes into litter layers according to the root distribution.
-          !FLAG COMBAK perLayC need to remove the litter burned in proportion to the rootmass 
-          ! proportion per layer. This is temporary until we use the per layer detrital pools
-          ! fully.      
-          ! litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-          !                 + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
-          !litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-          !                + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * rmatctem(i,j,1)
-          !ltrcemls is now distributed across the layers based on the fraction of the total
-          !per-pft and per-tile litter fraction in each layer rather than using rmatctem
-          litterTemp(i,j) = sum(litrmass(i,j,:))
-          if(litterTemp(i,j) > 0.0) then
-            litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-                            + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * (litrmass(i,j,1)/litterTemp(i,j))
+          if (perlayerfireON) then
+              ! With per layer fire the burned litter is generated and then placed on the top litter layer only
+              litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+                            + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j)
+              do k = 2,ignd
+                litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+              end do
           else
-            litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
-                            + rootltdt(i,j) * rmatctem(i,j,1)
-          end if
-
-          do k = 2,ignd
-            !litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
-            !litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * rmatctem(i,j,k)
+             ! Without per layer fire the burned litter is generated in every layer but is then placed on the top litter layer only
+            litterTemp(i,j) = sum(litrmass(i,j,:))
             if(litterTemp(i,j) > 0.0) then
-              litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * (litrmass(i,j,k)/litterTemp(i,j))
+              litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+                              + rootltdt(i,j) * rmatctem(i,j,1) - ltrcemls(i,j) * (litrmass(i,j,1)/litterTemp(i,j))
             else
-              litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+              litrmass(i,j,1) = litrmass(i,j,1) + glfltrdt(i,j) + blfltrdt(i,j) + stemltdt(i,j) &
+                              + rootltdt(i,j) * rmatctem(i,j,1)
             end if
-          end do
+            do k = 2,ignd
+              if(litterTemp(i,j) > 0.0) then
+                litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k) - ltrcemls(i,j) * (litrmass(i,j,k)/litterTemp(i,j))
+              else
+                litrmass(i,j,k) = litrmass(i,j,k) + rootltdt(i,j) * rmatctem(i,j,k)
+              end if
+            end do
+          end if
           
           ! end FLAG
           if (Ncycle_on) then
@@ -946,8 +966,17 @@ contains
         emit_pm25(i,j) = emif_pm25(n) * tot_emit_dom * 1.1574e-8
         emit_tpm(i,j)  = emif_tpm(n) * tot_emit_dom * 1.1574e-8
         emit_tc(i,j)   = emif_tc(n) * tot_emit_dom * 1.1574e-8
-        emit_oc(i,j)   = emif_oc(n) * tot_emit_dom * 1.1574e-8
         emit_bc(i,j)   = emif_bc(n) * tot_emit_dom * 1.1574e-8
+        emit_oc(i,j)   = emif_oc(n) * tot_emit_dom * 1.1574e-8
+        emit_so2(i,j)  = emif_so2(n) * tot_emit_dom * 1.1574e-8
+
+
+       if(switch_cffeps_plume) then
+           !> calculate the fire plume energy per PFT from tot_emit_dom (which is per PFT) and burnarea
+           call fireenergycl(tot_emit_dom,burnarea_veg(i,j),fien,icc,num_fires(i,j)) ! burnveg(i,j)
+           ! write(*,*) 'fiengat =',fien
+           fiengat(i,j) = fiengat(i,j)+ fien
+        endif
 
         if (Ncycle_on) then
 
@@ -976,6 +1005,7 @@ contains
  
       end do ! loop 630
     end do ! loop 620
+
 
     ! FLAG for the optimization of popd effect on fire I am taking the lterm out as the 'temp' var. So I have made tmp be dimension
     ! ilg and I overwrite the lterm (which is written to an output file) here in its place.

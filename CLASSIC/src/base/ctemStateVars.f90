@@ -101,8 +101,10 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: emit_pm25    !< particulate matter less than 2.5 um in diameter
     real, dimension(nlat,nmos,icc) :: emit_tpm     !< total particulate matter
     real, dimension(nlat,nmos,icc) :: emit_tc      !< total carbon
-    real, dimension(nlat,nmos,icc) :: emit_oc      !< organic carbon
     real, dimension(nlat,nmos,icc) :: emit_bc      !< black carbon
+    real, dimension(nlat,nmos,icc) :: emit_oc      !< organic carbon
+    real, dimension(nlat,nmos,icc) :: emit_so2     !< sulfur dioxide
+    real, dimension(nlat)          :: elcgrow      !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
     real, dimension(nlat,nmos,icc) :: burnvegf     !< per PFT fraction burned of that PFT's area
     real, dimension(nlat,nmos,icc) :: smfuncveg    !<
     real, dimension(nlat,nmos,icc) :: bterm        !< biomass term for fire probabilty calc
@@ -125,6 +127,7 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: ltstatus     !< light status used for calculating allocation fractions
     real, dimension(nlat,nmos,icc) :: gppveg       !< ! gross primary productity for each pft
     real, dimension(nlat,nmos,icc) :: vcmax0       !< max. photosynthetic rate at the top of canopy(\f$(mol CO_2 m^{-2} s^{-1}\f$)
+    real, dimension(nlat,nmos,icc) :: avesmfunc    !< soil mositure scalar on photosnthesis (uniless)
     real, dimension(nlat,nmos,icc) :: nppveg       !< npp for individual pfts, u-mol co2/m2.sec
     real, dimension(nlat,nmos,icc) :: autoresveg   !<
     real, dimension(nlat,nmos,icc) :: rmlvegacc    !<
@@ -194,9 +197,11 @@ module ctemStateVars
     real, dimension(nlat,nmos,icc) :: redcoeff_vcmax         !< Reduction coeff. passed to the Photosynthesis subroutine
 
     ! allocated with nlat,nmos:
+    real, dimension(nlat,nmos) :: fNleach               !< grid averaged total N leaching \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNvol                 !< grid averaged total N volatilization from ammonium pool (\f$g N/m^2 day\f$)
     real, dimension(nlat,nmos) :: gavglai               !< grid averaged green leaf area index
     real, dimension(nlat,nmos) :: co2conc               !< ATMOS. CO2 CONC. IN PPM
-    real, dimension(nlat,nmos) :: ch4conc               !<
+    real, dimension(nlat,nmos) :: ch4conc               !< atmospheric methane concentration \f$kg c/m^2\f$
     real, dimension(nlat,nmos) :: canres                !<
     real, dimension(nlat,nmos) :: vgbiomas              !< grid averaged vegetation biomass, \f$kg c/m^2\f$
     real, dimension(nlat,nmos) :: gavgltms              !< grid averaged litter mass, \f$kg c/m^2\f$
@@ -220,6 +225,33 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: lucemcom              !< land use change(luc) related combustion emission losses(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(nlat,nmos) :: lucltrin              !< luc related inputs to litter pool(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(nlat,nmos) :: lucsocin              !< luc related inputs to soil c pool(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
+    real, dimension(nlat,nmos) :: cproduct              !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
+    real, dimension(nlat,nmos) :: fproductdecomp        !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
+    real, dimension(nlat,nmos) :: cleaf               !< Grid averaged leaf C pool , \f$kg C/m^2\f$
+    real, dimension(nlat,nmos) :: cstem               !< Grid averaged stem C pool , \f$kg C/m^2\f$
+    real, dimension(nlat,nmos) :: croot               !< Grid averaged root C pool , \f$kg C/m^2\f$
+    real, dimension(nlat,nmos) :: nppleaf             !< Grid averaged leaf NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: nppstem             !< Grid averaged stem NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: npproot             !< Grid averaged root NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: nMineralNH4         !< Grid average NH4 mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nMineralNO3         !< Grid average NO3 mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nVeg                !< Grid average vegetation N mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nLitter             !< Grid average litter N mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nSoil               !< Grid average soil N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nLeaf               !< Grid average leaf N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nStem               !< Grid average stem N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: nRoot               !< Grid average root N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(nlat,nmos) :: fBNF                !< grid average total biological nitrogen fixation \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNdep               !< grid average total nitrogen deposition \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNfert              !< grid average total nitrogen fertilization \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNgasNonFire        !< grid average total nitrogen flux excluding fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNgasFire           !< grid average total nitrogen flux from fire only \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNgas               !< grid average total nitrogen flux from all sources including fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNnetmin            !< grid average total net mineralization \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNOx                !< grid average total NOx flux from all sources including fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNup                !< grid average pasive N updatake from the NH4 and NO3 pools \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fNvegSoil           !< grid average total nitrogen flux from vegetation to soil [0 at present] \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(nlat,nmos) :: fN2o                !< grid average total N20 flux from all sources \f$(kg N m^{-2} s^{-1}\f$
     real, dimension(nlat,nmos) :: lucemcomn   !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(nlat,nmos) :: lucltrinn   !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(nlat,nmos) :: lucsocinn   !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -427,9 +459,14 @@ module ctemStateVars
     real, dimension(ilg,icc) :: emit_pm25  !< particulate matter less than 2.5 um in diameter (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_tpm   !< total particulate matter (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_tc    !< total carbon (kg <species> $m^{-2}$$s^{-1}$)
-    real, dimension(ilg,icc) :: emit_oc    !< organic carbon (kg <species> $m^{-2}$$s^{-1}$)
     real, dimension(ilg,icc) :: emit_bc    !< black carbon (kg <species> $m^{-2}$$s^{-1}$)
-    real, dimension(ilg)   :: burnfrac   !< areal :: fraction burned due to fire for every grid cell (%)
+    real, dimension(ilg,icc) :: emit_oc    !< organic carbon (kg <species> $m^{-2}$$s^{-1}$)
+    real, dimension(ilg,icc) :: emit_so2   !< sulfur dioxide (kg <species> $m^{-2}$$s^{-1}$)
+    real, dimension(ilg,icc) :: fiengat    !< fire energy per PFT \f$J\f$
+    real, dimension(ilg)     :: fabgat     !< fire area burned \f$km^2\f$
+    real, dimension(ilg)     :: elcggat    !< prognostic cloud-to-ground lightning \f$flashes/km^2/year\f$
+    real, dimension(ilg,icc) :: nmfigat    !< number of fires per grid cell
+    real, dimension(ilg)     :: burnfrac   !< areal :: fraction burned due to fire for every grid cell (%)
     real, dimension(ilg,icc) :: burnvegf   !< per PFT fraction burned of that PFT's area
     real, dimension(ilg,icc) :: smfuncveg  !<
     real, dimension(ilg)   :: popdin     !< population density (people / \f$km^2\f$)
@@ -488,9 +525,38 @@ module ctemStateVars
     !< and wetfdyn, (\f$\mu mol CH_4 m^{-2} s^{-1}\f$)
     real, dimension(ilg)   :: ch4_soills    !< Methane uptake into the soil column (\f$mg CH_4 m^{-2} s^{-1}\f$)
 
+    real, dimension(ilg) :: fNleach               !< grid averaged total N leaching \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg) :: fNvol                 !< grid averaged total N volatilization from ammonium pool (\f$g N/m^2 day\f$)
     real, dimension(ilg)   :: lucemcom   !< land use change (luc) related combustion emission losses, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg)   :: lucltrin   !< luc related inputs to litter pool, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg)   :: lucsocin   !< luc related inputs to soil c pool, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
+    real, dimension(ilg)   :: cproduct   !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
+    real, dimension(ilg)   :: fproductdecomp  !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
+    real, dimension(ilg)   :: cleaf               !< Grid averaged leaf C pool , \f$kg C/m^2\f$
+    real, dimension(ilg)   :: cstem               !< Grid averaged stem C pool , \f$kg C/m^2\f$
+    real, dimension(ilg)   :: croot               !< Grid averaged root C pool , \f$kg C/m^2\f$
+    real, dimension(ilg)   :: nppleaf             !< Grid averaged leaf NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: nppstem             !< Grid averaged stem NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: npproot             !< Grid averaged root NPP, \f$\mu mol CO2 m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: nMineralNH4         !< Grid average NH4 mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nMineralNO3         !< Grid average NO3 mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nVeg                !< Grid average vegetation N mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nLitter             !< Grid average litter N mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nSoil               !< Grid average soil N mass mass (for CanESM),\f$kg N/m^2\f$
+    real, dimension(ilg)   :: nLeaf               !< Grid average leaf N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nStem               !< Grid average stem N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: nRoot               !< Grid average root N mass mass (for CanESM), \f$kg N/m^2\f$
+    real, dimension(ilg)   :: fBNF                !< grid average total biological nitrogen fixation \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNdep               !< grid average total nitrogen deposition \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNfert              !< grid average total nitrogen fertilization \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNgasNonFire        !< grid average total nitrogen flux excluding fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNgasFire           !< grid average total nitrogen flux from fire only \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNgas               !< grid average total nitrogen flux from all sources including fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNnetmin            !< grid average total net mineralization \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNOx                !< grid average total NOx flux from all sources including fire \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNup                !< grid average pasive N updatake from the NH4 and NO3 pools \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fNvegSoil           !< grid average total nitrogen flux from vegetation to soil [0 at present] \f$(kg N m^{-2} s^{-1}\f$
+    real, dimension(ilg)   :: fN2o                !< grid average total N20 flux from all sources \f$(kg N m^{-2} s^{-1}\f$
     real, dimension(ilg)   :: lucemcomn   !< land use change (luc) related combustion emission losses of N (g N m^-2 day^-1)
     real, dimension(ilg)   :: lucltrinn   !< luc related inputs to litter pool of N (g N m^-2 day^-1)
     real, dimension(ilg)   :: lucsocinn   !< luc related inputs to soil N pool of N (g N m^-2 day^-1)
@@ -513,6 +579,7 @@ module ctemStateVars
 
     real, dimension(ilg,icc) :: gppveg     !< gross primary productity for each pft
     real, dimension(ilg,icc) :: vcmax0     !< max. photosynthetic rate at the top of canopy (\f$(mol CO_2 m^{-2} s^{-1}\f$)
+    real, dimension(ilg,icc) :: avesmfunc    !< soil mositure scalar on photosnthesis (uniless)
     real, dimension(ilg,iccp1) :: nepveg     !< net ecosystem productity for bare fraction expnbaln(i)=0.0 amount
     !< of c related to spatial expansion Not used JM Jun 2014
     !< OR net ecosystem productity for each pft
@@ -775,6 +842,8 @@ contains
     integer, intent(in) :: ignd
     class(veg_rot(nlat, nmos, ignd)), intent(inout) :: vrot
 
+    vrot%fNleach = 0.0
+    vrot%fNvol = 0.0
     vrot%co2conc = 0.0
     vrot%npp = 0.0
     vrot%nep = 0.0
@@ -798,6 +867,33 @@ contains
     vrot%lucemcom = 0.0
     vrot%lucltrin = 0.0
     vrot%lucsocin = 0.0
+    vrot%cproduct = 0.0
+    vrot%fproductdecomp = 0.0
+    vrot%cleaf = 0.0
+    vrot%cstem = 0.0
+    vrot%croot = 0.0
+    vrot%nppleaf = 0.0
+    vrot%nppstem = 0.0
+    vrot%npproot = 0.0
+    vrot%nMineralNH4 = 0.0
+    vrot%nMineralNO3 = 0.0
+    vrot%nVeg = 0.0
+    vrot%nLitter = 0.0
+    vrot%nSoil = 0.0
+    vrot%nLeaf = 0.0
+    vrot%nStem = 0.0
+    vrot%nRoot = 0.0
+    vrot%fBNF = 0.0
+    vrot%fNdep = 0.0
+    vrot%fNfert = 0.0
+    vrot%fNgasNonFire = 0.0
+    vrot%fNgasFire = 0.0
+    vrot%fNgas = 0.0
+    vrot%fNnetmin = 0.0
+    vrot%fNOx = 0.0
+    vrot%fNup = 0.0
+    vrot%fNvegSoil = 0.0
+    vrot%fN2o = 0.0
     vrot%lucemcomn = 0.0
     vrot%lucltrinn = 0.0
     vrot%lucsocinn = 0.0
@@ -882,6 +978,7 @@ contains
     vrot%vgbiomas_veg = 0.0
     vrot%gppveg = 0.0
     vrot%vcmax0 = 0.0
+    vrot%avesmfunc = 0.0
     vrot%autoresveg = 0.0
     vrot%emit_co2 = 0.0
     vrot%emit_co = 0.0
@@ -894,8 +991,9 @@ contains
     vrot%emit_pm25 = 0.0
     vrot%emit_tpm = 0.0
     vrot%emit_tc = 0.0
-    vrot%emit_oc = 0.0
     vrot%emit_bc = 0.0
+    vrot%emit_oc = 0.0
+    vrot%emit_so2 = 0.0
     vrot%burnvegf = 0.0
     vrot%leafns2s = 0.0
     vrot%stemns2s = 0.0
@@ -1140,6 +1238,7 @@ contains
     print *, 'IALC ', c_switch%IALC
     print *, 'IALS ', c_switch%IALS
     print *, 'IALG ', c_switch%IALG
+    print *, 'fracSnowParam ', c_switch%fracSnowParam
     print *, 'isnoalb ', c_switch%isnoalb
     print *, 'alb4BandParamsFile ', c_switch%alb4BandParamsFile
     print *, 'KsatScalaron ', c_switch%KsatScalaron
@@ -1209,8 +1308,10 @@ contains
     print *, 'emit_pm25 ', vrot%emit_pm25
     print *, 'emit_tpm ', vrot%emit_tpm
     print *, 'emit_tc ', vrot%emit_tc
-    print *, 'emit_oc ', vrot%emit_oc
     print *, 'emit_bc ', vrot%emit_bc
+    print *, 'emit_oc ', vrot%emit_oc
+    print *, 'emit_so2 ', vrot%emit_so2
+    print *, 'elcg ', vrot%elcgrow
     print *, 'burnvegf ', vrot%burnvegf
     print *, 'smfuncveg ', vrot%smfuncveg
     print *, 'bterm ', vrot%bterm
@@ -1322,6 +1423,14 @@ contains
     print *, 'lucemcom ', vrot%lucemcom
     print *, 'lucltrin ', vrot%lucltrin
     print *, 'lucsocin ', vrot%lucsocin
+    print *, 'cproduct ', vrot%cproduct
+    print *, 'fproductdecomp ', vrot%fproductdecomp
+    print *, 'cleaf ', vrot%cleaf
+    print *, 'cstem ', vrot%cstem
+    print *, 'croot ', vrot%croot
+    print *, 'nppleaf ', vrot%nppleaf
+    print *, 'nppstem ', vrot%nppstem
+    print *, 'npproot ', vrot%npproot
     print *, 'npp ', vrot%npp
     print *, 'nep ', vrot%nep
     print *, 'nbp ', vrot%nbp
@@ -1480,8 +1589,13 @@ contains
     print *, 'emit_pm25 ', vgat%emit_pm25
     print *, 'emit_tpm ', vgat%emit_tpm
     print *, 'emit_tc ', vgat%emit_tc
-    print *, 'emit_oc ', vgat%emit_oc
     print *, 'emit_bc ', vgat%emit_bc
+    print *, 'emit_oc ', vgat%emit_oc
+    print *, 'emit_so2 ', vgat%emit_so2
+    print *, 'fien ', vgat%fiengat
+    print *, 'fab ', vgat%fabgat
+    print *, 'elcg ', vgat%elcggat
+    print *, 'nmfi ', vgat%nmfigat
     print *, 'burnfrac ', vgat%burnfrac
     print *, 'burnvegf ', vgat%burnvegf
     print *, 'smfuncveg ', vgat%smfuncveg
@@ -1531,6 +1645,14 @@ contains
     print *, 'lucemcom ', vgat%lucemcom
     print *, 'lucltrin ', vgat%lucltrin
     print *, 'lucsocin ', vgat%lucsocin
+    print *, 'cproduct ', vgat%cproduct
+    print *, 'fproductdecomp ', vgat%fproductdecomp
+    print *, 'cleaf ', vgat%cleaf
+    print *, 'cstem ', vgat%cstem
+    print *, 'croot ', vgat%croot
+    print *, 'nppleaf ', vgat%nppleaf
+    print *, 'nppstem ', vgat%nppstem
+    print *, 'npproot ', vgat%npproot
     print *, 'npp ', vgat%npp
     print *, 'nep ', vgat%nep
     print *, 'nbp ', vgat%nbp
