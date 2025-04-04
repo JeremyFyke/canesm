@@ -1,5 +1,25 @@
 
 
+2025 Work on CanESM5-3
+
+- Turn on AED convection scheme and new lltrans emissions sectors
+
+- 2025-01-03: Ground temperature over the sea ice is now calculated within the sea ice module `SI3` during ESM and AMIP simulations.
+
+- 2024-12-24: Ocean changes for v6.0-a3.4:
+  - Internal Wave Mixing (IWM) and deactivate `ln_zdftmx` and `ln_zdflwm`
+  - Quadratic bottom drag `ln_non_lin = true`
+  - increase viscosity `rn_Uv` to 0.2
+  - 3D viscosity scheme `nn_ahm_ijk_t = 30`, with `rn_ahm_ratio = 0.5`
+
+- 2024-12-20: New river routing scheme (#390) that is implemented in the coupler and uses a higher resolution 0.5 degree grid.
+
+- 2024-11-14: The ocean model got updated to NEMO4.2 which include the changes below:
+              - New 1deg ocean grid, eORCA1, and new CPUs layouts that include the land processors elimination.
+              - New sea ice model, SI3, which uses sea ice categories
+              - Same CMOC & CanOE but adapted to the new code infrastructures. 
+              - New parametrization. 
+
 - 2025-03-25
 
 ## RELEASE NOTES for CanESM5-2
@@ -53,6 +73,10 @@ CanESM5-2 is an intermediate model version between CanESM5-1 and CanESM6-0. It l
                 significant alteration from the previous version. Internal users are
                 encouraged to consult the updated pycmor documentation - specifically :
                 https://goc-dx.science.gc.ca/~scrd104/documentation/pycmor/project_conversions.html
+<<<<<<< HEAD:CHANGELOG.md
+=======
+
+>>>>>>> v5.3_release:CHANGELOG
 - 2024-03-31: In the coupler, the field 'O_dQnsdT' is now remapped with the bilinear method (was 2nd 
                 conservative) and a 'dynamic mask' is set up to remove any open ocean cells from the 
                 remapping precess ('O_dQnsdT' is a field that is only used over the sea-ice). 

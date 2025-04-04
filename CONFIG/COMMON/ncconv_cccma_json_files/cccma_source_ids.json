@@ -3,75 +3,7 @@
         "institution_id" : "CCCma",
         "source" : "Example Source ID: This is a test source id description."
     },
-    "CanESM5-64b":{
-        "activity_participation":[
-            "C4MIP",
-            "CDRMIP",
-            "CFMIP",
-            "CMIP",
-            "CORDEX",
-            "DAMIP",
-            "DCPP",
-            "DynVarMIP",
-            "FAFMIP",
-            "GMMIP",
-            "GeoMIP",
-            "ISMIP6",
-            "LS3MIP",
-            "LUMIP",
-            "OMIP",
-            "RFMIP",
-            "SIMIP",
-            "ScenarioMIP",
-            "VIACSAB",
-            "VolMIP"
-        ],
-        "cohort":[
-            "Registered"
-        ],
-        "institution_id":[
-            "CCCma"
-        ],
-        "label":"CanESM5-64b",
-        "label_extended":"CanESM5-64b",
-        "model_component":{
-            "aerosol":{
-                "description":"interactive",
-                "native_nominal_resolution":"500 km"
-            },
-            "atmos":{
-                "description":"CanAM5 (T63L49 native atmosphere, T63 Linear Gaussian Grid; 128 x 64 longitude/latitude; 49 levels; top level 1 hPa, 64-bit)",
-                "native_nominal_resolution":"500 km"
-            },
-            "atmosChem":{
-                "description":"specified oxidants for aerosols",
-                "native_nominal_resolution":"500 km"
-            },
-            "land":{
-                "description":"CLASS3.6/CTEM1.2",
-                "native_nominal_resolution":"500 km"
-            },
-            "landIce":{
-                "description":"specified ice sheets",
-                "native_nominal_resolution":"500 km"
-            },
-            "ocean":{
-                "description":"NEMO3.4.1 (ORCA1 tripolar grid, 1 deg with refinement to 1/3 deg within 20 degrees of the equator; 361 x 290 longitude/latitude; 45 vertical levels; top grid cell 0-6.19 m)",
-                "native_nominal_resolution":"100 km"
-            },
-            "ocnBgchem":{
-                "description":"Canadian Model of Ocean Carbon (CMOC); NPZD ecosystem with OMIP prescribed carbonate chemistry",
-                "native_nominal_resolution":"100 km"
-            },
-            "seaIce":{
-                "description":"LIM2",
-                "native_nominal_resolution":"100 km"
-            }
-        },
-        "release_year":"2019",
-        "source_id":"CanESM5-64b"
-    },
-    "CanESM5-2":{
+    "CanESM5-3":{
         "activity_participation":[
             "C4MIP",
             "CDRMIP",
@@ -101,8 +33,8 @@
         "institution_id":[
             "CCCma"
         ],
-        "label":"CanESM5.2",
-        "label_extended":"CanESM5.2",
+        "label":"CanESM5.3",
+        "label_extended":"CanESM5.3",
         "license_info":{
             "exceptions_contact":"@ec.gc.ca <- f.cccma.info-info.ccmac.f",
             "history":"",
@@ -116,7 +48,7 @@
                 "native_nominal_resolution":"500 km"
             },
             "atmos":{
-                "description":"CanAM5.1 (T63L49 native atmosphere, T63 Linear Gaussian Grid; 128 x 64 longitude/latitude; 49 levels; top level 1 hPa)",
+                "description":"CanAM5.3 (T63L49 native atmosphere, T63 Linear Gaussian Grid; 128 x 64 longitude/latitude; 49 levels; top level 1 hPa)",
                 "native_nominal_resolution":"500 km"
             },
             "atmosChem":{
@@ -132,23 +64,24 @@
                 "native_nominal_resolution":"500 km"
             },
             "ocean":{
-                "description":"NEMO3.4.1 (ORCA1 tripolar grid, 1 deg with refinement to 1/3 deg within 20 degrees of the equator; 361 x 290 longitude/latitude; 45 vertical levels; top grid cell 0-6.19 m)",
+                "description":"NEMO4.2 (eORCA1 tripolar grid, 1 deg with refinement to 1/3 deg within 20 degrees of the equator; 361 x 331 longitude/latitude; 74 vertical levels; top grid cell 0-6.19 m)",
                 "native_nominal_resolution":"100 km"
             },
             "ocnBgchem":{
-                "description":"Canadian Model of Ocean Carbon (CMOC); NPZD ecosystem with OMIP prescribed carbonate chemistry",
+                "description":"Canadian Model of Ocean Carbon (CMOC) with OMIP prescribed carbon chemistry",
                 "native_nominal_resolution":"100 km"
             },
             "seaIce":{
-                "description":"LIM2",
+                "description":"SI3",
                 "native_nominal_resolution":"100 km"
             }
         },
-        "release_year":"2023",
-        "source_id":"CanESM5-2"
+        "release_year":"2025",
+        "source_id":"CanESM5-3"
     },
 "CanESM5-1-PAM":{
         "source_id":"CanESM5-1-PAM",
+        "release_year":"2025",
         "activity_participation":[
             "CMIP",
             "CCCma"
@@ -194,58 +127,7 @@
                 "description":"LIM2",
                 "native_nominal_resolution":"100 km"
             }
-        },
-        "release_year":"2024"
-    },
-"CanESM5-1-PAM":{
-        "source_id":"CanESM5-1-PAM",
-        "activity_participation":[
-            "CMIP",
-            "CCCma"
-        ],
-        "cohort":[
-            "Registered"
-        ],
-        "institution_id":[
-            "CCCma"
-        ],
-        "label":"CanESM5-1-PAM",
-        "label_extended":"CanESM5-1-PAM",
-        "model_component":{
-            "aerosol":{
-                "description":"PLA Aerosol Model (PAM)",
-                "native_nominal_resolution":"500 km"
-            },
-            "atmos":{
-                "description":"CanAM5.1 (T63L49 native atmosphere, T63 Linear Gaussian Grid; 128 x 64 longitude/latitude; 49 levels; top level 1 hPa)",
-                "native_nominal_resolution":"500 km"
-            },
-            "atmosChem":{
-                "description":"specified oxidants for aerosols",
-                "native_nominal_resolution":"500 km"
-            },
-            "land":{
-                "description":"CLASS3.6/CTEM1.2",
-                "native_nominal_resolution":"500 km"
-            },
-            "landIce":{
-                "description":"specified ice sheets",
-                "native_nominal_resolution":"500 km"
-            },
-            "ocean":{
-                "description":"NEMO3.4.1 (ORCA1 tripolar grid, 1 deg with refinement to 1/3 deg within 20 degrees of the equator; 361 x 290 longitude/latitude; 45 vertical levels; top grid cell 0-6.19 m)",
-                "native_nominal_resolution":"100 km"
-            },
-            "ocnBgchem":{
-                "description":"Canadian Model of Ocean Carbon (CMOC); NPZD ecosystem with OMIP prescribed carbonate chemistry",
-                "native_nominal_resolution":"100 km"
-            },
-            "seaIce":{
-                "description":"LIM2",
-                "native_nominal_resolution":"100 km"
-            }
-        },
-        "release_year":"2024"
+        }
     }
 }
 
