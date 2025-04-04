@@ -22,7 +22,8 @@
                                 },
                             "namsbc" : {
                                 "nn_fsbc" : "4",
-                                "ln_apr_dyn": ".false."
+                                "ln_apr_dyn": ".false.",
+                                "ln_ssr": ".true."
                                 },
                             "nambbc" : {
                                 "ln_trabbc" : ".false."
@@ -33,8 +34,14 @@
                                 },
                             "namrun": {
                                 "rn_Dt": 2700
+                                },
+                            "namtra_qsr": {
+                                "ln_qsr_rgb": ".false."
+                                },
+                            "namzdf": {
+                                "ln_zdftmx": ".true."
                                 }
-                            },
+                        },
                         "namelist_ice_cfg" :        {},
                         "file_def_nemo-sas.xml":    {}
                     },
