@@ -423,7 +423,7 @@ DELT = 1800.0,
 
   ! Parameters for computing the exponential distribution scalar for saturated hydraulic conductivity (GRKSAT).
   ! Note: Only used when the switch KsatScalaron switch is set to .true. in the job options.
-  MIN_KSAT_FRAC  = 0.120493,
+  MIN_KSAT_FRAC  = 0.02,
   ADD_2_DEPTH    = 0.231,
   EXP_DECAY_PARM = 3.0,
 
