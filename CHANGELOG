@@ -1,4 +1,6 @@
 - 2025-04-07:
+   - adds NEMO bottom remineralization codes
+      - Merges !780
    - adds sub-annual chunking of model_run by removing extra field in NEMO's diat outputs
       - Merges !800
    - improve model run throughput by removing use of release on large directory containing many files
