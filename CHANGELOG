@@ -1,3 +1,5 @@
+- 2025-04-07: improve model run throughput by removing use of release on large directory containing many files
+   - Merges !809
 - 2025-04-07: activate landmask check in the coupler and reduce tolerance to 10^-2
    - Merges !814
 - 2025-04-03: Set GEM dynamical advection interpolation method to quintic (BICUBH_QV) method by default (Merges !795)
