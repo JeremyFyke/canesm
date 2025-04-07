@@ -1,4 +1,7 @@
 - 2025-04-07:
+   - backport changes that add automatic cleaning of maestro temporary files/spaces (i.e. listing files/experiment workspace) 
+     and updates to clean-run and arch-run
+      - Merges !767
    - adds NEMO bottom remineralization codes
       - Merges !780
    - adds sub-annual chunking of model_run by removing extra field in NEMO's diat outputs
