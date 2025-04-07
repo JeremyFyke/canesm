@@ -16,7 +16,7 @@
             "components": {
                 "CanAM": {
                     "namelists" : {
-                        "EXP00/canam_settings": {
+                        "canam_settings": {
                             "CTEM_PARAMS" : {
                                "initpool" : "-1000",
                                "lndcvr_offset" : "00000"
