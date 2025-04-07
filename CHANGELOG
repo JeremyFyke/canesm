@@ -1,7 +1,10 @@
-- 2025-04-07: improve model run throughput by removing use of release on large directory containing many files
-   - Merges !809
-- 2025-04-07: activate landmask check in the coupler and reduce tolerance to 10^-2
-   - Merges !814
+- 2025-04-07:
+   - adds sub-annual chunking of model_run by removing extra field in NEMO's diat outputs
+      - Merges !800
+   - improve model run throughput by removing use of release on large directory containing many files
+      - Merges !809
+   - activate landmask check in the coupler and reduce tolerance to 10^-2
+      - Merges !814
 - 2025-04-03: Set GEM dynamical advection interpolation method to quintic (BICUBH_QV) method by default (Merges !795)
 - 2025-03-27: New CanAM6 geophysical (and other AGCM forcings) inputs built with updated e)RCA1-based land mask (Merges !806)
 - 2025-03-19: Set default BACK to ap_facacc=1.0 for v5.2 physics
