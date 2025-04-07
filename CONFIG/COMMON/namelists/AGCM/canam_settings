@@ -34,7 +34,7 @@
 &freq_cfgs
       iclw  = 4  ! interval at which longwave radiation is recalculated.
       icsw  = 4  ! interval at which shortwave radiation is recalculated.
-      isbeg = 4 ! interval for coupling to ocean/sea-ice at which beg,ufs,vfs are saved.
+      isbeg = 12 ! interval for coupling to ocean/sea-ice at which beg,ufs,vfs are saved.
       ishf  = 4  ! interval at which high-frequency save fields are saved.
       israd = 96 ! interval at which radiative heating rates and/or physics tendencies are saved.
       istr  = 24 ! interval at which tracers are saved.
