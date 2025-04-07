@@ -1,3 +1,5 @@
+- 2025-04-03: Set GEM dynamical advection interpolation method to quintic (BICUBH_QV) method by default (Merges !795)
+- 2025-03-27: New CanAM6 geophysical (and other AGCM forcings) inputs built with updated e)RCA1-based land mask (Merges !806)
 - 2025-03-19: Set default BACK to ap_facacc=1.0 for v5.2 physics
 - 2025-03-19: Add land mask check in coupler and correct grid errors being used by the coupler for NEMO
    - Merges !765
