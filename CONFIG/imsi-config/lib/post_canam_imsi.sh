@@ -6,8 +6,8 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Make sure we have the expected inputs
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# is_defined $inner_loop_start_date     || { >&2 echo "inner_loop_start_date must be defined!"; exit 1; }
-# is_defined $inner_loop_stop_date      || { >&2 echo "inner_loop_stop_date must be defined!"; exit 1; }
+is_defined $inner_loop_start_date     || { >&2 echo "inner_loop_start_date must be defined!"; exit 1; }
+is_defined $inner_loop_stop_date      || { >&2 echo "inner_loop_stop_date must be defined!"; exit 1; }
 
 #~~~~~~~~~~~~~~~~~
 # Set environment
