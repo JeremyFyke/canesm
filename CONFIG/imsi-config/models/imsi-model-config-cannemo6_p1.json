@@ -13,7 +13,7 @@
                     "config" : "CCC_eORCA1_ICE",
                     "config_dir" : "ocn/CCC_eORCA1_ICE/EXPREF",
                     "resources" : {
-                        "mpiprocs" : 320
+                        "mpiprocs" : 317
                     },
                     "namelists" : {
                         "namelist_top_ref" :    {},
