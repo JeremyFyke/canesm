@@ -7,8 +7,36 @@
                 "baseflows" : {
                     "ESM" :{
                         "canesm_two_job_flow" : {
-                            "model_run_script": "imsi_run_canesm.sh",
-                            "diagnostic_run_script": "imsi_diag_canesm.sh"
+                            "flow_definitions": {
+                                "model": "{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk",
+                                "postproc": "{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh"
+                            },
+                            "flow" : {
+                                "model": {
+                                    "submit_next": 1
+                                },
+                                "postproc": {
+                                    "submit_next": 1,
+                                    "depends_on" : {"model": "END"}
+                                }
+                            }
+                        }
+                    },
+                    "AMIP" :{
+                        "canam_two_job_flow" : {
+                            "flow_definitions": {
+                                "model": "{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk",
+                                "postproc": "{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh"
+                            },
+                            "flow" : {
+                                "model": {
+                                    "submit_next": 1
+                                },
+                                "postproc": {
+                                    "submit_next": 1,
+                                    "depends_on" : {"model": "END"}
+                                }
+                            }
                         }
                     }
                 }

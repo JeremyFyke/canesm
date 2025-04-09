@@ -6,5 +6,5 @@ cp -Lr AGCMRS_IN/agcmrs_OLDRS OLDRS
 cp -Lr AGCMRS_IN/agcmrs_OLDTS OLDTS
 
 # update counters
-update_agcm_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 agcm_timestep=900 namelist_file=modl.dat
+update_agcm_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} agcm_timestep=900 namelist_file=modl.dat
 
