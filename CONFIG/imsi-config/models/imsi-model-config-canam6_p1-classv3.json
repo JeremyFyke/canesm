@@ -13,17 +13,21 @@
                     "exec" : "maingemdm",
                     "config" : "CanAM6_YY1_CLASSV3",
                     "config_dir" : "atm/CanAM6_YY1_CLASSV3",
-                    "resources" : {
-                        "mpiprocs" : 352,
-                        "ompthreads" : 1
+                    "namelists": {
+                        "model_settings.nml"  : {
+                            "adjustable_parm" : {
+                                "ap_facacc": 10.0,
+                                "ap_drngat": 0.1
+                            }
+                        }
                     },
-                    "directory_packing":{
-                        "AGCMRS": "agcmrs_OLDRS agcmrs_OLDTS agcmrs_${CanAM_EXEC} agcmrs_agcm.final.state agcmrs_modl.dat agcmrs_canam_settings"
-                    },
-                    "output_files" : {
-                        "AGCMRS" : "${model_rs}agcmrs",
-                        "TRACERS_INFO" : "${model_rs}tracers_info"
-                    }             
+                    "input_files" : {
+                        "aerosol_inputs" : "${CANAMG_FORCINGS_DIR}/v6_b1/aerosols/slcf_yinyang_${job_start_YYYY}.fst",
+                        "landcover_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASS/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_${job_start_YYYY}.fst",
+                        "geophy_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/Gem_geophy_class.fst",
+                        "srf_aux_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/class_ctem_wetf_lightning.fst",
+                        "srf_analysis_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/class-ctem-and-lake-inits.fst"
+                    }  
                 },
                 "CanCPL": {
                     "exec" : "cancpl_gem",
