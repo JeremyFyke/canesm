@@ -1,6 +1,6 @@
 {
     "models" : {
-        "canam6_p1-ctem": {
+        "canam6_p1-classv3": {
             "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
             "short_name": "canam6_p1-classv3",
