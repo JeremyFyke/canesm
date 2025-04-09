@@ -221,6 +221,7 @@
       ctem_fire = .false.                      ! Use CTEM fire emissions for atmospheric aerosols (.true.) instead of the input fire emissions
       cffeps_plume = .false.                   ! Use CFFEPS fire plume height calculation (.true.) instead of the default vertical distribution (.false.)
       agcm_classic = .true.                    ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
+      cpl_gtio_l = .false.                     ! Use GTI from SI3 (.true.) or use internal GTI calculation (.false.)
 
        ! Lake model options
       cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
