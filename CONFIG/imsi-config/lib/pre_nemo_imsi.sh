@@ -87,14 +87,14 @@ for next_year_file in $next_year_list; do
     mv $next_year_file ${next_year_file/NextYear/${next_year_YYYY}}
 done
 
-if [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
-    #for the first run year, remove the PrevYear files 
-    rm *PrevYear*
-else
-    # rename input files with "PrevYear" token
-    prev_year_YYYY=`echo $(( inner_loop_start_YYYY - 1 )) | awk '{printf "%04d",$1}'`
-    prev_year_list=$(find . -name "*PrevYear*")
-    for prev_year_file in $prev_year_list; do
+# rename input files with "PrevYear" token
+prev_year_YYYY=`echo $(( inner_loop_start_YYYY - 1 )) | awk '{printf "%04d",$1}'`
+prev_year_list=$(find . -name "*PrevYear*")
+for prev_year_file in $prev_year_list; do
+    if [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
+        #for the first run year, remove the PrevYear files 
+        rm $prev_year_file
+    else
         mv $prev_year_file ${prev_year_file/PrevYear/${prev_year_YYYY}}
-    done
-fi
+    fi
+done
