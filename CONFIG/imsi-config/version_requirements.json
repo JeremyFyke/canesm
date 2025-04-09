@@ -1,4 +1,4 @@
 {
     "version_requirements_description" : [ "Defines the imsi version requirements for these configurations. TODO: add doc page on imsi versioning" ],
-    "imsi_version_requirements" : "0.4"
+    "imsi_version_requirements" : "0.5"
 }
