@@ -336,7 +336,7 @@ tr_min=1.0e-20,
 &relax_cslm_param
       lake_param = 0
       iperiod_lake_cor= 24 ! lake nudging/bc cycle [hr] - ie how often to read in the reference/bc data
-      lake_ref_year=2004
+      lake_ref_year=2004  ! time stamp of repeated reference year of lake data (relax 2004, bc 1995)
 
       tau_lake_sref=24.  ! lake skin-layer relaxation time scale [hr]
       tau_lake_bref=24.  ! lake base-layer relaxation time scale [hr]
@@ -356,8 +356,8 @@ tr_min=1.0e-20,
       ! Controls physics "packages" to use
       gas_chem = .false.                       ! Use gas phase chemistry (.true.) or not (.false.)
       use_tke = .false.                        ! Use TKE boundary layer scheme (.true.) or standard boundary layer scheme (.false.)
-      pla = .false.
-      pam = .false.
+      pla = .false.                            ! Use Piecewise Lognormal Approximation (PLA) for aerosols (.true.) or bulk scheme (.false.)
+      pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
       pam_step_factor = 2                      ! PAM time-step skipping factor
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
       agcm_classic = .false.                   ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
@@ -421,7 +421,7 @@ tr_min=1.0e-20,
       ! Affects deep convection scheme
       scheme_deep_conv = "ZM"                  ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
                                                ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
-
+      phys_init_mode = .false.                 ! If true, the Physics runs in initialization mode (no restart)
 /
 
 ! Set configurations used to debug CanAM
@@ -445,7 +445,7 @@ tr_min=1.0e-20,
        ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
        ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
        ap_facacc = 15.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
-       ap_cdnc_fac = 60              ! Sacling factor for cloud droplet number concentration in cond11.f
+       ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
        ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
        ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
        ap_weight = 0.75              ! downdraft evaporation efficiency in cldprpc.f
@@ -648,7 +648,6 @@ tr_min=1.0e-20,
     xtrapla2 = .false.                       ! Extra diagnostics for PLA ???
 
     !--- Switches to control tendencies being diagnosed
-    xtrapla2 = .false.
     tprhs = .false.                          ! Save total tendency for temperature (.true.)
     qprhs = .false.                          ! Save total tendency for specific humidity (.true.)
     uprhs = .false.                          ! Save total tendency for zonal wind (.true.)
