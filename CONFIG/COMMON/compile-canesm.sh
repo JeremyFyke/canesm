@@ -320,7 +320,7 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=(     srcpath=${NEMO_repo_path} )
     nemo_opts+=(    exec=${nemo_exec} )
     nemo_opts+=( refcfg=${refconfig} )
-    nemo_opts+=(    cfg=${nemo_config} )
+    nemo_opts+=(    cfg=${CanNEMO_CONFIG} )
     nemo_opts+=(    nemo_arch=${nemo_arch} )
     nemo_opts+=( util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
     nemo_opts+=( xios_comp_np=8 xios_arch=$xios_arch xios_comp=$nemo_use_xios_server )

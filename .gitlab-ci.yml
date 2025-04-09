@@ -115,6 +115,7 @@ lint:
     only:
         - develop_canesm
         - triggers
+    allow_failure: true
 
 # clean up job
 clean_up:

@@ -6,5 +6,5 @@ cp -Lr CPLRS_IN/cplrs_cpl_restart.nc cpl_restart.nc
 cp -Lr CPLRS_IN/cplrs*grid* .
 
 # Update namelist counters
-update_coupler_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 runid=$runid namelist_file=nl_coupler_par
+update_coupler_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} runid=$runid namelist_file=nl_coupler_par
 
