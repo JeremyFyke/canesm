@@ -1,9 +1,9 @@
 {
     "models" : {
-        "canesm6_p1-51phys": {
+        "canesm6_p1-52phys": {
             "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
-            "short_name": "canesm6_p1-51phys",
+            "short_name": "canesm6_p1-52phys",
             "inherits_from": ["basemodel", "canam6_p1-classic", "cannemo6_p1-esm"],
             "description" : "Canadian Earth System Model version 6",
             "Scientifically_validated" : "False",
