@@ -1,6 +1,6 @@
 {
     "experiments" : {
-        "dev-repeated-cycle":{
+        "dev-repeated-cycle-52phys":{
             "experiment_id": "piControl",
             "subexperiment_id" : "none", 
             "activity_id": "CMIP",
@@ -14,7 +14,7 @@
             "ocean_from_initialization" : "on",
             "coupler_from_initialization": "on",
             "agcm_from_initialization" : "on",
-            "supported_models": ["canesm6_p1-52phys", "canesm6_p1-51phys"],            
+            "supported_models": ["canesm6_p1-52phys"],            
             "components": {
                 "CanAM": {
                     "input_files" : {

@@ -1,0 +1,31 @@
+{
+    "experiments" : {
+        "dev-repeated-cycle-51phys":{
+            "experiment_id": "piControl",
+            "subexperiment_id" : "none", 
+            "activity_id": "CMIP",
+            "mip_era": "CMIP6",
+            "model_config" : "ESM",    
+            "inherits_from": "",
+            "start_time": "1850",
+            "end_time":"1900",
+            "parent_runid" : "none",
+            "parent_branch_time" : "0000_m12",
+            "ocean_from_initialization" : "on",
+            "coupler_from_initialization": "on",
+            "agcm_from_initialization" : "on",
+            "supported_models": ["canesm6_p1-51phys"],            
+            "components": {
+                "CanAM": {
+                    "input_files" : {
+                        "aerosol_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/aerosols/slcf_yinyang_1850.fst",
+                        "ozone_inputs" : "${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_1850.fst",
+                        "vtau_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst",
+                        "landcover_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASS/`LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_monthly_1850.fst`",
+                        "population_density_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_1850.fst"
+                    }
+                }
+            }
+        }
+    }
+}
