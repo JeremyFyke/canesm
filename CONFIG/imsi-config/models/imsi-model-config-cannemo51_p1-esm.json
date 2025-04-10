@@ -1,6 +1,4 @@
 {
-    "$schema": "/home/rna001/DEVELOPMENT/conf_validation/model_schema.json",
-    "line_endings": "unix",
     "models" : {
         "cannemo51_p1-esm": {
             "short_name": "cannemo51_p1-esm",
