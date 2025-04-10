@@ -328,6 +328,5 @@ fi
 
 # save environment and jobstring
 env > MODEL_ENV
-save  MODEL_ENV mc_${runid_out}_${date_out}_env
 
 cd $call_dir

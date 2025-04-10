@@ -70,7 +70,7 @@
                 "lists" :{
                     "canesm_dump_histRS_prefix" :  ["rs"],
 
-                    "canesm_dump_histRS_suffix_list_common" :  ["env+months_ab" ],
+                    "canesm_dump_histRS_suffix_list_common" :  ["" ],
 
                     "canesm_dump_histRS0_prefix" :  ["rs"],
 
@@ -98,7 +98,7 @@
                                             
                     "mdeleteTILEDHIST_suffix_list_common" : [ "" ],       
 
-                    "mdeleteRS_suffix_list_common" : [  "env" ],
+                    "mdeleteRS_suffix_list_common" : [  "" ],
 
                     "mdeleteDIAG_suffix_list_common" :  [ "" ],
 
