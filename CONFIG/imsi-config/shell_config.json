@@ -7,11 +7,13 @@
         "parent_runid" : "{{parent_runid}}",
         "parent_branch_time" : "{{parent_branch_time}}",
         "model_config" : "{{model_config}}",
+        "config" : "{{model_config}}",
         "WRK_DIR" :"{{work_dir}}",
         "EXEC_STORAGE_DIR" : "{{work_dir}}/bin",
         "CANESM_SRC_ROOT" : "{{source_path}}",
-        "RUNPATH" : "{{storage_dir}}/{{runid}}/output",
-        "DATAPATH_DB" : "{{storage_dir}}/{{runid}}/output/database_{{runid}}.db:{{input_file_database}}",
+        "RUNID_ROOT" : "{{storage_dir}}/canesm_runs/{{runid}}",
+        "RUNPATH" : "${RUNID_ROOT}/data",
+        "DATAPATH_DB" : "${RUNID_ROOT}/database_{{runid}}.db:{{input_file_database}}",
         "PATH" : "${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:${EXEC_STORAGE_DIR}:$WRK_DIR/bin/bin_diag:${CANESM_SRC_ROOT}/CanDIAG/diag4:${PATH}" ,
         "MPI_EXEC" : "{{mpi_exec}}",
         "canam_rtd_staging_dir" : "{{canam_rtd_staging_dir}}",
@@ -21,6 +23,11 @@
         "variant_id" : "{{variant_id}}",
         "activity_id"   : "{{activity_id}}",
         "experiment_id" : "{{experiment_id}}",
-        "subexperiment_id" : "{{subexperiment_id}}"
+        "subexperiment_id" : "{{subexperiment_id}}",
+        "uxxx": "{{uxxx}}",
+        "prefix": "{{prefix}}",
+        "model" : "{{model_filename_prefix}}",
+        "model_rs" : "{{model_rs_filename_prefix}}",
+        "IMSI_VENV": "{{imsi_venv}}"
     }
 }

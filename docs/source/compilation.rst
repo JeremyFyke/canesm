@@ -275,7 +275,7 @@ If a user `just` wants the ocean executable, they can navigate to ``/path/to/Can
 
 .. code-block:: bash
 
-   ./makenemo -m $nemo_arch -n $nemo_config
+   ./makenemo -m $nemo_arch -n $CanNEMO_CONFIG
 
 where:
 
