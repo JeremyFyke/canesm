@@ -38,6 +38,7 @@
   momentum_flux = "bilinear_vec"     ! Wind stresses
   water_flux    = "conservative" ! Freshwater fluxes
   heat_flux     = "conserve_2nd" ! Heat fluxes
+  solar_flux    = "conservative" ! Solar radiation
   windspeed     = "bilinear" ! Wind speed modulus
   ice_sens      = "bilinear_dyn_ice_mask" ! non-Solar sensitivity over ice
   ice_melt      = "conserve_2nd" ! Top and bottom ice melt
