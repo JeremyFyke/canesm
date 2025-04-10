@@ -1,3 +1,4 @@
+- 2025-04-10: switch QsrIce and QsrMix to conservative regridding to avoid negative values
 - 2025-04-08: Set defaults to gtio=false, nn_flxdist=2,Ncycle=on, scheme_deep_conv=ZM
 - 2025-04-07:
    - backport changes that add automatic cleaning of maestro temporary files/spaces (i.e. listing files/experiment workspace) 
