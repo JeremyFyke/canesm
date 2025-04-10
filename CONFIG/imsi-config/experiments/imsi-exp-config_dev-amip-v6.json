@@ -14,7 +14,7 @@
             "ocean_from_initialization" : "on",
             "coupler_from_initialization": "on",
             "agcm_from_initialization" : "on",
-            "supported_models": ["canam6_p1-sas", "canam6_p1-classic"],   
+            "supported_models": ["canam6_p1-sas", "canam6_p1-sas-51phys"],   
             "postproc_profile" : "postproc_amip",         
             "components": {
                 "CanAM": {
@@ -46,9 +46,6 @@
                                 "ap_drngat": 0.1
                             }
                         }
-                    },
-                    "input_files" : {
-                        "srf_analysis_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/classic_ctem_init_4amip.fst"
                     },
                     "env_params" : {
                         "cpl_bc_to_gem": ".true."
