@@ -12,7 +12,7 @@
   Fcst_end_S     = "365d"
   Fcst_spinphy_S = '365d'
   Fcst_gstat_s   = '30d'
-  Step_dt        = 1800.0
+  Step_dt        = 1800
   Step_leapyears_L = .false.
 /
 
