@@ -326,7 +326,4 @@ if (( save_nemo_files == 1 )) ; then
     release $nemo_restart
 fi
 
-# save environment and jobstring
-env > MODEL_ENV
-
 cd $call_dir
