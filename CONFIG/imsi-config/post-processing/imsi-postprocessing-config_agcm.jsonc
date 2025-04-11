@@ -14,7 +14,7 @@
                 "agcm_diag_parallel" : 1,
                 "diag_uxxx" : "dc",
                 "AWK" : "awk", // legacy should be removed from scripting
-                "canam_diag_decks": "delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh xtrachem.sh xtraconv2.sh xtradust_bulk.sh cleanall.sh",
+                "canam_diag_decks": "delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh gwdiag_cmip6.sh cleanall.sh",
                 "allow_candiag_deck_failures": "yes",
                     // Everything below is from an older file called `agcm_basefile_defaults.cfg and should be reviewed
                 "year_offset" : 0,
