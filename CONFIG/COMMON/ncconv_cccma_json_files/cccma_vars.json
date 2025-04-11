@@ -565,5 +565,49 @@
         "valid_max": "",
         "ok_min_mean_abs": "",
         "ok_max_mean_abs": ""
+    },
+
+    "mmrdua": {
+        "CMOR table" : "AERmon",
+        "CCCma diag file" : "gp",
+        "CCCma TS var name" : "DUA_ML", 
+        "frequency": "mon", 
+        "modeling_realm": "aerosol", 
+        "standard_name": "mass_fraction_of_fine_dust_dry_aerosol_particles_in_air", 
+        "units": "kg kg-1", 
+        "cell_methods": "area: time: mean", 
+        "cell_measures": "area: areacella", 
+        "long_name": "Fine Dust Aerosol Mass Mixing Ratio",
+        "comment": "Dry mass fraction of fine dust aerosol particles in air.",
+        "dimensions": "longitude latitude alevel time",
+        "out_name": "mmrdua",
+        "type": "real", 
+        "positive": "", 
+        "valid_min": "", 
+        "valid_max": "", 
+        "ok_min_mean_abs": "", 
+        "ok_max_mean_abs": ""
+    },
+
+    "mmrduc": {
+        "CMOR table" : "AERmon",
+        "CCCma diag file" : "gp",
+        "CCCma TS var name" : "DUC_ML", 
+        "frequency": "mon", 
+        "modeling_realm": "aerosol", 
+        "standard_name": "mass_fraction_of_coarse_dust_dry_aerosol_particles_in_air", 
+        "units": "kg kg-1", 
+        "cell_methods": "area: time: mean", 
+        "cell_measures": "area: areacella", 
+        "long_name": "Coarse Dust Aerosol Mass Mixing Ratio",
+        "comment": "Dry mass fraction of coarse dust aerosol particles in air.",
+        "dimensions": "longitude latitude alevel time",
+        "out_name": "mmrduc",
+        "type": "real", 
+        "positive": "", 
+        "valid_min": "", 
+        "valid_max": "", 
+        "ok_min_mean_abs": "", 
+        "ok_max_mean_abs": ""
     }
 }

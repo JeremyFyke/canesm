@@ -30,6 +30,18 @@ sed -i "s/.*cn_ocerst_in.*=.*/cn_ocerst_in=${nemo_restart_prefix}_restart/" name
 sed -i "s/.*cn_icerst_in.*=.*/cn_icerst_in=${nemo_restart_prefix}_restart_ice/" namelist_ice
 sed -i "s/.*cn_trcrst_in.*=.*/cn_trcrst_in=${nemo_restart_prefix}_restart_trc/" namelist_top
 
+# For cases where we started NEMO from REST, we need to force followup runs to use restart files instead
+if [[ "$inner_loop_start_date" != "$run_start_date" ]]; then
+    #Force start NEMO from a set of restart files, regardless of original setting in imsi config json
+    ln_rstart=.true.
+    ln_rsttr=.true.
+    nn_istate=0
+
+    # Update the namelists (depends on CanESM_shell_functions.sh!)
+    mod_nl namelist ln_rstart nn_istate
+    mod_nl namelist_top ln_rsttr 
+fi 
 
 # update counters
-update_nemo_counters start_date=${CURRENT_YEAR}-01-01 stop_date=${CURRENT_YEAR}-12-31 nemo_timestep=3600 ref_date=${START_YEAR}-01-01 namelist_file=namelist
+run_start_date_with_space="${run_start_date//T/ }"  
+update_nemo_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} nemo_timestep=3600 ref_date=${run_start_date_with_space% *} namelist_file=namelist
