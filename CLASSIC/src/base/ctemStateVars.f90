@@ -294,9 +294,6 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: dmoss
     real, dimension(nlat,nmos) :: peatSoilC         !< peat soil C mass, \f$kg C/m^2\f$
     real, dimension(nlat,nmos) :: nppmoss
-    real, dimension(nlat,nmos) :: rmlmoss
-    real, dimension(nlat,nmos) :: gppmoss
-    real, dimension(nlat,nmos) :: anmoss
     real, dimension(nlat,nmos) :: armoss
     real, dimension(nlat,nmos) :: peatdep
     real, dimension(nlat,nmos) :: pdd
@@ -640,9 +637,6 @@ module ctemStateVars
 
     integer, dimension(ilg) :: ipeatland !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
     real, dimension(ilg) :: peatdep      !< Depth of peat column (m)
-    real, dimension(ilg) :: anmoss     !< net photosynthetic rate of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
-    real, dimension(ilg) :: rmlmoss    !< maintenance respiration rate of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
-    real, dimension(ilg) :: gppmoss    !< gross primaray production of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg) :: nppmoss    !< net primary production of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg) :: armoss     !< autotrophic respiration of moss (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg) :: litrmsmoss !< moss litter mass, \f$kg C/m^2\f$
@@ -907,9 +901,6 @@ contains
     vrot%ch4WetDyn = 0.0
     vrot%ch4_soills = 0.0
     vrot%nppmoss = 0.0
-    vrot%rmlmoss = 0.0
-    vrot%gppmoss = 0.0
-    vrot%anmoss = 0.0
     vrot%armoss = 0.0
     vrot%peatdep = 0.0
     vrot%peatSoilC = 0.0
@@ -1110,13 +1101,13 @@ contains
     vgat%flinacc_gat(:) = 0.
     vgat%flutacc_gat(:) = 0.
     vgat%preacc_gat(:) = 0.
-    ctem_tile%fsnowacc_t(:) = 0.0
+    ctem_tile%fsnowacc_t(:) = 0.0      ! daily accu. fraction of snow
     ctem_tile%taaccgat_t(:) = 0.0
     ctem_tile%vvaccgat_t(:) = 0.0
     ctem_tile%uvaccgat_t(:) = 0.0
-    ctem_tile%CFLUX_GAacc_t(:) = 0.0
-    ctem_tile%USTARBS_GAacc_t(:) = 0.0
-    ctem_tile%ROFBacc_t(:) = 0.0
+    ctem_tile%CFLUX_GAacc_t(:) = 0.0   ! daily accu. boundary layer aerodynamic conductance \f$[m day^{-1} ]\f$
+    ctem_tile%USTARBS_GAacc_t(:) = 0.0 ! daily accu. friction velocity to be used in nitrogen volatilization  \f$[m day^{-1} ]\f$
+    ctem_tile%ROFBacc_t(:) = 0.0       ! daily accu. base flow from bottom of soil column \f$[kg m^{-2} day^{-1} ]\f$
     vgat%altotacc_gat(:) = 0.0
     vgat%altotcount_ctm(:) = 0
     ctem_tile%QFCacc_t(:,:) = 0.0
@@ -1124,10 +1115,10 @@ contains
     ctem_tile%thliqacc_t(:,:) = 0.0
     ctem_tile%thiceacc_t(:,:) = 0.0
 
-    ctem_tile%ancgvgac_t(:,:) = 0.0
-    ctem_tile%rmlcgvga_t(:,:) = 0.0
+    ctem_tile%ancgvgac_t(:,:) = 0.0    ! daily accu. net photosyn.
+    ctem_tile%rmlcgvga_t(:,:) = 0.0    ! daily accu. leaf respiration
 
-    !-reset peatland accumulators-------------------------------
+    !-reset the accumulators for moss daily C fluxes-------------------------------
     ctem_tile%anmossac_t(:)  = 0.0
     ctem_tile%rmlmossac_t(:) = 0.0
     ctem_tile%gppmossac_t(:) = 0.0
@@ -1468,9 +1459,6 @@ contains
     print *, 'dmoss ', vrot%dmoss
     print *, 'peatSoilC ', vrot%peatSoilC
     print *, 'nppmoss ', vrot%nppmoss
-    print *, 'rmlmoss ', vrot%rmlmoss
-    print *, 'gppmoss ', vrot%gppmoss
-    print *, 'anmoss ', vrot%anmoss
     print *, 'armoss ', vrot%armoss
     print *, 'peatdep ', vrot%peatdep
     print *, 'pdd ', vrot%pdd
@@ -1725,9 +1713,6 @@ contains
     print *, 'redcoeff_vcmax ', vgat%redcoeff_vcmax
     print *, 'ipeatland ', vgat%ipeatland
     print *, 'peatdep ', vgat%peatdep
-    print *, 'anmoss ', vgat%anmoss
-    print *, 'rmlmoss ', vgat%rmlmoss
-    print *, 'gppmoss ', vgat%gppmoss
     print *, 'nppmoss ', vgat%nppmoss
     print *, 'armoss ', vgat%armoss
     print *, 'litrmsmoss ', vgat%litrmsmoss

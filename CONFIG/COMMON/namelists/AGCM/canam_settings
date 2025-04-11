@@ -380,7 +380,6 @@
 
 ! Parameters for CTEM
 &CTEM_PARAMS
-      initpool      = -1000,                   ! switch for method initializing CTEM carbon pools (0: init to 0, year: init from that year from file on disk, negative val: init from coupler restart
       lndcvrmod     = 01850,                   ! switch to control how land cover is updated (12345: update cont. from yr to yr (1850 -> 2100), year: keep july cover for that year)
       lndcvr_offset = 00000,                   ! offset between model year and calendar year
 /

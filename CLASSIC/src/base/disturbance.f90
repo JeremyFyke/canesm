@@ -542,18 +542,17 @@ contains
     !! a large no. of lightning flashes are more likely to cause fire than
     !! few lightning flashes.
 
+    if (switch_lightning) then
+       ! use CanAM's new lightning scheme as lightning instead of the climatological input
+         c2glgtng(il1:il2) = elcggat(il1:il2) * 3.154E17 ! factor to convert flashes/cm2/sec to flashes/km2/year ! [CW] I think CLASSIC expects per day.
+    else
+       !use climatological lightning
+       !> New approximation of Price and Rind equation. It was developed from a more complete dataset than Prentice and Mackerras.
+       !! Lightning comes in in units of \f$flashes/km^2/yr\f$ so divide by 12 to make per month.
+       c2glgtng(il1:il2)=lightng(il1:il2) ! FLAG FireMIP lightning is already C2G ! If using 'normal' lightning climatology use line below.
+       ! c2glgtng(il1:il2) = 0.219913 * exp(0.0058899 * abs(currlat(il1:il2))) * lightng(il1:il2)
+    end if
     do i = il1,il2
-      if(switch_lightning) then
-         ! use CanAM's new lightning scheme as lightning instead of the climatological input    
-         c2glgtng(i)=elcggat(i) * 3.154E17 ! factor to convert flashes/cm2/sec to flashes/km2/year ! [CW] I think CLASSIC expects per day.
-      else
-         !use climatological lightning
-         !> New approximation of Price and Rind equation. It was developed from a more complete dataset than Prentice and Mackerras.
-         !! Lightning comes in in units of \f$flashes/km^2/yr\f$ so divide by 12 to make per month.
-         c2glgtng(i)=lightng(i) ! FLAG FireMIP lightning is already C2G ! If using 'normal' lightning climatology use line below.
-         ! c2glgtng(i) = 0.219913 * exp(0.0058899 * abs(currlat(i))) * lightng(i)
-      end if
-
       betalght(i) = min(1.0,max(0.0,(c2glgtng(i) - lwrlthrs)/(hgrlthrs - lwrlthrs)))
       y(i) = 1.0/( 1.0 + exp((parmlght - betalght(i))/parblght) )
 
@@ -582,8 +581,12 @@ contains
       !!
       !! Eqs. (4) and (5) of Li et al. 2012 doi:10.5194/bg-9-2761-2012 + also see corrigendum
 
-       natural_ignitions(i)=c2glgtng(i) * 0.25 * (1/30.4)
-       anthro_ignitions(i)=9.72E-4 * (1/30.4) * popdin(i) * (6.8 * (popdin(i)**(-0.6)) )
+       natural_ignitions(i)=c2glgtng(i) * 0.25 * (1.0/30.4)
+       if (popdin(i) > 0.0) then
+          anthro_ignitions(i) = 9.72E-4 * (1.0/30.4) * popdin(i) * (6.8 * (popdin(i)**(-0.6)))
+       else
+          anthro_ignitions(i)= 0.0
+       end if
 
       !> calculate fire suppression also as a function of population density.
       !! Li et al. (2012) formulation is quite similar to what we already use based
@@ -591,7 +594,7 @@ contains
       !! with our fire extingishing probability. Here, the fire suppression formulation
       !! is just by itself
 
-       fire_supp(i)=0.99 - ( 0.98*exp(-0.025*popdin(i)*(i)) )
+      !! fire_supp(i)=0.99 - ( 0.98*exp(-0.025*popdin(i)*(i)) )
 
       !> ----------------------- Number of fire calculations ----------------------//
     end do ! loop 400
