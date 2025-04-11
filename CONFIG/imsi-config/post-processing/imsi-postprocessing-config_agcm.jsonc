@@ -8,7 +8,7 @@
                 "with_gcmpak" :  1,
                 "with_fst2cccma": 1,
                 "with_time_series" :  1,
-                "diag2ts_prefix_list" :  "dc",
+                "diag2ts_prefix_list" :  "dc zp tp",
                 "diag2ts_suffix_list" :  "gp",
                 "nprocs_rebuild_agcm_tiles" : "80",
                 "agcm_diag_parallel" : 1,
@@ -129,13 +129,13 @@
                                                     
                     "canesm_dump_hist_suffix_list_agcm" :  ["gs", "ss", "3h", "tm", "cplhist.nc+months_gs" ],
 
-                    "canesm_dump_diag_suffix_list_agcm" :  ["gp", "xp"],
+                    "canesm_dump_diag_suffix_list_agcm" :  ["gp", "xp", "zp", "tp"],
 
                     "mdeleteHIST_suffix_list_agcm" : [ "gs", "cplhist.nc", "cplhist_riv.nc", "gem", "tiled_gem"],
                                             
                     "mdeleteRS_suffix_list_agcm" : [ "agcmrs", "cplrs", "tracers_info" ],
 
-                    "mdeleteDIAG_suffix_list_agcm" :  ["gp", "xp"]
+                    "mdeleteDIAG_suffix_list_agcm" :  ["gp", "xp", "zp", "tp"]
                 }
             }
         }
