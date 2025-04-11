@@ -51,7 +51,6 @@
 
 &agcm_options
   agcm_river_routing = .true.
-  cpl_gtio_l = .true.
   biogeochem = .true.
   cf_sites = .false.
   dynrhs = .false.
