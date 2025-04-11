@@ -60,7 +60,7 @@
                         "nemors": "${runid}_*[0]${nemo_end_step}_restart.nc ${runid}_*[0]${nemo_end_step}_restart_ice.nc rs_ocean.output rs_namelist* rs_timing.output rs_${CanNEMO_EXEC} rs_time.step"
                     },
                     "output_files": {
-                        "${runid}_1m_*[0-9]_*[0-9]*_sas.nc": "1m_sas",
+                        "${runid}_1m_*[0-9]_*[0-9]*_sas.nc": "${model}1m_sas",
                         "nemors": "${model_rs}nemors"
                     }
                 }
