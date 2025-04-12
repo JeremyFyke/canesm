@@ -8,6 +8,7 @@ compile_nemo=0
 compile_coupler=0
 compile_candiag=0
 clean_compile=0
+optimization_level="default"
 
 #~~~~~~~~~~~
 # Functions
@@ -41,6 +42,24 @@ function parse_args(){
         esac
     done
     shift $(( OPTIND - 1 ))
+
+
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                    opt_lvl) user_defined_optimization_level="$val"     ;; # user/CLI defined optimization level
+                    *) echo "Invalid command line arg --> $arg <--"
+                    echo "$Usage"
+                    exit 1 ;;
+                esac ;;
+            *) echo "Invalid command line arg --> $arg <--"
+            echo "$Usage"
+            exit 1 ;;
+        esac
+    done
     return 0
 }
 
@@ -59,6 +78,35 @@ function determine_required_compilation(){
             *) >&2 echo "Unsupported config!"; exit 1 ;;
         esac
     fi
+
+    # override the optimization level with CLI option, if necessary
+    if ! [[ -z "$user_defined_optimization_level" ]]; then
+        optimization_level=$user_defined_optimization_level
+    fi
+
+    # Detect the optimization level for mkmf-based builds
+    case $optimization_level in
+        'debug'|'none')
+            MAKE_CMD="make DEBUG=1"
+            nemo_opt_suffix="-debug"
+            gem_cmake_command="make cmake-all-debug"
+            ;;
+        # 'repro')
+        #     MAKE_CMD="make REPRO=1"
+        #     nemo_opt_suffix="-repro"
+        #     gem_cmake_command="cmake-all-repro"
+
+        #     ;;
+        'opt'|'default')
+            MAKE_CMD="make OPT=1"
+            nemo_opt_suffix=""
+            gem_cmake_command="make cmake-all"
+            ;;
+        *)
+            echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
+            ;;
+    esac
+
     return 0
 }
 
@@ -208,7 +256,7 @@ function compile_CanAM(){
 
     # check if the cmake files have been generated and make them if needed
     if [[ ! -d ${build_dir}/CMakeFiles ]]; then
-        make cmake-all
+        $gem_cmake_command
     fi
 
     make -j 16
@@ -271,7 +319,7 @@ function compile_CanCPL(){
     if (( clean_compile == 1 )); then
        make clean
     fi
-    make OPT=1 \
+    $MAKE_CMD \
          MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER} \
          USE_GEM=1 \
          CPL_EXE=${coupler_exec}
