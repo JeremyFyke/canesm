@@ -77,9 +77,11 @@
             }
         },
         "release_year":"2025",
-        "source_id":"CanESM5-3"
+        "source_id":"CanESM5-3",
+        "source":"CanESM5-3"
     },
 "CanESM5-1-PAM":{
+        "source":"CanESM5-1-PAM",
         "source_id":"CanESM5-1-PAM",
         "release_year":"2025",
         "activity_participation":[
