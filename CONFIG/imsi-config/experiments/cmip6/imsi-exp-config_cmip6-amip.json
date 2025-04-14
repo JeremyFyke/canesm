@@ -12,6 +12,7 @@
             "parent_branch_time" : "0001_m12",
             "model_config" : "AMIP",
             "supported_models": ["canam51_p1"],            
+            "postproc_profile" : "postproc_amip",
             "components": {
                 "CanAM": {
                     "namelists" : {

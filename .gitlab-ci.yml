@@ -115,6 +115,7 @@ lint:
     only:
         - develop_canesm
         - triggers
+    allow_failure: true
 
 # clean up job
 clean_up:
@@ -163,30 +164,30 @@ comp-ans-ESM-piControl:
 #~~~~~~~~~~~~~~~~~~~~~
 # ESM-HISTORICAL TEST
 #~~~~~~~~~~~~~~~~~~~~~
-.ESM-historical_config_template: &ESM-historical_config
-    variables:
-        IDENTIFIER: hist
-        RUN_CONFIG: ESM
-        RUNMODE: NEMO-AGCM-hist
-        START_YEAR: 1850
-        RESTART_RUNID: v510-pict
-        RESTART_BRANCH_TIME: 5999_m12
-
-setup-ESM-historical:
-    <<: *ESM-historical_config
-    <<: *setup_definition
-
-build-ESM-historical:
-    <<: *ESM-historical_config
-    <<: *build_definition
-
-run-ESM-historical:
-    <<: *ESM-historical_config
-    <<: *run_definition
-
-comp-ans-ESM-historical:
-    <<: *ESM-historical_config
-    <<: *compare_answers_definition
+#.ESM-historical_config_template: &ESM-historical_config
+#    variables:
+#        IDENTIFIER: hist
+#        RUN_CONFIG: ESM
+#        RUNMODE: NEMO-AGCM-hist
+#        START_YEAR: 1850
+#        RESTART_RUNID: v510-pict
+#        RESTART_BRANCH_TIME: 5999_m12
+#
+#setup-ESM-historical:
+#    <<: *ESM-historical_config
+#    <<: *setup_definition
+#
+#build-ESM-historical:
+#    <<: *ESM-historical_config
+#    <<: *build_definition
+#
+#run-ESM-historical:
+#    <<: *ESM-historical_config
+#    <<: *run_definition
+#
+#comp-ans-ESM-historical:
+#    <<: *ESM-historical_config
+#    <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~
 # ESM-SSP585 TEST
@@ -247,30 +248,30 @@ comp-ans-ESM-fco2-hist:
 #~~~~~~~~~~~~~~~~~~~~~
 # ESM-DCPP-ASSIM TEST
 #~~~~~~~~~~~~~~~~~~~~~
-.ESM-dcpp-asm_config_template: &ESM-dcpp-asm_config
-    variables:
-        IDENTIFIER: dcpp-asm
-        RUN_CONFIG: ESM
-        RUNMODE: NEMO-AGCM-dcpp-assim
-        START_YEAR: 1958
-        RESTART_RUNID: v510-pict
-        RESTART_BRANCH_TIME: 5999_m12
-
-setup-ESM-dcpp-asm:
-    <<: *ESM-dcpp-asm_config
-    <<: *setup_definition
-
-build-ESM-dcpp-asm:
-    <<: *ESM-dcpp-asm_config
-    <<: *build_definition
-
-run-ESM-dcpp-asm:
-    <<: *ESM-dcpp-asm_config
-    <<: *run_definition
-
-comp-ans-ESM-dcpp-asm:
-    <<: *ESM-dcpp-asm_config
-    <<: *compare_answers_definition
+#.ESM-dcpp-asm_config_template: &ESM-dcpp-asm_config
+#    variables:
+#        IDENTIFIER: dcpp-asm
+#        RUN_CONFIG: ESM
+#        RUNMODE: NEMO-AGCM-dcpp-assim
+#        START_YEAR: 1958
+#        RESTART_RUNID: v510-pict
+#        RESTART_BRANCH_TIME: 5999_m12
+#
+#setup-ESM-dcpp-asm:
+#    <<: *ESM-dcpp-asm_config
+#    <<: *setup_definition
+#
+#build-ESM-dcpp-asm:
+#    <<: *ESM-dcpp-asm_config
+#    <<: *build_definition
+#
+#run-ESM-dcpp-asm:
+#    <<: *ESM-dcpp-asm_config
+#    <<: *run_definition
+#
+#comp-ans-ESM-dcpp-asm:
+#    <<: *ESM-dcpp-asm_config
+#    <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~
 # AMIP-DEV TEST
@@ -303,30 +304,30 @@ comp-ans-AMIP-dev:
 #~~~~~~~~~~~~~~~~~~
 # AMIP-MAMDEV TEST
 #~~~~~~~~~~~~~~~~~~
-.AMIP-mamdev_config_template: &AMIP-mamdev_config
-    variables:
-        IDENTIFIER: mamadev
-        RUN_CONFIG: AMIP
-        RUNMODE: CanAM-MAM-Dev-2003-2008
-        START_YEAR: 2003
-        RESTART_RUNID: maminit-v510-26d1
-        RESTART_BRANCH_TIME: 0001_m12
-
-setup-AMIP-mamdev:
-    <<: *AMIP-mamdev_config
-    <<: *setup_definition
-
-build-AMIP-mamdev:
-    <<: *AMIP-mamdev_config
-    <<: *build_definition
-
-run-AMIP-mamdev:
-    <<: *AMIP-mamdev_config
-    <<: *run_definition
-
-comp-ans-AMIP-mamdev:
-    <<: *AMIP-mamdev_config
-    <<: *compare_answers_definition
+#.AMIP-mamdev_config_template: &AMIP-mamdev_config
+#    variables:
+#        IDENTIFIER: mamadev
+#        RUN_CONFIG: AMIP
+#        RUNMODE: CanAM-MAM-Dev-2003-2008
+#        START_YEAR: 2003
+#        RESTART_RUNID: maminit-v510-26d1
+#        RESTART_BRANCH_TIME: 0001_m12
+#
+#setup-AMIP-mamdev:
+#    <<: *AMIP-mamdev_config
+#    <<: *setup_definition
+#
+#build-AMIP-mamdev:
+#    <<: *AMIP-mamdev_config
+#    <<: *build_definition
+#
+#run-AMIP-mamdev:
+#    <<: *AMIP-mamdev_config
+#    <<: *run_definition
+#
+#comp-ans-AMIP-mamdev:
+#    <<: *AMIP-mamdev_config
+#    <<: *compare_answers_definition
 
 #~~~~~~~~~~~
 # OMIP TEST

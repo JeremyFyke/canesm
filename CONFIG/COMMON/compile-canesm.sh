@@ -146,16 +146,18 @@ diag_bin_dir=${EXEC_STORAGE_DIR}/bin_diag
 case $CONFIG in
     ESM) targets="$agcm_target $cpl_target $nemo_target";
          [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; } ;;
-   AMIP) targets="$agcm_target $cpl_target";
-         [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_diags=1; } ;;
+   AMIP) if [[ cancpl_use_nemo == ".true." ]] ; then
+             targets="$agcm_target $cpl_target $nemo_target"
+             [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=1; compile_diags=1; } 
+         else
+             targets="$agcm_target $cpl_target"
+             [[ $user_defined_compilation -eq 0 ]] && { compile_atmos=1; compile_cpl=1; compile_nemo=0; compile_diags=1; } 
+         fi
+         ;;
    OMIP) targets="$nemo_target";
          [[ $user_defined_compilation -eq 0 ]] && { compile_nemo=1; } ;;
       *) echo "Unknown 'CONFIG' value! config must equal one of ESM/AMIP/OMIP! Check your config/environment files"; exit 1;;
 esac
-echo "compile_diags=$compile_diags"
-echo "compile_atmos=$compile_atmos"
-echo "compile_cpl=$compile_cpl"
-echo "compile_nemo=$compile_nemo"
 
 # Detect the optimization level for mkmf-based builds
 case $optimization_level in
@@ -324,7 +326,7 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=(     srcpath=${NEMO_repo_path} )
     nemo_opts+=(    exec=${nemo_exec} )
     nemo_opts+=( refcfg=${refconfig} )
-    nemo_opts+=(    cfg=${nemo_config} )
+    nemo_opts+=(    cfg=${CanNEMO_CONFIG} )
     nemo_opts+=(    nemo_arch=${nemo_arch} )
     nemo_opts+=( util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
     nemo_opts+=( xios_comp_np=8 xios_arch=$xios_arch xios_comp=$nemo_use_xios_server )
@@ -357,7 +359,7 @@ fi
 (( compile_diags == 1 )) && { rm -rf $diag_bin_dir; mv ${CanDIAG_build_dir}/bin $diag_bin_dir; }
 if (( local_compilation == 1 )); then
     # clean up temporary local repo
-    rm -rf ${canesm_src} 
+    rm -rf ${canesm_src}
 fi
 
 #=======================================================================

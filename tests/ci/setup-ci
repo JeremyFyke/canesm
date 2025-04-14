@@ -59,7 +59,7 @@ sed -i "s/^stop_time=.*/stop_time=${START_YEAR}/" canesm.cfg
 sed -i "s/^runmode=.*/runmode=${RUNMODE}/" canesm.cfg
 sed -i "s/^parent_runid=.*/parent_runid=${RESTART_RUNID}/" canesm.cfg
 sed -i "s/^parent_branch_time=.*/parent_branch_time=${RESTART_BRANCH_TIME}/" canesm.cfg
-config-canesm
+echo "Y" | config-canesm # sending in the Y response incase this runmode isn't validated yet
 
 #~~~~~~~~~~~~~~~~~~
 # save the restarts
