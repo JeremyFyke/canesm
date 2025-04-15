@@ -1,4 +1,13 @@
-- 2025-04-10: switch QsrIce and QsrMix to conservative regridding to avoid negative values
+- 2025-04-15:
+   - correct sea ice units in AMIP forcing files (!833)
+- 2025-04-11:
+   - add ability to compile with debug settings via compile-canesm.sh
+   - correct bug in use of ocean mask when exchanging CO2_flx via the coupler (!813)
+   - adjust some AMIP settings/make corrections (!798)
+   - switch QsrIce and QsrMix to conservative regridding to avoid negative values (!830)
+   - update CLASSIC initialization file to reflect spun-up nitrogen pools (72dcc3ab)
+   - add model variant switch to switch between physics options (b06302ff)
+   - update pycmor to python3 version (!804)
 - 2025-04-08: Set defaults to gtio=false, nn_flxdist=2,Ncycle=on, scheme_deep_conv=ZM
 - 2025-04-07:
    - backport changes that add automatic cleaning of maestro temporary files/spaces (i.e. listing files/experiment workspace) 
