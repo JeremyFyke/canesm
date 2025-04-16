@@ -7,7 +7,7 @@
             "inherits_from": "cannemo6_p1-base",
             "description" : "CanNEMO Ocean Model version 6 for AMIP+SAS config",
             "Scientifically_validated" : "False",
-            "repository_tag": "v6.0-a2",
+            "repository_tag": "v6.0-b1.0",
             "components": {
                 "CanNEMO":{
                     "config" : "CCC_CanCPL_eORCA1_SAS",

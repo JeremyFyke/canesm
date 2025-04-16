@@ -9,8 +9,8 @@
  &step
   Step_runstrt_S = '19000101.000000'
   Fcst_nesdt_S   = '12h'
-  Fcst_end_S     = "365d"
-  Fcst_spinphy_S = '365d'
+  Fcst_end_S = "365d"
+  Fcst_spinphy_S = "365d"
   Fcst_gstat_s   = '30d'
   Step_dt        = 1800
   Step_leapyears_L = .false.
@@ -78,7 +78,7 @@
 
  &gem_cfgs
   phy_rstr_anydate_l = .true.
-  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20',
+  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
 /
 
  &dyn_fisl
@@ -94,13 +94,9 @@
 
  &hvdif
   Hzd_pwr         = 4          , Hzd_lnr       = 0.10
-  Hzd_pwr_theta   = 6          , Hzd_lnr_theta = 0.01 
+  Hzd_pwr_theta   = 6          , Hzd_lnr_theta = 0.01
   Hzd_pwr_tr      = 2          , Hzd_lnr_tr    = 0.03
-  Vspng_coeftop   = 3000000.   , Vspng_nk      = 6
-
-  Eq_sponge       = 50.0, 46.6, 38.3, 28.2, 18.4, 10.4, 4.6, 1.1
-
-  P_lmvd_weigh_high_lat = 0.0  ,
+  Vspng_coeftop   = 3000000.   , Vspng_nk      = 6  
 /
 
  &inp
@@ -108,7 +104,7 @@
 /
 
  &out
-  Out3_etik_s     = 'CanAM5'   ,
+  Out3_etik_s     = "CanAM5"   ,
   Out3_lieb_levels= 5000., 4900., 4800., 4700., 4600., 4500., 4400., 4300., 4200., 4100.,
                     4000., 3900., 3800., 3700., 3600., 3500., 3400., 3300., 3200., 3100.,
                     3000., 2900., 2800., 2700., 2600., 2500., 2400., 2300., 2200., 2100.,
@@ -138,9 +134,8 @@
  cplocn_l = .true.
  biogeochem_l = .true.
  phy_fst_restart_l = .true.
- cpl_gtio_l=.true.,
+cpl_gtio_l=.false.,
 /
-
 ! This file contains settings in three large sections
 !
 ! Section 1 (Model configuration)
@@ -175,16 +170,16 @@
 
 ! Computation and output frequency settings
 &freq_cfgs
-      iclw  = 3600
-      icsw  = 3600
-      isbeg = 10800
-      ishf  = 3600
-      israd = 86400
-      istr  = 86400 ! interval at which tracers are saved.
+  iclw = 3600
+  icsw = 3600
+  isbeg = 10800
+  ishf = 3600
+  israd = 86400
+  istr = 86400
 ! The following are only needed in the spectral dynamical core
-      isgg  = 21600 ! interval at which gaussian grids are saved.
+  isgg = 21600
       isst  = 2  ! interval at which site level data should be saved.
-      issp  = 21600 ! interval at which spectral forecast is saved.
+  issp = 21600
       iepr  = 0  ! interval at which energies are printed.
 /
 
@@ -272,7 +267,8 @@ tr_min=1.0e-20,
 !              = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100
 !              =    0   turn it off
 !
-! The ghg_xxx_scn_mode parameters determine how the data in ghg_scenario is to be interpolated.
+! The ghg_xxx_scn_mode and ods_mode parameters determine how the data in ghg_scenario 
+! or ods_transient is to be interpolated. ODS parameters are only used for gas-phase chemistry runs.
 !  ghg_xxx is one of ghg_co2, ghg_ch4, ghg_n2o, ghg_f11, ghg_f12, ghg_f113, ghg_f114
 !
 ! ghg_xxx_scn_mode =   -1     continuously update GHG time series from data in the file
@@ -303,18 +299,18 @@ tr_min=1.0e-20,
 !                   =  -N read the forcing data for the year ($year - N)
 &em_scenario_cfgs
   em_aerosol_scn_mode = -185000
-  em_aerosol_bc_scn_mode = 99999 
+  em_aerosol_bc_scn_mode = 99999
   em_aerosol_oc_scn_mode = 99999
   em_aerosol_sulf_scn_mode = 99999
-  
+
   conc_ozone_scn_mode = -185000
   em_co2_scn_mode = 0
 
-   ghg_co2_scn_mode = 18500702
-   ghg_ch4_scn_mode = 18500702
-   ghg_n2o_scn_mode = 18500702
-   ghg_f11_scn_mode = 18500702
-   ghg_f12_scn_mode = 18500702
+  ghg_co2_scn_mode = 18500702
+  ghg_ch4_scn_mode = 18500702
+  ghg_n2o_scn_mode = 18500702
+  ghg_f11_scn_mode = 18500702
+  ghg_f12_scn_mode = 18500702
   ghg_f113_scn_mode = 0
   ghg_f114_scn_mode = 0
 
@@ -326,8 +322,11 @@ tr_min=1.0e-20,
    ghg_f113_scn_offset = 0.d0
    ghg_f114_scn_offset = 0.d0
 
-  vtau_scn_mode=-185001
-  vtaufile_type=2
+  ods_mode = 0
+  ods_offset = 0.d0
+
+  vtau_scn_mode = -185001
+  vtaufile_type = 2
   vtau_offset_year=0
 
 /
@@ -336,7 +335,7 @@ tr_min=1.0e-20,
 &relax_cslm_param
       lake_param = 0
       iperiod_lake_cor= 24 ! lake nudging/bc cycle [hr] - ie how often to read in the reference/bc data
-      lake_ref_year=2004  ! time stamp of repeated reference year of lake data (relax 2004, bc 1995)
+      lake_ref_year=2004 ! time stamp of repeated reference year of lake data (relax 2004, bc 1995)
 
       tau_lake_sref=24.  ! lake skin-layer relaxation time scale [hr]
       tau_lake_bref=24.  ! lake base-layer relaxation time scale [hr]
@@ -360,8 +359,10 @@ tr_min=1.0e-20,
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
       pam_step_factor = 2                      ! PAM time-step skipping factor
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
+      lightning = .false.                      ! lightning scheme from Etton-Bohm et al (2021) for fire ignition in CTEM and for NOx emissions in gas chemistry.
+      ctem_fire = .false.                      ! Use CTEM fire emissions for atmospheric aerosols (.true.) instead of the input fire emissions
+      cffeps_plume = .false.                   ! Use CFFEPS fire plume height calculation (.true.) instead of the default vertical distribution (.false.)
       agcm_classic = .false.                   ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
-      switch_shallow_convection = .true.       ! Turn on/off the shallow convection scheme (defaul is .true.)
 
        ! Lake model options
       cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
@@ -408,10 +409,10 @@ tr_min=1.0e-20,
       ! Affects mainly aerosols and chemistry
       transient_aerosol_emissions = .true.     ! Use transient aerosol emissions (.true.)
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
-      emists = .true.                          ! Emissions???
-      with_2022_emissions = .true.            ! Use 2022 updated non-transient aerosol emission file
+      emists = .true.                          ! Use prescibed transient anthro + biomass burning aerosol emissions?
+      with_2022_emissions = .true.             ! Use 2022 updated non-transient aerosol emission file
       switch_new_lltrans = .false.
-      fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.)
+      fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.) 
 
       ! Affects vertical diffusion
       scheme_min_background_vrtdf = "equal"    ! Sets whether the minimal background diffusivties of momentum, heat, moisture, and tracers
@@ -421,7 +422,13 @@ tr_min=1.0e-20,
       ! Affects deep convection scheme
       scheme_deep_conv = "ZM"                  ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
                                                ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
-      phys_init_mode = .false.                 ! If true, the Physics runs in initialization mode (no restart)
+      ! Affecrs shallow convection scheme
+       scheme_shallow_conv = "VSM"                ! Character string indicating the choice of the shallow convection scheme.
+                                                 ! Options are VSM (von Salzen & McFarlane scheme),
+                                                 ! AM (Abraham & McFarlane scheme), or
+                                                 ! NIL (for no shallow convection scheme)
+      phys_init_mode = .true.
+
 /
 
 ! Set configurations used to debug CanAM
@@ -441,43 +448,47 @@ tr_min=1.0e-20,
 
 ! Adjustable parameters in the parameterizations.  Needs to start with a "ap_"
 &adjustable_parm
-       ! Convection, precipitation, cloud paramters
-       ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
-       ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
-       ap_facacc = 15.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
-       ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
-       ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
-       ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
-       ap_weight = 0.75              ! downdraft evaporation efficiency in cldprpc.f
-       ap_fmax = 0.0002              ! maximum updraft fractional entrainment rate in cldprpc.f
-       ap_alf = 5.0E8                ! Prognostic closure limiting value of convective mass flux in closur10.f
-       ap_taus1 = 21600.0            ! dissipation timescale in closur10.f
-       ap_c0fac = 0.02               ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
-       ap_csigma = 0.2               ! Large-scale variance in statistical cloud scheme in statcld5.f
-       ap_scale_cvsg = 3.0E-3        ! Convective variance in statistical cloud scheme in statcld5.f
-       ap_gamma = 5                  ! (scprp8, trnasc10)
-       ap_amu = 4.5                  ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
-       ap_aphi = 4.E-04              ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
-       ap_deep_conv_vmasfc = 1.0     ! virtual mass parameter (cldprpcaed.F90)
-       ap_deep_conv_dragfac = 2e-4   ! momentum drag factor caused by the vertical motions of the deep convection cells (cldprpcaed.F90)
-       ap_deep_conv_c0sund = 2e-2    ! inverse length scale to obtain conversion rates of water vapour to liquid (cldprpcaed.F90)
-       ap_deep_conv_qlthres = 5e-4   ! condensate mixing ratio threshold for precipitation production (cldprpcaed.F90)
-       ap_deep_conv_wrkthres = 10.   ! minimal required energy for deep convection (closur10aed.F90)
-       ap_deep_conv_lambda = 2.4e+6  ! proportionality relating vertically integrated convective kinetic energy to mass base flux (closur10aed.F90)
-       ap_deep_conv_yp_pwr = 0.2     ! power of the vertically integrated convective kinetic energy and how it relates to the mass base flux (closur10aed.F90)
-       ap_deep_conv_taudis = 18000.  ! Dissipation time scale for fixed decay of convection (closur10aed.F90)
-       ap_deep_conv_tscalfac = 1.0   ! Sacling factor in dynamical depletion timescale of deep convection (closur10aed.F90)
-       ap_deep_conv_mfref = 0.005    ! Reference mass flux through a deep convective cell (closur10aed.F90)
-       ap_deep_conv_depmin = 0       ! Minimal deep convective cloud height in order to initiate the deep convection code (closur10aed.F90)
-       ap_deep_conv_scale_cvmc = 1.0 ! Scaling factor to scale the contribution of deep convection to the variance of statistical cloud scheme (conv17.F90)
-       ap_deep_conv_mudyn = 0.5      ! dynamical entrainment scaling in updraft (cldprpcaed.F90)
+      ! Convection, precipitation, cloud paramters
+      ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
+      ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
+      ap_facacc = 15.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
+      ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
+      ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
+      ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
+      ap_weight = 0.75              ! downdraft evaporation efficiency in cldprpc.f
+      ap_fmax = 0.0002              ! maximum updraft fractional entrainment rate in cldprpc.f
+      ap_alf = 5.0E8                ! Prognostic closure limiting value of convective mass flux in closur10.f
+      ap_taus1 = 21600.0            ! dissipation timescale in closur10.f
+      ap_c0fac = 0.02               ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
+      ap_csigma = 0.2               ! Large-scale variance in statistical cloud scheme in statcld5.f
+      ap_scale_cvsg = 3.0E-3        ! Convective variance in statistical cloud scheme in statcld5.f
+      ap_gamma = 5.0                ! (scprp8, transc10)
+      ap_amu = 4.5                  ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
+      ap_aphi = 4.E-04              ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
+      ap_deep_conv_vmasfc = 1.0     ! virtual mass parameter (cldprpcaed.F90)
+      ap_deep_conv_dragfac = 1e-4   ! momentum drag factor caused by the vertical motions of the deep convection cells (cldprpcaed.F90)
+      ap_deep_conv_c0sund = 2e-2    ! inverse length scale to obtain conversion rates of water vapour to liquid (cldprpcaed.F90)
+      ap_deep_conv_qlthres = 5e-4   ! condensate mixing ratio threshold for precipitation production (cldprpcaed.F90)
+      ap_deep_conv_wrkthres = 10.   ! minimal required energy for deep convection (closur10aed.F90)
+      ap_deep_conv_lambda = 2.4e+6  ! proportionality relating vertically integrated convective kinetic energy to mass base flux (closur10aed.F90)
+      ap_deep_conv_yp_pwr = 0.2     ! power of the vertically integrated convective kinetic energy and how it relates to the mass base flux (closur10aed.F90)
+      ap_deep_conv_taudis = 18000.  ! Dissipation time scale for fixed decay of convection (closur10aed.F90)
+      ap_deep_conv_tscalfac = 1.0   ! Sacling factor in dynamical depletion timescale of deep convection (closur10aed.F90)
+      ap_deep_conv_mfref = 0.005    ! Reference mass flux through a deep convective cell (closur10aed.F90)
+      ap_deep_conv_depmin = 0       ! Minimal deep convective cloud height in order to initiate the deep convection code (closur10aed.F90)
+      ap_deep_conv_scale_cvmc = 1.0 ! Scaling factor to scale the contribution of deep convection to the variance of statistical cloud scheme (conv17.F90)
+      ap_deep_conv_mudyn = 0.33333  ! dynamical entrainment scaling in updraft (cldprpcaed.F90)
+      ap_deep_conv_lambw = 3.84      ! Minimum is 4/pi, Maximum 12/pi
+      ap_deep_conv_wmin = 0.25       ! Minimum vertical wind speed
+
+      ap_shallow_conv_vmasfc = 1.5
 
       ! Gravity Wave
-      ap_gwd_fcrit = 0.22  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
-      ap_gwd_gphil = 1.0   ! topographic sharpness parameter (gwdfl17) \f$[]\f$
-      ap_gwd_cdblk2d = 1.0 ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
-      ap_gwd_cdblk3d = 0.5 ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
-      ap_gwd_qvcrit = 90.     ! critical wind speed that the excess velocity drag does not allow to surpass 
+      ap_gwd_fcrit = 0.35     ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
+      ap_gwd_gphil = 2.0      ! topographic sharpness parameter (gwdfl17) \f$[]\f$
+      ap_gwd_cdblk2d = 1.0    ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
+      ap_gwd_cdblk3d = 0.5    ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
+      ap_gwd_qvcrit = 90.     ! critical wind speed that the excess velocity drag does not allow to surpass
       ap_gwd_mam_qvcrit = 50. ! critical wind speed that the excess velocity drag does not allow to surpass in MAM mode/spin-up
       ! Land module
       ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f
@@ -492,9 +503,10 @@ tr_min=1.0e-20,
       ap_vrtdf_almc_min_ocean = 600.0 ! Asymptotic cloudy mixing length over ocean in vrtdf22.f
       ap_vrtdf_riinf = 0.25           ! Asymptotic flux Richardson number for stability cut-off (vrtdf22) \f$[]\f$
       ap_vrtdf_prandtl_max = 3.0      ! Maximum Prandtl number (vrtdf22) \f$[]\f$
-	    ap_vrtdftke_c0 = 5.88           ! Proportionality factor to relate surface Reynolds stresses to surface-layer TKE (vrtdftke) \f$[]\f$
+      ap_vrtdftke_c0 = 5.88           ! Proportionality factor to relate surface Reynolds stresses to surface-layer TKE (vrtdftke) \f$[]\f$
       ap_vrtdftke_an2min = 5e-6       ! (vrtdftke) \f$[]\f$
       ap_vrtdftke_tkefmin = 10        ! Minimal TKE-value (vrtdftke) \f$[m^{2} s^{-2}]\f$
+
 
       ! Sea-ice module
       ap_seaice_cons = 0.3054645  ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
@@ -507,7 +519,7 @@ tr_min=1.0e-20,
 
 ! Parameters for CTEM
 &CTEM_PARAMS
-      lndcvrmod     = 01850
+      lndcvrmod = 01850
       lndcvr_offset = 00000,                   ! offset between model year and calendar year
 /
 

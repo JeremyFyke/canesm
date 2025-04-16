@@ -1,14 +1,27 @@
 {
     "models" : {
-        "canesm6_p1-52phys": {
+        "canesm6_p1-classv3": {
             "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
-            "short_name": "canesm6_p1-52phys",
-            "inherits_from": ["basemodel", "canam6_p1-classic", "cannemo6_p1-esm"],
+            "short_name": "canesm6_p1-classv3",
+            "inherits_from": ["basemodel", "canam6_p1-classv3", "cannemo6_p1-esm"],
             "description" : "Canadian Earth System Model version 6",
             "Scientifically_validated" : "False",
-            "repository_tag": "v6.0-a2",
+            "repository_tag": "v6.0-b1.0",
             "components": {
+                "CanAM": {
+                    "namelists": {
+                        "model_settings.nml": {
+                            "adjustable_parm" : {
+                                "ap_facacc": 10.0,
+                                "ap_drngat": 0.1
+                            },
+                            "em_scenario_cfgs": {
+                                "em_co2_scn_mode": "-185001"
+                            }
+                        }
+                    }
+                },
                 "CanCPL": {
                     "exec" : "cancpl_gem",
                     "config" : "CanCPL6_YY1_ORCA1",
@@ -18,7 +31,9 @@
                         "ompthreads" : 1
                     },
                     "namelists" : {
-                        "nl_coupler_par":{}
+                        "nl_coupler_par":{
+                            "cpl_use_initial_conditions": ".true."
+                        }
                     },     
                     "cpp_defs" : {
                         "mkmf.template" :{}

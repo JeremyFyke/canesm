@@ -78,7 +78,7 @@
 
  &gem_cfgs
   phy_rstr_anydate_l = .true.
-  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20',
+  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
 /
 
  &dyn_fisl
@@ -97,10 +97,6 @@
   Hzd_pwr_theta   = 6          , Hzd_lnr_theta = 0.01
   Hzd_pwr_tr      = 2          , Hzd_lnr_tr    = 0.03
   Vspng_coeftop   = 3000000.   , Vspng_nk      = 6  
-
-  Eq_sponge       = 50.0, 46.6, 38.3, 28.2, 18.4, 10.4, 4.6, 1.1
-
-  P_lmvd_weigh_high_lat = 0.0  ,
 /
 
  &inp
@@ -138,7 +134,7 @@
  cplocn_l = .true.
  biogeochem_l = .true.
  phy_fst_restart_l = .true.
-cpl_gtio_l=.true.,
+cpl_gtio_l=.false.,
 /
 ! This file contains settings in three large sections
 !
@@ -271,7 +267,8 @@ tr_min=1.0e-20,
 !              = -YYYYMM  use an annual cycle from year abs(YYYYMM)/100
 !              =    0   turn it off
 !
-! The ghg_xxx_scn_mode parameters determine how the data in ghg_scenario is to be interpolated.
+! The ghg_xxx_scn_mode and ods_mode parameters determine how the data in ghg_scenario 
+! or ods_transient is to be interpolated. ODS parameters are only used for gas-phase chemistry runs.
 !  ghg_xxx is one of ghg_co2, ghg_ch4, ghg_n2o, ghg_f11, ghg_f12, ghg_f113, ghg_f114
 !
 ! ghg_xxx_scn_mode =   -1     continuously update GHG time series from data in the file
@@ -325,6 +322,9 @@ tr_min=1.0e-20,
    ghg_f113_scn_offset = 0.d0
    ghg_f114_scn_offset = 0.d0
 
+  ods_mode = 0
+  ods_offset = 0.d0
+
   vtau_scn_mode = -185001
   vtaufile_type = 2
   vtau_offset_year=0
@@ -359,8 +359,10 @@ tr_min=1.0e-20,
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)
       pam_step_factor = 2                      ! PAM time-step skipping factor
       mam = .false.                            ! Related to MAM (check connection to switch_mam)
+      lightning = .false.                      ! lightning scheme from Etton-Bohm et al (2021) for fire ignition in CTEM and for NOx emissions in gas chemistry.
+      ctem_fire = .false.                      ! Use CTEM fire emissions for atmospheric aerosols (.true.) instead of the input fire emissions
+      cffeps_plume = .false.                   ! Use CFFEPS fire plume height calculation (.true.) instead of the default vertical distribution (.false.)
       agcm_classic = .true.
-      switch_shallow_convection = .true.       ! Turn on/off the shallow convection scheme (defaul is .true.)
 
        ! Lake model options
       cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
@@ -420,7 +422,11 @@ tr_min=1.0e-20,
       ! Affects deep convection scheme
       scheme_deep_conv = "AED"
                                                ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
-
+      ! Affecrs shallow convection scheme
+       scheme_shallow_conv = "AM"                ! Character string indicating the choice of the shallow convection scheme.
+                                                 ! Options are VSM (von Salzen & McFarlane scheme),
+                                                 ! AM (Abraham & McFarlane scheme), or
+                                                 ! NIL (for no shallow convection scheme)
       phys_init_mode = .true.
 
 /
@@ -445,7 +451,7 @@ tr_min=1.0e-20,
       ! Convection, precipitation, cloud paramters
       ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
       ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
-      ap_facacc = 5.0
+      ap_facacc = 15.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
       ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
       ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
       ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
@@ -456,11 +462,11 @@ tr_min=1.0e-20,
       ap_c0fac = 0.02               ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
       ap_csigma = 0.2               ! Large-scale variance in statistical cloud scheme in statcld5.f
       ap_scale_cvsg = 3.0E-3        ! Convective variance in statistical cloud scheme in statcld5.f
-      ap_gamma = 5                  ! (scprp8, transc10)
+      ap_gamma = 5.0                ! (scprp8, transc10)
       ap_amu = 4.5                  ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
       ap_aphi = 4.E-04              ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
       ap_deep_conv_vmasfc = 1.0     ! virtual mass parameter (cldprpcaed.F90)
-      ap_deep_conv_dragfac = 2e-4   ! momentum drag factor caused by the vertical motions of the deep convection cells (cldprpcaed.F90)
+      ap_deep_conv_dragfac = 1e-4   ! momentum drag factor caused by the vertical motions of the deep convection cells (cldprpcaed.F90)
       ap_deep_conv_c0sund = 2e-2    ! inverse length scale to obtain conversion rates of water vapour to liquid (cldprpcaed.F90)
       ap_deep_conv_qlthres = 5e-4   ! condensate mixing ratio threshold for precipitation production (cldprpcaed.F90)
       ap_deep_conv_wrkthres = 10.   ! minimal required energy for deep convection (closur10aed.F90)
@@ -470,12 +476,16 @@ tr_min=1.0e-20,
       ap_deep_conv_tscalfac = 1.0   ! Sacling factor in dynamical depletion timescale of deep convection (closur10aed.F90)
       ap_deep_conv_mfref = 0.005    ! Reference mass flux through a deep convective cell (closur10aed.F90)
       ap_deep_conv_depmin = 0       ! Minimal deep convective cloud height in order to initiate the deep convection code (closur10aed.F90)
-      ap_deep_conv_scale_cvmc = 1.0 ! Scaling factor to scale the contribution of deep convection to the variance of statistical cloud scheme (conv17.F90)
-      ap_deep_conv_mudyn = 0.5      ! dynamical entrainment scaling in updraft (cldprpcaed.F90)
+      ap_deep_conv_scale_cvmc = 0.0 ! Scaling factor to scale the contribution of deep convection to the variance of statistical cloud scheme (conv17.F90)
+      ap_deep_conv_mudyn = 0.33333  ! dynamical entrainment scaling in updraft (cldprpcaed.F90)
+      ap_deep_conv_lambw = 2.5      ! Minimum is 4/pi, Maximum 12/pi
+      ap_deep_conv_wmin = 0.5       ! Minimum vertical wind speed
+
+      ap_shallow_conv_vmasfc = 1.5
 
       ! Gravity Wave
-      ap_gwd_fcrit = 0.22     ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
-      ap_gwd_gphil = 1.0      ! topographic sharpness parameter (gwdfl17) \f$[]\f$
+      ap_gwd_fcrit = 0.35     ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
+      ap_gwd_gphil = 2.0      ! topographic sharpness parameter (gwdfl17) \f$[]\f$
       ap_gwd_cdblk2d = 1.0    ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
       ap_gwd_cdblk3d = 0.5    ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
       ap_gwd_qvcrit = 90.     ! critical wind speed that the excess velocity drag does not allow to surpass
@@ -549,100 +559,59 @@ tr_min=1.0e-20,
     aint%stick=1.
 
     ! first internally mixed aerosol type
-    aint%,
-tp(1)%name='ORGCOMP'
-    aint%,
-tp(1)%dens=1400.
-    aint%,
-tp(1)%kappa=0.2
+    aint%tp(1)%name='ORGCOMP'
+    aint%tp(1)%dens=1400.
+    aint%tp(1)%kappa=0.2
 
     ! second internally mixed aerosol type
-    aint%,
-tp(2)%name='BLKCARB'
-    aint%,
-tp(2)%dens=1700.
-    aint%,
-tp(2)%kappa=0.
+    aint%tp(2)%name='BLKCARB'
+    aint%tp(2)%dens=1700.
+    aint%tp(2)%kappa=0.
 
     ! third internally mixed aerosol type
-    aint%,
-tp(3)%name='SULFCOMP'
-    aint%,
-tp(3)%dens=1769.
-    aint%,
-tp(3)%kappa=0.61
+    aint%tp(3)%name='SULFCOMP'
+    aint%tp(3)%dens=1769.
+    aint%tp(3)%kappa=0.61
 
     ! first externally mixed aerosol type
-    aext%,
-tp(1)%name='SEASALT'
-    aext%,
-tp(1)%isec=2
-    aext%,
-tp(1)%radb=0.017E-06
-    aext%,
-tp(1)%dpst=2.80000000
-    aext%,
-tp(1)%psim=2.,2.
-    aext%,
-tp(1)%dens=2165.
-    aext%,
-tp(1)%kappa=1.28
-    aext%,
-tp(1)%stick=1.
+    aext%tp(1)%name='SEASALT'
+    aext%tp(1)%isec=2
+    aext%tp(1)%radb=0.017E-06
+    aext%tp(1)%dpst=2.80000000
+    aext%tp(1)%psim=2.,2.
+    aext%tp(1)%dens=2165.
+    aext%tp(1)%kappa=1.28
+    aext%tp(1)%stick=1.
 
     ! second externally mixed aerosol type
-    aext%,
-tp(2)%name='MINDUST'
-    aext%,
-tp(2)%isec=2
-    aext%,
-tp(2)%radb=0.05E-06
-    aext%,
-tp(2)%dpst=2.80000000
-    aext%,
-tp(2)%psim=2.,2.
-    aext%,
-tp(2)%dens=2650.
-    aext%,
-tp(2)%kappa=0.05
-    aext%,
-tp(2)%stick=1.
+    aext%tp(2)%name='MINDUST'
+    aext%tp(2)%isec=2
+    aext%tp(2)%radb=0.05E-06
+    aext%tp(2)%dpst=2.80000000
+    aext%tp(2)%psim=2.,2.
+    aext%tp(2)%dens=2650.
+    aext%tp(2)%kappa=0.05
+    aext%tp(2)%stick=1.
 
     ! third externally mixed aerosol type
-    aext%,
-tp(3)%name='BLKCARB'
-    aext%,
-tp(3)%isec=1
-    aext%,
-tp(3)%radb=0.008E-06
-    aext%,
-tp(3)%dpst=4.85203026 !2.80000000
-    aext%,
-tp(3)%psim=2.
-    aext%,
-tp(3)%dens=1700.
-    aext%,
-tp(3)%kappa=0.
-    aext%,
-tp(3)%stick=0.1
+    aext%tp(3)%name='BLKCARB'
+    aext%tp(3)%isec=1
+    aext%tp(3)%radb=0.008E-06
+    aext%tp(3)%dpst=4.85203026 !2.80000000
+    aext%tp(3)%psim=2.
+    aext%tp(3)%dens=1700.
+    aext%tp(3)%kappa=0.
+    aext%tp(3)%stick=0.1
 
     ! fourth externally mixed aerosol type
-    aext%,
-tp(4)%name='ORGCOMP'
-    aext%,
-tp(4)%isec=1
-    aext%,
-tp(4)%radb=0.008E-06
-    aext%,
-tp(4)%dpst=4.85203026
-    aext%,
-tp(4)%psim=2.
-    aext%,
-tp(4)%dens=1400.
-    aext%,
-tp(4)%kappa=0.
-    aext%,
-tp(4)%stick=0.1
+    aext%tp(4)%name='ORGCOMP'
+    aext%tp(4)%isec=1
+    aext%tp(4)%radb=0.008E-06
+    aext%tp(4)%dpst=4.85203026
+    aext%tp(4)%psim=2.
+    aext%tp(4)%dens=1400.
+    aext%tp(4)%kappa=0.
+    aext%tp(4)%stick=0.1
 /
 ! End Section 2
 !===============================================================================================
@@ -896,8 +865,8 @@ tp(4)%stick=0.1
                                         ! (while setting all pools to zero)
 
     ! Nitrogen cycle switches:
-    Ncycle_on = .false.
-
+        Ncycle_on = .true. ,  !< set this to true to run all the subroutines associated with nitrogen cycle.
+  
        ! Fertilizer:
           fertilizeron = .true. ,
         transientFER = .false.
@@ -1959,6 +1928,18 @@ kn(10:12) = 0.46, 0.44, 0.00,
     !            4.0, 4.0, 0.0, &
     !            3.0, 3.0, 0.0 ]
 
+    !> pft-specific emission factors for black carbon,g species / (kg DOM)
+    emif_bc(1:3)     = 0.56, 0.56, 0.00,
+    emif_bc(4:6)    = 0.56, 0.56, 0.47,
+    emif_bc(7:9)   = 0.56, 0.47, 0.00,
+    emif_bc(10:12)   = 0.56, 0.47, 0.00,
+
+    !    values from Wiedinmyer et al. 2011
+    !real, dimension(kk) :: emif_bc = [ 0.20, 0.20, 0.00, &
+    !            0.52, 0.56, 0.50, &
+    !            0.69, 0.69, 0.00, &
+    !            0.37, 0.37, 0.00 ]
+
     !> pft-specific emission factors for organic carbon,g species / (kg DOM)
     emif_oc(1:3)     = 9.1, 9.1, 0.0,
     emif_oc(4:6)    = 6.7, 9.1, 3.2,
@@ -1971,17 +1952,11 @@ kn(10:12) = 0.46, 0.44, 0.00,
     !            3.3, 3.3, 0.0, &
     !            2.6, 2.6, 0.0 ]
 
-    !> pft-specific emission factors for black carbon,g species / (kg DOM)
-    emif_bc(1:3)     = 0.56, 0.56, 0.00,
-    emif_bc(4:6)    = 0.56, 0.56, 0.47,
-    emif_bc(7:9)   = 0.56, 0.47, 0.00,
-    emif_bc(10:12)   = 0.56, 0.47, 0.00,
-
-    !    values from Wiedinmyer et al. 2011
-    !real, dimension(kk) :: emif_bc = [ 0.20, 0.20, 0.00, &
-    !            0.52, 0.56, 0.50, &
-    !            0.69, 0.69, 0.00, &
-    !            0.37, 0.37, 0.00 ]
+    !> pft-specific emission factors for sulfur dioxide, g species / (kg DOM)
+    emif_so2(1:3)     = 0.72, 0.72, 0.0,
+    emif_so2(4:6)    = 0.75, 0.72, 0.47,
+    emif_so2(7:9)   = 0.72, 0.47, 0.0,
+    emif_so2(10:12)   = 0.72, 0.47, 0.0,
 
 ! hetres parameters: ----------
 

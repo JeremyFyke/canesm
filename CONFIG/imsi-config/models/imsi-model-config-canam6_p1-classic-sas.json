@@ -1,13 +1,13 @@
 {
     "models" : {
-        "canam6_p1-sas-51phys": {
+        "canam6_p1-classic-sas": {
             "source_id" : "CanESM6",
             "variant_id" : "i1p1f1",
-            "short_name": "canam6_p1-sas-51phys",
-            "inherits_from": ["canam6_p1-classv3", "cannemo6_p1-sas"],
+            "short_name": "canam6_p1-classic-sas",
+            "inherits_from": ["canam6_p1-classic", "cannemo6_p1-sas"],
             "description" : "Canadian Earth System Model version 6",
             "Scientifically_validated" : "False",
-            "repository_tag": "v6.0-a2",
+            "repository_tag": "v6.0-b1.0",
             "components": {
                 "CanAM": {
                     "model_settings.nml"  : {
@@ -17,11 +17,15 @@
                         },
                         "gem_cfgs": {
                             "phy_rstr_anydate_l": ".false."
+                        },
+                        "canam_gem_cfgs": {
+                            "cpl_gtio_l": ".true."
                         }
                     },
                     "input_files":{
                         "gemdyn_init_file" : "/space/hall5/sitestore/eccc/crd/ccrn/forcing/data/CanRCM/era5data/era5_6hr_${job_start_YYYY}0101.rpn",
-                        "landcover_inputs_next_year": "${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASS/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_monthly_$(( job_start_YYYY + 1 )).fst"
+                        "landcover_inputs_next_year": "${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_$(( job_start_YYYY + 1 )).fst",
+                        "srf_analysis_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/classic_ctem_init.fst"
                     },
                     "env_params":{
                         "USE_SAS": 1

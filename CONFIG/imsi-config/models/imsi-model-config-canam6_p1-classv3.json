@@ -7,20 +7,12 @@
             "inherits_from": "canam6_p1-base",
             "description" : "Canadian Atmospheric Model version 6",
             "Scientifically_validated" : "False",
-            "repository_tag": "v6.0-a2",
+            "repository_tag": "v6.0-b1.0",
             "components": {
                 "CanAM": {
                     "exec" : "maingemdm",
                     "config" : "CanAM6_YY1_CLASSV3",
                     "config_dir" : "atm/CanAM6_YY1_CLASSV3",
-                    "namelists": {
-                        "model_settings.nml"  : {
-                            "adjustable_parm" : {
-                                "ap_facacc": 10.0,
-                                "ap_drngat": 0.1
-                            }
-                        }
-                    },
                     "input_files" : {
                         "aerosol_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/aerosols/slcf_yinyang_${job_start_YYYY}.fst",
                         "landcover_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASS/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_monthly_${job_start_YYYY}.fst",

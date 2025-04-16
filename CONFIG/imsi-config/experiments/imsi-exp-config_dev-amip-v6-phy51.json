@@ -1,0 +1,66 @@
+{
+    "experiments" : {
+        "dev-amip-v6":{
+            "experiment_id": "amip",
+            "subexperiment_id" : "none", 
+            "activity_id": "CMIP",
+            "mip_era": "CMIP6",
+            "model_config" : "AMIP",    
+            "inherits_from": "",
+            "start_time": "2003",
+            "end_time":"2008",
+            "parent_runid" : "c6a1-amip-dyn-init",
+            "parent_branch_time" : "2002_m12",
+            "ocean_from_initialization" : "on",
+            "coupler_from_initialization": "on",
+            "agcm_from_initialization" : "on",
+            "supported_models": ["canam6_p1-classic", "canam6_p1-classic-sas", "canam6_p1-classv3", "canam6_p1-classv3-sas"],   
+            "postproc_profile" : "postproc_amip",         
+            "components": {
+                "CanAM": {
+                    "namelists" : {
+                        "model_settings.nml" : {
+                            "em_scenario_cfgs": {
+                                "em_aerosol_scn_mode" : -1,
+                                "conc_ozone_scn_mode" : -1,
+                                "ghg_co2_scn_mode" : -1,
+                                "ghg_ch4_scn_mode" : -1,
+                                "ghg_n2o_scn_mode" : -1,
+                                "ghg_f11_scn_mode" : -1,
+                                "ghg_f12_scn_mode" : -1,
+                                "vtau_scn_mode" : -1
+                            },
+                            "CTEM_PARAMS": {
+                                "lndcvrmod": "12345"
+                            },
+                            "phys_options" : {
+                                "with_solvar" : ".true."
+                            },
+                            "job_options": {
+                                "transientPOPD": ".true.",
+                                "transientDEP" : ".true.",
+                                "transientFER" : ".true."
+                            },
+                            "adjustable_parm": {
+                                "ap_facacc": 5.0,
+                                "ap_drngat": 0.1
+                            }
+                        }
+                    },
+                    "env_params" : {
+                        "cpl_bc_to_gem": ".true."
+                    }
+                },
+                "CanCPL": {
+                    "namelists" : {
+                        "nl_coupler_par":{
+                            "main_coupler_par" : {
+                                "cpl_river_route": ".false."
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
