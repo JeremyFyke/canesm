@@ -20,7 +20,17 @@ export agcm_restart_identifier=agcmrs
 #~~~~~~~~~~~~~~~~~~~~~~~
 # Prep GEM restart files
 #~~~~~~~~~~~~~~~~~~~~~~~
-source $CANESM_SRC_ROOT/CanAM/scripts/imsi/gem_bundle_restart.sh
+# vars used by gem_bundle_restart.sh
+export chunk_start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} 
+export chunk_stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD}     
+export gemdyn_rstrt_inp_prefix_list=dm
+export gemphys_rstrt_inp_prefix=rs
+
+# We need to fetch the timestep!
+namelist_file=${tmp_workspace}/cfg_0000/model_settings.nml
+delt=$(get_namelist_var Step_dt ${namelist_file}); export delt
+
+source $CANESM_SRC_ROOT/CanAM/scripts/gem_bundle_restart.sh
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Bundle the AGCM restart and save it
