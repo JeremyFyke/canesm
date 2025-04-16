@@ -78,7 +78,7 @@
 
  &gem_cfgs
   phy_rstr_anydate_l = .false.
-  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20',
+  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
 /
 
  &dyn_fisl
@@ -98,9 +98,6 @@
   Hzd_pwr_tr      = 2          , Hzd_lnr_tr    = 0.03
   Vspng_coeftop   = 3000000.   , Vspng_nk      = 6  
 
-  Eq_sponge       = 50.0, 46.6, 38.3, 28.2, 18.4, 10.4, 4.6, 1.1
-
-  P_lmvd_weigh_high_lat = 0.0  ,
 /
 
  &inp

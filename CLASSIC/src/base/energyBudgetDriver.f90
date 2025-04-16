@@ -12,7 +12,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                TPNDCS, TPNDGS, TSNOCS, TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS, &
                                ITERCT, CDH, CDM, QSENS, TFLUX, QEVAP, EVAP, &
                                EVPPOT, ACOND, EVAPB, GT, QG, &
-                               ST, SU, SV, SQ, SRH, &
+                               ST, stda, SU, SV, SQ, SRH, &
                                GTBS, SFCUBS, SFCVBS, USTARBS, USTARBS_GA, &
                                FSGV, FSGS, FSGG, FLGV, FLGS, FLGG, &
                                HFSC, HFSS, HFSG, HEVC, HEVS, HEVG, HMFC, HMFN, &
@@ -314,7 +314,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(out) :: ST    (ILG) !< Diagnosed screen-level air temperature [K]
   real, intent(out) :: SU    (ILG) !< Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
   real, intent(out) :: SV    (ILG) !< Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
-
+  real, intent(out) :: stda  (ILG) !< Diagnosed screen-level dew point temperature \f$[K]\f$
   real, intent(out) :: TAC   (ILG)    !< Temperature of air within vegetation canopy [K]
 
   real(r8), intent(out) :: TBARC (ILG,IG) !< Subarea temperatures of soil layers [C]
@@ -511,7 +511,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
           TACCS (ILG), QACCS (ILG), TACCO (ILG), QACCO (ILG), &
           ILMOX (ILG), UEX   (ILG), HBLX  (ILG), ZERO  (ILG), &
           STT   (ILG), SQT   (ILG), SUT   (ILG), SVT   (ILG), &
-          SHT   (ILG)
+          SHT   (ILG), & 
+          stdat (ILG)  ! temporary screen level dew point temperature 
   !
   integer             :: IEVAP (ILG), IWATER(ILG)
   !
@@ -1026,11 +1027,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do ! loop 150
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FCS, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FCS, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FCS(I) > 0.) then
           ST (I) = ST (I) + FCS(I) * STT(I)
+          stda(I) = stda(I) + FCS(I) * stdat(I)
           SQ (I) = SQ (I) + FCS(I) * SQT(I)
           SU (I) = SU (I) + FCS(I) * SUT(I)
           SV (I) = SV (I) + FCS(I) * SVT(I)
@@ -1044,11 +1046,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                    TACCS, QACCS, ZOM, ZOH, FCS, ZRSLDM, &
                    ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FCS, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FCS, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FCS(I) > 0.) then
           ST (I) = ST (I) + FCS(I) * STT(I)
+          stda(I) = stda(I) + FCS(I) * stdat(I)
           SQ (I) = SQ (I) + FCS(I) * SQT(I)
           SU (I) = SU (I) + FCS(I) * SUT(I)
           SV (I) = SV (I) + FCS(I) * SVT(I)
@@ -1201,11 +1204,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do ! loop 250
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FGS, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FGS, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FGS(I) > 0.) then
           ST (I) = ST (I) + FGS(I) * STT(I)
+          stda(I) = stda(I) + FGS(I) * stdat(I)
           SQ (I) = SQ (I) + FGS(I) * SQT(I)
           SU (I) = SU (I) + FGS(I) * SUT(I)
           SV (I) = SV (I) + FGS(I) * SVT(I)
@@ -1219,11 +1223,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                    TSURX, QSURX, ZOM, ZOH, FGS, ZRSLDM, &
                    ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FGS, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FGS, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FGS(I) > 0.) then
           ST (I) = ST (I) + FGS(I) * STT(I)
+          stda(I) = stda(I) + FGS(I) * stdat(I)
           SQ (I) = SQ (I) + FGS(I) * SQT(I)
           SU (I) = SU (I) + FGS(I) * SUT(I)
           SV (I) = SV (I) + FGS(I) * SVT(I)
@@ -1395,11 +1400,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do ! loop 350
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FC, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FC, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FC(I) > 0.) then
           ST (I) = ST (I) + FC(I) * STT(I)
+          stda(I) = stda(I) + FC(I) * stdat(I)
           SQ (I) = SQ (I) + FC(I) * SQT(I)
           SU (I) = SU (I) + FC(I) * SUT(I)
           SV (I) = SV (I) + FC(I) * SVT(I)
@@ -1412,11 +1418,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                    TACCO, QACCO, ZOM, ZOH, FC, ZRSLDM, &
                    ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FC, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FC, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FC(I) > 0.) then
           ST (I) = ST (I) + FC(I) * STT(I)
+          stda(I) = stda(I) + FC(I) * stdat(I)
           SQ (I) = SQ (I) + FC(I) * SQT(I)
           SU (I) = SU (I) + FC(I) * SUT(I)
           SV (I) = SV (I) + FC(I) * SVT(I)
@@ -1556,11 +1563,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do ! loop 450
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FG, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FG, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FG(I) > 0.) then
           ST (I) = ST (I) + FG(I) * STT(I)
+          stda(I) = stda(I) + FG(I) * stdat(I)
           SQ (I) = SQ (I) + FG(I) * SQT(I)
           SU (I) = SU (I) + FG(I) * SUT(I)
           SV (I) = SV (I) + FG(I) * SVT(I)
@@ -1576,11 +1584,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                    TSURX, QSURX, ZOM, ZOH, FG, ZRSLDM, &
                    ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FG, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FG, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FG(I) > 0.) then
           ST (I) = ST (I) + FG(I) * STT(I)
+          stda(I) = stda(I) + FG(I) * stdat(I)
           SQ (I) = SQ (I) + FG(I) * SQT(I)
           SU (I) = SU (I) + FG(I) * SUT(I)
           SV (I) = SV (I) + FG(I) * SVT(I)
