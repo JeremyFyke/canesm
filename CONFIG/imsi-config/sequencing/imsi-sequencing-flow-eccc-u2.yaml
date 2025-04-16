@@ -13,7 +13,7 @@ ppp5_defaults: &ppp5_defaults
 ppp5_resources: &ppp5_resources
   resources: *ppp5_defaults
 
-postproc_directives:
+postproc_directives: &postproc_directives
   directives:
   - -l walltime=03:00:00
   - -l select=1:mem=100GB
