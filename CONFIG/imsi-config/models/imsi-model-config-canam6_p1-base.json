@@ -29,7 +29,16 @@
                     "namelists" : {
                         "model_settings.nml"  : {
                             "adjustable_parm": {
-                                "ap_facacc": 1.0
+                                "ap_facacc": 15.0,
+                                "ap_deep_conv_scale_cvmc": 0.0,
+                                "ap_deep_conv_lambw": 3.84,
+                                "ap_deep_conv_wmin": 0.25,
+                                "ap_gwd_fcrit": 0.22,
+                                "ap_gwd_gphil": 1.0
+                            },
+                            "phys_options": {
+                                "scheme_deep_conv": "ZM",
+                                "scheme_shallow_conv": "VSM"
                             }
                         },
                         "output_settings_monthly"     : {},

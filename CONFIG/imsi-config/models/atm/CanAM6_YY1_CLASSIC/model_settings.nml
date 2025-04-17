@@ -228,6 +228,7 @@ cpl_gtio_l=.false.,
       reset_xsfx_corr = 0       ! reset CO2 tracer corrections XC* in GCM18 if set to 1
 tr_monot='QMSL',
 tr_massc='BC  ',
+tr_intp='bicubh_qv',
 tr_hzd=.false.,
 tr_min=1.0e-20,
 /
@@ -298,12 +299,12 @@ tr_min=1.0e-20,
 !                   =  +N read the forcing data for the year ($year + N)
 !                   =  -N read the forcing data for the year ($year - N)
 &em_scenario_cfgs
-  em_aerosol_scn_mode = -185000
+  em_aerosol_scn_mode = -185001
   em_aerosol_bc_scn_mode = 99999
   em_aerosol_oc_scn_mode = 99999
   em_aerosol_sulf_scn_mode = 99999
 
-  conc_ozone_scn_mode = -185000
+  conc_ozone_scn_mode = -185001
   em_co2_scn_mode = 0
 
   ghg_co2_scn_mode = 18500702
@@ -451,7 +452,7 @@ tr_min=1.0e-20,
       ! Convection, precipitation, cloud paramters
       ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
       ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
-      ap_facacc = 15.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
+      ap_facacc = 5.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
       ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
       ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
       ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
