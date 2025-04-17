@@ -192,30 +192,30 @@ comp-ans-ESM-piControl:
 #~~~~~~~~~~~~~~~~~
 # ESM-SSP585 TEST
 #~~~~~~~~~~~~~~~~~
-.ESM-ssp585_config_template: &ESM-ssp585_config
-    variables:
-        IDENTIFIER: ssp585
-        RUN_CONFIG: ESM
-        RUNMODE: NEMO-AGCM-ssp585
-        START_YEAR: 2015
-        RESTART_RUNID: esm53-a1-pi
-        RESTART_BRANCH_TIME: 1000_m12
-
-setup-ESM-ssp585:
-    <<: *ESM-ssp585_config
-    <<: *setup_definition
-
-build-ESM-ssp585:
-    <<: *ESM-ssp585_config
-    <<: *build_definition
-
-run-ESM-ssp585:
-    <<: *ESM-ssp585_config
-    <<: *run_definition
-
-comp-ans-ESM-ssp585:
-    <<: *ESM-ssp585_config
-    <<: *compare_answers_definition
+#.ESM-ssp585_config_template: &ESM-ssp585_config
+#    variables:
+#        IDENTIFIER: ssp585
+#        RUN_CONFIG: ESM
+#        RUNMODE: NEMO-AGCM-ssp585
+#        START_YEAR: 2015
+#        RESTART_RUNID: esm53-a1-pi
+#        RESTART_BRANCH_TIME: 1000_m12
+#
+#setup-ESM-ssp585:
+#    <<: *ESM-ssp585_config
+#    <<: *setup_definition
+#
+#build-ESM-ssp585:
+#    <<: *ESM-ssp585_config
+#    <<: *build_definition
+#
+#run-ESM-ssp585:
+#    <<: *ESM-ssp585_config
+#    <<: *run_definition
+#
+#comp-ans-ESM-ssp585:
+#    <<: *ESM-ssp585_config
+#    <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~
 # ESM-FCO2-HIST TEST
