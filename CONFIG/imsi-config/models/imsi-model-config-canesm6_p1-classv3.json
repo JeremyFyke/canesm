@@ -13,7 +13,7 @@
                     "namelists": {
                         "model_settings.nml": {
                             "adjustable_parm" : {
-                                "ap_facacc": 10.0,
+                                "ap_deep_conv_scale_cvmc": 1.0,
                                 "ap_drngat": 0.1
                             },
                             "em_scenario_cfgs": {
