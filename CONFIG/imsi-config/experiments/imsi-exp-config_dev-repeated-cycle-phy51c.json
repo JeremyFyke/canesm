@@ -19,6 +19,9 @@
                 "CanAM": {
                     "namelists": {
                         "model_settings.nml": {
+                            "adjustable_parm": {
+                                "ap_deep_conv_scale_cvmc": 1.0
+                            },
                             "phys_options": {
                                 "use_tke": ".false.",
                                 "cslm_mod": ".false.",

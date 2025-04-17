@@ -134,7 +134,6 @@
  cplocn_l = .true.
  biogeochem_l = .true.
  phy_fst_restart_l = .true.
-cpl_gtio_l=.false.,
 /
 ! This file contains settings in three large sections
 !

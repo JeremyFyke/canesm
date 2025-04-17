@@ -21,7 +21,7 @@
                         "aerosol_inputs" : "${CANAMG_FORCINGS_DIR}/v6_b1/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_${job_start_YYYY}.fst",
                         "landcover_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_${job_start_YYYY}.fst",
                         "srf_aux_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/classic_wetf_lightning_soilph.fst",
-                        "srf_analysis_inputs": "${CANAMG_FORCINGS_DIR}/v6_a3/classic_soil_and_lake_init_v3.fst",
+                        "srf_analysis_inputs": "${CANAMG_FORCINGS_DIR}/v6_b1/classic_ctem_init.fst",
                         "geophy_inputs": "${CANAMG_FORCINGS_DIR}/v6_b1/Gem_geophy_classic.fst",
                         "n_deposition_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_${job_start_YYYY}.fst",
                         "n_fertilizer_inputs" : "${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_${job_start_YYYY}.fst"
