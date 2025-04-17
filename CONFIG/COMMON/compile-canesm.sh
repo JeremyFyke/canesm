@@ -100,10 +100,10 @@ function determine_required_compilation(){
             nemo_opt_suffix="-debug"
             gem_cmake_command="make cmake-all-debug"
             ;;
-        'debug_lite')
+        'debug-lite')
             MAKE_CMD="make DEBUG=1"
             nemo_opt_suffix="-debug-lite"
-            gem_cmake_command="make cmake-all-debug"
+            gem_cmake_command="make cmake-all-debug-lite"
             ;;
         # 'repro')
         #     MAKE_CMD="make REPRO=1"
