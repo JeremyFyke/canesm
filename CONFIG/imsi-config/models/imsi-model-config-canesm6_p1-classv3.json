@@ -32,7 +32,6 @@
                     },
                     "namelists" : {
                         "nl_coupler_par":{
-                            "cpl_use_initial_conditions": ".true."
                         }
                     },     
                     "cpp_defs" : {
