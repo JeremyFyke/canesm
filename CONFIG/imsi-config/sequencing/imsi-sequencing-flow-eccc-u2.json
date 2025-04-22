@@ -140,9 +140,7 @@
                     "model_run" : {
                         "resources" : {
                             "model_run_commands" : ["mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \\",
-                                                    "       -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : \\",
-                                                    "       -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : \\",
-                                                    "       -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS}  ./${CanNEMO_EXEC}"
+                                                    "       -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC}"
                                                     ],
                             "machine" : "robert",
                             "queue": "development"
@@ -440,9 +438,7 @@
                     "model_run" : {
                         "resources" : {
                             "model_run_commands" : ["mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \\",
-                                                    "       -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : \\",
-                                                    "       -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : \\",
-                                                    "       -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS}  ./${CanNEMO_EXEC}"
+                                                    "       -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} "
                                                    ],
                             "machine" : "underhill",
                             "queue": "development"
