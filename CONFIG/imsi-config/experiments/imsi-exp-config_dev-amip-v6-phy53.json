@@ -50,16 +50,7 @@
                     "env_params" : {
                         "cpl_bc_to_gem": ".true."
                     }
-                },
-                "CanCPL": {
-                    "namelists" : {
-                        "nl_coupler_par":{
-                            "main_coupler_par" : {
-                                "cpl_river_route": ".false."
-                            }
-                        }
-                    }
-                }
+                }             
             }
         }
     }

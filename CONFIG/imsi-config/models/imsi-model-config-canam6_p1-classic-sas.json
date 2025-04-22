@@ -40,7 +40,11 @@
                         "ompthreads" : 1
                     },
                     "namelists" : {
-                        "nl_coupler_par":{}
+                        "nl_coupler_par":{
+                            "main_coupler_par" : {
+                                "cpl_river_route": ".false."
+                            }
+                        }
                     },     
                     "cpp_defs" : {
                         "mkmf.template" :{}
@@ -54,7 +58,7 @@
                     },
                     "output_files" : {
                         "CPLRS" : "${model_rs}cplrs"
-                    } 
+                    }                    
                 }
             }
         }
