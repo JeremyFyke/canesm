@@ -22,6 +22,9 @@
                             "adjustable_parm": {
                                 "ap_deep_conv_scale_cvmc": 1.0
                             },
+                            "gem_cfgs": {
+                                "phy_rstr_anydate_l": ".true."
+                            },
                             "phys_options": {
                                 "use_tke": ".false.",
                                 "cslm_mod": ".false.",

@@ -15,9 +15,6 @@
                             "ap_facacc": 1.0,
                             "ap_drngat": 1.0
                         },
-                        "gem_cfgs": {
-                            "phy_rstr_anydate_l": ".false."
-                        },
                         "canam_gem_cfgs": {
                             "cpl_gtio_l": ".true."
                         }

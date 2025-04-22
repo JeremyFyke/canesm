@@ -77,7 +77,7 @@
 /
 
  &gem_cfgs
-  phy_rstr_anydate_l = .true.
+  phy_rstr_anydate_l = .false.
   Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
 /
 
@@ -111,7 +111,8 @@
                     2000., 1900., 1800., 1700., 1600., 1500., 1400., 1300., 1200., 1100.,
                     1000.,  900.,  800.,  700.,  600.,  500.,  400.,  300.,  200.,  100.,
   Out3_nbitg      = 32         , Out3_cliph_L     = .false.    ,
-  Out3_postproc_fact= 240       , Out3_close_interval_S = '3h'   ,
+  Out3_postproc_fact= 240       , 
+  Out3_close_interval_S = '3h'   ,
   Out3_linbot     =  3         , Out3_ndigits      = 8        ,
 
   Out3_npes       = 49
