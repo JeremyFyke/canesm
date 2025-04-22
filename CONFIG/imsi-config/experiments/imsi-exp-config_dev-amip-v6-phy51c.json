@@ -1,6 +1,6 @@
 {
     "experiments" : {
-        "dev-amip-v6":{
+        "dev-amip-v6-phy51c":{
             "experiment_id": "amip",
             "subexperiment_id" : "none", 
             "activity_id": "CMIP",
@@ -14,7 +14,7 @@
             "ocean_from_initialization" : "on",
             "coupler_from_initialization": "on",
             "agcm_from_initialization" : "on",
-            "supported_models": ["canam6_p1-classic", "canam6_p1-classic-sas", "canam6_p1-classv3", "canam6_p1-classv3-sas"],   
+            "supported_models": ["canam6_p1-classic", "canam6_p1-classic-sas"],   
             "postproc_profile" : "postproc_amip",         
             "components": {
                 "CanAM": {
