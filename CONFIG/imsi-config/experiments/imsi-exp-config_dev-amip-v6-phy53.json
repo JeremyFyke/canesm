@@ -59,6 +59,9 @@
                     },
                     "env_params" : {
                         "cpl_bc_to_gem": ".true."
+                    },
+                    "input_files": {
+                        "gemdyn_init_file": "/space/hall5/sitestore/eccc/crd/ccrn/forcing/data/CanRCM/era5data/era5_6hr_${job_start_YYYY}0101.rpn"
                     }
                 }             
             }

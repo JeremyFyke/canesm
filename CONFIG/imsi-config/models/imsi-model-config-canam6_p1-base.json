@@ -11,8 +11,8 @@
             "components": {
                 "CanAM": {
                     "exec" : "maingemdm",
-                    "config" : "CanAM6_YY1_CLASSIC",
-                    "config_dir" : "atm/CanAM6_YY1_CLASSIC",
+                    "config" : "CanAM6_YY1_CLASSIC_AMIP",
+                    "config_dir" : "atm/CanAM6_YY1_CLASSIC_AMIP",
                     "resources" : {
                         "mpiprocs" : 352,
                         "ompthreads" : 1

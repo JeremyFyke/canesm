@@ -10,8 +10,8 @@
             "repository_tag": "v6.0-b1.0",
             "components": {
                 "CanAM": {
-                    "config" : "CanAM6_YY1_CLASSIC_AMIP",
-                    "config_dir" : "atm/CanAM6_YY1_CLASSIC_AMIP",
+                    "config" : "CanAM6_YY1_CLASSIC",
+                    "config_dir" : "atm/CanAM6_YY1_CLASSIC",
                     "namelists": {
                         "model_settings.nml": {
                             "em_scenario_cfgs": {
