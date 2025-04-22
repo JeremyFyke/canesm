@@ -63,7 +63,7 @@ done
 [[ -z $config_file ]] && { echo "save_restart_files needs to know the config file"; exit 1;}
 source ${config_file}
 
-config=${model_config} 
+config=${model_type} 
 echo
 echo config: $config
 echo 
@@ -325,9 +325,5 @@ if (( save_nemo_files == 1 )) ; then
     save ${nemo_restart} ${nemo_restart}
     release $nemo_restart
 fi
-
-# save environment and jobstring
-env > MODEL_ENV
-save  MODEL_ENV mc_${runid_out}_${date_out}_env
 
 cd $call_dir

@@ -12,7 +12,7 @@
                 "CanAM": {
                     "exec" : "canam.exe",
                     "config" : "CanAM51_T63L48",
-                    "config_dir" : "atm/CanAM51_T63L48",
+                    "config_dir" : "models/atm/CanAM51_T63L48",
                     "resources" : {
                         "mpiprocs" : 32,
                         "ompthreads" : 2
@@ -21,7 +21,7 @@
                         "modl.dat": {},
                         "canam_settings": {}
                     },
-                    "cpp_defs" : {
+                    "compilation" : {
                         "mkmf.template" :{}
                     },
                     "input_files" : {
@@ -64,7 +64,7 @@
                 "CanCPL": {
                     "exec" : "cancpl.exe",
                     "config" : "CanCPL51_T63_ORCA1",
-                    "config_dir" : "cpl/CanCPL51_T63_ORCA1",
+                    "config_dir" : "models/cpl/CanCPL51_T63_ORCA1",
                     "resources" : {
                         "mpiprocs" : 1,
                         "ompthreads" : 1
@@ -77,8 +77,7 @@
                             }
                         }
                     },     
-                    "cpp_defs" : {
-                    },
+                    "compilation": {},
                     "input_files" : {"CPLRS_IN":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_cplrs"},
                     "directory_packing":{
                         "CPLRS" : "cplrs_cpl_restart.nc cplrs_nl_coupler_par cplrs_atm_grid.nc cplrs_ocn_grid.nc cplrs_${CanCPL_EXEC}"
