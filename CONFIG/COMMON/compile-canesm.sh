@@ -14,7 +14,7 @@ optimization_level="default"
 # Functions
 #~~~~~~~~~~~
 function usage(){
-    echo "$(basename $0) [-a] [-c] [-n] [-d] [-f] [-h]"
+    echo "$(basename $0) [-a] [-c] [-n] [-d] [-f] [-h] [opt_lvl=debug/opt/default]"
     echo "  Flags:"
     echo "      -a compile CanAM"
     echo "      -d compile CanDIAG"
@@ -22,6 +22,15 @@ function usage(){
     echo "      -n compile CanNEMO"
     echo "      -f force a clean compilation"
     echo "      -h display this usage message"
+    echo ""
+    echo "  If none of the flags are specified, compile all components for the config specified in the"
+    echo "  main config file, reusing files that may have already been generated."
+    echo ""
+    echo "  Arguments:"
+    echo "      opt_lvl : (optional) specify additional optimization level information for component compilation"
+    echo "                  debug       -> use debugging compilation flags/optimization settings"
+    echo "                  opt|default -> (default) use optimization compilation settings"
+    echo ""
     return 0
 }
 
