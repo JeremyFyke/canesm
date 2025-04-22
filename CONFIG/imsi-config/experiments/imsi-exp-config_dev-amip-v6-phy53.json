@@ -50,7 +50,7 @@
                                 "Out3_close_interval_S": "6h"
                             },
                             "canam_gem_cfgs": {
-                                "cpl_ocn_l": ".false."
+                                "cplocn_l": ".false."
                             },
                             "freq_cfgs": {
                                 "isbeg": 86400
