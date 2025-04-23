@@ -256,7 +256,6 @@
 
       ! Affects mainly CO2
       co2_mult = 1.0                           ! Multiplier for specified CO2 concentrations (default is 1.0, don't change CO2)
-      carbon = .true.                          ! Use carbon cycle code in CanAM (.true.) ?????
       co2_1ppy = .false.                       ! Increase CO2 by 1% per year from initial value (.true.)
       co2_rev1ppy = .false.                    ! Decrease CO2 by 1% per year from initial value (.true.)
       specified_co2 = .true.                   ! Perform inverse calculation of emission from concentration (.true.)
