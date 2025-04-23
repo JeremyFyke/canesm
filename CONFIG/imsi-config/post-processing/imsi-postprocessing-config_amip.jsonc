@@ -6,17 +6,17 @@
             "file_handling" : {
                 "with_deldiag" : 0,
                 "lists" :{
-                    "canesm_dump_histRS_suffix_list_agcm" :  ["agcmrs+months_rs", "cplrs+months_rs", "nemors+months_rs" ],
+                    "canesm_dump_histRS_suffix_list_agcm" :  ["agcmrs+months_rs" ],
 
                     "canesm_dump_histRS0_suffix_list_agcm" :  ["$canesm_dump_histRS_suffix_list_agcm"],
                                                     
-                    "canesm_dump_hist_suffix_list_agcm" :  ["gs", "ss", "3h", "tm", "cplhist.nc+months_gs", "1m_sas.nc+months_gs" ],
+                    "canesm_dump_hist_suffix_list_agcm" :  ["gs", "ss", "3h", "tm" ],
 
                     "canesm_dump_diag_suffix_list_agcm" :  ["gp", "xp", "zp", "tp"],
 
-                    "mdeleteHIST_suffix_list_agcm" : [ "gs", "cplhist.nc", "cplhist_riv.nc", "gem" ],
+                    "mdeleteHIST_suffix_list_agcm" : [ "gs", "gem" ],
                                             
-                    "mdeleteRS_suffix_list_agcm" : [ "agcmrs", "cplrs", "tracers_info" ],
+                    "mdeleteRS_suffix_list_agcm" : [ "agcmrs", "tracers_info" ],
 
                     "mdeleteDIAG_suffix_list_agcm" :  ["gp", "xp", "zp", "tp"]
                 }
