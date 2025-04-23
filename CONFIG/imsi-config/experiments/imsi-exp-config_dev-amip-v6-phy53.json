@@ -14,7 +14,7 @@
             "ocean_from_initialization" : "on",
             "coupler_from_initialization": "on",
             "agcm_from_initialization" : "on",
-            "supported_models": ["canam6_p1-classic", "canam6_p1-classic-sas"],   
+            "supported_models": ["canam6_p1-classic"],   
             "postproc_profile" : "postproc_amip",         
             "components": {
                 "CanAM": {
@@ -58,11 +58,13 @@
                         }
                     },
                     "env_params" : {
-                        "cpl_bc_to_gem": ".true."
+                        "cpl_bc_to_gem": ".false.",
+                        "amip_bc_mode": -1 
                     },
                     "input_files": {
                         "gemdyn_init_file": "/space/hall5/sitestore/eccc/crd/ccrn/forcing/data/CanRCM/era5data/era5_6hr_${job_start_YYYY}0101.rpn",
-                        "landcover_inputs_next_year": "${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_$(( job_start_YYYY + 1 )).fst"
+                        "landcover_inputs_next_year": "${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_$(( job_start_YYYY + 1 )).fst",
+                        "amip_bc_inputs": "/space/hall5/sitestore/eccc/crd/ccrn/forcing/data/canesm_input_data/CanAMg/v6_a3/amipdata/amipbc_${job_start_YYYY}.rpn"
                     }
                 }             
             }
