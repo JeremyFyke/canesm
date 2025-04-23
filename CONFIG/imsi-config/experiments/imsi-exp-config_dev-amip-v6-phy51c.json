@@ -34,7 +34,13 @@
                                 "lndcvrmod": "12345"
                             },
                             "phys_options" : {
-                                "with_solvar" : ".true."
+                                "use_tke": ".false.",
+                                "with_solvar" : ".true.",
+                                "cslm_mod":  ".false.",
+                                "scheme_rad": "RADDRIV10",
+                                "rad_flux_nstrm": 0,
+                                "aeromxdata_resoln": "LOW",
+                                "switch_new_lltrans": ".false."
                             },
                             "job_options": {
                                 "transientPOPD": ".true.",
@@ -50,7 +56,7 @@
                                 "Out3_close_interval_S": "6h"
                             },
                             "canam_gem_cfgs": {
-                                "cpl_ocn_l": ".false."
+                                "cplocn_l": ".false."
                             },
                             "freq_cfgs": {
                                 "isbeg": 86400
