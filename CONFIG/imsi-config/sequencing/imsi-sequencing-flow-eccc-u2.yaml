@@ -55,8 +55,9 @@ sequencing:
                      -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS=\${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
         rebuild_agcm_tiles: *ppp6_resources
         rebuild_ocean_tiles:
-            <<: *ppp6_defaults
-            wallclock: '240'
+          resources:
+              <<: *ppp6_defaults
+              wallclock: '240'
         agcm_runtime_diag: *ppp6_resources
         ocean_runtime_diag: *ppp6_resources
         agcm_diag: *ppp6_resources
@@ -104,9 +105,9 @@ sequencing:
         model_run:
           resources:
             model_run_commands: &canam_split_job_flow |
-              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n \${CanAM_MPIPROCS}
-              -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : -n \${CanCPL_MPIPROCS}
-              -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC}
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n \${CanAM_MPIPROCS} \
+                     -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : -n \${CanCPL_MPIPROCS} \
+                     -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC}
             machine: robert
             queue: development
         rebuild_agcm_tiles: *ppp6_resources
@@ -128,9 +129,9 @@ sequencing:
         model:
           resources:
             <<: *ppp6_defaults
-            model_run_commands: &canam_two_job_flow |
-              mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS}
-              ./\${CanAM_EXEC} : -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC}
+            model_run_commands: &canam_two_job_flow >
+              mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} :
+                     -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC}
             memory: 130GB
             wallclock: '180'
             processors: '80'
@@ -155,7 +156,7 @@ sequencing:
       jobs:
         model_run:
           resources:
-            model_run_commands: &cannemo_split_job_flow |
+            model_run_commands: &cannemo_split_job_flow >
               mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n \${CanNEMO_MPIPROCS}
               -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
             machine: robert
