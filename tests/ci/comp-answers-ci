@@ -72,7 +72,7 @@ if (( comp_ocean == 1 )); then
         echo ""
         ocean_files_present=0
     fi
-    if (( ocean_files_present == 0 )); then
+    if (( ocean_files_present == 1 )); then
         if are_identical $dev_file $control_file; then
             echo ""
             echo "OCEAN STATE IDENTICAL"
@@ -108,7 +108,7 @@ if (( comp_agcm == 1 )); then
         echo ""
         agcm_files_present=0
     fi
-    if (( agcm_files_present == 0 )); then
+    if (( agcm_files_present == 1 )); then
         if are_identical $dev_file $control_file; then
             echo ""
             echo "AGCM STATE IDENTICAL"
