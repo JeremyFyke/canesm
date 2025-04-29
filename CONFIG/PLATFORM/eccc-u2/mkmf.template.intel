@@ -22,6 +22,7 @@ OPT = 1
 endif
 endif
 endif
+endif
 
 # Set additional compilation options
 # COMPILE_32BIT:        1 => compile with 64bit          (default off)
