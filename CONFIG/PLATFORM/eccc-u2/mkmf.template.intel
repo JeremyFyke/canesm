@@ -58,6 +58,9 @@ endif
 ifeq ($(DEBUG),1)
 FFLAGS += $(FFLAGS_DEBUG)
 endif
+ifeq ($(DEBUGLITE),1)
+FFLAGS += $(FFLAGS_DEBUGLITE)
+endif
 
 # 64-bit flags if requested
 ifeq ($(COMPILE_32BIT),0)
