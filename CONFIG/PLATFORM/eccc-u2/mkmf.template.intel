@@ -49,7 +49,7 @@ endif
 FFLAGS_OPT  = -O2 -mp1 -xCORE-AVX512 -align array64byte
 FFLAGS_REPRO = -O2 -fp-model precise
 FFLAGS_DEBUG = -O0 -g
-FFLAGS_DEBUGLITE = -O2 -g
+FFLAGS_DEBUGLITE = -O2 -mp1 -xCORE-AVX512 -align array64byte -g
 
 # Optimization flags
 ifeq ($(OPT),1)
