@@ -134,7 +134,7 @@ function check_env(){
         [[ -z $coupler_exec ]]          && { >&2 echo "coupler_exec must be defined!"; exit 1; }
     fi
     if (( compile_nemo == 1 )); then
-        [[ -z $nemo_config ]]           && { >&2 echo "nemo_config must be defined!"; exit 1; }
+        [[ -z $CanNEMO_CONFIG ]]           && { >&2 echo "CanNEMO_CONFIG must be defined!"; exit 1; }
         [[ -z $nemo_ref_config ]]       && { >&2 echo "nemo_ref_config must be defined!"; exit 1;}
         [[ -z $nemo_exec ]]             && { >&2 echo "nemo_exec must be defined!"; exit 1; }
     fi
@@ -375,7 +375,7 @@ function compile_CanNEMO(){
     fi
     ARGS+=(  srcpath=${CANESM_SRC_ROOT}/CanNEMO )
     ARGS+=( exec=$nemo_exec )
-    ARGS+=( cfg=$nemo_config )
+    ARGS+=( cfg=$CanNEMO_CONFIG )
     ARGS+=( refcfg=$nemo_ref_config )
     ARGS+=( nemo_arch=${COMPILER}.${PLATFORM}-nemo-par${nemo_opt_suffix} )
     ARGS+=( xios_arch=${COMPILER}.${PLATFORM}-xios-par${nemo_opt_suffix} )
