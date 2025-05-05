@@ -1,3 +1,5 @@
+- 2025-05-02:
+   - make it so the clean_exp_workspace task respects MAESTRO_CLEAN_TMPDIRS
 - 2025-04-25:
    - removed 5.1 CTEM physics option (!840)
    - apply experiment_id=cccma-dev-exp consistently across all configs (!840)
