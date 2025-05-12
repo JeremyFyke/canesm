@@ -1,0 +1,11 @@
+models:
+  basemodel:
+    postproc_profile: postproc_esm
+    uxxx: mc
+    prefix: mc_\${runid}
+    model_filename_prefix: \${prefix}_\${inner_loop_start_YYYY}_m\${inner_loop_start_MM}_
+    model_rs_filename_prefix: \${prefix}_\${inner_loop_stop_YYYY}_m\${inner_loop_stop_MM}_
+    components:
+      ENV:
+        output_files:
+          ${model_rs}env: \${model_rs}env

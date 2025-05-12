@@ -1,0 +1,57 @@
+models:
+  canam6_p1-base:
+    source_id: CanESM6
+    variant_id: i1p1f1
+    short_name: canam6_p1-base
+    inherits_from: basemodel
+    description: Canadian Atmospheric Model version 6
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-b1.0
+    components:
+      CanAM:
+        exec: maingemdm
+        config: CanAM6_YY1_CLASSIC_AMIP
+        config_dir: atm/CanAM6_YY1_CLASSIC_AMIP
+        resources:
+          mpiprocs: 352
+          ompthreads: 1
+        env_params:
+          GEM_NPEX: 22
+          GEM_NPEY: 8
+          GEM_NGRIDS: 2
+          NEWDATE_OPTIONS: year=365_day
+          phys_restart_type: fst
+          ilev: 49
+          USE_SAS: 0
+        namelists:
+          model_settings.nml:
+            adjustable_parm:
+              ap_facacc: 15.0
+              ap_deep_conv_scale_cvmc: 1.0
+              ap_deep_conv_lambw: 3.84
+              ap_deep_conv_wmin: 0.25
+              ap_gwd_fcrit: 0.22
+              ap_gwd_gphil: 1.0
+            phys_options:
+              scheme_deep_conv: ZM
+              scheme_shallow_conv: VSM
+          output_settings_monthly: {}
+          physics_input_table: {}
+        input_files:
+          input_agcm_restart: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_agcmrs
+            na nocp=off
+          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/v6_a3/canam_init1850010100.rpn
+          ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_\${job_start_YYYY}.fst
+          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
+          albedo_table: \${CANAMG_FORCINGS_DIR}/v6_a3/albtable_snow_ghg
+          solvar_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/varsolar
+          ipemi_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ipemi_cgem_yinyang.fst
+          oxidants_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/iphoxlp_CanAM6.fst
+          gem_constants_inputs: \${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts
+          population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_\${job_start_YYYY}.fst
+        directory_packing:
+          AGCMRS: agcmrs_\${CanAM_EXEC}
+        output_files:
+          AGCMRS: \${model_rs}agcmrs
+          TRACERS_INFO: \${model_rs}tracers_info
+          GEM_OUTPUT: \${model}tiled_gem
