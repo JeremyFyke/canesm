@@ -142,7 +142,7 @@ clean_up:
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-pi
         START_YEAR: 6000
-        RESTART_RUNID: esm53-a1-pi
+        RESTART_RUNID: esm53-p53-b2
         RESTART_BRANCH_TIME: 1000_m12
 
 setup-ESM-piControl:
@@ -226,7 +226,7 @@ comp-ans-ESM-piControl:
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-hist-free-co2
         START_YEAR: 1850
-        RESTART_RUNID: esm53-a1-pi
+        RESTART_RUNID: esm53-p53-b2
         RESTART_BRANCH_TIME: 1000_m12
 
 setup-ESM-fco2-hist:
@@ -282,7 +282,7 @@ comp-ans-ESM-fco2-hist:
         RUN_CONFIG: AMIP
         RUNMODE: CanAM-Dev-2003-2008
         START_YEAR: 2003
-        RESTART_RUNID: esm53-a1-pi
+        RESTART_RUNID: esm53-p53-b2
         RESTART_BRANCH_TIME: 1000_m12
 
 setup-AMIP-dev:
