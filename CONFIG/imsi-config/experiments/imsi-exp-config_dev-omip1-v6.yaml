@@ -3,10 +3,11 @@ experiments:
     experiment_id: omip1
     subexperiment_id: none
     activity_id: OMIP
+    mip_era: CMIP6
     inherits_from: ''
     start_time: '0001'
     end_time: '0310'
-    model_config: OMIP
+    model_type: OMIP
     parent_runid: omip1-nemo4.2
     parent_branch_time: 1700_m12
     ocean_from_initialization: 'on'
