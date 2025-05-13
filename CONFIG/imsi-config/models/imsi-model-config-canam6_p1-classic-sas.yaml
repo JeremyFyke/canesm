@@ -26,7 +26,7 @@ models:
       CanCPL:
         exec: cancpl_gem
         config: CanCPL6_YY1_ORCA1
-        config_dir: cpl/CanCPL6_YY1_ORCA1
+        config_dir: models/cpl/CanCPL6_YY1_ORCA1
         resources:
           mpiprocs: 1
           ompthreads: 1
@@ -34,7 +34,7 @@ models:
           nl_coupler_par:
             main_coupler_par:
               cpl_river_route: .false.
-        cpp_defs:
+        compilation:
           mkmf.template: {}
         input_files:
           CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs

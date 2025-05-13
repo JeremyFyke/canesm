@@ -18,7 +18,7 @@ experiments:
     components:
       CanAM:
         namelists:
-          model_settings:
+          model_settings.nml:
             gem_cfgs:
               phy_rstr_anydate_l: .true.
         input_files:

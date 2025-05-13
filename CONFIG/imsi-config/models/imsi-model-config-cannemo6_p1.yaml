@@ -10,7 +10,7 @@ models:
     components:
       CanNEMO:
         config: CCC_eORCA1_ICE
-        config_dir: ocn/CCC_eORCA1_ICE/EXPREF
+        config_dir: models/ocn/CCC_eORCA1_ICE/EXPREF
         resources:
           mpiprocs: 317
         namelists:

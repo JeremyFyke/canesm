@@ -10,7 +10,7 @@ models:
     components:
       CanNEMO:
         config: CCC_CanCPL_eORCA1_SAS
-        config_dir: ocn/CCC_CanCPL_eORCA1_SAS/EXPREF
+        config_dir: models/ocn/CCC_CanCPL_eORCA1_SAS/EXPREF
         resources:
           mpiprocs: 1
         namelists:

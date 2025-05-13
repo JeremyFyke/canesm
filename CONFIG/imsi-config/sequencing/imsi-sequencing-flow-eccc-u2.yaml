@@ -7,11 +7,11 @@ sequencing:
           resources:
             machine: robert
             queue: development
-            model_run_commands:
-            - mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-            - '       -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \'
-            - '       -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \'
-            - '       -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}'
+            model_run_commands: |
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
+                     -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
+                     -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \
+                     -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
         rebuild_agcm_tiles:
           resources:
             machine: ppp6
@@ -78,11 +78,10 @@ sequencing:
       jobs:
         model_run:
           resources:
-            model_run_commands:
-            - 'mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS}
-              ./\${CanAM_EXEC} : -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC}
-              : -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS}
-              ./\${CanNEMO_EXEC}'
+            model_run_commands: |
+              mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
+                     -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS} ./\${CanCPL_EXEC} : \
+                     -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
             machine: ppp6
             memory: 480GB
             wallclock: '180'
@@ -101,9 +100,9 @@ sequencing:
       jobs:
         model_run:
           resources:
-            model_run_commands:
-            - mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-            - '       -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}'
+            model_run_commands: >
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
+                     -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
             machine: robert
             queue: development
         rebuild_agcm_tiles:
@@ -164,9 +163,9 @@ sequencing:
       jobs:
         model_run:
           resources:
-            model_run_commands:
-            - mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n \${CanNEMO_MPIPROCS}
-              -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
+            model_run_commands: >
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n \${CanNEMO_MPIPROCS} \
+                     -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
             machine: robert
             queue: development
         rebuild_ocean_tiles:
@@ -216,11 +215,11 @@ sequencing:
           resources:
             machine: underhill
             queue: development
-            model_run_commands:
-            - mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-            - '       -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \'
-            - '       -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \'
-            - '       -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}'
+            model_run_commands: |
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
+                     -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
+                     -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \
+                     -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
         rebuild_agcm_tiles:
           resources:
             machine: ppp5
@@ -287,11 +286,10 @@ sequencing:
       jobs:
         model_run:
           resources:
-            model_run_commands:
-            - 'mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS}
-              ./\${CanAM_EXEC} : -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC}
-              : -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS}
-              ./\${CanNEMO_EXEC}'
+            model_run_commands: | 
+              mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
+                     -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS} ./\${CanCPL_EXEC} : \
+                     -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
             machine: ppp5
             memory: 480GB
             wallclock: '180'
@@ -310,9 +308,9 @@ sequencing:
       jobs:
         model_run:
           resources:
-            model_run_commands:
-            - mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-            - '       -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} '
+            model_run_commands: >
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
+                     -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
             machine: underhill
             queue: development
         rebuild_agcm_tiles:
@@ -373,9 +371,9 @@ sequencing:
       jobs:
         model_run:
           resources:
-            model_run_commands:
-            - mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n \${CanNEMO_MPIPROCS}
-              -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
+            model_run_commands: >
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n \${CanNEMO_MPIPROCS} \
+                     -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
             machine: underhill
             queue: development
         rebuild_ocean_tiles:
