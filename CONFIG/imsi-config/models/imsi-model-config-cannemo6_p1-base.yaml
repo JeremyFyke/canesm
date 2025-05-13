@@ -45,8 +45,6 @@ models:
           grid_def_nemo.xml: {}
           iodef.xml: {}
         input_files:
-          NEMORS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_nemors
-            na nocp=off
-          NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors
-            na nocp=off
+          NEMORS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_nemors na nocp=off
+          NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors na nocp=off
           domain_cfg.nc: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc

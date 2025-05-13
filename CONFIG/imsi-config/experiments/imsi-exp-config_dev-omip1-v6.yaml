@@ -11,7 +11,7 @@ experiments:
     parent_branch_time: 1700_m12
     ocean_from_initialization: 'on'
     supported_models:
-    - cannemo6_p1
+      - cannemo6_p1
     postproc_profile: postproc_omip
     components:
       CanNEMO:

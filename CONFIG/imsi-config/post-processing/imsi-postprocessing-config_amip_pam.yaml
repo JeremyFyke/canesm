@@ -12,25 +12,25 @@ post-processing:
       with_deldiag: 0
       with_del_tser: 0
       mdeleteHIST_suffix_list_agcm:
-      - gs
-      - ss
-      - 3h
-      - tm
-      - cplhist.nc
+        - gs
+        - ss
+        - 3h
+        - tm
+        - cplhist.nc
       mdeleteTILEDHIST_suffix_list_agcm:
-      - gcm
-      - inv
-      - 3hr
-      - ctm
-      - tnd
-      - sit
+        - gcm
+        - inv
+        - 3hr
+        - ctm
+        - tnd
+        - sit
       mdeleteRS_suffix_list_agcm:
-      - rs
-      - agcmrs
-      - ts
-      - cplrs
-      - cplrs.tar
-      - env
-      - tracers_info
+        - rs
+        - agcmrs
+        - ts
+        - cplrs
+        - cplrs.tar
+        - env
+        - tracers_info
     runtime_diagnostics:
       with_rtd: 1

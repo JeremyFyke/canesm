@@ -3,22 +3,22 @@ machines:
     inherits_from: ''
     nodename_regex: nia-.*
     login_nodes:
-    - nia-login01
-    - nia-login02
-    - nia-login06
+      - nia-login01
+      - nia-login02
+      - nia-login06
     supported_compilers:
-    - intel-drac-niagara
+      - intel-drac-niagara
     default_compiler: intel-drac-niagara
     modules:
       all:
         load:
-        - CCEnv arch/avx512
-        - StdEnv/2020
-        - intel/2020.1.217
-        - openmpi/4.0.3
-        - netcdf-fortran-mpi/4.5.2
-        - esmf/8.0.1
-        - cdo/2.0.5
+          - CCEnv arch/avx512
+          - StdEnv/2020
+          - intel/2020.1.217
+          - openmpi/4.0.3
+          - netcdf-fortran-mpi/4.5.2
+          - esmf/8.0.1
+          - cdo/2.0.5
         unload: []
       intel:
         load: []
@@ -38,7 +38,7 @@ machines:
       all:
         ulimit: '-all -s unlimited || :'
     sequencers:
-    - iss
+      - iss
     default_sequencing_suffix: niagara
     input_file_database: /project/c/cp4c/cp4c/forcing_data/databases/datapath.db
     canam_rtd_staging_dir: /project/c/cp4c/cp4c/rtdfiles/canam

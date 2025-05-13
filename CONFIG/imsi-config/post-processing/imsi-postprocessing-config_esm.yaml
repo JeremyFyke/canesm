@@ -1,5 +1,5 @@
 post-processing:
   postproc_esm:
     inherits_from:
-    - postproc_agcm
-    - postproc_ocean-lev-0
+      - postproc_agcm
+      - postproc_ocean-lev-0

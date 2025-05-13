@@ -6,7 +6,7 @@ post-processing:
       with_del_tser: 0
       lists:
         canesm_dump_histRS0_suffix_list_ocean:
-        - ''
+          - ''
     netcdf_conversion:
       with_netcdf_conv: 0
     nemo_diagnostics:
