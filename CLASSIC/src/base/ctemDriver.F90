@@ -20,7 +20,8 @@ contains
                    ilg, il1, il2, iday, radj, & ! In
                    ta, ancgveg, rmlcgveg, & ! In
                    zbotw, doMethane, & ! In
-                   uwind, vwind, lightng, tbar, & ! In
+                   uwind, vwind, lightng, & ! In 
+                   elcggat, tbar, & ! In
                    spinfast, todfrac, & ! In
                    netrad, precip, psisat, & ! In
                    grclarea, popdin, isand, & ! In
@@ -79,7 +80,8 @@ contains
                    ntchlveg, ntchsveg, ntchrveg, &  ! Out (Primary)
                    emit_co, emit_nmhc, smfunc_veg, & ! Out (Secondary)
                    emit_h2, emit_nox, emit_n2o, emit_nh3, emit_pm25, & ! Out (Secondary)
-                   emit_tpm, emit_tc, emit_oc, emit_bc, & ! Out (Secondary)
+                   emit_tpm, emit_tc, emit_bc, emit_oc, emit_so2, & ! Out (Secondary)
+                   fiengat, fabgat, nmfigat, & ! Out (Secondary)
                    bterm_veg, lterm, mterm_veg, burnvegf, & ! Out (Secondary)
                    litrfallveg, humtrsvg, ltstatus, & ! Out (Secondary)
                    afrleaf, afrstem, afrroot, wtstatus, & ! Out (Secondary)
@@ -112,7 +114,7 @@ contains
                    nhumtrsveg, nmineralveg_litr, & ! Out
                    nmineralveg_humus, netnmineralveg, nimmobilveg_nh4, & ! Out
                    nimmobilveg_no3, nvgbiomas_veg, & ! Out
-                   fNnetlandveg, redcoeff_vcmax) ! Out
+                   fNnetlandveg, redcoeff_vcmax)  ! Out
 
 
     use classicParams,             only : kk, pi, zero, icp1, &
@@ -184,6 +186,8 @@ contains
     real, dimension(ilg), intent(in) ::  precip             !< daily precipitation (mm/day)
     real, dimension(ilg), intent(in) ::  netrad             !< daily net radiation (w/m2)
     real, dimension(ilg), intent(in) :: lightng             !< total lightning frequency, flashes/km2.year
+    real, dimension(ilg), intent(in) :: elcggat             !< cloud-to-ground lightning \f$[flashes/cm2/sec]\f$
+
     real, dimension(ilg,icc), intent(in) :: todfrac         !< max. fractional coverage of ctem's 9 pfts by the end of the day, for use by land use subroutine
     real, dimension(ilg), intent(in) :: ch4conc             !< Atmospheric \f$CH_4\f$ concentration at the soil surface (ppmv)
     real, dimension(ilg), intent(in) :: wetfrac             !< Prescribed fraction of wetlands in a grid cell
@@ -393,19 +397,20 @@ contains
     real, dimension(ilg,icc), intent(out) :: autoresveg     !< PFT level autotrophic respiration (\f$\mu mol CO_2 m^{-2} s^{-1}\f$)
     real, dimension(ilg,icc), intent(out) :: litrfallveg    !<
     real, dimension(ilg,icc), intent(out) :: roottemp       !< root temperature, k
-    real, dimension(ilg,icc), intent(inout) :: emit_co2       !< carbon dioxide emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_co        !< carbon monoxide emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_ch4       !< methane emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_nmhc      !< non-methane hydrocarbons emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_nh3       !< ammonia emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
-    real, dimension(ilg,icc), intent(inout) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_co2       !< carbon dioxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_co        !< carbon monoxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_ch4       !< methane emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_nmhc      !< non-methane hydrocarbons emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_h2        !< hydrogen gas emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_nox       !< nitrogen oxides emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_n2o       !< nitrous oxide emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_nh3       !< ammonia emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_pm25      !< particulate matter less than 2.5 um in diameter emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_tpm       !< total particulate matter emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_tc        !< total carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_bc        !< black carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_oc        !< organic carbon emitted from biomass burning in g of compound
+    real, dimension(ilg,icc), intent(out) :: emit_so2       !< sulfur dioxide emitted from biomass burning in g of compound
     real, dimension(ilg,icc), intent(out) :: bterm_veg      !< biomass term for fire probabilty calc
     real, dimension(ilg), intent(out) :: lterm              !< lightning term for fire probabilty calc
     real, dimension(ilg,icc), intent(out) :: mterm_veg      !< moisture term for fire probabilty calc
@@ -525,6 +530,9 @@ contains
     real,intent(out), dimension(ilg,iccp1) :: nimmobilveg_no3   !< nitrogen immobilization from NO3- to soil, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,iccp1) :: fNnetlandveg   !< net terrestrial nitrogen flux, \f$g N m^{-2} day^{-1}\f$
     real,intent(out), dimension(ilg,icc) :: redcoeff_vcmax   !< reduction coefficient of V_c,max passed to the photosynthesis subroutine
+    real, intent(out), dimension(ilg,icc) :: fiengat          !< fire plume energy per PFT for plume height calculation \f$[J]\f$
+    real, intent(out), dimension(ilg)     :: fabgat           !< total area burned due to fire\f$[km^2]\f$
+    real, intent(out), dimension(ilg,icc) :: nmfigat          !< number of fires per PFT in each grid cell
 
     ! ---------------------------------------------
     ! Local variables:
@@ -635,6 +643,13 @@ contains
     real :: barefrac(ilg)                            !< bare fraction of each grid cell
     real :: dstcemls2(ilg)                           !< grid ave. carbon emission losses due to disturbance, total,  \f$\mu mol CO_2 m^{-2} s^{-1}\f$
     real :: diff1, diff2, diff3, t1, t2, t3, t4
+    real :: emn2ogat(ilg) !< fire nitrous oxide emissions \f$[g/day]\f$
+    real :: emnoxgat(ilg) !< fire NOx emissions \f$[g/day]\f$
+    real :: emnmhcgat(ilg) !< fire non-methane hydrocarbon emissions \f$[g/day]\f$
+    real :: emch4gat(ilg) !< fire methane emissions \f$[g/day]\f$
+    real :: emcogat(ilg) !< fire carbon monoxide emissions \f$[g/day]\f$
+    real :: emco2gat(ilg) !< fire CO2 emissions \f$[g]\f$
+
     real :: pcproduct_before_luc(ilg)                           !< grid averaged previous cProduct pool, Kg C/m2
     real :: pool_based_nbp(ilg)                      !< grid averaged pool based NBP -u mol CO2-C/m2.s
     real :: pool_based_npp(ilg)                      !< grid averaged pool based NPP -u mol CO2-C/m2.s
@@ -1097,7 +1112,8 @@ contains
     !! spatial scale is 1 hectare = 10, 000 m2. the disturbance subroutine may be stopped from simulating
     !! any fire by specifying fire extingushing probability equal to 1.
     call disturbance(thliq, THLW, THFC, uwind, useTracer, & ! In
-                     vwind, lightng, fcancmx, isand, & ! In
+                     vwind, lightng, elcggat, & ! In
+                     fcancmx, isand, & ! In
                      rmatctem, ilg, il1, il2, sort, & ! In
                      grclarea, thice, popdin, lucemcom, lucemcomn, & ! In
                      dofire, currlat, iday, fsnow, & ! In
@@ -1108,7 +1124,7 @@ contains
                      nstemmass_s, nrootmass, nrootmass_ns, nrootmass_s, & ! In/Out
                      ngleafmas, ngleafmas_ns, ngleafmas_s, nbleafmas, & ! In/Out
                      nlitrmass, & ! In/Out
-                     tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, tracerLitrMass, & ! In/Ou
+                     tracerStemMass, tracerRootMass, tracerGLeafMass, tracerBLeafMass, tracerLitrMass, & ! In/Out
                      stemltdt, rootltdt, glfltrdt, blfltrdt, & ! Out (Primary)
                      glcaemls, rtcaemls, stcaemls, & ! Out (Primary)
                      blcaemls, ltrcemls, burnfrac, & ! Out (Primary)
@@ -1118,8 +1134,10 @@ contains
                      pstemmass, pgleafmass, emit_co2, emit_ch4, & ! Out (Primary)
                      emit_co, emit_nmhc, emit_h2, emit_nox, & ! Out (Secondary)
                      emit_n2o, emit_nh3, emit_pm25, emit_tpm, emit_tc, & ! Out (Secondary)
-                     emit_oc, emit_bc, burnvegf, bterm_veg, & ! Out (Secondary)
+                     emit_bc, emit_oc, emit_so2, burnvegf, bterm_veg, & ! Out (Secondary)
+                     fiengat, fabgat, nmfigat, & ! Out
                      mterm_veg, lterm, smfunc_veg) ! Out (Secondary)
+
 
     !> Calculate NBP (net biome production) for each pft by taking into account
     !! C emission losses. The disturbance routine produces emissions due to fire

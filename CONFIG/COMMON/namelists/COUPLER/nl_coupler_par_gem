@@ -49,10 +49,10 @@
   nlat_a = 115
   olap_a = 0
   nlon_o = 360
-  nlat_o = 332
-  olap_o = 2
+  nlat_o = 331
+  olap_o = 0
   nlon_i = 360
-  nlat_i = 332
+  nlat_i = 331
   olap_i = 0
   nlon_r = 720
   nlat_r = 360
@@ -146,8 +146,8 @@
     ocn_var_list(8) = "O_OTauy1", "NEMO", "Atm-Ocn Wind Stress (y component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
     ocn_var_list(9) = "O_ITaux1", "NEMO", "Atm-Ice Wind Stress (x component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
     ocn_var_list(10)= "O_ITauy1", "NEMO", "Atm-Ice Wind Stress (y component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
-    ocn_var_list(11)= "O_QsrIce", "NEMO", "Solar Heat Flux Over Ice",                       "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
-    ocn_var_list(12)= "O_QsrMix", "NEMO", "Mixed Solar Heat Flux Over Ocean and Ice",       "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(11)= "O_QsrIce", "NEMO", "Solar Heat Flux Over Ice",                       "W m-2",          0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
+    ocn_var_list(12)= "O_QsrMix", "NEMO", "Mixed Solar Heat Flux Over Ocean and Ice",       "W m-2",          0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
     ocn_var_list(13)= "O_QnsIce", "NEMO", "Non-Solar Heat Flux Over Ice",                   "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
     ocn_var_list(14)= "O_QnsMix", "NEMO", "Mixed Non-Solar Heat Flux Over Ocean and Ice",   "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
     ocn_var_list(15)= "OTotRain", "NEMO", "Total Liquid Precip Over Ocean (rain)",          "kg m-2 s-1",     0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.

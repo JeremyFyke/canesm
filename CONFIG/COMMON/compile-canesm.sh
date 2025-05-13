@@ -8,12 +8,13 @@ compile_nemo=0
 compile_coupler=0
 compile_candiag=0
 clean_compile=0
+optimization_level="default"
 
 #~~~~~~~~~~~
 # Functions
 #~~~~~~~~~~~
 function usage(){
-    echo "$(basename $0) [-a] [-c] [-n] [-d] [-f] [-h]"
+    echo "$(basename $0) [-a] [-c] [-n] [-d] [-f] [-h] [opt_lvl=debug/opt/default]"
     echo "  Flags:"
     echo "      -a compile CanAM"
     echo "      -d compile CanDIAG"
@@ -21,6 +22,15 @@ function usage(){
     echo "      -n compile CanNEMO"
     echo "      -f force a clean compilation"
     echo "      -h display this usage message"
+    echo ""
+    echo "  If none of the flags are specified, compile all components for the config specified in the"
+    echo "  main config file, reusing files that may have already been generated."
+    echo ""
+    echo "  Arguments:"
+    echo "      opt_lvl : (optional) specify additional optimization level information for component compilation"
+    echo "                  debug       -> use debugging compilation flags/optimization settings"
+    echo "                  opt|default -> (default) use optimization compilation settings"
+    echo ""
     return 0
 }
 
@@ -41,6 +51,24 @@ function parse_args(){
         esac
     done
     shift $(( OPTIND - 1 ))
+
+
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                    opt_lvl) user_defined_optimization_level="$val"     ;; # user/CLI defined optimization level
+                    *) echo "Invalid command line arg --> $arg <--"
+                    echo "$Usage"
+                    exit 1 ;;
+                esac ;;
+            *) echo "Invalid command line arg --> $arg <--"
+            echo "$Usage"
+            exit 1 ;;
+        esac
+    done
     return 0
 }
 
@@ -59,6 +87,39 @@ function determine_required_compilation(){
             *) >&2 echo "Unsupported config!"; exit 1 ;;
         esac
     fi
+
+    # override the optimization level with CLI option, if necessary
+    if ! [[ -z "$user_defined_optimization_level" ]]; then
+        optimization_level=$user_defined_optimization_level
+    fi
+
+    # Detect the optimization level for mkmf-based builds
+    case $optimization_level in
+        'debug'|'none')
+            MAKE_CMD="make DEBUG=1"
+            nemo_opt_suffix="-debug"
+            gem_cmake_command="make cmake-all-debug"
+            ;;
+        'debug-lite')
+            MAKE_CMD="make DEBUGLITE=1"
+            nemo_opt_suffix="-debug-lite"
+            gem_cmake_command="make cmake-all-debug-lite"
+            ;;
+        # 'repro')
+        #     MAKE_CMD="make REPRO=1"
+        #     nemo_opt_suffix="-repro"
+        #     gem_cmake_command="cmake-all-repro"
+        #     ;;
+        'opt'|'default')
+            MAKE_CMD="make OPT=1"
+            nemo_opt_suffix=""
+            gem_cmake_command="make cmake-all"
+            ;;
+        *)
+            echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
+            ;;
+    esac
+
     return 0
 }
 
@@ -208,7 +269,7 @@ function compile_CanAM(){
 
     # check if the cmake files have been generated and make them if needed
     if [[ ! -d ${build_dir}/CMakeFiles ]]; then
-        make cmake-all
+        $gem_cmake_command
     fi
 
     make -j 16
@@ -249,44 +310,21 @@ function check_CanAM_compilation_and_store_execs(){
         >&2 echo "Failed to build ${GEM_EXEC}!"
     fi
 
-    # make sure editfst was built.. as we will need this for handling RPN files and put it in
-    #   infrastructure bin directory
-    #   NOTE: currently, the build system results in this being a link so we need to account
-    #       for that here
-    editfst_exists=0
-    find ${GEM_WRK_BINDIR} -type f -name "editfst*" | grep . > /dev/null && editfst_exists=1
-    if (( editfst_exists == 1 )); then
-        echo "Built editfst!"
-        exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "editfst*")
-        exec_path=$(readlink -f $exec_path)
-        store_exec $WRK_DIR/bin $exec_path editfst
-    else
-        >&2 echo "Failed to build editfst!"
-    fi
+   # check if needed FST utilities are built successffully, and if so, save them to appropriate paths
+    fst_tools="editfst pgsm r.fstinfo yydecode yyencode"
+    for fst_tool in ${fst_tools} ; do
+       tool_exists=0
+       find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*" | grep . > /dev/null && tool_exists=1
+       if (( tool_exists == 1 )); then
+          exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
+          exec_path=$(readlink -f $exec_path)
+          store_exec $WRK_DIR/bin $exec_path ${fst_tool}
+          echo "Built ${fst_tool}"
+       else
+          echo "Failed to build ${fst_tool}!"
+       fi
+    done
 
-    # make sure that pgsm was built, which is used for additional processing of fst files
-    #   NOTE: this is ALSO created as a link
-    pgsm_exists=0
-    find ${GEM_WRK_BINDIR} -type f -name "pgsm*" | grep . > /dev/null && pgsm_exists=1
-    if (( pgsm_exists == 1 )); then
-        echo "Built pgsm!"
-        exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "pgsm*")
-        exec_path=$(readlink -f $exec_path)
-        store_exec $WRK_DIR/bin $exec_path pgsm
-    else
-        >&2 echo "Failed to build pgsm!"
-    fi
-
-    # make sure r.fstinfo exists, which gets used to query gem's fst file
-    rfstinfo_exists=0
-    find ${GEM_WRK_BINDIR} -name "r.fstinfo" | grep . > /dev/null && rfstinfo_exists=1
-    if (( rfstinfo_exists == 1 )); then
-        echo "Built r.fstinfo"
-        exec_path=$(find ${GEM_WRK_BINDIR} -name "r.fstinfo")
-        store_exec ${WRK_DIR}/bin $exec_path r.fstinfo
-    else
-        >&2 echo "Failed to build r.fstinfo!"
-    fi
     return 0
 }
 
@@ -296,7 +334,7 @@ function compile_CanCPL(){
     if (( clean_compile == 1 )); then
        make clean
     fi
-    make OPT=1 \
+    $MAKE_CMD \
          MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER} \
          USE_GEM=1 \
          CPL_EXE=${coupler_exec}

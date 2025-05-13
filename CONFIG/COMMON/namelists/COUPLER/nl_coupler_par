@@ -48,10 +48,10 @@
   nlat_a = 64               ! number of poitns in the meridional direction for the atmosphere
   olap_a = 1                ! number of points that overlap in the zonal direction for the atmosphere
   nlon_o = 360              ! number of points in the zonal direction for the ocean
-  nlat_o = 332              ! number of points in meridional direction for the ocean
-  olap_o = 2                ! number of points that overlap in the zonal direction for the ocean
+  nlat_o = 331              ! number of points in meridional direction for the ocean
+  olap_o = 0                ! number of points that overlap in the zonal direction for the ocean
   nlon_i = 360              ! number of points in the zonal direction for the ice
-  nlat_i = 332              ! number of points in meridional direction for the ice
+  nlat_i = 331              ! number of points in meridional direction for the ice
   olap_i = 0                ! number of points that overlap in the zonal direction for the ice
   nlon_r = 720
   nlat_r = 360
@@ -121,8 +121,8 @@
     ocn_var_list(8) = "O_OTauy1", "NEMO", "Atm-Ocn Wind Stress (y component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
     ocn_var_list(9) = "O_ITaux1", "NEMO", "Atm-Ice Wind Stress (x component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
     ocn_var_list(10)= "O_ITauy1", "NEMO", "Atm-Ice Wind Stress (y component)",              "N m-2",          0,    "ocn", "rcv_from_cpl", "bilinear_vec", "fracarea", .false., .true.
-    ocn_var_list(11)= "O_QsrIce", "NEMO", "Solar Heat Flux Over Ice",                       "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
-    ocn_var_list(12)= "O_QsrMix", "NEMO", "Mixed Solar Heat Flux Over Ocean and Ice",       "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
+    ocn_var_list(11)= "O_QsrIce", "NEMO", "Solar Heat Flux Over Ice",                       "W m-2",          0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
+    ocn_var_list(12)= "O_QsrMix", "NEMO", "Mixed Solar Heat Flux Over Ocean and Ice",       "W m-2",          0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.
     ocn_var_list(13)= "O_QnsIce", "NEMO", "Non-Solar Heat Flux Over Ice",                   "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
     ocn_var_list(14)= "O_QnsMix", "NEMO", "Mixed Non-Solar Heat Flux Over Ocean and Ice",   "W m-2",          0,    "ocn", "rcv_from_cpl", "conserve_2nd", "fracarea", .false., .true.
     ocn_var_list(15)= "OTotRain", "NEMO", "Total Liquid Precip Over Ocean (rain)",          "kg m-2 s-1",     0,    "ocn", "rcv_from_cpl", "conservative", "fracarea", .false., .true.

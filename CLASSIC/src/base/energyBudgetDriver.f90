@@ -12,7 +12,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                TPNDCS, TPNDGS, TSNOCS, TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS, &
                                ITERCT, CDH, CDM, QSENS, TFLUX, QEVAP, EVAP, &
                                EVPPOT, ACOND, EVAPB, GT, QG, &
-                               ST, SU, SV, SQ, SRH, &
+                               ST, stda, SU, SV, SQ, SRH, &
                                GTBS, SFCUBS, SFCVBS, USTARBS, USTARBS_GA, &
                                FSGV, FSGS, FSGG, FLGV, FLGS, FLGG, &
                                HFSC, HFSS, HFSG, HEVC, HEVS, HEVG, HMFC, HMFN, &
@@ -40,9 +40,10 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                TCSNOW, GSNOW, &
                                ITC, ITCG, ITG, ILG, IL1, IL2, JL, N, IC, &
                                IG, IZREF, ISLFD, NLANDCS, NLANDGS, NLANDC, NLANDG, NLANDI, &
-                               NBS, ISNOALB, DAYL, DAYL_MAX, &
-                               ipeatland, ancsmoss, angsmoss, ancmoss, angmoss, &
-                               rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, Cmossmas, dmoss, &
+                               NBS, ISNOALB, DAYL, DAYL_MAX, ipeatland, &
+                               ancsmoss, angsmoss, ancmoss, angmoss, &
+                               rmlcsmoss, rmlgsmoss, rmlcmoss, rmlgmoss, &
+                               Cmossmas, dmoss, &
                                iday, pdd, REDCOEFF_VCMAX, GLEAFMAS, NGLEAFMAS, Ncycle_on, VCMAX0_GA, &
                                PSISAT, BI, DSL, DSLC, RB, AVE_SM_FUNC)  
 
@@ -313,7 +314,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(out) :: ST    (ILG) !< Diagnosed screen-level air temperature [K]
   real, intent(out) :: SU    (ILG) !< Diagnosed anemometer-level zonal wind \f$[m s^{-1} ]\f$
   real, intent(out) :: SV    (ILG) !< Diagnosed anemometer-level meridional wind \f$[m s^{-1} ]\f$
-
+  real, intent(out) :: stda  (ILG) !< Diagnosed screen-level dew point temperature \f$[K]\f$
   real, intent(out) :: TAC   (ILG)    !< Temperature of air within vegetation canopy [K]
 
   real(r8), intent(out) :: TBARC (ILG,IG) !< Subarea temperatures of soil layers [C]
@@ -472,10 +473,10 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(in) :: SLAI(ILG,ICTEM)    !< STORAGE LAI. SEE PHTSYN SUBROUTINE FOR MORE DETAILS.
   real, intent(in) :: RMATCTEM(ILG,ICTEM,IG) !< FRACTION OF ROOTS IN EACH SOIL LAYER FOR EACH OF CTEM's 8 PFTs
   real, intent(in) :: FCANCMX(ILG,ICTEM) !< MAX. FRACTIONAL COVERAGE OF CTEM PFTs
-  real, intent(inout) :: ANCSVEG(ILG,ICTEM) !< NET PHOTOSYNTHETIC RATE FOR CTEM's 8 PFTs FOR CANOPY OVER SNOW SUBAREA
-  real, intent(inout) :: ANCGVEG(ILG,ICTEM) !< NET PHOTOSYNTHETIC RATE FOR CTEM's 8 PFTs FOR CANOPY OVER GROUND SUBAREA
-  real, intent(inout) :: RMLCSVEG(ILG,ICTEM)!< LEAF RESPIRATION RATE FOR CTEM's 8 PFTs FOR CANOPY OVER SNOW SUBAREA
-  real, intent(inout) :: RMLCGVEG(ILG,ICTEM)!< LEAF RESPIRATION RATE FOR CTEM's 8 PFTs FOR CANOPY OVER GROUND SUBAREA
+  real, intent(out) :: ANCSVEG(ILG,ICTEM) !< NET PHOTOSYNTHETIC RATE FOR CTEM's 8 PFTs FOR CANOPY OVER SNOW SUBAREA
+  real, intent(out) :: ANCGVEG(ILG,ICTEM) !< NET PHOTOSYNTHETIC RATE FOR CTEM's 8 PFTs FOR CANOPY OVER GROUND SUBAREA
+  real, intent(out) :: RMLCSVEG(ILG,ICTEM)!< LEAF RESPIRATION RATE FOR CTEM's 8 PFTs FOR CANOPY OVER SNOW SUBAREA
+  real, intent(out) :: RMLCGVEG(ILG,ICTEM)!< LEAF RESPIRATION RATE FOR CTEM's 8 PFTs FOR CANOPY OVER GROUND SUBAREA
 
   real, intent(inout) :: CFLUXCG(ILG)
   real, intent(inout) :: CFLUXCS(ILG)
@@ -510,7 +511,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
           TACCS (ILG), QACCS (ILG), TACCO (ILG), QACCO (ILG), &
           ILMOX (ILG), UEX   (ILG), HBLX  (ILG), ZERO  (ILG), &
           STT   (ILG), SQT   (ILG), SUT   (ILG), SVT   (ILG), &
-          SHT   (ILG)
+          SHT   (ILG), & 
+          stdat (ILG)  ! temporary screen level dew point temperature 
   !
   integer             :: IEVAP (ILG), IWATER(ILG)
   !
@@ -541,10 +543,10 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   integer, intent(in) :: ipeatland(ilg)  !< Peatland flag: 0 = not a peatland, 1 = bog, 2 = fen
   integer, intent(in) :: iday
   real, intent(in) :: Cmossmas(ilg), dmoss(ilg), pdd(ilg)
-  real, intent(inout) :: ancsmoss(ilg), angsmoss(ilg), &
-                         ancmoss(ilg), angmoss(ilg), &
-                         rmlcsmoss(ilg), rmlgsmoss(ilg), &
-                         rmlcmoss(ilg), rmlgmoss(ilg)
+  real, intent(out) :: ancsmoss(ilg), angsmoss(ilg), &
+                       ancmoss(ilg), angmoss(ilg), &
+                       rmlcsmoss(ilg), rmlgsmoss(ilg), &
+                       rmlcmoss(ilg), rmlgmoss(ilg)
   !
   !    Nitrogen cycle related variables
   real, intent(in) :: NGLEAFMAS(ILG,ICTEM)      !< Green leaf nitrogen mass for individual PFTS (\f$g N/m^2\f$)
@@ -1025,11 +1027,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do ! loop 150
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FCS, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FCS, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FCS(I) > 0.) then
           ST (I) = ST (I) + FCS(I) * STT(I)
+          stda(I) = stda(I) + FCS(I) * stdat(I)
           SQ (I) = SQ (I) + FCS(I) * SQT(I)
           SU (I) = SU (I) + FCS(I) * SUT(I)
           SV (I) = SV (I) + FCS(I) * SVT(I)
@@ -1043,11 +1046,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                    TACCS, QACCS, ZOM, ZOH, FCS, ZRSLDM, &
                    ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FCS, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FCS, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FCS(I) > 0.) then
           ST (I) = ST (I) + FCS(I) * STT(I)
+          stda(I) = stda(I) + FCS(I) * stdat(I)
           SQ (I) = SQ (I) + FCS(I) * SQT(I)
           SU (I) = SU (I) + FCS(I) * SUT(I)
           SV (I) = SV (I) + FCS(I) * SVT(I)
@@ -1200,11 +1204,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do ! loop 250
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FGS, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FGS, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FGS(I) > 0.) then
           ST (I) = ST (I) + FGS(I) * STT(I)
+          stda(I) = stda(I) + FGS(I) * stdat(I)
           SQ (I) = SQ (I) + FGS(I) * SQT(I)
           SU (I) = SU (I) + FGS(I) * SUT(I)
           SV (I) = SV (I) + FGS(I) * SVT(I)
@@ -1218,11 +1223,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                    TSURX, QSURX, ZOM, ZOH, FGS, ZRSLDM, &
                    ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FGS, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FGS, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FGS(I) > 0.) then
           ST (I) = ST (I) + FGS(I) * STT(I)
+          stda(I) = stda(I) + FGS(I) * stdat(I)
           SQ (I) = SQ (I) + FGS(I) * SQT(I)
           SU (I) = SU (I) + FGS(I) * SUT(I)
           SV (I) = SV (I) + FGS(I) * SVT(I)
@@ -1394,11 +1400,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do ! loop 350
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FC, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FC, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FC(I) > 0.) then
           ST (I) = ST (I) + FC(I) * STT(I)
+          stda(I) = stda(I) + FC(I) * stdat(I)
           SQ (I) = SQ (I) + FC(I) * SQT(I)
           SU (I) = SU (I) + FC(I) * SUT(I)
           SV (I) = SV (I) + FC(I) * SVT(I)
@@ -1411,11 +1418,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                    TACCO, QACCO, ZOM, ZOH, FC, ZRSLDM, &
                    ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FC, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FC, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FC(I) > 0.) then
           ST (I) = ST (I) + FC(I) * STT(I)
+          stda(I) = stda(I) + FC(I) * stdat(I)
           SQ (I) = SQ (I) + FC(I) * SQT(I)
           SU (I) = SU (I) + FC(I) * SUT(I)
           SV (I) = SV (I) + FC(I) * SVT(I)
@@ -1555,11 +1563,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         end if
       end do ! loop 450
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FG, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FG, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FG(I) > 0.) then
           ST (I) = ST (I) + FG(I) * STT(I)
+          stda(I) = stda(I) + FG(I) * stdat(I)
           SQ (I) = SQ (I) + FG(I) * SQT(I)
           SU (I) = SU (I) + FG(I) * SUT(I)
           SV (I) = SV (I) + FG(I) * SVT(I)
@@ -1575,11 +1584,12 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                    TSURX, QSURX, ZOM, ZOH, FG, ZRSLDM, &
                    ZDSLM, ZDSLH, ILG, IL1, IL2, JL)
       !
-      call screenRelativeHumidity(SHT, STT, SQT, PRESSG, FG, ILG, IL1, IL2) ! Formerly SCREENRH
+      call screenRelativeHumidity(SHT, stdat, STT, SQT, PRESSG, FG, ILG, IL1, IL2) ! Formerly SCREENRH
       !
       do I = IL1,IL2
         if (FG(I) > 0.) then
           ST (I) = ST (I) + FG(I) * STT(I)
+          stda(I) = stda(I) + FG(I) * stdat(I)
           SQ (I) = SQ (I) + FG(I) * SQT(I)
           SU (I) = SU (I) + FG(I) * SUT(I)
           SV (I) = SV (I) + FG(I) * SVT(I)
