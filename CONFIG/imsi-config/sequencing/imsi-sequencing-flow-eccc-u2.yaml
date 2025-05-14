@@ -1,3 +1,25 @@
+# Default section populates the main config
+ppp6_defaults: &ppp6_defaults
+  machine: ppp6
+  queue: development
+
+ppp6_resources: &ppp6_resources
+  resources: *ppp6_defaults
+
+ppp5_defaults: &ppp5_defaults
+  machine: ppp5
+  queue: development
+
+ppp5_resources: &ppp5_resources
+  resources: *ppp5_defaults
+
+postproc_directives: &postproc_directives
+  directives:
+  - -l walltime=03:00:00
+  - -l select=1:mem=100GB
+  - -j oe
+
+# main config
 sequencing:
   sequencing_flow:
     canesm_split_job_flow-hall6:
@@ -7,156 +29,110 @@ sequencing:
           resources:
             machine: robert
             queue: development
-            model_run_commands: |
+            model_run_commands: &canesm_split_job_flow |
               mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
                      -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
                      -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \
                      -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
-        rebuild_agcm_tiles:
-          resources:
-            machine: ppp6
-            queue: development
+        rebuild_agcm_tiles: *ppp6_resources
         rebuild_ocean_tiles:
           resources:
-            machine: ppp6
+            <<: *ppp6_defaults
             wallclock: '240'
-            queue: development
-        convert_agcm_data_format:
-          resources:
-            machine: ppp6
-            queue: development
-        agcm_runtime_diag:
-          resources:
-            machine: ppp6
-            queue: development
-        ocean_runtime_diag:
-          resources:
-            machine: ppp6
-            queue: development
-        agcm_diag:
-          resources:
-            machine: ppp6
-            queue: development
-        split_agcm_files:
-          resources:
-            machine: ppp6
-            queue: development
-        ocean_diag:
-          resources:
-            machine: ppp6
-            queue: development
-        split_ocean_files:
-          resources:
-            machine: ppp6
-            queue: development
-        netcdf_conv:
-          resources:
-            machine: ppp6
-            queue: development
-        archive_data:
-          resources:
-            machine: ppp6
-            queue: development
-        clean_run_files:
-          resources:
-            machine: ppp6
-            queue: development
-        netcdf_concat:
-          resources:
-            machine: ppp6
-            queue: development
-        clean_exp_workspace:
-          resources:
-            machine: ppp6
-            queue: development
-        clean_loop_files:
-          resources:
-            machine: ppp6
-            queue: development
+        convert_agcm_data_format: *ppp6_resources
+        agcm_runtime_diag: *ppp6_resources
+        ocean_runtime_diag: *ppp6_resources
+        agcm_diag: *ppp6_resources
+        split_agcm_files: *ppp6_resources
+        ocean_diag: *ppp6_resources
+        split_ocean_files: *ppp6_resources
+        netcdf_conv: *ppp6_resources
+        archive_data: *ppp6_resources
+        clean_run_files: *ppp6_resources
+        netcdf_concat: *ppp6_resources
+        clean_exp_workspace: *ppp6_resources
+        clean_loop_files: *ppp6_resources
+
     canesm_two_job_flow-hall6:
       inherits_from: canesm_two_job_flow
       jobs:
         model_run:
           resources:
-            model_run_commands: |
+            <<: *ppp6_defaults
+            model_run_commands: &canesm_two_job_flow |
               mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
                      -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS} ./\${CanCPL_EXEC} : \
                      -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
-            machine: ppp6
             memory: 480GB
             wallclock: '180'
             processors: '240'
-            queue: development
-        joint_diagnostics:
+            directives: 
+              - -S /bin/bash
+              - -q development
+              - -j oe
+              - -l walltime=03:00:00
+              - -lplace=scatter -lselect=7:ncpus=80:mpiprocs=80:ompthreads=1:mem=432gb
+        postproc:
           resources:
-            machine: ppp6
+            <<: *ppp6_defaults
             processors: '12'
             memory: 72GB
             wallclock: '180'
-            queue: development
+            resources: ''
+            <<: *postproc_directives
+
     canam_split_job_flow-hall6:
       inherits_from: canam_split_job_flow
       base_flow: canam_split_job_flow
       jobs:
         model_run:
           resources:
-            model_run_commands: >
+            model_run_commands: &canam_split_job_flow >
               mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
                      -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
             machine: robert
             queue: development
-        rebuild_agcm_tiles:
+        rebuild_agcm_tiles: *ppp6_resources
+        convert_agcm_data_format: *ppp6_resources
+        agcm_runtime_diag: *ppp6_resources
+        agcm_diag: *ppp6_resources
+        split_agcm_files: *ppp6_resources
+        netcdf_conv: *ppp6_resources
+        archive_data: *ppp6_resources
+        clean_run_files: *ppp6_resources
+        netcdf_concat: *ppp6_resources
+        clean_exp_workspace: *ppp6_resources
+        clean_loop_files: *ppp6_resources
+        amip_pooling: *ppp6_resources
+        amip_plotmix: *ppp6_resources
+
+    canam_two_job_flow-hall6:
+      inherits_from: canam_two_job_flow
+      jobs:
+        model:
           resources:
-            machine: ppp6
-            queue: development
-        convert_agcm_data_format:
+            <<: *ppp6_defaults
+            model_run_commands: &canam_two_job_flow >
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
+                     -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
+            memory: 433GB
+            wallclock: '180'
+            processors: '80'
+            directives:
+              - -S /bin/bash
+              - -q development
+              - -j oe
+              - -l walltime=03:00:00
+              - -lplace=scatter -lselect=5:ncpus=80:mpiprocs=80:ompthreads=1:mem=433gb
+        postproc:
           resources:
-            machine: ppp6
-            queue: development
-        agcm_runtime_diag:
-          resources:
-            machine: ppp6
-            queue: development
-        agcm_diag:
-          resources:
-            machine: ppp6
-            queue: development
-        split_agcm_files:
-          resources:
-            machine: ppp6
-            queue: development
-        netcdf_conv:
-          resources:
-            machine: ppp6
-            queue: development
-        archive_data:
-          resources:
-            machine: ppp6
-            queue: development
-        clean_run_files:
-          resources:
-            machine: ppp6
-            queue: development
-        netcdf_concat:
-          resources:
-            machine: ppp6
-            queue: development
-        clean_exp_workspace:
-          resources:
-            machine: ppp6
-            queue: development
-        clean_loop_files:
-          resources:
-            machine: ppp6
-            queue: development
-        amip_pooling:
-          resources:
-            machine: ppp6
-            queue: development
-        amip_plotmix:
-          resources:
-            machine: ppp6
-            queue: development
+            <<: *ppp6_defaults
+            processors: '12'
+            memory: 72GB
+            wallclock: '180'
+            resources: ''
+            <<: *postproc_directives
+
     cannemo_split_job_flow-hall6:
       inherits_from: cannemo_split_job_flow
       base_flow: cannemo_split_job_flow
@@ -168,46 +144,17 @@ sequencing:
                      -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
             machine: robert
             queue: development
-        rebuild_ocean_tiles:
-          resources:
-            machine: ppp6
-            queue: development
-        ocean_runtime_diag:
-          resources:
-            machine: ppp6
-            queue: development
-        ocean_diag:
-          resources:
-            machine: ppp6
-            queue: development
-        split_ocean_files:
-          resources:
-            machine: ppp6
-            queue: development
-        netcdf_conv:
-          resources:
-            machine: ppp6
-            queue: development
-        archive_data:
-          resources:
-            machine: ppp6
-            queue: development
-        clean_run_files:
-          resources:
-            machine: ppp6
-            queue: development
-        netcdf_concat:
-          resources:
-            machine: ppp6
-            queue: development
-        clean_exp_workspace:
-          resources:
-            machine: ppp6
-            queue: development
-        clean_loop_files:
-          resources:
-            machine: ppp6
-            queue: development
+        rebuild_ocean_tiles: *ppp6_resources
+        ocean_runtime_diag: *ppp6_resources
+        ocean_diag: *ppp6_resources
+        split_ocean_files: *ppp6_resources
+        netcdf_conv: *ppp6_resources
+        archive_data: *ppp6_resources
+        clean_run_files: *ppp6_resources
+        netcdf_concat: *ppp6_resources
+        clean_exp_workspace: *ppp6_resources
+        clean_loop_files: *ppp6_resources
+
     canesm_split_job_flow-hall5:
       inherits_from: canesm_split_job_flow
       jobs:
@@ -215,204 +162,114 @@ sequencing:
           resources:
             machine: underhill
             queue: development
-            model_run_commands: |
-              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-                     -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
-                     -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \
-                     -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
-        rebuild_agcm_tiles:
-          resources:
-            machine: ppp5
-            queue: development
+            model_run_commands: *canesm_split_job_flow
+        rebuild_agcm_tiles: *ppp5_resources
         rebuild_ocean_tiles:
           resources:
-            machine: ppp5
+            <<: *ppp5_resources
             wallclock: '240'
-            queue: development
-        convert_agcm_data_format:
-          resources:
-            machine: ppp5
-            queue: development
-        agcm_runtime_diag:
-          resources:
-            machine: ppp5
-            queue: development
-        ocean_runtime_diag:
-          resources:
-            machine: ppp5
-            queue: development
-        agcm_diag:
-          resources:
-            machine: ppp5
-            queue: development
-        split_agcm_files:
-          resources:
-            machine: ppp5
-            queue: development
-        ocean_diag:
-          resources:
-            machine: ppp5
-            queue: development
-        split_ocean_files:
-          resources:
-            machine: ppp5
-            queue: development
-        netcdf_conv:
-          resources:
-            machine: ppp5
-            queue: development
-        archive_data:
-          resources:
-            machine: ppp5
-            queue: development
-        clean_run_files:
-          resources:
-            machine: ppp5
-            queue: development
-        netcdf_concat:
-          resources:
-            machine: ppp5
-            queue: development
-        clean_exp_workspace:
-          resources:
-            machine: ppp5
-            queue: development
-        clean_loop_files:
-          resources:
-            machine: ppp5
-            queue: development
+        convert_agcm_data_format: *ppp5_resources
+        agcm_runtime_diag: *ppp5_resources
+        ocean_runtime_diag: *ppp5_resources
+        agcm_diag: *ppp5_resources
+        split_agcm_files: *ppp5_resources
+        ocean_diag: *ppp5_resources
+        split_ocean_files: *ppp5_resources
+        netcdf_conv: *ppp5_resources
+        archive_data: *ppp5_resources
+        clean_run_files: *ppp5_resources
+        netcdf_concat: *ppp5_resources
+        clean_exp_workspace: *ppp5_resources
+        clean_loop_files: *ppp5_resources
+
     canesm_two_job_flow-hall5:
       inherits_from: canesm_two_job_flow
       jobs:
         model_run:
           resources:
-            model_run_commands: | 
-              mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
-                     -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS} ./\${CanCPL_EXEC} : \
-                     -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
-            machine: ppp5
+            <<: *ppp5_defaults
+            model_run_commands: *canesm_two_job_flow
             memory: 480GB
             wallclock: '180'
             processors: '240'
-            queue: development
-        joint_diagnostics:
+            directives:
+              - -S /bin/bash
+              - -q development
+              - -j oe
+              - -l walltime=03:00:00
+              - -lplace=scatter -lselect=7:ncpus=80:mpiprocs=80:ompthreads=1:mem=432gb
+        postproc:
           resources:
-            machine: ppp5
+            <<: *ppp5_defaults
             processors: '12'
             memory: 72GB
             wallclock: '180'
-            queue: development
+            <<: *postproc_directives
+
     canam_split_job_flow-hall5:
       inherits_from: canam_split_job_flow
       base_flow: canam_split_job_flow
       jobs:
         model_run:
           resources:
-            model_run_commands: >
-              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-                     -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
+            model_run_commands: *canam_split_job_flow
             machine: underhill
             queue: development
-        rebuild_agcm_tiles:
+        rebuild_agcm_tiles: *ppp5_resources
+        convert_agcm_data_format: *ppp5_resources
+        agcm_runtime_diag: *ppp5_resources
+        agcm_diag: *ppp5_resources
+        split_agcm_files: *ppp5_resources
+        netcdf_conv: *ppp5_resources
+        archive_data: *ppp5_resources
+        clean_run_files: *ppp5_resources
+        netcdf_concat: *ppp5_resources
+        clean_exp_workspace: *ppp5_resources
+        clean_loop_files: *ppp5_resources
+        amip_pooling: *ppp5_resources
+        amip_plotmix: *ppp5_resources
+            
+    canam_two_job_flow-hall5:
+      inherits_from: canam_two_job_flow
+      jobs:
+        model:
           resources:
-            machine: ppp5
-            queue: development
-        convert_agcm_data_format:
+            <<: *ppp5_defaults
+            model_run_commands: *canam_two_job_flow
+            memory: 433GB
+            wallclock: '180'
+            processors: '80'
+            directives:
+              - -S /bin/bash
+              - -q development
+              - -j oe
+              - -l walltime=03:00:00
+              - -lplace=scatter -lselect=5:ncpus=80:mpiprocs=80:ompthreads=1:mem=433gb
+        postproc:
           resources:
-            machine: ppp5
-            queue: development
-        agcm_runtime_diag:
-          resources:
-            machine: ppp5
-            queue: development
-        agcm_diag:
-          resources:
-            machine: ppp5
-            queue: development
-        split_agcm_files:
-          resources:
-            machine: ppp5
-            queue: development
-        netcdf_conv:
-          resources:
-            machine: ppp5
-            queue: development
-        archive_data:
-          resources:
-            machine: ppp5
-            queue: development
-        clean_run_files:
-          resources:
-            machine: ppp5
-            queue: development
-        netcdf_concat:
-          resources:
-            machine: ppp5
-            queue: development
-        clean_exp_workspace:
-          resources:
-            machine: ppp5
-            queue: development
-        clean_loop_files:
-          resources:
-            machine: ppp5
-            queue: development
-        amip_pooling:
-          resources:
-            machine: ppp5
-            queue: development
-        amip_plotmix:
-          resources:
-            machine: ppp5
-            queue: development
+            <<: *ppp5_defaults
+            processors: '12'
+            memory: 72GB
+            wallclock: '180'
+            resources: ''
+            <<: *postproc_directives
+
     cannemo_split_job_flow-hall5:
       inherits_from: cannemo_split_job_flow
       base_flow: cannemo_split_job_flow
       jobs:
         model_run:
           resources:
-            model_run_commands: >
-              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n \${CanNEMO_MPIPROCS} \
-                     -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
+            model_run_commands: *cannemo_split_job_flow
             machine: underhill
             queue: development
-        rebuild_ocean_tiles:
-          resources:
-            machine: ppp5
-            queue: development
-        ocean_runtime_diag:
-          resources:
-            machine: ppp5
-            queue: development
-        ocean_diag:
-          resources:
-            machine: ppp5
-            queue: development
-        split_ocean_files:
-          resources:
-            machine: ppp5
-            queue: development
-        netcdf_conv:
-          resources:
-            machine: ppp5
-            queue: development
-        archive_data:
-          resources:
-            machine: ppp5
-            queue: development
-        clean_run_files:
-          resources:
-            machine: ppp5
-            queue: development
-        netcdf_concat:
-          resources:
-            machine: ppp5
-            queue: development
-        clean_exp_workspace:
-          resources:
-            machine: ppp5
-            queue: development
-        clean_loop_files:
-          resources:
-            machine: ppp5
-            queue: development
+        rebuild_ocean_tiles: *ppp5_defaults
+        ocean_runtime_diag: *ppp5_defaults
+        ocean_diag: *ppp5_defaults
+        split_ocean_files: *ppp5_defaults
+        netcdf_conv: *ppp5_defaults
+        archive_data: *ppp5_defaults
+        clean_run_files: *ppp5_defaults
+        netcdf_concat: *ppp5_defaults
+        clean_exp_workspace: *ppp5_defaults
+        clean_loop_files: *ppp5_defaults
