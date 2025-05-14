@@ -30,7 +30,6 @@ post-processing:
         - ts
         - cplrs
         - cplrs.tar
-        - env
         - tracers_info
     runtime_diagnostics:
       with_rtd: 1
