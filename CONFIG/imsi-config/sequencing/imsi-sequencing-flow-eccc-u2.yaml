@@ -263,13 +263,13 @@ sequencing:
             model_run_commands: *cannemo_split_job_flow
             machine: underhill
             queue: development
-        rebuild_ocean_tiles: *ppp5_defaults
-        ocean_runtime_diag: *ppp5_defaults
-        ocean_diag: *ppp5_defaults
-        split_ocean_files: *ppp5_defaults
-        netcdf_conv: *ppp5_defaults
-        archive_data: *ppp5_defaults
-        clean_run_files: *ppp5_defaults
-        netcdf_concat: *ppp5_defaults
-        clean_exp_workspace: *ppp5_defaults
-        clean_loop_files: *ppp5_defaults
+        rebuild_ocean_tiles: *ppp5_resources
+        ocean_runtime_diag: *ppp5_resources
+        ocean_diag: *ppp5_resources
+        split_ocean_files: *ppp5_resources
+        netcdf_conv: *ppp5_resources
+        archive_data: *ppp5_resources
+        clean_run_files: *ppp5_resources
+        netcdf_concat: *ppp5_resources
+        clean_exp_workspace: *ppp5_resources
+        clean_loop_files: *ppp5_resources
