@@ -1,8 +1,21 @@
+## 2025 Work on CanESM5-3
 
+- 2025-04-15:
+    - correct SIC units in the coupler for AMIP runs (d21fd573)
+    - fix problems in handling restarts with CTEM (2356e028)
 
-2025 Work on CanESM5-3
+- 2025-04-11: 
+   - update settings to be more inline with v6.0 (!826)
+   - improve stability in tracer transport (!828)
+   - update pycmor to python3 (!803)
 
-- Turn on AED convection scheme and new lltrans emissions sectors
+- 2025-04-10: change solar radiation remapping to conservative (116c4f2f)
+
+- 2025-04-09: add model variant switch (069b31e8)
+
+- 2025-04-08: 
+    - manual cherry-picking of v6.0 release physics updates (181550b7)
+    - Turn on AED convection scheme and new lltrans emissions sectors
 
 - 2025-01-03: Ground temperature over the sea ice is now calculated within the sea ice module `SI3` during ESM and AMIP simulations.
 
@@ -19,8 +32,6 @@
               - New sea ice model, SI3, which uses sea ice categories
               - Same CMOC & CanOE but adapted to the new code infrastructures. 
               - New parametrization. 
-
-- 2025-03-25
 
 ## RELEASE NOTES for CanESM5-2
 
@@ -73,10 +84,7 @@ CanESM5-2 is an intermediate model version between CanESM5-1 and CanESM6-0. It l
                 significant alteration from the previous version. Internal users are
                 encouraged to consult the updated pycmor documentation - specifically :
                 https://goc-dx.science.gc.ca/~scrd104/documentation/pycmor/project_conversions.html
-<<<<<<< HEAD:CHANGELOG.md
-=======
 
->>>>>>> v5.3_release:CHANGELOG
 - 2024-03-31: In the coupler, the field 'O_dQnsdT' is now remapped with the bilinear method (was 2nd 
                 conservative) and a 'dynamic mask' is set up to remove any open ocean cells from the 
                 remapping precess ('O_dQnsdT' is a field that is only used over the sea-ice). 

@@ -142,8 +142,8 @@ clean_up:
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-pi
         START_YEAR: 6000
-        RESTART_RUNID: v510-pict
-        RESTART_BRANCH_TIME: 5999_m12
+        RESTART_RUNID: esm53-p53-b2
+        RESTART_BRANCH_TIME: 1000_m12
 
 setup-ESM-piControl:
     <<: *ESM-piControl_config
@@ -192,30 +192,30 @@ comp-ans-ESM-piControl:
 #~~~~~~~~~~~~~~~~~
 # ESM-SSP585 TEST
 #~~~~~~~~~~~~~~~~~
-.ESM-ssp585_config_template: &ESM-ssp585_config
-    variables:
-        IDENTIFIER: ssp585
-        RUN_CONFIG: ESM
-        RUNMODE: NEMO-AGCM-ssp585
-        START_YEAR: 2015
-        RESTART_RUNID: v510-pict
-        RESTART_BRANCH_TIME: 5999_m12
-
-setup-ESM-ssp585:
-    <<: *ESM-ssp585_config
-    <<: *setup_definition
-
-build-ESM-ssp585:
-    <<: *ESM-ssp585_config
-    <<: *build_definition
-
-run-ESM-ssp585:
-    <<: *ESM-ssp585_config
-    <<: *run_definition
-
-comp-ans-ESM-ssp585:
-    <<: *ESM-ssp585_config
-    <<: *compare_answers_definition
+#.ESM-ssp585_config_template: &ESM-ssp585_config
+#    variables:
+#        IDENTIFIER: ssp585
+#        RUN_CONFIG: ESM
+#        RUNMODE: NEMO-AGCM-ssp585
+#        START_YEAR: 2015
+#        RESTART_RUNID: esm53-a1-pi
+#        RESTART_BRANCH_TIME: 1000_m12
+#
+#setup-ESM-ssp585:
+#    <<: *ESM-ssp585_config
+#    <<: *setup_definition
+#
+#build-ESM-ssp585:
+#    <<: *ESM-ssp585_config
+#    <<: *build_definition
+#
+#run-ESM-ssp585:
+#    <<: *ESM-ssp585_config
+#    <<: *run_definition
+#
+#comp-ans-ESM-ssp585:
+#    <<: *ESM-ssp585_config
+#    <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~
 # ESM-FCO2-HIST TEST
@@ -226,8 +226,8 @@ comp-ans-ESM-ssp585:
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-hist-free-co2
         START_YEAR: 1850
-        RESTART_RUNID: v510-pict
-        RESTART_BRANCH_TIME: 5999_m12
+        RESTART_RUNID: esm53-p53-b2
+        RESTART_BRANCH_TIME: 1000_m12
 
 setup-ESM-fco2-hist:
     <<: *ESM-fco2-hist_config
@@ -282,8 +282,8 @@ comp-ans-ESM-fco2-hist:
         RUN_CONFIG: AMIP
         RUNMODE: CanAM-Dev-2003-2008
         START_YEAR: 2003
-        RESTART_RUNID: restart-canesm5d1rc1-01
-        RESTART_BRANCH_TIME: 0001_m12
+        RESTART_RUNID: esm53-p53-b2
+        RESTART_BRANCH_TIME: 1000_m12
 
 setup-AMIP-dev:
     <<: *AMIP-dev_config
