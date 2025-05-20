@@ -68,3 +68,4 @@ cd $tmp_workspace
 
 # run the model script!
 source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-config-canesm/modules/model/model_loop/model_run.tsk
+# the path above ^^ will need to be updated when we bring in imsi (add default-config-canesm)
