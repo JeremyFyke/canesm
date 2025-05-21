@@ -101,6 +101,16 @@
                             "ompthreads" : ""
                         }
                     },
+                    "split_ocean_files" : {
+                        "resources" : {
+                            "memory" : "12GB",
+                            "wallclock" : "60",
+                            "nodes" : "",
+                            "processors" : "1",
+                            "mpiprocs" : "",
+                            "ompthreads" : ""
+                        }
+                    },
                     "netcdf_conv" : {
                         "resources" :{
                             "memory" : "8GB",
@@ -320,6 +330,16 @@
                         "resources" : {
                             "memory" : "12GB",
                             "wallclock" : "120",
+                            "nodes" : "",
+                            "processors" : "1",
+                            "mpiprocs" : "",
+                            "ompthreads" : ""
+                        }
+                    },
+                    "split_ocean_files" : {
+                        "resources" : {
+                            "memory" : "12GB",
+                            "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "1",
                             "mpiprocs" : "",

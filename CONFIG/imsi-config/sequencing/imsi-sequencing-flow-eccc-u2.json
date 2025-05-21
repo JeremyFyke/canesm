@@ -79,6 +79,12 @@
                             "queue": "development"
                         }
                     },
+                    "split_ocean_files" : {
+                        "resources" : {
+                            "machine" : "ppp6",
+                            "queue": "development"
+                        }
+                    },
                     "netcdf_conv" : {
                         "resources" :{
                             "machine" : "ppp6",
@@ -304,6 +310,12 @@
                             "queue": "development"
                         }
                     },
+                    "split_ocean_files" : {
+                        "resources" : {
+                            "machine":"ppp6",
+                            "queue": "development"
+                        }
+                    },
                     "netcdf_conv" : {
                         "resources" :{
                             "machine":"ppp6",
@@ -415,6 +427,12 @@
                         }
                     },
                     "ocean_diag" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "split_ocean_files" : {
                         "resources" : {
                             "machine" : "ppp5",
                             "queue": "development"
@@ -641,6 +659,12 @@
                     "ocean_diag" : {
                         "resources" : {
                             "machine":"ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "split_ocean_files" : {
+                        "resources" : {
+                            "machine" : "ppp5",
                             "queue": "development"
                         }
                     },
