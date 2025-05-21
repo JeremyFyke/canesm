@@ -2,6 +2,7 @@
    - add the ability to modify the date stamp in physics fst files (!868)
    - integrate dust scheme refactor (!829)
    - integrate mass conservation fix for runoff (!859)
+   - re-activate runoff at depth (!862)
 - 2025-05-02:
    - make it so the clean_exp_workspace task respects MAESTRO_CLEAN_TMPDIRS
 - 2025-04-25:
