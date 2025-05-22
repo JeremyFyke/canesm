@@ -28,6 +28,7 @@
                                             !  and used them to initialize the regrid information for th next job. 
   cpl_river_route = .false.               ! If true, do river routing calculations in CanCPL (instead of getting ocean outflow from agcm)
   write_history_river = .false.
+  cpl_verbosity = 0
 /
 
 &comm_coupler_par
