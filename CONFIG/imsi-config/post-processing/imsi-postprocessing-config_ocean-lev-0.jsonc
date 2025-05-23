@@ -19,6 +19,7 @@
                 */
                 "output_level" : 0, 
                 "with_rbld_nemo" :  1,
+                "with_merge_1y_nemo": 1,
                 "canesm_nemo_rbld_save_hist": "1",     // remove?
                 "canesm_nemo_rbld1st_save_hist" : "0", // remove?
                 "with_nemo_diag" :  1,    // run the diagnostics scripts which e.g. split files to timeseries
@@ -36,6 +37,7 @@
             },
 
             "file_handling" : {
+                "with_del_tiled_hist": 0,
                 "lists" :{
                     "canesm_dump_histRS_suffix_list_ocean" :  [ "nemors+months_rs" ],
 
