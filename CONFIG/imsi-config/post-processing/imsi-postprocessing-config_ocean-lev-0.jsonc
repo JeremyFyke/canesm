@@ -74,6 +74,9 @@
 
                     "mdeleteDIAG_suffix_list_ocean" :  [ "" ]
                 }
+            },
+            "netcdf_conversion": {
+                "ncconv_tabs2conv": "Ofx Oclim Oday Omon Oyr | SIday SImon"
             }
         }
     }
