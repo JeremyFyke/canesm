@@ -8,15 +8,18 @@ LD := mpif90
 ## OPT:   The fastest possible
 ## DEBUG: Enable debug-compatible flags
 ## REPRO: Ensures reproducibility while retaining some speed
-OPT   ?= 0
-DEBUG ?= 0
-REPRO ?= 0
+OPT         ?= 0
+DEBUG       ?= 0
+REPRO       ?= 0
+DEBUGLITE   ?= 0
 
 # By default, choose the fastest settings to compile
 ifeq ($(OPT),0)
 ifeq ($(DEBUG),0)
 ifeq ($(REPRO),0)
+ifeq ($(DEBUGLITE),0)
 OPT = 1
+endif
 endif
 endif
 endif
@@ -46,6 +49,7 @@ endif
 FFLAGS_OPT  = -O2 -mp1 -xCORE-AVX512 -align array64byte
 FFLAGS_REPRO = -O2 -fp-model precise
 FFLAGS_DEBUG = -O0 -g
+FFLAGS_DEBUGLITE = -O2 -mp1 -xCORE-AVX512 -align array64byte -g
 
 # Optimization flags
 ifeq ($(OPT),1)
@@ -56,6 +60,9 @@ FFLAGS += $(FFLAGS_REPRO)
 endif
 ifeq ($(DEBUG),1)
 FFLAGS += $(FFLAGS_DEBUG)
+endif
+ifeq ($(DEBUGLITE),1)
+FFLAGS += $(FFLAGS_DEBUGLITE)
 endif
 
 # 64-bit flags if requested
