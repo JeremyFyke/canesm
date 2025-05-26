@@ -1,8 +1,12 @@
 ## 2025 Work on CanESM5-3
+- 2025-05-25:
+   - correct bug that was resulting in maestro listing files (!874)
+   - add additional `MAESTRO_*_CLEANUP*` settings to make it so listing/temp dirs can be 
+        cleaned according to different settings (!874)
 
 - 2025-04-15:
-    - correct SIC units in the coupler for AMIP runs (d21fd573)
-    - fix problems in handling restarts with CTEM (2356e028)
+   - correct SIC units in the coupler for AMIP runs (d21fd573)
+   - fix problems in handling restarts with CTEM (2356e028)
 
 - 2025-04-11: 
    - update settings to be more inline with v6.0 (!826)
