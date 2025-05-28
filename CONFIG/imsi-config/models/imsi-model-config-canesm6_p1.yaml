@@ -56,8 +56,6 @@ models:
               ln_rnf_mouth: .true.         
           namelist_cmoc_cfg: {}
           namelist_cmoc_ref: {}
-          namelist_top_cfg: {}
-          namelist_top_ref: {}
           field_def_nemo-cmoc.xml: {}
           file_def_nemo-cmoc.xml: {}
         input_files:

@@ -42,6 +42,8 @@ models:
           namelist_ice_ref: {}
           namelist_ice_cfg: {}
           namelist_ref: {}
+          namelist_top_cfg: {}
+          namelist_top_ref: {}
           axis_def_nemo.xml: {}
           context_nemo.xml: {}
           domain_def_nemo.xml: {}
