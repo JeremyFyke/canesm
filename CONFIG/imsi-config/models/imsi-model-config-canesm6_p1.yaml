@@ -58,8 +58,6 @@ models:
           namelist_cmoc_ref: {}
           namelist_top_cfg: {}
           namelist_top_ref: {}
-          file_def_nemo-oce.xml: {}
-          file_def_nemo-ice.xml: {}
           field_def_nemo-cmoc.xml: {}
           file_def_nemo-cmoc.xml: {}
         input_files:
