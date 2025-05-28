@@ -1,3 +1,5 @@
+- 2025-05-25:
+   - add BGC checksumming to CanNEMO (!871)
 - 2025-05-24:
    - fix bug that would lead to maestro listing files getting cleaned up prematurely and
        add add feature that makes it possible to clean up temporary work directories and listings
