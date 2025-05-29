@@ -18,6 +18,11 @@ information on the system and its rationale see [README.md](README.md) and
 
 ## Setting up a run 
 
+0. **Log into `sc[5/6]` or `ppp[5/6]`**
+
+    You need to be on the login node of the main cluster `sc[5/6]` or postprocessing cluster `ppp[5/6]` to compile CanESM. 
+    You should not compile on other machines, and will _likely_ run into problems if you try.
+
 1. **Call ``setup-canesm``**:
 
     **In the directory you want the "run directory" created and setup**, call `setup-canesm`
