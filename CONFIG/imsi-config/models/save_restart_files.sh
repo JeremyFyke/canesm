@@ -52,8 +52,17 @@ source ${config_file}
 # get useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
+# we need some stuff for fst functionality
+. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20220509 
+
 # make sure the RUNPATH is created
 mkdir -p $RUNPATH
+
+# Hardcoding some GEM restart info. Could be made configurable later
+gemphys_rstrt_bundle="GEMPHYS_RESTART.fst"
+gemdyn_rstrt_bundle="GEMDYN_RESTART.fst"
+gemdyn_rstrt_inp_prefix_list=dm
+gemphys_rstrt_inp_prefix=rs
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set inherited variables
@@ -100,10 +109,9 @@ if (( save_agcm_files + save_nemo_files + save_coupler_files == 0 )); then
     exit 0
 fi
 
-# derive start_year and start_month
-start_date=(${start_time//:/ })
-start_year=${start_date[0]:-1}
-start_month=${start_date[1]:-1}
+# get start_year and start_month
+start_year=${run_start_year}
+start_month=${run_start_month}
 
 # derive date_out from start_year/start_month
 if (( $start_month == 1 )) ; then
