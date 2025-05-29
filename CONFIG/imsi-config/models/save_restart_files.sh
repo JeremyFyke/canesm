@@ -183,19 +183,57 @@ if (( save_agcm_files == 1 )); then
     # get restart
     agcm_restart=${uxxx}_${runid_out}_${date_out}_${agcm_restart_identifier}
     env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} ${uxxx}_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} nocp=no na >> ${access_log_file} 2>&1
-
-    # alter the timestamps as necessary
+    gem_date_string=$(printf "%04d%02d%02d.000000" $start_year $start_month 1)
 
     # Process the Physics Restart (Physics Bus)
     #------------------------------------------
-    # NOTES:
-    #   all that is required for the physics restart is that we change the date
-    #   in the file name. Check if needed before we do
-    gem_date_string=$(printf "%04d%02d%02d.000000" $start_year $start_month 1)
-    phys_input_files=$(find ${agcm_restart} -name "${gemphys_rstrt_inp_prefix}*")
-    for f in ${phys_input_files}; do
-        [[ $f == *"_${gem_date_string}" ]] || mv $f ${f%_*}_${gem_date_string}
-    done
+    # alter the timestamps as necessary
+    if [[ "$phys_restart_type" == "binary" ]]; then
+        # NOTES:
+        #   all that is required for the physics restart is that we change the date
+        #   in the file name. Check if needed before we do
+        phys_input_files=$(find ${agcm_restart} -name "${gemphys_rstrt_inp_prefix}*")
+        [[ -z $phys_input_files ]] &&
+            { >&2 echo "No binary files found in ${agcm_restart}! Is this the right restart type?"; exit 1; }
+        for f in ${phys_input_files}; do
+            [[ $f == *"_${gem_date_string}" ]] || mv $f ${f%_*}_${gem_date_string}
+        done
+    elif [[ "$phys_restart_type" == "fst" ]]; then
+        phys_input_file=$(find ${agcm_restart} -name "${gemphys_rstrt_bundle}")
+        [[ -z $phys_input_file ]] &&
+            { >&2 echo "No physics fst restart file found in ${agcm_restart}! This this the right restart type?"; exit 1; }
+
+        # Hack the date using the same method used on the dynamics restart using
+        #   "H2O" as a representative variable
+        #   TODO: it might be good to functionalize this
+        hour_of_sim_values=( $(r.fstliste -izfst ${phys_input_file} -nomvar "H2O" -col 4) )
+        final_hour_of_sim_in_parent=0
+        for hr in "${hour_of_sim_values[@]}"; do
+            if (( hr > final_hour_of_sim_in_parent )); then
+                final_hour_of_sim_in_parent=${hr}
+            fi
+        done
+        echo "Final hour of sim. in parent gemphys file: $final_hour_of_sim_in_parent"
+        offset_date=$(r.date $gem_date_string -${final_hour_of_sim_in_parent}H)
+        echo "Setting date of origin to $offset_date in gemphys file"
+        gem_encoded_date_stamp=$(r.date $offset_date)
+
+        #-- create directive file to modify the date stamps!
+        directive_file=tmp_gemphys_datestamp_change.directive
+        echo " desire("P",-1,-1,-1,-1,-1)"                          >  $directive_file # select all non-positional fields
+        echo " zap(-1,-1,-1,${gem_encoded_date_stamp},-1,-1,-1)"    >> $directive_file # change the date
+        echo " stdcopi(-1)"                                         >> $directive_file # copy fields
+        echo " desire("X",-1,-1,-1,-1,-1)"                          >> $directive_file # select positional fields
+        echo " stdcopi(-1)"                                         >> $directive_file # add them to file
+
+        #-- modify the original phys file, creating a copy, and finally overwritting the old one
+        editfst -s $phys_input_file -d ${phys_input_file}.new -i $directive_file > .editfst$$.log 2>&1
+        rm $directive_file $phys_input_file
+        mv ${phys_input_file}.new ${phys_input_file}
+    else
+        >&2 echo "Unsupported physics restart type! --> $phys_restart_type <--"
+        exit 1
+    fi
 
     # Process the Dyanamics Restart
     #-------------------------------
