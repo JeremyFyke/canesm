@@ -19,8 +19,8 @@ member_level:
     "dev-repeated-cycle-phy53"
   ]
   model: [
-    "canam6_p1-classic", "canam6_p1-classic", "cannemo6_p1", "canesm6_p1-classic",
-    "canesm6_p1-classic"
+    "canam6_p1", "canam6_p1", "cannemo6_p1", "canesm6_p1",
+    "canesm6_p1"
   ]
   sequencing:
     run_dates:
