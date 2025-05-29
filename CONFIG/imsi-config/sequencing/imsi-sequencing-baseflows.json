@@ -298,7 +298,7 @@
                         "jobscript" : "nemo_rebuild.sh",
                         "depends_on" : "model_run",
                         "resources" :{
-                            "memory" : "2GB",
+                            "memory" : "4GB",
                             "wallclock" : "60",
                             "nodes" : "",
                             "processors" : "1",

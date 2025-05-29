@@ -1,0 +1,74 @@
+{
+    "models" : {
+        "cannemo53_b1_p1-base": {
+            "source_id" : "CanESM5-3",
+            "variant_id" : "i1p1f1",
+            "short_name": "cannemo53_b1_p1-base",
+            "inherits_from": "basemodel",
+            "description" : "CanNEMO Ocean Model version 5-3 beta 1, base layer",
+            "Scientifically_validated" : "False",
+            "repository_tag": "v5.3-b1.0",
+            "components": {
+                "CanNEMO":{
+                    "exec" : "cannemo.exe",
+                    "resources" : {
+                        "mpiprocs" : 160,
+                        "ompthreads" : 1
+                    },
+                    "namelists" : {
+                        "axis_def_nemo.xml" : {},
+                        "context_nemo.xml": {},
+                        "domain_def_nemo.xml":  {},
+                        "field_def_nemo-ice.xml": {},
+                        "field_def_nemo-oce.xml": {},
+                        "grid_def_nemo.xml": {},
+                        "iodef.xml": {},
+                        "namelist_cfg": {
+                            "nambbc": {
+                                "ln_trabbc": ".true."
+                            },
+                            "namcfg": {
+                                "ln_closea": ".true."
+                            },
+                            "namdom": {
+                                "ln_meshmask": ".true.",
+                                "rn_Dt": 3600
+                            },
+                            "nammpp": {
+                                "jpni": "16",
+                                "jpnj": "10",
+                                "jpnij": "160"
+                            },
+                            "namrun" : {
+                                "cn_exp": "{{runid}}",
+                                "cn_ocerst_in" : "restart",
+                                "cn_ocerst_out" : "restart"
+                            },
+                            "namsbc": {
+                                "ln_rnf": ".true.",
+                                "ln_apr_dyn": ".true."
+                            },
+                            "namzdf_tmx": {
+                                "ln_leewmx": ".false."
+                            }
+                        },
+                        "namelist_ref": {},
+                        "namelist_ice_cfg": {},
+                        "namelist_ice_ref": {},
+                        "namelist_top_cfg": {
+                            "namtrc": {
+                                "cn_trcrst_out": "restart_trc"
+                            }
+                        },
+                        "namelist_top_ref": {}
+                    },
+                    "input_files" : {
+                        "NEMORS_IN":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_nemors na nocp=off",
+                        "NEMORS_IN_tiled":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_tiled_nemors na nocp=off",
+                        "domain_cfg.nc" : "eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc"
+                    }
+                }
+            }
+        }
+    }
+}
