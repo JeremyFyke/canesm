@@ -34,6 +34,7 @@
                 },
                 "LDFLAGS" : {
                     "DEFAULT" : ["-mkl"],
+                    "DEFAULT_NEMO": [],
                     "OPENMP": ["-qopenmp"],
                     "ESMF" : [],
                     "NETCDF" : [],
@@ -93,6 +94,7 @@
                 },
                 "LDFLAGS" : {
                     "DEFAULT" : ["-mkl"],
+                    "DEFAULT_NEMO": [],
                     "ESMF" : ["-lesmf"],
                     "NETCDF" : ["-lnetcdff"]
                 }

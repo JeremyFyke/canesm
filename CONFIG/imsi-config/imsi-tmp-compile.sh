@@ -308,7 +308,7 @@ cat > $2 << EOM
 %FCFLAGS            ${FFLAGS_DEFAULT_NEMO}
 %FFLAGS             ${FFLAGS_DEFAULT_NEMO}
 %LD                 ${LD}
-%LDFLAGS            ${LDFLAGS_DEFAULT}
+%LDFLAGS            ${LDFLAGS_DEFAULT_NEMO}
 %FPPFLAGS           -P -traditional
 %AR                 ar
 %ARFLAGS            rs
