@@ -1,4 +1,5 @@
 - 2025-06-03:
+   - correct unrealistically high PAR values in CanOE (!872)
    - NEMO BGC corrections and expanded suite of mortality coefficients (!849)
 - 2025-05-30:
    - add classic rtds (!880)
