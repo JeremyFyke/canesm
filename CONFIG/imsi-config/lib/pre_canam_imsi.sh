@@ -17,7 +17,7 @@ CANAM_SRC_ROOT=${CANESM_SRC_ROOT}/CanAM
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Move config files into GEM's assumed directory structure
 #   TODO: could do this better (looping/getting a list from the config)
-config_namelist=${gem_config_dir}/model_settings.nml
+export config_namelist=${gem_config_dir}/model_settings.nml
 config_output_settings=${gem_config_dir}/output_settings
 config_phys_inp_table=${gem_input_dir}/cfg_0000/physics_input_table
 [[ -e $config_namelist ]]        || mv model_settings.nml $config_namelist
