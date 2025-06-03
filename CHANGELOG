@@ -1,3 +1,5 @@
+- 2025-06-03:
+   - NEMO BGC corrections and expanded suite of mortality coefficients (!849)
 - 2025-05-30:
    - add classic rtds (!880)
    - correct energy deposition in SI3 (!878)
