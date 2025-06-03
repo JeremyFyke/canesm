@@ -33,7 +33,7 @@
                     "INCLUDE_XIOS" : ["-I${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/inc"]
                 },
                 "LDFLAGS" : {
-                    "DEFAULT" : ["-mkl"],
+                    "DEFAULT" : ["-qmkl"],
                     "DEFAULT_NEMO": [],
                     "OPENMP": ["-qopenmp"],
                     "ESMF" : [],
@@ -67,7 +67,7 @@
                     "INCLUDE_ESMF" : ["-I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/include"]
                 },
                 "LDFLAGS" :{
-                    "DEFAULT" : ["-mkl"],
+                    "DEFAULT" : ["-qmkl"],
                     "ESMF" : ["-L/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib -lesmf"],
                     "NETCDF" : ["-L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/lib -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm"]
                 }
