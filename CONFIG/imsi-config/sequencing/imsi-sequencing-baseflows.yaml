@@ -35,6 +35,12 @@ sequencing:
             memory: 30GB
             wallclock: '120'
             processors: '30'
+        regrid_fst2nc:
+          depends_on: rebuild_agcm_tiles
+          resources:
+            memory: 72GB
+            wallclock: '60'
+            processors: '12'
         agcm_runtime_diag:
           resources:
             memory: 4GB
@@ -89,6 +95,14 @@ sequencing:
             wallclock: '60'
             nodes: ''
             processors: '1'
+            mpiprocs: ''
+            ompthreads: ''
+        canproc_diag:
+          resources:
+            memory: 40GB
+            wallclock: '120'
+            nodes: ''
+            processors: '10'
             mpiprocs: ''
             ompthreads: ''
         netcdf_conv:
@@ -159,6 +173,12 @@ sequencing:
             memory: 30GB
             wallclock: '120'
             processors: '30'
+        regrid_fst2nc:
+          depends_on: rebuild_agcm_tiles
+          resources:
+            memory: 72GB
+            wallclock: '60'
+            processors: '12'
         agcm_runtime_diag:
           resources:
             memory: 80GB
@@ -181,6 +201,14 @@ sequencing:
             wallclock: '60'
             nodes: ''
             processors: '1'
+            mpiprocs: ''
+            ompthreads: ''
+        canproc_diag:
+          resources:
+            memory: 40GB
+            wallclock: '120'
+            nodes: ''
+            processors: '10'
             mpiprocs: ''
             ompthreads: ''
         netcdf_conv:
@@ -280,6 +308,14 @@ sequencing:
             wallclock: '60'
             nodes: ''
             processors: '1'
+            mpiprocs: ''
+            ompthreads: ''
+        canproc_diag:
+          resources:
+            memory: 40GB
+            wallclock: '120'
+            nodes: ''
+            processors: '10'
             mpiprocs: ''
             ompthreads: ''
         netcdf_conv:
