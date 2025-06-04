@@ -100,6 +100,11 @@ function determine_required_compilation(){
             nemo_opt_suffix="-debug"
             gem_cmake_command="make cmake-all-debug"
             ;;
+        'debug-lite')
+            MAKE_CMD="make DEBUGLITE=1"
+            nemo_opt_suffix="-debug-lite"
+            gem_cmake_command="make cmake-all-debug-lite"
+            ;;
         # 'repro')
         #     MAKE_CMD="make REPRO=1"
         #     nemo_opt_suffix="-repro"
@@ -305,7 +310,7 @@ function check_CanAM_compilation_and_store_execs(){
     fi
 
     # check if needed FST utilities are built successffully, and if so, save them to appropriate paths
-    fst_tools="editfst pgsm r.fstinfo yydecode yyencode"
+    fst_tools="editfst pgsm r.fstinfo canam_fst2nc yydecode yyencode"
     for fst_tool in ${fst_tools} ; do
        tool_exists=0
        find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*" | grep . > /dev/null && tool_exists=1
