@@ -36,6 +36,7 @@ models:
               scheme_deep_conv: ZM
               scheme_shallow_conv: VSM
               agcm_classic: .true.
+              specified_co2: .true. 
           output_settings_monthly: {}
           physics_input_table: {}
         input_files:
