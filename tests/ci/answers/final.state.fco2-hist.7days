@@ -3,3 +3,7 @@ v now array at run finalization chksum=0129205197 Global min=  -0.11449441700940
 w now array at run finalization chksum=0131038749 Global min=  -0.1768966505327489E-02 Global max=   0.7886870573153354E-03
 T now array at run finalization chksum=0119779455 Global min=  -0.4177613624496854E+01 Global max=   0.3417257032181950E+02
 S now array at run finalization chksum=0104040763 Global min=   0.5041402346274080E+01 Global max=   0.4162388383455871E+02
+DIC now array at run finalization chksum=0128546315 Global min=   0.3575410710860082E-03 Global max=   0.2473079704419543E-02
+TAL now array at run finalization chksum=0130950562 Global min=   0.4305921778121297E-03 Global max=   0.2625239918008729E-02
+DOX now array at run finalization chksum=0128703368 Global min=   0.0000000000000000E+00 Global max=   0.4545273314849574E-03
+NO3 now array at run finalization chksum=0127820492 Global min=   0.0000000000000000E+00 Global max=   0.4665517627761467E-03
