@@ -12,7 +12,7 @@
                 "CanNEMO":{
                     "exec" : "cannemo.exe",
                     "config" : "CCC_eORCA1_ICE",
-                    "config_dir" : "ocn/CCC_eORCA1_ICE/EXPREF",
+                    "config_dir" : "models/ocn/CCC_eORCA1_ICE/EXPREF",
                     "resources" : {
                         "mpiprocs": 317,
                         "ompthreads" : 1
@@ -80,6 +80,7 @@
                         },
                         "namelist_top_ref": {}
                     },
+                    "compilation": {},
                     "input_files" : {
                         "NEMORS_IN":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_nemors na nocp=off",
                         "NEMORS_IN_tiled":"mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_tiled_nemors na nocp=off",

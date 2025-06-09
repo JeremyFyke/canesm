@@ -9,7 +9,7 @@
             "end_time":"2008",
             "parent_runid": "esm53-a1-pi",
             "parent_branch_time": "1000_m12",
-            "model_config": "AMIP",
+            "model_type": "AMIP",
             "supported_models": ["canam53_b1_p1"],
             "postproc_profile": "postproc_amip",
             "components": {

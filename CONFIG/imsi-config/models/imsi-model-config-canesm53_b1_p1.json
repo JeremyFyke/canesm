@@ -74,7 +74,7 @@
                 },
                 "CanNEMO": {
                     "config": "CCC_CanCPL_eORCA1_ICE_CMOC",
-                    "config_dir": "ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF",
+                    "config_dir": "models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF",
                     "resources": {
                         "mpiprocs": 160
                     },
