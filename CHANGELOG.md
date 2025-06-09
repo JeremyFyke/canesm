@@ -8,6 +8,9 @@
    - add additional `MAESTRO_*_CLEANUP*` settings to make it so listing/temp dirs can be 
         cleaned according to different settings (!874)
 
+- 2025-05-21:
+   - re-activate runoff at depth (!863)
+
 - 2025-04-15:
    - correct SIC units in the coupler for AMIP runs (d21fd573)
    - fix problems in handling restarts with CTEM (2356e028)
