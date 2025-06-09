@@ -666,11 +666,11 @@ kn(10:12) = 0.46, 0.44, 0.00,
     albvis(4)    =  3.00   ! broadleaf evergreen trees
     albvis(5)    =  5.00   ! broadleaf cold deciduous trees
     albvis(6)    =  5.00   ! broadleaf drought deciduous trees
-    albvis(7)   =  5.50    ! C3 grass
-    albvis(8)   =  5.50    ! C4 grass
+    albvis(7)   =  5.50    ! C3 crop
+    albvis(8)   =  5.50    ! C4 crop
     albvis(9)   =  0.00    ! ---
-    albvis(10)   =  5.00   ! C3 crop
-    albvis(11)   =  6.00   ! C4 crop
+    albvis(10)   =  5.00   ! C3 grass
+    albvis(11)   =  6.00   ! C4 grass
     albvis(12)   =  0.00   ! ---
 
     !> near IR albedos of the 9 ctem pfts
@@ -680,11 +680,11 @@ kn(10:12) = 0.46, 0.44, 0.00,
     albnir(4)    =  23.0   ! broadleaf evergreen trees
     albnir(5)    =  29.0   ! broadleaf cold deciduous trees
     albnir(6)    =  29.0   ! broadleaf drought deciduous trees
-    albnir(7)   =  34.0    ! C3 grass
-    albnir(8)   =  34.0    ! C4 grass
+    albnir(7)   =  34.0    ! C3 crop
+    albnir(8)   =  34.0    ! C4 crop
     albnir(9)   =  0.00    ! ---
-    albnir(10)   =  30.0   ! C3 crop
-    albnir(11)   =  34.0   ! C4 crop
+    albnir(10)   =  30.0   ! C3 grass
+    albnir(11)   =  34.0   ! C4 grass
     albnir(12)   =  0.00   ! ---
 
 !! competition_mod.f90 parameters: ------
