@@ -66,7 +66,8 @@
 
     !~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     ! FIELD SPECS
-    !           Coupler Var Name , CCC Name , Grid Identifier, Var Use, Interpolation Method , Normalization Method, Use Src Mask, Use Dest Mask
+    !           Coupler Var Name , CCC Name , Description, Units, Initialized Value, Grid Identifier, Var Use, Interpolation Method , 
+    !                                                                                      Normalization Method, Use Src Mask, Use Dest Mask
     !
     ! Regrid reference:http://www.earthsystemmodeling.org/esmf_releases/last_built/esmpy_doc/html/RegridMethod.html
     !   NOTES: 
