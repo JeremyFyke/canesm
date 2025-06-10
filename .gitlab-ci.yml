@@ -7,6 +7,7 @@ stages:
     - compare_outputs
     - cleanup
 
+
 # NOTE: we generally use tests/ci/ci.conf for global config vars, but we need to
 #   define SOURCE_REPO_STORAGE_DIR here as we need to first clone the code there
 #
