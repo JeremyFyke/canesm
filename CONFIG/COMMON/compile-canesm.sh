@@ -165,6 +165,10 @@ case $optimization_level in
         MAKE_CMD="make DEBUG=1"
         nemo_opt_suffix="-debug"
         ;;
+    'debug-lite')
+        MAKE_CMD="make DEBUGLITE=1"
+        nemo_opt_suffix="-debug-lite"
+        ;;
     'repro')
         MAKE_CMD="make REPRO=1"
         nemo_opt_suffix="-repro"
