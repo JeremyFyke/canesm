@@ -232,7 +232,7 @@ comp-ans-ESM-historical:
 #~~~~~~~~~~~~~~~~~~~~~
 .ESM-4xCO2_config_template: &ESM-4xCO2_config
    variables:
-       IDENTIFIER: 4xCO2
+       IDENTIFIER: 4xco2
        RUN_CONFIG: ESM
        RUNMODE: NEMO-AGCM-4xCO2
        START_YEAR: 1850
