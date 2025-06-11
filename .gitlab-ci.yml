@@ -177,7 +177,7 @@ comp-ans-ESM-piControl:
        IDENTIFIER: hist
        RUN_CONFIG: ESM
        RUNMODE: NEMO-AGCM-hist
-       START_YEAR: 1001
+       START_YEAR: 1850
        RESTART_RUNID: esm53-p53-b2
        RESTART_BRANCH_TIME: 1000_m12
 
@@ -206,7 +206,7 @@ comp-ans-ESM-historical:
        IDENTIFIER: 1ppy
        RUN_CONFIG: ESM
        RUNMODE: NEMO-AGCM-1ppy
-       START_YEAR: 1001
+       START_YEAR: 1850
        RESTART_RUNID: esm53-p53-b2
        RESTART_BRANCH_TIME: 1000_m12
 
@@ -235,7 +235,7 @@ comp-ans-ESM-historical:
        IDENTIFIER: 4xCO2
        RUN_CONFIG: ESM
        RUNMODE: NEMO-AGCM-4xCO2
-       START_YEAR: 1001
+       START_YEAR: 1850
        RESTART_RUNID: esm53-p53-b2
        RESTART_BRANCH_TIME: 1000_m12
 
