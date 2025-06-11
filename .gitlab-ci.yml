@@ -232,9 +232,9 @@ comp-ans-ESM-historical:
 #~~~~~~~~~~~~~~~~~~~~~
 .ESM-4xCO2_config_template: &ESM-4xCO2_config
    variables:
-       IDENTIFIER: 1ppy
+       IDENTIFIER: 4xCO2
        RUN_CONFIG: ESM
-       RUNMODE: NEMO-AGCM-1ppy
+       RUNMODE: NEMO-AGCM-4xCO2
        START_YEAR: 1001
        RESTART_RUNID: esm53-p53-b2
        RESTART_BRANCH_TIME: 1000_m12
