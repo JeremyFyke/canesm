@@ -101,7 +101,7 @@ sequencing:
         canproc_diag:
           resources:
             catchup: '9'
-            memory: 40GB
+            memory: 30GB
             wallclock: '120'
             nodes: ''
             processors: '10'
@@ -209,7 +209,7 @@ sequencing:
         canproc_diag:
           resources:
             catchup: '9'
-            memory: 40GB
+            memory: 30GB
             wallclock: '120'
             nodes: ''
             processors: '10'
@@ -317,7 +317,7 @@ sequencing:
         canproc_diag:
           resources:
             catchup: '9'
-            memory: 40GB
+            memory: 30GB
             wallclock: '120'
             nodes: ''
             processors: '10'
