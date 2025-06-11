@@ -22,7 +22,8 @@ post-processing:
       daily_cmip6_tiers: 1 2
       canam_diag_trac: ' BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4 '
       stat2nd: 'off'
-      datatype: gridsig
+      canam_diag_datatype: gridsig
+      classic_rtd_env_command: 'source activate py3-classic-rtd_v2'
       gcmtsav: 'on'
       gcm2plus: 'on'
       wxstats: 'on'
