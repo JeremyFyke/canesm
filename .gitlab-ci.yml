@@ -210,19 +210,19 @@ comp-ans-ESM-historical:
        RESTART_RUNID: esm53-p53-b2
        RESTART_BRANCH_TIME: 1000_m12
 
-setup-ESM-historical:
+setup-ESM-1ppy:
    <<: *ESM-1ppy_config
    <<: *setup_definition
 
-build-ESM-historical:
+build-ESM-1ppy:
    <<: *ESM-1ppy_config
    <<: *build_definition
 
-run-ESM-historical:
+run-ESM-1ppy:
    <<: *ESM-1ppy_config
    <<: *run_definition
 
-comp-ans-ESM-historical:
+comp-ans-ESM-1ppy:
    <<: *ESM-1ppy_config
    <<: *compare_answers_definition
 
@@ -239,19 +239,19 @@ comp-ans-ESM-historical:
        RESTART_RUNID: esm53-p53-b2
        RESTART_BRANCH_TIME: 1000_m12
 
-setup-ESM-historical:
+setup-ESM-4xCO2:
    <<: *ESM-4xCO2_config
    <<: *setup_definition
 
-build-ESM-historical:
+build-ESM-4xCO2:
    <<: *ESM-4xCO2_config
    <<: *build_definition
 
-run-ESM-historical:
+run-ESM-4xCO2:
    <<: *ESM-4xCO2_config
    <<: *run_definition
 
-comp-ans-ESM-historical:
+comp-ans-ESM-4xCO2:
    <<: *ESM-4xCO2_config
    <<: *compare_answers_definition
 
