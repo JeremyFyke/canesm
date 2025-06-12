@@ -44,7 +44,7 @@ sequencing:
             processors: '12'
         agcm_runtime_diag:
           resources:
-            memory: 4GB
+            memory: 10GB
             wallclock: '90'
             nodes: ''
             processors: '1'
@@ -184,7 +184,7 @@ sequencing:
             processors: '12'
         agcm_runtime_diag:
           resources:
-            memory: 80GB
+            memory: 10GB
             wallclock: '60'
             nodes: ''
             processors: '1'
