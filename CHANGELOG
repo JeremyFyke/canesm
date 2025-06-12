@@ -1,3 +1,7 @@
+- 2025-06-12:
+   - update IMSI configurations to match OOB runs in config-canesm via v6.0_release branch (!889)
+      - OOB runs are tested to be bit identical to runs on v6.0_release at git rev: 3b8e951e
+   - update IMSI agcm_runtime_diag task with classic RTDs (!896)
 - 2025-06-03:
    - correct unrealistically high PAR values in CanOE (!872)
    - NEMO BGC corrections and expanded suite of mortality coefficients (!849)
