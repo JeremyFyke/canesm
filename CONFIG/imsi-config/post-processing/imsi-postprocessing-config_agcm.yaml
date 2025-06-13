@@ -1,0 +1,180 @@
+post-processing:
+  postproc_agcm:
+    inherits_from: postproc_common
+    canam_diagnostics:
+      with_diag: 1
+      with_dpar: 0
+      with_gcmpak: 1
+      with_time_series: 1
+      diag2ts_prefix_list: dc:mc
+      diag2ts_suffix_list: gp zp tp dd dp 6h 1h dx:3h
+      agcm_diag_parallel: 1
+      parallel_io: 'on'
+      diag_basefile: canesm_diag_parallel
+      diag_uxxx: dc
+      AWK: awk
+      canesm_diag_decks: delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk
+        xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk
+        tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk
+        cleanall.dk
+      year_offset: 0
+      nsavesgw_per_day: '   4'
+      nbands: '0'
+      daily_cmip6_tiers: 1 2
+      trac: ' BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4  CO2'
+      stat2nd: 'off'
+      datatype: specsig
+      gcmtsav: 'on'
+      gcm2plus: 'on'
+      wxstats: 'on'
+      splitfiles: 'on'
+      vorstat: 'on'
+      gssave: 'off'
+      spsave: 'off'
+      gpxsave: 'off'
+      dxsave: 'on'
+      nocleanup: 'off'
+      tdfiles: 'off'
+      delt: '    900.0'
+      lrt: '   63'
+      lmt: '   63'
+      typ: '    2'
+      lon: '  128'
+      lat: '   64'
+      npg: '    2'
+      issp: '   24'
+      isgg: '   24'
+      israd: '   12'
+      isbeg: '   12'
+      t1: '        1'
+      t2: '999999999'
+      t3: '   1'
+      s3: '   1'
+      r1: '        1'
+      r2: '999999999'
+      r3: '   1'
+      g1: '        1'
+      g2: '999999999'
+      g3: '   1'
+      a1: '        1'
+      a2: '999999999'
+      a3: '   1'
+      lml: '  995'
+      d: B
+      lay: '    2'
+      coord: ' ET15'
+      topsig: '-1.00'
+      plid: '      50.0'
+      m01: '  012'
+      plv: '   44'
+      p01: '-0100'
+      p02: '-0150'
+      p03: '-0200'
+      p04: '-0300'
+      p05: '-0500'
+      p06: '-0700'
+      p07: '   10'
+      p08: '   15'
+      p09: '   20'
+      p10: '   30'
+      p11: '   50'
+      p12: '   70'
+      p13: '   80'
+      p14: '   90'
+      p15: '  100'
+      p16: '  115'
+      p17: '  125'
+      p18: '  130'
+      p19: '  150'
+      p20: '  170'
+      p21: '  175'
+      p22: '  200'
+      p23: '  225'
+      p24: '  250'
+      p25: '  300'
+      p26: '  350'
+      p27: '  400'
+      p28: '  450'
+      p29: '  500'
+      p30: '  550'
+      p31: '  600'
+      p32: '  650'
+      p33: '  700'
+      p34: '  750'
+      p35: '  775'
+      p36: '  800'
+      p37: '  825'
+      p38: '  850'
+      p39: '  875'
+      p40: '  900'
+      p41: '  925'
+      p42: '  950'
+      p43: '  975'
+      p44: ' 1000'
+      p45: '     '
+      p46: '     '
+      p47: '     '
+      p48: '     '
+      p49: '     '
+      p50: '     '
+    file_handling:
+      lists:
+        canesm_dump_histRS_suffix_list_agcm:
+          - agcmrs+months_rs
+          - cplrs+months_rs
+        canesm_dump_histRS0_suffix_list_agcm:
+          - $canesm_dump_histRS_suffix_list_agcm
+        canesm_dump_hist_suffix_list_agcm:
+          - gs
+          - ss
+          - 3h
+          - tm
+          - cplhist.nc+months_gs
+        canesm_dump_diag_suffix_list_agcm:
+          - gp
+          - xp
+          - zp
+          - tp
+          - dd
+          - dp
+          - 6h
+          - 1h
+          - dx
+        canesm_load_histRS_suffix_list_agcm:
+          - $canesm_dump_histRS_suffix_list_agcm
+        canesm_load_histRS0_suffix_list_agcm:
+          - $canesm_dump_histRS0_suffix_list_agcm
+        canesm_load_hist_suffix_list_agcm:
+          - $canesm_dump_hist_suffix_list_agcm
+        mdeleteHIST_suffix_list_agcm:
+          - gs
+          - ss
+          - 3h
+          - tm
+          - cplhist.nc
+        mdeleteTILEDHIST_suffix_list_agcm:
+          - gcm
+          - inv
+          - 3hr
+          - ctm
+          - tnd
+          - sit
+        mdeleteRS_suffix_list_agcm:
+          - rs
+          - ts
+          - agcmrs
+          - cplrs
+          - cplrs.tar
+          - tracers_info
+          - agcm_stdout_stderr
+          - cpl_stdout_stderr
+        mdeleteDIAG_suffix_list_agcm:
+          - gp
+          - zp
+          - tp
+          - dd
+          - dp
+          - 6h
+          - 1h
+          - dx
+          - xp
