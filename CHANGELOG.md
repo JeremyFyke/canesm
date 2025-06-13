@@ -1,4 +1,13 @@
 ## 2025 Work on CanESM5-3
+- 2025-06-12:
+   - add custom fine and coarse dust vars to the cmorization for development runs (!884)
+   - fix subyear chunking (!895)
+
+- 2025-06-09:
+   - re-activate runoff at depth (!863)
+   - add debug lite compilation setting (!879)
+   - fix runoff mass-conservation of the runoff in CanCPL (!864)
+
 - 2025-05-25:
    - correct bug that was resulting in maestro listing files (!874)
    - add additional `MAESTRO_*_CLEANUP*` settings to make it so listing/temp dirs can be 
