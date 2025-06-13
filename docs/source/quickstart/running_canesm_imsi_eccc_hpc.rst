@@ -17,29 +17,31 @@ development called ``imsi``, which is in beta testing to replace ``config-canesm
 Accessing IMSI Commands
 -------------------------
 
-To interface with imsi, we provide group cli environments to call imsi functions from.
+To interface with imsi, we provide group environments to call imsi functions from.
 
 To activate the CLI environments
 
 .. code-block:: bash
 
-    source /home/scrd102/cccma_libs/imsi/pyenv_3.10_imsi_v0.5.0_2025-03-21/bin/activate
+    source /home/scrd102/cccma_libs/imsi/pyenv_3.10_imsi_v0.7.1_2025-06-03/bin/activate
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
 overview of how the tools work.
 
-Setup a piControl run
-#####################
+Setup a test run
+##################
 
-Navigate to your scratch space (ords or sitestore is good since all code is kept here) and setup a new piControl run as follows [#f1]_:
+Navigate to your scratch space (ords or sitestore is good since all code is kept here) and setup a new piControl run as follows:
 
 .. code-block:: bash
     
-    imsi setup --repo=https://gitlab.science.gc.ca/CanESM/CanESM5.git --ver=imsi-integration --exp=cmip6-piControl --model=canesm51_p1 --runid=<unique-runid>
+    imsi setup --repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git --ver=<branch-name> --exp=<experiment-name> --model=<model-name> --runid=<unique-runid>
 
-where you replace ``--ver`` and ``--exp`` as needed. Be sure to specify a unique runid, that won't clash with other
-users, and keep it below 20 characters. Using initials is good. e.g. ``--runid=ncs-hist-tst-01``
+where you should set the desired branch and appropriate model and experiment
+names. See :ref:`here <Supported Models/Experiments>` for details on how
+to query what models/experiments are available for your repo/version. Be sure to specify a unique runid,
+that won't clash with other users, and keep it below 20 characters. Using initials is good. e.g. ``--runid=ncs-hist-tst-01``
 
 If all goes right, you'll eventually see:
 
@@ -76,6 +78,14 @@ or chain together via:
 .. code-block:: bash
 
    export SEQ_EXP_HOME=$(pwd)/sequencer; xflow
+
+As `another` option, you can make use of `imsi status <https://imsi.readthedocs.io/en/latest/usage.html#monitoring-a-run>`_
+
+.. code-block:: bash
+
+   imsi status
+
+or ``imsi ensemble --config-path=... status`` to see the status of various jobs in your simulation.
 
 Supported Models/Experiments
 ############################
@@ -122,7 +132,7 @@ which will give you output about the supported options!
 
    Not every experiment supports all models contained in the ``imsi`` configurations. To see what models
    are supported for a given experiment, the final source of truth is the ``supported_models``
-   `key <https://gitlab.science.gc.ca/CanESM/CanESM5/-/blob/imsi-integration/CONFIG/imsi-config/experiments/cmip6/imsi-exp-config_cmip6-piControl.json#L14>`_ in the config files.
+   in the experiment config files.
 
    **Note that if you give an inconsistent set of models and experiments,** ``imsi`` **will tell you the supported options**
 
@@ -150,6 +160,3 @@ Setting up a test ensemble
 To aid in the setup of test/development/production ensembles, ``imsi`` has full ensemble support integrated directly into the tool.
 Documentation on this useful extension can be found `here <https://imsi.readthedocs.io/en/main/ensemble.html>`_
 
-.. rubric:: Footnotes
-
-.. [#f1] Note, using the `https` address for gitlab is used here as it has no additional requirements. In general using ``--repo=git@gitlab.com:cccma/canesm.git`` is superior, but requires `adding your ssh keys to gitlab <https://docs.gitlab.com/ee/user/ssh.html>`_.
