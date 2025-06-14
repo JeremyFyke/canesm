@@ -232,9 +232,9 @@
                         }
                     },
                     "amip_plotmix" : {
-                    "resources" : {
-                        "machine": "ppp6",
-                        "queue": "development"
+                        "resources" : {
+                            "machine": "ppp6",
+                            "queue": "development"
                         }
                     }
                 }
@@ -266,7 +266,6 @@
                             "memory" : "72GB",
                             "wallclock" : "180",
                             "queue": "development",
-                            "resources": "",
                             "directives": [
                                 "-l walltime=03:00:00",
                                 "-l select=1:mem=100GB",
@@ -573,9 +572,9 @@
                         }
                     },
                     "amip_plotmix" : {
-                    "resources" : {
-                        "machine": "ppp5",
-                        "queue": "development"
+                        "resources" : {
+                            "machine": "ppp5",
+                            "queue": "development"
                         }
                     }
                 }
@@ -607,7 +606,6 @@
                             "memory" : "72GB",
                             "wallclock" : "180",
                             "queue": "development",
-                            "resources": "",
                             "directives": [
                                 "-l walltime=03:00:00",
                                 "-l select=1:mem=100GB",
