@@ -1,5 +1,6 @@
 ## 2025 Work on CanESM5-3
 - 2025-06-16:
+   - activate run-off spreading scheme for the southern latitudes to mimic icebergs (!857)
    - add support for imsi 0.6 (!890)
 
 - 2025-06-12:
