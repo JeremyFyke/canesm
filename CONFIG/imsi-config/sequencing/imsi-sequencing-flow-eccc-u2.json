@@ -79,6 +79,12 @@
                             "queue": "development"
                         }
                     },
+                    "split_ocean_files" : {
+                        "resources" : {
+                            "machine" : "ppp6",
+                            "queue": "development"
+                        }
+                    },
                     "netcdf_conv" : {
                         "resources" :{
                             "machine" : "ppp6",
@@ -232,9 +238,9 @@
                         }
                     },
                     "amip_plotmix" : {
-                    "resources" : {
-                        "machine": "ppp6",
-                        "queue": "development"
+                        "resources" : {
+                            "machine": "ppp6",
+                            "queue": "development"
                         }
                     }
                 }
@@ -266,7 +272,6 @@
                             "memory" : "72GB",
                             "wallclock" : "180",
                             "queue": "development",
-                            "resources": "",
                             "directives": [
                                 "-l walltime=03:00:00",
                                 "-l select=1:mem=100GB",
@@ -300,6 +305,12 @@
                         }
                     },
                     "ocean_diag" : {
+                        "resources" : {
+                            "machine":"ppp6",
+                            "queue": "development"
+                        }
+                    },
+                    "split_ocean_files" : {
                         "resources" : {
                             "machine":"ppp6",
                             "queue": "development"
@@ -416,6 +427,12 @@
                         }
                     },
                     "ocean_diag" : {
+                        "resources" : {
+                            "machine" : "ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "split_ocean_files" : {
                         "resources" : {
                             "machine" : "ppp5",
                             "queue": "development"
@@ -573,9 +590,9 @@
                         }
                     },
                     "amip_plotmix" : {
-                    "resources" : {
-                        "machine": "ppp5",
-                        "queue": "development"
+                        "resources" : {
+                            "machine": "ppp5",
+                            "queue": "development"
                         }
                     }
                 }
@@ -607,7 +624,6 @@
                             "memory" : "72GB",
                             "wallclock" : "180",
                             "queue": "development",
-                            "resources": "",
                             "directives": [
                                 "-l walltime=03:00:00",
                                 "-l select=1:mem=100GB",
@@ -643,6 +659,12 @@
                     "ocean_diag" : {
                         "resources" : {
                             "machine":"ppp5",
+                            "queue": "development"
+                        }
+                    },
+                    "split_ocean_files" : {
+                        "resources" : {
+                            "machine" : "ppp5",
                             "queue": "development"
                         }
                     },

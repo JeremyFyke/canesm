@@ -1,17 +1,17 @@
 {
-    "experiments" : {
+    "experiments": {
         "cmip6-piControl":{
             "experiment_id": "piControl",
-            "subexperiment_id" : "none", 
+            "subexperiment_id": "none",
             "activity_id": "CMIP",
             "mip_era": "CMIP6",
-            "model_config" : "ESM",    
+            "model_type": "ESM",
             "inherits_from": "",
-            "start_time": "6000",
-            "end_time":"6010",
-            "parent_runid" : "v510-pict",
-            "parent_branch_time" : "5999_m12",
-            "supported_models": ["canesm51_p1"],            
+            "start_time": "1001",
+            "end_time":"1300",
+            "parent_runid": "esm53-a1-pi",
+            "parent_branch_time": "1000_m12",
+            "supported_models": ["canesm53_b1_p1"],
             "components": {}
         }
     }

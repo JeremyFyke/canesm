@@ -1,7 +1,10 @@
 {
-    "post-processing" : {  
+    "post-processing" : {
         "postproc_esm" : {
-            "inherits_from" : ["postproc_agcm", "postproc_ocean-lev-1"]
+            "inherits_from" : ["postproc_agcm", "postproc_ocean-lev-0"],
+            "netcdf_conversion" : {
+                "ncconv_tabs2conv" : "fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day | E1hr E3hr E3hrPt Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon"
+            }
         }
     }
 }

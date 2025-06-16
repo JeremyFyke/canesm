@@ -4,9 +4,9 @@
 
 ! Variables read in by ingcm
 &INGCM
-  ksteps = 12
-  kstart = 210204960
-  kfinal = 210240000
+  ksteps=12,        ! number of time-steps between coupling cycles
+  kstart=0,         ! final step counter for the previous run
+  kfinal=999,       ! ending step counter for the AGCM
   agcm_rstctl=0,    ! controls how ingcm handles kstart comparison between the restart and this namelist
                     !   0 -> just outputs the input variables
                     !   1 -> if bails if there are inconsistencies
@@ -14,10 +14,10 @@
   levs1=49,         ! number of vertical moisture levels; for initialization run
   incd=1,
   jlatpr=0,
-  delt = 900
+  delt=900.0,       ! AGCM time-step in secs
   ifdiff=0,
   icoordc="ET15",
-  iyear = 6000
+  iyear=1850,
 /
 
 &agcm_sizes
@@ -45,7 +45,7 @@
   coord=ET15,
   plid=50.0,
   iflm=1,               ! integer switch to control fractional land mask (1 -> on)
-  nnode_a = 32
+  nnode_a=32,           ! number of (smp?) nodes used to run the AGCM - this doesn't seem to be the right name.. it gets changed to NNODEX in the code
   NRFP=1
 /
 
@@ -56,7 +56,7 @@
   dynrhs = .false.
   isavdts = .false.
   myrssti = .false.
-  parallel_io = .true.
+  parallel_io = .true.  ! =.true. means to use parallel I/O for AGCM model files. Set #define parallel_io in cppdefs file!
   relax = .false.
   timers = .false.
   use_canam_32bit = .true.
