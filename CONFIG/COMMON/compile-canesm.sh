@@ -264,13 +264,13 @@ if (( compile_diags == 1 )) ; then
         # compile
         ( make ${candiag_make_target} COMPILER_TEMPLATE=${make_template} \
             -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1                    \
-            && echo '  CanDIAG:Compilation Succeed' || ( echo '  CanDIAG:Compilation failed' ; nb_error+=1 ) ) & 
+            && echo '  CanDIAG:Compilation Successful' || ( echo '  CanDIAG:Compilation failed' ; nb_error+=1 ) ) & 
 
     else
         echo "Using CanDIAG Reference Library..."
         # clean existing links/dirs and swallow warnings about no arguments
         ( make clean 2>&1                    \
-              && echo '  CanDIAG:Compilation Succeed' || ( echo '  CanDIAG:Compilation failed' ; nb_error+=1 ) 
+              && echo '  CanDIAG:Compilation Successful' || ( echo '  CanDIAG:Compilation failed' ; nb_error+=1 ) 
         ln -s ${CANDIAG_REF_PATH}/build/bin bin ) & 
     fi
     cd $WRK_DIR
@@ -292,7 +292,7 @@ if (( compile_atmos == 1 )) ; then
         $MAKE_CMD agcm32bit=$agcm32bit                                          \
              MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}          \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
-             && echo '  CanAM:Compilation Suceed' || (echo '  CanAM:Compilation failed' ; nb_error+=1 )
+             && echo '  CanAM:Compilation Successful' || (echo '  CanAM:Compilation failed' ; nb_error+=1 )
     ) &
 fi
 
@@ -311,7 +311,7 @@ if (( compile_cpl == 1 )) ; then
     (   cd $CPL_build_dir;                                                      \
         $MAKE_CMD MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER}     \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
-             && echo '  CanCPL:Compilation Suceed' || ( echo '  CanCPL:Compilation failed' ; nb_error+=1 )
+             && echo '  CanCPL:Compilation Successful' || ( echo '  CanCPL:Compilation failed' ; nb_error+=1 )
     ) &
 fi
 
@@ -342,7 +342,7 @@ if (( compile_nemo == 1 )) ; then
     # compile nemo executable
     echo 'build-nemo '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
     build-nemo -s "move" "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 && 
-    echo '  CanNEMO:Compilation Suceed' || ( echo '  CanNEMO:Compilation failed' ; nb_error+=1 ) & 
+    echo '  CanNEMO:Compilation Successful' || ( echo '  CanNEMO:Compilation failed' ; nb_error+=1 ) & 
 fi
 
 wait
