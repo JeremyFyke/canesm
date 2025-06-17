@@ -6,7 +6,7 @@ experiments:
     mip_era: CMIP6
     start_time: '2003'
     end_time: '2008'
-    parent_runid: esm53-a1-pi
+    parent_runid: esm53-p53-b2
     parent_branch_time: 1000_m12
     model_type: AMIP
     supported_models:
