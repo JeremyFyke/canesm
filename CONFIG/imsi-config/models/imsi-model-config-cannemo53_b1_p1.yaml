@@ -46,7 +46,7 @@ models:
               nn_fsbc: 1
               nn_fwb: 3
             namebc_rnf:
-              ln_rnf_depth: .false.
+              ln_rnf_depth: .true.
               ln_rnf_mouth: .false.
             nammpp:
               jpni: '-1'

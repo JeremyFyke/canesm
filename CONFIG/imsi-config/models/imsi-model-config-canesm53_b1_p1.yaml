@@ -80,7 +80,7 @@ models:
             namtsd:
               ln_tsd_init: .false.
             namsbc_rnf:
-              ln_rnf_depth: .false.
+              ln_rnf_depth: .true.
               ln_rnf_mouth: .false.
           namelist_cmoc_cfg: {}
           namelist_cmoc_ref: {}
