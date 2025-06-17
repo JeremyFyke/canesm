@@ -1,5 +1,6 @@
 ## 2025 Work on CanESM5-3
 - 2025-06-17:
+   - add CLASSIC rtds to CanESM5.3 (!860)
    - correct unrealistic PAR values in CanNOE (!876)
    - sync coupler changes from CanESM6 (!898)
    - make it so nemo xml files are routed through the config directory (!878)
