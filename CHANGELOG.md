@@ -1,4 +1,8 @@
 ## 2025 Work on CanESM5-3
+- 2025-06-17:
+   - make it so nemo xml files are routed through the config directory (!878)
+   - alter the CLASSIC namelist to be easier manipulated by the ensemble tool (!887)
+
 - 2025-06-16:
    - activate run-off spreading scheme for the southern latitudes to mimic icebergs (!857)
    - add support for imsi 0.6 (!890)
