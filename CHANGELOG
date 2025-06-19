@@ -1,3 +1,6 @@
+- 2025-06-19:
+   - add netcdf_concat task to default-imsi maestro suite (!900)
+      - also fix a few minor issues affecting execution of netcdf_concat
 - 2025-06-12:
    - update IMSI configurations to match OOB runs in config-canesm via v6.0_release branch (!889)
       - OOB runs are tested to be bit identical to runs on v6.0_release at git rev: 3b8e951e
