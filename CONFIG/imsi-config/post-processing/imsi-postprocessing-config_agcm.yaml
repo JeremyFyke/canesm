@@ -6,6 +6,7 @@ post-processing:
       with_dpar: 0
       with_gcmpak: 1
       with_time_series: 1
+      classic_rtd_env_command: source activate py3-classic-rtd_v2
       diag2ts_prefix_list: dc:mc
       diag2ts_suffix_list: gp zp tp dd dp 6h 1h dx:3h
       agcm_diag_parallel: 1
