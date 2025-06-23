@@ -406,20 +406,96 @@ DELT = 1800.0,
   !ALWV(1:10)  = 0.25,0.23,0.21,0.20,0.19,0.18,0.17,0.16,0.15,0.14,
   !ALWV(11:20) = 0.13,0.12,0.11,0.10,0.09,0.08,0.07,0.06,0.05,0.04,
 
-  ALWV(1:10)  = 0.24,0.22,0.20,0.19,0.18,0.17,0.16,0.15,0.14,0.13,
-  ALWV(11:20) = 0.12,0.11,0.10,0.09,0.08,0.07,0.06,0.05,0.04,0.03,
+  ! Albedos for the visible wavelength of wet soil based on soil colour index
+  ALWV(1)  = 0.24
+  ALWV(2)  = .22
+  ALWV(3)  = 0.20
+  ALWV(4)  = 0.19
+  ALWV(5)  = 0.18
+  ALWV(6)  = 0.17
+  ALWV(7)  = 0.16
+  ALWV(8)  = 0.15
+  ALWV(9)  = 0.14
+  ALWV(10)  = 0.13
+  ALWV(11) = 0.12
+  ALWV(12) = 0.11
+  ALWV(13) = 0.10
+  ALWV(14) = 0.09
+  ALWV(15) = 0.08
+  ALWV(16) = 0.07
+  ALWV(17) = 0.06
+  ALWV(18) = 0.05
+  ALWV(19) = 0.04
+  ALWV(20) = 0.03
 
-  ALWN(1:10)  = 0.50,0.46,0.42,0.40,0.38,0.36,0.34,0.32,0.30,0.28,
-  ALWN(11:20) = 0.26,0.24,0.22,0.20,0.18,0.16,0.14,0.12,0.10,0.08,
+  ! Albedos for the near-infrared wavelength of wet soil based on soil colour index
+  ALWN(1)  = 0.50
+  ALWN(2)  = 0.46
+  ALWN(3)  = 0.42
+  ALWN(4)  = 0.40
+  ALWN(5)  = 0.38
+  ALWN(6)  = 0.36
+  ALWN(7)  = 0.34
+  ALWN(8)  = 0.32
+  ALWN(9)  = 0.30
+  ALWN(10)  = 0.28
+  ALWN(11) = 0.26
+  ALWN(12) = 0.24
+  ALWN(13) = 0.22
+  ALWN(14) = 0.20
+  ALWN(15) = 0.18
+  ALWN(16) = 0.16
+  ALWN(17) = 0.14
+  ALWN(18) = 0.12
+  ALWN(19) = 0.10
+  ALWN(20) = 0.08
 
   !ALDV(1:10)  = 0.36,0.34,0.32,0.31,0.30,0.29,0.28,0.27,0.26,0.25,
   !ALDV(11:20) = 0.24,0.23,0.22,0.20,0.18,0.16,0.14,0.12,0.10,0.08,
 
-  ALDV(1:10)  = 0.31,0.29,0.27,0.26,0.25,0.24,0.23,0.22,0.21,0.20,
-  ALDV(11:20) = 0.19,0.18,0.17,0.15,0.13,0.11,0.09,0.07,0.05,0.03,
+  ! Albedos for the visible wavelength of wet soil based on soil colour index
+  ALDV(1)  = 0.31
+  ALDV(2)  = 0.29
+  ALDV(3)  = 0.27
+  ALDV(4)  = 0.26
+  ALDV(5)  = 0.25
+  ALDV(6)  = 0.24
+  ALDV(7)  = 0.23
+  ALDV(8)  = 0.22
+  ALDV(9)  = 0.21
+  ALDV(10)  = 0.20
+  ALDV(11) = 0.19
+  ALDV(12) = 0.18
+  ALDV(13) = 0.17
+  ALDV(14) = 0.15
+  ALDV(15) = 0.13
+  ALDV(16) = 0.11
+  ALDV(17) = 0.09
+  ALDV(18) = 0.07
+  ALDV(19) = 0.05
+  ALDV(20) = 0.03
 
-  ALDN(1:10)  = 0.61,0.57,0.53,0.51,0.49,0.48,0.45,0.43,0.41,0.39,
-  ALDN(11:20) = 0.37,0.35,0.33,0.31,0.29,0.27,0.25,0.23,0.21,0.16,
+  ! Albedos for the near-infrared wavelength of wet soil based on soil colour index
+  ALDN(1)  = 0.61
+  ALDN(2)  = 0.57
+  ALDN(3)  = 0.53
+  ALDN(4)  = 0.51
+  ALDN(5)  = 0.49
+  ALDN(6)  = 0.48
+  ALDN(7)  = 0.45
+  ALDN(8)  = 0.43
+  ALDN(9)  = 0.41
+  ALDN(10)  = 0.39
+  ALDN(11) = 0.37
+  ALDN(12) = 0.35
+  ALDN(13) = 0.33
+  ALDN(14) = 0.31
+  ALDN(15) = 0.29
+  ALDN(16) = 0.27
+  ALDN(17) = 0.25
+  ALDN(18) = 0.23
+  ALDN(19) = 0.21
+  ALDN(20) = 0.16
 
   ! Parameters for computing the exponential distribution scalar for saturated hydraulic conductivity (GRKSAT).
   ! Note: Only used when the switch KsatScalaron switch is set to .true. in the job options.
@@ -583,17 +659,33 @@ kn(10:12) = 0.46, 0.44, 0.00,
     mxrtdpth(7:9)   =  2.00, 2.00, 0.00,
     mxrtdpth(10:12)   =  1.00, 1.00, 0.00,
 
-    !> visible albedos of the 9 ctem pfts
-    albvis(1:3)     =  3.00, 3.00, 0.00,
-    albvis(4:6)    =  3.00, 5.00, 5.00,
-    albvis(7:9)   =  5.50, 5.50, 0.00,
-    albvis(10:12)   =  5.00, 6.00, 0.00,
+    !> visible albedos of the 9 ctem pfts (as a percentage)
+    albvis(1)     =  3.00  ! needle leaf evergreen trees
+    albvis(2)     =  3.00  ! needle leaf deciduous trees
+    albvis(3)     =  0.00  ! ---
+    albvis(4)    =  3.00   ! broadleaf evergreen trees
+    albvis(5)    =  5.00   ! broadleaf cold deciduous trees
+    albvis(6)    =  5.00   ! broadleaf drought deciduous trees
+    albvis(7)   =  5.50    ! C3 crop
+    albvis(8)   =  5.50    ! C4 crop
+    albvis(9)   =  0.00    ! ---
+    albvis(10)   =  5.00   ! C3 grass
+    albvis(11)   =  6.00   ! C4 grass
+    albvis(12)   =  0.00   ! ---
 
     !> near IR albedos of the 9 ctem pfts
-    albnir(1:3)     =  19.0, 19.0, 0.00,
-    albnir(4:6)    =  23.0, 29.0, 29.0,
-    albnir(7:9)   =  34.0, 34.0, 0.00,
-    albnir(10:12)   =  30.0, 34.0, 0.00,
+    albnir(1)     =  19.0  ! needle leaf evergreen trees
+    albnir(2)     =  19.0  ! needle leaf deciduous trees
+    albnir(3)     =  0.00  ! ---
+    albnir(4)    =  23.0   ! broadleaf evergreen trees
+    albnir(5)    =  29.0   ! broadleaf cold deciduous trees
+    albnir(6)    =  29.0   ! broadleaf drought deciduous trees
+    albnir(7)   =  34.0    ! C3 crop
+    albnir(8)   =  34.0    ! C4 crop
+    albnir(9)   =  0.00    ! ---
+    albnir(10)   =  30.0   ! C3 grass
+    albnir(11)   =  34.0   ! C4 grass
+    albnir(12)   =  0.00   ! ---
 
 !! competition_mod.f90 parameters: ------
 
