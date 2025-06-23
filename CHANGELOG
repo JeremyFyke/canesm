@@ -1,5 +1,11 @@
+- 2025-06-12:
+   - add netcdf concatenation to maestro suite (!891) - bit pattern preserving
+- 2025-06-03:
+   - correct unrealistically high PAR values in CanOE (!872)
+   - NEMO BGC corrections and expanded suite of mortality coefficients (!849)
 - 2025-05-30:
-   - correct energy deposition in SI3 (!878)
+   - add classic rtds (!880)
+   - correct energy deposition in SI3 (!873)
    - integrate !875 - see MR for extra details as its possible this list isn't exhaustive
       - corrects TSOLVE crashes
       - corrects crashes in CLASSIC caused in the water budget process
