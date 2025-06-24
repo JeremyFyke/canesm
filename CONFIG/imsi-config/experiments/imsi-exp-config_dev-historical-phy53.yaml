@@ -1,0 +1,42 @@
+experiments:
+  historical-phy53:
+    experiment_id: historical
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    model_type: ESM
+    inherits_from: ''
+    start_time: '1850'
+    end_time: '1900'
+    parent_runid: none
+    parent_branch_time: 0000_m12
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
+    supported_models:
+      - canesm6_p1
+    components:
+      CanAM:
+        namelists:
+          model_settings.nml:
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              em_co2_scn_mode: 0
+              conc_ozone_scn_mode: -1
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              vtau_scn_mode: -1
+              vtaufile_type: 2
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+            job_options:
+              transientPOPD: .true.
+              transientDEP: .true.
+              transientFER: .true.
+            phys_options:
+              with_solvar: .true.
+            gem_cfgs:
+              phy_rstr_anydate_l: .true.
