@@ -1,4 +1,7 @@
 ## 2025 Work on CanESM5-3
+- 2025-06-25:
+   - integrate refactor of dust emissions scheme (!812)
+
 - 2025-06-17:
    - add CLASSIC rtds to CanESM5.3 (!860)
    - correct unrealistic PAR values in CanNOE (!876)
