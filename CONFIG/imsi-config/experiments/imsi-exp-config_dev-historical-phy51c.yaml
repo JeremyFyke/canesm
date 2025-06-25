@@ -1,11 +1,11 @@
 experiments:
-  historical-phy51c:
-    experiment_id: piControl
+  dev-historical-phy51c:
+    experiment_id: historical
     subexperiment_id: none
     activity_id: CMIP
     mip_era: CMIP6
     model_type: ESM
-    inherits_from: 'historical-phy53'
+    inherits_from: 'dev-historical-phy53'
     start_time: '1850'
     end_time: '1900'
     parent_runid: none

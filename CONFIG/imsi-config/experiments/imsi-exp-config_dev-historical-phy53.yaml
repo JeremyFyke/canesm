@@ -1,5 +1,5 @@
 experiments:
-  historical-phy53:
+  dev-historical-phy53:
     experiment_id: historical
     subexperiment_id: none
     activity_id: CMIP
