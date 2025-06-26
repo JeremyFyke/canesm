@@ -372,9 +372,9 @@
       ap_seaice_cons = 0.3054645  ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
       ap_seaice_coni = 2.25       ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
 
-      ! Aerosols
-      ap_aero_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
-
+      ! Dust Emission
+      ap_dust_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
+      ap_dust_soil_moisture_threshold = 0.25  ! soil moisture threshold for dust emissions \f$[]\f$
 /
 
 ! Parameters for CTEM
