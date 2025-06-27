@@ -1,3 +1,31 @@
+- 2025-06-12:
+   - add netcdf concatenation to maestro suite (!891) - bit pattern preserving
+- 2025-06-03:
+   - correct unrealistically high PAR values in CanOE (!872)
+   - NEMO BGC corrections and expanded suite of mortality coefficients (!849)
+- 2025-05-30:
+   - add classic rtds (!880)
+   - correct energy deposition in SI3 (!873)
+   - integrate !875 - see MR for extra details as its possible this list isn't exhaustive
+      - corrects TSOLVE crashes
+      - corrects crashes in CLASSIC caused in the water budget process
+      - adds support for free-CO2 piControl runs and prelim support for relaxed CO2 modes
+      - adds to tasks (that need to be activated) to convert FST -> NC and run development diag job
+      - adds extra RCM support for lake nudging and CABCOR
+- 2025-05-25:
+   - make coupler output levels nominally configurable (!877)
+   - add BGC checksumming to CanNEMO (!871)
+- 2025-05-24:
+   - fix bug that would lead to maestro listing files getting cleaned up prematurely and
+       add add feature that makes it possible to clean up temporary work directories and listings
+       at a different frequency (!869)
+- 2025-05-21:
+   - add the ability to modify the date stamp in physics fst files (!868)
+   - integrate dust scheme refactor (!829)
+   - integrate mass conservation fix for runoff (!859)
+   - re-activate runoff at depth (!862)
+- 2025-05-02:
+   - make it so the clean_exp_workspace task respects MAESTRO_CLEAN_TMPDIRS
 - 2025-04-25:
    - removed 5.1 CTEM physics option (!840)
    - apply experiment_id=cccma-dev-exp consistently across all configs (!840)
