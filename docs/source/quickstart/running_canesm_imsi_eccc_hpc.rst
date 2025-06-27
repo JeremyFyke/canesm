@@ -257,7 +257,7 @@ and adds the ability to create aliases to limit the column length of the tables.
 .. code-block:: text
 
     # table.csv
-    runid, uicefac, facacc
+    setup:runid, uicefac, facacc
     myrun01, 4078.0351998582, 9.15046755786538
     myrun02, 4084.30063527445, 14.0613122621687
     myrun03, 3935.17992548678, 11.5656114129704
