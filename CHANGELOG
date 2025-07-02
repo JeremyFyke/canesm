@@ -1,3 +1,5 @@
+- 2025-07-02
+   - adjustment to the coupler to account for heat content of E-P-R, now applied over the sea ice when present. 
 - 2025-06-12:
    - add netcdf concatenation to maestro suite (!891) - bit pattern preserving
 - 2025-06-03:
