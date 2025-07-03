@@ -14,7 +14,8 @@ experiments:
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
-      - canesm6_p1
+      - canesm60_p1-5.1c
+      - canesm60_p1-5.3
     components:
       CanAM:
         namelists:

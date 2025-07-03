@@ -14,7 +14,8 @@ experiments:
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
-      - canam6_p1
+      - canam60_p1-53
+      - canam60_p1-51c
     postproc_profile: postproc_amip
     components:
       CanAM:

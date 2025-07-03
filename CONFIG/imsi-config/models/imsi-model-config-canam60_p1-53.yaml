@@ -1,8 +1,8 @@
 models:
-  canam6_p1:
+  canam60_p1-53:
     source_id: CanESM6
     variant_id: i1p1f1
-    short_name: canam6_p1
+    short_name: canam60_p1-53
     inherits_from: basemodel
     description: Canadian Atmospheric Model version 6
     Scientifically_validated: 'False'
@@ -27,14 +27,14 @@ models:
           model_settings.nml:
             adjustable_parm:
               ap_facacc: 15.0
-              ap_deep_conv_scale_cvmc: 1.0
-              ap_deep_conv_lambw: 3.84
-              ap_deep_conv_wmin: 0.25
-              ap_gwd_fcrit: 0.22
-              ap_gwd_gphil: 1.0
+              ap_deep_conv_scale_cvmc: 0.0
+              ap_deep_conv_lambw: 2.5
+              ap_deep_conv_wmin: 0.5
+              ap_gwd_fcrit: 0.35
+              ap_gwd_gphil: 2.0
             phys_options:
-              scheme_deep_conv: ZM
-              scheme_shallow_conv: VSM
+              scheme_deep_conv: AED
+              scheme_shallow_conv: AM
               agcm_classic: .true.
               specified_co2: .true. 
           output_settings_monthly: {}

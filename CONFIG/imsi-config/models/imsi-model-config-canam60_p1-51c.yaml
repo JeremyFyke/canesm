@@ -1,0 +1,28 @@
+models:
+  canam60_p1-51c:
+    source_id: CanESM6
+    variant_id: i1p1f1
+    short_name: canam60_p1-51c
+    inherits_from: canam60_p1-53
+    description: Canadian Atmospheric Model version 6
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-b1.0
+    components:
+      CanAM:
+        namelists:
+          model_settings.nml:
+            adjustable_parm:
+              ap_deep_conv_scale_cvmc: 1.0
+              ap_deep_conv_lambw: 3.84
+              ap_deep_conv_wmin: 0.25
+            phys_options:
+              use_tke: .false.
+              cslm_mod: .false.
+              scheme_rad: RADDRIV10
+              rad_flux_nstrm: 0
+              aeromxdata_resoln: LOW
+              switch_new_lltrans: .false.
+              scheme_deep_conv: ZM
+              scheme_shallow_conv: VSM
+        input_files:
+          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/aerosols/slcf_yinyang_\${job_start_YYYY}.fst
