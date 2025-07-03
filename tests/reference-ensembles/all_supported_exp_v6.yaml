@@ -14,8 +14,8 @@ member_level:
       "${oc.select:prefix}-esm53",
       "${oc.select:prefix}-hist-51c",
       "${oc.select:prefix}-hist-53",
-      "${oc.select:prefix}-4xCO2-51c",
-      "${oc.select:prefix}-4xCO2-53",
+      "${oc.select:prefix}-4xco2-51c",
+      "${oc.select:prefix}-4xco2-53",
       "${oc.select:prefix}-1ppy-51c",
       "${oc.select:prefix}-1ppy-53",
     ]
