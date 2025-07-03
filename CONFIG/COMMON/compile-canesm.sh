@@ -281,9 +281,7 @@ function check_CanAM_compilation_and_store_execs(){
     # TODO: DRY PRINCIPLE - there is a lot of repeated jazz here
     local gem_exec_exists
     local gem_exec_was_built_in_current_invocation
-    local editfst_exists
-    local rfstinfo_exists
-    local pgsm_exists
+    local tool_exists
     local exec_path
 
     # first check if the exec exists
@@ -311,7 +309,7 @@ function check_CanAM_compilation_and_store_execs(){
     fi
 
    # check if needed FST utilities are built successffully, and if so, save them to appropriate paths
-    fst_tools="editfst pgsm r.fstinfo yydecode yyencode"
+    fst_tools="editfst pgsm r.fstinfo canam_fst2nc yydecode yyencode"
     for fst_tool in ${fst_tools} ; do
        tool_exists=0
        find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*" | grep . > /dev/null && tool_exists=1
