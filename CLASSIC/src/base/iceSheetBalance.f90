@@ -118,6 +118,10 @@ subroutine iceSheetBalance (TBAR, TPOND, ZPOND, TSNOW, RHOSNO, ZSNOW, HCPSNO, & 
   !
   real :: TZERO, RADD, QADD, ZMELT, GP1, HCOOL, HWARM, HFREZ, ZFREZ, SNOCONV
   !
+  !     * PARAMETERS (should maybe be moved someplace else)
+  !
+  real, parameter :: SNOWCAP = 10.0 ! maximum snow thickness [m]
+  !
   !-----------------------------------------------------------------------
   !>
   !> In the 100 loop, any rainfall or snowmelt R reaching the ice surface is added to the ponded water on the surface. The ponded
@@ -462,7 +466,7 @@ subroutine iceSheetBalance (TBAR, TPOND, ZPOND, TSNOW, RHOSNO, ZSNOW, HCPSNO, & 
   !! temperature is updated accordingly.
   !!
   !
-  !     * IF SNOW PACK EXCEEDS 100 KG M-2 OR SNOW DENSITY EXCEEDS
+  !     * IF SNOW PACK EXCEEDS 10m OR SNOW DENSITY EXCEEDS
   !     * 900 KG M-3, CONVERT EXCESS TO ICE AND MOVE THE LOCATIONS
   !     * OF THE ICE LAYERS ACCORDINGLY.
   !
@@ -472,13 +476,13 @@ subroutine iceSheetBalance (TBAR, TPOND, ZPOND, TSNOW, RHOSNO, ZSNOW, HCPSNO, & 
       SNOCONV = 0.
       HTCS(I) = HTCS(I) - FI(I) * (TSNOW(I) + TFREZ) * HCPSNO(I) * &
                 ZSNOW(I) / DELT
-      if ((ZSNOW(I)) > 0.5) then
-        SNOCONV = (ZSNOW(I) - 0.5) * RHOSNO(I)
+      if ((ZSNOW(I)) > SNOWCAP) then
+        SNOCONV = (ZSNOW(I) - SNOWCAP) * RHOSNO(I)
         WMOVE(I,1) = SNOCONV / RHOICE
         TMOVE(I,1) = TSNOW(I)
         WTRS(I) = WTRS(I) - FI(I) * WMOVE(I,1) * RHOICE / DELT
         WTRG(I) = WTRG(I) + FI(I) * WMOVE(I,1) * RHOICE / DELT
-        ZSNOW(I) = 0.5
+        ZSNOW(I) = SNOWCAP
         HCPSNO(I) = HCPICE * RHOSNO(I) / RHOICE + HCPW * WSNOW(I) / &
                     (RHOW * ZSNOW(I))
         ICONT(I) = 1
