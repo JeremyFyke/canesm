@@ -112,7 +112,6 @@ READING PHYSICS PACKAGE NAMELIST (S/R itf_phy_nml)
  PAM_STEP_FACTOR =           2,
  SWITCH_GWD_SPONGE       = F,
  PHYS_INIT_MODE  = T,
- SWITCH_NEW_LLTRANS      = T,
  REDUCED_LAKE_LEVELS     = T
  /
  Diagnostics to be executed in physics
