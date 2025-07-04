@@ -1,5 +1,5 @@
 experiments:
-  dev-amip-v6-phy53:
+  cmip6-amip-phy53:
     experiment_id: amip
     subexperiment_id: none
     activity_id: CMIP

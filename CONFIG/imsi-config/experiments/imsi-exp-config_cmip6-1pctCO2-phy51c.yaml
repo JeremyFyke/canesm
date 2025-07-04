@@ -1,11 +1,11 @@
 experiments:
-  dev-1ppy-phy53:
+  cmip6-1pctCO2-phy51c:
     experiment_id: 1pctCO2
     subexperiment_id: none
     activity_id: CMIP
     mip_era: CMIP6
     model_type: ESM
-    inherits_from: 'dev-repeated-cycle-phy53'
+    inherits_from: 'cmip6-piControl-phy51c'
     start_time: '1850'
     end_time: '1900'
     parent_runid: none
@@ -14,11 +14,10 @@ experiments:
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
-      - canesm60_p1-53
+      - canesm60_p1-51c
     components:
       CanAM:
         namelists:
           model_settings.nml:
             phys_options:
               co2_1ppy: .true.
- 

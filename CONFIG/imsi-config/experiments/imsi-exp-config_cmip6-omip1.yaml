@@ -1,5 +1,5 @@
 experiments:
-  dev-omip1-v6:
+  cmip6-omip1:
     experiment_id: omip1
     subexperiment_id: none
     activity_id: OMIP

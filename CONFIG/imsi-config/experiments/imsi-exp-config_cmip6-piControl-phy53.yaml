@@ -1,5 +1,5 @@
 experiments:
-  dev-repeated-cycle-phy51c:
+  cmip6-piControl-phy53:
     experiment_id: piControl
     subexperiment_id: none
     activity_id: CMIP
@@ -14,7 +14,7 @@ experiments:
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
-      - canesm60_p1-51c
+      - canesm60_p1-53
     components:
       CanAM:
         namelists:
@@ -22,7 +22,7 @@ experiments:
             gem_cfgs:
               phy_rstr_anydate_l: .true.
         input_files:
-          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/aerosols/slcf_yinyang_1850.fst
+          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_1850.fst
           ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_1850.fst
           vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst
           landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_1850.fst
