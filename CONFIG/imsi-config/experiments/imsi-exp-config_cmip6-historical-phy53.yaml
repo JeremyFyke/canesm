@@ -1,20 +1,9 @@
 experiments:
   cmip6-historical-phy53:
     experiment_id: historical
-    subexperiment_id: none
-    activity_id: CMIP
-    mip_era: CMIP6
-    model_type: ESM
-    inherits_from: ''
-    start_time: '1850'
-    end_time: '1900'
-    parent_runid: none
-    parent_branch_time: 0000_m12
-    ocean_from_initialization: 'on'
-    coupler_from_initialization: 'on'
-    agcm_from_initialization: 'on'
+    inherits_from: 'cmip6-piControl-phy53'
     supported_models:
-      - canesm60_p1-53
+      - canesm60-b2-MR-53_p1
     components:
       CanAM:
         namelists:
@@ -39,8 +28,6 @@ experiments:
             phys_options:
               with_solvar: .true.
               phys_init_mode: .false.
-            gem_cfgs:
-              phy_rstr_anydate_l: .true.
         input_files:
           aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_\${job_start_YYYY}.fst
           landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_\${job_start_YYYY}.fst

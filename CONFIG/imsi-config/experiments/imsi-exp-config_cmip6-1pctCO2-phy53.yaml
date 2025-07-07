@@ -1,20 +1,9 @@
 experiments:
   cmip6-1pctCO2-phy53:
     experiment_id: 1pctCO2
-    subexperiment_id: none
-    activity_id: CMIP
-    mip_era: CMIP6
-    model_type: ESM
     inherits_from: 'cmip6-piControl-phy53'
-    start_time: '1850'
-    end_time: '1900'
-    parent_runid: none
-    parent_branch_time: 0000_m12
-    ocean_from_initialization: 'on'
-    coupler_from_initialization: 'on'
-    agcm_from_initialization: 'on'
     supported_models:
-      - canesm60_p1-53
+      - canesm60-b2-MR-53_p1
     components:
       CanAM:
         namelists:

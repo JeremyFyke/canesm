@@ -1,20 +1,8 @@
 experiments:
   cmip6-abrupt-4xCO2-phy51c:
-    experiment_id: abrupt-4xCO2
-    subexperiment_id: none
-    activity_id: CMIP
-    mip_era: CMIP6
-    model_type: ESM
     inherits_from: 'cmip6-piControl-phy51c'
-    start_time: '1850'
-    end_time: '1900'
-    parent_runid: none
-    parent_branch_time: 0000_m12
-    ocean_from_initialization: 'on'
-    coupler_from_initialization: 'on'
-    agcm_from_initialization: 'on'
     supported_models:
-      - canesm60_p1-51c
+      - canesm60-b2-MR-51c_p1
     components:
       CanAM:
         namelists:
