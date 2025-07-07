@@ -1,24 +1,57 @@
 experiments:
-  cmip6-amip-phy51c:
-    inherits_from: 'cmip6-amip-phy53'
+  cmip6-amip-phy53:
+    experiment_id: amip
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    model_type: AMIP
+    inherits_from: ''
+    start_time: '2003'
+    end_time: '2008'
+    parent_runid: c6a1-amip-dyn-init
+    parent_branch_time: 2002_m12
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
     supported_models:
-      - canam60-b2-MR-51c_p1
+      - canam60_p1-53
+      - canam60_p1-51c
+    postproc_profile: postproc_amip
     components:
       CanAM:
         namelists:
           model_settings.nml:
-            adjustable_parm:
-              ap_deep_conv_scale_cvmc: 1.0
-              ap_deep_conv_lambw: 3.84
-              ap_deep_conv_wmin: 0.25
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              conc_ozone_scn_mode: -1
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              vtau_scn_mode: -1
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
             phys_options:
-              use_tke: .false.
-              cslm_mod: .false.
-              scheme_rad: RADDRIV10
-              rad_flux_nstrm: 0
-              aeromxdata_resoln: LOW
-              switch_new_lltrans: .false.
-              scheme_deep_conv: ZM
-              scheme_shallow_conv: VSM
+              with_solvar: .true.
+            job_options:
+              transientPOPD: .true.
+              transientDEP: .true.
+              transientFER: .true.
+            adjustable_parm:
+              ap_facacc: 15.0
+              ap_drngat: 1.0
+            out:
+              Out3_postproc_fact: 120
+              Out3_close_interval_S: 6h
+            canam_gem_cfgs:
+              cplocn_l: .false.
+            freq_cfgs:
+              isbeg: 86400
+        env_params:
+          cpl_bc_to_gem: .false.
+          amip_bc_mode: -1
         input_files:
-          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/aerosols/slcf_yinyang_1850.fst
+          gemdyn_init_file: /space/hall5/sitestore/eccc/crd/ccrn/forcing/data/CanRCM/era5data/era5_6hr_\${job_start_YYYY}0101.rpn
+          landcover_inputs_next_year: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_$(( job_start_YYYY + 1 )).fst
+          amip_bc_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/amipdata/amipbc_\${job_start_YYYY}.rpn

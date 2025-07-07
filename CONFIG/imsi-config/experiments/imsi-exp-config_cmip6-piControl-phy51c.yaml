@@ -1,24 +1,31 @@
 experiments:
   cmip6-piControl-phy51c:
-    inherits_from: 'cmip6-piControl-phy53'
+    experiment_id: piControl
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    model_type: ESM
+    inherits_from: ''
+    start_time: '1850'
+    end_time: '1900'
+    parent_runid: none
+    parent_branch_time: 0000_m12
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
     supported_models:
-      - canesm60-b2-MR-51c_p1
+      - canesm60_p1-51c
     components:
       CanAM:
         namelists:
           model_settings.nml:
-            adjustable_parm:
-              ap_deep_conv_scale_cvmc: 1.0
-              ap_deep_conv_lambw: 3.84
-              ap_deep_conv_wmin: 0.25
-            phys_options:
-              use_tke: .false.
-              cslm_mod: .false.
-              scheme_rad: RADDRIV10
-              rad_flux_nstrm: 0
-              aeromxdata_resoln: LOW
-              switch_new_lltrans: .false.
-              scheme_deep_conv: ZM
-              scheme_shallow_conv: VSM
+            gem_cfgs:
+              phy_rstr_anydate_l: .true.
         input_files:
           aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/aerosols/slcf_yinyang_1850.fst
+          ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_1850.fst
+          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst
+          landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_1850.fst
+          population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_1850.fst
+          n_deposition_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
+          n_fertilizer_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
