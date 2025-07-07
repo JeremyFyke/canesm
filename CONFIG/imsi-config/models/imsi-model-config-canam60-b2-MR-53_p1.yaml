@@ -1,8 +1,8 @@
 models:
-  canam60_p1-53:
+  canam60-b2-MR-53_p1:
     source_id: CanESM6
     variant_id: i1p1f1
-    short_name: canam60_p1-53
+    short_name: canam60-b2-MR-53_p1
     inherits_from: basemodel
     description: Canadian Atmospheric Model version 6
     Scientifically_validated: 'False'

@@ -1,12 +1,12 @@
 models:
-  canesm60_p1-53:
+  canesm60-b2-MR-51c_p1:
     source_id: CanESM6
     variant_id: i1p1f1
-    short_name: canesm60_p1-53
+    short_name: canesm60-b2-MR-51c_p1
     inherits_from:
       - basemodel
-      - canam60_p1-53
-      - cannemo60_p1
+      - canam60-b2-MR-51c_p1
+      - cannemo60-b2-MR_p1
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-b1.0

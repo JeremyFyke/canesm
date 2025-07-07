@@ -1,9 +1,9 @@
 models:
-  canam60_p1-51c:
+  canam60-b2-MR-51c_p1:
     source_id: CanESM6
     variant_id: i1p1f1
-    short_name: canam60_p1-51c
-    inherits_from: canam60_p1-53
+    short_name: canam60-b2-MR-51c_p1
+    inherits_from: canam60-b2-MR-53_p1
     description: Canadian Atmospheric Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-b1.0
@@ -24,5 +24,4 @@ models:
               switch_new_lltrans: .false.
               scheme_deep_conv: ZM
               scheme_shallow_conv: VSM
-        input_files:
-          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/aerosols/slcf_yinyang_\${job_start_YYYY}.fst
+
