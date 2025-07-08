@@ -12,9 +12,7 @@
                         "-convert big_endian", "-threads", "-DIntelFTN"
                     ],
                     "DEFAULT_NEMO" : [
-                        "-traceback", "-fpp", "-D_IMPI_=4",
-                        "-Qoption,link,--noinhibit-exec", "-list", "-convert big_endian", "-threads",
-                        "-DIntelFTN", "-qmkl", "-r8", "-O2", "-mp1", "-align array64byte"
+                        "-i4", "-r8", "-O3", "-xHost", "-fno-alias", "-qmkl", "-threads"
                     ],
                     "64BIT_REAL" : ["-r8 -mcmodel=medium -shared-intel"],
                     "64BIT_INT" : ["-i8 -mcmodel=medium -shared-intel"],
@@ -31,13 +29,16 @@
                     "STATIC" : ["-static-intel"],
                     "PIC" : ["-fpic"],
                     "INCLUDE_DEFAULT" : ["-I."],
-                    "INCLUDE_ESMF" : []
+                    "INCLUDE_ESMF" : [],
+                    "INCLUDE_XIOS" : ["-I${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/inc"]
                 },
                 "LDFLAGS" : {
-                    "DEFAULT" : ["-mkl"],
+                    "DEFAULT" : ["-qmkl"],
+                    "DEFAULT_NEMO": [],
                     "OPENMP": ["-qopenmp"],
                     "ESMF" : [],
-                    "NETCDF" : []
+                    "NETCDF" : [],
+                    "XIOS": ["-L${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/lib", "-lxios", "-lstdc++"]
                 }
             },
             "c":{
@@ -62,17 +63,18 @@
                         "-O2 -mp1 -align array64byte",
                         "-O2 -mp1 -xCORE-AVX512 -align array64byte"
                     ],
-                    "NETCDF" : ["-I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-serial-static_rhel-8-amd64-64/include"],
+                    "NETCDF" : ["-I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/include"],
                     "INCLUDE_ESMF" : ["-I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/include"]
                 },
                 "LDFLAGS" :{
-                    "DEFAULT" : ["-mkl"],
+                    "DEFAULT" : ["-qmkl"],
                     "ESMF" : ["-L/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib -lesmf"],
-                    "NETCDF" : ["-L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-serial-static_rhel-8-amd64-64/lib -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm"]
+                    "NETCDF" : ["-L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/lib -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm"]
                 }
             },
             "c" : {
-                "CC" : "cc"
+                "CC" : "icc",
+                "CFLAGS" : ["-O0"]
             }
         },
         "intel-drac-niagara" : {
@@ -92,6 +94,7 @@
                 },
                 "LDFLAGS" : {
                     "DEFAULT" : ["-mkl"],
+                    "DEFAULT_NEMO": [],
                     "ESMF" : ["-lesmf"],
                     "NETCDF" : ["-lnetcdff"]
                 }
