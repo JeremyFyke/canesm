@@ -12,7 +12,7 @@ model_options:
       components:
         CanNEMO:
           namelists:
-            namelist:
+            namelist_cfg:
               namptr:
                 ln_diaptr: .true.
   pe_config:
@@ -37,7 +37,7 @@ model_options:
             mpiprocs: 160
             ompthreads: 1
           namelists:
-            namelist:
+            namelist_cfg:
               nammpp:
                 jpni: '16'
                 jpnj: '10'
@@ -57,7 +57,7 @@ model_options:
             mpiprocs: 160
             ompthreads: 1
           namelists:
-            namelist:
+            namelist_cfg:
               nammpp:
                 jpni: '16'
                 jpnj: '10'
@@ -77,7 +77,7 @@ model_options:
             mpiprocs: 160
             ompthreads: 1
           namelists:
-            namelist:
+            namelist_cfg:
               nammpp:
                 jpni: '16'
                 jpnj: '10'
@@ -97,7 +97,7 @@ model_options:
             mpiprocs: 80
             ompthreads: 1
           namelists:
-            namelist:
+            namelist_cfg:
               nammpp:
                 jpni: '10'
                 jpnj: '8'
@@ -117,7 +117,7 @@ model_options:
             mpiprocs: 120
             ompthreads: 1
           namelists:
-            namelist:
+            namelist_cfg:
               nammpp:
                 jpni: '12'
                 jpnj: '10'
@@ -137,7 +137,7 @@ model_options:
             mpiprocs: 200
             ompthreads: 1
           namelists:
-            namelist:
+            namelist_cfg:
               nammpp:
                 jpni: '20'
                 jpnj: '10'
