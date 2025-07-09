@@ -1,5 +1,5 @@
 experiments:
-  cmip6-historical-phy53:
+  cmip6-historical-phy51c:
     experiment_id: historical
     subexperiment_id: none
     activity_id: CMIP
