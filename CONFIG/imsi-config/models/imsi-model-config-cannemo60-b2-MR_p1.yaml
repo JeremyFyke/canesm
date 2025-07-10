@@ -1,5 +1,5 @@
 models:
-  cannemo60_p1:
+  cannemo60-b2-MR_p1:
     source_id: CanESM6
     variant_id: i1p1f1
     short_name: cannemo60_p1
@@ -55,13 +55,10 @@ models:
           iodef.xml: {}
         input_files:
           chlorophyll.nc: urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc
-          data_1m_potential_temperature_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
-          data_1m_salinity_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
           domain_cfg.nc: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
           geothermal_heating.nc: gh_flux_lucazeau-eorca1.nc
           NEMORS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_nemors na nocp=off
           NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors na nocp=off
-          runoffs.nc: runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc
           subbasins.nc: urgs_eorca1_subbasins.nc
           zdfiwm_forcing.nc: urdy_eorca1_zdfiwm.nc
         directory_packing:
