@@ -48,7 +48,7 @@ post-processing:
       with_dump_diag: 0
       with_dump_nc: 0
       with_del_nc: 0
-      with_dump_config: 0
+      with_dump_config: 1
       tser_load_vars: ''
       keep_old_rtdiag: 'off'
       canesm_dump_nc_short_term: 'on'
