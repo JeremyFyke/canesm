@@ -77,6 +77,12 @@ post-processing:
           - ''
         canesm_dump_diag_suffix_list_common:
           - ''
+        canesm_dump_cfg_files:
+          - \${WRK_DIR}/config
+          - \${WRK_DIR}/.imsi
+          - \${WRK_DIR}/.imsi-cli.log
+          - \${WRK_DIR}/.imsi-setup.log
+          - \${WRK_DIR}/imsi_configuration_\${runid}.yaml
         mdeleteHIST_suffix_list_common:
           - ''
         mdeleteRS_suffix_list_common:
