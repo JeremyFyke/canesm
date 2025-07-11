@@ -303,6 +303,13 @@
       pp_vtau_background = 1.0E-4              ! Target background stratospheric optical depth at 550 nm, unitless
       pp_ext_sa_background = 14.0E-5           ! Target background stratospheric extinction at 550 nm, m^-1
       pp_e_folding_strat_aerosol = 31536000.0  ! e-folding for decay of stratospheric aerosols. Default value is 1 year, seconds
+
+      ! Settings for the "moon layer" in the radiation code
+      pp_moon_layer_CO2_fac = 1.0 ! Scaling factor for CO2 in moon layer
+      pp_moon_layer_N2O_fac = 0.2 ! Scaling factor for N2O in moon layer
+      pp_moon_layer_CH4_fac = 0.4 ! Scaling factor for methane in moon layer
+      pp_moon_layer_O3_fac = 0.3  ! Scaling factor for ozone in moon layer
+      pp_moon_layer_Q_fac = 1.0   ! Scaling factor for water vapour in moon layer
 /
 
 ! Adjustable parameters in the parameterizations.  Needs to start with a "ap_"
