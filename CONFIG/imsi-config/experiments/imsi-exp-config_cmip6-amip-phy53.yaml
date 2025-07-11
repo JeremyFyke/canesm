@@ -1,5 +1,5 @@
 experiments:
-  cmip6-amip-phy53:
+  CanAM6-0-b2-MR-53_cmip6-amip-phy53:
     experiment_id: amip
     subexperiment_id: none
     activity_id: CMIP
@@ -14,7 +14,7 @@ experiments:
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
-      - canam60-b2-MR-53_p1
+      - canam6-0-b2-MR-53_p1
     postproc_profile: postproc_amip
     components:
       CanAM:

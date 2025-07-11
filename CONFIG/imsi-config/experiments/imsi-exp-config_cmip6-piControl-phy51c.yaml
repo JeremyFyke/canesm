@@ -1,5 +1,5 @@
 experiments:
-  cmip6-piControl-phy51c:
+  CanESM6-0-b2-MR-51c_cmip6-piControl-phy51c:
     experiment_id: piControl
     subexperiment_id: none
     activity_id: CMIP
@@ -14,7 +14,7 @@ experiments:
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
-      - canesm60-b2-MR-51c_p1
+      - canesm6-0-b2-MR-51c_p1
     components:
       CanAM:
         namelists:

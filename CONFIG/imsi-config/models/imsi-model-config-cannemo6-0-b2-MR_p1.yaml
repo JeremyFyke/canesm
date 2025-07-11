@@ -1,8 +1,8 @@
 models:
-  cannemo60-b2-MR_p1:
-    source_id: CanESM6
+  cannemo6-0-b2-MR_p1:
+    source_id: CanESM6-0-MR
     variant_id: i1p1f1
-    short_name: cannemo60_p1
+    short_name: cannemo6-0-b2-MR_p1
     inherits_from: basemodel
     description: CanNEMO Ocean Model version 6
     Scientifically_validated: 'False'
