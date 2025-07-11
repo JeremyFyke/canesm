@@ -1,3 +1,10 @@
+- 2025-07-10:
+   - New horizontal diffusion settings based on Smagorinsky scheme for the GEM dynamical core,
+      with equitorial sponge settings re-introduced, and horizontal diffusion disabled for humidity tracer
+   - Model stability fix in CanAM radiative transfer, by ensuring the gas optical thickness is positive definite (!923)
+   - Configurable moon layer gas concentration specifications, with new settings to reduce temperature at the top of the model (!912)
+   - Dust refactor updates and CanAM compiler warning fixes (!909)
+   - New the post-processing method of remapping and converting CanAMg output from FST to ccc-format with a Fortran program based on ESMF regriding library (!908)
 - 2025-06-12:
    - add netcdf concatenation to maestro suite (!891) - bit pattern preserving
 - 2025-06-03:
