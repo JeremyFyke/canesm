@@ -27,7 +27,7 @@ member_level:
       "cmip6-omip1", 
       "cmip6-piControl-phy51c", 
       "cmip6-piControl-phy53", 
-      "cmip6-historical-phy53", 
+      "cmip6-historical-phy51c", 
       "cmip6-historical-phy53", 
       "cmip6-abrupt-4xCO2-phy51c", 
       "cmip6-abrupt-4xCO2-phy53", 
@@ -35,17 +35,17 @@ member_level:
       "cmip6-1pctCO2-phy53", 
     ]
     model: [
-      "canam60_p1-51c", 
-      "canam60_p1-53", 
-      "cannemo60_p1", 
-      "canesm60_p1-51c", 
-      "canesm60_p1-53",
-      "canesm60_p1-51c", 
-      "canesm60_p1-53", 
-      "canesm60_p1-51c", 
-      "canesm60_p1-53",
-      "canesm60_p1-51c", 
-      "canesm60_p1-53",
+      "canam60-b2-MR-51c_p1", 
+      "canam60-b2-MR-53_p1", 
+      "cannemo60-b2-MR_p1", 
+      "canesm60-b2-MR-51c_p1", 
+      "canesm60-b2-MR-53_p1", 
+      "canesm60-b2-MR-51c_p1", 
+      "canesm60-b2-MR-53_p1", 
+      "canesm60-b2-MR-51c_p1", 
+      "canesm60-b2-MR-53_p1", 
+      "canesm60-b2-MR-51c_p1", 
+      "canesm60-b2-MR-53_p1", 
     ]
   sequencing:
     run_dates:
@@ -63,15 +63,15 @@ member_level:
         "1850"
       ]
       run_segment_stop_time: [
-        "2003", 
-        "2003", 
-        "0001", 
-        "1850", 
-        "1850", 
-        "1850",
-        "1850", 
-        "1850", 
-        "1850", 
-        "1850", 
-        "1850"
+        "2004", 
+        "2004", 
+        "0002", 
+        "1851", 
+        "1851", 
+        "1851",
+        "1851", 
+        "1851", 
+        "1851", 
+        "1851", 
+        "1851"
       ]
