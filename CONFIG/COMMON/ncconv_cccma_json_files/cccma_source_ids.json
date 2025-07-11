@@ -286,7 +286,7 @@
 		"release_year":"2023",
 		"source_id":"CanESM5-2"
 	},
-    "CanESM6":{
+    "CanESM6-0-MR":{
         "activity_participation":[
             "C4MIP",
             "CDRMIP",
@@ -352,7 +352,7 @@
             }
         },
         "release_year":"2024",
-        "source_id":"CanESM6",
+        "source_id":"CanESM6-0-MR",
         "source":"CanESM6"
     },
     "CanESM5-GEM":{

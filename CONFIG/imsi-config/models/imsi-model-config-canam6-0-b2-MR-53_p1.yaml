@@ -6,7 +6,7 @@ models:
     inherits_from: basemodel
     description: Canadian Atmospheric Model version 6
     Scientifically_validated: 'False'
-    repository_tag: v6.0-b1.0
+    repository_tag: v6.0-b2.0
     components:
       CanAM:
         exec: maingemdm

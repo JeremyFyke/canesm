@@ -6,7 +6,7 @@ models:
     inherits_from: canam6-0-b2-MR-53_p1
     description: Canadian Atmospheric Model version 6
     Scientifically_validated: 'False'
-    repository_tag: v6.0-b1.0
+    repository_tag: v6.0-b2.0
     components:
       CanAM:
         namelists:

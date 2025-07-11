@@ -54,8 +54,6 @@ experiments:
           apr_yCurrentYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year}.nc
           apr_yNextYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_plus1}.nc
           apr_yPrevYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_minus1}.nc
-          data_1m_potential_temperature_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
-          data_1m_salinity_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
           humi10m_yCurrentYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year}.nc
           humi10m_yNextYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year_plus1}.nc
           humi10m_yPrevYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year_minus1}.nc
