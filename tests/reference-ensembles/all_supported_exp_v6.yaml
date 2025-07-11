@@ -5,23 +5,24 @@ ensemble_level:
   share_repo: true
 
 member_level:
-  runid: [
-    "${oc.select:prefix}-amip51c",
-    "${oc.select:prefix}-amip53",
-    "${oc.select:prefix}-omip",
-    "${oc.select:prefix}-esm51c",
-    "${oc.select:prefix}-esm53"
-  ]
-  repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
-  ver: v6.0-imsi-integration
-  exp: [
-    "dev-amip-v6-phy51c", "dev-amip-v6-phy53", "dev-omip1-v6", "dev-repeated-cycle-phy51c", 
-    "dev-repeated-cycle-phy53"
-  ]
-  model: [
-    "canam6_p1", "canam6_p1", "cannemo6_p1", "canesm6_p1",
-    "canesm6_p1"
-  ]
+  setup:
+      runid: [
+        "${oc.select:prefix}-amip51c",
+        "${oc.select:prefix}-amip53",
+        "${oc.select:prefix}-omip",
+        "${oc.select:prefix}-esm51c",
+        "${oc.select:prefix}-esm53"
+      ]
+      repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
+      ver: v6.0-imsi-integration
+      exp: [
+        "dev-amip-v6-phy51c", "dev-amip-v6-phy53", "dev-omip1-v6", "dev-repeated-cycle-phy51c", 
+        "dev-repeated-cycle-phy53"
+      ]
+      model: [
+        "canam6_p1", "canam6_p1", "cannemo6_p1", "canesm6_p1",
+        "canesm6_p1"
+      ]
   sequencing:
     run_dates:
       run_segment_start_time: [
