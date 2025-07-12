@@ -315,8 +315,8 @@
         "institution_id":[
             "CCCma"
         ],
-        "label":"CanESM6",
-        "label_extended":"CanESM6",
+        "label":"CanESM6.0-MR",
+        "label_extended":"CanESM6.0-MR",
         "model_component":{
             "aerosol":{
                 "description":"interactive",
@@ -353,7 +353,7 @@
         },
         "release_year":"2024",
         "source_id":"CanESM6-0-MR",
-        "source":"CanESM6"
+        "source":"CanESM6-0-MR"
     },
     "CanESM5-GEM":{
         "activity_participation":[
