@@ -318,6 +318,7 @@ function check_CanAM_compilation_and_store_execs(){
           exec_path=$(readlink -f $exec_path)
           if [ "${fst_tool}" == "canam_fst2nc" ]; then
              store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
+             ( cd $WRK_DIR/bin; rm -f ${fst_tool}; ln -s $EXEC_STORAGE_DIR/${fst_tool} ${fst_tool}; )
           else
              store_exec $WRK_DIR/bin $exec_path ${fst_tool}
           fi
