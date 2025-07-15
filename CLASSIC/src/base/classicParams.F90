@@ -278,6 +278,9 @@ module classicParams
   real :: ALIRO  !< Near-infrared albedo of organic matter (-)
   real :: ALBRCK !< Albedo of rock (-)
 
+  real, parameter :: SNOWCAP_ICE  = 10.0        !< maximum snow thickness over ice sheets  (m)
+  real, parameter :: SNOWCAP_LAND = SNOWCAP_ICE !< maximum snow thickness over land (inc. ice sheets) (m)
+
   real, dimension(18,4,2)  :: GROWYR !< The crop growth descriptor array (see calcLandSurfParams.f90 for description)
   real, dimension(ican)  :: ZORAT   !< the ratio of the roughness length for momentum to the roughness length for heat
   real, dimension(ican)  :: CANEXT  !< an attenuation coefficient used in calculating the sky view factor for
