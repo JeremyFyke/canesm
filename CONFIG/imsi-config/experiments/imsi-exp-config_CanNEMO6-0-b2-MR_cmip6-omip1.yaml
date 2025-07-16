@@ -69,6 +69,7 @@ experiments:
           qsr_yCurrentYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year}.nc
           qsr_yNextYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year_plus1}.nc
           qsr_yPrevYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year_minus1}.nc
+          runoffs.nc: runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc
           runoffs_yCurrentYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year}.nc
           runoffs_yNextYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year_plus1}.nc
           runoffs_yPrevYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year_minus1}.nc
