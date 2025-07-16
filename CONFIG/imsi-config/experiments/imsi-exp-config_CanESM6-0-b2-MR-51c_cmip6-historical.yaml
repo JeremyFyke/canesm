@@ -2,20 +2,14 @@ experiments:
   CanESM6-0-b2-MR-51c_cmip6-historical:
     validated_configuration: 'False'   # A piControl parent run in equilibrium is necessary to validate this config
     experiment_id: historical
-    subexperiment_id: none
-    activity_id: CMIP
-    mip_era: CMIP6
-    model_type: ESM
     inherits_from: CanESM6-0-b2-MR-51c_cmip6-piControl
     start_time: '1850'
     end_time: '2014'
-    parent_runid: none
+    parent_runid: none     # though init/restart settings are unchanged from piControl, I am leaving in place as they will change soon
     parent_branch_time: 0000_m12
     ocean_from_initialization: 'on'
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
-    supported_models:
-      - CanESM6-0-b2-MR-51c_p1
     components:
       CanAM:
         namelists:
