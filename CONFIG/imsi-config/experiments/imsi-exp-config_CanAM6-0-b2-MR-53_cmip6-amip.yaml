@@ -1,5 +1,6 @@
 experiments:
   CanAM6-0-b2-MR-53_cmip6-amip:
+    validated_configuration: 'True'
     experiment_id: amip
     subexperiment_id: none
     activity_id: CMIP
