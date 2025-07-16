@@ -1,6 +1,6 @@
 experiments:
   CanNEMO6-0-b2-MR_cmip6-omip1:
-    validated_configuration: 'True'
+    description: 'CCCma omip1 experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
     experiment_id: omip1
     subexperiment_id: none
     activity_id: OMIP

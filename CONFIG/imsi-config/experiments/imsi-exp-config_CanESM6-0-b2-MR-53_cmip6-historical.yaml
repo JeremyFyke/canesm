@@ -1,6 +1,6 @@
 experiments:
   CanESM6-0-b2-MR-53_cmip6-historical:
-    validated_configuration: 'False'   # A piControl parent run in equilibrium is necessary to validate this config
+    description: 'CMIP6 historical experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
     experiment_id: historical
     inherits_from: CanESM6-0-b2-MR-53_cmip6-piControl
     start_time: '1850'

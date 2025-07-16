@@ -1,6 +1,6 @@
 experiments:
   CanESM6-0-b2-MR-51c_cmip6-abrupt-4xCO2:
-    validated_configuration: 'False'  # A piControl parent run in equilibrium is necessary to validate this config
+    description: 'CMIP6 abrupt-4xCO2 experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
     experiment_id: abrupt-4xCO2
     inherits_from: CanESM6-0-b2-MR-51c_cmip6-piControl
     start_time: '1850'
