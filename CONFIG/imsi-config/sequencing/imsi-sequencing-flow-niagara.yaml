@@ -24,7 +24,7 @@ sequencing:
 
               for i in \${host1[@]}
                 do
-                  echo "\${i} slots=\${slots} max_slots=\${CPU_PER_NODE}" >> \${hostfile_canam}'
+                  echo "\${i} slots=\${slots} max_slots=\${CPU_PER_NODE}" >> \${hostfile_canam}
                 done
 
                 cat \${hostfile_canam}
@@ -54,8 +54,8 @@ sequencing:
         model:
           resources:
             model_run_commands: |
-              mpirun --bind-to core --map-by slot -x OMP_NUM_THREADS=\${CanAM_OMPTHREADS}
-                -n \${CanAM_MPIPROCS} ./\${CanAM_EXEC} : -x OMP_NUM_THREADS=\${CanCPL_OMPTHREADS}
+              mpirun --bind-to core --map-by slot -x OMP_NUM_THREADS=\${CanAM_OMPTHREADS} \
+                -n \${CanAM_MPIPROCS} ./\${CanAM_EXEC} : -x OMP_NUM_THREADS=\${CanCPL_OMPTHREADS} \
                 -n \${CanCPL_MPIPROCS} ./\${CanCPL_EXEC}'
             machine: niagara
             memory: 130GB
