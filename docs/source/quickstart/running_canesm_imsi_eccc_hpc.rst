@@ -25,11 +25,26 @@ To activate the CLI environments
 
 .. code-block:: bash
 
-    source /home/scrd102/cccma_libs/imsi/pyenv_3.10_imsi_v0.7.1_2025-06-03/bin/activate
+    source /home/scrd102/cccma_libs/imsi/pyenv_3.10_imsi_v0.7.2_2025-06-20/bin/activate
+
+.. note::
+
+   There is a soft link deployed at ``/home/scrd102/cccma_libs/imsi/latest`` that will point to
+   the latest version deployed on the U2 platform. This can be activated via:
+
+   .. code-block:: bash
+
+      source /home/scrd102/cccma_libs/imsi/latest/bin/activate
+
+   Use this if you wish to always be pulling the latest version **but note that versions will change**.
+   Look at environments deployed beside the ``latest`` softlink for specific version, or
+   refer to ``IMSI_VENV`` from your run's ``config/shell_parameters`` if you use the same env
+   originally used on the run.
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
 overview of how the tools work.
+
 
 Setup a test run
 ##################
@@ -171,13 +186,6 @@ to access them:
 
    * via ``develop_canesm`` on the `central repository <https://gitlab.science.gc.ca/CanESM/CanESM5>`_
 
-    .. note::
-
-       the ``v5.3`` support is a work in progress, and may require ``imsi`` version ``0.6``
-       which is installed into ``pyenv_3.10_imsi_v0.6.0_2025-04-25`` (at the same location as
-       the other noted environments) to function. Work should be completed soon such that
-       the most recent version of ``imsi`` supports it.
-
 * ``v6.0``:
 
    * via ``v6.0-imsi-integration`` on the `central repository <https://gitlab.science.gc.ca/CanESM/CanESM5>`_
@@ -249,13 +257,14 @@ and adds the ability to create aliases to limit the column length of the tables.
         config_table: table.csv
         share_repo: true
         aliases:
-            uicefac: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_uicefac # these allow us to keep the csv table clean
+            uicefac: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_uicefac
             facacc: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_facacc
 
-    member_level: # since these values are all single values, they will be broadcast to all members
-        model: canesm6_p1
-        exp: dev-repeated-cycle-phy53
-        ver: v6.0-imsi-integration
+    member_level:
+        setup:
+            model: canesm6_p1
+            exp: dev-repeated-cycle-phy53
+            ver: v6.0-imsi-integration
         sequencing:
             run_dates:
                 run_segment_stop_time: 3000
@@ -263,7 +272,7 @@ and adds the ability to create aliases to limit the column length of the tables.
 .. code-block:: text
 
     # table.csv
-    runid, uicefac, facacc
+    setup:runid, uicefac, facacc
     myrun01, 4078.0351998582, 9.15046755786538
     myrun02, 4084.30063527445, 14.0613122621687
     myrun03, 3935.17992548678, 11.5656114129704
@@ -282,54 +291,37 @@ the default value for one run.
         user: ${oc.env:USER}
         config_table: table.yaml
         share_repo: true
+        aliases:
+            uicefac: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_uicefac
+            facacc: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_facacc
 
-    member_level: # since these values are all single values, they will be broadcast to all members
-        model: canesm6_p1
-        exp: dev-repeated-cycle-phy53
-        ver: v6.0-imsi-integration
+    member_level:
+        setup:
+            model: canesm6_p1
+            exp: dev-repeated-cycle-phy53
+            ver: v6.0-imsi-integration
+        sequencing:
+            run_dates:
+                run_segment_stop_time: 3000
 
 .. code-block:: yaml
 
     # table.yaml
-    - runid: myrun01
-      sequencing:
-         run_dates:
-            run_segment_stop_time: 3000
-      components:
-         CanAM:
-            namelists:
-               model_settings.nml:
-                  adjustable_parm:
-                     ap_uicefac: 4078.0351998582
-                     ap_facacc: 9.15046755786538
+    - setup:
+        runid: myrun07
+      uicefac: 4078.0351998582
+      facacc: 9.15046755786538
 
-    - runid: myrun02
-      sequencing:
-         run_dates:
-            run_segment_stop_time: 3000
-      components:
-         CanAM:
-            namelists:
-               model_settings.nml:
-                  adjustable_parm:
-                     ap_uicefac: 4084.30063527445
-                     ap_facacc: 14.0613122621687
+    - setup:
+        runid: myrun08
+      uicefac: 4084.30063527445
+      facacc: 14.0613122621687
 
-    - runid: myrun03
-      sequencing:
-         run_dates:
-            run_segment_stop_time: 3000
-      components:
-         CanAM:
-            namelists:
-               model_settings.nml:
-                  adjustable_parm:
-                     ap_uicefac: 3935.17992548678
-                     ap_facacc: 11.5656114129704
+    - setup:
+        runid: myrun09
+      uicefac: 3935.17992548678
+      facacc: 11.5656114129704
 
-.. note::
-
-	Due to limitations around broadcasting of nested keys, if using the yaml ``config_table`` nested keys like ``sequencing:run_dates:run_segment_stop_time`` will need to be explicitly set in each member `within the yaml table`. This behaviour should be updated in upcoming patches
 
 
 Using a single config file
@@ -343,27 +335,22 @@ can create a single ``config.yaml`` file to mimic the above ensemble with:
     # config.yaml
     ensemble_level:
         user: ${oc.env:USER}
-        config_table: table.csv
         share_repo: true
+        aliases:
+            uicefac: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_uicefac
+            facacc: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_facacc
 
     member_level:
-        model: canesm6_p1
-        exp: dev-repeated-cycle-phy53
-        ver: v6.0-imsi-integration
-        runid: [myrun01, myrun02, myrun03]
-        uicefac: 
-        facacc:
-        components:
-           CanAM:
-              namelists:
-                 model_settings.nml:
-                    adjustable_parm:
-                       ap_uicefac: [ 4078.0351998582, 4084.30063527445, 3935.17992548678 ]
-                       ap_facacc: [ 9.15046755786538, 14.0613122621687, 11.5656114129704 ]
+        setup:
+            model: canesm6_p1
+            exp: dev-repeated-cycle-phy53
+            ver: v6.0-imsi-integration
+            runid: [myrun01, myrun02, myrun03]
+        uicefac: [ 4078.0351998582, 4084.30063527445, 3935.17992548678 ]
+        facacc: [ 9.15046755786538, 14.0613122621687, 11.5656114129704 ]
         sequencing:
-           run_dates:
-              run_segment_stop_time: 3000
-
+            run_dates:
+                run_segment_stop_time: 3000
 
 
 Simple ensemble for testing experiments:
@@ -381,25 +368,26 @@ the following config file
     ensemble_level:
         user: ${oc.env:USER} # pick up the user from the account running `imsi ensemble ...`
         share_repo: true     # share execs and repo
-    
+
     member_level:
-        repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
-        ver: v6.0-imsi-integration
-        runid: [
-            "${oc.select:prefix}-amip53",
-            "${oc.select:prefix}-omip",
-            "${oc.select:prefix}-esm53"
-        ]
-        exp: [
-            "dev-amip-v6-phy53",
-            "dev-omip1-v6",
-            "dev-repeated-cycle-phy53"
-        ]
-        model: [
-            "canam6_p1",
-            "cannemo6_p1",
-            "canesm6_p1"
-        ]
+        setup:
+            repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
+            ver: v6.0-imsi-integration
+            runid: [
+                "${oc.select:prefix}-amip53",
+                "${oc.select:prefix}-omip",
+                "${oc.select:prefix}-esm53"
+            ]
+            exp: [
+                "dev-amip-v6-phy53",
+                "dev-omip1-v6",
+                "dev-repeated-cycle-phy53"
+            ]
+            model: [
+                "canam6_p1",
+                "cannemo6_p1",
+                "canesm6_p1"
+            ]
         sequencing:
             run_dates:
                 run_segment_start_time: [
