@@ -2,6 +2,7 @@ models:
   CanNEMO6-0-b2-MR_p1-CMOC:
     source_id: CanESM6-0-b2-MR
     variant_id: i1p1f1
+    short_name: cannemo6-0-b2-MR_p1-cmoc
     inherits_from: 
       - basemodel
       - CanNEMO6-0-b2-MR_p1
