@@ -2,7 +2,6 @@ models:
   CanESM6-0-b2-MR-53_p1:
     source_id: CanESM6-0-b2-MR-53
     variant_id: i1p1f1
-    short_name: canesm6-0-b2-MR-53_p1
     inherits_from:
       - basemodel
       - CanAM6-0-b2-MR-53_p1
