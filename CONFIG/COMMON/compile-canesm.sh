@@ -319,7 +319,7 @@ fi
 # Compile CanNEMO
 #-----------------
 if (( compile_nemo == 1 )) ; then
-    (( nemo_use_xios_server == 1 )) && echo "Compiling CanNEMO+XIOS..." || echo "Compiling CanNEMO..."
+    echo "Compiling CanNEMO+XIOS..."
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${canesm_src}/CanNEMO
