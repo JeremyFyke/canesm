@@ -1,12 +1,12 @@
 models:
-  cannemo6_p1:
-    source_id: CanESM6
+  CanNEMO6-0-b2-MR_p1:
+    source_id: CanESM6-0-b2-MR
     variant_id: i1p1f1
-    short_name: cannemo6_p1
+    short_name: cannemo6-0-b2-MR_p1
     inherits_from: basemodel
     description: CanNEMO Ocean Model version 6
     Scientifically_validated: 'False'
-    repository_tag: v6.0-b1.0
+    repository_tag: v6.0-b2.0
     components:
       CanNEMO:
         exec: nemo.exe
@@ -61,7 +61,7 @@ models:
           geothermal_heating.nc: gh_flux_lucazeau-eorca1.nc
           NEMORS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_nemors na nocp=off
           NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors na nocp=off
-          runoffs.nc: runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc
+          subbasins.nc: urgs_eorca1_subbasins.nc
           zdfiwm_forcing.nc: urdy_eorca1_zdfiwm.nc
         directory_packing:
           mesh_mask: mesh_mask_[0-9][0-9][0-9][0-9].nc

@@ -1,5 +1,6 @@
 experiments:
-  dev-omip1-v6:
+  CanNEMO6-0-b2-MR_cmip6-omip1:
+    description: 'CCCma omip1 experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
     experiment_id: omip1
     subexperiment_id: none
     activity_id: OMIP
@@ -12,7 +13,9 @@ experiments:
     parent_branch_time: 1700_m12
     ocean_from_initialization: 'on'
     supported_models:
-      - cannemo6_p1
+      - CanNEMO6-0-b2-MR_p1
+      - CanNEMO6-0-b2-MR_p1-CMOC
+      - CanNEMO6-0-b2-MR_p1-CANOE
     postproc_profile: postproc_omip
     components:
       CanNEMO:
@@ -66,6 +69,7 @@ experiments:
           qsr_yCurrentYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year}.nc
           qsr_yNextYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year_plus1}.nc
           qsr_yPrevYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year_minus1}.nc
+          runoffs.nc: runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc
           runoffs_yCurrentYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year}.nc
           runoffs_yNextYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year_plus1}.nc
           runoffs_yPrevYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year_minus1}.nc

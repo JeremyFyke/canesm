@@ -16,6 +16,10 @@ Usage='
                         for this run (i.e. parent runid) defaults to `canesm.cfg` in the
                         working directory.
 '
+if [ -z "$agcm_restart_identifier" ]; then 
+    agcm_restart_identifier=agcmrs
+fi
+
 config_file="config/shell_parameters" # unless user specifies this file assume it is present in calling directory
 call_dir=$(pwd)
 access_log_file="${call_dir}/.save_restarts_$$_access.log"
