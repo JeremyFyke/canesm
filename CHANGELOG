@@ -6,6 +6,15 @@
       - cccma experiments have 2003-2008
    - added model configs for cannemo with BGC models CMOC and CANOE
    - all imsi configs are still synced to commit: c738ea22. To be updated soon. 
+- 2025-07-11
+   - adjustment to the coupler to account for heat content of E-P-R, now applied over the ocean when sea ice is present. 
+- 2025-07-10:
+   - New horizontal diffusion settings based on Smagorinsky scheme for the GEM dynamical core,
+      with equitorial sponge settings re-introduced, and horizontal diffusion disabled for humidity tracer
+   - Model stability fix in CanAM radiative transfer, by ensuring the gas optical thickness is positive definite (!923)
+   - Configurable moon layer gas concentration specifications, with new settings to reduce temperature at the top of the model (!912)
+   - Dust refactor updates and CanAM compiler warning fixes (!909)
+   - New the post-processing method of remapping and converting CanAMg output from FST to ccc-format with a Fortran program based on ESMF regriding library (!908)
 - 2025-06-25:
    - added historical runmodes to imsi-config, for 5.3 and 5.1c physics
       - these are bit identical with v6.0_release runs at commit: c738ea22

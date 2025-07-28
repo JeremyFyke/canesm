@@ -123,7 +123,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   !                               CLASS VERSION 2.0 (WITH CANOPY).
   !     * APR 11/89 - D.VERSEGHY. LAND SURFACE WATER BUDGET CALCULATIONS.
   !
-  use classicParams, only : DELT, TFREZ, HCPW, HCPSND, SPHW, SPHICE, RHOW
+  use classicParams, only : DELT, TFREZ, HCPW, HCPSND, SPHW, SPHICE, RHOW, SNOWCAP_LAND
   use snowProcesses, only : snowAging, fsnowSL12
 
   use, intrinsic :: iso_fortran_env, only: r8=>real64
@@ -973,8 +973,8 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
       !           * SNOW PILING UP AT EDGES OF GLACIERS AT HIGH ELEVATIONS.
       !           * THIS IS TARGETTED AS OVERLAND RUNOFF.
       !
-      if (ZSNOW(I) > 10.0) then
-        SNOROF = (ZSNOW(I) - 10.0) * RHOSNO(I)
+      if (ZSNOW(I) > SNOWCAP_LAND) then
+        SNOROF = (ZSNOW(I) - SNOWCAP_LAND) * RHOSNO(I)
         WSNROF = WSNOW(I) * SNOROF / SNO(I)
         TOVRFL(I) = (TOVRFL(I) * OVRFLW(I) + TSNOW(I) * (SNOROF + &
                     WSNROF) / DELT) / (OVRFLW(I) + (SNOROF + WSNROF) / &
@@ -990,7 +990,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                   WSNROF) / DELT
         SNO(I) = SNO(I) - SNOROF
         WSNOW(I) = WSNOW(I) - WSNROF
-        ZSNOW(I) = 10.0
+        ZSNOW(I) = SNOWCAP_LAND
       end if
       if (SNO(I) < 1.0E-2 .and. SNO(I) > 0.0) then
         TOVRFL(I) = (TOVRFL(I) * OVRFLW(I) + TSNOW(I) * (SNO(I) + &
