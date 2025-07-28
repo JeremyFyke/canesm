@@ -318,6 +318,7 @@ function check_CanAM_compilation_and_store_execs(){
           exec_path=$(readlink -f $exec_path)
           if [ "${fst_tool}" == "canam_fst2nc" ]; then
              store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
+             ( cd $WRK_DIR/bin; rm -f ${fst_tool}; ln -s $EXEC_STORAGE_DIR/${fst_tool} ${fst_tool}; )
           else
              store_exec $WRK_DIR/bin $exec_path ${fst_tool}
           fi
@@ -488,7 +489,7 @@ if (( compile_coupler == 1)); then
     build_pids="$build_pids $!:CPL"
 fi
 if (( compile_nemo == 1 )); then
-    echo "  compiling Ocean ..."
+    echo "  compiling XIOS+Ocean ..."
     ( compile_CanNEMO > $cannemo_bld_log 2>&1) &
     build_pids="$build_pids $!:OCN"
 fi
