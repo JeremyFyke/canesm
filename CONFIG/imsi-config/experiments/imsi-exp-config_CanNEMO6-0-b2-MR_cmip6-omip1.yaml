@@ -6,8 +6,8 @@ experiments:
     activity_id: OMIP
     mip_era: CMIP6
     inherits_from: ''
-    start_time: '0001'
-    end_time: '0310'
+    start_time: '1700'
+    end_time: '2009'
     model_type: OMIP
     parent_runid: omip1-nemo4.2
     parent_branch_time: 1700_m12
@@ -45,7 +45,7 @@ experiments:
                 .false. , ''yearly''  , ''''        , ''''           , '''' '
             namsbc_rnf:
               sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .true.    ,
-                .true. , ''yearly''  , '''', '''', '''''
+                .false. , ''yearly''  , '''', '''', '''''
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''''
             namtsd:

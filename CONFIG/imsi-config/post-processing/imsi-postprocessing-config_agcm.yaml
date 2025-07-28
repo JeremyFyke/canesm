@@ -32,7 +32,7 @@ post-processing:
       gssave: 'on'
       spsave: 'off'
       gpxsave: 'on'
-      dxsave: 'on'
+      dxsave: 'off'
       nocleanup: 'off'
       lrt: '   63'
       lmt: '   63'

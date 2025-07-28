@@ -310,7 +310,7 @@ function check_CanAM_compilation_and_store_execs(){
     fi
 
     # check if needed FST utilities are built successffully, and if so, save them to appropriate paths
-    fst_tools="editfst pgsm r.fstinfo canam_fst2nc yydecode yyencode"
+    fst_tools="editfst pgsm r.fstinfo canam_fst2nc"
     for fst_tool in ${fst_tools} ; do
        tool_exists=0
        find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*" | grep . > /dev/null && tool_exists=1
