@@ -27,9 +27,24 @@ To activate the CLI environments
 
     source /home/scrd102/cccma_libs/imsi/pyenv_3.10_imsi_v0.7.2_2025-06-20/bin/activate
 
+.. note::
+
+   There is a soft link deployed at ``/home/scrd102/cccma_libs/imsi/latest`` that will point to
+   the latest version deployed on the U2 platform. This can be activated via:
+
+   .. code-block:: bash
+
+      source /home/scrd102/cccma_libs/imsi/latest/bin/activate
+
+   Use this if you wish to always be pulling the latest version **but note that versions will change**.
+   Look at environments deployed beside the ``latest`` softlink for specific version, or
+   refer to ``IMSI_VENV`` from your run's ``config/shell_parameters`` if you use the same env
+   originally used on the run.
+
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
 overview of how the tools work.
+
 
 Setup a test run
 ##################
@@ -257,7 +272,7 @@ and adds the ability to create aliases to limit the column length of the tables.
 .. code-block:: text
 
     # table.csv
-    runid, uicefac, facacc
+    setup:runid, uicefac, facacc
     myrun01, 4078.0351998582, 9.15046755786538
     myrun02, 4084.30063527445, 14.0613122621687
     myrun03, 3935.17992548678, 11.5656114129704
