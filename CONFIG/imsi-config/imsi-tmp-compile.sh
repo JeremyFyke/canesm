@@ -317,7 +317,12 @@ function check_CanAM_compilation_and_store_execs(){
        if (( tool_exists == 1 )); then
           exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
           exec_path=$(readlink -f $exec_path)
-          store_exec $WRK_DIR/bin $exec_path ${fst_tool}
+          if [ "${fst_tool}" == "canam_fst2nc" ]; then
+             store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
+             ( cd $WRK_DIR/bin; rm -f ${fst_tool}; ln -s $EXEC_STORAGE_DIR/${fst_tool} ${fst_tool}; )
+          else
+             store_exec $WRK_DIR/bin $exec_path ${fst_tool}
+          fi
           echo "Built ${fst_tool}"
        else
           echo "Failed to build ${fst_tool}!"
@@ -547,7 +552,7 @@ if (( compile_coupler == 1)); then
     ( compile_CanCPL  > $cancpl_bld_log 2>&1)  &
 fi
 if (( compile_nemo == 1 )); then
-    echo "  compiling Ocean ..."
+    echo "  compiling XIOS+Ocean ..."
     ( compile_CanNEMO > $cannemo_bld_log 2>&1) &
 fi
 if (( compile_candiag == 1 )); then

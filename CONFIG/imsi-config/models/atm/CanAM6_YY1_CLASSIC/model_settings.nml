@@ -79,7 +79,7 @@
 
  &gem_cfgs
   phy_rstr_anydate_l = .false.
-  Tr3d_list_S = 'HU,hzd=1,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
+  Tr3d_list_S = 'HU,hzd=0,mono=1,mass=1,min=1.0e-20,intp=BICUBH_QV',
 /
 
  &dyn_fisl
@@ -94,10 +94,13 @@
 /
 
  &hvdif
-  Hzd_pwr         = 4          , Hzd_lnr       = 0.10
-  Hzd_pwr_theta   = 6          , Hzd_lnr_theta = 0.01
-  Hzd_pwr_tr      = 2          , Hzd_lnr_tr    = 0.03
-  Vspng_coeftop   = 3000000.   , Vspng_nk      = 6  
+  Hzd_smago_param = 0.2,         Hzd_smago_prandtl = 2.5,
+  Hzd_smago_fric_heat=1.0,
+  Vspng_coeftop   = 3000000.   , Vspng_nk      = 6
+
+  Eq_sponge       = 50.0, 46.6, 38.3, 28.2, 18.4, 10.4, 4.6, 1.1
+
+  P_lmvd_weigh_high_lat = 0.0  ,
 /
 
  &inp
@@ -131,8 +134,8 @@
 /
 
 &canam_gem_cfgs
- zt = 0.0,
- zu = 0.0,
+ zt = 2.0,
+ zu = 10.0,
  cplocn_l = .true.
  biogeochem_l = .true.
  phy_fst_restart_l = .true.
@@ -218,7 +221,7 @@
       tracers_inp_list = ' ',
 
       ! Variables related to hybrid transfer for moisture
-      sref=   1.0e-12,
+      sref=   7.27E-3,
       spow=        1.,
       itrvarc="QHYB",
       moistc="QHYB",
@@ -446,6 +449,13 @@ tr_min=1.0e-20,
       pp_vtau_background = 1.0E-4              ! Target background stratospheric optical depth at 550 nm, unitless
       pp_ext_sa_background = 14.0E-5           ! Target background stratospheric extinction at 550 nm, m^-1
       pp_e_folding_strat_aerosol = 31536000.0  ! e-folding for decay of stratospheric aerosols. Default value is 1 year, seconds
+
+      ! Settings for the "moon layer" in the radiation code
+      pp_moon_layer_CO2_fac = 1.0 ! Scaling factor for CO2 in moon layer
+      pp_moon_layer_N2O_fac = 0.2 ! Scaling factor for N2O in moon layer
+      pp_moon_layer_CH4_fac = 0.4 ! Scaling factor for methane in moon layer
+      pp_moon_layer_O3_fac = 0.3  ! Scaling factor for ozone in moon layer
+      pp_moon_layer_Q_fac = 1.0   ! Scaling factor for water vapour in moon layer
 /
 
 ! Adjustable parameters in the parameterizations.  Needs to start with a "ap_"
@@ -453,7 +463,7 @@ tr_min=1.0e-20,
       ! Convection, precipitation, cloud paramters
       ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
       ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
-      ap_facacc = 5.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
+      ap_facacc = 5.0               ! Accretion rate factor for ipam .eq.0 in cond11.f
       ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
       ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
       ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
