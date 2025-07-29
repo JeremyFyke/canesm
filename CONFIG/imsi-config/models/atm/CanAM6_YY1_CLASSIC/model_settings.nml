@@ -221,7 +221,7 @@
       tracers_inp_list = ' ',
 
       ! Variables related to hybrid transfer for moisture
-      sref=   7.27E-3,
+      sref=   1.0e-12,
       spow=        1.,
       itrvarc="QHYB",
       moistc="QHYB",
@@ -525,9 +525,9 @@ tr_min=1.0e-20,
       ap_seaice_cons = 0.3054645  ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
       ap_seaice_coni = 2.25       ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
 
-      ! Aerosols
-      ap_aero_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
-
+      ! Dust emission
+      ap_dust_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
+      ap_dust_soil_moisture_threshold = 0.25  ! soil moisture threshold for dust emissions \f$[]\f$
 /
 
 ! Parameters for CTEM

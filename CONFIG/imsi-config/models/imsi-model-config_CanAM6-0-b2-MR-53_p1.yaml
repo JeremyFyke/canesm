@@ -33,8 +33,8 @@ models:
               ap_gwd_fcrit: 0.35
               ap_gwd_gphil: 2.0
             phys_options:
-              scheme_deep_conv: ZM
-              scheme_shallow_conv: VSM
+              scheme_deep_conv: AED
+              scheme_shallow_conv: AM
               agcm_classic: .true.
               specified_co2: .true. 
             job_options:
