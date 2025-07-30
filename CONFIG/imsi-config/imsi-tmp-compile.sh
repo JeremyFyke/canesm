@@ -418,7 +418,7 @@ function compile_CanNEMO(){
             %NCDF_LIB           ${LDFLAGS_NETCDF}
 
             %XIOS_INC           ${FFLAGS_INCLUDE_XIOS}
-            %XIOS_LIB           ${LDFLAGS_XIOS}
+            %XIOS_LIB           ${LDFLAGS_XIOS} ${LDFLAGS_XIOS_C}
 
             %CPP                cpp
             %FC                 ${FC}
@@ -434,7 +434,7 @@ function compile_CanNEMO(){
             %USER_LIB           %NCDF_LIB %XIOS_LIB
 
             %CC                 ${CC}
-            %CFLAGS             ${CFLAGS}
+            %CFLAGS             ${CFLAGS_BASE}
         " | sed 's/^[ ]*//' >> $target_fcm_file
     }
     function _create_xios_fcm_template(){
@@ -469,18 +469,18 @@ function compile_CanNEMO(){
 
             %BASE_CFLAGS    
 
-            %PROD_CFLAGS    -O2 -mp1 -xCORE-AVX512 
-            %DEV_CFLAGS     -O2
-            %DEBUG_CFLAGS   -O0 -g 
+            %PROD_CFLAGS    ${CFLAGS_PROD_XIOS}
+            %DEV_CFLAGS     ${CFLAGS_DEV_XIOS}
+            %DEBUG_CFLAGS   ${CFLAGS_DEBUG_XIOS}
 
-            %BASE_FFLAGS    -free -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -traceback -assume buffered_stdout,protect_parens -convert big_endian -r8 -align array64byte
+            %BASE_FFLAGS    ${FFLAGS_BASE_XIOS}
 
-            %PROD_FFLAGS    -O2
-            %DEV_FFLAGS     -O2
-            %DEBUG_FFLAGS   ${FFLAGS_DEBUG}
+            %PROD_FFLAGS    ${FFLAGS_PROD_XIOS}
+            %DEV_FFLAGS     ${FFLAGS_DEV_XIOS}
+            %DEBUG_FFLAGS   ${FFLAGS_DEBUG_XIOS}
 
             %BASE_INC       -D__NONE__
-            %BASE_LD        -lstdc++ ${LDFLAGS_NETCDF}
+            %BASE_LD        ${LDFLAGS_XIOS_C} ${LDFLAGS_NETCDF}
 
             %CPP            cpp
             %FPP            cpp -P

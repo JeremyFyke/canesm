@@ -55,6 +55,23 @@ compilers:
         INCLUDE_ESMF: []
         INCLUDE_XIOS:
           - -I\${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/inc
+        BASE_XIOS:
+          - -free 
+          - -fpp 
+          - -D_IMPI_=4
+          - -Qoption,link,--noinhibit-exec
+          - -list
+          - -traceback
+          - -assume buffered_stdout,protect_parens
+          - -convert big_endian
+          - -r8
+          - -align array64byte
+        PROD_XIOS:
+          - -O2
+        DEV_XIOS:
+          - -O2
+        DEBUG_XIOS:
+          - -O0 -g
       LDFLAGS:
         DEFAULT: []
         OPENMP:
@@ -64,10 +81,12 @@ compilers:
         XIOS:
           - -L\${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/lib
           - -lxios
+        XIOS_C:
           - -lstdc++
     c:
       CC: ''
-      CFLAGS: []
+      CFLAGS: 
+        BASE: []
   intel-u2:
     implementation: intel
     inherits_from: intel-base
@@ -105,7 +124,17 @@ compilers:
     c:
       CC: icc
       CFLAGS:
-        - -O0
+        BASE:
+          - -O0
+        PROD_XIOS:
+          - -O2
+          - -mp1
+          - -xCORE-AVX512
+        DEV_XIOS:
+          - -O2
+        DEBUG_XIOS:
+          - -O0
+          - -g
   intel-drac-niagara:
     implementation: intel
     inherits_from: intel-base
