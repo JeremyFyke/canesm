@@ -8,7 +8,7 @@ experiments:
     model_type: ESM
     inherits_from: ''
     start_time: '1850'
-    end_time: '2450'
+    end_time: '2350'
     parent_runid: none
     parent_branch_time: 0000_m12
     ocean_from_initialization: 'on'

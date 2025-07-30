@@ -542,10 +542,10 @@ function compile_CanNEMO(){
     cp ${WRK_DIR}/config/arch-nemo-imsi.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/arch/CCCMA/
 
     _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.fcm
-    cp ${WRK_DIR}/config/arch-nemo-imsi.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/arch/
+    cp ${WRK_DIR}/config/arch-xios-imsi.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/arch/
 
     _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.path
-    cp ${WRK_DIR}/config/arch-nemo-imsi.path ${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/arch/
+    cp ${WRK_DIR}/config/arch-xios-imsi.path ${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/arch/
 
     # build array of arguments for build nemo
     ARGS=( )
@@ -558,7 +558,7 @@ function compile_CanNEMO(){
     ARGS+=( refcfg=$CanNEMO_CONFIG )
     ARGS+=( nemo_arch=nemo-imsi )
     ARGS+=( xios_arch=xios-imsi )
-    ARGS+=( xios_comp_np=8 xios_comp=0 )
+    ARGS+=( xios_comp_np=8 xios_comp=1 )
     ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
     build-nemo -s "move" -p $EXEC_STORAGE_DIR "${ARGS[@]}"
     return 0
