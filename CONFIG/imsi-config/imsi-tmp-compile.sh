@@ -319,7 +319,6 @@ function check_CanAM_compilation_and_store_execs(){
           exec_path=$(readlink -f $exec_path)
           if [ "${fst_tool}" == "canam_fst2nc" ]; then
              store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
-             ( cd $WRK_DIR/bin; rm -f ${fst_tool}; ln -s $EXEC_STORAGE_DIR/${fst_tool} ${fst_tool}; )
           else
              store_exec $WRK_DIR/bin $exec_path ${fst_tool}
           fi
@@ -389,7 +388,7 @@ function compile_CanNEMO(){
     # NOTES:
     #   - hard coded the switch to avoid trying to compile detached xios
 
-    function _create_fcm_template(){
+    function _create_nemo_fcm_template(){
 		# Convert a shell-like compilation template to the fcm format for NEMO
 		# Certain FLAGS are assumed to be in the input compilation template.
 		#
@@ -438,12 +437,115 @@ function compile_CanNEMO(){
             %CFLAGS             ${CFLAGS}
         " | sed 's/^[ ]*//' >> $target_fcm_file
     }
+    function _create_xios_fcm_template(){
+		# Convert a shell-like compilation template to the fcm format for NEMO
+		# Certain FLAGS are assumed to be in the input compilation template.
+		#
+		# The first input is the compilation template name / path
+		# The second input the the fcm template output name / path
+		#
+		# This could also be expanded to key of repo/debug settings, like the mkmf templates
+        local comp_template=$1
+        local target_fcm_file=$2
+		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
+		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" )
+
+		# The compilation template variables need to be quoted to use in shell
+		sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > .tmp_compilation_template_bash
+		source .tmp_compilation_template_bash
+		rm .tmp_compilation_template_bash
+
+        # make sure we have the information we need
+		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
+
+        # create the fcm file!
+		touch $target_fcm_file
+		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
+
+        echo "
+            %CCOMPILER      mpicxx
+            %FCOMPILER      ${FC}
+            %LINKER         ${LD}
+
+            %BASE_CFLAGS    
+
+            %PROD_CFLAGS    -O2 -mp1 -xCORE-AVX512 
+            %DEV_CFLAGS     -O2
+            %DEBUG_CFLAGS   -O0 -g 
+
+            %BASE_FFLAGS    -free -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -traceback -assume buffered_stdout,protect_parens -convert big_endian -r8 -align array64byte
+
+            %PROD_FFLAGS    -O2
+            %DEV_FFLAGS     -O2
+            %DEBUG_FFLAGS   ${FFLAGS_DEBUG}
+
+            %BASE_INC       -D__NONE__
+            %BASE_LD        -lstdc++ ${LDFLAGS_NETCDF}
+
+            %CPP            cpp
+            %FPP            cpp -P
+            %MAKE           make
+        " | sed 's/^[ ]*//' >> $target_fcm_file
+    }
+    function _create_xios_path_template(){
+		# Convert a shell-like compilation template to the fcm format for NEMO
+		# Certain FLAGS are assumed to be in the input compilation template.
+		#
+		# The first input is the compilation template name / path
+		# The second input the the fcm template output name / path
+		#
+		# This could also be expanded to key of repo/debug settings, like the mkmf templates
+        local comp_template=$1
+        local target_path_file=$2
+		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
+		[[ -f "$target_path_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output path file $target_path_file" )
+
+		# The compilation template variables need to be quoted to use in shell
+		sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > .tmp_compilation_template_bash
+		source .tmp_compilation_template_bash
+		rm .tmp_compilation_template_bash
+
+        # make sure we have the information we need
+		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
+
+        # create the path file!
+		touch $target_path_file
+		[[ -f "$target_path_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_path_file" ; exit 1 )
+
+        echo "
+            NETCDF_INCDIR=\"${FFLAGS_NETCDF}\"
+            NETCDF_LIBDIR=\"\"
+            NETCDF_LIB=\"${LDFLAGS_NETCDF}\"
+
+            MPI_INCDIR=\"\"
+            MPI_LIBDIR=\"\"
+            MPI_LIB=\"\"
+
+            HDF5_INCDIR=\"\"
+            HDF5_LIBDIR=\"\"
+            HDF5_LIB=\"\"
+
+            BOOST_INCDIR=\"\"
+            BOOST_LIBDIR=\"\"
+            BOOST_LIB=\"\"
+
+            OASIS_INCDIR=\"\"
+            OASIS_LIBDIR=\"\"
+            OASIS_LIB=\"\"
+        " | sed 's/^[ ]*//' >> $target_path_file
+    }
     local ARGS
     local nemo_config_path
 
     # generate fcm template file and place in appropriate location
-    _create_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-imsi.fcm
-    cp ${WRK_DIR}/config/arch-imsi.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/arch/CCCMA/
+    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-nemo-imsi.fcm
+    cp ${WRK_DIR}/config/arch-nemo-imsi.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/arch/CCCMA/
+
+    _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.fcm
+    cp ${WRK_DIR}/config/arch-nemo-imsi.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/arch/
+
+    _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.path
+    cp ${WRK_DIR}/config/arch-nemo-imsi.path ${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/arch/
 
     # build array of arguments for build nemo
     ARGS=( )
@@ -454,8 +556,8 @@ function compile_CanNEMO(){
     ARGS+=( exec=$CanNEMO_EXEC )
     ARGS+=( cfg=$CanNEMO_CONFIG )
     ARGS+=( refcfg=$CanNEMO_CONFIG )
-    ARGS+=( nemo_arch=imsi )
-    ARGS+=( xios_arch="" )
+    ARGS+=( nemo_arch=nemo-imsi )
+    ARGS+=( xios_arch=xios-imsi )
     ARGS+=( xios_comp_np=8 xios_comp=0 )
     ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
     build-nemo -s "move" -p $EXEC_STORAGE_DIR "${ARGS[@]}"

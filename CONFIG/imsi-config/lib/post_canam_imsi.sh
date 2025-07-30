@@ -52,6 +52,9 @@ done
 tracers_info_file=$(find ${gem_output_dir}/cfg_0000 -name "TRACERS_INFO" | head -n 1)
 mv $tracers_info_file .
 
+#Save a copy of the output setting file, for use in post-processing script(s)
+cp ${gem_config_dir}/output_settings ./
+
 # Raw Gem Output 
 mkdir GEM_OUTPUT
 mv ${gem_output_dir}/cfg_0000/laststep_* GEM_OUTPUT
