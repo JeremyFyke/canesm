@@ -58,4 +58,4 @@ models:
           AGCMRS: \${model_rs}agcmrs
           TRACERS_INFO: \${model_rs}tracers_info
           GEM_OUTPUT: \${model}tiled_gem
-          output_settings: ${model_rs}canamg_outcfg
+          output_settings: \${model_rs}canamg_outcfg
