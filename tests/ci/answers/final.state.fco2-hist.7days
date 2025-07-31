@@ -1,5 +1,9 @@
-u now array at run finalization chksum=0128557095 Global min=  -0.9334052837178054E+00 Global max=   0.1068211727919259E+01
-v now array at run finalization chksum=0129205197 Global min=  -0.1144944170094042E+01 Global max=   0.1115429204519292E+01
-w now array at run finalization chksum=0131038749 Global min=  -0.1768966505327489E-02 Global max=   0.7886870573153354E-03
-T now array at run finalization chksum=0119779455 Global min=  -0.4177613624496854E+01 Global max=   0.3417257032181950E+02
-S now array at run finalization chksum=0104040763 Global min=   0.5041402346274080E+01 Global max=   0.4162388383455871E+02
+u now array at run finalization chksum=0128574900 Global min=  -0.9523770396212039E+00 Global max=   0.8860284416845857E+00
+v now array at run finalization chksum=0129217690 Global min=  -0.9373608557153525E+00 Global max=   0.1085739937394848E+01
+w now array at run finalization chksum=0131046741 Global min=  -0.1755438846731240E-02 Global max=   0.7890122151875327E-03
+T now array at run finalization chksum=0119778306 Global min=  -0.4174201938308076E+01 Global max=   0.3413730860038768E+02
+S now array at run finalization chksum=0104040341 Global min=   0.3287308471925162E+00 Global max=   0.4162416369007894E+02
+DIC now array at run finalization chksum=0128532027 Global min=   0.1757904589145367E-04 Global max=   0.2473079588405330E-02
+TAL now array at run finalization chksum=0130954381 Global min=   0.2252897180765590E-04 Global max=   0.2625053900231170E-02
+DOX now array at run finalization chksum=0128698737 Global min=   0.0000000000000000E+00 Global max=   0.4637143279652386E-03
+NO3 now array at run finalization chksum=0127828287 Global min=   0.0000000000000000E+00 Global max=   0.4663499721921684E-03

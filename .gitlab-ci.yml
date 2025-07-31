@@ -7,6 +7,7 @@ stages:
     - compare_outputs
     - cleanup
 
+
 # NOTE: we generally use tests/ci/ci.conf for global config vars, but we need to
 #   define SOURCE_REPO_STORAGE_DIR here as we need to first clone the code there
 #
@@ -16,7 +17,7 @@ stages:
 #   using the already cloned code
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
-    SOURCE_REPO_STORAGE_DIR: '/home/scrd105/CanESM-CI-Repos'
+    SOURCE_REPO_STORAGE_DIR: '/home/$_USER/CanESM-CI-Repos' # _USER has to be set in the repo CI/CD settings
 
 # Setup the source repository
 init:
@@ -160,6 +161,92 @@ run-ESM-piControl:
 comp-ans-ESM-piControl:
     <<: *ESM-piControl_config
     <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~~~~~
+# ESM-HISTORICAL TEST
+#~~~~~~~~~~~~~~~~~~~~~
+.ESM-historical_config_template: &ESM-historical_config
+   variables:
+       IDENTIFIER: hist
+       RUN_CONFIG: ESM
+       RUNMODE: NEMO-AGCM-hist
+       START_YEAR: 1850
+       RESTART_RUNID: esm53-p53-b2
+       RESTART_BRANCH_TIME: 1000_m12
+
+setup-ESM-historical:
+   <<: *ESM-historical_config
+   <<: *setup_definition
+
+build-ESM-historical:
+   <<: *ESM-historical_config
+   <<: *build_definition
+
+run-ESM-historical:
+   <<: *ESM-historical_config
+   <<: *run_definition
+
+comp-ans-ESM-historical:
+   <<: *ESM-historical_config
+   <<: *compare_answers_definition
+
+
+#~~~~~~~~~~~~~~~~~~~~~
+# ESM-1ppy TEST
+#~~~~~~~~~~~~~~~~~~~~~
+.ESM-1ppy_config_template: &ESM-1ppy_config
+   variables:
+       IDENTIFIER: 1ppy
+       RUN_CONFIG: ESM
+       RUNMODE: NEMO-AGCM-1ppy
+       START_YEAR: 1850
+       RESTART_RUNID: esm53-p53-b2
+       RESTART_BRANCH_TIME: 1000_m12
+
+setup-ESM-1ppy:
+   <<: *ESM-1ppy_config
+   <<: *setup_definition
+
+build-ESM-1ppy:
+   <<: *ESM-1ppy_config
+   <<: *build_definition
+
+run-ESM-1ppy:
+   <<: *ESM-1ppy_config
+   <<: *run_definition
+
+comp-ans-ESM-1ppy:
+   <<: *ESM-1ppy_config
+   <<: *compare_answers_definition
+
+
+#~~~~~~~~~~~~~~~~~~~~~
+# ESM-4xCO2 TEST
+#~~~~~~~~~~~~~~~~~~~~~
+.ESM-4xCO2_config_template: &ESM-4xCO2_config
+   variables:
+       IDENTIFIER: 4xco2
+       RUN_CONFIG: ESM
+       RUNMODE: NEMO-AGCM-4xCO2
+       START_YEAR: 1850
+       RESTART_RUNID: esm53-p53-b2
+       RESTART_BRANCH_TIME: 1000_m12
+
+setup-ESM-4xCO2:
+   <<: *ESM-4xCO2_config
+   <<: *setup_definition
+
+build-ESM-4xCO2:
+   <<: *ESM-4xCO2_config
+   <<: *build_definition
+
+run-ESM-4xCO2:
+   <<: *ESM-4xCO2_config
+   <<: *run_definition
+
+comp-ans-ESM-4xCO2:
+   <<: *ESM-4xCO2_config
+   <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~
 # ESM-HISTORICAL TEST
@@ -356,3 +443,4 @@ run-OMIP:
 comp-ans-OMIP:
     <<: *OMIP_config
     <<: *compare_answers_definition
+
