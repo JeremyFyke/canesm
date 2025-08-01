@@ -9,34 +9,35 @@ machines:
     supported_compilers:
     - intel-drac-niagara
     default_compiler: intel-drac-niagara
-    modules:
-      all:
-        load:
-        - CCEnv arch/avx512
-        - StdEnv/2020
-        - intel/2020.1.217
-        - openmpi/4.0.3
-        - netcdf-fortran-mpi/4.5.2
-        - esmf/8.0.1
-        - cdo/2.0.5
-        unload: []
-      intel:
-        load: []
-    environment_variables:
-      all:
-        ATP_ENABLED: '1'
-        FOR_IGNORE_EXCEPTIONS: 'true'
-        F_UFMTENDIAN: big
-        OMP_STACKSIZE: 1G
-        FORT_BUFFERED: 'TRUE'
-        BUFFERED: 'yes'
-        KMP_AFFINITY: disabled
-        PMI_NO_FORK: '1'
-        CANESM_UDUNITS_INSTALL_DIR: /home/c/cp4c/cp4c/cp4c/cp4c/reference_libs/udunits-1.12.11
-        PYCMOR_DEPS: /home/c/cp4c/cp4c/cp4c/cp4c/canesm_deps/pycmor/pycmor_deps
-    environment_commands:
-      all:
-        ulimit: '-all -s unlimited || :'
+    computational_environment:
+      modules:
+        all:
+          load:
+          - CCEnv arch/avx512
+          - StdEnv/2020
+          - intel/2020.1.217
+          - openmpi/4.0.3
+          - netcdf-fortran-mpi/4.5.2
+          - esmf/8.0.1
+          - cdo/2.0.5
+          unload: []
+        intel:
+          load: []
+      environment_variables:
+        all:
+          ATP_ENABLED: '1'
+          FOR_IGNORE_EXCEPTIONS: 'true'
+          F_UFMTENDIAN: big
+          OMP_STACKSIZE: 1G
+          FORT_BUFFERED: 'TRUE'
+          BUFFERED: 'yes'
+          KMP_AFFINITY: disabled
+          PMI_NO_FORK: '1'
+          CANESM_UDUNITS_INSTALL_DIR: /home/c/cp4c/cp4c/cp4c/cp4c/reference_libs/udunits-1.12.11
+          PYCMOR_DEPS: /home/c/cp4c/cp4c/cp4c/cp4c/canesm_deps/pycmor/pycmor_deps
+      environment_commands:
+        all:
+          ulimit: '-all -s unlimited || :'
     sequencers:
     - iss
     default_sequencing_suffix: niagara
