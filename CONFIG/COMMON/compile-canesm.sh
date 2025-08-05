@@ -489,7 +489,7 @@ if (( compile_coupler == 1)); then
     build_pids="$build_pids $!:CPL"
 fi
 if (( compile_nemo == 1 )); then
-    echo "  compiling Ocean ..."
+    echo "  compiling XIOS+Ocean ..."
     ( compile_CanNEMO > $cannemo_bld_log 2>&1) &
     build_pids="$build_pids $!:OCN"
 fi
