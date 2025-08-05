@@ -303,6 +303,13 @@
       pp_vtau_background = 1.0E-4              ! Target background stratospheric optical depth at 550 nm, unitless
       pp_ext_sa_background = 14.0E-5           ! Target background stratospheric extinction at 550 nm, m^-1
       pp_e_folding_strat_aerosol = 31536000.0  ! e-folding for decay of stratospheric aerosols. Default value is 1 year, seconds
+
+      ! Settings for the "moon layer" in the radiation code
+      pp_moon_layer_CO2_fac = 1.0 ! Scaling factor for CO2 in moon layer
+      pp_moon_layer_N2O_fac = 0.2 ! Scaling factor for N2O in moon layer
+      pp_moon_layer_CH4_fac = 0.4 ! Scaling factor for methane in moon layer
+      pp_moon_layer_O3_fac = 0.3  ! Scaling factor for ozone in moon layer
+      pp_moon_layer_Q_fac = 1.0   ! Scaling factor for water vapour in moon layer
 /
 
 ! Adjustable parameters in the parameterizations.  Needs to start with a "ap_"
@@ -373,8 +380,9 @@
       ap_seaice_cons = 0.3054645  ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
       ap_seaice_coni = 2.25       ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
 
-      ! Aerosols
-      ap_aero_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
+      ! Dust emission
+      ap_dust_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
+      ap_dust_soil_moisture_threshold = 0.25  ! soil moisture threshold for dust emissions \f$[]\f$
 
 /
 
@@ -578,7 +586,7 @@
   Lclcalipso=.true.      ! Cloud amount profile from lidar
   Lclcalipsoliq=.true.   ! Cloud phase profiles from lidar
   Lclcalipsoice=.true.
-  Lclcalipsoun=.true.
+  Lclcalipsoun=.false.
   Lclcalipsotmp=.false.
   Lclcalipsotmpliq=.false.
   Lclcalipsotmpice=.false.
@@ -596,12 +604,12 @@
   Lclmcalipsoice=.true.
   Lclhcalipsoice=.true.
   Lcltcalipsoice=.true.
-  Lclhcalipsoun=.true.
-  Lcllcalipsoun=.true.
-  Lclmcalipsoun=.true.
-  Lclhcalipsoun=.true.
-  Lcltcalipsoun=.true.
-  LparasolRefl=.true.    ! Parasol reflectances at 5 angles
+  Lclhcalipsoun=.false.
+  Lcllcalipsoun=.false.
+  Lclmcalipsoun=.false.
+  Lclhcalipsoun=.false.
+  Lcltcalipsoun=.false.
+  LparasolRefl=.false.    ! Parasol reflectances at 5 angles
   LcfadLidarsr532=.false. ! Backscatter-height histogram
 
 ! CloudSat
@@ -637,9 +645,9 @@
   Lpctmodis=.true.        ! Cloud top pressure
   Llwpmodis=.true.        ! Liquid water path
   Liwpmodis=.true.        ! Ice water path
-  Lclmodis=.true.         ! Pressure-tau histogram
-  Lcrimodis=.true.        ! Tau-ice particle radius histogram
-  Lcrlmodis=.true.        ! Tau-liquid particle radius histogram
+  Lclmodis=.false.         ! Pressure-tau histogram
+  Lcrimodis=.false.        ! Tau-ice particle radius histogram
+  Lcrlmodis=.false.        ! Tau-liquid particle radius histogram
 
   Llcdncmodis=.true.      ! Liquid cloud droplet number concentration
   Lsimplereffmodis=.false. ! How to compute effective radii in the MODIS simulator
