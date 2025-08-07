@@ -69,7 +69,12 @@ compilers:
           - -lstdc++
     c:
       CC: ''
-      CFLAGS: []
+      MPICC: ''
+      CFLAGS:
+        DEFAULT: []
+        OPT: []
+        REPRO: []
+        DEBUG: []
   intel-u2:
     implementation: intel
     inherits_from: intel-base
@@ -107,8 +112,17 @@ compilers:
           - -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm
     c:
       CC: icc
+      MPICC: mpicc  
       CFLAGS:
-      - -O0
+        DEFAULT:
+          - -O0
+        OPT:
+          - -O2 -mp1 -xCORE-AVX512
+        REPRO:
+          - -O2
+        DEBUG:
+          - -O0 -g
+
   intel-drac-niagara:
     implementation: intel
     inherits_from: intel-base
@@ -140,3 +154,13 @@ compilers:
         - -lnetcdff
     c:
       CC: cc
+      MPICC: mpicc  
+      CFLAGS:
+        DEFAULT:
+          - -O0
+        OPT:
+          - -O2 -mp1 -xCORE-AVX512
+        REPRO:
+          - -O2
+        DEBUG:
+          - -O0 -g
