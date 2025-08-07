@@ -1,3 +1,5 @@
+- 2025-08-07
+   - a host of changes to synchronize CanCPL code base with develop_canesm branch (!930)
 - 2025-07-11
    - adjustment to the coupler to account for heat content of E-P-R, now applied over the ocean when sea ice is present. 
 - 2025-07-10:
