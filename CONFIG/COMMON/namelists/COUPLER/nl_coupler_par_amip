@@ -2,7 +2,6 @@
   ! The following values are static over the course of a run and only needed by the coupler exec
   env_runid = "default"                   ! The model's runid
   windstress_remap = "bilinear"           ! The regridding option to use for windstress
-  landfrac_bug = .false.                  ! If true, retain the CanESM5, p1 land fraction errors in Antarctica
   cpl_rs_abort_if_missing_field = .false. ! If true, error out if the restart file is missing a field
   bulk_in_cpl = .false.                   ! If true, calculate fluxes within the coupler using the bulk formulae
   zero_runoff_sent_to_ocean = .false.     ! If true, runoff will be set to zero within the coupler

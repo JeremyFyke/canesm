@@ -1,4 +1,7 @@
 ## 2025 Work on CanESM5-3
+- 2025-08-07
+   - a host of changes to synchronize CanCPL code base with v6.0_release branch (!931)
+
 - 2025-06-25:
    - patch bug in the agcm rtds that would cause classic rtds to fail to find nccrip
         (see CCCma_tools commit: https://gitlab.science.gc.ca/CanESM/CCCma_tools/-/commit/ef859271e949205c44fd6f79639bebd6d478543e)
