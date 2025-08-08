@@ -129,16 +129,22 @@ echo "compile_nemo=$compile_nemo"
 # NOTE imsi - not used
 case $optimization_level in
     'debug'|'none')
-        MAKE_CMD="make DEBUG=1"
-        nemo_opt_suffix="-debug"
+        agcm_mode="DEBUG=1"
+        cpl_mode="DEBUG=1"
+        nemo_mode="--debug"
+        xios_mode="--debug"
         ;;
     'repro')
-        MAKE_CMD="make REPRO=1"
-        nemo_opt_suffix="-repro"
+        agcm_mode="REPRO=1"
+        cpl_mode="REPRO=1"
+        nemo_mode="--repro"
+        xios_mode="--dev"
         ;;
     'opt'|'default')
-        MAKE_CMD="make OPT=1"
-        nemo_opt_suffix=""
+        agcm_mode="OPT=1"
+        cpl_mode="OPT=1"
+        nemo_mode="--prod"
+        xios_mode="--prod"
         ;;
     *)
         echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
@@ -251,7 +257,7 @@ if (( compile_atmos == 1 )) ; then
 
     # compile and place into background
     (   cd $AGCM_build_dir;                                                     \
-        make AGCM_32BIT=1 MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template         \
+        make $agcm_mode AGCM_32BIT=1 MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template         \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
              && echo '  CanAM:Compilation Succeed' || (echo '  CanAM:Compilation failed' ; nb_error+=1 )
     ) &
@@ -270,7 +276,7 @@ if (( compile_cpl == 1 )) ; then
 
     # compile and place into background
     (   cd $CPL_build_dir;                                                      \
-             make MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template     \
+             make $cpl_mode MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template     \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
              && echo '  CanCPL:Compilation Succeed' || ( echo '  CanCPL:Compilation failed' ; nb_error+=1 )
     ) &
@@ -287,16 +293,38 @@ function make_to_fcm_template_nemo () {
 
     [ -f "$1" ] || ( echo "make to_fcm: Input file $1 does not exist. Specify input as first arg" ; exit 1 )
     [ -f "$2" ] && ( echo "make to_fcm:  Warning, overwriting output fcm file $2" )
+    nemo_mode="$3"
+    # Set nemo_mode based on third argument
+    if [ -z "$nemo_mode" ]; then
+         echo "make to_fcm:  Warning, nemo_mode not defined, set to --prod by default"
+        nemo_mode="--prod"
+    fi
 
     # The compilation template variables need to be quoted to use in shell
     sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > tmp_compilation_template_bash
     source tmp_compilation_template_bash
     rm tmp_compilation_template_bash
 
-    [ -z ${FFLAGS_DEFAULT_NEMO+x} ] && ( echo "make to_fcm: Input file $1 does not contain FFLAGS_NEMO, but these are required" ; exit 1 )
+    [ -z ${FFLAGS_DEFAULT_NEMO+x} ] && ( echo "make to_fcm: Input file $1 does not contain FFLAGS_DEFAULT_NEMO, but these are required" ; exit 1 )
 
     touch $2
     [ -f "$2" ] || ( echo "make to_fcm:  Could not create output file $2" ; exit 1 )
+    
+    # Set FFLAGS based on nemo_mode
+    case "$nemo_mode" in
+        --prod)
+            FFLAGS_NEMO="${FFLAGS_DEFAULT_NEMO}"
+        ;;
+        --repro)
+            FFLAGS_NEMO="${FFLAGS_REPRO_NEMO}"
+        ;;
+        --debug)
+            FFLAGS_NEMO="${FFLAGS_DEBUG_NEMO}"
+        ;;
+        *)
+            FFLAGS_NEMO="${FFLAGS_DEFAULT_NEMO}"
+        ;;
+    esac
 
 cat > $2 << EOM
 %NCDF_INC           ${FFLAGS_NETCDF}
@@ -305,8 +333,8 @@ cat > $2 << EOM
 %XIOS_LIB           ${LDFLAGS_XIOS}
 %CPP                cpp
 %FC                 ${FC}
-%FCFLAGS            ${FFLAGS_DEFAULT_NEMO}
-%FFLAGS             ${FFLAGS_DEFAULT_NEMO}
+%FCFLAGS            ${FFLAGS_NEMO}
+%FFLAGS             ${FFLAGS_NEMO}
 %LD                 ${LD}
 %LDFLAGS            ${LDFLAGS_DEFAULT_NEMO}
 %FPPFLAGS           -P -traditional
@@ -394,8 +422,8 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=(    cfg=${CanNEMO_CONFIG} )
     nemo_opts+=(    nemo_arch=imsi-nemo )
     nemo_opts+=(    util_arch=${WRK_DIR}/config/compilation_template)
-    nemo_opts+=( xios_arch=imsi-xios )
-    nemo_opts+=( xios_comp_np=8 xios_comp=0 )
+    nemo_opts+=( xios_arch=imsi-xios xios_mode=${xios_mode} )
+    nemo_opts+=( xios_comp_np=8 xios_server=0 )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
