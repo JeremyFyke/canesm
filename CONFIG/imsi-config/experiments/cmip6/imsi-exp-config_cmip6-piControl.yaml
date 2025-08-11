@@ -1,0 +1,15 @@
+experiments:
+  cmip6-piControl:
+    experiment_id: piControl
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    model_type: ESM
+    inherits_from: ''
+    start_time: '1001'
+    end_time: '1300'
+    parent_runid: esm53-p53-b2
+    parent_branch_time: 1000_m12
+    supported_models:
+      - canesm53_b1_p1
+    components: {}

@@ -1,8 +1,37 @@
 ## 2025 Work on CanESM5-3
+- 2025-06-25:
+   - patch bug in the agcm rtds that would cause classic rtds to fail to find nccrip
+        (see CCCma_tools commit: https://gitlab.science.gc.ca/CanESM/CCCma_tools/-/commit/ef859271e949205c44fd6f79639bebd6d478543e)
+   - integrate refactor of dust emissions scheme (!812) **BIT PATTERN CHANGING**
+
+- 2025-06-17:
+   - add CLASSIC rtds to CanESM5.3 (!860)
+   - correct unrealistic PAR values in CanNOE (!876)
+   - sync coupler changes from CanESM6 (!898)
+   - make it so nemo xml files are routed through the config directory (!878)
+   - alter the CLASSIC namelist to be easier manipulated by the ensemble tool (!887)
+
+- 2025-06-16:
+   - activate run-off spreading scheme for the southern latitudes to mimic icebergs (!857)
+   - add support for imsi 0.6 (!890)
+
+- 2025-06-12:
+   - add custom fine and coarse dust vars to the cmorization for development runs (!884)
+   - fix subyear chunking (!895)
+
+- 2025-06-09:
+   - re-activate runoff at depth (!863)
+   - add debug lite compilation setting (!879)
+   - fix runoff mass-conservation of the runoff in CanCPL (!864)
+
+- 2025-05-25:
+   - correct bug that was resulting in maestro listing files (!874)
+   - add additional `MAESTRO_*_CLEANUP*` settings to make it so listing/temp dirs can be 
+        cleaned according to different settings (!874)
 
 - 2025-04-15:
-    - correct SIC units in the coupler for AMIP runs (d21fd573)
-    - fix problems in handling restarts with CTEM (2356e028)
+   - correct SIC units in the coupler for AMIP runs (d21fd573)
+   - fix problems in handling restarts with CTEM (2356e028)
 
 - 2025-04-11: 
    - update settings to be more inline with v6.0 (!826)
