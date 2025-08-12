@@ -21,7 +21,6 @@ models:
               scheme_rad: RADDRIV10
               rad_flux_nstrm: 0
               aeromxdata_resoln: LOW
-              switch_new_lltrans: .false.
               scheme_deep_conv: ZM
               scheme_shallow_conv: VSM
 

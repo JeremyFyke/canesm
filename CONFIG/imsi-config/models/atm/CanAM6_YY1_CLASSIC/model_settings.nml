@@ -94,8 +94,9 @@
 /
 
  &hvdif
-  Hzd_smago_param = 0.2,         Hzd_smago_prandtl = 2.5,
-  Hzd_smago_fric_heat=1.0,
+  Hzd_pwr         = 4          , Hzd_lnr       = 0.10
+  Hzd_pwr_theta   = 6          , Hzd_lnr_theta = 0.01
+  Hzd_pwr_tr      = 2          , Hzd_lnr_tr    = 0.03
   Vspng_coeftop   = 3000000.   , Vspng_nk      = 6
 
   Eq_sponge       = 50.0, 46.6, 38.3, 28.2, 18.4, 10.4, 4.6, 1.1
@@ -414,8 +415,6 @@ tr_min=1.0e-20,
       transient_aerosol_emissions = .true.     ! Use transient aerosol emissions (.true.)
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
       emists = .true.                          ! Use prescibed transient anthro + biomass burning aerosol emissions?
-      with_2022_emissions = .true.             ! Use 2022 updated non-transient aerosol emission file
-      switch_new_lltrans = .true.
       fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.) 
 
       ! Affects vertical diffusion
