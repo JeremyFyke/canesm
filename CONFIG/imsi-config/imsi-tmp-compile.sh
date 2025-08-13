@@ -558,7 +558,7 @@ function compile_CanNEMO(){
     ARGS+=( refcfg=$CanNEMO_CONFIG )
     ARGS+=( nemo_arch=nemo-imsi )
     ARGS+=( xios_arch=xios-imsi )
-    ARGS+=( xios_comp_np=8 xios_comp=1 )
+    ARGS+=( xios_comp_np=8 xios_comp=0 )
     ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
     build-nemo -s "move" -p $EXEC_STORAGE_DIR "${ARGS[@]}"
     return 0
