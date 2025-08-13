@@ -135,7 +135,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
   real, intent(inout) :: QSENS (ILG)  !< Sensible heat flux from surface \f$[W m^{-2}] (Q_H)\f$
   real, intent(inout) :: QEVAP (ILG)  !< Latent heat flux from surface \f$[W m^{-2}] (Q_E)\f$
   real, intent(inout) :: EVAP  (ILG)  !< Evaporation rate at surface \f$[kg m^{-2} s^{-1}] (E(0))\f$
-  real, intent(inout) :: TZERO (ILG)  !< Temperature at surface \f$[K] (T(0))\f$
+  real, intent(out)   :: TZERO (ILG)  !< Temperature at surface \f$[K] (T(0))\f$
   real, intent(inout) :: QZERO (ILG)  !< Specific humidity at surface \f$[kg kg^{-1}] (q(0))\f$
   real, intent(inout) :: GZERO (ILG)  !< Heat flux into surface \f$[W m^{-2}] (G(0))\f$
   real, intent(inout) :: QMELT (ILG)  !< Heat available for melting snow or freezing
@@ -789,9 +789,10 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
   !
   IBAD = 0
   do I = IL1,IL2
-    if (FI(I) > 0. .and. (TZERO(I) < 123.16 .or. &
-        TZERO(I) > 373.16)) then
-      IBAD = I
+    if (FI(I) > 0. ) then
+       if (TZERO(I) < 123.16 .or. TZERO(I) > 373.16) then
+          IBAD = I
+       end if
     end if
   end do ! loop 200
   !
