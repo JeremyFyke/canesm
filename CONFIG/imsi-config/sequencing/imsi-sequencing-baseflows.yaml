@@ -33,7 +33,7 @@ sequencing:
           depends_on: rebuild_agcm_tiles
           resources:
             memory: 30GB
-            wallclock: '120'
+            wallclock: '180'
             processors: '30'
         regrid_fst2nc:
           depends_on: rebuild_agcm_tiles
@@ -61,7 +61,7 @@ sequencing:
         agcm_diag:
           resources:
             memory: 80GB
-            wallclock: '60'
+            wallclock: '120'
             nodes: ''
             processors: '12'
             mpiprocs: ''
@@ -77,7 +77,7 @@ sequencing:
         split_agcm_files:
           resources:
             memory: 12GB
-            wallclock: '60'
+            wallclock: '120'
             nodes: ''
             processors: '1'
             mpiprocs: ''
@@ -173,7 +173,7 @@ sequencing:
           depends_on: rebuild_agcm_tiles
           resources:
             memory: 30GB
-            wallclock: '120'
+            wallclock: '180'
             processors: '30'
         regrid_fst2nc:
           depends_on: rebuild_agcm_tiles
@@ -193,7 +193,7 @@ sequencing:
         agcm_diag:
           resources:
             memory: 80GB
-            wallclock: '60'
+            wallclock: '120'
             nodes: ''
             processors: '12'
             mpiprocs: ''
@@ -201,7 +201,7 @@ sequencing:
         split_agcm_files:
           resources:
             memory: 12GB
-            wallclock: '60'
+            wallclock: '120'
             nodes: ''
             processors: '1'
             mpiprocs: ''
