@@ -93,8 +93,9 @@
 /
 
  &hvdif
-  Hzd_smago_param = 0.2,         Hzd_smago_prandtl = 2.5,
-  Hzd_smago_fric_heat=1.0,
+  Hzd_pwr         = 4          , Hzd_lnr       = 0.10
+  Hzd_pwr_theta   = 6          , Hzd_lnr_theta = 0.01
+  Hzd_pwr_tr      = 2          , Hzd_lnr_tr    = 0.03
   Vspng_coeftop   = 3000000.   , Vspng_nk      = 6
 
   Eq_sponge       = 50.0, 46.6, 38.3, 28.2, 18.4, 10.4, 4.6, 1.1
