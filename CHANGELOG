@@ -1,3 +1,6 @@
+- 2025-08-15
+   - Sync IMSI configs for AMIP and coupled modes with 5.3 physics with recent updates (!953)
+   - NOTE that IMSI's OMIP configs and configs with 5.1c are not up to date with old config system configurations on v6.0_release
 - 2025-08-13
    - Revert back to "ZM" convection scheme in CanAM and the GEMDYN default horizontal diffusion scheme (!948)
    - Application of frictional heating correction to momentum horizontal diffusion in GEMDYN (!948)
