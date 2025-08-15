@@ -1,6 +1,6 @@
 stages:
-    - init_manual_cleanup
     - init
+    - init_manual_cleanup
     - lint
     - setup
     - build
