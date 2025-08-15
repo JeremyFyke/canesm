@@ -26,9 +26,9 @@ CONTROL_ANSWER_LOCATION=${RUN_DIRECTORY}/CanESM/tests/ci/answers
 
 # Depending on the config, we only compare certain files - set switches
 case $RUN_CONFIG in
-     ESM) comp_agcm=1; comp_ocean=0; ;;
+     ESM) comp_agcm=1; comp_ocean=1; ;;
     AMIP) comp_agcm=1; comp_ocean=0; ;;
-    OMIP) comp_agcm=0; comp_ocean=0; ;;
+    OMIP) comp_agcm=0; comp_ocean=1; ;;
 esac
 
 #~~~~~~~~~~~~
@@ -55,7 +55,7 @@ answer_diffs=0
 #in place. Also, set the flag comp_ocean = 1 for ESM and OMIP above.
 if (( comp_ocean == 1 )); then  
     ocean_files_missing=0
-    file_prefix="final.state"
+    file_prefix="rs_final.state"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
     if ! [[ -e $dev_file ]]; then

@@ -239,7 +239,6 @@ run-OMIP:
     <<: *OMIP_config
     <<: *run_definition
 
-# todo: get BI check for omip, add here
-# comp-ans-OMIP:
-#     <<: *OMIP_config
-#     <<: *compare_answers_definition
+comp-ans-OMIP:
+    <<: *OMIP_config
+    <<: *compare_answers_definition
