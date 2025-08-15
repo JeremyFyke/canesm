@@ -1,16 +1,10 @@
-stages:
-    - main
-    - manual_cleanup
-
 main_pipeline:
-    stage: main
     trigger:
         include:
             - local: .main-ci-pipeline.yml
         strategy: depend
 
 init_manual_cleanup:
-    stage: manual_cleanup
     trigger:
         include:
             - local: .manual-cleanup-ci.yml
