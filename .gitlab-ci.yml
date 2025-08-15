@@ -1,4 +1,5 @@
 stages:
+    - init_manual_cleanup
     - init
     - lint
     - setup
@@ -16,7 +17,7 @@ stages:
 #   using the already cloned code
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
-    SOURCE_REPO_STORAGE_DIR: /home/scrd105/CanESM-CI-Repos
+    SOURCE_REPO_STORAGE_DIR: /home/scrd108/CanESM-CI-Repos
 
 # NOTE on "merge_request_event" -> our updated gitlab server now has support for this
 #   however it requires some sys admin problem solving. Notably.. the way this trigger works
@@ -26,6 +27,11 @@ variables:
 #   specific account (leading to cleanup/debugging problems). Another option is to create documentation
 #   for users to deploy personal runners (likely the better option). This will be considered in the
 #   future.
+
+init_manual_cleanup:
+    trigger:
+        include:
+            - local: .manual-cleanup-ci.yml
 
 # Setup the source repository
 init:
