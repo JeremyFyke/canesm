@@ -1,0 +1,18 @@
+deploy_canesm_manual:
+  stage: deploy
+  image: git:latest
+
+  variables:
+    REFENV_NAME: ""
+
+  script:
+    - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+    - cd $REPO_PATH
+    - source ./tests/cd/deploy_refenv
+
+  environment:
+    name: canesm_$CI_PIPELINE_ID
+    url: "file:///home/scrd102/cccma_libs/canesm"
+  when: manual
+  allow_failure: true
+  tags: []
