@@ -2,6 +2,8 @@
    - Revert back to "ZM" convection scheme in CanAM and the GEMDYN default horizontal diffusion scheme (!948)
    - Application of frictional heating correction to momentum horizontal diffusion in GEMDYN (!948)
    - Back-port of fixes to CanAM and CLASSIC for compiling/running with the intel-2025 compiler (!949)
+- 2025-08-07
+   - a host of changes to synchronize CanCPL code base with develop_canesm branch (!930)
 - 2025-07-11
    - adjustment to the coupler to account for heat content of E-P-R, now applied over the ocean when sea ice is present. 
 - 2025-07-10:
