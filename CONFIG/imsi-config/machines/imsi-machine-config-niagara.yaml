@@ -48,6 +48,10 @@ machines:
       hdf5/1.10.9 netcdf/4.9.0 cdo/2.3.0 udunits/2.2.28 ; source /project/c/cp4c/cp4c/pyenvs/pyenv-ncconv-0.1/bin/activate
     scratch_dir: \${SCRATCH}
     storage_dir: \${SCRATCH}
+    resources:
+      cores_per_node: 40
+      mem_per_node: 188GB
+      max_mem_per_node: 188GB
     batch_commands:
       scheduler: slurm
       mpi_exec: mpirun
