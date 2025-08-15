@@ -1,6 +1,5 @@
 stages:
     - init
-    - init_manual_cleanup
     - lint
     - setup
     - build
@@ -28,6 +27,11 @@ variables:
 #   for users to deploy personal runners (likely the better option). This will be considered in the
 #   future.
 
+.init_manual_cleanup:
+    trigger:
+        include:
+            - local: .manual-cleanup-ci.yml
+
 # Setup the source repository
 init:
     stage: init
@@ -50,12 +54,6 @@ init:
         #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-
-init_manual_cleanup:
-    stage: init_manual_cleanup
-    trigger:
-        include:
-            - local: .manual-cleanup-ci.yml
 
 # Make sure CanAM passes linter standards
 lint:
