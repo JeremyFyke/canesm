@@ -1,0 +1,23 @@
+deploy_canesm_manual:
+  stage: deploy
+  image: git:latest
+
+  variables:
+    REFENV_NAME: ""
+
+  script:
+    - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+    - cd $REPO_PATH
+    - source ./tests/cd/deploy_refenv
+
+ 
+  rules:
+    # Run only when a merge lands in central branches
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_PROJECT_PATH == "ncs001/CanESM5" && $CI_COMMIT_BRANCH == "refenv-cd-v6"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_PROJECT_PATH == "ncs001/CanESM5" && $CI_COMMIT_BRANCH == "v6.0_release"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_PROJECT_PATH == "CanESM/CanESM5" && $CI_COMMIT_BRANCH == "v6.0_release"'
+      when: on_success
+  allow_failure: true
+  tags: []
