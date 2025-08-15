@@ -2,7 +2,7 @@
 main_pipeline:
     trigger:
         include:
-            - local: .main-ci-pipeline.yaml
+            - local: .main-ci-pipeline.yml
 
 init_manual_cleanup:
     trigger:
