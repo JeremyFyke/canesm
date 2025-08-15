@@ -29,6 +29,7 @@ variables:
 #   future.
 
 init_manual_cleanup:
+    stage: init_manual_cleanup
     trigger:
         include:
             - local: .manual-cleanup-ci.yml
