@@ -4,7 +4,7 @@ main_pipeline:
             - local: .main-ci-pipeline.yml
         strategy: depend
 
-init_manual_cleanup:
+manual_cleanup:
     trigger:
         include:
             - local: .manual-cleanup-ci.yml
