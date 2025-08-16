@@ -133,14 +133,14 @@ compilers:
           - -O2 -mp1 -align array64byte
           - -O2 -mp1 -xCORE-AVX512 -align array64byte
         NETCDF:
-          - -I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/include
+          - -I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.6.2-inteloneapi-2025.1.0_rhel-9-amd64-64/include
         INCLUDE_ESMF:
-          - -I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/include
+          - -I/home/sts000/u3-tests/ESMF_8_8_0/mod -I/home/sts000/u3-tests/ESMF_8_8_0/include
       LDFLAGS:
         DEFAULT:
           - -qmkl
         ESMF:
-          - -L/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib -lesmf
+          - -L/home/sts000/u3-tests/ESMF_8_8_0/lib -lesmf
         NETCDF:
           - -L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/lib
           - -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm
