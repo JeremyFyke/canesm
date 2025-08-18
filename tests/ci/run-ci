@@ -146,7 +146,7 @@ esac
 if (( comp_agcm == 1 )); then 
     # get the rank.0.oe log for answer checking
     stored_answer_dir=${RUN_DIRECTORY}/answers
-    mkdir $stored_answer_dir
+    mkdir -p $stored_answer_dir
     echo ""
     echo "Storing rank.0.oe at ${stored_answer_dir}..."
     echo ""
