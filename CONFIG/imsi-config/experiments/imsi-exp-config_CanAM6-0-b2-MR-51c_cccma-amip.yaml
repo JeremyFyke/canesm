@@ -1,8 +1,8 @@
 experiments:
-  CanAM6-0-b2-MR-51c_cccma-amip:
+  CanAM6-0-rc1-MR-51c_cccma-amip:
     description: 'CCCma amip experiment (6 year only) for CanESM6, medium resolution, with 5.1c atmospheric physics.'
     activity_id: CMIP
-    inherits_from: 'CanAM6-0-b2-MR-51c_cmip6-amip'
+    inherits_from: 'CanAM6-0-rc1-MR-51c_cmip6-amip'
     start_time: '2003'
     end_time: '2008'
 

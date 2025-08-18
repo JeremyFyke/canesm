@@ -1,5 +1,5 @@
 experiments:
-  CanAM6-0-b2-MR-51c_cmip6-amip:
+  CanAM6-0-rc1-MR-51c_cmip6-amip:
     description: 'CMIP6 amip experiment (full 36 year) for CanESM6, medium resolution, with 5.1c atmospheric physics.'
     experiment_id: amip
     subexperiment_id: none
@@ -15,7 +15,7 @@ experiments:
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
-      - CanAM6-0-b2-MR-51c_p1
+      - CanAM6-0-rc1-MR-51c_p1
     postproc_profile: postproc_amip
     components:
       CanAM:
