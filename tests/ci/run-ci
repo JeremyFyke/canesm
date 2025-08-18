@@ -162,7 +162,7 @@ fi
 if (( comp_ocean == 1 )); then 
     # get the final.state file for answer checking
     stored_answer_dir=${RUN_DIRECTORY}/answers
-    mkdir $stored_answer_dir
+    mkdir -p $stored_answer_dir
     echo ""
     echo "Storing ocean final.state at ${stored_answer_dir}..."
     echo ""
