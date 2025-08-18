@@ -170,7 +170,7 @@ if (( comp_ocean == 1 )); then
 
     # # rename them with the run duration for clarity
     for f in $(ls ${stored_answer_dir}/final.state); do
-        mv ${f} rs_${f}.${RUNID}.${DAYS_TO_RUN}days
+        mv ${f} ${f/final.state/rs_final}
     done
     echo "Stored!"
 fi
