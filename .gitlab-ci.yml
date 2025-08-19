@@ -10,10 +10,10 @@
 main_pipeline:
     trigger:
         include:
-            - local: ./tests/ci/.main-ci-pipeline.yml
+            - local: tests/ci/.main-ci-pipeline.yml
         strategy: depend
 
 manual_cleanup:
     trigger:
         include:
-            - local: ./tests/ci/.manual-cleanup-ci.yml
+            - local: tests/ci/.manual-cleanup-ci.yml
