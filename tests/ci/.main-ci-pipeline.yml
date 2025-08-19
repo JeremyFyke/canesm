@@ -27,7 +27,7 @@ variables:
 #   for users to deploy personal runners (likely the better option). This will be considered in the
 #   future.
 
-rules_defaults: &rules_defaults
+.rules_defaults: &rules_defaults
     rules: 
         #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0-ci-cleanup-fix-108-man-clean-pipe'
         - if: $CI_COMMIT_BRANCH == 'v6.0-ci-cleanup-fix-108-man-clean-pipe'
