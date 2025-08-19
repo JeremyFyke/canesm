@@ -1,3 +1,12 @@
+# Our CI pipeline is now split into two downstream pipelines 
+# The first is the main pipeline that runs through building, 
+# running, and checking results of CanESM
+# The second is a clean up script that can be manually 
+# triggered in the web UI in the event of failure of the 
+# main pipeline. The status of the full pipeline that
+# is reported in the web UI does not depend on the status
+# of the manual clean up task. 
+
 main_pipeline:
     trigger:
         include:
@@ -8,5 +17,3 @@ manual_cleanup:
     trigger:
         include:
             - local: .manual-cleanup-ci.yml
-    #     strategy: depend
-    # allow_failure: true

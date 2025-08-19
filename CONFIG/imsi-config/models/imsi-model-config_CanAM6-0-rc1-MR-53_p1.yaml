@@ -1,12 +1,12 @@
 models:
-  CanAM6-0-b2-MR-53_p1:
-    source_id: CanESM6-0-b2-MR-53
+  CanAM6-0-rc1-MR-53_p1:
+    source_id: CanESM6-0-rc1-MR-53
     variant_id: i1p1f1
-    short_name: canam6-0-b2-MR-53_p1
+    short_name: canam6-0-rc1-MR-53_p1
     inherits_from: basemodel
     description: Canadian Atmospheric Model version 6
     Scientifically_validated: 'False'
-    repository_tag: v6.0-b2.0
+    repository_tag: v6.0-rc1.0
     components:
       CanAM:
         exec: maingemdm
