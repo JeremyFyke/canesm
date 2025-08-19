@@ -7,6 +7,12 @@
 # is reported in the web UI does not depend on the status
 # of the manual clean up task. 
 
+# NOTE that in principle we can use this same concept
+# to introduce new pipelines (using IMSI, e.g.)
+# or to subdivide the current pipeline into more
+# granular pipelines (e.g., an amip pipeline, an esm 
+# pipeline, etc.)
+
 main_pipeline:
     trigger:
         include:
