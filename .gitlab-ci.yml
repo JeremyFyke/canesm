@@ -8,5 +8,5 @@ manual_cleanup:
     trigger:
         include:
             - local: .manual-cleanup-ci.yml
-        strategy: depend
-    allow_failure: true
+    #     strategy: depend
+    # allow_failure: true
