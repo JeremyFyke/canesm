@@ -12,38 +12,29 @@ Overview and resources
 ######################
 
 This document provides instructions for running the CanESM model on the
-ECCC U2 system. This guide is relying on a model configuration system in 
-development called ``imsi``, which is in beta testing to replace ``config-canesm`` and ``canesm.cfg``.
+ECCC HPC systems using IMSI. 
 
+Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
+overview of how the tools work.
 
 Accessing IMSI Commands
 -------------------------
 
-To interface with imsi, we provide group environments to call imsi functions from.
-
-To activate the CLI environments
+To activate the IMSI CLI environment:
 
 .. code-block:: bash
 
-    source /home/scrd102/cccma_libs/imsi/pyenv_3.10_imsi_v0.7.2_2025-06-20/bin/activate
+    source /home/scrd102/cccma_libs/imsi/latest/bin/activate
 
 .. note::
 
-   There is a soft link deployed at ``/home/scrd102/cccma_libs/imsi/latest`` that will point to
-   the latest version deployed on the U2 platform. This can be activated via:
-
-   .. code-block:: bash
-
-      source /home/scrd102/cccma_libs/imsi/latest/bin/activate
-
-   Use this if you wish to always be pulling the latest version **but note that versions will change**.
+   **Versions will change**.
+   The above command gives you access to the latest version of imsi, but this will change over time.
    Look at environments deployed beside the ``latest`` softlink for specific version, or
-   refer to ``IMSI_VENV`` from your run's ``config/shell_parameters`` if you use the same env
+   refer to ``IMSI_VENV`` from your run's ``config/shell_parameters`` if you want to use the same env
    originally used on the run.
 
-You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
-Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
-overview of how the tools work.
+You may also install imsi yourself (not recommended unless you are an imsi developer, see `imsi repo <https://gitlab.com/cccma/imsi>`_).
 
 
 Setup a test run
@@ -56,9 +47,16 @@ Navigate to your scratch space (ords or sitestore is good since all code is kept
     imsi setup --repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git --ver=<branch-name> --exp=<experiment-name> --model=<model-name> --runid=<unique-runid>
 
 where you should set the desired branch and appropriate model and experiment
-names. See :ref:`here <Supported Models/Experiments>` for details on how
+names. Use `imsi list` or see :ref:`here <Supported Models/Experiments>` for details on how
 to query what models/experiments are available for your repo/version. Be sure to specify a unique runid,
-that won't clash with other users, and keep it below 20 characters. Using initials is good. e.g. ``--runid=ncs-hist-tst-01``
+that won't clash with other users, and keep it below 20 characters. Using initials is good. 
+e.g. ``--runid=ncs-hist-tst-01``
+
+.. note::
+
+   **imsi setup-menu**
+   Use this command instead of `setup`, to select options from a menu, 
+   based on a curated set of on disk repositories.
 
 If all goes right, you'll eventually see:
 
@@ -115,18 +113,15 @@ See ``imsi list -h`` for additional details, but simply put:
 
 .. code-block:: bash
 
-    cd /path/to/setup/dir
-    imsi list -m # to get models
-    imsi list -e # to get experiments
+    imsi list
 
 or
 
 .. code-block:: bash
 
-   imsi list --repo /path/to/repo -m
-   imsi list --repo /path/to/repo -e
+   imsi list --repo /path/to/repo 
 
-which will give you output about the supported options!
+which will give you output about the supported options in the provided repo!
 
 .. note::
 
@@ -180,7 +175,7 @@ to access them:
 
 * ``v5.1``: 
 
-   * via the ``v5.1.7-imsi`` `tag <https://gitlab.science.gc.ca/CanESM/CanESM5/-/tags/v5.1.7-imsi>`_
+   * via the ``v5.1.8`` `tag <https://gitlab.science.gc.ca/CanESM/CanESM5/-/tags/v5.1.8>`_
 
 * ``v5.3``:
 
@@ -188,7 +183,7 @@ to access them:
 
 * ``v6.0``:
 
-   * via ``v6.0-imsi-integration`` on the `central repository <https://gitlab.science.gc.ca/CanESM/CanESM5>`_
+   * via ``v6.0_release`` on the `central repository <https://gitlab.science.gc.ca/CanESM/CanESM5>`_
 
     .. note::
 
@@ -201,18 +196,6 @@ to access them:
        4. run ``imsi config`` to apply the changes
        5. run ``imsi save-restarts`` to save the desired restarts
 
-    .. warning::
-
-       users may wish to compare the results of this branch against ``v6.0_release``
-       with the "config-canesm" system, but it must be noted that the ``imsi`` based system **does not
-       use the legacy** ``NODE_FILE_HACK``, while the ``config-canesm`` system does. This is because:
-
-          * it was originally assumed that the AGCM would use ``OMP`` threading, so the node file hack implemented within the ``maestro`` sequencing system. This is because ``ord_soumet`` has no way of requesting heterogenous ``OMP``/``mpi`` configurations across nodes. However,
-          * as development has progressed, the main configuration of the AGCM in ``CanESM6`` does **not** use ``OMP`` threading.
-          * thus all components are using ``OMP_NUM_THREADS==1`` which means the node file hack is not required in the ``maestro`` suite for ``CanESM6`` and thus it was not implemented within the ``imsi`` suite.
-
-       As such, **for true bit pattern comparison tests, users should set** ``NODE_FILE_HACK==0`` **in the**
-       ``config-canesm`` **system**.
 
 Setting up a test ensemble
 ##########################
