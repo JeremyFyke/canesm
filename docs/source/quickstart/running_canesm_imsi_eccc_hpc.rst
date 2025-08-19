@@ -53,10 +53,8 @@ that won't clash with other users, and keep it below 20 characters. Using initia
 e.g. ``--runid=ncs-hist-tst-01``
 
 .. note::
-
-   **imsi setup-menu**
-   Use this command instead of `setup`, to select options from a menu, 
-   based on a curated set of on disk repositories.
+   Use **imsi setup-menu**  instead of `setup`, to select options from a menu, 
+   based on a curated set of on disk repositories. See `imsi setup-menu -h` for details.
 
 If all goes right, you'll eventually see:
 
