@@ -1,8 +1,8 @@
 experiments:
-  CanESM6-0-b2-MR-53_cmip6-1pctCO2:
+  CanESM6-0-rc1-MR-53_cmip6-1pctCO2:
     description: 'CMIP6 1pctCO2 experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
     experiment_id: 1pctCO2
-    inherits_from: CanESM6-0-b2-MR-53_cmip6-piControl
+    inherits_from: CanESM6-0-rc1-MR-53_cmip6-piControl
     start_time: '1850'
     end_time: '2000'
     parent_runid: none      # though init/restart settings are unchanged from piControl, I am leaving in place as they will change soon
