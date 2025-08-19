@@ -9,3 +9,4 @@ manual_cleanup:
         include:
             - local: .manual-cleanup-ci.yml
         strategy: depend
+    allow_failure: true

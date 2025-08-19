@@ -136,7 +136,7 @@ lint:
         #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0-ci-cleanup-fix-108-man-clean-pipe'
         - if: $CI_COMMIT_BRANCH == 'v6.0-ci-cleanup-fix-108-man-clean-pipe'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    #allow_failure: true  #This allows the clean up to proceed. The main point being keeping the directories from filling up. 
+    allow_failure: true  #This allows the clean up to proceed. The main point being keeping the directories from filling up. 
                          # Answers (as rank.0.oe files) are copied to the $CI_PROJECT_DIR and so are preserved
 
 # clean up job
