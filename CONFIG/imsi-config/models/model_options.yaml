@@ -11,13 +11,13 @@ model_options:
               namptr:
                 ln_diaptr: .true.
 pe_config:
-  1:
+  '1node':
     sequencing:
       sequencing_flow:
         jobs:
           model_run:
             resources:
-              processors: '189'
+              processors: '192'
     components:
       CanAM:
         resources:

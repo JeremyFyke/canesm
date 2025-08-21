@@ -21,6 +21,9 @@ machines:
           - netcdf-fortran-mpi/4.6.1
           - esmf/8.7.0
           - cdo/2.2.2
+          - python/3.11.5
+          - rust/1.85.0
+          - arrow/21.0.0
       environment_variables:
         all:
           CANESM_UDUNITS_INSTALL_DIR: /project/rpp-cp4c/cp4c/reference_libs/udunits-1.12.11
