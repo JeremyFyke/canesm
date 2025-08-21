@@ -7,3 +7,5 @@ sites:
   - ppp6
   drac-niagara:
   - niagara
+  drac-trillium:
+  - trillium
