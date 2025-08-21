@@ -11,6 +11,32 @@ model_options:
               namptr:
                 ln_diaptr: .true.
 pe_config:
+  1:
+    sequencing:
+      sequencing_flow:
+        jobs:
+          model_run:
+            resources:
+              processors: '189'
+    components:
+      CanAM:
+        resources:
+          mpiprocs: 32
+          ompthreads: 1
+        namelists:
+          modl.dat:
+            agcm_sizes:
+              nnodex: 32
+      CanNEMO:
+        resources:
+          mpiprocs: 156
+          ompthreads: 1
+        namelists:
+          namelist:
+            nammpp:
+              jpni: '13'
+              jpnj: '12'
+              jpnij: '156'
   2+4:
     sequencing:
       sequencing_flow:

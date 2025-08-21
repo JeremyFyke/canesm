@@ -8,16 +8,16 @@ models:
         config: CCC_CANCPL_ORCA1_LIM_CMOC
         config_dir: models/ocn/CCC_CANCPL_ORCA1_LIM_CMOC
         resources:
-          mpiprocs: 160
+          mpiprocs: 156
           ompthreads: 1
         namelists:
           EXP00/namelist:
             namrun:
               ln_clobber: .true.
             nammpp:
-              jpni: '16'
-              jpnj: '10'
-              jpnij: '160'
+              jpni: '13'
+              jpnj: '12'
+              jpnij: '156'
           EXP00/namelist_ice:
             namicerun:
               cn_icerst_in: restart_ice

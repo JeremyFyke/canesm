@@ -136,3 +136,34 @@ compilers:
         - -lnetcdff
     c:
       CC: cc
+  intel-drac-trillium:
+    implementation: intel
+    inherits_from: intel-base
+    description: Compiler options on DRAC Trillium
+    fortran:
+      FC: mpif90
+      LD: mpif90
+      FFLAGS:
+        DEFAULT:
+        - -traceback
+        - -fpp
+        - -D_IMPI_=4
+        - -Qoption,link,--noinhibit-exec
+        - -list
+        - -convert big_endian
+        - -threads
+        - -DIntelFTN
+        - -qmkl
+        INCLUDE_ESMF:
+        - -I/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/MPI/intel2023/openmpi4/esmf/8.7.0/mod/
+          -I/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/MPI/intel2023/openmpi4/esmf/8.7.0/include
+      LDFLAGS:
+        DEFAULT:
+        - -qmkl
+        ESMF:
+        - -lesmf -lpioc
+        NETCDF:
+        - -lnetcdf -lnetcdff
+    c:
+      CC: cc
+
