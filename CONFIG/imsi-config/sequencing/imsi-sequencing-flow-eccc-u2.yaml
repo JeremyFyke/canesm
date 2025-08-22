@@ -58,7 +58,7 @@ sequencing:
     canesm_two_job_flow-hall6:
       inherits_from: canesm_two_job_flow
       jobs:
-        model_run:
+        model:
           resources:
             <<: *ppp6_defaults
             model_run_commands: &canesm_two_job_flow |
@@ -192,7 +192,7 @@ sequencing:
     canesm_two_job_flow-hall5:
       inherits_from: canesm_two_job_flow
       jobs:
-        model_run:
+        model:
           resources:
             <<: *ppp5_defaults
             model_run_commands: *canesm_two_job_flow
