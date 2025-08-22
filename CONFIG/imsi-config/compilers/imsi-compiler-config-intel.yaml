@@ -169,10 +169,10 @@ compilers:
         ESMF:
           - -L/home/sts000/u3-tests/ESMF_8_8_0/lib -lesmf
         NETCDF:
-          - -L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/lib
+          - -L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.6.2-inteloneapi-2025.1.0_rhel-9-amd64-64/lib
           - -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm
     c:
-      CC: icc
+      CC: cc
       CFLAGS:
       - -O0
 
