@@ -369,3 +369,9 @@ sequencing:
       jobs:
         model: {}
         postproc: {}
+    canam_two_job_flow:
+      inherits_from: ''
+      base_flow: canam_two_job_flow
+      jobs:
+        model: {}
+        postproc: {}
