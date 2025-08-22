@@ -37,7 +37,7 @@ sequencing:
             model_run_commands: |
               mpirun -x OMP_NUM_THREADS=\${CanAM_OMPTHREADS} \
                 -n \${CanAM_MPIPROCS} ./\${CanAM_EXEC} : -x OMP_NUM_THREADS=\${CanCPL_OMPTHREADS} \
-                -n \${CanCPL_MPIPROCS} ./\${CanCPL_EXEC}'
+                -n \${CanCPL_MPIPROCS} ./\${CanCPL_EXEC}
             machine: trillium
             memory: 755GB
             wallclock: '120'

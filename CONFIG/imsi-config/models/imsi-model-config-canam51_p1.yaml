@@ -14,7 +14,7 @@ models:
         config_dir: models/atm/CanAM51_T63L48
         resources:
           mpiprocs: 32
-          ompthreads: 1
+          ompthreads: 2
         namelists:
           modl.dat: {}
           canam_settings: {}
