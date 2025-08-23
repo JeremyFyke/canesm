@@ -68,7 +68,7 @@ sequencing:
             memory: 480GB
             wallclock: '180'
             processors: '240'
-            directives: 
+            directives:
               - -S /bin/bash
               - -q development
               - -j oe
@@ -237,7 +237,7 @@ sequencing:
         clean_loop_files: *ppp5_resources
         amip_pooling: *ppp5_resources
         amip_plotmix: *ppp5_resources
-            
+
     canam_two_job_flow-hall5:
       inherits_from: canam_two_job_flow
       jobs:
