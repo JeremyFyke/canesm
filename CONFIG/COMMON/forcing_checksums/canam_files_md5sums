@@ -1,9 +1,0 @@
---- rc3_canam_files_md5sums --- file creation start at 20181126181304
-cea365755be482c770c48c0c25f28f0e  ./canesm_init_files/canam/rc3/trop_clim_ms_z_t63_monthly.999
-201b0d72dabd3d9dea3899aed5d09b1b  ./canesm_init_files/canam/rc3/snow_rt_lut2.999
-c7c2b410005d65e2013c8c052c7699ec  ./canesm_init_files/canam/rc3/uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian.999
-14ee78ee46c585a091b9dba11bf65789  ./canesm_init_files/canam/rc3/hoskfilt_r_12_n61_t63_tst.999
-261780b4dd1e9f5b13e89470775f7dd9  ./canesm_init_files/canam/rc3/nasa_albedo_lookup_table_v3.999
-3dc40b56dd0c4efd6cca1cdae3e402e5  ./canesm_init_files/canam/rc3/iphoxlp_cmam-961v_128_64.999
-a0207b5d100f23484eb61d365a07b620  ./canesm_init_files/canam/rc3/gcm3.5_128x64_v5_lake_parameters_v2.999
-8b84bc7bc034589d01c0e22a5e3e23a9  ./canesm_init_files/canam/rc3/ipemi_cl_128_64_duemi_orilai_l10_suz0.999

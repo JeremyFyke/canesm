@@ -1,0 +1,26 @@
+models:
+  CanAM6-0-rc1-MR-51c_p1:
+    source_id: CanESM6-0-rc1-MR-51c
+    variant_id: i1p1f1
+    short_name: canam6-0-rc1-MR-51c_p1
+    inherits_from: CanAM6-0-rc1-MR-53_p1
+    description: Canadian Atmospheric Model version 6
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-rc1.0
+    components:
+      CanAM:
+        namelists:
+          model_settings.nml:
+            adjustable_parm:
+              ap_deep_conv_scale_cvmc: 1.0
+              ap_deep_conv_lambw: 3.84
+              ap_deep_conv_wmin: 0.25
+            phys_options:
+              use_tke: .false.
+              cslm_mod: .false.
+              scheme_rad: RADDRIV10
+              rad_flux_nstrm: 0
+              aeromxdata_resoln: LOW
+              scheme_deep_conv: ZM
+              scheme_shallow_conv: VSM
+
