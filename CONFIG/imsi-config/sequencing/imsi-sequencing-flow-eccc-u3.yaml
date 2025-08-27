@@ -20,7 +20,7 @@ common_directives:
     - -q development
     - -j oe
     - -l walltime=03:00:00
-    - -lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb
+    - -lplace=pack -lselect=1:ncpus=64:mpiprocs=32:ompthreads=2:mem=130gb+1:ncpus=161:mpiprocs=161:ompthreads=1:mem=300gb
   postproc_pbs_directives: &postproc_directives
     - -l walltime=03:00:00
     - -l select=1:mem=100GB
