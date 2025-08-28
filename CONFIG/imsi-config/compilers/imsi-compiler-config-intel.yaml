@@ -135,7 +135,6 @@ compilers:
         DEBUG_XIOS:
           - -O0
           - -g
-      - -O0
   intel-u3:
     implementation: intel
     inherits_from: intel-base
@@ -174,8 +173,17 @@ compilers:
     c:
       CC: cc
       CFLAGS:
-      - -O0
-
+        BASE:
+          - -O0
+        PROD_XIOS:
+          - -O2
+          - -mp1
+          - -xCORE-AVX512
+        DEV_XIOS:
+          - -O2
+        DEBUG_XIOS:
+          - -O0
+          - -g
   intel-drac-niagara:
     implementation: intel
     inherits_from: intel-base
