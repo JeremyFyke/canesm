@@ -367,8 +367,11 @@ sequencing:
       inherits_from: ''
       base_flow: canesm_two_job_flow
       jobs:
-        model_run:
-          jobscript: gcmrun.sh
-        joint_diagnostics:
-          jobscript: canesm_collated_diagnostics.sh
-          depends_on: model_run
+        model: {}
+        postproc: {}
+    canam_two_job_flow:
+      inherits_from: ''
+      base_flow: canam_two_job_flow
+      jobs:
+        model: {}
+        postproc: {}
