@@ -252,7 +252,7 @@ function check_CanDIAG_compilation_and_store_execs(){
 function compile_CanAM(){
     local build_dir work_dir
     cd ${GEM_DIR}
-    source .eccc_setup_intel
+    source .eccc_setup_intel_2025.1.0
 
     # GEM_ARCH and GEM_WORK are defined by .eccc_setup_intel above
     echo "GEM_WRK_BINDIR=${GEM_DIR}/${GEM_WORK}/bin"

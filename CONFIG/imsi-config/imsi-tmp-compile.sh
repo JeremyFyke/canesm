@@ -250,7 +250,7 @@ function compile_CanAM(){
     local build_dir work_dir gem_dir
     gem_dir=${CANESM_SRC_ROOT}/CanAM/gem/RPN_GEM
     cd ${gem_dir}
-    source .eccc_setup_intel
+    source .eccc_setup_intel_2025.1.0
 
     # GEM_ARCH and GEM_WORK are defined by .eccc_setup_intel above
     echo "GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin"
