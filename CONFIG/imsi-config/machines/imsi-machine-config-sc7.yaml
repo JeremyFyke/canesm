@@ -17,7 +17,7 @@ machines:
         - -q development
         - -j oe
         - -l walltime=03:00:00
-        - -lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb
+        - -lplace=free -lselect=3:ncpus=256:mpiprocs=256:ompthreads=1:mem=700gb
       diag_directives:
         - -l walltime=02:00:00
         - -l select=1:mem=100GB
