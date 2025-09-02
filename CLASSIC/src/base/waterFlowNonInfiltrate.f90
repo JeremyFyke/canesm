@@ -422,8 +422,8 @@ subroutine waterFlowNonInfiltrate (IVEG, THLIQ, THICE, TBARW, FDT, TFDT, BASFLW,
   IPTBAD = 0
   do J = 1,IG ! loop 250
     do I = IL1,IL2
-      if (IGRD(I) > 0 .and. J == 1 .and. FDT(I,J) < 0. .and. &
-          DELZW(I,J) > 0.0) then
+      if (IGRD(I) > 0 .and. J == 1) then 
+        if (FDT(I,J) < 0. .and. DELZW(I,J) > 0.0) then
         THTEST(I,J) = THLIQ(I,J) + FDT(I,J) / DELZW(I,J)
         if (THTEST(I,J) < THLMIN(I,J)) then
           FDT(I,J) = FDT(I,J) + (THLIQ(I,J) - THLMIN(I,J)) * &
@@ -444,6 +444,7 @@ subroutine waterFlowNonInfiltrate (IVEG, THLIQ, THICE, TBARW, FDT, TFDT, BASFLW,
             QFG(I) = QFG(I) - FI(I) * THSUBL * RHOICE * DELZW(I,J) / &
                      DELT
             WLOST(I) = WLOST(I) + THSUBL * RHOICE * DELZW(I,J)
+          end if
           end if
         end if
         if (THICE(I,J) < 0.) IPTBAD = I

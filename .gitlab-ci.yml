@@ -136,7 +136,7 @@ lint:
         #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
-    allow_failure: true  #This allows the clean up to proceed. The main point being keeping the directories from filling up. 
+    allow_failure: false  #This allows the clean up to proceed. The main point being keeping the directories from filling up. 
                          # Answers (as rank.0.oe files) are copied to the $CI_PROJECT_DIR and so are preserved
 
 # clean up job
@@ -157,61 +157,61 @@ clean_up:
         - if: $CI_COMMIT_BRANCH == 'v6.0_release'
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# ESM-PICONTROL TEST V5.2 physics
+# ESM-PICONTROL TEST V5.3 physics
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.ESM-piControl_v52_config_template: &ESM-piControl_v52_config
+.ESM-piControl_v53_config_template: &ESM-piControl_v53_config
     variables:
-        IDENTIFIER: v6esma52
+        IDENTIFIER: v6esma53
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-pi
         START_YEAR: 1850
         RESTART_RUNID: "None"
         RESTART_BRANCH_TIME: "0000_m12"
-        CANAM_V51_SETTINGS: "off"
+        MODEL_VARIANT: "v5.3"
 
-setup-ESM-piControl_v52:
-    <<: *ESM-piControl_v52_config
+setup-ESM-piControl_v53:
+    <<: *ESM-piControl_v53_config
     <<: *setup_definition
 
-build-ESM-piControl_v52:
-    <<: *ESM-piControl_v52_config
+build-ESM-piControl_v53:
+    <<: *ESM-piControl_v53_config
     <<: *build_definition
 
-run-ESM-piControl_v52:
-    <<: *ESM-piControl_v52_config
+run-ESM-piControl_v53:
+    <<: *ESM-piControl_v53_config
     <<: *run_definition
 
-comp-ans-ESM-piControl_v52:
-    <<: *ESM-piControl_v52_config
+comp-ans-ESM-piControl_v53:
+    <<: *ESM-piControl_v53_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# AMIP-DEV TEST v5.2 physics
+# AMIP-DEV TEST v5.3 physics
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.AMIP-dev_v52_config_template: &AMIP-dev_v52_config
+.AMIP-dev_v53_config_template: &AMIP-dev_v53_config
     variables:
-        IDENTIFIER: v6adev52
+        IDENTIFIER: v6adev53
         RUN_CONFIG: AMIP
         RUNMODE: CanAM-Dev-2003-2008
         START_YEAR: 2003
         RESTART_RUNID: c6a1-amip-dyn-init
         RESTART_BRANCH_TIME: 2002_m12
-        CANAM_V51_SETTINGS: "off"
+        MODEL_VARIANT: "v5.3"
 
-setup-AMIP-dev_v52:
-    <<: *AMIP-dev_v52_config
+setup-AMIP-dev_v53:
+    <<: *AMIP-dev_v53_config
     <<: *setup_definition
 
-build-AMIP-dev_v52:
-    <<: *AMIP-dev_v52_config
+build-AMIP-dev_v53:
+    <<: *AMIP-dev_v53_config
     <<: *build_definition
 
-run-AMIP-dev_v52:
-    <<: *AMIP-dev_v52_config
+run-AMIP-dev_v53:
+    <<: *AMIP-dev_v53_config
     <<: *run_definition
 
-comp-ans-AMIP-dev_v52:
-    <<: *AMIP-dev_v52_config
+comp-ans-AMIP-dev_v53:
+    <<: *AMIP-dev_v53_config
     <<: *compare_answers_definition
 
 
@@ -223,7 +223,7 @@ comp-ans-AMIP-dev_v52:
         IDENTIFIER: v6omip
         RUN_CONFIG: OMIP
         RUNMODE: OMIP1
-        START_YEAR: 1900
+        START_YEAR: 1700
         RESTART_RUNID: omip1-nemo4.2 
         RESTART_BRANCH_TIME: 1700_m12
 

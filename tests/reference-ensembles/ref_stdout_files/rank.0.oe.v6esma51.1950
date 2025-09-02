@@ -95,7 +95,6 @@ READING PHYSICS PACKAGE NAMELIST (S/R itf_phy_nml)
  SCHEME_NOGWD    = SCINOCCA  ,
  SCHEME_RAD      = RADDRIV10       ,
  RAD_FLUX_NSTRM  =           0,
- WITH_2022_EMISSIONS     = T,
  ENVELOP = T,
  RELAX_LAKE      =           0,
  CSLM_MOD        = F,
