@@ -17,7 +17,7 @@ machines:
         - -q development
         - -j oe
         - -l walltime=03:00:00
-        - -lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb
+        - -lplace=free -lselect=3:ncpus=256:mpiprocs=256:ompthreads=1:mem=700gb
       diag_directives:
         - -l walltime=02:00:00
         - -l select=1:mem=100GB
@@ -57,6 +57,7 @@ machines:
           ulimit: '-all -s unlimited || :'
           . /fs/ssm/main/env/ordenv-boot-20250226.sh > /dev/null 2>&1: ''
           . r.load.dot rpn/code-tools/20250811/env/inteloneapi-2025.1.0: ''
+          . r.load.dot rpn/utils/20250804: ''
           . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2025.1.0/alllib/inteloneapi-2025.1.0/01: ''
           . ssmuse-sh -x hpci/opt/hpcarchive-latest: ''
           . ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20250709: ''
