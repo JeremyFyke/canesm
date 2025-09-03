@@ -95,7 +95,7 @@ if (( comp_ocean == 1 )); then
 fi
 if (( comp_agcm == 1 )); then  
     agcm_files_missing=0
-    file_prefix="rank.0.oe"
+    file_prefix="gem_final"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
     if ! [[ -e $dev_file ]]; then
@@ -115,10 +115,10 @@ if (( comp_agcm == 1 )); then
         agcm_files_missing=1
     fi
     if (( agcm_files_missing == 0 )); then
-        grep -a "FGMRES" $control_file > fgmres_${CONTROL_ID}
-        grep -a "FGMRES" $dev_file > fgmres_${DEV_ID}
+        # grep -a "FGMRES" $control_file > fgmres_${CONTROL_ID}
+        # grep -a "FGMRES" $dev_file > fgmres_${DEV_ID}
 
-        if are_identical fgmres_${DEV_ID} fgmres_${CONTROL_ID}; then
+        if are_identical ${dev_file} ${control_file}; then
             echo ""
             echo "AGCM STATE IDENTICAL"
             echo ""

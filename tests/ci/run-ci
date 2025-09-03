@@ -155,6 +155,7 @@ if (( comp_agcm == 1 )); then
     # # rename them with the run duration for clarity
     for f in $(ls ${stored_answer_dir}/rank.0.oe); do
         mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
+        grep -a "FGMRES" ${f}.${RUNID}.${DAYS_TO_RUN}days | tail -n 3 > ${stored_answer_dir}/gem_final.${RUNID}.${DAYS_TO_RUN}days
     done
     echo "Stored!"
 fi
