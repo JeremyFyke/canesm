@@ -75,7 +75,7 @@ sequencing:
       jobs:
         model_run:
           resources:
-            machine: sc7
+            machine: moira
             queue: development
             model_run_commands: *esm_split_model_run_commands
         rebuild_agcm_tiles:
