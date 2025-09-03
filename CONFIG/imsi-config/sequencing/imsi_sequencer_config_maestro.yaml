@@ -9,6 +9,7 @@ sequencing:
       - hpcr-vis
       - sc7
       - sc8
+      - moira
       - ppp7
       - ppp8
       SEQ_EXP_HOME: '{{work_dir}}/sequencer'

@@ -6,7 +6,7 @@ sites:
     - robert
     - ppp6
   eccc-u3-hall7:
-    - sc7
+    - moira
     - ppp7
   eccc-u3-hall8:
     - sc8

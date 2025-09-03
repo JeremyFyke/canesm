@@ -1,6 +1,6 @@
 machines:
   ppp7:
-    inherits_from: sc7
+    inherits_from: moira
     nodename_regex: ppp7.*
     resources:
       cores_per_node: 256
