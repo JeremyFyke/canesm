@@ -52,7 +52,7 @@ Based on the contraints of the machine you're porting to, you may need to alter 
             ompthreads: 2
 
 ``imsi-model-config-cannemo51_p1-esm.yaml``
-.. code-block::
+.. code-block:: yaml
    models:
      cannemo51_p1-esm:
        components:
@@ -71,7 +71,7 @@ CanCPL is fully serial and runs on one core. The total number of cores required 
 This PE layout has been found to work well on internall ECCC machines and on DRAC Niagara (now reaching end-of-life), but it may not be optimal for all machines. In particular, machines that require jobs to use whole nodes with a large number of cores per node. One such machine is DRAC Trillium, which has 192 cores per node. Its resources are used most efficiently by running CanESM5 on 1 node, with fewer tasks (32 + 156 + 1 = 189). Retaining the default PE layout would leave many cores idle during each job. The following changes were applied to the model config files.
 
 ``imsi-model-config-canam51_p1.yaml``
-.. code-block::
+.. code-block:: yaml
     models:
       components:
         CanAM:
@@ -104,7 +104,7 @@ In most cases, CanESM is run on an HPC cluster via jobs managed by a scheduler l
 The run command is specified in ``imsi-sequencing-flow-<MACHINE>.yml``. Different run commands can be specified for the coupled model (i.e. ``canesm_two_job_flow-<MACHINE>``) and for AGCM simulations (``canam_two_job_flow-<MACHINE>``), since they may use a different number of nodes. For example, this is the run command for the coupled CanESM5 on DRAC Niagara. It creates a temporary ``hostfile`` that tells ``mpirun`` which nodes (hosts) to use for CanAM and CanCPL, and assigns the remaining nodes to CanNEMO.
 
 ``imsi-sequencing-flow-niagara.yaml``:
-.. code-block::
+.. code-block:: yaml
     sequencing:
       sequencing_flow:
         canesm_two_job_flow-niagara:

@@ -1,6 +1,10 @@
 ********************************************************
- Running CanESM on DRAC Niagara using imsi
+ Running CanESM on DRAC Niagara using imsi v0.3b (legacy)
 ********************************************************
+
+Important Note
+###################
+These are legacy instructions. Niagara is being decomissioned and is offline as of October 2025. It is replaced by Trillium (University of Toronto) and other new clusters as a part of the 2025 DRAC Infrastructure Renewal. Thse instructions may be useful for those who wish to run CanESM on the new DRAC machines, using the legacy version of imsi. 
 
 Overview and resources
 ######################
