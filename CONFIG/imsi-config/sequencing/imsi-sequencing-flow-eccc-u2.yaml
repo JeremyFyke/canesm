@@ -13,18 +13,21 @@ common_directives:
     - -S /bin/bash
     - -q development
     - -j oe
+    - -W umask=022
     - -l walltime=03:00:00
     - -lplace=scatter -lselect=1:ncpus=80:mpiprocs=80:ompthreads=1:mem=433gb
   esm_directives: &esm_directives
     - -S /bin/bash
     - -q development
     - -j oe
+    - -W umask=022
     - -l walltime=03:00:00
     - -lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb
   postproc_pbs_directives: &postproc_directives
     - -l walltime=03:00:00
     - -l select=1:mem=100GB
     - -j oe
+    - -W umask=022
 
 common_model_run_commands:
   # the "split job" ESM flow include the "nodefile hack" in the model
