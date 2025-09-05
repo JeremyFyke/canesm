@@ -12,10 +12,20 @@ machines:
     batch_commands:
       scheduler: pbs
       mpi_exec: mpirun
+      directives:
+        - -S /bin/bash
+        - -q development
+        - -j oe
+        - -l walltime=03:00:00
+        - -lplace=free -lselect=3:ncpus=256:mpiprocs=256:ompthreads=1:mem=700gb
+      diag_directives:
+        - -l walltime=02:00:00
+        - -l select=1:mem=100GB
+        - -j oe
     canam_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/ccrn/rtd_files/canam
     cannemo_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/ccrn/rtd_files/cannemo
     ncconv_env_setup_command: source activate \${CCCMA_CONDA_ENV_PATH}/py3_cmor_v1
-    input_file_database: /home/sts000/databases/datapath.db
+    input_file_database: /home/scrd102/site7/databases/datapath.db
     scratch_dir: /fs/site7/site7eb/\${USER}
     storage_dir: /fs/site7/site7eb/\${USER}
     resources:
@@ -29,14 +39,15 @@ machines:
         all:
           F_UFMTENDIAN: big
           OMP_STACKSIZE: 4G
-          LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:/home/sts000/u3-tests/ESMF_8_8_0/lib
+          CANESM_ESMF_INSTALL_DIR: /home/scrd102/cccma_libs/esmf/ESMF_8_8_0
+          LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:\${CANESM_ESMF_INSTALL_DIR}/lib
           FORT_BUFFERED: 'TRUE'
           CCC_TMPFSDIR: \${PBSTMPFSDIR}
           CANESM_UDUNITS_INSTALL_DIR: /home/scrd102/cccma_libs/udunits-1.12.11
           PYCMOR_DEPS: /home/scrd102/canesm_libs/pycmor_deps
-          CANDIAG_REF_PATH: /home/ords/crd/ccrn/scrd102/canesm_runs/v5.3.0-42b264cd/CanESM/CanDIAG
-          CCCMA_CONDA_PATH: /home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin
-          CCCMA_CONDA_ENV_PATH: /home/ords/crd/ccrn/scrd102/cccma_conda/envs/
+          CANDIAG_REF_PATH: /home/ords/crd/ccrn/scrd102/canesm_runs/v6.0.0-2d9dcd/CanESM/CanDIAG
+          CCCMA_CONDA_PATH: /home/scrd102/cccma_conda/4.12.0/bin
+          CCCMA_CONDA_ENV_PATH: /home/scrd102/cccma_conda/envs/
           ORDENV_SITE_PROFILE: '20241031'
           ORDENV_COMM_PROFILE: eccc/20240318
           ORDENV_GROUP_PROFILE: eccc/cmc/1.16.0
@@ -44,7 +55,8 @@ machines:
         all:
           ulimit: '-all -s unlimited || :'
           . /fs/ssm/main/env/ordenv-boot-20250226.sh > /dev/null 2>&1: ''
-          . ssmuse-sh -x /fs/ssm/hpco/exp/inteloneapi-2025.1.0: ''
+          . r.load.dot rpn/code-tools/20250811/env/inteloneapi-2025.1.0: ''
+          . r.load.dot rpn/utils/20250804: ''
           . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2025.1.0/alllib/inteloneapi-2025.1.0/01: ''
           . ssmuse-sh -x hpci/opt/hpcarchive-latest: ''
           . ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20250808: ''
