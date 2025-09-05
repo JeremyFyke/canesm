@@ -16,12 +16,14 @@ machines:
         - -S /bin/bash
         - -q development
         - -j oe
+        - -W umask=022
         - -l walltime=03:00:00
         - -lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb
       diag_directives:
         - -l walltime=02:00:00
         - -l select=1:mem=100GB
         - -j oe
+        - -W umask=022
     canam_rtd_staging_dir: /space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam
     cannemo_rtd_staging_dir: /space/hall6/sitestore/eccc/crd/ccrn/rtd_files/cannemo
     ncconv_env_setup_command: source activate \${CCCMA_CONDA_ENV_PATH}/py3_cmor_v1
