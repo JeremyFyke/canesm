@@ -85,6 +85,12 @@ sequencing:
           resources:
             <<: *ppp7_resources
             wallclock: '240'
+        convert_agcm_data_format:
+          resources:
+            <<: *ppp7_resources
+        regrid_fst2nc:
+          resources:
+            <<: *ppp7_resources
         agcm_runtime_diag:
          resources:
             <<: *ppp7_resources
@@ -101,6 +107,9 @@ sequencing:
           resources:
             <<: *ppp7_resources
         split_ocean_files:
+          resources:
+            <<: *ppp7_resources
+        canproc_diag: 
           resources:
             <<: *ppp7_resources
         netcdf_conv:
@@ -153,6 +162,12 @@ sequencing:
         rebuild_agcm_tiles:
           resources:
             <<: *ppp7_resources
+        convert_agcm_data_format:
+          resources:
+            <<: *ppp7_resources
+        regrid_fst2nc:
+          resources:
+            <<: *ppp7_resources
         agcm_runtime_diag:
           resources:
             <<: *ppp7_resources
@@ -160,6 +175,9 @@ sequencing:
           resources:
             <<: *ppp7_resources
         split_agcm_files:
+          resources:
+            <<: *ppp7_resources
+        canproc_diag:
           resources:
             <<: *ppp7_resources
         netcdf_conv:
@@ -229,6 +247,9 @@ sequencing:
         split_ocean_files:
           resources:
             <<: *ppp7_resources
+        canproc_diag:
+          resources:
+            <<: *ppp7_resources
         netcdf_conv:
           resources:
             <<: *ppp7_resources
@@ -263,6 +284,12 @@ sequencing:
           resources:
             <<: *ppp8_resources
             wallclock: '240'
+        convert_agcm_data_format:
+          resources:
+            <<: *ppp8_resources
+        regrid_fst2nc:
+          resources:
+            <<: *ppp8_resources
         agcm_runtime_diag:
           resources:
             <<: *ppp8_resources
@@ -279,6 +306,9 @@ sequencing:
           resources:
             <<: *ppp8_resources
         split_ocean_files:
+          resources:
+            <<: *ppp8_resources
+        canproc_diag: 
           resources:
             <<: *ppp8_resources
         netcdf_conv:
@@ -332,6 +362,12 @@ sequencing:
         rebuild_agcm_tiles:
           resources:
             <<: *ppp8_resources
+        convert_agcm_data_format:
+          resources:
+            <<: *ppp8_resources
+        regrid_fst2nc:
+          resources:
+            <<: *ppp8_resources
         agcm_runtime_diag:
           resources:
             <<: *ppp8_resources
@@ -339,6 +375,9 @@ sequencing:
           resources:
             <<: *ppp8_resources
         split_agcm_files:
+          resources:
+            <<: *ppp8_resources
+        canproc_diag:
           resources:
             <<: *ppp8_resources
         netcdf_conv:
@@ -404,6 +443,9 @@ sequencing:
           resources:
             <<: *ppp8_resources
         split_ocean_files:
+          resources:
+            <<: *ppp8_resources
+        canproc_diag:
           resources:
             <<: *ppp8_resources
         netcdf_conv:
