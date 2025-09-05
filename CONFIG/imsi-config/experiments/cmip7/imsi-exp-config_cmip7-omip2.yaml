@@ -21,24 +21,24 @@ experiments:
             namsbc_blk:
               sn_qsr:  '''qsr''       ,           3         , ''rsds'',     .true.    ,
                 .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
-              sn_tair: '''tair10m''   ,           3      ,    ''tas'' ,     .true.    ,
+              sn_tair: '''tair10m''   ,           3      ,    ''-tas'' ,     .true.    ,
                 .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
-              sn_humi: '''humi10m''   ,           3      ,    ''huss'',     .true.    ,
+              sn_humi: '''humi10m''   ,           3      ,    ''-huss'',     .true.    ,
                 .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
               sn_prec: '''precip''    ,           3      ,    ''tprc'',     .true.    ,
                 .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
-              sn_wndi: '''uwnd10m''   ,           3      ,    ''uas'' ,     .true.    ,
+              sn_wndi: '''uwnd10m''   ,           3      ,    ''-uas'' ,     .true.    ,
                 .false. , ''yearly''  , ''weights_bic3'' , ''Uwnd'', '''''
-              sn_wndj: '''vwnd10m''   ,           3      ,    ''vas'' ,     .true.    ,
+              sn_wndj: '''vwnd10m''   ,           3      ,    ''-vas'' ,     .true.    ,
                 .false. , ''yearly''  , ''weights_bic3'' , ''Vwnd'', '''''
               sn_qlw:  '''qlw''       ,           3      ,    ''rlds'',     .true.    ,
                 .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
               sn_snow: '''snow''      ,           3      ,    ''prsn'',     .true.    ,
                 .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
-              sn_slp:  '''slp''       ,           3      ,    ''psl'' ,     .true.    ,
+              sn_slp:  '''slp''       ,           3      ,    ''-psl'' ,     .true.    ,
                 .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
             namsbc_apr:
-              sn_apr:  ' ''apr''      ,           3      ,    ''psl'' ,     .true.    ,
+              sn_apr:  ' ''apr''      ,           3      ,    ''-psl'' ,     .true.    ,
                 .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
             namsbc_rnf:
               sn_rnf:  '''runoffs''   ,          24      ,    ''friver'',   .true.    ,
