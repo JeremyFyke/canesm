@@ -197,7 +197,6 @@ function compile_CanDIAG(){
     cd $candiag_build_dir
     if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exist == 0 )); then
         echo "Compiling CanDIAG.."
-        source ${WRK_DIR}/config/computational_environment
 
 		# clean the build directory if the reference lib was previously linked in
         if [[ -L "bin" ]]; then
@@ -343,9 +342,6 @@ function compile_CanCPL(){
 
     # generate full template file (overwriting if already present)
     cat $files2combine_into_template > $full_template
-
-    # setup env
-    source ${WRK_DIR}/config/computational_environment
 
     # build!
     cd $cpl_build_dir
@@ -648,18 +644,22 @@ echo "Compiling!"
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
     ( compile_CanAM   > $canam_bld_log 2>&1)   &
+    sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_coupler == 1)); then
     echo "  compiling Coupler ..."
     ( compile_CanCPL  > $cancpl_bld_log 2>&1)  &
+    sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_nemo == 1 )); then
     echo "  compiling XIOS+Ocean ..."
     ( compile_CanNEMO > $cannemo_bld_log 2>&1) &
+    sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_candiag == 1 )); then
     echo "  compiling CanDIAG lib ..."
     ( compile_CanDIAG > $candiag_bld_log 2>&1) &
+    sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 wait
 if (( compile_agcm == 1 )); then
@@ -675,4 +675,4 @@ if (( compile_candiag == 1 )); then
     check_CanDIAG_compilation_and_store_execs
 fi
 
-echo "Compilation complete! See .compile_*.log files for errors"
+echo "Compilation complete! See .compile*_$$.log files for errors"
