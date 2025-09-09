@@ -307,7 +307,7 @@ function check_CanAM_compilation_and_store_execs(){
         if (( gem_exec_was_built_in_current_invocation == 0 )); then
             >&2 echo "Failed to build ${CanAM_EXEC}!"
         else
-            echo "Built ${CanAM_EXEC}"
+            echo "Built ${CanAM_EXEC} successful."
             exec_path=$(find ${GEM_WRK_BINDIR} -name "${CanAM_EXEC}")
             store_exec $EXEC_STORAGE_DIR $exec_path
         fi
@@ -315,7 +315,7 @@ function check_CanAM_compilation_and_store_execs(){
         >&2 echo "Failed to build ${CanAM_EXEC}!"
     fi
 
-    # check if needed FST utilities are built successffully, and if so, save them to appropriate paths
+    # check if needed FST utilities are built successfully, and if so, save them to appropriate paths
     fst_tools="editfst pgsm r.fstinfo canam_fst2nc"
     for fst_tool in ${fst_tools} ; do
        tool_exists=0
@@ -328,7 +328,7 @@ function check_CanAM_compilation_and_store_execs(){
           else
              store_exec $WRK_DIR/bin $exec_path ${fst_tool}
           fi
-          echo "Built ${fst_tool}"
+          echo "Built ${fst_tool} successful."
        else
           echo "Failed to build ${fst_tool}!"
        fi
@@ -377,7 +377,7 @@ function check_CanCPL_compilation_and_store_execs(){
         if (( exec_was_built_in_current_invocation == 0 )); then
             >&2 echo "Failed to build ${CanCPL_EXEC}!"
         else
-            echo "Built ${CanCPL_EXEC}"
+            echo "Built ${CanCPL_EXEC} successful."
             exec_path=$(find ${cpl_build_dir} -name "${CanCPL_EXEC}")
             store_exec $EXEC_STORAGE_DIR $exec_path
         fi
@@ -597,7 +597,7 @@ function compile_CanNEMO(){
 function check_CanNEMO_compilation(){
     # we only need to check the compilation as build-nemo stores it
     if is_file_or_valid_link ${EXEC_STORAGE_DIR}/${CanNEMO_EXEC}; then
-        echo "Built $CanNEMO_EXEC"
+        echo "Built $CanNEMO_EXEC successful."
         echo "  stored in ${EXEC_STORAGE_DIR} .."
     else
         >&2 echo "Failed to build ${CanNEMO_EXEC}"
