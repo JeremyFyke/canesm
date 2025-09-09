@@ -18,7 +18,7 @@ There are plans to support the following machines in the future:
 
 This guide is relying on a model configuration system in development called *imsi*. 
 
-To get a pre-installed, stable version of imsi, and some required modules:
+To get a pre-installed, stable version of imsi, and load the required modules:
 
 .. code-block:: bash
 
@@ -119,6 +119,19 @@ Email notifications can be set by adding the following SLURM directives:
 
 Replace <email-address> above with your email. See the `Slurm documentation <https://slurm.schedmd.com/documentation.html>`_ for a list of values for <mail-option>, but some useful options are ``BEGIN`` (notify you when run begins execution), ``END`` (notify when run ends), ``FAIL`` (notify when run fails), and ``ALL`` (notify `almost` any time Slurm does something).
 
+CanESM Output
+################
+
+Runtime Diagnostics Browser
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+CanESM produces runtime diagnostic (RTD) files which contain high-level summaries of the simulation results. These include annual averages and monthly climatologies of global mean quantities. 
+An interactive webpage called the `RTD Broswer <http://206.12.97.61:8500/>`_ can be used to plot the data stored in the RTD files. The RTD files are automatically copied from DRAC machines to the web server that runs the RTD browser. `Read the RTD Browser README <https://gitlab.com/CP4C/cp4c-docs/-/wikis/uploads/4ea8283de00d07a43d665934bcc58fd1/RTD_Browser_README.pdf>`_ for more info. The `CP4C Reference Runs Table <https://gitlab.com/CP4C/cp4c-docs/-/wikis/reference-runs>`_ contains a list of runids for simulations that can be used as benchmarks.
+
+netCDF files
+~~~~~~~~~~~~~~~~~~~~~
+With imsi v0.7 and later, the simulation output files are written to $SCRATCH/canesm_runs/<runid>/data. This differs from previous versions, where the ouput was saved to the case directory ($SCRATCH/<runid>/output).
+
+The model postprocessing job converts the output files from CCCma format to netCDF, which is a standard format for climate data. The `CanESM Output Tutorial <https://gitlab.com/CP4C/cp4c-docs/-/blob/e7ddb71995951d510992af6303cf6620a14e0483/cp4c-tutorial-apr-2024/canesm_output_tutorial.ipynb>`_ from the 2024 CP4C Workshop provides basic instructions for analyzing the netCDF output.
        
 .. rubric:: Footnotes
 
