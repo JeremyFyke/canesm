@@ -99,22 +99,29 @@ function determine_required_compilation(){
             MAKE_CMD="make DEBUG=1"
             nemo_opt_suffix="-debug"
             gem_cmake_command="make cmake-all-debug"
+            nemo_mode="--debug"
+            xios_mode="--debug"
             ;;
         'debug-lite')
             MAKE_CMD="make DEBUGLITE=1"
             nemo_opt_suffix="-debug-lite"
             gem_cmake_command="make cmake-all-debug-lite"
+            nemo_mode="--debug-lite"
+            xios_mode="--dev"
             ;;
-        # 'repro')
-        #     MAKE_CMD="make REPRO=1"
-        #     nemo_opt_suffix="-repro"
-        #     gem_cmake_command="cmake-all-repro"
-
-        #     ;;
+        'repro')
+            MAKE_CMD="make REPRO=1"
+            nemo_opt_suffix="-repro"
+            gem_cmake_command="cmake-all-repro"
+            xios_mode="--dev"
+            nemo_mode="--repro"
+            ;;
         'opt'|'default')
             MAKE_CMD="make OPT=1"
             nemo_opt_suffix=""
             gem_cmake_command="make cmake-all"
+            nemo_mode="--prod"
+            xios_mode="--prod"
             ;;
         *)
             echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
@@ -394,8 +401,13 @@ function compile_CanNEMO(){
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
         local comp_template=$1
         local target_fcm_file=$2
+        local nemo_mode="$3"
 		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
 		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" )
+        if [ -z "$nemo_mode" ]; then
+           echo "make to_fcm:  Warning, nemo_mode not defined, set to --prod by default"
+           nemo_mode="--prod"
+        fi
 
 		# The compilation template variables need to be quoted to use in shell
 		sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > .tmp_compilation_template_bash
@@ -408,6 +420,25 @@ function compile_CanNEMO(){
         # create the fcm file!
 		touch $target_fcm_file
 		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
+        #
+        # Set FFLAGS based on nemo_mode
+        case "$nemo_mode" in
+            --prod)
+                FFLAGS_NEMO="${FFLAGS_DEFAULT_NEMO}"
+            ;;
+            --repro)
+                FFLAGS_NEMO="${FFLAGS_REPRO_NEMO}"
+            ;;
+            --debug)
+                FFLAGS_NEMO="${FFLAGS_DEBUG_NEMO}"
+            ;;
+            --debug-lite)
+                FFLAGS_NEMO="${FFLAGS_DEBUG_LITE_NEMO}"
+            ;;
+            *)
+                FFLAGS_NEMO="${FFLAGS_DEFAULT_NEMO}"
+            ;;
+        esac
 
         echo "
             %NCDF_INC           ${FFLAGS_NETCDF}
@@ -418,8 +449,8 @@ function compile_CanNEMO(){
 
             %CPP                cpp
             %FC                 ${FC}
-            %FCFLAGS            ${FFLAGS_DEFAULT_NEMO}
-            %FFLAGS             ${FFLAGS_DEFAULT_NEMO}
+            %FCFLAGS            ${FFLAGS_NEMO}
+            %FFLAGS             ${FFLAGS_NEMO}
             %LD                 ${LD}
             %LDFLAGS            ${LDFLAGS_DEFAULT}
             %FPPFLAGS           -P -traditional
@@ -534,7 +565,7 @@ function compile_CanNEMO(){
     local nemo_config_path
 
     # generate fcm template file and place in appropriate location
-    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-nemo-imsi.fcm
+    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-nemo-imsi.fcm  "$nemo_mode"
     cp ${WRK_DIR}/config/arch-nemo-imsi.fcm ${CANESM_SRC_ROOT}/CanNEMO/nemo/arch/CCCMA/
 
     _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.fcm
@@ -553,10 +584,13 @@ function compile_CanNEMO(){
     ARGS+=( cfg=$CanNEMO_CONFIG )
     ARGS+=( refcfg=$CanNEMO_CONFIG )
     ARGS+=( nemo_arch=nemo-imsi )
-    ARGS+=( xios_arch=xios-imsi )
-    ARGS+=( xios_comp_np=8 xios_comp=0 )
+    ARGS+=( xios_arch=xios-imsi xios_mode=${xios_mode} )
+    ARGS+=( xios_server=8 xios_server=0 )
     ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
     build-nemo -s "move" -p $EXEC_STORAGE_DIR "${ARGS[@]}"
+    rm -f ${canesm_src}/CanNEMO/nemo/arch/arch-nemo-imsi.fcm
+    rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.fcm
+    rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.path
     return 0
 }
 

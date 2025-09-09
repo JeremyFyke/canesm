@@ -99,21 +99,25 @@ function determine_required_compilation(){
             MAKE_CMD="make DEBUG=1"
             nemo_opt_suffix="-debug"
             gem_cmake_command="make cmake-all-debug"
+            xios_mode="--debug"
             ;;
         'debug-lite')
             MAKE_CMD="make DEBUGLITE=1"
             nemo_opt_suffix="-debug-lite"
             gem_cmake_command="make cmake-all-debug-lite"
+            xios_mode="--dev"
             ;;
-        # 'repro')
-        #     MAKE_CMD="make REPRO=1"
-        #     nemo_opt_suffix="-repro"
-        #     gem_cmake_command="cmake-all-repro"
-        #     ;;
+        'repro')
+            MAKE_CMD="make REPRO=1"
+            nemo_opt_suffix="-repro"
+            gem_cmake_command="cmake-all-repro"
+            xios_mode="--dev"
+            ;;
         'opt'|'default')
             MAKE_CMD="make OPT=1"
             nemo_opt_suffix=""
             gem_cmake_command="make cmake-all"
+            xios_mode="--prod"
             ;;
         *)
             echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
@@ -386,7 +390,7 @@ function compile_CanNEMO(){
     ARGS+=( refcfg=$nemo_ref_config )
     ARGS+=( nemo_arch=${COMPILER}.${PLATFORM}-nemo-par${nemo_opt_suffix} )
     ARGS+=( xios_arch=${COMPILER}.${PLATFORM}-xios-par${nemo_opt_suffix} )
-    ARGS+=( xios_comp_np=8 xios_comp=$nemo_use_xios_server )
+    ARGS+=( xios_comp_np=8 xios_server=$nemo_use_xios_server  xios_mode=${xios_mode} )
     ARGS+=( util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
     [[ -n "${nemo_add_cpp_keys}" ]] && ARGS+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "${nemo_del_cpp_keys}" ]] && ARGS+=( del_key="${nemo_del_cpp_keys}" )
