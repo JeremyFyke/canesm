@@ -121,7 +121,7 @@ function determine_required_compilation(){
             nemo_opt_suffix=""
             gem_cmake_command="make cmake-all"
             nemo_mode="--prod"
-            xios_mode="--debug"
+            xios_mode="--prod"
             ;;
         *)
             echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
