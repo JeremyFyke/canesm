@@ -24,6 +24,12 @@ compilers:
           - -fno-alias
           - -qmkl
           - -threads
+        REPRO_NEMO:
+          - -i4 -r8 -O2 -fp-model strict -xHost -fno-alias
+        DEBUG_NEMO_LITE:
+          - -i4 -r8 -g -O3 -traceback -xHost -fno-alias -qmkl -threads
+        DEBUG_NEMO:
+          - -i4 -r8 -O0 -g -traceback -debug all -check all,noarg_temp_created -xHost -fno-alias -qmkl -threads
         64BIT_REAL:
           - -r8 -mcmodel=medium -shared-intel
         64BIT_INT:
