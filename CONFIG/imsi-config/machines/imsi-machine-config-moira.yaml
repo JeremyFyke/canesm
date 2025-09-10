@@ -12,8 +12,8 @@ machines:
     batch_commands:
       scheduler: pbs
       mpi_exec: mpirun
-    canam_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/ccrn/rtd_files/canam
-    cannemo_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/ccrn/rtd_files/cannemo
+    canam_rtd_staging_dir: /home/scrd102/rtd_files/canam
+    cannemo_rtd_staging_dir: /home/scrd102/rtd_files/cannemo
     ncconv_env_setup_command: source activate \${CCCMA_CONDA_ENV_PATH}/py3_cmor_v1
     input_file_database: /home/scrd102/site7/databases/datapath.db
     scratch_dir: /fs/site7/site7eb/\${USER}
@@ -46,6 +46,7 @@ machines:
           . /fs/ssm/main/env/ordenv-boot-20250226.sh > /dev/null 2>&1: ''
           . ssmuse-sh -x /fs/ssm/hpco/exp/inteloneapi-2025.1.0: ''
           . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2025.1.0/alllib/inteloneapi-2025.1.0/01: ''
+          . r.load.dot /fs/ssm/eccc/cmd/cmds/ext/20250808: ' > /dev/null 2>&1'
           . ssmuse-sh -x hpci/opt/hpcarchive-latest: ''
           . ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20250808: ''
           export PATH=${PATH}:${CCCMA_CONDA_PATH}: ''
