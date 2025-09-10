@@ -10,6 +10,7 @@ sequencing:
       - sc7
       - sc8
       - moira
+      - conrad
       - ppp7
       - ppp8
       SEQ_EXP_HOME: '{{work_dir}}/sequencer'

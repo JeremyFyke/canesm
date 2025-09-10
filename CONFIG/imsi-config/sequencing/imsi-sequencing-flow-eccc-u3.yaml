@@ -148,7 +148,7 @@ sequencing:
         model_run:
           resources:
             model_run_commands: *amip_model_run_command
-            machine: robert
+            machine: moira
             queue: development
         rebuild_agcm_tiles:
           resources:
@@ -215,7 +215,7 @@ sequencing:
         model_run:
           resources:
             model_run_commands: *omip_model_run_command
-            machine: robert
+            machine: moira
             queue: development
         rebuild_ocean_tiles:
           resources:
@@ -254,7 +254,7 @@ sequencing:
         model_run:
           resources:
             model_run_commands: *esm_split_model_run_commands
-            machine: sc8
+            machine: conrad
             queue: development
         rebuild_agcm_tiles:
           resources:
@@ -327,7 +327,7 @@ sequencing:
         model_run:
           resources:
             model_run_commands: *amip_model_run_command
-            machine: sc8
+            machine: conrad
             queue: development
         rebuild_agcm_tiles:
           resources:
@@ -392,7 +392,7 @@ sequencing:
         model_run:
           resources:
             model_run_commands: *omip_model_run_command
-            machine: sc8
+            machine: conrad
             queue: development
         rebuild_ocean_tiles:
           resources:

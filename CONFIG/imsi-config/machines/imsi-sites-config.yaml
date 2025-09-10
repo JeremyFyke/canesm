@@ -9,7 +9,7 @@ sites:
     - moira
     - ppp7
   eccc-u3-hall8:
-    - sc8
+    - conrad
     - ppp8   
   drac-niagara:
     - niagara
