@@ -14,7 +14,6 @@ machines:
       mpi_exec: mpirun
     canam_rtd_staging_dir: /home/scrd102/rtd_files/canam
     cannemo_rtd_staging_dir: /home/scrd102/rtd_files/cannemo
-    ncconv_env_setup_command: source activate \${CCCMA_CONDA_ENV_PATH}/py3_cmor_v1
     input_file_database: /home/scrd102/site7/databases/datapath.db
     scratch_dir: /fs/site7/site7eb/\${USER}
     storage_dir: /fs/site7/site7eb/\${USER}
