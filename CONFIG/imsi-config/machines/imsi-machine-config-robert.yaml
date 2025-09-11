@@ -24,6 +24,7 @@ machines:
         - -j oe
     canam_rtd_staging_dir: /space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam
     cannemo_rtd_staging_dir: /space/hall6/sitestore/eccc/crd/ccrn/rtd_files/cannemo
+    classic_rtd_staging_dir: /space/hall6/sitestore/eccc/crd/ccrn/rtd_files/classic
     ncconv_env_setup_command: source activate \${CCCMA_CONDA_ENV_PATH}/py3_cmor_v1
     input_file_database: /space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db
     scratch_dir: /space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/\${USER}
