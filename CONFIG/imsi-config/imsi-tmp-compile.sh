@@ -129,16 +129,22 @@ echo "compile_nemo=$compile_nemo"
 # NOTE imsi - not used
 case $optimization_level in
     'debug'|'none')
-        MAKE_CMD="make DEBUG=1"
-        nemo_opt_suffix="-debug"
+        agcm_mode="DEBUG=1"
+        cpl_mode="DEBUG=1"
+        nemo_mode="--debug"
+        xios_mode="--debug"
         ;;
     'repro')
-        MAKE_CMD="make REPRO=1"
-        nemo_opt_suffix="-repro"
+        agcm_mode="REPRO=1"
+        cpl_mode="REPRO=1"
+        nemo_mode="--repro"
+        xios_mode="--dev"
         ;;
     'opt'|'default')
-        MAKE_CMD="make OPT=1"
-        nemo_opt_suffix=""
+        agcm_mode="OPT=1"
+        cpl_mode="OPT=1"
+        nemo_mode="--prod"
+        xios_mode="--prod"
         ;;
     *)
         echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
@@ -251,7 +257,7 @@ if (( compile_atmos == 1 )) ; then
 
     # compile and place into background
     (   cd $AGCM_build_dir;                                                     \
-        make AGCM_32BIT=1 MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template         \
+        make $agcm_mode AGCM_32BIT=1 MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template         \
              > ${WRK_DIR}/.compile-canesm-canam-$$.log 2>&1                     \
              && echo '  CanAM:Compilation Succeed' || (echo '  CanAM:Compilation failed' ; nb_error+=1 )
     ) &
@@ -270,67 +276,147 @@ if (( compile_cpl == 1 )) ; then
 
     # compile and place into background
     (   cd $CPL_build_dir;                                                      \
-             make MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template     \
+             make $cpl_mode MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template     \
              > ${WRK_DIR}/.compile-canesm-cancpl-$$.log 2>&1                    \
              && echo '  CanCPL:Compilation Succeed' || ( echo '  CanCPL:Compilation failed' ; nb_error+=1 )
     ) &
 fi
 
-function make_to_fcm_template () {
+function _create_nemo_fcm_template () {
     # Convert a shell-like compilation template to the fcm format for NEMO
     # Certain FLAGS are assumed to be in the input compilation template.
     #
     # The first input is the compilation template name / path
-    # The second input the the fcm template output name / path
+    # The second input the fcm template output name / path
     #
     # This could also be exanded to key of repo/debug settings, like the mkmf templates
 
     [ -f "$1" ] || ( echo "make to_fcm: Input file $1 does not exist. Specify input as first arg" ; exit 1 )
     [ -f "$2" ] && ( echo "make to_fcm:  Warning, overwriting output fcm file $2" )
+    local comp_template=$1
+    local target_fcm_file=$2
+    local nemo_mode="$3"
+    # Set nemo_mode based on third argument
+    if [ -z "$nemo_mode" ]; then
+         echo "make to_fcm:  Warning, nemo_mode not defined, set to --prod by default"
+        nemo_mode="--prod"
+    fi
 
     # The compilation template variables need to be quoted to use in shell
-    sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > tmp_compilation_template_bash
+    sed 's/=/="/ ; /^#/! s/.$/&"/' $comp_template > tmp_compilation_template_bash
     source tmp_compilation_template_bash
     rm tmp_compilation_template_bash
 
-    [ -z ${FFLAGS_DEFAULT_NEMO+x} ] && ( echo "make to_fcm: Input file $1 does not contain FFLAGS_NEMO, but these are required" ; exit 1 )
+    [ -z ${FFLAGS_DEFAULT_NEMO+x} ] && ( echo "make to_fcm: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO, but these are required" ; exit 1 )
 
-    touch $2
-    [ -f "$2" ] || ( echo "make to_fcm:  Could not create output file $2" ; exit 1 )
+    touch $target_fcm_file
+    [ -f "$target_fcm_file" ] || ( echo "make to_fcm:  Could not create output file $target_fcm_file" ; exit 1 )
+    
+    # Set FFLAGS based on nemo_mode
+    case "$nemo_mode" in
+        --prod)
+            FFLAGS_NEMO="${FFLAGS_DEFAULT_NEMO}"
+        ;;
+        --repro)
+            FFLAGS_NEMO="${FFLAGS_REPRO_NEMO}"
+        ;;
+        --debug)
+            FFLAGS_NEMO="${FFLAGS_DEBUG_NEMO}"
+        ;;
+        *)
+            FFLAGS_NEMO="${FFLAGS_DEFAULT_NEMO}"
+        ;;
+    esac
 
-cat > $2 << EOM
-%NCDF_INC           ${FFLAGS_NETCDF}
-%NCDF_LIB           ${LDFLAGS_NETCDF}
-%XIOS_INC           ${FFLAGS_INCLUDE_XIOS}
-%XIOS_LIB           ${LDFLAGS_XIOS}
-%CPP                cpp
-%FC                 ${FC}
-%FCFLAGS            ${FFLAGS_DEFAULT_NEMO}
-%FFLAGS             ${FFLAGS_DEFAULT_NEMO}
-%LD                 ${LD}
-%LDFLAGS            ${LDFLAGS_DEFAULT_NEMO}
-%FPPFLAGS           -P -traditional
-%AR                 ar
-%ARFLAGS            rs
-%MK                 make
-%USER_INC           %NCDF_INC %XIOS_INC
-%USER_LIB           %NCDF_LIB %XIOS_LIB
-%CC                 ${CC}
-%CFLAGS             ${CFLAGS}
-EOM
+    echo "
+            %NCDF_INC           ${FFLAGS_NETCDF}
+            %NCDF_LIB           ${LDFLAGS_NETCDF}
+
+            %XIOS_INC           ${FFLAGS_INCLUDE_XIOS}
+            %XIOS_LIB           ${LDFLAGS_XIOS} ${LDFLAGS_XIOS_C}
+
+            %CPP                cpp
+            %FC                 ${FC}
+            %FCFLAGS            ${FFLAGS_NEMO}
+            %FFLAGS             ${FFLAGS_NEMO}
+            %LD                 ${LD}
+            %LDFLAGS            ${LDFLAGS_DEFAULT}
+            %FPPFLAGS           -P -traditional
+            %AR                 ar
+            %ARFLAGS            rs
+            %MK                 make
+            %USER_INC           %NCDF_INC %XIOS_INC
+            %USER_LIB           %NCDF_LIB %XIOS_LIB
+
+            %CC                 ${CC}
+            %CFLAGS             ${CFLAGS_BASE}
+    " | sed 's/^[ ]*//' > $target_fcm_file
 
 }
+
+function _create_xios_fcm_template () {
+		# convert a shell-like compilation template to the fcm format for xios
+		# certain flags are assumed to be in the input compilation template.
+		#
+		# the first input is the compilation template name / path
+		# the second input the fcm template output name / path
+		#
+		# this could also be expanded to key of repo/debug settings, like the mkmf templates
+        local comp_template=$1
+        local target_fcm_file=$2
+		[[ -f "$comp_template" ]]   || ( >&2 echo "$funcname: input file $comp_template does not exist. specify input as first arg" ; exit 1 )
+		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$funcname:  warning, overwriting output fcm file $target_fcm_file" )
+
+		# the compilation template variables need to be quoted to use in shell
+		sed 's/=/="/ ; /^#/! s/.$/&"/' $comp_template > .tmp_compilation_template_bash
+		source .tmp_compilation_template_bash
+		rm .tmp_compilation_template_bash
+
+        # make sure we have the information we need
+		[[ -z ${FFLAGS_DEFAULT} ]] && ( >&2 echo "$funcname: input file $comp_template does not contain FFLAGS_DEFAULT or its set to an empty string! this is needed for nemo compilation" ; exit 1 )
+
+        # create the fcm file!
+		touch $target_fcm_file
+		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$funcname:  could not create output file $target_fcm_file" ; exit 1 )
+        echo "
+            %CCOMPILER      ${MPICC}
+            %FCOMPILER      ${FC}
+            %LINKER         ${LD}
+
+            %BASE_CFLAGS    
+
+            %PROD_CFLAGS    ${CFLAGS_PROD_XIOS}
+            %DEV_CFLAGS     ${CFLAGS_DEV_XIOS}
+            %DEBUG_CFLAGS   ${CFLAGS_DEBUG_XIOS}
+
+            %BASE_FFLAGS    ${FFLAGS_BASE_XIOS}
+
+            %PROD_FFLAGS    ${FFLAGS_PROD_XIOS}
+            %DEV_FFLAGS     ${FFLAGS_DEV_XIOS}
+            %DEBUG_FFLAGS   ${FFLAGS_DEBUG_XIOS}
+
+            %BASE_INC       -D__NONE__
+            %BASE_LD        ${LDFLAGS_XIOS_C} ${LDFLAGS_NETCDF}
+
+            %CPP            cpp
+            %FPP            cpp -P
+            %MAKE           make
+        " | sed 's/^[ ]*//' > $target_fcm_file
+    }
 
 #-----------------
 # Compile CanNEMO
 #-----------------
 if (( compile_nemo == 1 )) ; then
-    echo "Compiling CanNEMO..."
+    echo "Compiling XIOS+CanNEMO..."
 
-    # Convert the standard shell make template to one usable by NEMOs FCM build
-    # System.
-    make_to_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-imsi.fcm
-    cp ${WRK_DIR}/config/arch-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch
+    # Convert the standard shell make template to one usable by NEMOs FCM build System.
+    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-nemo-imsi.fcm "$nemo_mode"
+    cp ${WRK_DIR}/config/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/
+    # Convert the standard shell make template to one usable by XIOS FCM build System.
+    _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.fcm
+    cp ${WRK_DIR}/config/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${canesm_src}/CanNEMO
@@ -338,10 +424,10 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=(    exec=${CanNEMO_EXEC} )
     nemo_opts+=( refcfg=${CanNEMO_CONFIG} )
     nemo_opts+=(    cfg=${CanNEMO_CONFIG} )
-    nemo_opts+=(    nemo_arch=imsi )
+    nemo_opts+=(    nemo_arch=nemo-imsi )
     nemo_opts+=(    util_arch=${WRK_DIR}/config/compilation_template)
-    nemo_opts+=( xios_arch="" )
-    nemo_opts+=( xios_comp_np=8 xios_comp=0 )
+    nemo_opts+=( xios_arch=xios-imsi xios_mode=${xios_mode} )
+    nemo_opts+=( xios_comp_np=8 xios_server=0 )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
@@ -351,6 +437,8 @@ if (( compile_nemo == 1 )) ; then
     # Note: we may prefer to save the executable in the same way as the other executables
     echo 'build-nemo -p $EXEC_STORAGE_DIR -j 12 '"${nemo_opts[@]}" > ${WRK_DIR}/.compile-canesm-cannemo-$$.log
     ${NEMO_repo_path}/bin/build-nemo -p $EXEC_STORAGE_DIR -j 12 "${nemo_opts[@]}" >> ${WRK_DIR}/.compile-canesm-cannemo-$$.log 2>&1 &&
+    rm -f ${canesm_src}/CanNEMO/nemo/arch/arch-nemo-imsi.fcm  && 
+    rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.fcm &&
     echo '  CanNEMO:Compilation Succeed' || ( echo '  CanNEMO:Compilation failed' ; nb_error+=1 ) &
 fi
 
