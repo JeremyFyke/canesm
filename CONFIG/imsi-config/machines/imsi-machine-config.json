@@ -243,6 +243,61 @@
                 "      --host ${host2_str// /,} -x OMP_NUM_THREADS=${CanNEMO_OMPTHREADS} -n ${CanNEMO_MPIPROCS} ./${CanNEMO_EXEC}",
                 "",
                 "rm ${hostfile_canam}"]
+        },
+        "trillium" :{
+            "inherits_from" : "niagara",
+            "nodename_regex" : "tri-.*",
+            "login_nodes" : [
+                            "tri-login01",
+                            "tri-login02",
+                            "tri-login06"
+                            ],
+            "modules" :{
+                "all":{
+                    "load" :[
+                             "StdEnv/2023",
+                             "arch/avx512",
+                             "intel/2023.2.1",
+                             "imkl/2023.2.0",
+                             "openmpi/4.1.5", 
+                             "netcdf-fortran-mpi/4.6.1",
+                             "esmf/8.7.0",
+                             "cdo/2.2.2"
+                            ]
+                }
+            },
+            "environment_variables" : {
+                "all": {
+                    "CANESM_UDUNITS_INSTALL_DIR" : "/project/rpp-cp4c/cp4c/reference_libs/udunits-1.12.11",
+                    "PYCMOR_DEPS" : "/project/rpp-cp4c/cp4c/canesm_deps/pycmor/pycmor_deps"
+                }
+            },
+            "input_file_database" : "/project/rpp-cp4c/cp4c/forcing_data/databases/datapath.db",
+            "canam_rtd_staging_dir" : "/scratch/cp4c/rtdfiles/canam",
+            "cannemo_rtd_staging_dir" : "/scratch/cp4c/rtdfiles/cannemo",
+            "ncconv_env_setup_command" : "'module load arch/avx512 StdEnv/2020 gcc/9.3.0 intel/2020.1.217 netcdf/4.7.4 hdf5/1.10.6 ucx/1.8.0 openmpi/4.0.3 cmake/3.27.7 cdo/2.0.5 udunits/2.2.28 python/2.7.18 ; source /project/rpp-cp4c/cp4c/pyenvs/pyenv-ncconv-0.1/bin/activate'",
+            "scratch_dir" : "${SCRATCH}",
+            "storage_dir" : "${SCRATCH}",
+            "batch_commands" : {
+                "scheduler" : "slurm",
+                "mpi_exec" : "mpirun",
+                "pes_per_node" : 192,
+                "submit_prefix" : "ssh tri-login01 ",
+                "directives" : [
+                    "--time=02:00:00",
+                    "--nodes=1",
+                    "--ntasks-per-node=192"
+                ],
+                "diag_directives" : [
+                    "--time=06:00:00",
+                    "--nodes=1"
+                ]
+            },
+            "run_commands" : ["export OMP_NUM_THREADS=1",
+                "",
+                "mpirun -x OMP_NUM_THREADS=${CanAM_OMPTHREADS} -n ${CanAM_MPIPROCS} ./${CanAM_EXEC} : \\",
+                "       -x OMP_NUM_THREADS=${CanCPL_OMPTHREADS} -n ${CanCPL_MPIPROCS} ./${CanCPL_EXEC} : \\",
+                "       -x OMP_NUM_THREADS=${CanNEMO_OMPTHREADS} -n ${CanNEMO_MPIPROCS} ./${CanNEMO_EXEC}"]
         }
     }
 }

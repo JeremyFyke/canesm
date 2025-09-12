@@ -130,6 +130,24 @@
                         "CC" : "cc",
                         "CFLAGS" : []
                     }            
+                },
+                "trillium":{
+                    "inherits_from": "niagara",
+                    "fortran": {
+                        "FFLAGS":{
+                            "APPEND":{
+                                "DEFAULT" : ["-qmkl"],
+                                "INCLUDE_ESMF" : ["-I/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/MPI/intel2023/openmpi4/esmf/8.7.0/mod -I/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/MPI/intel2023/openmpi4/esmf/8.7.0/include"]
+                            }
+                        },
+                        "LDFLAGS":{
+                            "DEFAULT": ["-qmkl"],
+                            "APPEND": {
+                                "ESMF": ["-lesmf", "-lpioc"],
+                                "NETCDF" : ["-lnetcdf", "-lnetcdff"]
+                            }
+                        }
+                    }
                 }
             }
         },
