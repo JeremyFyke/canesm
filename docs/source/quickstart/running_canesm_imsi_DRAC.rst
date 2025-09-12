@@ -22,7 +22,7 @@ To get a pre-installed, stable version of imsi, and load the required modules:
 
 .. code-block:: bash
 
-    source /project/c/cp4c/cp4c/pyenvs/activate_pyenv-imsi_v0.7.6.sh
+    source /project/rpp-cp4c/cp4c/pyenvs/activate_pyenv-imsi_v0.7.6.sh
 
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
