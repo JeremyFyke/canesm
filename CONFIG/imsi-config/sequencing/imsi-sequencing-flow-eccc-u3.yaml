@@ -27,9 +27,9 @@ sequencing:
       jobs:
         model_run:
           resources:
-            memory: 1200GB
-            wallclock: '180'
+            memory: 1024GB
             processors: '512'
+            wallclock: '180'
             machine: conrad
             queue: development
             model_run_commands: &canesm_split_job_flow |
@@ -174,9 +174,9 @@ sequencing:
       jobs:
         model_run:
           resources:
-            memory: 1200GB
-            wallclock: '180'
+            memory: 1024GB
             processors: '512'
+            wallclock: '180'
             machine: moira
             queue: development
             model_run_commands: *canesm_split_job_flow

@@ -1,0 +1,104 @@
+models:
+  CanESM6-0-rc1-HR_p1:
+    source_id: CanESM6-0-rc1-HR
+    variant_id: i1p1f1
+    short_name: canesm6-0-rc1-HR_p1
+    inherits_from:
+      - basemodel
+      - CanAM6-0-rc1-MR-53_p1
+      - CanNEMO6-0-rc1-MR_p1
+    description: Canadian Earth System Model version 6
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-rc1.0
+    components:
+      CanAM:
+        config: CanAM6_YY1_CLASSIC
+        config_dir: models/atm/CanAM6_YY1_CLASSIC
+        resources:
+          mpiprocs: 352
+          ompthreads: 1
+        namelists:
+          model_settings.nml:
+            adjustable_parm:
+              ap_facacc: 3.0
+            em_scenario_cfgs:
+              em_co2_scn_mode: '-185001'
+        input_files:
+          geophy_inputs: \${CANAMG_FORCINGS_DIR}/v6_rc1/Gem_geophy_eorca025_yy1.fst
+      CanCPL:
+        exec: cancpl_gem
+        config: CanCPL6_YY1_ORCA1
+        config_dir: models/cpl/CanCPL6_YY1_ORCA1
+        resources:
+          mpiprocs: 1
+          ompthreads: 1
+        namelists:
+          nl_coupler_par:
+            main_coupler_par:
+              use_routehandle_files: .true.
+              use_runoff_spreading: .false.
+            comm_coupler_horz_dims:
+              nlon_o: 1440
+              nlat_o: 1206
+              nlon_i: 1440
+              nlat_i: 1206
+        compilation:
+          mkmf.template: {}
+        input_files:
+          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na nocp=off
+          cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
+        directory_packing:
+          CPLRS: cplrs_cpl_restart.nc cplrs_history.nc cplrs_history_riv.nc cplrs_nl_coupler_par
+            cplrs_\${CanCPL_EXEC} cplrs_river_restart.nc cplrs_river_parameters.nc
+        output_files:
+          CPLRS: \${model_rs}cplrs
+      CanNEMO:
+        config: CCC_CanCPL_eORCA025_ICE
+        config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE/EXPREF
+        resources: 
+          mpiprocs: 607
+        namelists:
+          namelist_cfg:
+            namdom:
+              rn_Dt: 900
+            nammpp:
+              jpni: -1
+              jpnj: -1 
+            namsbc:
+              nn_fsbc: '4' 
+              ln_ssr: .false.                              
+              nn_fwb: '0'         
+        input_files:
+          domain_cfg.nc: eorca025_domcfg_v2.2_caspian_only_v4.2.nc
+          data_1m_potential_temperature_nomask.nc: ukmo_en.4.1.1.f.analysis.g10.1995-2014.eorca025.teos10.nc
+          data_1m_salinity_nomask.nc: ukmo_en.4.1.1.f.analysis.g10.1995-2014.eorca025.teos10.nc
+          subbasins.nc: urgs_eorca025_subbasins.nc
+          mask_itf.nc: ukmo_mask_itf_orca025ext.nc
+          M2rowdrg.nc: ukmo_m2rowdrg_r025_modif_nonpositive.nc
+          K1rowdrg.nc: ukmo_k1rowdrg_r025_modif_nonpositive.nc
+          Eddyengf.nc: urdy_eorca025_eddy_mix_masked.nc
+          zdfiwm_forcing.nc: urdy_eorca025_zdfiwm.nc
+          chlorophyll.nc: urdy_eorca025_merged_esacci_biomer4v1r1_chl_reg05.nc
+          runoffs.nc: friver_1m_rodepth_canesm5-eorca025_pi_r1i1p2f1_gn_clim_6501-6600.nc
+          geothermal_heating.nc: gh_flux_lucazeau-eorca025.nc
+sequencing:
+  run_dates:
+    model_chunk_size: P4MS
+    model_internal_chunk_size: P4MS
+  sequencing_flow:
+    canesm_split_job_flow:
+      jobs:
+        model_run:
+          resources:
+            memory: 1800GB
+            processors: '960'
+        rebuild_ocean_tiles:
+          resources:
+            memory: 8G
+            wallclock: 10800 
+        ocean_diag:
+          resources:
+            memory: 48G
+        split_ocean_files:
+          resources:
+            memory: 24G

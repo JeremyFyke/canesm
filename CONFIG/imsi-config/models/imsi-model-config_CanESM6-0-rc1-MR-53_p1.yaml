@@ -44,6 +44,8 @@ models:
           mpiprocs: 159
         namelists:
           namelist_cfg:
+            namdom:
+              rn_Dt: 3600
             nammpp:
               jpni: 16
               jpnj: 10 
@@ -54,3 +56,11 @@ models:
         input_files:
           data_1m_potential_temperature_nomask.nc: urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc  #temporary, pending discusion on CanNEMO issue 207
           data_1m_salinity_nomask.nc: urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc               #temporary, pending discusion on CanNEMO issue 207
+sequencing:
+  sequencing_flow:
+    canesm_split_job_flow:
+      jobs:
+        model_run:
+          resources:
+            memory: 1024GB
+            processors: '512'

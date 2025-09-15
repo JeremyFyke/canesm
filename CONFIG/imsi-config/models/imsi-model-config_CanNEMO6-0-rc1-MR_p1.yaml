@@ -13,7 +13,7 @@ models:
         config: CCC_eORCA1_ICE                             # ocean only setting 
         config_dir: models/ocn/CCC_eORCA1_ICE/EXPREF       # ocean only setting
         resources:
-          mpiprocs: 512                                    # ocean only setting
+          mpiprocs: 480                                    # ocean only setting
           ompthreads: 1
         namelists:
           namelist_cfg:
@@ -22,6 +22,7 @@ models:
             namcfg:
               ln_closea: .true.
             namdom:
+              rn_Dt: 3600
               ln_meshmask: .true.
             nammpp:
               jpni: -1                                     # ocean only setting
@@ -82,3 +83,11 @@ models:
           mesh_mask: \${model}mesh_mask
           tiled_nemors: \${model_rs}tiled_nemors
           domain_cfg.nc: \${model}domain_cfg.nc
+sequencing:
+  sequencing_flow:
+    cannemo_split_job_flow:
+      jobs:
+        model_run:
+          resources:
+            memory: 1024GB
+            processors: '480'
