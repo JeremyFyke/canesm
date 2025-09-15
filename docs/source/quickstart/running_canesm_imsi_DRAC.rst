@@ -131,7 +131,8 @@ CanESM Output
 Runtime Diagnostics Browser
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 CanESM produces runtime diagnostic (RTD) files which contain high-level summaries of the simulation results. These include annual averages and monthly climatologies of global mean quantities. 
-An interactive webpage called the `RTD Broswer <http://206.12.97.61:8500/>`_ can be used to plot the data stored in the RTD files. The RTD files are automatically copied from DRAC machines to the web server that runs the RTD browser. `Read the RTD Browser README <https://gitlab.com/CP4C/cp4c-docs/-/wikis/uploads/4ea8283de00d07a43d665934bcc58fd1/RTD_Browser_README.pdf>`_ for more info. The `CP4C Reference Runs Table <https://gitlab.com/CP4C/cp4c-docs/-/wikis/reference-runs>`_ contains a list of runids for simulations that can be used as benchmarks.
+An interactive webpage called the `RTD Broswer <http://206.12.97.61:8500/>`_ can be used to plot the data stored in the RTD files. The RTD files are automatically copied from DRAC machines to the web server that runs the RTD browser. 
+`Read the RTD Browser README <https://gitlab.com/CP4C/cp4c-docs/-/wikis/RTD-Browser-Docs>`_ for more info. The `CP4C Reference Runs Table <https://gitlab.com/CP4C/cp4c-docs/-/wikis/reference-runs>`_ contains a list of runids for simulations that can be used as benchmarks.
 
 The RTD files are staged in the cp4c account's scratch directory before they are copied to the cloud server. In order for your RTD files to be copied, you need to give the user cp4c permission to read the files. Do this using the following commands:
 
