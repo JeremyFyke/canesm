@@ -53,6 +53,7 @@ models:
           file_def_nemo-oce.xml: {}
           grid_def_nemo.xml: {}
           iodef.xml: {}
+          field_def_nemo-innerttrc.xml: {}
         input_files:
           chlorophyll.nc: urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc
           data_1m_potential_temperature_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc

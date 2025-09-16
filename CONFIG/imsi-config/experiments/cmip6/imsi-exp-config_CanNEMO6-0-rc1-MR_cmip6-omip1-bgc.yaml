@@ -61,7 +61,7 @@ experiments:
           apr_yCurrentYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year}.nc
           apr_yNextYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_plus1}.nc
           apr_yPrevYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_minus1}.nc
-          data_cfc: krr000_nemo_cfc_atmhist.dat
+          cfc.dat: krr000_nemo_cfc_atmhist.dat
           humi10m_yCurrentYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year}.nc
           humi10m_yNextYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year_plus1}.nc
           humi10m_yPrevYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year_minus1}.nc
