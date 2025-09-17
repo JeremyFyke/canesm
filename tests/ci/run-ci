@@ -23,6 +23,7 @@ source ./tests/ci/ci.conf
 [[ -z $IDENTIFIER ]]                && { echo "IDENTIFIER must be defined"; exit 1; }
 [[ -z $TEST_RUN_DIR ]]              && { echo "TEST_RUN_DIR must be defined"; exit 1; }
 [[ -z $RUN_MACH ]]                  && { echo "RUN_MACH must be defined"; exit 1; }
+[[ -z $RUN_CONFIG ]]                && { echo "RUN_CONFIG must be defined"; exit 1; }
 [[ -z $DAYS_TO_RUN ]]               && { echo "DAYS_TO_RUN must be defined"; exit 1; }
 [[ -z $COMPUTE_SYSTEM ]]            && { echo "COMPUTE_SYSTEM must be defined"; exit 1; }
 [[ -z $CI_SCRATCH_SPACE ]]          && { echo "CI_SCRATCH_SPACE must be defined"; exit 1; }
@@ -135,19 +136,45 @@ fi
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Store results in setup directory
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# get the rank.0.oe log for answer checking
-stored_answer_dir=${RUN_DIRECTORY}/answers
-mkdir $stored_answer_dir
-echo ""
-echo "Storing rank.0.oe at ${stored_answer_dir}..."
-echo ""
-scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/rank.0.oe ${stored_answer_dir}/
+# Depending on the config, we only compare certain files - set switches
+case $RUN_CONFIG in
+     ESM) comp_agcm=1; comp_ocean=1; ;;
+    AMIP) comp_agcm=1; comp_ocean=0; ;;
+    OMIP) comp_agcm=0; comp_ocean=1; ;;
+esac
 
-# # rename them with the run duration for clarity
-for f in $(ls ${stored_answer_dir}/rank.0.oe); do
-    mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
-done
-echo "Stored!"
+if (( comp_agcm == 1 )); then 
+    # get the rank.0.oe log for answer checking
+    stored_answer_dir=${RUN_DIRECTORY}/answers
+    mkdir -p $stored_answer_dir
+    echo ""
+    echo "Storing rank.0.oe at ${stored_answer_dir}..."
+    echo ""
+    scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/rank.0.oe ${stored_answer_dir}/
+
+    # # rename them with the run duration for clarity
+    for f in $(ls ${stored_answer_dir}/rank.0.oe); do
+        mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
+        grep -a "FGMRES" ${f}.${RUNID}.${DAYS_TO_RUN}days | tail -n 3 > ${stored_answer_dir}/gem_final.${RUNID}.${DAYS_TO_RUN}days
+    done
+    echo "Stored!"
+fi
+
+if (( comp_ocean == 1 )); then 
+    # get the final.state file for answer checking
+    stored_answer_dir=${RUN_DIRECTORY}/answers
+    mkdir -p $stored_answer_dir
+    echo ""
+    echo "Storing ocean final.state at ${stored_answer_dir}..."
+    echo ""
+    scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/final.state ${stored_answer_dir}/
+
+    # # rename them with the run duration for clarity
+    for f in $(ls ${stored_answer_dir}/final.state); do
+        mv ${f} ${f/final.state/rs_final.state}.${RUNID}.${DAYS_TO_RUN}days
+    done
+    echo "Stored!"
+fi
 
 echo ""
 echo "Run stage successful!"

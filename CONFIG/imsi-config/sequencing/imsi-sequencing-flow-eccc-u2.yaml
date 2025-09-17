@@ -18,6 +18,7 @@ postproc_directives: &postproc_directives
   - -l walltime=03:00:00
   - -l select=1:mem=100GB
   - -j oe
+  - -W umask=022
 
 # main config
 sequencing:
@@ -72,6 +73,7 @@ sequencing:
               - -S /bin/bash
               - -q development
               - -j oe
+              - -W umask=022
               - -l walltime=03:00:00
               - -lplace=scatter -lselect=7:ncpus=80:mpiprocs=80:ompthreads=1:mem=432gb
         postproc:
@@ -126,6 +128,7 @@ sequencing:
               - -S /bin/bash
               - -q development
               - -j oe
+              - -W umask=022
               - -l walltime=03:00:00
               - -lplace=scatter -lselect=5:ncpus=80:mpiprocs=80:ompthreads=1:mem=433gb
         postproc:
@@ -203,6 +206,7 @@ sequencing:
               - -S /bin/bash
               - -q development
               - -j oe
+              - -W umask=022
               - -l walltime=03:00:00
               - -lplace=scatter -lselect=7:ncpus=80:mpiprocs=80:ompthreads=1:mem=432gb
         postproc:
@@ -252,6 +256,7 @@ sequencing:
               - -S /bin/bash
               - -q development
               - -j oe
+              - -W umask=022
               - -l walltime=03:00:00
               - -lplace=scatter -lselect=5:ncpus=80:mpiprocs=80:ompthreads=1:mem=433gb
         postproc:
