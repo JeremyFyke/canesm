@@ -52,7 +52,8 @@ experiments:
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
               sn_sal: '''data_1m_salinity_nomask''             ,     -1.     ,''vosaline''   ,   .true.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
-          namelist_trc: {}
+          namelist_trc_cfg: {}
+          namelist_trc_ref: {}
           namelist_top_cfg:
             ln_cfc11: .true.
             ln_cfc12: .true.
