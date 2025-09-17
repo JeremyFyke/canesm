@@ -16,10 +16,6 @@ There are plans to support the following machines in the future:
 - Fir (hosted at Simon Fraser University)
 - Nibi (SHARCNET, hosted at the University of Waterloo)
 
-
-.. note::
-   Users who wish to use the RTD Browser to view simulation outputs need to grant read permissions to the DRAC account cp4c. This was not required on Niagara. See the section on the RTD Browser for more details.
-
 Activating the imsi python environment
 ##########################################
 This guide is relying on a model configuration system in development called *imsi*. 
@@ -133,14 +129,6 @@ Runtime Diagnostics Browser
 CanESM produces runtime diagnostic (RTD) files which contain high-level summaries of the simulation results. These include annual averages and monthly climatologies of global mean quantities. 
 An interactive webpage called the `RTD Broswer <http://206.12.97.61:8500/>`_ can be used to plot the data stored in the RTD files. The RTD files are automatically copied from DRAC machines to the web server that runs the RTD browser. 
 `Read the RTD Browser README <https://gitlab.com/CP4C/cp4c-docs/-/wikis/RTD-Browser-Docs>`_ for more info. The `CP4C Reference Runs Table <https://gitlab.com/CP4C/cp4c-docs/-/wikis/reference-runs>`_ contains a list of runids for simulations that can be used as benchmarks.
-
-The RTD files are staged in the cp4c account's scratch directory before they are copied to the cloud server. In order for your RTD files to be copied, you need to give the user cp4c permission to read the files. Do this using the following commands:
-
-.. code-blck:: bash
-   setfacl -d -Rm u:cp4c:r $SCRATCH
-   setfacl -d -Rm o::r $SCRATCH
-
-This will assign the necessary permissions to new files created in your personal scratch directory and any sub-directories. See the DRAC Wiki page on `Sharing data <https://docs.alliancecan.ca/wiki/Sharing_data/en>`_ for more info.
 
 netCDF files
 ~~~~~~~~~~~~~~~~~~~~~
