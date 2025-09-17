@@ -14,7 +14,7 @@
 # pipeline, etc.)
 
 variables:
-    BRANCH_DEFAULT: 'v6.0_release'
+    BRANCH_DEFAULT: 'v6-ci-branch-const'
 
 main_pipeline:
     trigger:
