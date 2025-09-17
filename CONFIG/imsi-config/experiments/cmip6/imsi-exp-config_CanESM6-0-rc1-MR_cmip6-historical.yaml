@@ -53,9 +53,10 @@ experiments:
           namelist_trc_cfg: {}
           namelist_trc_ref: {}
           namelist_top_cfg:
-            ln_cfc11: .true.
-            ln_cfc12: .true.
-            ln_sf6: .true.   
+            namtrc:
+              ln_cfc11: .true.
+              ln_cfc12: .true.
+              ln_sf6: .true.   
         input_files:
           data_cfc: krr000_nemo_cfc_atmhist.dat
         output_files:

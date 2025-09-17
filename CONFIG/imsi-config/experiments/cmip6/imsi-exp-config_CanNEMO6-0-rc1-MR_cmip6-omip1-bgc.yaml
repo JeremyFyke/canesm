@@ -55,9 +55,10 @@ experiments:
           namelist_trc_cfg: {}
           namelist_trc_ref: {}
           namelist_top_cfg:
-            ln_cfc11: .true.
-            ln_cfc12: .true.
-            ln_sf6: .true.      
+            namtrc:
+              ln_cfc11: .true.
+              ln_cfc12: .true.
+              ln_sf6: .true.      
         input_files:
           apr_yCurrentYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year}.nc
           apr_yNextYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_plus1}.nc
