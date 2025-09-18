@@ -101,6 +101,14 @@ done
 
 # temporary fix for cmoc/canoe ESM configs without cfc enabled!
 # needs to be replaced with imsi functionality that can parse/edit xml files!
-if  [[ "$experiment_id" != "historical" ]] && [[ "$experiment_id" != "omip1" ]]; then 
-    sed -i '/cfc_T/s/enabled=".TRUE."/enabled=".FALSE."/' file_def_nemo-canoe.xml
-fi 
+if [[ $CanNEMO_CONFIG == *"CANOE" ]]; then
+    if  [[ "$experiment_id" != "historical" ]] && [[ "$experiment_id" != "omip1" ]]; then 
+        sed -i '/cfc_T/s/enabled=".TRUE."/enabled=".FALSE."/' file_def_nemo-canoe.xml
+    fi
+fi
+
+if [[ $CanNEMO_CONFIG == *"CMOC" ]]; then
+    if  [[ "$experiment_id" != "historical" ]] && [[ "$experiment_id" != "omip1" ]]; then 
+        sed -i '/cfc_T/s/enabled=".TRUE."/enabled=".FALSE."/' file_def_nemo-cmoc.xml
+    fi
+fi
