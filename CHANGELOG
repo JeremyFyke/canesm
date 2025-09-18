@@ -1,3 +1,5 @@
+- 2025-09-18: Added support for running CanESM on DRAC Trillium with imsi v0.7
+
 - 2024-07-04: NEMO rebuild and history save lists were collapsed into single lists formatted like
                 "${freq}_${suffix}" to be consistent with other filelists.
 
