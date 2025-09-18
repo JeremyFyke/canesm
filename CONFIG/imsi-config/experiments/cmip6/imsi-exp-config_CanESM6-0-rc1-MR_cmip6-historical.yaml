@@ -47,8 +47,8 @@ experiments:
           population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_\${job_start_YYYY}.fst
           vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
       CanNEMO:
-        config: CCC_CanCPL_eORCA1_ICE_CMOC_CFC
-        config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC_CFC/EXPREF
+        config: CCC_CanCPL_eORCA1_ICE_CMOC
+        config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF
         namelists:
           namelist_trc_cfg: {}
           namelist_trc_ref: {}
