@@ -47,8 +47,6 @@ experiments:
           population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_\${job_start_YYYY}.fst
           vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
       CanNEMO:
-        config: CCC_CanCPL_eORCA1_ICE_CMOC
-        config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF
         namelists:
           namelist_trc_cfg: {}
           namelist_trc_ref: {}
@@ -58,6 +56,6 @@ experiments:
               ln_cfc12: .true.
               ln_sf6: .true.   
         input_files:
-          data_cfc: krr000_nemo_cfc_atmhist.dat
+          cfc.dat: krr000_nemo_cfc_atmhist.dat
         output_files:
           ${runid}_1m_*[0-9]_*[0-9]*_cfc_T.nc: \${model}1m_cfc_t.nc
