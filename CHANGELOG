@@ -1,3 +1,5 @@
+- 2025-09-18: imsi-config JSON files updated to support running CanESM on Trillium using imsi v0.3b.
+
 - 2024-04-18: Runmodes were added to the OMIP configuration and the previous runmode OMIP was renamed
                 to OMIP1 to clarify that this is the official OMIP1 experiement and to remove the confusion
                 between the config=OMIP and the runmode=OMIP. 
