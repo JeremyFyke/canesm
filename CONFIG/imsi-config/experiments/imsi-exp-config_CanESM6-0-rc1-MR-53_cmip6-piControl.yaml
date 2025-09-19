@@ -16,7 +16,6 @@ experiments:
     agcm_from_initialization: 'on'
     supported_models:
       - CanESM6-0-rc1-MR-53_p1
-      - CanESM6-0-rc1-HR_p1
     components:
       CanAM:
         namelists:
