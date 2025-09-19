@@ -3,7 +3,6 @@
   ! are only required by cpl_main
   env_runid = "default"                   ! The model's runid
   windstress_remap = "bilinear"           ! The regridding option to use for windstress
-  landfrac_bug = .false.                  ! If true, retain the CanESM5, p1 land fraction errors in Antarctica
   cpl_rs_abort_if_missing_field = .false. ! If true, error out if the restart file is missing a field
   bulk_in_cpl = .false.                   ! If true, calculate fluxes within the coupler using the bulk formulae
   zero_runoff_sent_to_ocean = .false.     ! If true, runoff will be set to zero within the coupler
@@ -40,6 +39,7 @@
   specified_bc_file = 'coupler_specified_bc_file'   !
   specified_bc_year_offset = 1                      ! (AMIP-only) Value added to the year in the specified boundary conditions (AMIP-only)
   specified_bc_type = 3                             ! (AMIP-only) Define the TYPE of data that is fed to the AGCM for its bcs (1 = monthly climatology, 2 = daily climatology, 3 = multi-year monthly data, 4 = multi-year daily data
+  cpl_verbosity = 0
 /
 
 &comm_coupler_horz_dims
@@ -65,7 +65,8 @@
 
     !~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     ! FIELD SPECS
-    !           Coupler Var Name , CCC Name , Grid Identifier, Var Use, Interpolation Method , Normalization Method, Use Src Mask, Use Dest Mask
+    !           Coupler Var Name , CCC Name , Description, Units, Initialized Value, Grid Identifier, Var Use, Interpolation Method , 
+    !                                                                                      Normalization Method, Use Src Mask, Use Dest Mask
     !
     ! Regrid reference:http://www.earthsystemmodeling.org/esmf_releases/last_built/esmpy_doc/html/RegridMethod.html
     !   NOTES: 

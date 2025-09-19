@@ -194,6 +194,8 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
         RC_VEG(I,J) = 5000.0
         USESLAI(I,J) = 0
         USEAILCG(I,J) = 0.0
+        VCMAX0(I,J) = 0.0
+        VCMAX0_OUT(I,J) = 0.0
       end do ! loop 201
     end do ! loop 200
     !
@@ -840,7 +842,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
     N_EFFECT(I) = MIN(1.0,N_EFFECT(I))
 
     if (Ncycle_on .and. NcycleConnect_on) N_EFFECT(I) = 1.0
-    VCMAX0_OUT(i,:) = VCMAX0_OUT(i,:) * N_EFFECT(I)
+    VCMAX0_OUT(i,:) = VCMAX0(i,:) * N_EFFECT(I)
 
   end do ! loop 641
   !>

@@ -78,6 +78,7 @@ in=SFIP; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
 in=SBIP; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
 in=SABP; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
 in=SSAP; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
+in=ECOL; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next;
 in=OZ  ; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,49;
 
 in=SLS1; freq=hour,0,24; search=MINPUT;      hinterp=near; tinterp=next; levels= 1,70;
