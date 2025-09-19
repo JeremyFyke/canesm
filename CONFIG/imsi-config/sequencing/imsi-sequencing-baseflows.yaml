@@ -52,7 +52,7 @@ sequencing:
             ompthreads: ''
         ocean_runtime_diag:
           resources:
-            memory: 8GB
+            memory: 12GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -292,7 +292,7 @@ sequencing:
             ompthreads: ''
         ocean_runtime_diag:
           resources:
-            memory: 8GB
+            memory: 12GB
             wallclock: '60'
             nodes: ''
             processors: '1'
