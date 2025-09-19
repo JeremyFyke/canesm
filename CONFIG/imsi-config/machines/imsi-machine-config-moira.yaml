@@ -52,7 +52,7 @@ machines:
           ORDENV_SITE_PROFILE: '20250714'
           ORDENV_COMM_PROFILE: eccc/20250801
           ORDENV_GROUP_PROFILE: eccc/cmc/1.16.0
-          CANAMG_FORCINGS_DIR: /fs/site7/site7eb/rrd001/forcing/data/canesm_input_data/CanAMg
+          CANAMG_FORCINGS_DIR: /fs/site7/site7eb/scrd102/forcing/data/canesm_input_data/CanAMg
       environment_commands:
         all:
           ulimit: '-all -s unlimited || :'
