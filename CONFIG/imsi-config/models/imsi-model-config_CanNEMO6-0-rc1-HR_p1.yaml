@@ -1,6 +1,6 @@
 models:
   CanNEMO6-0-rc1-HR_p1:
-    source_id: CanESM6-0-rc1-HR
+    source_id: CanESM6-0-rc1-MR
     variant_id: i1p1f1
     short_name: cannemo6-0-rc1-HR_p1
     inherits_from: 
