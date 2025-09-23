@@ -1,0 +1,3 @@
+version_requirements_description: |
+  Defines the imsi version requirements for these configurations.
+imsi_version_requirements: '0.7'

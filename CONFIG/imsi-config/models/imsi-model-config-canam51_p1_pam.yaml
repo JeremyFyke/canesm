@@ -1,0 +1,17 @@
+models:
+  canam51_p1_pam:
+    source_id: CanESM5-1-PAM
+    variant_id: i1p1f1
+    short_name: canam51_p1_pam
+    inherits_from: canam51_p1
+    description: Canadian Atmospheric Model version 5-1 with PLA aerosol model (PAM)
+    Scientifically_validated: 'True'
+    repository_tag: v5.1.6
+    postproc_profile: postproc_amip_pam
+    components:
+      CanAM:
+        input_files:
+          ACTDAT1: actdat1
+          CHEM: ipemi_cl_128_64_duemi_orilai_l10_suz0_sah
+          COAGDAT: coagdat
+          SSDAT: ssdat

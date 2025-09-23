@@ -1,6 +1,10 @@
 ********************************************************
- Running CanESM on DRAC Niagara using imsi
+ Running CanESM on DRAC Niagara using imsi v0.3b (legacy)
 ********************************************************
+
+Important Note
+###################
+These are legacy instructions. Niagara is being decomissioned and is offline as of October 2025. It is replaced by Trillium (University of Toronto) and other new clusters as a part of the 2025 DRAC Infrastructure Renewal. Thse instructions may be useful for those who wish to run CanESM on the new DRAC machines, using the legacy version of imsi. 
 
 Overview and resources
 ######################
@@ -48,6 +52,10 @@ Save the default restart files:
     
     ./save_restart_files.sh
 
+At present, the default behavior for this run will execute 11 years, one year at a time, resubmitting jobs to the Slurm queue after each year. If you would like to change that or other run settings, see the IMSI documentation `here <https://imsi.readthedocs.io/en/latest/usage.html#modifying-basic-run-parameters>`_. 
+
+If you would like to configure email notifications for your jobs, see :ref:`below <Configuring email notifications` and the `Slurm documentation <https://slurm.schedmd.com/documentation.html>`_.
+
 Submit the run to the batch queue:
 
 .. code-block:: bash
@@ -68,6 +76,19 @@ Runid Guidance
 
         **Do not** re-use runids of existing runs
         
+Configuring email notifications
+###############################
+
+Email notifications can be configured by editing the file ``imsi-submission-<runid>.sh``. Add the following to the Slurm preamble at the top:
+
+.. code-block:: bash
+
+    #SBATCH --mail-type=<mail-option>
+    #SBATCH --mail-user=<email-address>
+
+Replace <email-address> above with your email. See the `Slurm documentation <https://slurm.schedmd.com/documentation.html>`_ for a list of values for <mail-option>, but some useful options are ``BEGIN`` (notify you when run begins execution), ``END`` (notify when run ends), ``FAIL`` (notify when run fails), and ``ALL`` (notify `almost` any time Slurm does something).
+
+       
 .. rubric:: Footnotes
 
 .. [#f1] Note, using the `https` address for gitlab is used here as it has no additional requirements. In general using `--repo=git@gitlab.com:cccma/canesm.git` is superior, but requires `adding your ssh keys to gitlab <https://docs.gitlab.com/ee/user/ssh.html>`_. 

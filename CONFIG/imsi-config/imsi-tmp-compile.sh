@@ -89,6 +89,7 @@ source config/shell_parameters
 if ! [[ -z "$user_defined_optimization_level" ]]; then
     optimization_level=$user_defined_optimization_level
 fi
+CONFIG=${model_type}
 
 # Make sure the compilation script has the correct variables
 [[ -z "$WRK_DIR" ]]             && { echo "WRK_DIR must be defined and point to the setup directory! Check your config/envionment files"; exit 1; }
@@ -97,9 +98,8 @@ fi
 #[[ -z "$COMPILER" ]]            && { echo "COMPILER must be defined! Check your config/environment files"; exit 1; }
 #[[ -z "$PLATFORM" ]]            && { echo "PLATFORM must be defined! Check your config/environment files"; exit 1; }
 [[ -z "$runid" ]]                && { echo "runid must be defined! Check your config/environment files"; exit 1; }
-[[ -z "$CanNEMO_CONFIG" ]]              && { echo "CanNEMO_CONFIG must be defined! Check you confi/environment files"; exit 1; }
+[[ -z "$CONFIG" ]]              && { echo "CONFIG must be defined! Check you confi/environment files"; exit 1; }
 
-CONFIG=${model_config}
 #=========================
 # Set inherited variables
 #=========================

@@ -1,4 +1,8 @@
 - 2025-09-18: imsi-config JSON files updated to support running CanESM on Trillium using imsi v0.3b.
+- 2025-09-18: Added support for running CanESM on DRAC Trillium with imsi v0.7
+
+- 2024-07-04: NEMO rebuild and history save lists were collapsed into single lists formatted like
+                "${freq}_${suffix}" to be consistent with other filelists.
 
 - 2024-04-18: Runmodes were added to the OMIP configuration and the previous runmode OMIP was renamed
                 to OMIP1 to clarify that this is the official OMIP1 experiement and to remove the confusion
