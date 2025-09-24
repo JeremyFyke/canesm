@@ -40,7 +40,7 @@ machines:
         all:
           F_UFMTENDIAN: big
           OMP_STACKSIZE: 4G
-          CANESM_ESMF_INSTALL_DIR: /home/sts000/u3-tests/ESMF_8_8_0
+          CANESM_ESMF_INSTALL_DIR: /home/scrd102/cccma_libs/esmf/ESMF_8_8_0
           LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:\${CANESM_ESMF_INSTALL_DIR}/lib
           FORT_BUFFERED: 'TRUE'
           CCC_TMPFSDIR: \${PBSTMPFSDIR}
