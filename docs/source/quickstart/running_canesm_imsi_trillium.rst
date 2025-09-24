@@ -29,7 +29,7 @@ Navigate to your scratch space and setup a new piControl run as follows [#f1]_:
 .. code-block:: bash
     
     cd $SCRATCH
-    imsi setup --repo=https://gitlab.com/cccma/canesm.git --ver=v5.1_cp4c_imsi03b --exp=cmip6-piControl --model=canesm51_p1 --runid=<unique-runid>
+    imsi setup --repo=https://gitlab.com/cccma/canesm.git --ver=v5.1_imsi_0.3b_trillium --exp=cmip6-piControl --model=canesm51_p1 --runid=<unique-runid>
 
 where you replace `--ver` and `--exp` as needed. Be sure to specify a unique runid, that won't clash with other
 users, and keep it below about 15 characters. Using initials is good. e.g. `--runid=ncs-hist-tst-01` (see guidance below)
