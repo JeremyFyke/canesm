@@ -1,5 +1,5 @@
 ********************************************************
- Running CanESM on DRAC Trillium using imsi
+ Running CanESM on DRAC Trillium using Legacy imsi (v0.3b)
 ********************************************************
 
 Overview and resources
