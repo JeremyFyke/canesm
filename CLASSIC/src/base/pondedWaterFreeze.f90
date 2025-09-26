@@ -104,8 +104,9 @@ subroutine pondedWaterFreeze (ZPOND, TPOND, ZSNOW, TSNOW, ALBSNO, RHOSNO, HCPSNO
   !! to the modelled area.
   !!
   do I = IL1,IL2 ! loop 100
-    if (FI(I) > 0. .and. ZPOND(I) > 0. .and. (TPOND(I) < 0. &
-        .or. QFREZ(I) < 0.)) then
+    if (FI(I) > 0. .and. ZPOND(I) > 0.) then
+           
+    if (TPOND(I) < 0. .or. QFREZ(I) < 0.) then
       HTCS(I) = HTCS(I) - FI(I) * HCPSNO(I) * (TSNOW(I) + TFREZ) * ZSNOW(I) / &
                 DELT
       ZFREZ = 0.0
@@ -153,7 +154,7 @@ subroutine pondedWaterFreeze (ZPOND, TPOND, ZSNOW, TSNOW, ALBSNO, RHOSNO, HCPSNO
       else if (HADD <= HCONV) then
         HADD = HADD - HCOOL
         ZFREZ = HADD / (CLHMLT * RHOW)
-        ZPOND(I) = ZPOND(I) - ZFREZ
+        ZPOND(I) = max((ZPOND(I) - ZFREZ), 0.0)
         HTC(I,1) = HTC(I,1) + FI(I) * HCOOL / DELT
         ZFREZ = ZFREZ * RHOW / RHOICE
         if (.not.(ZSNOW(I) > 0.0)) ALBSNO(I) = 0.50
@@ -247,6 +248,7 @@ subroutine pondedWaterFreeze (ZPOND, TPOND, ZSNOW, TSNOW, ALBSNO, RHOSNO, HCPSNO
       WTRG(I) = WTRG(I) - FI(I) * ZFREZ * RHOICE / DELT
       HTCS(I) = HTCS(I) + FI(I) * HCPSNO(I) * (TSNOW(I) + TFREZ) * ZSNOW(I) / &
                 DELT
+    end if
     end if
     if (FI(I) > 0. .and. ISAND(I,1) > - 4) then
       HTC (I,1) = HTC (I,1) - FI(I) * HCPW * (TPOND(I) + TFREZ) * &

@@ -138,7 +138,7 @@ function check_env(){
         [[ -z $coupler_exec ]]          && { >&2 echo "coupler_exec must be defined!"; exit 1; }
     fi
     if (( compile_nemo == 1 )); then
-        [[ -z $nemo_config ]]           && { >&2 echo "nemo_config must be defined!"; exit 1; }
+        [[ -z $CanNEMO_CONFIG ]]           && { >&2 echo "CanNEMO_CONFIG must be defined!"; exit 1; }
         [[ -z $nemo_ref_config ]]       && { >&2 echo "nemo_ref_config must be defined!"; exit 1;}
         [[ -z $nemo_exec ]]             && { >&2 echo "nemo_exec must be defined!"; exit 1; }
     fi
@@ -281,9 +281,7 @@ function check_CanAM_compilation_and_store_execs(){
     # TODO: DRY PRINCIPLE - there is a lot of repeated jazz here
     local gem_exec_exists
     local gem_exec_was_built_in_current_invocation
-    local editfst_exists
-    local rfstinfo_exists
-    local pgsm_exists
+    local tool_exists
     local exec_path
 
     # first check if the exec exists
@@ -311,14 +309,19 @@ function check_CanAM_compilation_and_store_execs(){
     fi
 
    # check if needed FST utilities are built successffully, and if so, save them to appropriate paths
-    fst_tools="editfst pgsm r.fstinfo yydecode yyencode"
+    fst_tools="editfst pgsm r.fstinfo canam_fst2nc"
     for fst_tool in ${fst_tools} ; do
        tool_exists=0
        find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*" | grep . > /dev/null && tool_exists=1
        if (( tool_exists == 1 )); then
           exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
           exec_path=$(readlink -f $exec_path)
-          store_exec $WRK_DIR/bin $exec_path ${fst_tool}
+          if [ "${fst_tool}" == "canam_fst2nc" ]; then
+             store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
+             ( cd $WRK_DIR/bin; rm -f ${fst_tool}; ln -s $EXEC_STORAGE_DIR/${fst_tool} ${fst_tool}; )
+          else
+             store_exec $WRK_DIR/bin $exec_path ${fst_tool}
+          fi
           echo "Built ${fst_tool}"
        else
           echo "Failed to build ${fst_tool}!"
@@ -379,7 +382,7 @@ function compile_CanNEMO(){
     fi
     ARGS+=(  srcpath=${CANESM_SRC_ROOT}/CanNEMO )
     ARGS+=( exec=$nemo_exec )
-    ARGS+=( cfg=$nemo_config )
+    ARGS+=( cfg=$CanNEMO_CONFIG )
     ARGS+=( refcfg=$nemo_ref_config )
     ARGS+=( nemo_arch=${COMPILER}.${PLATFORM}-nemo-par${nemo_opt_suffix} )
     ARGS+=( xios_arch=${COMPILER}.${PLATFORM}-xios-par${nemo_opt_suffix} )
@@ -486,7 +489,7 @@ if (( compile_coupler == 1)); then
     build_pids="$build_pids $!:CPL"
 fi
 if (( compile_nemo == 1 )); then
-    echo "  compiling Ocean ..."
+    echo "  compiling XIOS+Ocean ..."
     ( compile_CanNEMO > $cannemo_bld_log 2>&1) &
     build_pids="$build_pids $!:OCN"
 fi
