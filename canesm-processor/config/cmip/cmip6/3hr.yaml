@@ -1,0 +1,144 @@
+setup:
+  stages:
+  - 3hr
+
+3hr:
+  variables:
+  - 3H01:
+      rename: clt
+      metadata:
+        long_name: "Total Cloud Cover Percentage"
+        units: "%"
+        cell_methods: "time: mean"
+  - 3H02:
+      rename: hfls
+      metadata:
+        long_name: "Surface Upward Latent Heat Flux"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - 3H03:
+      rename: hfss
+      metadata:
+        long_name: "Surface Upward Sensible Heat Flux"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - 3H04:
+      rename: mrro
+      metadata:
+        long_name: "Total Runoff"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - 3H05:
+      destination: null
+  - 3H06:
+      destination: null
+  - 3H07:
+      rename: pr
+      metadata:
+        long_name: "Precipitation"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - 3H08:
+      rename: prc
+      metadata:
+        long_name: "Convective Precipitation"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - 3H11:
+      rename: prsn
+      metadata:
+        long_name: "Snowfall Flux"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - 3H12:
+      rename: rlds
+      metadata:
+        long_name: "Surface Downwelling Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - 3H13:
+      rename: rldscs
+      metadata:
+        long_name: "Surface Downwelling Clear-Sky Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - 3H14:
+      destination: null
+  - 3H15:
+      rename: rsds
+      metadata:
+        long_name: "Surface Downwelling Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - 3H16:
+      rename: rsdscs
+      metadata:
+        long_name: "Surface Downwelling Clear-Sky Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - 3H17:
+      destination: null
+  - 3H18:
+      destination: null
+  - 3H19:
+      destination: null
+  - 3H20:
+      rename: huss
+      metadata:
+        long_name: "Near-Surface Specific Humidity"
+        units: 1
+        cell_methods: "time: point"
+  - 3H21:
+      rename: tas
+      metadata:
+        long_name: "Near-Surface Air Temperature"
+        units: "K"
+        cell_methods: "time: mean"
+  - 3H22:
+      rename: uas
+      metadata:
+        long_name: "Eastward Near-Surface Wind"
+        units: "m s-1"
+        cell_methods: "time: mean"
+  - 3H23:
+      rename: vas
+      metadata:
+        long_name: "Northward Near-Surface Wind"
+        units: "m s-1"
+        cell_methods: "time: mean"
+  #- ??:
+  #    rename: tos
+  #- ??:
+  #    rename: tslsi
+  #- ??:
+  #    rename: ps
+  - mrsos:
+      compute: '"3H05"+"3H06"'
+      metadata:
+        long_name: "Moisture in Upper Portion of Soil Column"
+        units: "kg m-2"
+        cell_methods: "time: point"
+  - rlus:
+      compute: '"3H12"-"3H14"'
+      metadata:
+        long_name: "Surface Upwelling Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - rsdsdiff:
+      compute: '"3H15"-"3H17"'
+      metadata:
+        long_name: "Surface Diffuse Downwelling Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - rsus:
+      compute: '"3H15"-"3H18"'
+      metadata:
+        long_name: "Surface Upwelling Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - rsuscs:
+      compute: '"3H16"-"3H19"'
+      metadata:
+        long_name: "Surface Upwelling Clear-Sky Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"

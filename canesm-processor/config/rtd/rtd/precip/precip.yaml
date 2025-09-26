@@ -1,0 +1,4 @@
+pipelines:
+  - mon_cloud.yaml
+  - mon_precip.yaml
+  - max_precip.yaml

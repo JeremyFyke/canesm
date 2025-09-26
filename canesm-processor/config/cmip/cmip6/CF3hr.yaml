@@ -1,0 +1,215 @@
+setup:
+  stages:
+  - cf3hr
+
+cf3hr:
+  variables:
+  - CDCI:
+      rename: ci
+      metadata:
+        long_name: "Fraction of Time Convection Occurs in Cell"
+        units: "1"
+        cell_methods: "time: point"
+  - CICI:
+      rename: clivi
+      metadata:
+        long_name: "Ice Water Path"
+        units: "kg m-2"
+        cell_methods: "time: point"
+  - CLDL:
+      rename: clt
+      metadata:
+        long_name: "Total Cloud Cover Percentage"
+        units: "%"
+        cell_methods: "time: point"
+  - QFSI:
+      rename: evspsbl
+      metadata:
+        long_name: "Evaporation Including Sublimation and Transpiration"
+        units: "kg m-2 s-1"
+        cell_methods: "time: point"
+  - HFSI:
+      rename: hfls
+      metadata:
+        long_name: "Surface Upward Latent Heat Flux"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - HFLI:
+      rename: hfss
+      metadata:
+        long_name: "Surface Upward Sensible Heat Flux"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - SRHI:
+      rename: hurs
+      metadata:
+        long_name: "Near-Surface Relative Humidity"
+        units: "%"
+        cell_methods: "time: point"
+  - PCPI:
+      rename: pr
+      metadata:
+        long_name: "Precipitation"
+        units: "kg m-2 s-1"
+        cell_methods: "time: point"
+  - PCCI:
+      rename: prc
+      metadata:
+        long_name: "Convective Precipitation"
+        units: "kg m-2 s-1"
+        cell_methods: "time: point"
+  - PCNI:
+      rename: prsn
+      metadata:
+        long_name: "Snowfall Flux"
+        units: "kg m-2 s-1"
+        cell_methods: "time: point"
+  - PWTI:
+      rename: prw
+      metadata:
+        long_name: "Water Vapor Path"
+        units: "kg m-2"
+        cell_methods: "time: point"
+  - PSMI:
+      rename: psl
+      scale: 100
+      metadata:
+        long_name: "Sea Level Pressure"
+        units: "Pa"
+        cell_methods: "time: point"
+  - FDLL:
+      rename: rlds
+      metadata:
+        long_name: "Surface Downwelling Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - FLCI:
+      rename: rldscs
+      metadata:
+        long_name: "Surface Downwelling Clear-Sky Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - OLRI:
+      rename: rlut
+      metadata:
+        long_name: "TOA Outgoing Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - OLCI:
+      rename: rlutcs
+      metadata:
+        long_name: "TOA Outgoing Clear-Sky Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - FSSI:
+      rename: rsds
+      metadata:
+        long_name: "Surface Downwelling Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - FSCI:
+      rename: rsdscs
+      metadata:
+        long_name: "Surface Downwelling Clear-Sky Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - FSOI:
+      rename: rsdt
+      metadata:
+        long_name: "TOA Incident Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - FSRI:
+      rename: rsut
+      metadata:
+        long_name: "TOA Outgoing Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - FRCI:
+      rename: rsutcs
+      metadata:
+        long_name: "TOA Outgoing Clear-Sky Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - BLTI:
+      rename: rtmt
+      metadata:
+        long_name: "Net Downward Radiative Flux at Top of Model"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - CSCI:
+      rename: sci
+      metadata:
+        long_name: "Fraction of Time Shallow Convection Occurs"
+        units: "1"
+        cell_methods: "time: point"
+  - SWI:
+      rename: sfcWind
+      metadata:
+        long_name: "Near-Surface Wind Speed"
+        units: "m s-1"
+        cell_methods: "time: point"
+  - UFII:
+      rename: tauu
+      metadata:
+        long_name: "Surface Downward Eastward Wind Stress"
+        units: "Pa"
+        cell_methods: "time: point"
+  - VFII:
+      rename: tauv
+      metadata:
+        long_name: "Surface Downward Northward Wind Stress"
+        units: "Pa"
+        cell_methods: "time: point"
+  - GTL:
+      rename: ts
+      metadata:
+        long_name: "Surface Temperature"
+        units: "K"
+        cell_methods: "time: point"
+  - FLGI:
+      destination: null
+  - FSSI:
+      destination: null
+  - FSIG:
+      destination: null
+  - FSCI:
+      destination: null
+  - FGCI:
+      destination: null
+  - QFNI:
+      destination: null
+  - QFVI:
+      destination: null
+  - CLWI:
+      destination: null
+  - clwvi:
+      compute: CICI+CLWI
+      metadata:
+        long_name: "Condensed Water Path"
+        units: "kg m-2"
+        cell_methods: "time: point"
+  - rlus:
+      compute: FDLL-FLGI
+      metadata:
+        long_name: "Surface Upwelling Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - rsus:
+      compute: FSSI-FSIG
+      metadata:
+        long_name: "Surface Upwelling Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - rsuscs:
+      compute: FSCI-FGCI
+      metadata:
+        long_name: "Surface Upwelling Clear-Sky Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: point"
+  - sbl:
+      compute: QFNI+QFVI
+      metadata:
+        long_name: "Surface Snow and Ice Sublimation Flux"
+        units: "kg m-2 s-1"
+        cell_methods: "time: point"

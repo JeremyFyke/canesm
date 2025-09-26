@@ -1,0 +1,257 @@
+setup:
+  stages:
+  - daily
+  - monthly
+
+monthly:
+  reuse: daily
+  variables:
+  - CLND:
+      rename: cLand
+      metadata:
+        long_name: "Total Carbon in All Terrestrial Carbon Pools"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - C3CR:
+      rename: cropFracC3
+      scale: 100
+      metadata:
+        long_name: "Percentage Cover by C3 Crops"
+        units: "%"
+        cell_methods: "time: mean"
+  - C4CR:
+      rename: cropFracC4
+      scale: 100
+      metadata:
+        long_name: "Percentage Cover by C4 Crops"
+        units: "%"
+        cell_methods: "time: mean"
+  - CHUM:
+      rename: cSoil
+      metadata:
+        long_name: "Carbon Mass in Model Soil Pool"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - CVGS:
+      rename: cStem
+      metadata:
+        long_name: "Carbon Mass in Stem"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - cWood:
+      branch: CVGS
+      metadata:
+        long_name: "Carbon Mass in Wood"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - CFLV:
+      rename: fDeforestToAtmos
+      scale: 12E-9
+      metadata:
+        long_name: "Deforested Biomass That Goes into Atmosphere as a Result of Anthropogenic Land-Use Change [kgC m-2 s-1]"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - CFLF:
+      rename: fVegLitterSenescence
+      scale: 12E-9
+      metadata:
+        long_name: "Total Carbon Mass Flux from Vegetation to Litter as a Result of Leaf, Branch, and Root Senescence"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - C3GR:
+      rename: grassFracC3
+      scale: 100
+      metadata:
+        long_name: "C3 Natural Grass Area Percentage"
+        units: "%"
+        cell_methods: "time: mean"
+  - C4GR:
+      rename: grassFracC4
+      scale: 100
+      metadata:
+        long_name: "C4 Natural Grass Area Percentage"
+        units: "%"
+        cell_methods: "time: mean"
+  - VI13:
+      rename: loadso4
+      metadata:
+        long_name: "Load of SO4"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - VI07:
+      destination: null
+  - VI08:
+      destination: null
+  - loadss:
+      compute: VI07+VI08
+      metadata:
+        long_name: "Load of Sea-Salt Aerosol"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - VI09:
+      destination: null
+  - VI10:
+      destination: null
+  - loaddust:
+      compute: VI09+VI10
+      metadata:
+        long_name: "Load of Dust"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - CFNE:
+      rename: nep
+      scale: 12E-9
+      metadata:
+        long_name: "Net Carbon Mass Flux out of Atmosphere Due to Net Ecosystem Productivity on Land [kgC m-2 s-1]"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - CFNB:
+      rename: netAtmosLandCO2Flux
+      scale: 12E-9
+      metadata:
+        long_name: "Net Flux of CO2 Between Atmosphere and Land (Positive into Land) as a Result of All Processes [kgC m-2 s-1]"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - CFNS:
+      rename: nppStem
+      scale: 12E-9
+      metadata:
+        long_name: "Net Primary Production Allocated to Stem as Carbon Mass Flux [kgC m-2 s-1]"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - BDTF:
+      rename: treeFracBdlDcd
+      scale: 100
+      metadata:
+        long_name: "Broadleaf Deciduous Tree Area Percentage"
+        units: "%"
+        cell_methods: "time: mean"
+  - BETF:
+      rename: treeFracBdlEvg
+      scale: 100
+      metadata:
+        long_name: "Broadleaf Evergreen Tree Area Percentage"
+        units: "%"
+        cell_methods: "time: mean"
+  - NDTF:
+      rename: treeFracNdlDcd
+      scale: 100
+      metadata:
+        long_name: "Needleleaf Deciduous Tree Area Percentage"
+        units: "%"
+        cell_methods: "time: mean"
+  - NETF:
+      rename: treeFracNdlEvg
+      scale: 100
+      metadata:
+        long_name: "Needleleaf Evergreen Tree Area Percentage"
+        units: "%"
+        cell_methods: "time: mean"
+  - VEGF:
+      rename: vegFrac
+      scale: 100
+      metadata:
+        long_name: "Total Vegetated Percentage Cover"
+        units: "%"
+        cell_methods: "time: mean"
+  - CW1D:
+      rename: wetlandCH4prod
+      scale: 12E-9
+      metadata:
+        long_name: "Grid Averaged Methane Production (Methanogenesis) from Wetlands"
+        units": "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - WFRA:
+      rename: wetlandFrac
+      scale: 12E-9
+      metadata:
+        long_name: "Wetland Percentage Cover"
+        units: "%"
+        cell_methods: "time: mean"
+  - CFLD:
+      destination: null
+  - CFLH:
+      destination: null
+  - FSSC:
+      destination: null
+  - FSDC:
+      destination: null
+  - FSS:
+      destination: null
+  - FSD:
+      destination: null
+  - WGF:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: mrsfl
+      metadata:
+        long_name: "Frozen Water Content of Soil Layer"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - WGL:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: mrsll
+      metadata:
+        long_name: "Liquid Water Content of Soil Layer"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  #- ??:
+  #    rename: ps
+  #    metadata:
+  #      long_name: "Surface Air Pressure"
+  #      units: "Pa"
+  #      cell_methods: "time: mean"
+  #- ??:
+  #    rename: utendogw
+  #    metadata:
+  #      long_name: "Eastward Acceleration Due to Orographic Gravity Wave Drag"
+  #      units: "m s-2"
+  #      cell_methods: "time: mean"
+  #- ??:
+  #    rename: vtendogw
+  #    metadata:
+  #      long_name: "Northward Acceleration Due to Orographic Gravity Wave Drag"
+  #      units: "m s-2"
+  #      cell_methods: "time: mean"
+  - fDeforestToProduct:
+      compute: (CFLD*CFLH)*12E-9
+      metadata:
+        long_name: "Deforested Biomass That Goes into Product Pool as a Result of Anthropogenic Land-Use Change"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - rsdscsdiff:
+      compute: FSSC-FSDC
+      metadata:
+        long_name: "Surface Diffuse Downwelling Clear Sky Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - rsdsdiff:
+      compute: FSS-FSD
+      metadata:
+        long_name: "Surface Diffuse Downwelling Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - mrsol:
+      compute: WGL+WGF
+      metadata:
+        long_name: "Total Water Content of Soil Layer"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - mrlso:
+      branch: WGL
+      dag:
+        dag:
+          - name: soil_sum          # (1) sum over soil levels axis
+            function: xr.self.sum
+            args: [WGL]
+            kwargs:
+              dim: level
+          - name: mrlso_integrated  # (2) rename
+            function: xr.self.rename
+            args: [soil_sum]
+            kwargs:
+              mrsll: mrlso
+        output: mrlso_integrated
+      metadata:
+        long_name: "Soil Liquid Water Content"
+        units: "kg m-2"
+        cell_methods: "time: mean"

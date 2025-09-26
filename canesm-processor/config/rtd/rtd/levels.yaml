@@ -1,0 +1,326 @@
+setup:
+  stages:
+    - level_select
+
+  chunks:
+    chunk_3d_t4: {time: 4, lat: -1, lon: -1, level: -1}
+
+level_select:
+  variables:
+    - FARE:
+        chunks: ${chunks.chunk_3d_t4}
+        metadata:
+          long_name: "Areal fracton of each tile"
+          units: "fraction"
+        destination: null
+    - dland_frac:  #FAREilnd:
+        branch: FARE
+        isel:
+          level: 0
+        metadata:
+          long_name: "Global land tile"
+          units: "fraction"
+        destination: null
+    - ulake_frac:  #FAREiulk:
+        branch: FARE
+        isel:
+          level: 1
+        metadata:
+          long_name: "Unresolved lakes tile"
+          units: "fraction"
+        destination: null
+    - rlake_frac:  #FAREirwt:
+        branch: FARE
+        isel:
+          level: 2
+        metadata:
+          long_name: "Resolved lakes water tile"
+          units: "fraction"
+        destination: null
+    - iric_frac:  #FAREiric:
+        branch: FARE
+        isel:
+          level: 3
+        metadata:
+          long_name: "Resolved lakes sea ice tile"
+          units: "fraction"
+        destination: null
+    - water_frac:  #FAREiwat:
+        branch: FARE
+        isel:
+          level: 4
+        metadata:
+          long_name: "Ocean sea water tile"
+          units: "fraction"
+        destination: null
+    - sice_frac:  #FAREisic:
+        branch: FARE
+        isel:
+          level: 5
+        metadata:
+          long_name: "Ocean sea ice tile"
+          units: "fraction"
+        destination: null
+
+    - owic_frac:
+        compute: water_frac+sice_frac
+        metadata:
+          long_name: "Ocean (water & ice) fraction"
+          units: "fraction"
+        destination: null
+    - ocean_frac:
+        compute: water_frac-rlake_frac
+        metadata:
+          long_name: "Ocean (water & ice) fraction"
+          units: "fraction"
+        destination: null
+
+    - tland_frac:
+        compute: dland_frac+ulake_frac
+        metadata:
+          long_name: "Total land fraction (dry land + unresolved lakes but no resolved lakes)"
+          units: "fraction"
+        destination: null
+    - lland_frac:
+        compute: dland_frac+ulake_frac+rlake_frac
+        metadata:
+          long_name: "Land plus lakes"
+          units: "fraction"
+        destination: null
+
+    #- DPTH:
+    #    destination: null
+    #- nogla_frac:
+    #    branch: dland_frac
+    #    dag:
+    #      dag:  # mask DPTH < 3.5
+    #        - name: mask_glc
+    #          function: candiag.mask_glc
+    #          args: [dland_frac, DPTH, 3.5]
+    #      output: mask_glc
+    #    metadata:
+    #      long_name: "Land excluding glaciers"
+    #      units: "fraction"
+    #    destination: null
+    - noant_frac:
+        branch: dland_frac
+        dag:
+          dag:  # mask anything south of 60S
+            - name: mask_ant
+              function: candiag.mask_lat_lt
+              args: [dland_frac, -60.0]
+          output: mask_ant
+        metadata:
+          long_name: "Land excluding Antarctica"
+          units: "fraction"
+        destination: null
+
+    # latitude band masks
+    - globe_frac_nhe:
+        dag:
+          dag: 
+            - name: masknh
+              function: candiag.mask_lat_bnds
+              args: [dland_frac, 90.0, 30.0]
+          output: masknh
+        metadata:
+          long_name: "Northern hemisphere extratropics (30N-90N)"
+          units: "None"
+        destination: null
+    - globe_frac_she:
+        dag:
+          dag:
+            - name: masksh
+              function: candiag.mask_lat_bnds
+              args: [dland_frac, -30.0, -90.0]
+          output: masksh
+        metadata:
+          long_name: "Southern hemisphere extratropics (30S-90S)"
+          units: "None"
+        destination: null
+    - globe_frac_tr:
+        dag:
+          dag:
+            - name: masktr
+              function: candiag.mask_lat_bnds
+              args: [dland_frac, 30.0, -30.0]
+          output: masktr
+        metadata:
+          long_name: "Tropics (30S-30N)"
+          units: "None"
+        destination: null
+
+    - GTT:
+        shift: -273.15
+        metadata:
+          long_name: "Global skin temperature tiles"
+          units: "°C"
+        destination: null
+    - GTTilnd:
+        branch: GTT
+        isel:
+          level: 0
+        rename: GTTilnd
+        mask: dland_frac <= 0
+        metadata:
+          long_name: "Skin temperature land tile"
+          units: "°C"
+        destination: null
+    - GTTiulk:
+        branch: GTT
+        isel:
+          level: 1
+        rename: GTTiulk
+        mask: ulake_frac <= 0
+        metadata:
+          long_name: "Skin temperature unresolved lakes tile"
+          units: "°C"
+        destination: null
+    - GTTirwt:
+        branch: GTT
+        isel:
+          level: 2
+        rename: GTTirwt
+        mask: rlake_frac <= 0
+        metadata:
+          long_name: "Skin temperature resolved lakes water tile"
+          units: "°C"
+        destination: null
+    - GTTiric:
+        branch: GTT
+        isel:
+          level: 3
+        rename: GTTiric
+        mask: iric_frac <= 0
+        metadata:
+          long_name: "Skin temperature resolved lakes sea ice tile"
+          units: "°C"
+        destination: null
+    - GTTiwat:
+        branch: GTT
+        isel:
+          level: 4
+        rename: GTTiwat
+        mask: water_frac <= 0
+        metadata:
+          long_name: "Skin temperature open water tile"
+          units: "°C"
+        destination: null
+    - GTTisic:
+        branch: GTT
+        isel:
+          level: 5
+        rename: GTTisic
+        mask: sice_frac <= 0
+        metadata:
+          long_name: "Skin temperature ocean sea ice tile"
+          units: "°C"
+        destination: null
+    - GTTowic:
+        #branch: GTT
+        compute: GTTiwat+GTTisic
+        mask: owic_frac <= 0
+        metadata:
+          long_name: "Skin temperature ocean (water & ice) tile"
+          units: "°C"
+        destination: null
+
+    - VSXX:
+        chunks: ${chunks.chunk_3d_t4}
+        destination: null
+        metadata:
+          long_name: "Sampled vertically-integrated tracer amount"
+          units: "Kg/m2"
+    - VI01:  # global liquid water content burden
+        branch: VSXX
+        isel:
+          level: 0
+        rename: LWC
+        destination: null
+    - VI02:  # global ice water content burden
+        branch: VSXX
+        isel:
+          level: 1
+        rename: IWC
+        destination: null
+    - VI03:  # global hydrophobic black C burden
+        branch: VSXX
+        isel:
+          level: 2
+        rename: BCO
+        destination: null
+    - VI04:  # global hydrophilic black C burden
+        branch: VSXX
+        isel:
+          level: 3
+        rename: BCY
+        destination: null
+    - globalbcburden:  # total global black C burden
+        compute: "VI03+VI04"
+        destination: null
+    - VI05:  # global hydrophobic org. C burden
+        branch: VSXX
+        isel:
+          level: 4
+        rename: OCO
+        destination: null
+    - VI06:  # global hydrophilic org. C burden
+        branch: VSXX
+        isel:
+          level: 5
+        rename: OCY
+        destination: null
+    - VI07:  # global fine sea salt burden
+        branch: VSXX
+        isel:
+          level: 6
+        rename: SSA
+        destination: null
+    - VI08:  # global coarse sea salt burden
+        branch: VSXX
+        isel:
+          level: 7
+        rename: SSC
+        destination: null
+    - VI09:  # global fine mineral dust burden
+        branch: VSXX
+        isel:
+          level: 8
+        rename: DUA
+        destination: null
+    - VI10:  # global coarse mineral dust burden
+        branch: VSXX
+        isel:
+          level: 9
+        rename: DUC
+        destination: null
+    - VI11:  # global sulfur burden in DMS
+        branch: VSXX
+        isel:
+          level: 10
+        rename: DMS
+        destination: null
+    - VI12:  # global sulfur burden in SO2
+        branch: VSXX
+        isel:
+          level: 11
+        rename: SO2
+        destination: null
+    - VI13:  # global sulfur burden in SO4
+        branch: VSXX
+        isel:
+          level: 12
+        rename: SO4
+        destination: null
+    - VI14:  # global sulfur burden in HPO
+        branch: VSXX
+        isel:
+          level: 13
+        rename: HPO
+        destination: null
+    - VI15:  # global hydrogen peroxide burden
+        branch: VSXX
+        isel:
+          level: 14
+        rename: H2O
+        destination: null

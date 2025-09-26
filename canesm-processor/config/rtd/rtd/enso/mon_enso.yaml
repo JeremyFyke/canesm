@@ -1,0 +1,36 @@
+setup:
+  stages:
+    - monthly
+
+monthly:
+  variables:
+    - GT:
+        shift: -273.15
+        destination: null
+    - gt_nino3_mon:
+        branch: GT
+        area_mean:
+          region:
+            lat: [-5.0, 5.0]
+            lon:  [210.0, 270.0]
+        metadata:
+          long_name: "Monthly mean ground temperature in NINO3 region (5S-5N;210E-270E)"
+          units: "°C"
+    - gt_nino34_mon:
+        branch: GT
+        area_mean:
+          region:
+            lat: [-5.0, 5.0]
+            lon: [190.0, 240.0]
+        metadata:
+          long_name: "Monthly mean ground temperature in NINO3.4 region (5S-5N;190E-240E)"
+          units: "°C"
+    - gt_nino4_mon:
+        branch: GT
+        area_mean:
+          region:
+            lat: [-5.0, 5.0]
+            lon: [160.0, 210.0]
+        metadata:
+          long_name: "Monthly mean ground temperature in NINO4 region (5S-5N;160E-210E)"
+          units: "°C"

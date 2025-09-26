@@ -1,0 +1,32 @@
+setup:
+  stages:
+  - hourly
+
+hourly:
+  variables:
+  #- QQ:
+  #    rename: hus
+  #    chunks: ${chunks.chunk_3d}
+  #- ??:
+  #    rename: ps
+  - TT:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: ta
+      metadata:
+        long_name: "Air Temperature"
+        units: "K"
+        cell_methods: "time: point"
+  - UU:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: ua
+      metadata:
+        long_name: "Eastward Wind"
+        units: "m s-1"
+        cell_methods: "time: point"
+  - VV:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: va
+      metadata:
+        long_name: "Northward Wind"
+        units: "m s-1"
+        cell_methods: "time: point"

@@ -1,0 +1,28 @@
+# These variables are available on an annual time series in the current RTD
+setup:
+  stages:
+    - monthly_max
+
+monthly_max:
+  variables:
+    - PCP:
+        destination: null
+    - pcpmax_g_mon:
+        branch: PCP
+        area_mean: True
+        resample:
+          resolution: MS
+          method: max
+        metadata:
+          long_name: "Monthly max precipitation rate over globe"
+          units: "mm/day"
+    - pcpmax_l_mon:
+        branch: PCP
+        mask: tland_frac <= 0
+        area_mean: True
+        resample:
+          resolution: MS
+          method: max
+        metadata:
+          long_name: "Monthly max precipitation rate over land"
+          units: "mm/day"

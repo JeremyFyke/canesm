@@ -1,0 +1,32 @@
+setup:
+  # define where the output files for each stage will be written too.
+  # This is relative to the "output_directory" parameter
+  output_directories:
+    hourly: "diags/hourly"
+    daily: "diags/daily"
+    monthly: "diags/monthly"
+    zonal: "diags/zonal"
+
+  canesm_version: "6.0"
+  file_format: "netcdf4"
+  source: "{input}/agcm_output_*/{variable}.nc"
+  encoding:
+    dtype: float32
+    _FillValue: 1.0e+20
+  chunks:
+    chunk_3d_t4: {time: 4, lat: -1, lon: -1, level: -1}
+
+# Custom Pipelines
+pipelines:
+  - cmip6/levels.yaml
+  - cmip6/Amon.yaml
+  - cmip6/AERmon.yaml
+  - cmip6/CFmon.yaml
+  - cmip6/Emon.yaml
+  - cmip6/AERmonZ.yaml
+  - cmip6/AERday.yaml
+  - cmip6/CFday.yaml
+  - cmip6/Eday.yaml
+  - cmip6/day.yaml
+  - cmip6/6hrLev.yaml
+  - cmip6/6hrPlevPt.yaml

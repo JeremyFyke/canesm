@@ -1,0 +1,37 @@
+# These variables are available on an annual time series and as annual cycles
+# in the current RTD
+setup:
+  stages:
+    - level_select
+    - monthly
+
+monthly:
+  reuse: level_select
+  variables:
+    - ocean_frac:
+        destination: null
+    - tland_frac:
+        destination: null
+   
+    - SRH:
+        destination: null
+    - srh_g_mon:
+        branch: SRH
+        area_mean: True
+        metadata:
+          long_name: "Monthly global screen relative humidity SRH"
+          units: "%"
+    - srh_o_mon:
+        branch: SRH
+        mask: ocean_frac <= 0
+        area_mean: True
+        metadata:
+          long_name: "Monthly ocean screen relative humidity SRH"
+          units: "%"
+    - srh_l_mon:
+        branch: SRH
+        mask: tland_frac <= 0
+        area_mean: True
+        metadata:
+          long_name: "Monthly land screen relative humidity SRH"
+          units: "%"

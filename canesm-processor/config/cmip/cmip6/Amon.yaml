@@ -1,0 +1,360 @@
+setup:
+  stages:
+  - daily
+  - monthly
+
+monthly:
+  reuse: daily
+  variables:
+  - CLD:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: cl
+      scale: 100.0
+      metadata:
+        long_name: "Percentage Cloud Cover"
+        units: "%"
+        cell_methods: "time: mean"
+  - CIC:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: cli
+      metadata:
+        long_name: "Mass Fraction of Cloud Ice"
+        units: "kg kg-1"
+        cell_methods: "time: mean"
+  - CICT:
+      rename: clivi
+      metadata:
+        long_name: "Ice Water Path"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - CLDT:
+      rename: clt
+      #scale: 100.0  # done in daily
+      metadata:
+        long_name: "Total Cloud Cover Percentage"
+        units: "%"
+        cell_methods: "time: mean"
+  - CLW:
+      rename: clw
+      metadata:
+        long_name: "Mass Fraction of Cloud Liquid Water"
+        unit: "kg kg-1"
+        cell_methods: "time: mean"
+  - CO2:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: co2
+      scale: 28.970/44.011*1E6
+      metadata:
+        long_name: "Mole Fraction of CO2"
+        units: "mol mol-1"
+        cell_methods: "time: mean"
+  - VI16:
+      rename: co2mass
+      metadata:
+        long_name: "Total Atmospheric Mass of CO2"
+        units: "kg"
+        cell_methods: "time: mean"
+  - QFS:
+      rename: evspsbl
+      metadata:
+        long_name: "Evaporation Including Sublimation and Transpiration"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - HFL:
+      rename: hfls
+      metadata:
+        long_name: "Surface Upward Latent Heat Flux"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - HFS:
+      rename: hfss
+      metadata:
+        long_name: "Surface Upward Sensible Heat Flux"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - RH:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: hur
+      #scale: 100.0  # done in daily
+      metadata:
+        long_name: "Relative Humidity"
+        units: "%"
+        cell_methods: "time: mean"
+  - SRH:
+      rename: hurs
+      #scale: 100.0  # done in daily
+      metadata:
+        long_name: "Near-Surface Relative Humidity"
+        units: "%"
+        cell_methods: "time: mean"
+  - SQ:
+      rename: huss
+      metadata:
+        long_name: "Near-Surface Specific Humidity"
+        units: "1"
+        cell_methods: "time: mean"
+  #- QQ:
+  #    rename: hus
+  #    metadata:
+  #      long_name: "Specific Humidity"
+  #      units: "1"
+  - PCP:
+      rename: pr
+      metadata:
+        long_name: "Precipitation"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - PCPC:
+      rename: prc
+      metadata:
+        long_name: "Convective Precipitation"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - PCPN:
+      rename: prsn
+      metadata:
+        long_name: "Snowfall Flux"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - PWAT:
+      rename: prw
+      metadata:
+        long_name: "Water Vapor Path"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - FDL:
+      rename: rlds
+      metadata:
+        long_name: "Surface Downwelling Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - FDLC:
+      rename: rldscs
+      metadata:
+        long_name: "Surface Downwelling Clear-Sky Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - OLR:
+      rename: rlut
+      metadata:
+        long_name: "TOA Outgoing Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - OLRC:
+      rename: rlutcs
+      metadata:
+        long_name: "TOA Outgoing Clear-Sky Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - FSS:
+      rename: rsds
+      metadata:
+        long_name: "Surface Downwelling Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - FSSC:
+      rename: rsdscs
+      metadata:
+        long_name: "Surface Downwelling Clear-Sky Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - FSO:
+      rename: rsdt
+      metadata:
+        long_name: "TOA Incident Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - FSR:
+      rename: rsut
+      metadata:
+        long_name: "TOA Outgoing Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - FSRC:
+      rename: rsutcs
+      metadata:
+        long_name: "TOA Outgoing Clear-Sky Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - CSCB:
+      rename: sci
+      metadata:
+        long_name": "Fraction of Time Shallow Convection Occurs"
+        units: "1"
+        cell_methods: "time: mean"
+  - SWA:
+      rename: sfcWind
+      metadata:
+        long_name: "Near-Surface Wind Speed"
+        units": "m s-1"
+        cell_methods: "time: mean"
+  - TT:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: ta
+      metadata:
+        long_name: "Air Temperature"
+        units: "K"
+        cell_methods: "time: mean"
+  - ST:
+      rename: tas
+      shift: 273.15
+      metadata:
+        long_name: "Near-Surface Air Temperature"
+        units: "K"
+        cell_methods: "time: mean"
+  - STMX:
+      resample:
+        resolution: MS
+        method: max
+      rename: tasmax
+      shift: 273.15
+      metadata:
+        long_name: "Daily Maximum Near-Surface Air Temperature"
+        units: "K"
+        cell_methods: "time: maximum"
+  - STMN:
+      resample:
+        resolution: MS
+        method: min
+      rename: tasmin
+      shift: 273.15
+      metadata:
+        long_name: "Daily Minimum Near-Surface Air Temperature"
+        units: "K"
+        cell_methods: "time: minimum"
+  - UFS:
+      rename: tauu
+      scale: -1.0
+      metadata:
+        long_name: "Surface Downward Eastward Wind Stress"
+        units: "Pa"
+        cell_methods: "time: mean"
+  - VFS:
+      rename: tauv
+      scale: -1.0
+      metadata:
+        long_name: "Surface Downward Northward Wind Stress"
+        units: "Pa"
+        cell_methods: "time: mean"
+  - GTA:
+      rename: ts
+      shift: 273.15
+      metadata:
+        long_name: "Surface Temperature"
+        units: "K"
+        cell_methods: "time: mean"
+  - UU:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: ua
+      metadata:
+        long_name: "Eastward Wind"
+        units: "m s-1"
+        cell_methods: "time: mean"
+  - SU:
+      rename: uas
+      metadata:
+        long_name: "Eastward Near-Surface Wind"
+        units: "m s-1"
+        cell_methods: "time: mean"
+  - VV:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: va
+      metadata:
+        long_name: "Northward Wind"
+        units: "m s-1"
+        cell_methods: "time: mean"
+  - SV:
+      rename: vas
+      metadata:
+        long_name: "Northward Near-Surface Wind"
+        units: "m s-1"
+        cell_methods: "time: mean"
+  - OMET:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: wap
+      metadata:
+        long_name: "Omega (=dp/dt)"
+        units: "Pa s-1"
+        cell_methods: "time: mean"
+  - GZ:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: zg
+      #scale: 1/9.81  # done in daily
+      metadata:
+        long_name: "Geopotential Height"
+        units: "m"
+        cell_methods: "time: mean"
+  - CDCB:
+      rename: ci
+      metadata:
+        long_name: "Fraction of Time Convection Occurs in Cell"
+        units: "1"
+        cell_methods: "time: mean"
+  - BCD:
+      destination: null
+  - TCD:
+      destination: null
+  - QFN:
+      destination: null
+  - QFVF:
+      destination: null
+  - FSLO:
+      destination: null
+  - FSG:
+      destination: null
+  - FSGC:
+      destination: null
+  - FLG:
+      destination: null
+  - CLWT:
+      destination: null
+  - ccb:
+      compute: BCD/CDCB
+      mask: CDCB <= 0
+      metadata:
+        long_name: "Air Pressure at Convective Cloud Base"
+        units: "Pa"
+        cell_methods: "time: mean"
+  - cct:
+      compute: TCD/CDCB
+      mask: CDCB <= 0
+      metadata:
+        long_name: "Air Pressure at Convective Cloud Top"
+        units: "Pa"
+        cell_methods: "time: mean"
+  - clwvi:
+      compute: CLWT+CICT
+      metadata:
+        long_name: "Condensed Water Path"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - rlus:
+      compute: FDL-FLG
+      metadata:
+        long_name: "Surface Upwelling Longwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - rsus:
+      compute: FSS-FSG
+      metadata:
+        long_name: "Surface Upwelling Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - rsuscs:
+      compute: FSSC-FSGC
+      metadata:
+        long_name: "Surface Upwelling Clear-Sky Shortwave Radiation"
+        units: "W m-2"
+        cell_methods: "time: mean"
+  - sbl:
+      compute: QFN+QFVF
+      metadata:
+        long_name: "Surface Snow and Ice Sublimation Flux"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - rtmt:
+      compute: ((FSO-FSLO)-FSR)+(FSLO-OLR)  # Only valid for 5.1 physics!
+      metadata:
+        long_name: "Net Downward Radiative Flux at Top of Model"
+        units: "W m-2"
+        cell_methods: "time: mean"
