@@ -1,0 +1,207 @@
+setup:
+  stages:
+  - monthly
+
+monthly:
+  variables:
+  - ABST:
+      rename: abs550aer
+      metadata:
+        long_name: "Ambient Aerosol Absorption Optical Thickness at 550nm"
+        units: "1"
+        cell_methods: "time: mean"
+  - PBLH:
+      rename: bldep
+      metadata:
+        long_name: "Boundary Layer Depth"
+        units: "m"
+        cell_methods: "time: mean"
+  - CO2:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: co2
+      scale: 28.970/44.011*1E6
+      metadata:
+        long_name: "Mole Fraction of CO2"
+        units: "mol mol-1"
+        cell_methods: "time: mean"
+  - DMS:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: dms
+      scale: 0.9
+      metadata:
+        long_name: "Dimethyl Sulphide (DMS) Mole Fraction"
+        units: "mol mol-1"
+        cell_methods: "time: mean"
+  - DDB:
+      rename: drybc
+      metadata:
+        long_name: "Dry Deposition Rate of Black Carbon Aerosol Mass"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - DDD:
+      rename: drydust
+      metadata:
+        long_name: "Dry Deposition Rate of Dust"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - DD4:
+      rename: dryso2
+      scale: 2
+      metadata:
+        long_name: "Dry Deposition Rate of SO2"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - DD6:
+      rename: dryso4
+      scale: 3
+      metadata:
+        long_name: "Dry Deposition Rate of SO4"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - ESD:
+      rename: emidust
+      metadata:
+        long_name: "Total Emission Rate of Dust"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  #- ESFS:
+  #    rename: emiso4
+  #    metadata:
+  #      long_name: "Total Direct Emission Rate of SO4"
+  #      units: "kg m-2 s-1"
+  #      cell_methods: "time: mean"
+  #- ??:
+  #    scale: 100.0
+  #    rename: ps
+  #    metadata:
+  #      long_name: "Surface Air Pressure"
+  #      units: "Pa"
+  #      cell_methods: "time: mean"
+  - CLWT:
+      rename: lwp
+      metadata:
+        long_name: "Liquid Water Path"
+        units: "kg m-2"
+        cell_methods: "time: mean"
+  - ODST:
+      rename: od550aer
+      metadata:
+        long_name: "Ambient Aerosol Optical Thickness at 550nm"
+        units: "1"
+        cell_methods: "time: mean"
+  - od550csaer:
+      branch: ODST
+      metadata:
+        long_name: Ambient Aerosol Optical Thickness at 550nm
+        units: '1'
+        cell_methods: "time: mean"
+  - ODS3:
+      rename: od550dust
+      metadata:
+        long_name: "Dust Optical Thickness at 550nm"
+        units: "1"
+        cell_methods: "time: mean"
+  - ODS2:
+      rename: od550ss
+      metadata:
+        long_name: "Sea-Salt Aerosol Optical Depth at 550nm"
+        units: "1"
+        cell_methods: "time: mean"
+  - SO2:
+      chunks: ${chunks.chunk_3d_t4}
+      rename: so2
+      scale: 0.9
+      metadata:
+        long_name: "SO2 Volume Mixing Ratio"
+        units: "mol mol-1"
+        cell_methods: "time: mean"
+  - EAIB:
+      destination: null
+  - ESTB:
+      destination: null
+  - EFIB:
+      destination: null
+  - EDSL:
+      destination: null
+  - EDSO:
+      destination: null
+  - EAIS:
+      destination: null
+  - ESTS:
+      destination: null
+  - EFIS:
+      destination: null
+  - ESVC:
+      destination: null
+  - ESVE:
+      destination: null
+  - NOXD:
+      destination: null
+  - DOXD:
+      destination: null
+  - WDSB:
+      destination: null
+  - WDDB:
+      destination: null
+  - WDLB:
+      destination: null
+  - WDSD:
+      destination: null
+  - WDDD:
+      destination: null
+  - WDLD:
+      destination: null
+  - WDS4:
+      destination: null
+  - WDD4:
+      destination: null
+  - WDL4:
+      destination: null
+  - WDS6:
+      destination: null
+  - WDD6:
+      destination: null
+  - WDL6:
+      destination: null
+  #- emibc: 
+  #    compute: ESFB+EAIB+ESTB+EFIB
+  #    metadata:
+  #      long_name: "Total Emission Rate of Black Carbon Aerosol Mass"
+  #      units: "kg m-2 s-1"
+  #      cell_methods: "time: mean"
+  #- emiso2:
+  #    compute: 2.00*(ESFS+EAIS+ESTS+EFIS+ESVC+ESVE+NOXD+DOXD)
+  #    metadata:
+  #      long_name: "Total Emission Rate of SO2"
+  #      units: "kg m-2 s-1"
+  #      cell_methods: "time: mean"
+  - emidms:
+      compute: 1.94*(EDSL+EDSO)
+      metadata:
+        long_name: "Total Emission Rate of DMS"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - wetbc:
+      compute: WDLB+WDDB+WDSB
+      metadata:
+        long_name: "Wet Deposition Rate of Black Carbon Aerosol Mass"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - wetdust:
+      compute: WDLD+WDDD+WDSD
+      metadata:
+        long_name: "Wet Deposition Rate of Dust"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - wetso2:
+      compute: 2.00*(WDL4+WDD4+WDS4)
+      metadata:
+        long_name: "Wet Deposition Rate of SO2"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"
+  - wetso4:
+      compute: 3.00*(WDL6+WDD6+WDS6)
+      metadata:
+        long_name: "Wet Deposition Rate of SO4"
+        units: "kg m-2 s-1"
+        cell_methods: "time: mean"

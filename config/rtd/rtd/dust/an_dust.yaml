@@ -1,0 +1,181 @@
+# These variables are available on an annual time series in the current RTD
+setup:
+  stages:
+    - monthly
+
+monthly:
+  variables:
+    # Dust diagnostics
+    - ESD:
+        area_mean: True
+        rename: esd_g_mon
+        metadata:
+          long_name: "Mineral dust emission flux ESD"
+          units: "kg/{m2-sec}"
+    - DDD:
+        area_mean: True
+        rename: ddd_g_mon
+        metadata:
+          long_name: "Mineral dust dry deposition flux DDD"
+          units: "kg/{m2-sec}"
+    - WDLD:
+        area_mean: True
+        rename: wdld_g_mon
+        metadata:
+          long_name: "Mineral dust layer cloud wet deposition flux WDLD"
+          units: "kg/{m2-sec}"
+    - WDDD:
+        area_mean: True
+        rename: wddd_g_mon
+        metadata:
+          long_name: "Mineral dust deep conv. wet deposition flux WDDD"
+          units: "kg/{m2-sec}"
+    - WDSD:
+        area_mean: True
+        rename: wdsd_g_mon
+        metadata:
+          long_name: "Mineral dust shallow conv. wet deposition flux WDSD"
+          units: "kg/{m2-sec}"
+    - ODS3:
+        area_mean: True
+        rename: ods3_g_mon
+        metadata:
+          long_name: "Mineral dust aerosol optical depth ODS3"
+          units: "dimensionless"
+    - ODST:
+        area_mean: True
+        rename: odst_g_mon
+        metadata:
+          long_name: "Aerosol optical depth ODST"
+          units: "dimensionless"
+    
+    #- ESFS
+    #   destination: null
+    - EAIS:
+        destination: null
+    - ESTS:
+        destination: null
+    - EFIS:
+        destination: null
+    - ESVC:
+        destination: null
+    - ESVE:
+        destination: null
+    #- tsue_g_mon:
+    #    compute: "ESFS+EAIS+ESTS+EFIS+ESVC+ESVE"
+    #    area_mean: True
+    #    metadata:
+    #      long_name: "Total sulfur emissions ESFS+EAIS+ESTS+EFIS+ESVC+ESVE"
+    #      units: "kgS/yr"
+
+    #- ESFB:
+    #    destination: null
+    - EAIB:
+        destination: null
+    - ESTB:
+        destination: null
+    - EFIB:
+        destination: null
+    #- tbse_g_mon:
+    #    compute: "ESFB+EAIB+ESTB+EFIB"
+    #    area_mean: True
+    #    metadata:
+    #      long_name: "Total black carbon emissions ESFB+EAIB+ESTB+EFIB"
+    #      units: "kgS/yr"
+
+    #- ESFO:
+    #    destination: null
+    - EAIO:
+        destination: null
+    - ESTO:
+        destination: null
+    - EFIO:
+        destination: null
+    #- toce_g_mon:
+    #    compute: "ESFO+EAIO+ESTO+EFIO"
+    #    area_mean: True
+    #    metadata:
+    #      long_name: "Total organic carbon emissions ESFO+EAIO+ESTO+EFIO"
+    #      units: "kgS/yr"
+
+    - WDL6:
+        destination: null
+    - WDD6:
+        destination: null
+    - WDS6:
+        destination: null
+    - tswd_g_mon:
+        compute: "WDL6+WDD6+WDS6"
+        area_mean: True
+        metadata:
+          long_name: "Total sulfate wet deposition WDL6+WDD6+WDS6"
+          units: "kgS/yr"
+    - DD6:
+        area_mean: True
+        rename: dd6_g_mon
+        metadata:
+          long_name: "Total sulfate dry deposition DD6"
+          units: "kgS/yr"
+
+    - SLO3:
+        destination: null
+    - SLHP:
+        destination: null
+    - SDO3:
+        destination: null
+    - SDHP:
+        destination: null
+    - SSO3:
+        destination: null
+    - SSHP:
+        destination: null
+    - tsco_g_mon:
+        compute: "SLO3+SLHP+SDO3+SDHP+SSO3+SSHP"
+        area_mean: True
+        metadata:
+          long_name: "Total sulfate in-cloud oxidation SLO3+SLHP+SDO3+SDHP+SSO3+SSHP"
+          units: "kgS/yr"
+    - DOX4:
+        area_mean: True
+        rename: dox4_g_mon
+        metadata:
+          long_name: "Total sulfate clear-sky oxidation DOX4"
+          units: "kgS/yr"
+
+    - WDLB:
+        destination: null
+    - WDDB:
+        destination: null
+    - WDSB:
+        destination: null
+    - wdbc_g_mon:
+        compute: "WDLB+WDDB+WDSB"
+        area_mean: True
+        metadata:
+          long_name: "Total black carbon wet deposition WDLB+WDDB+WDSB"
+          units: "kgS/yr"
+    - DDB:
+        area_mean: True
+        rename: ddb_g_mon
+        metadata:
+          long_name: "Total black carbon dry deposition DDB"
+          units: "kgS/yr"
+
+    - WDLO:
+        destination: null
+    - WDDO:
+        destination: null
+    - WDSO:
+        destination: null
+    - wdoc_g_mon:
+        compute: "WDLO+WDDO+WDSO"
+        area_mean: True
+        metadata:
+          long_name: "Total organic carbon wet deposition WDLO+WDDO+WDSO"
+          units: "kgS/yr"
+    - DDO:
+        area_mean: True
+        rename: ddo_g_mon
+        metadata:
+          long_name: "Total organic carbon dry deposition DDO"
+          units: "kgS/yr"

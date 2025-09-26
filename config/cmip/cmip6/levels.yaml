@@ -1,0 +1,59 @@
+setup:
+  stages:
+    - level_select
+
+level_select:
+  variables:
+    - VSXX:
+        chunks: ${chunks.chunk_3d_t4}
+        destination: null
+    - VI03:
+        branch: VSXX
+        isel:
+          level: 2
+        destination: null
+    - VI04:
+        branch: VSXX
+        isel:
+          level: 3
+        destination: null
+    - VI05:
+        branch: VSXX
+        isel:
+          level: 4
+        destination: null
+    - VI06:
+        branch: VSXX
+        isel:
+         level: 5
+        destination: null
+    - VI07:
+        branch: VSXX
+        isel:
+          level: 6
+        destination: null
+    - VI08:
+        branch: VSXX
+        isel:
+          level: 7
+        destination: null
+    - VI09:
+        branch: VSXX
+        isel:
+          level: 8
+        destination: null
+    - VI10:
+        branch: VSXX
+        isel:
+          level: 9
+        destination: null
+    - VI13:
+         branch: VSXX
+         isel:
+           level: 12
+         destination: null
+    - VI16:
+        branch: VSXX
+        isel:
+          level: 15
+        destination: null

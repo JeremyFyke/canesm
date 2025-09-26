@@ -1,0 +1,222 @@
+setup:
+  stages:
+    - level_select
+    - monthly
+
+monthly:
+  reuse: level_select
+  area_mean: True
+  variables:
+    - tland_frac:
+        area_mean: False
+        destination: null
+    - lland_frac:
+        area_mean: False
+        destination: null
+    - ocean_frac:
+        area_mean: False
+        destination: null
+
+    - HFS:
+        area_mean: False
+        destination: null
+    - hfs_l_mon:
+        branch: HFS
+        mask: tland_frac <= 0
+        metadata:
+          long_name: "Monthly sensible heat flux over land (HFS)"
+          units: "W/m2"
+    - hfs_ll_mon:
+        branch: HFS
+        mask: lland_frac <= 0
+        metadata:
+          long_name: "Monthly sensible heat flux over land plus lakes (HFS)"
+          units: "W/m2"
+
+    - dhfs_g_mon:
+        branch: HFS
+        scale: -1
+        metadata:
+          long_name: "Monthly global sensible downward heat flux -HFS"
+          units: "W/m2"
+    - dhfs_l_mon:
+        branch: HFS
+        scale: -1
+        mask: tland_frac <= 0
+        metadata:
+          long_name: "Monthly land sensible downward heat flux -HFS"
+          units: "W/m2"
+    - dhfs_o_mon:
+        branch: HFS
+        scale: -1
+        mask: ocean_frac <= 0
+        metadata:
+          long_name: "Monthly ocean sensible downward heat flux -HFS"
+          units: "W/m2"
+
+    - HFL:
+        scale: -1
+        area_mean: False
+        destination: null
+    - hfl_g_mon:
+        branch: HFL
+        metadata:
+          long_name: "Monthly global latent downward heat flux -HFL"
+          units: "W/m2"
+    - hfl_l_mon:
+        branch: HFL
+        mask: tland_frac <= 0
+        metadata:
+          long_name: "Monthly land latent downward heat flux -HFL"
+          units: "W/m2"
+    - hfl_o_mon:
+        branch: HFL
+        mask: ocean_frac <= 0
+        metadata:
+          long_name: "Monthly ocean latent downward heat flux -HFL"
+          units: "W/m2"
+
+    - hfsl_g_mon:
+        compute: HFL+HFS
+        metadata:
+          long_name: "Monthly global turbulent downward heat flux (-HFS-HFL)"
+          units: "W/m2"
+    - hfsl_l_mon:
+        compute: HFL+HFS
+        mask: tland_frac <= 0
+        metadata:
+          long_name: "Monthly land turbulent downward heat flux (-HFS-HFL)"
+          units: "W/m2"
+    - hfsl_o_mon:
+        compute: HFL+HFS
+        mask: ocean_frac <= 0
+        metadata:
+          long_name: "Monthly ocean turbulent downward heat flux (-HFS-HFL)"
+          units: "W/m2"
+
+    - FSS:
+        area_mean: False
+        destination: null
+        metadata:
+          long_name: "Monthly global incoming surface solar flux FSS"
+          units: "W/m2"
+    - fss_g_mon:
+        branch: FSS
+        metadata:
+          long_name: "Monthly global incoming surface solar flux FSS"
+          units: "W/m2"
+    - fss_l_mon:
+        branch: FSS
+        mask: tland_frac <= 0
+        metadata:
+          long_name: "Monthly land incoming surface solar flux FSS"
+          units: "W/m2"
+    - fss_o_mon:
+        branch: FSS
+        mask: ocean_frac <= 0
+        metadata:
+          long_name: "Monthly ocean incoming surface solar flux FSS"
+          units: "W/m2"
+
+    - FSG:
+        area_mean: False
+        destination: null
+    - fsg_g_mon:
+        branch: FSG
+        metadata:
+          long_name: "Annual global net surface solar flux FSG"
+          units: "W/m2"
+    - fsg_l_mon:
+        branch: FSG
+        mask: tland_frac <= 0
+        metadata:
+          long_name: "Monthly land net surface solar flux FSG"
+          units: "W/m2"
+    - fsg_o_mon:
+        branch: FSG
+        mask: ocean_frac <= 0
+        metadata:
+          long_name: "Monthly ocean net surface solar flux FSG"
+          units: "W/m2"
+
+    - FDL:
+        area_mean: False
+        destination: null
+    - fdl_g_mon:
+        branch: FDL
+        metadata:
+          long_name: "Monthly global incoming surface longwave flux FDL"
+          units: "W/m2"
+    - fdl_l_mon:
+        branch: FDL
+        mask: tland_frac <= 0
+        metadata:
+          long_name: "Monthly land incoming surface longwave flux FDL"
+          units: "W/m2"
+    - fdl_o_mon:
+        branch: FDL
+        mask: ocean_frac <= 0
+        metadata:
+          long_name: "Monthly ocean incoming surface longwave flux FDL"
+          units: "W/m2"
+
+    - FLG:
+        area_mean: False
+        destination: null
+    - flg_g_mon:
+        branch: FLG
+        metadata:
+          long_name: "Monthly global net surface longwave flux FLG"
+          units: "W/m2"
+    - flg_l_mon:
+        branch: FLG
+        mask: tland_frac <= 0
+        metadata:
+          long_name: "Monthly land net surface longwave flux FLG"
+          units: "W/m2"
+    - flg_o_mon:
+        branch: FLG
+        mask: ocean_frac <= 0  
+        metadata:
+          long_name: "Monthly ocean net surface longwave flux FLG"
+          units: "W/m2"
+
+    - FSO:
+        rename: fso_g_mon
+        metadata:
+          long_name: "Monthly global incoming solar flux at TOA FSO"
+          units: "W/m2"
+    - FSLO:
+        rename: fslo_g_mon
+        metadata:
+          long_name: "Monthly global solar/longwave overlap flux at TOA FSLO"
+          units: "W/m2"
+    - FSSC:
+        rename: fssc_g_mon
+        metadata:
+          long_name: "Monthly global incoming surface clear-sky solar flux FSSC"
+          units: "W/m2"
+    - FSR:
+        rename: fsr_g_mon
+        metadata:
+          long_name: "Monthly global reflected solar flux at TOA FSR"
+          units: "W/m2"
+    - OLR:
+        rename: olr_g_mon
+        metadata:
+          long_name: "Monthly global outgoing longwave radiation OLR"
+          units: "W/m2"
+
+    - BALT:
+        compute: "(FSO-FSLO-FSR) + (FSLO-OLR)"
+        rename: balt_g_mon
+        metadata:
+          long_name: "Monthly global net energy flux at TOA BALT"
+          units: "W/m2"
+        area_mean: False
+
+    - BEG:
+        rename: beg_g_mon
+        metadata:
+          long_name: "Monthly global net energy flux BEG"
+          units: "W/m2"

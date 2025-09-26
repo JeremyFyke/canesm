@@ -1,0 +1,74 @@
+# These variables are available on an annual time series in the current RTD
+setup:
+  stages:
+    - monthly_max
+    - monthly
+
+monthly_max:
+  variables:
+    - STMX:
+        rename: stmxmax_g_mon
+        area_mean: True
+        resample:
+          resolution: MS
+          method: max
+        metadata:
+          long_name: "Monthly max of maximum screen temperature over globe"
+          units: "°C"
+    - STMN:
+        rename: stmnmin_g_mon
+        area_mean: True
+        resample:
+          resolution: YS
+          method: min
+        metadata:
+          long_name: "Monthly min of minimum screen temperature over globe"
+          units: "°C"
+
+monthly:
+  variables:
+    - STMX:
+        destination: null
+    - stmx_g_mon:
+        branch: STMX
+        area_mean: True
+        metadata:
+          long_name: "Monthly global maximum screen temperature"
+          units: "°C"
+    - smtx_o_mon:
+        branch: STMX
+        mask: ocean_frac <= 0
+        area_mean: True
+        metadata:
+          long_name: "Monthly maximum screen temperature over ocean"
+          units: "°C"
+    - stmx_l_mon:
+        branch: STMX
+        mask: tland_frac <= 0
+        area_mean: True
+        metadata:
+          long_name: "Monthly maximum screen temperature over land"
+          units: "°C"
+
+    - STMN:
+        destination: null
+    - stmn_g_mon:
+        branch: STMN
+        area_mean: True
+        metadata:
+          long_name: "Monthly minimum screen temperature over globe"
+          units: "°C"
+    - stmn_o_mon:
+        branch: STMN
+        mask: ocean_frac <= 0
+        area_mean: True
+        metadata:
+          long_name: "Monthly minimum screen temperature over ocean"
+          units: "°C"
+    - stmn_l_mon:
+        branch: STMN
+        mask: tland_frac <= 0
+        area_mean: True
+        metadata:
+          long_name: "Monthly minimum screen temperature over land"
+          units: "°C"

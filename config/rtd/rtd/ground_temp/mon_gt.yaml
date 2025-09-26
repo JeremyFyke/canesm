@@ -1,0 +1,46 @@
+# These variables are also available on an annual time series and as annual
+# cycles in the current RTD
+setup:
+  stages:
+    - level_select
+
+monthly:
+  reuse: level_select
+  variables:
+    - ocean_frac:
+        destination: null
+    - dland_frac:
+        destination: null
+    - ulake_frac:
+        destination: null
+
+    - GT:
+        shift: -273.15
+        destination: null
+    - gt_g_mon:
+        branch: GT
+        area_mean: True
+        metadata:
+          long_name: "Monthly global skin temperature(GT)"
+          units: "°C"
+    - gt_o_mon:
+        branch: GT
+        mask: ocean_frac <= 0
+        area_mean: True
+        metadata:
+          long_name: "Monthly ocean skin temperature(GT)"
+          units: "°C"
+    - gt_dl_mon:
+        branch: GT
+        mask: dland_frac <= 0
+        area_mean: True
+        metadata:
+          long_name: "Monthly land skin temperature(GT)"
+          units: "°C"
+    - gt_u_mon:
+        branch: GT
+        mask: ulake_frac <= 0
+        area_mean: True
+        metadata:
+          long_name: "Monthly unresolved lakes skin temperature(GT)"
+          units: "°C"

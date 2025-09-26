@@ -1,0 +1,51 @@
+setup:
+  chunks:
+    chunk_zonal_t4:
+      lat: -1
+      level: -1
+      time: 4
+    chunk_zonal_t8:
+      lat: -1
+      level: -1
+      time: 8
+  stages:
+  - monthly
+  - zonal
+
+zonal:
+  reuse: monthly
+  variables:
+  - TT:
+      chunks: ${chunks.chunk_zonal_t8}
+      rename: ta
+      metadata:
+        long_name: "Air Temperature"
+        units: "K"
+        cell_methods: "longitude: time: mean where air"
+  - UU:
+      chunks: ${chunks.chunk_zonal_t8}
+      rename: ua
+      metadata:
+        long_name: "Eastward Wind"
+        units: "m s-1"
+        cell_methods: "longitude: time: mean where air"
+  - VV:
+      chunks: ${chunks.chunk_zonal_t8}
+      rename: va
+      metadata:
+        long_name: "Northward Wind"
+        units: "m s-1"
+        cell_methods: "longitude: time: mean where air"
+  - GZ:
+      chunks: ${chunks.chunk_zonal_t4}
+      rename: zg
+      metadata:
+        long_name: "Geopotential Height"
+        units: "m"
+        cell_methods: "longitude: time: mean where air"
+  #- ??:
+  #    rename: vt100
+  #    metadata:
+  #      long_name: "Northward Eddy Temperature Flux"
+  #      units: "K m s-1"
+  #      cell_methods: "longitude: time: mean where air"
