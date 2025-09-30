@@ -10,9 +10,11 @@ deploy_canesm_manual:
     - cd $REPO_PATH
     - source ./tests/cd/deploy_refenv
 
-  environment:
-    name: canesm_$CI_PIPELINE_ID
-    url: "file:///home/scrd102/cccma_libs/canesm"
-  when: manual
-  allow_failure: true
-  tags: []
+  rules:
+    # Run only when a merge lands in central branches
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_PROJECT_PATH == "ncs001/CanESM5" && $CI_COMMIT_BRANCH == "refenv-cd-tst"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_PROJECT_PATH == "ncs001/CanESM5" && $CI_COMMIT_BRANCH == "develop_canesm"'
+      when: on_success
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_PROJECT_PATH == "CanESM/CanESM5" && $CI_COMMIT_BRANCH == "develop_canesm"'
+      when: on_success
