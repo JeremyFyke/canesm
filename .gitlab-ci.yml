@@ -1,3 +1,4 @@
+
 stages:
     - init
     - lint
@@ -5,8 +6,11 @@ stages:
     - build
     - run
     - compare_outputs
+    - deploy     
     - cleanup
 
+include:
+  - local: '.gitlab-cd-deploy_refenv.yml'
 
 # NOTE: we generally use tests/ci/ci.conf for global config vars, but we need to
 #   define SOURCE_REPO_STORAGE_DIR here as we need to first clone the code there
@@ -38,6 +42,7 @@ init:
     only:
         - develop_canesm
         - triggers
+        - refenv-cd-tst
 
 # Make sure CanAM passes linter standards
 lint:
@@ -65,6 +70,7 @@ lint:
     only:
         - develop_canesm
         - triggers
+
 
 # template for building the executables
 .build_template: &build_definition
