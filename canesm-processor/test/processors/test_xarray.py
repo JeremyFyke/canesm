@@ -1,6 +1,7 @@
 from canproc.dag.utils import function_factory
 from canproc.dag.dag import DAG, DAGProcess
 from canproc.runners import DaskRunner
+from canproc.processors.xarray_ops import array_name, assign_bounds_to_coords
 import xarray as xr
 import numpy as np
 import pandas as pd
@@ -22,6 +23,16 @@ def dataset():
             "time": time,
         },
     )
+
+
+@pytest.fixture
+def dataset_with_bounds(dataset):
+    dataset["lat_bnds"] = xr.DataArray(
+        np.array([[-90, 0], [0, 90]]),
+        dims=["lat", "bnds"],
+        coords=[dataset.lat.values, [0, 1]],
+    )
+    return dataset
 
 
 @pytest.fixture
@@ -135,3 +146,24 @@ def test_array_renaming(dataset):
     assert ds.temperature.name == "temperature"
     ds = oper(dataset2, dataset)
     assert ds.pressure.name == "pressure"
+
+
+def test_array_name(dataset):
+    assert array_name(dataset) == "temperature"
+
+
+def test_array_name_multiple(dataset):
+
+    dataset["pressure"] = dataset["temperature"]
+    with pytest.raises(ValueError):
+        array_name(dataset)
+
+
+def test_assign_bounds(dataset_with_bounds):
+
+    assert "lat_bnds" in dataset_with_bounds.data_vars
+    assert "temperature" in dataset_with_bounds.data_vars
+
+    data = assign_bounds_to_coords(dataset_with_bounds)
+    assert "lat_bnds" not in data.data_vars
+    assert "temperature" in data.data_vars

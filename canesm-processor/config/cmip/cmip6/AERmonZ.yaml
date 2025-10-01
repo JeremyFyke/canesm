@@ -1,18 +1,13 @@
 setup:
-  chunks:
-    chunk_zonal_t4:
-      lat: -1
-      level: -1
-      time: 4
-    chunk_zonal_t8:
-      lat: -1
-      level: -1
-      time: 8
   stages:
   - monthly
   - zonal
 
 zonal:
+  writer:
+    function: to_netcdf
+    kwargs:
+      template: ${cmor_filename.mon}
   reuse: monthly
   variables:
   - TT:

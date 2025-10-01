@@ -4,6 +4,10 @@ setup:
   - daily
 
 daily:
+  writer:
+    function: to_netcdf
+    kwargs:
+      template: ${cmor_filename.day}
   reuse: level_select
   variables:
   - WGL:

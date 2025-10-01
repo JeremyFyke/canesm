@@ -3,6 +3,10 @@ setup:
   - hourly
 
 hourly:
+  writer:
+    function: to_netcdf
+    kwargs:
+      template: ${cmor_filename.6hr}
   variables:
   #- QQ:
   #    rename: hus

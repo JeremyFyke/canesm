@@ -13,14 +13,22 @@ setup:
   canesm_version: "6.0"
   file_format: "netcdf4"
   source: "{input}/agcm_output_*/{variable}.nc"
-  encoding:
-    dtype: float32
-    _FillValue: 1.0e+20
+
   chunks:
     chunk_3d_t4: {time: 4, lat: -1, lon: -1, level: -1}
+    chunk_zonal_t4: {lat: -1, level: -1, time: 4}
+    chunk_zonal_t8: {lat: -1, level: -1, time: 8}
+  cmor_filename:
+    3hr: "{variable}_3hr.nc"
+    6hr: "{variable}_6hr.nc"
+    day: "{variable}_day.nc"
+    mon: "{variable}_mon.nc"
 
 # Custom Pipelines
 pipelines:
+  - generated_info.yaml
+  - encoding.yaml
+
   - cmip6/levels.yaml
   - cmip6/Amon.yaml
   - cmip6/AERmon.yaml

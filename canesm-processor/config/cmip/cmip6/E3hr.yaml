@@ -3,37 +3,41 @@ setup:
   - e3hr
 
 e3hr:
+  writer:
+    function: to_netcdf
+    kwargs:
+      template: ${cmor_filename.3hr}
   variables:
   - 3H24:
       rename: rlut
       metadata:
         long_name: "TOA Outgoing Longwave Radiation"
         units: "W m-2"
-        cell_methods: "time: point"
+        cell_methods: "time: mean"
   - 3H25:
       rename: rsut
       metadata:
         long_name: "TOA Outgoing Shortwave Radiation"
         units: "W m-2"
-        cell_methods: "time: point"
+        cell_methods: "time: mean"
   - 3H26:
       rename: rlutcs
       metadata:
         long_name: "TOA Outgoing Clear-Sky Longwave Radiation"
         units: "W m-2"
-        cell_methods: "time: point"
+        cell_methods: "time: mean"
   - 3H28:
       rename: rsdt
       metadata:
         long_name: "TOA Incident Shortwave Radiation"
         units: "W m-2"
-        cell_methods: "time: point"
+        cell_methods: "time: mean"
   - 3H29:
       rename: prw
       metadata:
         long_name: "Water Vapor Path"
         units: "kg m-2"
-        cell_methods: "time: point"
+        cell_methods: "time: mean"
   - 3H30:
       destination: null
   - 3H31:
@@ -41,16 +45,16 @@ e3hr:
       metadata:
         long_name": "Ice Water Path"
         units: "kg m-2"
-        cell_methods: "time: point"
+        cell_methods: "time: mean"
   - 3H32:
       rename: psl
       metadata:
         long_name: "Sea Level Pressure"
         units: "Pa"
-        cell_methods: "time: point"
+        cell_methods: "time: mean"
   - clwvi: 
       compute: '"3H30"+"3H31"'
       metadata:
         long_name: "Condensed Water Path"
         units: "kg m-2"
-        cell_methods: "time: point"
+        cell_methods: "time: mean"

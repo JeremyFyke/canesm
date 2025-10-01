@@ -3,6 +3,10 @@ setup:
   - daily
 
 daily:
+  writer:
+    function: to_netcdf
+    kwargs:
+      template: ${cmor_filename.day}
   variables:
   - CLDT:
       rename: clt
