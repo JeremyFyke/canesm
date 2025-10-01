@@ -1,4 +1,4 @@
-# CanESM Processer
+# CanESM Processor
 
 A project for low level processing functionality for CanESM output. CanESM Processor aims to support the following goals:
 

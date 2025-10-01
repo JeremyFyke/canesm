@@ -3,6 +3,10 @@ setup:
   - 3hr
 
 3hr:
+  writer:
+    function: to_netcdf
+    kwargs:
+      template: ${cmor_filename.3hr}
   variables:
   - 3H01:
       rename: clt
@@ -87,7 +91,7 @@ setup:
       metadata:
         long_name: "Near-Surface Specific Humidity"
         units: 1
-        cell_methods: "time: point"
+        cell_methods: "time: mean"
   - 3H21:
       rename: tas
       metadata:

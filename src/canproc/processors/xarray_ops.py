@@ -19,6 +19,31 @@ def xarray_method(f, *args, **kwargs):
         raise AttributeError(f"xarray Dataset contains no function {f}.")
 
 
+def assign_bounds_to_coords(data: xr.Dataset, postfix: str = "bnds") -> xr.Dataset:
+    """
+    Set any variables ending in `postfix` to coordinates
+    """
+    bnds = [bnd for bnd in data if postfix in bnd]
+    return data.set_coords(bnds)
+
+
+def array_name(data: xr.Dataset) -> str:
+    """
+    Get the name of a single array in a dataset.
+
+    Raises
+    ------
+        ValueError if more than one variable is present in the dataset
+    """
+    try:
+        (name,) = list(data.data_vars)
+        return name
+    except ValueError:
+        raise ValueError(
+            f"only xarray datasets with a single array are supported, found {list(data.data_vars)}"
+        )
+
+
 def to_array(data: Any) -> Any:
     """
     Convert an xarray dataset with a single variable to an array
@@ -41,19 +66,9 @@ def to_array(data: Any) -> Any:
     """
     if isinstance(data, xr.Dataset):
 
-        for var in data:
-            if "bnds" in var:
-                data = data.set_coords(var)
-
-        keys = list(data.keys())
-
-        if len(keys) == 1:
-            return data[keys[0]].rename(keys[0])
-
-        else:
-            raise ValueError(
-                f"only xarray datasets with a single array are supported, found {keys}"
-            )
+        assign_bounds_to_coords(data, "bnds")
+        name = array_name(data)
+        return data[name]
 
     return data
 
@@ -79,15 +94,16 @@ def to_dataset(data):
 def xarray_operator(func: Callable[[Any, Any], Any]) -> Callable[[Any, Any], Any]:
     """
     Return a function that applies an operator to two xarray dataArrays.
-    This wraps the operator so that it first casts the xarray datasets to an array
-    before apply an the function, then recasts it to an xarray dataset. This is a
-    convenience function so we can call
+    This wraps the operator so that it first renames the xarray datasets to a common name
+    before applying the function. This is a convenience function so we can call
 
     >>> ds1 + ds2
 
     instead of
 
     >>> (ds1['var1'] + ds2['var2']).to_dataset()
+
+    while maintaining coordinates such as bounds
 
     Parameters
     ----------
@@ -102,20 +118,24 @@ def xarray_operator(func: Callable[[Any, Any], Any]) -> Callable[[Any, Any], Any
 
     @functools.wraps(func)
     def wrapper(a, b):
+
         try:
-            # get the name otherwise it will be set to None when both
-            # a_array and b_array are xr.DataArrays with different names
-            a_array = to_array(a)
-            b_array = to_array(b)
-            if isinstance(a_array, xr.DataArray):
-                name = a_array.name
-            elif isinstance(b_array, xr.DataArray):
-                name = b_array.name
+
+            # get a common name
             try:
-                return to_dataset(func(a_array, b_array).rename(name))
-            except AttributeError as e:
-                logging.info(f"converting {func}({a},{b}) to unnamed dataset")
-                return to_dataset(func(a_array, b_array))
+                name = array_name(a)
+            except:
+                name = array_name(b)
+
+            # give dataset arrays a constistent name
+            if isinstance(a, xr.Dataset):
+                a = a.rename({array_name(a): name})
+
+            if isinstance(b, xr.Dataset):
+                b = b.rename({array_name(b): name})
+
+            return func(a, b)
+
         except Exception as e:
             logging.error(f"could not perform {func} on {a}, {b}")
             raise e
@@ -148,11 +168,11 @@ def xarray_factory(name: str) -> Callable:
         xarray function
     """
     if "self" in name.split("."):
-        # xr.self.resample
+        # e.g. xr.self.resample
         return partial(xarray_method, name.split(".")[2])
     try:
-        # xr.concat
+        # e.g. xr.concat
         return getattr(xr, name.split(".")[1])
     except AttributeError:
-        # dataset1 + dataset2
+        # e.g. dataset1 + dataset2
         return xarray_operator(getattr(operator, name.split(".")[1]))

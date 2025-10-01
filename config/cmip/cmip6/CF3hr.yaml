@@ -3,6 +3,10 @@ setup:
   - cf3hr
 
 cf3hr:
+  writer:
+    function: to_netcdf
+    kwargs:
+      template: ${cmor_filename.3hr}
   variables:
   - CDCI:
       rename: ci

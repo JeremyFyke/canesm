@@ -3,6 +3,10 @@ setup:
   - hourly
 
 hourly:
+  writer:
+    function: to_netcdf
+    kwargs:
+      template: ${cmor_filename.6hr}
   variables:
   - TT:
       chunks: ${chunks.chunk_3d_t4}

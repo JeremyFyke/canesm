@@ -77,6 +77,14 @@ def test_area_weights_with_bounds(dataset_with_bounds):
     )
 
 
+def test_area_weights_with_transposed_bounds(dataset_with_bounds):
+    dataset_with_bounds["lat_bnds"] = dataset_with_bounds["lat_bnds"].transpose("bnds", "lat")
+    weights = area_weights(dataset_with_bounds)
+    assert weights.to_numpy() == pytest.approx(
+        [0.25881905, 0.44828774, 0.51763809, 0.44828774, 0.25881905]
+    )
+
+
 def test_area_mean(dataset):
     ds = area_mean(dataset)
     assert ds.temperature.shape == (4,)

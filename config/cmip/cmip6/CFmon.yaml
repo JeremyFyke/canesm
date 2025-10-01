@@ -4,6 +4,10 @@ setup:
   - monthly
 
 monthly:
+  writer:
+    function: to_netcdf
+    kwargs:
+      template: ${cmor_filename.mon}
   reuse: daily
   variables:
   - clis:

@@ -2,20 +2,24 @@ import xarray as xr
 import numpy as np
 import logging
 from datetime import datetime
-from canproc.processors.xarray_ops import to_array, to_dataset
+from canproc.processors.xarray_ops import to_array, to_dataset, assign_bounds_to_coords, array_name
 import canproc
 from typing import Callable, Literal
 from pathlib import Path
 
 
 def open_mfdataset(*args, **kwargs):
+    """
+    light wrapper around xarray.open_mfdataset that converts variables with the
+    name "*bnds" to coordinates to avoid broadcasting in time.
+    """
 
+    preprocess = kwargs.pop("preprocess", assign_bounds_to_coords)
     try:
-        return xr.open_mfdataset(*args, **kwargs)
+        return xr.open_mfdataset(*args, **kwargs, preprocess=preprocess)
     except Exception as e:
         logging.error(e)
         raise e
-    #  return xr.open_dataset(*args)
 
 
 def to_netcdf(
@@ -41,7 +45,10 @@ def to_netcdf(
                 are written as float32.
             - metadata: dict, optional
                 Metadata to be added to the dataset before saving.
-
+            - template: string, optional
+                If a template is provided the filename will be determined dynamically using values from kwargs["naming_kwargs"]
+            - naming_kwargs: dict, optional
+                Values used to fill the `template`. Ignored if `template` is not provided.
     Returns
     -------
     xr.Dataset or xr.DataArray
@@ -154,6 +161,16 @@ def select_region(
     return data
 
 
+def transpose_if_required(bounds_array: np.ndarray) -> np.ndarray:
+    """
+    ensure the array is Nx2 and not 2xN
+    """
+    shape = bounds_array.shape
+    if (len(shape) == 2) and (shape[0] == 2) and (shape[1] != 2):
+        return np.transpose(bounds_array)
+    return bounds_array
+
+
 def spherical_weights(lat_bnds: np.ndarray) -> np.ndarray:
     """
     Calculates the area weights for latitude bands on a sphere using their boundaries.
@@ -213,7 +230,7 @@ def linear_weights(bnds: np.ndarray) -> np.ndarray:
 
 
 def area_weights(
-    data: xr.DataArray | xr.Dataset, latdim: str = "lat", kernel: Callable = spherical_weights
+    data: xr.DataArray | xr.Dataset, dim: str = "lat", kernel: Callable = spherical_weights
 ) -> xr.DataArray:
     """
     Compute the relative weights for area weighting. Input data is expected to be on a regular grid.
@@ -235,18 +252,19 @@ def area_weights(
     lat_bnds = None
     if isinstance(data, xr.Dataset):
         try:
-            lat_bnds = data[f"{latdim}_bnds"].squeeze().to_numpy()
+            lat_bnds = data[f"{dim}_bnds"].squeeze().to_numpy()
+            lat_bnds = transpose_if_required(lat_bnds)
         except KeyError:
             pass
 
     if lat_bnds is None:
-        lats = data[latdim].to_numpy()
+        lats = data[dim].to_numpy()
         lat_diff = np.diff(lats)
         lat_bnds = np.concatenate(
             [[lats[0] - lat_diff[0] / 2], lats[0:-1] + lat_diff / 2, [lats[-1] + lat_diff[1] / 2]]
         )
 
-    return xr.DataArray(kernel(lat_bnds), coords=[data[latdim].to_numpy()], dims=[latdim])
+    return xr.DataArray(kernel(lat_bnds), coords=[data[dim].to_numpy()], dims=[dim])
 
 
 def cell_area(
@@ -283,8 +301,8 @@ def cell_area(
     - Assumes latitude and longitude are in degrees.
     - Uses spherical geometry for latitude weighting and linear weighting for longitude.
     """
-    lat_weight = area_weights(data, latdim=latdim, kernel=spherical_weights)
-    lon_weight = area_weights(data, latdim=londim, kernel=linear_weights) * np.pi / 180  # radians
+    lat_weight = area_weights(data, dim=latdim, kernel=spherical_weights)
+    lon_weight = area_weights(data, dim=londim, kernel=linear_weights) * np.pi / 180  # radians
     if len(np.unique(lon_weight.values)) > 1 or broadcast:
         return radius**2 * lat_weight * lon_weight
     else:
@@ -391,7 +409,7 @@ def rename(
     """rename an array or dataset that has a single array"""
     if isinstance(data, xr.Dataset):
         try:
-            return to_dataset(to_array(data).rename(name))
+            return data.rename({array_name(data): name})
         except Exception as e:
             if allow_failure:
                 logging.warning(f"Failed to rename dataset: {e}")
