@@ -1,3 +1,0 @@
-pipelines:
-  - mon_gtt.yaml
-  - mon_gt.yaml

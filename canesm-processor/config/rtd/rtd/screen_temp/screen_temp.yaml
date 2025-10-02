@@ -1,3 +1,0 @@
-pipelines:
-  - max_screentemp.yaml
-  - mon_screentemp.yaml

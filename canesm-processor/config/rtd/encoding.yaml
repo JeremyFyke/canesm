@@ -1,8 +1,0 @@
-setup:
-  encoding:
-    dtype: float32
-    _FillValue: 1.0e+20
-    time:
-      units: ${run_info.experiment_start_date}
-      calendar: ${run_info.calendar}
-      dtype: float32

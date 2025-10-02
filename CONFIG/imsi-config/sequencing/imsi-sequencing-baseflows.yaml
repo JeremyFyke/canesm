@@ -53,10 +53,10 @@ sequencing:
         canproc_runtime_diag:
           resources:
             catchup: '9'
-            memory: 10GB
+            memory: 6GB
             wallclock: '60'
             nodes: ''
-            processors: '10'
+            processors: '2'
             mpiprocs: ''
             ompthreads: ''
         ocean_runtime_diag:
@@ -202,10 +202,10 @@ sequencing:
         canproc_runtime_diag:
           resources:
             catchup: '9'
-            memory: 10GB
+            memory: 6GB
             wallclock: '60'
             nodes: ''
-            processors: '10'
+            processors: '2'
             mpiprocs: ''
             ompthreads: ''
         agcm_diag:
