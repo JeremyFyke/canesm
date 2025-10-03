@@ -283,8 +283,14 @@ function check_CanDIAG_compilation_and_store_execs(){
 
         # create link back to CanDIAG/build/bin
         echo "Produced CanDIAG/build/bin!"
-        echo "  creating link in ${EXEC_STORAGE_DIR}.."
-        ( cd $EXEC_STORAGE_DIR; rm -f bin_diag >> /dev/null 2>&1 ; ln -s ${canesm_src}/CanDIAG/build/bin bin_diag; )
+        if (( local_compilation == 1 )); then
+            echo "  creating copy in ${EXEC_STORAGE_DIR}.."
+            rm -rf $EXEC_STORAGE_DIR/bin_diag
+            cp -r ${canesm_src}/CanDIAG/build/bin $EXEC_STORAGE_DIR/bin_diag
+        else
+            echo "  creating link in ${EXEC_STORAGE_DIR}.."
+            ( cd $EXEC_STORAGE_DIR; rm -rf bin_diag ;ln -s ${canesm_src}/CanDIAG/build/bin bin_diag ; ) 
+        fi
     else
         >&2 echo "Failed to produce any CanDIAG binaries!"
         return 0
@@ -348,7 +354,7 @@ function check_CanAM_compilation_and_store_execs(){
         if (( gem_exec_was_built_in_current_invocation == 0 )); then
             >&2 echo "Failed to build ${CanAM_EXEC}!"
         else
-            echo "Built ${CanAM_EXEC}"
+            echo "Built ${CanAM_EXEC} successful"
             exec_path=$(find ${GEM_WRK_BINDIR} -name "${CanAM_EXEC}")
             store_exec $EXEC_STORAGE_DIR $exec_path
         fi
@@ -369,7 +375,7 @@ function check_CanAM_compilation_and_store_execs(){
           else
              store_exec $WRK_DIR/bin $exec_path ${fst_tool}
           fi
-          echo "Built ${fst_tool}"
+          echo "Built ${fst_tool} successful"
        else
           echo "Failed to build ${fst_tool}!"
        fi
@@ -418,7 +424,7 @@ function check_CanCPL_compilation_and_store_execs(){
         if (( exec_was_built_in_current_invocation == 0 )); then
             >&2 echo "Failed to build ${CanCPL_EXEC}!"
         else
-            echo "Built ${CanCPL_EXEC}"
+            echo "Built ${CanCPL_EXEC} successful"
             exec_path=$(find ${cpl_build_dir} -name "${CanCPL_EXEC}")
             store_exec $EXEC_STORAGE_DIR $exec_path
         fi
@@ -638,7 +644,7 @@ function compile_CanNEMO(){
 function check_CanNEMO_compilation(){
     # we only need to check the compilation as build-nemo stores it
     if is_file_or_valid_link ${EXEC_STORAGE_DIR}/${CanNEMO_EXEC}; then
-        echo "Built $CanNEMO_EXEC"
+        echo "Built $CanNEMO_EXEC successful"
         echo "  stored in ${EXEC_STORAGE_DIR} .."
     else
         >&2 echo "Failed to build ${CanNEMO_EXEC}"
