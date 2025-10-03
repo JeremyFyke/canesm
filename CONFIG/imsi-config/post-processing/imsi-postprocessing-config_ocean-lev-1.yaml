@@ -12,10 +12,10 @@ post-processing:
           - 1m_grid_v.nc+months_gs
           - 1m_grid_w.nc+months_gs
           - 1m_icemod.nc+months_gs
-          - 1m_btrc_t.nc+months_gs
-          - 1m_diad_t.nc+months_gs
           - mesh_mask.nc+months_gs
           - 1m_scalar.nc+months_gs
+          - 1m_btrc_t.nc+months_gs
+          - 1m_diad_t.nc+months_gs
           - 1ts_cfg.nc+months_gs
           - 1m_diaptr.nc+months_gs
           - 1y_heat_budget+months_gs
@@ -38,12 +38,12 @@ post-processing:
           - 1m_grid_V
           - 1m_grid_W
           - 1m_icemod
+          - 1m_btrc_T
+          - 1m_diad_T
           - 1y_heat_budget
           - 1y_mass_budget
           - 1ts_cfg
-          - 1m_btrc_T
           - 1m_diaptr
-          - 1m_diad_T
           - 1m_grid_T_ar6
           - 1m_grid_U_ar6
           - 1m_grid_V_ar6
@@ -62,9 +62,9 @@ post-processing:
           - 1m_grid_w
           - 1m_icemod
           - 1m_scalar
-          - 1ts_cfg
           - 1m_btrc_t
           - 1m_diad_t
+          - 1ts_cfg
           - 1m_diaptr
           - 1m_grid_t_ar6
           - 1m_grid_u_ar6
@@ -85,15 +85,16 @@ post-processing:
           - 1m_grid_v.nc
           - 1m_grid_w.nc
           - 1m_icemod.nc
+          - mesh_mask
+          - mesh_mask.nc
+          - 1m_scalar.nc
           - 1m_btrc_t.nc
           - 1m_diad_t.nc
-          - 1m_scalar.nc
           - 1ts_cfg.nc
           - 1y_heat_budget.nc
           - 1y_mass_budget.nc
           - domain_cfg.nc
           - 1m_diaptr.nc
-          - mesh_mask.nc
           - 1m_grid_t_ar6.nc
           - 1m_grid_u_ar6.nc
           - 1m_grid_v_ar6.nc

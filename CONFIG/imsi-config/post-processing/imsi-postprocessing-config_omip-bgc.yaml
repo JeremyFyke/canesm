@@ -2,7 +2,6 @@ post-processing:
   postproc_omip-bgc:
     inherits_from: postproc_ocean-lev-0
     file_handling:
-      with_deldiag: 0
       lists:
         canesm_dump_histRS0_suffix_list_ocean:
           - ''
