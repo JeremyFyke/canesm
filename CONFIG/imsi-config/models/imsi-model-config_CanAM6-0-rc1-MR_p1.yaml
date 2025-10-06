@@ -39,8 +39,7 @@ models:
               specified_co2: .true. 
             job_options:
               EcTResistancePart: .true.
-          output_settings_monthly: {}       # the full_cmorization switch will determine which of these gets used
-          output_settings_full_cmorize: {}  # the full_cmorization switch will determine which of these gets used
+          output_settings_monthly: {}
           physics_input_table: {}
         input_files:
           albedo_table: \${CANAMG_FORCINGS_DIR}/v6_a3/albtable_snow_ghg
