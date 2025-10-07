@@ -8,6 +8,7 @@ compile_nemo=0
 compile_coupler=0
 compile_candiag=0
 clean_compile=0
+full_compile=0
 local_compilation=0
 optimization_level="default"
 
@@ -22,6 +23,7 @@ function usage(){
     echo "      -c compile CanCPL"
     echo "      -n compile CanNEMO"
     echo "      -l copy the code compile code locally, as opposed to in the source repository"
+    echo "      -r remove compilation objects"
     echo "      -f force a clean compilation"
     echo "      -h display this usage message"
     echo ""
@@ -41,14 +43,15 @@ function parse_args(){
 
     # Flags
     user_defined_comp=0
-    while getopts acnhdlf opt; do
+    while getopts acnhdlrf opt; do
         case $opt in
             a) user_defined_comp=1; compile_agcm=1;;
             c) user_defined_comp=1; compile_coupler=1;;
             n) user_defined_comp=1; compile_nemo=1;;
             d) user_defined_comp=1; compile_candiag=1;;
             l) local_compilation=1  ;;
-            f) clean_compile=1      ;;
+            r) clean_compile=1      ;;
+            f) full_compile=1      ;;
             h) usage; exit 0;;
             ?) echo "Invalid flag! --> $opt <--"; usage; exit 1;;
         esac
@@ -96,6 +99,10 @@ function parse_args(){
                 exit 1
                 ;;
         esac
+    fi
+    if (( clean_updates == 1 || full_compile == 1 )); then
+        echo "Warning: \"-f\" and \"-c\" options incompatible. Remove \"-c\""
+        clean_compile=0
     fi
     return 0
 }
@@ -243,7 +250,12 @@ function compile_CanDIAG(){
     # if there are diffs, recompile, or use precompiled library
     candiag_build_dir=${canesm_src}/CanDIAG/build
     cd $candiag_build_dir
-    if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exist == 0 )); then
+    # clean and quit if this is to clean the compilation objects
+    if (( clean_compile == 1 )); then
+       rm -rf lib*  # make clean will remove bin/, which is linked in wrk_dir/bin and we want to keep it.
+       return 0
+    fi
+    if (( candiag_updates == 1 || full_compile == 1 || candiag_ref_exist == 0 )); then
         echo "Compiling CanDIAG.."
 
 		# clean the build directory if the reference lib was previously linked in
@@ -311,6 +323,10 @@ function compile_CanAM(){
     # check for existing build directories
     build_dir=build-${GEM_ARCH}
     if (( clean_compile == 1 )); then
+       make distclean
+       return 0
+    fi
+    if (( full_compile == 1 )); then
        make distclean
     fi
     if [[ ! -d $build_dir ]] || [[ ! -d ${GEM_WORK} ]]; then
@@ -399,6 +415,13 @@ function compile_CanCPL(){
 
     # build!
     cd $cpl_build_dir
+    if (( clean_compile == 1 )); then
+       make clean
+       return 0
+    fi
+    if (( full_compile == 1 )); then
+       make clean
+    fi
     $MAKE_CMD \
          MKMF_TEMPLATE=$full_template \
          USE_GEM=1 \
@@ -623,8 +646,10 @@ function compile_CanNEMO(){
 
     # build array of arguments for build nemo
     ARGS=( )
-    if (( clean_compile == 1 )); then
+    if (( full_compile == 1 )); then
         ARGS+=( -f )
+    elif (( clean_compile == 1 )); then
+        ARGS+=( -r )
     fi
     ARGS+=(  srcpath=${canesm_src}/CanNEMO )
     ARGS+=( exec=$CanNEMO_EXEC )
@@ -745,6 +770,12 @@ if (( compile_candiag == 1 )); then
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 wait
+# quit if this is to clean the compilation objects
+if (( clean_compile == 1 )); then
+    echo "Compilation objects cleaned."
+    exit 0
+fi
+
 if (( compile_agcm == 1 )); then
     check_CanAM_compilation_and_store_execs
 fi
