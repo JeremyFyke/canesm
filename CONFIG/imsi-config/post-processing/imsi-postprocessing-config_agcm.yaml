@@ -6,8 +6,8 @@ post-processing:
       with_gcmpak: 1
       with_fst2cccma: 1
       with_time_series: 1
-      diag2ts_prefix_list: dc
-      diag2ts_suffix_list: gp zp tp
+      diag2ts_prefix_list: dc          # for time-series creation
+      diag2ts_suffix_list: gp zp tp    # for time-series creation
       nprocs_rebuild_agcm_tiles: '80'
       agcm_diag_parallel: 1
       diag_uxxx: dc
@@ -16,9 +16,9 @@ post-processing:
         xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh
         epflux_cmip6.sh gwdiag_cmip6.sh cleanall.sh
       allow_candiag_deck_failures: 'yes'
-      year_offset: 0
+      year_offset: 0   # REMOVE?
       nsavesgw_per_day: '   4'
-      nbands: '0'
+      nbands: '0'  # to process all zonal wavenumbers (k) within epflux_cmip6.dk
       daily_cmip6_tiers: 1 2
       canam_diag_trac: ' BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4 '
       stat2nd: 'off'
@@ -27,13 +27,13 @@ post-processing:
       gcmtsav: 'on'
       gcm2plus: 'on'
       wxstats: 'on'
-      splitfiles: 'off'
-      vorstat: 'on'
+      splitfiles: 'off'  # set it to off if model history files are already split
+      vorstat: 'on'   # =on to save vorticity (to output rv850 in CMIP6 6hrPlevPt table)
       gssave: 'on'
-      spsave: 'off'
+      spsave: 'off'   # =on to save subdaily main prognostic spectral variables on pressure levels (in gpintstats2.sh)
       gpxsave: 'on'
-      dxsave: 'off'
-      nocleanup: 'off'
+      dxsave: 'off'   # =on to save daily zonal (mean) data (in epflux_cmip6.sh and gwdiag_cmip6.sh)
+      nocleanup: 'off'  # =on to deactivate cleanall.sh and leave all subdaily files saved as ${flabel}_* on disk
       lrt: '   63'
       lmt: '   63'
       typ: '    2'
@@ -113,6 +113,7 @@ post-processing:
       p50: '     '
     file_handling:
       lists:
+        # suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
         canesm_dump_histRS_suffix_list_agcm:
           - agcmrs+months_rs
           - cplrs+months_rs

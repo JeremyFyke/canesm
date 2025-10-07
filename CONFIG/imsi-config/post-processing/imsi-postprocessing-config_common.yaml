@@ -4,13 +4,13 @@ post-processing:
     with_postprocessing: 1
     float1: 'on'
     netcdf_conversion:
-      with_netcdf_conv: '1'
-      variant_label: r1\${variant_id}
-      override_source_id: ''
+      with_netcdf_conv: '1'     # whether or not to run cmorization
+      override_source_id: ''    # override cmorization conversion meta data for development runs
       override_activity_id: ''
       override_experiment_id: cccma-dev-exp
       override_subexperiment_id: ''
-      add_cccma_vars: '0'
+      variant_label: r1\${variant_id}
+      add_cccma_vars: '0'  # add cccma specific variables from CanESM5/CONFIG/COMMON/ncconv_cccma_json_files/cccma_vars.json to the cmor/cccma variable tables, allowing them to be netcdf_conv
       ncconv_commit: ''
       ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
       ncconv_exptab_commit: ''
@@ -20,46 +20,49 @@ post-processing:
       ncconv_conv_project: CMIP6
       ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFmon CFsubhr day | Eday 
         EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon
-      keep_vartab_pairs: ''
+      keep_vartab_pairs: '' # **IF with_del_nc=1**, keep the desired variable/table pairs, given in "keep_vartab_pairs", as a
+                            #   space delimited list with the format of variable_name:table_name. If this list is empty and
+                            #   with_del_nc=1, ALL FILES WILL BE DELETED.
     runtime_diagnostics:
       with_rtd: 1
       rtd_xtrachem: 'on'
       rtd_ssvars: 'off'
       rtd_sstrac: 'off'
-      with_rtd_cpl: 0
-      year_rtdiag_start: \${run_start_year}
-      month_rtdiag_start: \${run_start_month}
+      with_rtd_cpl: 0     # REMOVE?
+      year_rtdiag_start: \${run_start_year}   # might be deprecated, REMOVE?
+      month_rtdiag_start: \${run_start_month} # might be deprecated, REMOVE?
     file_handling:
-      with_delhistFE: 1
-      with_del_tiled_hist: 0
-      with_dump_hist: 0
-      with_dump_rs: 1
-      with_load_hist: 0
-      with_load_rs: 0
-      with_delrsFE: 1
-      with_deldiag: 0
-      with_load_diag: 0
-      with_dump_tser: 0
-      with_del_tser: 1
-      with_load_tser: 0
-      with_dump_diag: 0
-      with_dump_nc: 0
-      with_del_nc: 0
-      with_dump_config: 1
-      tser_load_vars: ''
+      with_delhistFE: 1        # clean up history files
+      with_del_tiled_hist: 0   # REMOVE?
+      with_dump_hist: 0        # archive history files
+      with_load_hist: 0        # REMOVE?
+      with_dump_rs: 1          # archive restart files
+      with_load_rs: 0          # REMOVE?
+      with_delrsFE: 1          # clean up restart files
+      with_dump_tser: 0        # archive time series files
+      with_del_tser: 1         # clean up time series files
+      with_load_tser: 0        # REMOVE?
+      with_deldiag: 0          # clean up diagnostics files
+      with_dump_diag: 0        # archive diagnostics files
+      with_load_diag: 0        # REMOVE?
+      with_dump_nc: 0          # archive cmorized netcdf files
+      with_del_nc: 0           # clean up cmorized netcdf files
+      with_dump_config: 1      # archive configuration files
+      tser_load_vars: ''       # REMOVE?
       keep_old_rtdiag: 'off'
       canesm_dump_nc_short_term: 'on'
       canesm_dump_hist_short_term: 'on'
       canesm_dump_histRS_short_term: 'on'
-      hpcarc_user: unknown
+      hpcarc_user: unknown     # REMOVE?
       canesm_dump_diag_short_term: 'on'
       canesm_dump_tser_short_term: 'on'
-      hpcarchive_checksum: 'off'
+      hpcarchive_checksum: 'off'  # Archive checksum switch (=off means no checksum, =on compute checksums)
       mdeleteHIST_leave_last_mon: 'off'
       mdeleteRS_leave_last_mon: 'on'
       mdeleteDIAG_leave_last_mon: 'off'
       mdeleteTILEDHIST_leave_last_mon: 'off'
       lists:
+        # suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
         canesm_dump_histRS_prefix:
           - rs
         canesm_dump_histRS_suffix_list_common:
