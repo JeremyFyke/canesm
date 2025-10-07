@@ -1,7 +1,0 @@
-post-processing:
-  postproc_esm-rtd-only:
-    inherits_from:
-      - postproc_amip-rtd-only
-      - postproc_omip-rtd-only
-    file_handling:
-      with_deldiag: 1 # clean up diagnostics files
