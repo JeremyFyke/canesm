@@ -111,6 +111,7 @@ post-processing:
       p48: '     '
       p49: '     '
       p50: '     '
+      full_cmorization: 'off' #this will control which output_settings file that GEM gets at runtime
     file_handling:
       lists:
         canesm_dump_histRS_suffix_list_agcm:
