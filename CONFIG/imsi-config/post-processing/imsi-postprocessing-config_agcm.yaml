@@ -16,7 +16,7 @@ post-processing:
         xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh
         epflux_cmip6.sh gwdiag_cmip6.sh cleanall.sh
       allow_candiag_deck_failures: 'yes'
-      year_offset: 0   # REMOVE?
+      year_offset: 0 
       nsavesgw_per_day: '   4'
       nbands: '0'  # to process all zonal wavenumbers (k) within epflux_cmip6.dk
       daily_cmip6_tiers: 1 2

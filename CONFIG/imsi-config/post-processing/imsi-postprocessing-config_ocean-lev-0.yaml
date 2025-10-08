@@ -9,7 +9,6 @@ post-processing:
       canesm_nemo_rbld1st_save_hist: '0'
       with_nemo_diag: 1
       with_nemo_bgc_diag: 1
-      nemo_calc_diag: 0   # REMOVE?
       with_nemo_time_series: 1
       with_merge_1y_nemo: 1 # with_merge_1y_nemo = 1 means to merge the sub-yearly outputs into a 1y file, 0 means do not merge the sub-yearly outputs
     runtime_diagnostics:

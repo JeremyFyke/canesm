@@ -18,6 +18,8 @@ post-processing:
       ncconv_user_table: cccma_user_input.json
       ncconv_override_license: ^.*$
       ncconv_conv_project: CMIP6
+      # ncconv_tabs2conv -> space delimited list of tables to convert. If left empty, the conv code will attempt to convert all CMOR tables.
+      # To have the conversion job be parrallized across table groups simply put a "|" between the desired groupings. i.e. "table1 table2 | table3 table4" would result in two parallel table groups
       ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFmon CFsubhr day | Eday 
         EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon
       keep_vartab_pairs: '' # **IF with_del_nc=1**, keep the desired variable/table pairs, given in "keep_vartab_pairs", as a
@@ -28,32 +30,24 @@ post-processing:
       rtd_xtrachem: 'on'
       rtd_ssvars: 'off'
       rtd_sstrac: 'off'
-      with_rtd_cpl: 0     # REMOVE?
-      year_rtdiag_start: \${run_start_year}   # might be deprecated, REMOVE?
-      month_rtdiag_start: \${run_start_month} # might be deprecated, REMOVE?
+      year_rtdiag_start: \${run_start_year} 
+      month_rtdiag_start: \${run_start_month} 
     file_handling:
       with_delhistFE: 1        # clean up history files
-      with_del_tiled_hist: 0   # REMOVE?
       with_dump_hist: 0        # archive history files
-      with_load_hist: 0        # REMOVE?
       with_dump_rs: 1          # archive restart files
-      with_load_rs: 0          # REMOVE?
       with_delrsFE: 1          # clean up restart files
       with_dump_tser: 0        # archive time series files
       with_del_tser: 1         # clean up time series files
-      with_load_tser: 0        # REMOVE?
       with_deldiag: 0          # clean up diagnostics files
       with_dump_diag: 0        # archive diagnostics files
-      with_load_diag: 0        # REMOVE?
       with_dump_nc: 0          # archive cmorized netcdf files
       with_del_nc: 0           # clean up cmorized netcdf files
       with_dump_config: 1      # archive configuration files
-      tser_load_vars: ''       # REMOVE?
       keep_old_rtdiag: 'off'
       canesm_dump_nc_short_term: 'on'
       canesm_dump_hist_short_term: 'on'
       canesm_dump_histRS_short_term: 'on'
-      hpcarc_user: unknown     # REMOVE?
       canesm_dump_diag_short_term: 'on'
       canesm_dump_tser_short_term: 'on'
       hpcarchive_checksum: 'off'  # Archive checksum switch (=off means no checksum, =on compute checksums)
