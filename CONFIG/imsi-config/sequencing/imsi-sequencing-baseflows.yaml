@@ -332,6 +332,15 @@ sequencing:
             processors: '1'
             mpiprocs: ''
             ompthreads: ''
+        canproc_diag:
+          resources:
+            catchup: '9'
+            memory: 30GB
+            wallclock: '120'
+            nodes: ''
+            processors: '10'
+            mpiprocs: ''
+            ompthreads: ''
         netcdf_conv:
           resources:
             memory: 16GB
