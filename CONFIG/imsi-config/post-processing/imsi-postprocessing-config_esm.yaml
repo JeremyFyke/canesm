@@ -4,4 +4,4 @@ post-processing:
       - postproc_agcm
       - postproc_ocean-lev-0
     file_handling:
-      with_deldiag: 1 # clean up diagnostics files
+      with_deldiag: 1 # 0/1 -> delete diagnostic files 

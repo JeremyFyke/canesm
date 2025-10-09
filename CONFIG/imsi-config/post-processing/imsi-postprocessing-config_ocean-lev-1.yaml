@@ -4,8 +4,8 @@ post-processing:
     nemo_diagnostics:
       output_level: 1 #NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
     file_handling:
-      lists:
-        # suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+      lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_ocean:
           - 1m_grid_t.nc+months_gs
           - 1m_grid_u.nc+months_gs
@@ -32,6 +32,7 @@ post-processing:
           - 1d_diaptr.nc+months_gs
           - 1y_grid_t_ar6.nc+months_gs
           - 3h_grid_t_ar6.nc+months_gs
+        # Nemo hist file suffixes and freqs for rebuilding from tiles
         nemo_rbld_hist_file_suffix_list:
           - 1m_grid_T
           - 1m_grid_U
@@ -55,6 +56,7 @@ post-processing:
           - 1d_diaptr
           - 1y_grid_T_ar6
           - 3h_grid_T_ar6
+        # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
           - 1m_grid_t
           - 1m_grid_u
@@ -79,6 +81,7 @@ post-processing:
           - 1m_scalar_ar6
         nemo_diag_file_1y_suffix_list:
           - 1y_grid_t_ar6
+        # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_ocean:
           - 1m_grid_t.nc
           - 1m_grid_u.nc
