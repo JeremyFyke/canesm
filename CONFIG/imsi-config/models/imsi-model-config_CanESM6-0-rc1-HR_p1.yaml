@@ -6,7 +6,7 @@ models:
     inherits_from:
       - basemodel
       - CanAM6-0-rc1-MR_p1
-      - CanNEMO6-0-rc1-HR_p1
+      - CanNEMO6-0-rc1-HR_p1-CMOC
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
@@ -54,7 +54,7 @@ models:
           CPLRS: \${model_rs}cplrs
       CanNEMO:
         config: CCC_CanCPL_eORCA025_ICE_CMOC
-        config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE/EXPREF
+        config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE_CMOC/EXPREF
         resources: 
           mpiprocs: 847
         namelists:

@@ -13,7 +13,7 @@ models:
         config: CCC_eORCA025_ICE                             # ocean only setting 
         config_dir: models/ocn/CCC_eORCA025_ICE/EXPREF       # ocean only setting
         resources:
-          mpiprocs: 792                                    # ocean only setting
+          mpiprocs: 558                                    # ocean only setting
           ompthreads: 1
         namelists:
           namelist_cfg:
@@ -58,7 +58,6 @@ models:
           file_def_nemo-oce.xml: {}
           grid_def_nemo.xml: {}
           iodef.xml: {}
-          field_def_nemo-innerttrc.xml: {}
         input_files:
           domain_cfg.nc: eorca025_domcfg_v2.2_caspian_only_v4.2.nc
           data_1m_potential_temperature_nomask.nc: ukmo_en.4.1.1.f.analysis.g10.1995-2014.eorca025.teos10.nc

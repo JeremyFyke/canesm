@@ -10,11 +10,15 @@ model_options:
               namptr:
                 ln_diaptr: .true.
   sequencing_config:
-    CanESM6-HR_eccc-u2:
+    CanESM6-HR_eccc-u2-small:
+      components:
+        CanNEMO:
+        resources: 
+          mpiprocs: 607
       sequencing:
         run_dates:
-          model_chunk_size: P3MS
-          model_internal_chunk_size: P3MS
+          model_chunk_size: P2MS
+          model_internal_chunk_size: P2MS
         sequencing_flow:
           jobs:
             model_run:
@@ -25,6 +29,87 @@ model_options:
               resources:
                 memory: 8G
                 wallclock: '180'
+            ocean_diag:
+              resources:
+                memory: 48G
+            split_ocean_files:
+              resources:
+                memory: 24G
+    CanESM6-HR_eccc-u2-large:
+      components:
+        CanNEMO:
+        resources: 
+          mpiprocs: 847
+      sequencing:
+        run_dates:
+          model_chunk_size: P3MS
+          model_internal_chunk_size: P3MS
+        sequencing_flow:
+          jobs:
+            model_run:
+              resources:
+                memory: 2400GB
+                processors: '1200'
+            rebuild_ocean_tiles:
+              resources:
+                memory: 8G
+                wallclock: '180'
+            ocean_runtime_diag:
+              resources:
+                memory: 80G
+            ocean_diag:
+              resources:
+                memory: 48G
+            split_ocean_files:
+              resources:
+                memory: 24G
+    CanNEMO6-HR_eccc-u2:
+      components:
+        CanNEMO:
+        resources: 
+          mpiprocs: 558
+      sequencing:
+        run_dates:
+          model_chunk_size: P3MS
+          model_internal_chunk_size: P3MS
+        sequencing_flow:
+          jobs:
+            model_run:
+              resources:
+                memory: 1800GB
+                processors: '558'
+            rebuild_ocean_tiles:
+              resources:
+                memory: 8G
+                wallclock: '180'
+            ocean_diag:
+              resources:
+                memory: 48G
+            split_ocean_files:
+              resources:
+                memory: 24G
+    CanNEMO6-HR-CMOC_eccc-u2:
+      components:
+        CanNEMO:
+        resources: 
+          mpiprocs: 792
+      sequencing:
+        run_dates:
+          model_chunk_size: P2MS
+          model_internal_chunk_size: P2MS
+        sequencing_flow:
+          jobs:
+            model_run:
+              resources:
+                memory: 1800GB
+                processors: '792'
+            rebuild_ocean_tiles:
+              resources:
+                memory: 8G
+                wallclock: '180'
+            ocean_runtime_diag:
+              resources:
+                memory: 80G
             ocean_diag:
               resources:
                 memory: 48G
