@@ -22,6 +22,7 @@ models:
             namcfg:
               ln_closea: .true.
             namdom:
+              rn_Dt: 3600
               ln_meshmask: .true.
             nammpp:
               jpni: -1    

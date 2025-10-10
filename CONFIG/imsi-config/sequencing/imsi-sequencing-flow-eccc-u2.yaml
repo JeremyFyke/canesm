@@ -28,6 +28,8 @@ sequencing:
       jobs:
         model_run:
           resources:
+            memory: 1024GB
+            processors: '512'
             machine: robert
             queue: development
             model_run_commands: &canesm_split_job_flow |
@@ -170,6 +172,8 @@ sequencing:
       jobs:
         model_run:
           resources:
+            memory: 1024GB
+            processors: '512'
             machine: underhill
             queue: development
             model_run_commands: *canesm_split_job_flow

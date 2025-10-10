@@ -44,6 +44,8 @@ models:
           mpiprocs: 160
         namelists:
           namelist_cfg:
+            namdom:
+              rn_Dt: 3600
             nammpp:
               jpni: 16
               jpnj: 10 
