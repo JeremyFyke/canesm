@@ -1,6 +1,6 @@
 machines:
   ppp8:
-    inherits_from: sc8
+    inherits_from: conrad
     nodename_regex: ppp8.*
     resources:
       cores_per_node: 256
