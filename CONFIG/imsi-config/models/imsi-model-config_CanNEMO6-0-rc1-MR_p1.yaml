@@ -24,17 +24,20 @@ models:
             namdom:
               ln_meshmask: .true.
             nammpp:
-              jpni: -1                                     # ocean only setting
-              jpnj: -1                                     # ocean only setting
+              jpni: -1    
+              jpnj: -1    
             namrun:
               cn_exp: '{{runid}}'
+            namtsd:
+              sn_tem: '''data_1m_potential_temperature_nomask'',     -1.     ,''votemper'',   .true.    ,
+                .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
+              sn_sal: '''data_1m_salinity_nomask''             ,     -1.     ,''vosaline''   ,   .true.    ,
+                .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
             namsbc:
-              nn_fsbc: '1'                                 # ocean only setting
+              nn_fsbc: '1' 
               ln_rnf: .true.
-              ln_ssr: .true.                               # ocean only setting
-              nn_fwb: '3'                                  # ocean only setting
               ln_apr_dyn: .true.
-            namsbc_ssr:
+            namsbc_rnf:
               ln_rnf_depth: .true.
               ln_rnf_mouth: .false. 
             namzdf_tmx:
@@ -55,15 +58,15 @@ models:
           iodef.xml: {}
           field_def_nemo-innerttrc.xml: {}
         input_files:
-          chlorophyll.nc: urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc
+          domain_cfg.nc: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
           data_1m_potential_temperature_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
           data_1m_salinity_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
-          domain_cfg.nc: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
+          subbasins.nc: urgs_eorca1_subbasins.nc
+          zdfiwm_forcing.nc: urdy_eorca1_zdfiwm.nc
+          chlorophyll.nc: urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc
           geothermal_heating.nc: gh_flux_lucazeau-eorca1.nc
           NEMORS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_nemors na nocp=off
           NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors na nocp=off
-          subbasins.nc: urgs_eorca1_subbasins.nc
-          zdfiwm_forcing.nc: urdy_eorca1_zdfiwm.nc
         directory_packing:
           mesh_mask: mesh_mask_[0-9][0-9][0-9][0-9].nc
           tiled_nemors: \${runid}_*[0]\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc

@@ -47,10 +47,24 @@ models:
             nammpp:
               jpni: 16
               jpnj: 10 
+            namtsd:
+              sn_tem: '''data_1m_potential_temperature_nomask'',     -1.     ,''temperature'',   .true.    ,
+                .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
+              sn_sal: '''data_1m_salinity_nomask''             ,     -1.     ,''salinity''   ,   .true.    ,
+                .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
             namsbc:
               nn_fsbc: '3'                                 
-              ln_ssr: .false.                              
               nn_fwb: '0'         
+            namsbc_rnf:
+              sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
+                .true. , ''yearly''  , '''', '''', '''' '
+              sn_dep_rnf: '''runoffs''   ,         0.        , ''rodepth'' ,   .false.    ,
+                .true. , ''yearly'' , ''''       , ''''       , '''' '
+          namelist_top_cfg:
+            nambgcext:
+              nn_co2int: '3'
+              nn_patmint: '3'
         input_files:
           data_1m_potential_temperature_nomask.nc: urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc  #temporary, pending discusion on CanNEMO issue 207
           data_1m_salinity_nomask.nc: urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc               #temporary, pending discusion on CanNEMO issue 207
+          runoffs.nc: friver_omon_canesm5-nemo4-picontrol_120101-125012_clim.nc
