@@ -58,7 +58,7 @@ models:
         config: CCC_CanCPL_eORCA025_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE_CMOC/EXPREF
         resources: 
-          mpiprocs: 847
+          mpiprocs: 846
         namelists:
           namelist_cfg:
             namtsd:
@@ -67,7 +67,7 @@ models:
               sn_sal: '''data_1m_salinity_nomask''             ,     -1.     ,''salinity''   ,   .true.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
             namsbc:
-              nn_fsbc: '3' 
+              nn_fsbc: '4' 
               nn_fwb: '0'         
             namsbc_rnf:
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,

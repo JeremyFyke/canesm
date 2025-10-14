@@ -36,7 +36,7 @@ models:
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
             namsbc:
               nn_fsbc: '1'
-              ln_ssr: .true.
+              ln_rnf: .true.
               ln_apr_dyn: .true.
             namsbc_rnf:
               ln_rnf_depth: .true.
@@ -65,7 +65,6 @@ models:
           subbasins.nc: urgs_eorca025_subbasins.nc
           zdfiwm_forcing.nc: urdy_eorca025_zdfiwm.nc
           chlorophyll.nc: urdy_eorca025_merged_esacci_biomer4v1r1_chl_reg05.nc
-          runoffs.nc: friver_1m_rodepth_canesm5-eorca025_pi_r1i1p2f1_gn_clim_6501-6600.nc
           geothermal_heating.nc: gh_flux_lucazeau-eorca025.nc
           NEMORS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_nemors na nocp=off
           NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors na nocp=off
