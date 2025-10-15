@@ -2,6 +2,7 @@ post-processing:
   postproc_common:
     inherits_from: ''
     with_postprocessing: 1
+    full_cmorization: 'off'
     float1: 'on'
     netcdf_conversion:
       with_netcdf_conv: '1'
