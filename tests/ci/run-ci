@@ -35,12 +35,12 @@ RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 cd $RUN_DIRECTORY
 if [[ $WITH_IMSI == '1' ]]; then
-    source ${WRK_DIR}/config/computational_environment 2> /dev/null
-    source ${WRK_DIR}/config/shell_parameters 2> /dev/null
-    source ${WRK_DIR}/config/diag_parameters 2> /dev/null
+    source config/computational_environment 2> /dev/null
+    source config/shell_parameters 2> /dev/null
+    source config/diag_parameters 2> /dev/null
 else
-    source ${WRK_DIR}/env_setup_file 2> /dev/null
-    source ${WRK_DIR}/config/canesm-shell-params.sh 2> /dev/null
+    source env_setup_file 2> /dev/null
+    source config/canesm-shell-params.sh 2> /dev/null
 fi
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh 2> /dev/null
 backend_procs_per_node=$(grep -Po --color=never '(?<=BACKEND_PROC_PER_NODE=).*' config/${COMPUTE_SYSTEM}.compute_system.cfg)
