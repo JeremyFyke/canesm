@@ -59,7 +59,7 @@ echo "Configuring test run..."
 echo ""
 if [[ ${WITH_IMSI} == '1' ]]; then
     sed -i "s/\(\s*run_segment_start_time:\s*\)'.*'/\1 '${START_YEAR}'/" imsi_configuration_${RUNID}.yaml
-    sed -i "s/\(\s*run_segment_stop_time:\s*\)'.*'/\1 '${STOP_YEAR}'/" imsi_configuration_${RUNID}.yaml
+    sed -i "s/\(\s*run_segment_stop_time:\s*\)'.*'/\1 '${START_YEAR}'/" imsi_configuration_${RUNID}.yaml
     sed -i "s/\(\s*parent_runid:\s*\)'.*'/\1 '${RESTART_RUNID}'/" imsi_configuration_${RUNID}.yaml
     sed -i "s/\(\s*parent_branch_time:\s*\)'.*'/\1 '${RESTART_BRANCH_TIME}'/" imsi_configuration_${RUNID}.yaml
     imsi -f config
