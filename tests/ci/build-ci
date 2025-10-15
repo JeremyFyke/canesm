@@ -60,7 +60,7 @@ fi
 # check for executables and output log if any failures occurred
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 cd $RUN_DIRECTORY
-source env_setup_file 2> /dev/null
+# source env_setup_file 2> /dev/null
 compilation_errors=0
 exec_storage_dir=$(grep -Po --color=never '(?<=EXEC_STORAGE_DIR=).*' config/${SHELL_PARAMS})
 function check_exec_list(){
