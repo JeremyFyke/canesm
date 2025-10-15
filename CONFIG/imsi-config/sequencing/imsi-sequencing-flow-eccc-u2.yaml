@@ -69,6 +69,9 @@ sequencing:
         agcm_runtime_diag:
           resources:
             <<: *ppp6_resources
+        canproc_runtime_diag:
+          resources:
+            <<: *ppp6_resources
         ocean_runtime_diag:
           resources:
             <<: *ppp6_resources
@@ -144,6 +147,9 @@ sequencing:
           resources:
             <<: *ppp6_resources
         agcm_runtime_diag:
+          resources:
+            <<: *ppp6_resources
+        canproc_runtime_diag:
           resources:
             <<: *ppp6_resources
         agcm_diag:
@@ -263,6 +269,9 @@ sequencing:
         agcm_runtime_diag:
           resources:
             <<: *ppp5_resources
+        canproc_runtime_diag:
+          resources:
+            <<: *ppp5_resources
         ocean_runtime_diag:
           resources:
             <<: *ppp5_resources
@@ -338,6 +347,9 @@ sequencing:
           resources:
             <<: *ppp5_resources
         agcm_runtime_diag:
+          resources:
+            <<: *ppp5_resources
+        canproc_runtime_diag:
           resources:
             <<: *ppp5_resources
         agcm_diag:
