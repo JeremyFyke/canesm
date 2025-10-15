@@ -154,86 +154,86 @@ clean_up:
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST V5.3 physics
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.ESM-piControl_v53_config_template: &ESM-piControl_v53_config
+.ESM-piControl-imsi_config_template: &ESM-piControl-imsi_config
     variables:
         IDENTIFIER: v6esma-im
-        RUN_EXP: CanESM6-0-rc1-MR_cmip6-piControl
-        RUN_MODEL: CanESM6-0-rc1-MR_p1
+        RUN_CONFIG: CanESM6-0-rc1-MR_cmip6-piControl
+        RUNMODE: CanESM6-0-rc1-MR_p1
         START_YEAR: 1850
         RESTART_RUNID: "None"
         RESTART_BRANCH_TIME: "0000_m12"
         MODEL_VARIANT: "v5.3"
 
-setup-ESM-piControl_v53:
-    <<: *ESM-piControl_v53_config
+setup-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
     <<: *setup_definition
 
-build-ESM-piControl_v53:
-    <<: *ESM-piControl_v53_config
+build-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
     <<: *build_definition
 
-run-ESM-piControl_v53:
-    <<: *ESM-piControl_v53_config
+run-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
     <<: *run_definition
 
-comp-ans-ESM-piControl_v53:
-    <<: *ESM-piControl_v53_config
+comp-ans-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # AMIP-DEV TEST v5.3 physics
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.AMIP-dev_v53_config_template: &AMIP-dev_v53_config
+.AMIP-imsi_config_template: &AMIP-imsi_config
     variables:
         IDENTIFIER: v6adev-im
         RUN_CONFIG: CanAM6-0-rc1-MR_cccma-amip
-        RUN_MODEL: CanAM6-0-rc1-MR_p1
+        RUNMODE: CanAM6-0-rc1-MR_p1
         START_YEAR: 2003
         RESTART_RUNID: c6a1-amip-dyn-init
         RESTART_BRANCH_TIME: 2002_m12
         MODEL_VARIANT: "v5.3"
 
-setup-AMIP-dev_v53:
-    <<: *AMIP-dev_v53_config
+setup-AMIP-imsi:
+    <<: *AMIP-imsi_config
     <<: *setup_definition
 
-build-AMIP-dev_v53:
-    <<: *AMIP-dev_v53_config
+build-AMIP-imsi:
+    <<: *AMIP-imsi_config
     <<: *build_definition
 
-run-AMIP-dev_v53:
-    <<: *AMIP-dev_v53_config
+run-AMIP-imsi:
+    <<: *AMIP-imsi_config
     <<: *run_definition
 
-comp-ans-AMIP-dev_v53:
-    <<: *AMIP-dev_v53_config
+comp-ans-AMIP-imsi:
+    <<: *AMIP-imsi_config
     <<: *compare_answers_definition
 
 
 #~~~~~~~~~~~
 # OMIP TEST
 #~~~~~~~~~~~
-.OMIP_config_template: &OMIP_config
+.OMIP-imsi_config_template: &OMI-imsi_config
     variables:
         IDENTIFIER: v6omip-im
-        RUN_EXP: CanNEMO6-0-rc1-MR_cmip6-omip1
-        RUN_MODEL: CanNEMO6-0-rc1-MR_p1
+        RUN_CONFIG: CanNEMO6-0-rc1-MR_cmip6-omip1
+        RUNMODE: CanNEMO6-0-rc1-MR_p1
         START_YEAR: 1700
         RESTART_RUNID: omip1-nemo4.2 
         RESTART_BRANCH_TIME: 1700_m12
 
-setup-OMIP:
-    <<: *OMIP_config
+setup-OMIP-imsi:
+    <<: *OMIP-imsi_config
     <<: *setup_definition
 
-build-OMIP:
-    <<: *OMIP_config
+build-OMIP-imsi:
+    <<: *OMIP-imsi_config
     <<: *build_definition
 
-run-OMIP:
-    <<: *OMIP_config
+run-OMIP-imsi:
+    <<: *OMIP-imsi_config
     <<: *run_definition
 
-comp-ans-OMIP:
-    <<: *OMIP_config
+comp-ans-OMIP-imsi:
+    <<: *OMIP-imsi_config
     <<: *compare_answers_definition
