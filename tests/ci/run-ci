@@ -46,7 +46,7 @@ job_stderr=${CI_SCRATCH_SPACE}/${job_name}_err.txt
 job_stdout=${CI_SCRATCH_SPACE}/${job_name}_out.txt
 WRK_DIR=${RUN_DIRECTORY}
 SCRATCH_SPACE=${CI_SCRATCH_SPACE}/${job_name}
-variables_to_pass_job="SCRATCH_SPACE,WRK_DIR,job_start_date,job_stop_date"
+variables_to_pass_job="SCRATCH_SPACE,WRK_DIR,job_start_date,job_stop_date,WITH_IMSI"
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Bring pbs script to remote mach and submit!
@@ -64,6 +64,7 @@ ssh $RUN_MACH << EOF
     export job_start_date=${job_start_date}
     export job_stop_date=${job_stop_date}
     export SCRATCH_SPACE=${SCRATCH_SPACE}
+    export WITH_IMSI=${WITH_IMSI}
     qsub -N $job_name -o $job_stdout -e $job_stderr -v $variables_to_pass_job $resource_request ${unique_jobscript} > ${unique_jobscript}.jobid
     rm ${unique_jobscript}
 EOF
