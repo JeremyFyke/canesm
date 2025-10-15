@@ -3,7 +3,7 @@ stages:
 
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
-    SOURCE_REPO_STORAGE_DIR: /home/scrd105/CanESM-CI-Repos
+    SOURCE_REPO_STORAGE_DIR: /home/scrd108/CanESM-CI-Repos
 
 manual_clean_up:
     stage: manual_clean
