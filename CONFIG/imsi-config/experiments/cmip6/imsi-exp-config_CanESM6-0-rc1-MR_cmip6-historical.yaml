@@ -10,6 +10,7 @@ experiments:
     ocean_from_initialization: 'on'
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
+    postproc_profile: postproc_esm-cfc
     components:
       CanAM:
         namelists:
@@ -45,4 +46,16 @@ experiments:
           ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_\${job_start_YYYY}.fst
           population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_\${job_start_YYYY}.fst
           vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
-          
+      CanNEMO:
+        namelists:
+          namelist_trc_cfg: {}
+          namelist_trc_ref: {}
+          namelist_top_cfg:
+            namtrc:
+              ln_cfc11: .true.
+              ln_cfc12: .true.
+              ln_sf6: .true.   
+        input_files:
+          cfc.dat: krr000_nemo_cfc_atmhist.dat
+        output_files:
+          ${runid}_1m_*[0-9]_*[0-9]*_cfc_T.nc: \${model}1m_cfc_t.nc
