@@ -63,6 +63,8 @@ if [[ ${WITH_IMSI} == '1' ]]; then
     sed -i "s/\(\s*parent_runid:\s*\)'.*'/\1 '${RESTART_RUNID}'/" imsi_configuration_${RUNID}.yaml
     sed -i "s/\(\s*parent_branch_time:\s*\)'.*'/\1 '${RESTART_BRANCH_TIME}'/" imsi_configuration_${RUNID}.yaml
     imsi -f config
+    sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh 
+    echo -e "\nset -e" >> config/imsi_save_output_files.sh 
 else
     source env_setup_file 2> /dev/null
     sed -i "s/^compute_system=.*/compute_system=${COMPUTE_SYSTEM}/" canesm.cfg
