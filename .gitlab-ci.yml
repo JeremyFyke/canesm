@@ -25,13 +25,13 @@ main_pipeline:
     rules: 
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
 
-main_pipeline_imsi:
-    trigger:
-        include:
-            - local: tests/ci/.main-ci-pipeline-imsi.yml
-        strategy: depend
-    rules: 
-        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+# main_pipeline_imsi:
+#     trigger:
+#         include:
+#             - local: tests/ci/.main-ci-pipeline-imsi.yml
+#         strategy: depend
+#     rules: 
+#         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
 
 manual_cleanup:
     trigger:

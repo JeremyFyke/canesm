@@ -18,7 +18,7 @@ variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: /home/scrd108/CanESM-CI-Repos
     BRANCH_DEFAULT: 'imsi-ci-v6'
-    WITH_IMSI: '1'
+    
 
 # NOTE on "merge_request_event" -> our updated gitlab server now has support for this
 #   however it requires some sys admin problem solving. Notably.. the way this trigger works
@@ -163,6 +163,7 @@ clean_up:
         RESTART_RUNID: "None"
         RESTART_BRANCH_TIME: "0000_m12"
         MODEL_VARIANT: "v5.3"
+        WITH_IMSI: '1'
 
 setup-ESM-piControl-imsi:
     <<: *ESM-piControl-imsi_config
@@ -192,6 +193,7 @@ comp-ans-ESM-piControl-imsi:
         RESTART_RUNID: c6a1-amip-dyn-init
         RESTART_BRANCH_TIME: 2002_m12
         MODEL_VARIANT: "v5.3"
+        WITH_IMSI: '1'
 
 setup-AMIP-imsi:
     <<: *AMIP-imsi_config
@@ -221,6 +223,7 @@ comp-ans-AMIP-imsi:
         START_YEAR: 1700
         RESTART_RUNID: omip1-nemo4.2 
         RESTART_BRANCH_TIME: 1700_m12
+        WITH_IMSI: '1'
 
 setup-OMIP-imsi:
     <<: *OMIP-imsi_config
