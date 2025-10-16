@@ -16,8 +16,8 @@ stages:
 #   using the already cloned code
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
-    SOURCE_REPO_STORAGE_DIR: /home/scrd105/CanESM-CI-Repos
-    BRANCH_DEFAULT: 'v6.0_release'
+    SOURCE_REPO_STORAGE_DIR: /home/scrd108/CanESM-CI-Repos
+    BRANCH_DEFAULT: 'imsi-ci-v6'
 
 # NOTE on "merge_request_event" -> our updated gitlab server now has support for this
 #   however it requires some sys admin problem solving. Notably.. the way this trigger works
@@ -153,7 +153,7 @@ clean_up:
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST with setup-canesm
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .ESM-piControl-sc_config_template: &ESM-piControl-sc_config
     variables:
         IDENTIFIER: sc6esm
@@ -181,9 +181,9 @@ comp-ans-ESM-piControl-sc:
     <<: *compare_answers_definition
 
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# AMIP-DEV TEST v5.3 physics
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# AMIP-DEV TEST with setup-canesm
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .AMIP-sc_config_template: &AMIP-sc_config
     variables:
         IDENTIFIER: sc6amip
@@ -211,9 +211,9 @@ comp-ans-AMIP-sc:
     <<: *compare_answers_definition
 
 
-#~~~~~~~~~~~
-# OMIP TEST
-#~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# OMIP TEST with setup-canesm
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .OMIP-sc_config_template: &OMIP-sc_config
     variables:
         IDENTIFIER: sc6omip
@@ -240,9 +240,9 @@ comp-ans-OMIP-sc:
     <<: *compare_answers_definition
 
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# ESM-PICONTROL TEST V5.3 physics
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~~~~~
+# ESM-PICONTROL with IMSI
+#~~~~~~~~~~~~~~~~~~~~~~~~
 .ESM-piControl-imsi_config_template: &ESM-piControl-imsi_config
     variables:
         IDENTIFIER: im6esm
@@ -272,7 +272,7 @@ comp-ans-ESM-piControl-imsi:
 
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# AMIP-DEV TEST v5.3 physics
+# AMIP-DEV TEST with IMSI
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .AMIP-imsi_config_template: &AMIP-imsi_config
     variables:
@@ -302,9 +302,9 @@ comp-ans-AMIP-imsi:
     <<: *compare_answers_definition
 
 
-#~~~~~~~~~~~
-# OMIP TEST
-#~~~~~~~~~~~
+#~~~~~~~~~~~~~~~~~~~~
+# OMIP TEST with IMSI
+#~~~~~~~~~~~~~~~~~~~~
 .OMIP-imsi_config_template: &OMIP-imsi_config
     variables:
         IDENTIFIER: im6omip
