@@ -25,6 +25,7 @@ models:
           file_def_nemo-ice.xml: {}
           grid_def_nemo.xml: {}
           iodef.xml: {}
+          field_def_nemo-innerttrc.xml: {}
           namelist_cfg:
             nambbc:
               ln_trabbc: .true.
