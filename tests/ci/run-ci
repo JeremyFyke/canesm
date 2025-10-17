@@ -185,6 +185,7 @@ if (( comp_ocean == 1 )); then
     echo ""
 
     if [[ $WITH_IMSI == '1' ]]; then
+        #under IMSI, the final.state file will have gotten moved already, so we need to fetch it from RUNPATH
         state_file=$(find ${RUNPATH} -name rs_final.state)
         scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
 
