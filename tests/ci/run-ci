@@ -183,12 +183,23 @@ if (( comp_ocean == 1 )); then
     echo ""
     echo "Storing ocean final.state at ${stored_answer_dir}..."
     echo ""
-    scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/final.state ${stored_answer_dir}/
 
-    # # rename them with the run duration for clarity
-    for f in $(ls ${stored_answer_dir}/final.state); do
-        mv ${f} ${f/final.state/rs_final.state}.${RUNID}.${DAYS_TO_RUN}days
-    done
+    if [[ $WITH_IMSI == '1' ]]; then
+        state_file=$(find ${RUNPATH} -name rs_final.state)
+        scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
+
+        # # rename them with the run duration for clarity
+        for f in $(ls ${stored_answer_dir}/rs_final.state); do
+            mv ${f} ${f/final.state/rs_final.state}.${RUNID}.${DAYS_TO_RUN}days
+        done
+    else
+        scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/final.state ${stored_answer_dir}/
+
+        # # rename them with the run duration for clarity
+        for f in $(ls ${stored_answer_dir}/final.state); do
+            mv ${f} ${f/final.state/rs_final.state}.${RUNID}.${DAYS_TO_RUN}days
+        done
+    fi
     echo "Stored!"
 fi
 
