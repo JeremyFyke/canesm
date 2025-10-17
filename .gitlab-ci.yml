@@ -14,8 +14,7 @@
 # pipeline, etc.)
 
 variables:
-    # BRANCH_DEFAULT: 'v6.0_release'
-    BRANCH_DEFAULT: 'imsi-ci-v6'
+    BRANCH_DEFAULT: 'v6.0_release'
 
 main_pipeline:
     trigger:
