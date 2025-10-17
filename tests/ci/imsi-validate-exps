@@ -1,6 +1,13 @@
+#!/bin/bash
+#
+#   IMSI VALIDATE EXPS CI
+#
+#   This script runs imsi validate on each experiment and supported model.
+#   Presently the lists have to be updated manually but we should
+#   replace with dynamic population or a 'validate all' type of functionality
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-
-set -ex
+set -e
 
 # source global ci config vars
 source ./tests/ci/ci.conf
@@ -10,6 +17,7 @@ source ${IMSI_VENV}/bin/activate
 
 #temporarily hardcoding the list of exps and models 
 #need to replace with automatic list generation when the right tools are in place
+#or an imsi validate experiment all functionality
 exps=( 
     "CanAM6-0-rc1-MR_cccma-amip"
     "CanAM6-0-rc1-MR_cmip6-amip"
