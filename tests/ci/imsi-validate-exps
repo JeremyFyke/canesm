@@ -40,6 +40,6 @@ models=(
 
 len_exps=${#exps[@]}
 for i in $(seq 0 $(( len_exps -1 ))); do
-    echo "Running imsi validate on ${exps[$i]} with supported model ${model[$i]}..."
-    imsi validate --config-path $REPO_PATH/imsi-config experiment ${exps[$i]} ${model[$i]}
+    echo "Running imsi validate on ${exps[$i]} with supported model ${models[$i]}..."
+    imsi validate --config-path $REPO_PATH/imsi-config experiment ${exps[$i]} ${models[$i]}
 done
