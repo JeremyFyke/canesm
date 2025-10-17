@@ -77,12 +77,15 @@ imsi-validate-syntax:
         - if: $CI_PIPELINE_SOURCE == 'web'
 
 imsi-validate-exps:
-    # runs basic syntax imsi validation 
+    # runs experiment/model imsi validation 
     stage: imsi-validate-exps
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
         - source ./tests/ci/imsi-validate-exps
+    rules:
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: $CI_PIPELINE_SOURCE == 'web'
 
 # template for setting up test runs
 .setup_template: &setup_definition
