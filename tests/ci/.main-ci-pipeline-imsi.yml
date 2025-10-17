@@ -1,6 +1,7 @@
 stages:
     - init
     - lint
+    - imsi-validate
     - setup
     - build
     - run
@@ -18,6 +19,7 @@ variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: /home/scrd108/CanESM-CI-Repos
     BRANCH_DEFAULT: 'imsi-ci-v6'
+    IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
     
 
 # NOTE on "merge_request_event" -> our updated gitlab server now has support for this

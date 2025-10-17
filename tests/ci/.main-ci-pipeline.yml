@@ -1,6 +1,7 @@
 stages:
     - init
     - lint
+    - imsi-validate
     - setup
     - build
     - run
@@ -18,6 +19,7 @@ variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: /home/scrd108/CanESM-CI-Repos
     BRANCH_DEFAULT: 'imsi-ci-v6'
+    IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
 
 # NOTE on "merge_request_event" -> our updated gitlab server now has support for this
 #   however it requires some sys admin problem solving. Notably.. the way this trigger works
@@ -57,6 +59,18 @@ lint:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
         - source ./tests/ci/lint-ci
+    rules:
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: $CI_PIPELINE_SOURCE == 'web'
+
+imsi-validate:
+    # runs basic syntax imsi validation 
+    stage: imsi-validate
+    script: |
+        # define repo path
+        REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        # use the latest imsi binary under scrd102
+        ${IMSI_BIN} validate --imsi-config-path=${REPO_PATH}/imsi-config syntax
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: $CI_PIPELINE_SOURCE == 'web'
