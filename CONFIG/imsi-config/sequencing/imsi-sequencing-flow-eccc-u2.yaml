@@ -43,6 +43,7 @@ sequencing:
         convert_agcm_data_format: *ppp6_resources
         regrid_fst2nc: *ppp6_resources
         agcm_runtime_diag: *ppp6_resources
+        canproc_runtime_diag: *ppp6_resources
         ocean_runtime_diag: *ppp6_resources
         agcm_diag: *ppp6_resources
         split_agcm_files: *ppp6_resources
@@ -100,6 +101,7 @@ sequencing:
         convert_agcm_data_format: *ppp6_resources
         regrid_fst2nc: *ppp6_resources
         agcm_runtime_diag: *ppp6_resources
+        canproc_runtime_diag: *ppp6_resources
         agcm_diag: *ppp6_resources
         split_agcm_files: *ppp6_resources
         canproc_diag: *ppp6_resources
@@ -155,7 +157,6 @@ sequencing:
         ocean_runtime_diag: *ppp6_resources
         ocean_diag: *ppp6_resources
         split_ocean_files: *ppp6_resources
-        canproc_diag: *ppp6_resources
         netcdf_conv: *ppp6_resources
         archive_data: *ppp6_resources
         clean_run_files: *ppp6_resources
@@ -179,6 +180,7 @@ sequencing:
         convert_agcm_data_format: *ppp5_resources
         regrid_fst2nc: *ppp5_resources
         agcm_runtime_diag: *ppp5_resources
+        canproc_runtime_diag: *ppp5_resources
         ocean_runtime_diag: *ppp5_resources
         agcm_diag: *ppp5_resources
         split_agcm_files: *ppp5_resources
@@ -230,6 +232,7 @@ sequencing:
         convert_agcm_data_format: *ppp5_resources
         regrid_fst2nc: *ppp5_resources
         agcm_runtime_diag: *ppp5_resources
+        canproc_runtime_diag: *ppp5_resources
         agcm_diag: *ppp5_resources
         split_agcm_files: *ppp5_resources
         canproc_diag: *ppp5_resources
@@ -281,7 +284,6 @@ sequencing:
         ocean_runtime_diag: *ppp5_resources
         ocean_diag: *ppp5_resources
         split_ocean_files: *ppp5_resources
-        canproc_diag: *ppp5_resources
         netcdf_conv: *ppp5_resources
         archive_data: *ppp5_resources
         clean_run_files: *ppp5_resources

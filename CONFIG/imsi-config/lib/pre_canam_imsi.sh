@@ -22,8 +22,14 @@ config_output_settings=${gem_config_dir}/output_settings
 config_phys_inp_table=${gem_input_dir}/cfg_0000/physics_input_table
 [[ -e $config_namelist ]]        || mv model_settings.nml $config_namelist
 
+# if using full_cmorization, then get the correct output_settings file
+if [[ ${full_cmorization} == "on" ]]; then
+    specific_output_settings_file=output_settings_full_cmorize
+else 
+    specific_output_settings_file=output_settings_monthly
+fi
+
 # if the output settings file has a suffix, remove it and set to expected name
-specific_output_settings_file=$(ls output_settings_* 2>&1 || :)
 if [[ -e $specific_output_settings_file ]]; then
     mv $specific_output_settings_file output_settings
 fi

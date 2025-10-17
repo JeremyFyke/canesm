@@ -8,6 +8,7 @@ compile_nemo=0
 compile_coupler=0
 compile_candiag=0
 clean_compile=0
+full_compile=0
 optimization_level="default"
 
 #~~~~~~~~~~~
@@ -20,7 +21,8 @@ function usage(){
     echo "      -d compile CanDIAG"
     echo "      -c compile CanCPL"
     echo "      -n compile CanNEMO"
-    echo "      -f force a clean compilation"
+    echo "      -r remove compilation objects"
+    echo "      -f force a full compilation"
     echo "      -h display this usage message"
     echo ""
     echo "  If none of the flags are specified, compile all components for the config specified in the"
@@ -39,13 +41,14 @@ function parse_args(){
 
     # Flags
     user_defined_comp=0
-    while getopts acnhdf opt; do
+    while getopts acnhdrf opt; do
         case $opt in
             a) user_defined_comp=1; compile_agcm=1;;
             c) user_defined_comp=1; compile_coupler=1;;
             n) user_defined_comp=1; compile_nemo=1;;
             d) user_defined_comp=1; compile_candiag=1;;
-            f) clean_compile=1      ;;
+            r) clean_compile=1      ;;
+            f) full_compile=1      ;;
             h) usage; exit 0;;
             ?) echo "Invalid flag! --> $opt <--"; usage; exit 1;;
         esac
@@ -69,6 +72,11 @@ function parse_args(){
             exit 1 ;;
         esac
     done
+
+    if (( clean_updates == 1 || full_compile == 1 )); then
+        echo "Warning: \"-f\" and \"-c\" options incompatible. Remove \"-c\""
+        clean_compile=0
+    fi
     return 0
 }
 
@@ -99,21 +107,25 @@ function determine_required_compilation(){
             MAKE_CMD="make DEBUG=1"
             nemo_opt_suffix="-debug"
             gem_cmake_command="make cmake-all-debug"
+            xios_mode="--debug"
             ;;
         'debug-lite')
             MAKE_CMD="make DEBUGLITE=1"
             nemo_opt_suffix="-debug-lite"
             gem_cmake_command="make cmake-all-debug-lite"
+            xios_mode="--dev"
             ;;
-        # 'repro')
-        #     MAKE_CMD="make REPRO=1"
-        #     nemo_opt_suffix="-repro"
-        #     gem_cmake_command="cmake-all-repro"
-        #     ;;
+        'repro')
+            MAKE_CMD="make REPRO=1"
+            nemo_opt_suffix="-repro"
+            gem_cmake_command="cmake-all-repro"
+            xios_mode="--dev"
+            ;;
         'opt'|'default')
             MAKE_CMD="make OPT=1"
             nemo_opt_suffix=""
             gem_cmake_command="make cmake-all"
+            xios_mode="--prod"
             ;;
         *)
             echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
@@ -195,10 +207,15 @@ function compile_CanDIAG(){
         rm -f $ref_tmp_md5sum_file
     fi
 
-    # if there are diffs, recompile, or use precompiled library
     candiag_build_dir=${CANESM_SRC_ROOT}/CanDIAG/build
     cd $candiag_build_dir
-    if (( candiag_updates == 1 || clean_compile == 1 || candiag_ref_exist == 0 )); then
+    # clean and quit if this is to clean the compilation objects
+    if (( clean_compile == 1 )); then
+       rm -rf lib*  # make clean will remove bin/, which is linked in wrk_dir/bin and we want to keep it.
+       return 0
+    fi
+    # if there are diffs, recompile, or use precompiled library
+    if (( candiag_updates == 1 || full_compile == 1 || candiag_ref_exist == 0 )); then
         echo "Compiling CanDIAG.."
         source ${WRK_DIR}/config/compilation_environment
 
@@ -260,6 +277,10 @@ function compile_CanAM(){
     # check for existing build directories
     build_dir=build-${GEM_ARCH}
     if (( clean_compile == 1 )); then
+       make distclean
+       return 0
+    fi
+    if (( full_compile == 1 )); then
        make distclean
     fi
     if [[ ! -d $build_dir ]] || [[ ! -d ${GEM_WORK} ]]; then
@@ -336,6 +357,10 @@ function compile_CanCPL(){
     cd $CPL_BUILD_DIR
     if (( clean_compile == 1 )); then
        make clean
+       return 0
+    fi
+    if (( full_compile == 1 )); then
+       make clean
     fi
     $MAKE_CMD \
          MKMF_TEMPLATE=${WRK_DIR}/config/mkmf.template.${COMPILER} \
@@ -377,16 +402,18 @@ function compile_CanNEMO(){
 
     # build array of arguments for build nemo
     ARGS=(  )
-    if (( clean_compile == 1 )); then
+    if (( full_compile == 1 )); then
       ARGS+=( -f )
+    elif (( clean_compile == 1 )); then
+      ARGS+=( -r )
     fi
     ARGS+=(  srcpath=${CANESM_SRC_ROOT}/CanNEMO )
     ARGS+=( exec=$nemo_exec )
     ARGS+=( cfg=$CanNEMO_CONFIG )
     ARGS+=( refcfg=$nemo_ref_config )
     ARGS+=( nemo_arch=${COMPILER}.${PLATFORM}-nemo-par${nemo_opt_suffix} )
-    ARGS+=( xios_arch=${COMPILER}.${PLATFORM}-xios-par${nemo_opt_suffix} )
-    ARGS+=( xios_comp_np=8 xios_comp=$nemo_use_xios_server )
+    ARGS+=( xios_arch=${COMPILER}.${PLATFORM}-xios-par )
+    ARGS+=( xios_comp_np=8 xios_server=$nemo_use_xios_server  xios_mode=${xios_mode} )
     ARGS+=( util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
     [[ -n "${nemo_add_cpp_keys}" ]] && ARGS+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "${nemo_del_cpp_keys}" ]] && ARGS+=( del_key="${nemo_del_cpp_keys}" )
@@ -519,6 +546,11 @@ if ! [[ -z "$failures" ]]; then
     exit 1
 fi
 
+# quit if this is to clean the compilation objects
+if (( clean_compile == 1 )); then
+   echo "Compilation objects cleaned."
+   exit 0
+fi
 # check for specific executables and directories and store them in the
 #   proper location
 if (( compile_agcm == 1 )); then
