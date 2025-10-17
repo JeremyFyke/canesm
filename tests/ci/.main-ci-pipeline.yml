@@ -1,7 +1,8 @@
 stages:
     - init
     - lint
-    - imsi-validate
+    - imsi-validate-syntax
+    - imsi-validate-exps
     - setup
     - build
     - run
@@ -63,9 +64,9 @@ lint:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: $CI_PIPELINE_SOURCE == 'web'
 
-imsi-validate:
+imsi-validate-syntax:
     # runs basic syntax imsi validation 
-    stage: imsi-validate
+    stage: imsi-validate-syntax
     script: |
         # define repo path
         REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
@@ -74,6 +75,14 @@ imsi-validate:
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: $CI_PIPELINE_SOURCE == 'web'
+
+imsi-validate-exps:
+    # runs basic syntax imsi validation 
+    stage: imsi-validate-exps
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/imsi-validate-exps
 
 # template for setting up test runs
 .setup_template: &setup_definition
