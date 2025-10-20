@@ -77,8 +77,6 @@ models:
               ln_ssr: .false.
               nn_fwb: '0'
               nn_fsbc: '3'
-            namtsd:
-              ln_tsd_init: .false.
             namsbc_rnf:
               ln_rnf_depth: .true.
               ln_rnf_mouth: .false.
