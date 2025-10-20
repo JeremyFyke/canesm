@@ -174,7 +174,16 @@ which make them well posed for easy modification.
 Changing restarts
 ^^^^^^^^^^^^^^^^^
 
-1. **changing the defaults for a given experiment**:
+1. **one off changes for testing in a setup run**:
+
+    You can utilize quick testing by modifying the values in ``imsi_configuration_<runid>.yaml`` - so just
+    open the file and modify ``parent_runid`` and ``parent_branch_time``, then reconfigure ``imsi`` with
+
+    .. code-block::
+
+       >> imsi config
+
+2. **changing the defaults for a given experiment**:
 
     To change the values in reproducible way, simply
 
@@ -182,7 +191,7 @@ Changing restarts
         2. find the desired experiment definition (typically under ``experiments``)
         3. modify ``parent_runid`` and ``parent_branch_time`` as desired
 
-    Then either setup a new run from the updated repo, **or if you've already setup a run with the experiment you modified**, run
+    Then either setup a new run from the updated repo, or if you've already setup a run with the experiment you modified, run
 
     .. code-block::
 
@@ -190,19 +199,20 @@ Changing restarts
 
     To have the new settings applied
 
-2. **one off changes for testing in a setup run**:
-
-    As alluded to above, you can utilize quick testing by modifying the values in ``imsi_configuration_<runid>.yaml`` - so just
-    open the file and modify ``parent_runid`` and ``parent_branch_time``, then reconfigure ``imsi`` with
-
-    .. code-block::
-
-       >> imsi config
 
 Changing namelist parameters
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. **changing defaults for a given model/experiment combo**:
+1. **one off changes for testing in a setup run**:
+
+    For fast tests, open ``imsi_configuration_<runid>.yaml`` and modify the desired parameter, then
+    reconfigure with:
+
+    .. code-block::
+
+        >> imsi config
+
+2. **changing defaults for a given model/experiment combo**:
 
     First it should be noted that, by design, experiment settings override the settings defined in model definitions. As such
 
@@ -212,15 +222,7 @@ Changing namelist parameters
 
     Then either setup a new run with ``imsi setup`` or run ``imsi reload`` from a setup run.
 
-2. **one off changes for testing in a setup run**:
 
-    Noting that **if you want others to use this change**, its wiser to use the first method. For fast tests, that won't have
-    values in the ``config`` directory overwritten, open ``imsi_configuration_<runid>.yaml`` and modify the desired parameter, then
-    reconfigure with:
-
-    .. code-block::
-
-        >> imsi config
 
 Changing input files
 ^^^^^^^^^^^^^^^^^^^^
@@ -231,19 +233,7 @@ be altering fields under ``input_files``.
 Altering post processing settings
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. **changing defaults for a given "postproc profile"**:
-
-    For a given model/experiment combination, the postprocessing settings are defined by the ``postproc_profile``, which
-    contains the downstream settings for any postprocessing operations. So:
-
-        1. navigate to ``imsi_config`` in the source repo
-        2. identify what ``postproc_profile`` your model/experiment is using (experiment definition takes precedence)
-        3. find the associated ``postproc_profile`` definition
-        4. modify the desired settings
-
-    Then either setup a new run with ``imsi setup`` or run ``imsi reload`` from a setup run.
-
-2. **one off changes for testing in a setup run**:
+1. **one off changes for testing in a setup run**:
 
     For fast, non shareable tests that won't have
     values in the ``config`` directory overwritten, open
@@ -255,16 +245,42 @@ Altering post processing settings
 
         >> imsi config
 
+2. **changing defaults for a given "postproc profile"**:
+
+    For a given model/experiment combination, the postprocessing settings are defined by the ``postproc_profile``, which
+    contains the downstream settings for any postprocessing operations. So:
+
+        1. navigate to ``imsi_config`` in the source repo
+        2. identify what ``postproc_profile`` your model/experiment is using (experiment definition takes precedence)
+        3. find the associated ``postproc_profile`` definition
+        4. modify the desired settings
+
+    Then either setup a new run with ``imsi setup`` or run ``imsi reload`` from a setup run.
+
+
+
 Altering resource settings
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-1. **changing defaults for a given** ``sequencing_flow``:
+1. **one off changes for testing in a setup run**:
+
+    For fast, non shareable tests that won't have
+    values in the ``config`` directory overwritten, open
+    ``imsi_configuration_<runid>.yaml`` search for ``jobs`` and modify the
+    desired parameter, then
+    reconfigure with:
+
+    .. code-block::
+
+        >> imsi config
+
+2. **changing defaults for a given** ``sequencing_flow``:
 
     With ``imsi``, the resource specifications are defined under the
     ``sequencing_flow`` :ref:`section of the configuration <Sequencing Flow>`,
     which specific job resources under ``jobs``. There is some nuance in how it is set
     but you can find which files under the
-    ``imsi_config`` directory contain these sections via a simple:
+    ``imsi-config`` directory contain these sections via a simple:
 
     .. code-block::
 
@@ -309,17 +325,6 @@ Altering resource settings
 
     Then either setup a new run with ``imsi setup`` or run ``imsi reload`` from a setup run.
 
-2. **one off changes for testing in a setup run**:
-
-    For fast, non shareable tests that won't have
-    values in the ``config`` directory overwritten, open
-    ``imsi_configuration_<runid>.yaml`` search for ``jobs`` and modify the
-    desired parameter, then
-    reconfigure with:
-
-    .. code-block::
-
-        >> imsi config
 
 .. note::
 
