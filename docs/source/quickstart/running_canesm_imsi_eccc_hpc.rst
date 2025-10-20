@@ -1,4 +1,4 @@
-******************************************************** 
+********************************************************
  Running CanESM on ECCC U2 using imsi
 ********************************************************
 
@@ -12,7 +12,7 @@ Overview and resources
 ######################
 
 This document provides instructions for running the CanESM model on the
-ECCC HPC systems using IMSI. 
+ECCC HPC systems using IMSI.
 
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
 overview of how the tools work.
@@ -43,17 +43,17 @@ Setup a test run
 Navigate to your scratch space (ords or sitestore is good since all code is kept here) and setup a new piControl run as follows:
 
 .. code-block:: bash
-    
+
     imsi setup --repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git --ver=<branch-name> --exp=<experiment-name> --model=<model-name> --runid=<unique-runid>
 
 where you should set the desired branch and appropriate model and experiment
 names. Use `imsi list` or see :ref:`here <Supported Models/Experiments>` for details on how
 to query what models/experiments are available for your repo/version. Be sure to specify a unique runid,
-that won't clash with other users, and keep it below 20 characters. Using initials is good. 
+that won't clash with other users, and keep it below 20 characters. Using initials is good.
 e.g. ``--runid=ncs-hist-tst-01``
 
 .. note::
-   Use **imsi setup-menu**  instead of `setup`, to select options from a menu, 
+   Use **imsi setup-menu**  instead of `setup`, to select options from a menu,
    based on a curated set of on disk repositories. See `imsi setup-menu -h` for details.
 
 If all goes right, you'll eventually see:
@@ -68,24 +68,24 @@ So follow the directions and build the executables (or see `here <#how-to-alter-
 to make config modifications prior):
 
 .. code-block:: bash
-    
+
     imsi build
 
 Save the configured restart files:
 
 .. code-block:: bash
-    
+
     imsi save-restarts
 
 Submit the run to the batch queue:
 
 .. code-block:: bash
-    
+
     imsi submit
 
 By default, ``imsi`` will work with ``maestro``, so this will launch the imsi
 maestro suite, which has the same structure as the regular maestro suite.
-To monitor a run, you can ``export SEQ_EXP_HOME=$(pwd)/sequencer`` and use ``xflow`` as per normal, 
+To monitor a run, you can ``export SEQ_EXP_HOME=$(pwd)/sequencer`` and use ``xflow`` as per normal,
 or chain together via:
 
 .. code-block:: bash
@@ -117,7 +117,7 @@ or
 
 .. code-block:: bash
 
-   imsi list --repo /path/to/repo 
+   imsi list --repo /path/to/repo
 
 which will give you output about the supported options in the provided repo!
 
@@ -171,7 +171,7 @@ Notes on model versions
 As of June 2025, ``imsi`` supports multiple versions of ``canesm``, see below for notes on these versions and how
 to access them:
 
-* ``v5.1``: 
+* ``v5.1``:
 
    * via the ``v5.1.8`` `tag <https://gitlab.science.gc.ca/CanESM/CanESM5/-/tags/v5.1.8>`_
 
@@ -202,7 +202,7 @@ To aid in the setup of test/development/production ensembles, ``imsi`` has full
 ensemble support integrated directly into the tool.  Documentation on this
 useful extension can be found `here
 <https://imsi.readthedocs.io/en/main/ensemble.html>`_ - see there for specifics
-on the commands used to setup/launch an ensemble. To help get users 
+on the commands used to setup/launch an ensemble. To help get users
 started in the ``canesm`` world, we provide some simple ensemble config files here.
 
 Simple ensemble with varying adjustable params:
