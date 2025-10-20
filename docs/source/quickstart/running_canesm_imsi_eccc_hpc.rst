@@ -166,13 +166,13 @@ parameters, see the examples below.
 
 
 Modifying common run parameters
-+++++++++++++++++++++++++++++++
+-------------------------------
 
 The following are all simple, standard modifications of single variables,
 which make them well posed for easy modification.
 
 Changing restarts
-~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^
 
 1. **changing the defaults for a given experiment**:
 
@@ -200,7 +200,7 @@ Changing restarts
        >> imsi config
 
 Changing namelist parameters
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. **changing defaults for a given model/experiment combo**:
 
@@ -223,13 +223,13 @@ Changing namelist parameters
         >> imsi config
 
 Changing input files
-~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^
 
 See above notes on `changing namelist parameters <changing namelist parameters>`_, except note that you'd
 be altering fields under ``input_files``.
 
 Altering post processing settings
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. **changing defaults for a given "postproc profile"**:
 
@@ -256,7 +256,7 @@ Altering post processing settings
         >> imsi config
 
 Altering resource settings
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. **changing defaults for a given** ``sequencing_flow``:
 
