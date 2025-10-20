@@ -85,6 +85,8 @@ models:
           namelist_cmoc_cfg: {}
           namelist_cmoc_ref: {}
         input_files:
+          data_1m_temperature_nomask.nc: urgs_eorca1_ts_omip1_ic_woav2013v2.nc
+          data_1m_salinity_nomask.nc: urgs_eorca1_ts_omip1_ic_woav2013v2.nc
           bathy.orca.nc: uror_nemo4_eorca1_bathy_nomask.nc
           chlorophyll.nc: urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc
           data_Alkalini_nomask.nc: uror_nemo4_eorca1_alkalini_nomask.nc
