@@ -155,15 +155,175 @@ can easily setup and launch "canned configurations". However, there will be a ti
 to modify existing configurations to suite their needs or build entirely new experiments, models, post processing
 profiles, etc.
 
-To do this, users are directed to the `imsi documentation for common
-modifcations <https://imsi.readthedocs.io/en/main/usage.html#modifying-basic-run-parameters>`_, or the more specific links below:
+For developing new configurations, such as model or experiments, see the `imsi documentation for Developing
+or Modifying configurations <https://imsi.readthedocs.io/en/main/developing_configurations.html#adding-new-models-or-experiments>`_,
 
-- `changing restarts <https://imsi.readthedocs.io/en/main/usage.html#changing-restarts>`_, ``parent_runid``/``parent_branchtime``
-- `altering namelist parameters <https://imsi.readthedocs.io/en/main/usage.html#changing-namelist-parameters>`_
-- `changing input files <https://imsi.readthedocs.io/en/main/usage.html#changing-input-files>`_
-- `altering diagnostic settings <https://imsi.readthedocs.io/en/main/usage.html#altering-post-processing-settings>`_
-- `altering sequencing/resource settings <https://imsi.readthedocs.io/en/main/usage.html#altering-resource-settings>`_
-- `adding new experiments and or models <https://imsi.readthedocs.io/en/main/developing_configurations.html#adding-new-models-or-experiments>`_
+For simple workflows including one-off changes to "canned configurations" and modifying basic run
+parameters, see the examples below.
+
+
+Modifying common run parameters
++++++++++++++++++++++++++++++++
+
+The following are all simple, standard modifications of single variables,
+which make them well posed for easy modification.
+
+Changing restarts
+~~~~~~~~~~~~~~~~~
+
+1. **changing the defaults for a given experiment**:
+
+    To change the values in reproducible way, simply
+
+        1. navigate to ``imsi_config`` in your source repo
+        2. find the desired experiment definition (typically under ``experiments``)
+        3. modify ``parent_runid`` and ``parent_branch_time`` as desired
+
+    Then either setup a new run from the updated repo, **or if you've already setup a run with the experiment you modified**, run
+
+    .. code-block::
+
+       >> imsi reload
+
+    To have the new settings applied
+
+2. **one off changes for testing in a setup run**:
+
+    As alluded to above, you can utilize quick testing by modifying the values in ``imsi_configuration_<runid>.yaml`` - so just
+    open the file and modify ``parent_runid`` and ``parent_branch_time``, then reconfigure ``imsi`` with
+
+    .. code-block::
+
+       >> imsi config
+
+Changing namelist parameters
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **changing defaults for a given model/experiment combo**:
+
+    First it should be noted that, by design, experiment settings override the settings defined in model definitions. As such
+
+        1. navigate to ``imsi_config`` in the source repo
+        2. find desired model or experiment file
+        3. search for the desired setting under ``components`` and change the default value
+
+    Then either setup a new run with ``imsi setup`` or run ``imsi reload`` from a setup run.
+
+2. **one off changes for testing in a setup run**:
+
+    Noting that **if you want others to use this change**, its wiser to use the first method. For fast tests, that won't have
+    values in the ``config`` directory overwritten, open ``imsi_configuration_<runid>.yaml`` and modify the desired parameter, then
+    reconfigure with:
+
+    .. code-block::
+
+        >> imsi config
+
+Changing input files
+~~~~~~~~~~~~~~~~~~~~
+
+See above notes on `changing namelist parameters <changing namelist parameters>`_, except note that you'd
+be altering fields under ``input_files``.
+
+Altering post processing settings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **changing defaults for a given "postproc profile"**:
+
+    For a given model/experiment combination, the postprocessing settings are defined by the ``postproc_profile``, which
+    contains the downstream settings for any postprocessing operations. So:
+
+        1. navigate to ``imsi_config`` in the source repo
+        2. identify what ``postproc_profile`` your model/experiment is using (experiment definition takes precedence)
+        3. find the associated ``postproc_profile`` definition
+        4. modify the desired settings
+
+    Then either setup a new run with ``imsi setup`` or run ``imsi reload`` from a setup run.
+
+2. **one off changes for testing in a setup run**:
+
+    For fast, non shareable tests that won't have
+    values in the ``config`` directory overwritten, open
+    ``imsi_configuration_<runid>.yaml`` search for ``postproc`` and modify the
+    desired parameter, then
+    reconfigure with:
+
+    .. code-block::
+
+        >> imsi config
+
+Altering resource settings
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **changing defaults for a given** ``sequencing_flow``:
+
+    With ``imsi``, the resource specifications are defined under the
+    ``sequencing_flow`` :ref:`section of the configuration <Sequencing Flow>`,
+    which specific job resources under ``jobs``. There is some nuance in how it is set
+    but you can find which files under the
+    ``imsi_config`` directory contain these sections via a simple:
+
+    .. code-block::
+
+       >> cd src/imsi-config
+       >> grep -nr "sequencing_flow"
+
+    Which one is selected depends on the ``sequencer`` (defaults to ``maestro``
+    for ECCC systems, and ``iss`` for Niagara), the value of ``model_type``
+    associated with your model (eg: ``ESM``, ``AMIP``, ``OMIP``), and
+    lastly the machine you're running on.
+
+    For example, say I have a config repo setup such that I have files like:
+
+    .. code-block:: yaml
+
+       sequencing:
+          sequencers:
+             maestro:
+                ...
+                baseflows:
+                   ESM:
+                      canesm_split_job_flow:
+                   AMIP:
+                      canam_split_job_flow:
+                   OMIP:
+                      cannemo_split_job_flow:
+
+    This will mean that for the "baseflow", ``ESM`` simulations will use ``canesm_split_job_flow``
+    as the default for ``maestro`` and likewise, ``AMIP`` will use
+    ``canam_split_job_flow``, while ``OMIP`` will use
+    ``cannemo_split_job_flow``. With this baseflow in hand, ``imsi`` uses this
+    combined with ``default_sequencing_suffix`` in the ``machine`` configuration files to build
+    the machine specific flow name : ``{baseflow}-{default_sequencing_suffix}``.
+
+    And so to alter default resources:
+
+    1. navigate to ``imsi_config`` in the source repo
+    2. determine the ``model_type`` used in your model/experiment
+    3. determine the ``baseflow`` used your sequencer
+    4. to modify resources for all machines that use this flow, change the values for the flows `without` ``default_sequencing_suffix``
+    5. to modify resources for a specific machine that uses this flow, find ``default_sequencing_suffix`` and modify the settings under ``{baseflow}-{default_sequencing_suffix}``
+
+    Then either setup a new run with ``imsi setup`` or run ``imsi reload`` from a setup run.
+
+2. **one off changes for testing in a setup run**:
+
+    For fast, non shareable tests that won't have
+    values in the ``config`` directory overwritten, open
+    ``imsi_configuration_<runid>.yaml`` search for ``jobs`` and modify the
+    desired parameter, then
+    reconfigure with:
+
+    .. code-block::
+
+        >> imsi config
+
+.. note::
+
+   In some job specification sections you might see ``directives`` in addition to more specific ``resources`` fields like
+   ``wallclock``, ``memory``, or ``processors``. This is only utilized by specific sequencers - specifically, it is used for ``iss`` and
+   ignored by ``maestro``.
+
 
 Notes on model versions
 #######################
