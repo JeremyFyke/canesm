@@ -26,6 +26,9 @@ To activate the IMSI CLI environment:
 
     source /home/scrd102/cccma_libs/imsi/latest/bin/activate
 
+    # or if you have the site profile loaded, simply:
+    load_imsi_latest
+
 .. note::
 
    **Versions will change**.
