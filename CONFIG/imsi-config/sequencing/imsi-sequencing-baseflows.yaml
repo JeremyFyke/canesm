@@ -50,9 +50,18 @@ sequencing:
             processors: '1'
             mpiprocs: ''
             ompthreads: ''
+        canproc_runtime_diag:
+          resources:
+            catchup: '9'
+            memory: 6GB
+            wallclock: '60'
+            nodes: ''
+            processors: '2'
+            mpiprocs: ''
+            ompthreads: ''
         ocean_runtime_diag:
           resources:
-            memory: 8GB
+            memory: 12GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -190,6 +199,15 @@ sequencing:
             processors: '1'
             mpiprocs: ''
             ompthreads: ''
+        canproc_runtime_diag:
+          resources:
+            catchup: '9'
+            memory: 6GB
+            wallclock: '60'
+            nodes: ''
+            processors: '2'
+            mpiprocs: ''
+            ompthreads: ''
         agcm_diag:
           resources:
             memory: 80GB
@@ -292,7 +310,7 @@ sequencing:
             ompthreads: ''
         ocean_runtime_diag:
           resources:
-            memory: 8GB
+            memory: 12GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -312,15 +330,6 @@ sequencing:
             wallclock: '60'
             nodes: ''
             processors: '1'
-            mpiprocs: ''
-            ompthreads: ''
-        canproc_diag:
-          resources:
-            catchup: '9'
-            memory: 30GB
-            wallclock: '120'
-            nodes: ''
-            processors: '10'
             mpiprocs: ''
             ompthreads: ''
         netcdf_conv:
