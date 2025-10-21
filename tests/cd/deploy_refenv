@@ -24,5 +24,11 @@ echo "Cloning $CHECKOUT_REF ($CI_COMMIT_SHA), deploying to $DEPLOY_DIR"
 rm -rf "$STAGE_DIR"
 ./tests/cd/clone_with_submodules.sh "$CHECKOUT_REF" "$CI_REPOSITORY_URL" "$STAGE_DIR"
 echo $PWD
+# Fail if deploy directory already exists
+if [ -d "$DEPLOY_DIR" ]; then
+    echo "Error: Deployment directory already exists: $DEPLOY_DIR"
+    echo "Remove it first or use a different tag/version"
+    exit 1
+fi
 mv "$STAGE_DIR" "$DEPLOY_DIR"
 echo "Deployment completed to $DEPLOY_DIR"
