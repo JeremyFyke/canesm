@@ -51,6 +51,7 @@ sequencing:
         split_ocean_files: *ppp6_resources
         canproc_diag: *ppp6_resources
         netcdf_conv: *ppp6_resources
+        cmorization: *ppp6_resources
         archive_data: *ppp6_resources
         clean_run_files: *ppp6_resources
         netcdf_concat: *ppp6_resources
@@ -106,6 +107,7 @@ sequencing:
         split_agcm_files: *ppp6_resources
         canproc_diag: *ppp6_resources
         netcdf_conv: *ppp6_resources
+        cmorization: *ppp6_resources
         archive_data: *ppp6_resources
         clean_run_files: *ppp6_resources
         netcdf_concat: *ppp6_resources
@@ -188,6 +190,7 @@ sequencing:
         split_ocean_files: *ppp5_resources
         canproc_diag: *ppp5_resources
         netcdf_conv: *ppp5_resources
+        cmorization: *ppp5_resources
         archive_data: *ppp5_resources
         clean_run_files: *ppp5_resources
         netcdf_concat: *ppp5_resources
@@ -237,6 +240,7 @@ sequencing:
         split_agcm_files: *ppp5_resources
         canproc_diag: *ppp5_resources
         netcdf_conv: *ppp5_resources
+        cmorization: *ppp5_resources
         archive_data: *ppp5_resources
         clean_run_files: *ppp5_resources
         netcdf_concat: *ppp5_resources
