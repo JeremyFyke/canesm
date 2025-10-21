@@ -82,6 +82,7 @@ lint:
         expire_in: 1 week
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
         - if: $CI_PIPELINE_SOURCE == 'web'
 
 # template for building the executables
