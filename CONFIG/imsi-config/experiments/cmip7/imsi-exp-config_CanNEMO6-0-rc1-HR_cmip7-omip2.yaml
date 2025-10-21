@@ -42,7 +42,7 @@ experiments:
               sn_apr:  ' ''apr''      ,           3      ,    ''-psl'' ,     .true.    ,
                 .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
             namsbc_rnf:
-              sn_rnf:  '''runoffs''   ,          24      ,    ''friver'',   .true.    ,
+              sn_rnf:  '''runoffs''   ,          -1      ,    ''runoff'',   .true.    ,
                 .true.  , ''yearly''  , ''''             , ''''    , '''' '
               sn_cnf:  '''runoffs''   ,           0      ,    ''riv_mask'', .false.   ,
                 .true.  , ''yearly''  , ''''             , ''''    , '''' '
@@ -70,9 +70,7 @@ experiments:
           qsr_yCurrentYear.nc: rsds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
           qsr_yNextYear.nc: rsds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
           qsr_yPrevYear.nc: rsds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
-          runoffs_yCurrentYear.nc: rnar_friver_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_eorca025_y\${forcing_year}.nc
-          runoffs_yNextYear.nc: rnar_friver_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_eorca025_y\${forcing_year_plus1}.nc
-          runoffs_yPrevYear.nc: rnar_friver_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_eorca025_y\${forcing_year_minus1}.nc
+          runoffs.nc: runoff_riv_mask_0.5_corev2_eorca025_rodepth_clim_1948-2009.nc
           slp_yCurrentYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
           slp_yNextYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
           slp_yPrevYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
