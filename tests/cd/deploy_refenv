@@ -24,6 +24,5 @@ echo "Cloning $CHECKOUT_REF ($CI_COMMIT_SHA), deploying to $DEPLOY_DIR"
 rm -rf "$STAGE_DIR"
 ./tests/cd/clone_with_submodules.sh "$CHECKOUT_REF" "$CI_REPOSITORY_URL" "$STAGE_DIR"
 echo $PWD
-rm -rf "$DEPLOY_DIR"
 mv "$STAGE_DIR" "$DEPLOY_DIR"
 echo "Deployment completed to $DEPLOY_DIR"
