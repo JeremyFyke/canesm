@@ -1,33 +1,247 @@
-# Our CI pipeline is now split into two downstream pipelines 
-# The first is the main pipeline that runs through building, 
-# running, and checking results of CanESM
-# The second is a clean up script that can be manually 
-# triggered in the web UI in the event of failure of the 
-# main pipeline. The status of the full pipeline that
-# is reported in the web UI does not depend on the status
-# of the manual clean up task. 
+stages:
+    - init
+    - lint
+    - setup
+    - build
+    - run
+    - compare_outputs
+    - deploy
+    - cleanup
 
-# NOTE that in principle we can use this same concept
-# to introduce new pipelines (using IMSI, e.g.)
-# or to subdivide the current pipeline into more
-# granular pipelines (e.g., an amip pipeline, an esm 
-# pipeline, etc.)
+include:
+  - local: '.gitlab-cd-deploy_refenv.yml'
 
+# NOTE: we generally use tests/ci/ci.conf for global config vars, but we need to
+#   define SOURCE_REPO_STORAGE_DIR here as we need to first clone the code there
+#
+#   We manually handle the repo cloning like this, so we can keep a persistent over
+#   the course of the run, and test merging easily there. Additionally, it means
+#   we only do git operations in the init stage. After that, each stage procedes
+#   using the already cloned code
 variables:
+    GIT_STRATEGY: none # we manually handle the source repo in a persistent location
+    SOURCE_REPO_STORAGE_DIR: /home/scrd105/CanESM-CI-Repos
     BRANCH_DEFAULT: 'v6.0_release'
 
-main_pipeline:
-    trigger:
-        include:
-            - local: tests/ci/.main-ci-pipeline.yml
-        strategy: depend
+# NOTE on "merge_request_event" -> our updated gitlab server now has support for this
+#   however it requires some sys admin problem solving. Notably.. the way this trigger works
+#   is that it tries to run the pipeline on the user fork (who initiated the MR), which won't
+#   work unless runners are deployable at a larger scale. We _could_ make a central runner available
+#   to all devs, but that will lead to headaches as the runner will run the pipelines under a
+#   specific account (leading to cleanup/debugging problems). Another option is to create documentation
+#   for users to deploy personal runners (likely the better option). This will be considered in the
+#   future.
+
+# Setup the source repository
+init:
+    stage: init
+    script:
+        # VV this doesn't work quite as intended, as it only cleans the builds/<tag>/0 directory... need to think on how to do this for all dirs and if we want it always done 
+        #- rm -rf ci_log* # first clean old pipeline ci logs 
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - git clone $CI_REPOSITORY_URL $REPO_PATH
+        - cd $REPO_PATH
+        - git checkout $CI_COMMIT_SHA
+        - git submodule update --init --recursive
+        - source ./tests/ci/init-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt 1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt 
+    artifacts:
+        when: always
+        paths:
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
+        expire_in: 1 week
     rules: 
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
-manual_cleanup:
-    trigger:
-        include:
-            - local: tests/ci/.manual-cleanup-ci.yml
-    rules: 
+        - if: $CI_PIPELINE_SOURCE == 'web'
+
+# Make sure CanAM passes linter standards
+lint:
+    stage: lint
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/lint-ci
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+
+# template for setting up test runs
+.setup_template: &setup_definition
+    stage: setup
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/setup-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt 1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt 
+    artifacts:
+        when: always
+        paths:
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
+        expire_in: 1 week
+    rules:
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: $CI_PIPELINE_SOURCE == 'web'
+
+# template for building the executables
+.build_template: &build_definition
+    stage: build
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/build-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt 1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
+    artifacts:
+        when: always
+        paths:
+            - ci_logs_compilation_logs_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
+        expire_in: 1 week
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'web'
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+
+# template for running the model
+.run_template: &run_definition
+    stage: run
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/run-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt  1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
+    artifacts:
+        when: always
+        paths:
+            - ci_logs_run_output_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
+        expire_in: 1 week
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'web'
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+
+# template for comparing answers
+.compare_answers_template: &compare_answers_definition
+    stage: compare_outputs
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/comp-answers-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt 1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
+    artifacts:
+        when: always
+        paths:
+            - ci_logs_run_answers_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
+        expire_in: 1 week
+    rules:
+        - if: $CI_PIPELINE_SOURCE == 'web'
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+    allow_failure: true  #This allows the clean up to proceed. The main point being keeping the directories from filling up. 
+                         # Answers (as rank.0.oe files) are copied to the $CI_PROJECT_DIR and so are preserved
+
+# clean up job
+clean_up:
+    stage: cleanup
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt 1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
+    artifacts:
+        when: always
+        paths:
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
+        expire_in: 1 week
+    rules:
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# ESM-PICONTROL TEST V5.3 physics
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ESM-piControl_v53_config_template: &ESM-piControl_v53_config
+    variables:
+        IDENTIFIER: v6esma53
+        RUN_CONFIG: ESM
+        RUNMODE: NEMO-AGCM-pi
+        START_YEAR: 1850
+        RESTART_RUNID: "None"
+        RESTART_BRANCH_TIME: "0000_m12"
+        MODEL_VARIANT: "v5.3"
+
+setup-ESM-piControl_v53:
+    <<: *ESM-piControl_v53_config
+    <<: *setup_definition
+
+build-ESM-piControl_v53:
+    <<: *ESM-piControl_v53_config
+    <<: *build_definition
+
+run-ESM-piControl_v53:
+    <<: *ESM-piControl_v53_config
+    <<: *run_definition
+
+comp-ans-ESM-piControl_v53:
+    <<: *ESM-piControl_v53_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# AMIP-DEV TEST v5.3 physics
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.AMIP-dev_v53_config_template: &AMIP-dev_v53_config
+    variables:
+        IDENTIFIER: v6adev53
+        RUN_CONFIG: AMIP
+        RUNMODE: CanAM-Dev-2003-2008
+        START_YEAR: 2003
+        RESTART_RUNID: c6a1-amip-dyn-init
+        RESTART_BRANCH_TIME: 2002_m12
+        MODEL_VARIANT: "v5.3"
+
+setup-AMIP-dev_v53:
+    <<: *AMIP-dev_v53_config
+    <<: *setup_definition
+
+build-AMIP-dev_v53:
+    <<: *AMIP-dev_v53_config
+    <<: *build_definition
+
+run-AMIP-dev_v53:
+    <<: *AMIP-dev_v53_config
+    <<: *run_definition
+
+comp-ans-AMIP-dev_v53:
+    <<: *AMIP-dev_v53_config
+    <<: *compare_answers_definition
+
+
+#~~~~~~~~~~~
+# OMIP TEST
+#~~~~~~~~~~~
+.OMIP_config_template: &OMIP_config
+    variables:
+        IDENTIFIER: v6omip
+        RUN_CONFIG: OMIP
+        RUNMODE: OMIP1
+        START_YEAR: 1700
+        RESTART_RUNID: omip1-nemo4.2 
+        RESTART_BRANCH_TIME: 1700_m12
+
+setup-OMIP:
+    <<: *OMIP_config
+    <<: *setup_definition
+
+build-OMIP:
+    <<: *OMIP_config
+    <<: *build_definition
+
+run-OMIP:
+    <<: *OMIP_config
+    <<: *run_definition
+
+comp-ans-OMIP:
+    <<: *OMIP_config
+    <<: *compare_answers_definition
