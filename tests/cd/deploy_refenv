@@ -28,6 +28,7 @@ echo $PWD
 if [ -d "$DEPLOY_DIR" ]; then
     echo "Error: Deployment directory already exists: $DEPLOY_DIR"
     echo "Remove it first or use a different tag/version"
+    rm -rf "$STAGE_DIR"
     exit 1
 fi
 mv "$STAGE_DIR" "$DEPLOY_DIR"
