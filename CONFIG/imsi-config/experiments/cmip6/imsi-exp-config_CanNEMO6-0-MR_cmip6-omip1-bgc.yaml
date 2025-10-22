@@ -1,5 +1,5 @@
 experiments:
-  CanNEMO6-0-rc1-MR_cmip6-omip1:
+  CanNEMO6-0-MR_cmip6-omip1-bgc:
     description: 'CCCma omip1 experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
     experiment_id: omip1
     subexperiment_id: none
@@ -13,8 +13,9 @@ experiments:
     parent_branch_time: 1700_m12
     ocean_from_initialization: 'on'
     supported_models:
-      - CanNEMO6-0-rc1-MR_p1
-    postproc_profile: postproc_omip
+      - CanNEMO6-0-MR_p1-CMOC
+      - CanNEMO6-0-MR_p1-CANOE
+    postproc_profile: postproc_omip-bgc
     components:
       CanNEMO:
         namelists:
@@ -51,10 +52,18 @@ experiments:
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
               sn_sal: '''data_1m_salinity_nomask''             ,     -1.     ,''vosaline''   ,   .true.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
+          namelist_trc_cfg: {}
+          namelist_trc_ref: {}
+          namelist_top_cfg:
+            namtrc:
+              ln_cfc11: .true.
+              ln_cfc12: .true.
+              ln_sf6: .true.      
         input_files:
           apr_yCurrentYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year}.nc
           apr_yNextYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_plus1}.nc
           apr_yPrevYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_minus1}.nc
+          cfc.dat: krr000_nemo_cfc_atmhist.dat
           humi10m_yCurrentYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year}.nc
           humi10m_yNextYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year_plus1}.nc
           humi10m_yPrevYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year_minus1}.nc
@@ -92,3 +101,5 @@ experiments:
           atmos_forcing:
             iaf_year_offset: '1947'
             iaf_loop_year: '2009'
+        output_files:
+          ${runid}_1m_*[0-9]_*[0-9]*_cfc_T.nc: \${model}1m_cfc_t.nc
