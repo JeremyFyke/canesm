@@ -283,8 +283,8 @@ comp-ans-OMIP-sc:
 .ESM-piControl-imsi_config_template: &ESM-piControl-imsi_config
     variables:
         IDENTIFIER: im6esm
-        RUN_CONFIG: CanESM6-0-rc1-MR_cmip6-piControl
-        RUNMODE: CanESM6-0-rc1-MR_p1
+        RUN_CONFIG: CanESM6-0-MR_cmip6-piControl
+        RUNMODE: CanESM6-0-MR_p1
         START_YEAR: 1850
         RESTART_RUNID: "None"
         RESTART_BRANCH_TIME: "0000_m12"
@@ -314,8 +314,8 @@ comp-ans-ESM-piControl-imsi:
 .AMIP-imsi_config_template: &AMIP-imsi_config
     variables:
         IDENTIFIER: im6amip
-        RUN_CONFIG: CanAM6-0-rc1-MR_cccma-amip
-        RUNMODE: CanAM6-0-rc1-MR_p1
+        RUN_CONFIG: CanAM6-0-MR_cccma-amip
+        RUNMODE: CanAM6-0-MR_p1
         START_YEAR: 2003
         RESTART_RUNID: c6a1-amip-dyn-init
         RESTART_BRANCH_TIME: 2002_m12
@@ -345,8 +345,8 @@ comp-ans-AMIP-imsi:
 .OMIP-imsi_config_template: &OMIP-imsi_config
     variables:
         IDENTIFIER: im6omip
-        RUN_CONFIG: CanNEMO6-0-rc1-MR_cmip6-omip1
-        RUNMODE: CanNEMO6-0-rc1-MR_p1
+        RUN_CONFIG: CanNEMO6-0-MR_cmip6-omip1
+        RUNMODE: CanNEMO6-0-MR_p1
         START_YEAR: 1700
         RESTART_RUNID: omip1-nemo4.2 
         RESTART_BRANCH_TIME: 1700_m12
