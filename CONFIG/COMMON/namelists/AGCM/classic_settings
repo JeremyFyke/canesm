@@ -1604,10 +1604,18 @@ kn(10:12) = 0.46, 0.44, 0.00,
      omega_phtsyn(10:12) = 0.15, 0.17, 0.00,
 
     ! parameter m used in photosynthesis-stomatal conductance coupling.
-     mm(1:3)   = 9.0, 9.0, 0.0,
-     mm(4:6)   = 12.0,12.0,12.0,
-     mm(7:9)   = 12.0, 6.0, 0.0,
-     mm(10:12) = 12.0, 6.0, 0.0,
+     mm(1) = 9.0
+     mm(2) = 9.0
+     mm(3) = 0.0
+     mm(4) = 12.0
+     mm(5) = 12.0
+     mm(6) = 12.0
+     mm(7) = 12.0
+     mm(8) = 6.0
+     mm(9) = 0.0
+     mm(10) = 12.0
+     mm(11) = 6.0
+     mm(12) = 0.0
 
     ! parameter b used in photosynthesis-stomatal conductance coupling.
      bb(1:3)   = 0.01, 0.01, 0.00,

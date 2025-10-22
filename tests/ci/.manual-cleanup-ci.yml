@@ -19,6 +19,5 @@ manual_clean_up:
         expire_in: 1 week
     rules:
         #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
-        - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - when: manual
     allow_failure: true 
