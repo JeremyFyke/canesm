@@ -246,8 +246,8 @@ and adds the ability to create aliases to limit the column length of the tables.
 
     member_level:
         setup:
-            model: CanESM6-0-rc1-MR_p1
-            exp: CanESM6-0-rc1-MR_cmip6-piControl
+            model: CanESM6-0-MR_p1
+            exp: CanESM6-0-MR_cmip6-piControl
             ver: v6.0_release
         sequencing:
             run_dates:
@@ -281,8 +281,8 @@ the default value for one run.
 
     member_level:
         setup:
-            model: CanESM6-0-rc1-MR_p1
-            exp: CanESM6-0-rc1-MR_cmip6-piControl
+            model: CanESM6-0-MR_p1
+            exp: CanESM6-0-MR_cmip6-piControl
             ver: v6.0_release
         sequencing:
             run_dates:
@@ -326,8 +326,8 @@ can create a single ``config.yaml`` file to mimic the above ensemble with:
 
     member_level:
         setup:
-            model: CanESM6-0-rc1-MR_p1
-            exp: CanESM6-0-rc1-MR_cmip6-piControl
+            model: CanESM6-0-MR_p1
+            exp: CanESM6-0-MR_cmip6-piControl
             ver: v6.0_release
             runid: [myrun01, myrun02, myrun03]
         uicefac: [ 4078.0351998582, 4084.30063527445, 3935.17992548678 ]
@@ -363,14 +363,14 @@ the following config file
                 "${oc.select:prefix}-esm"
             ]
             exp: [
-                "CanAM6-0-rc1-MR_cccma-amip",
-                "CanNEMO6-0-rc1-MR_cmip6-omip1",
-                "CanESM6-0-rc1-MR_cmip6-piControl"
+                "CanAM6-0-MR_cccma-amip",
+                "CanNEMO6-0-MR_cmip6-omip1",
+                "CanESM6-0-MR_cmip6-piControl"
             ]
             model: [
-                "CanAM6-0-rc1-MR_p1",
-                "CanNEMO6-0-rc1-MR_p1",
-                "CanESM6-0-rc1-MR_p1"
+                "CanAM6-0-MR_p1",
+                "CanNEMO6-0-MR_p1",
+                "CanESM6-0-MR_p1"
             ]
         sequencing:
             run_dates:
