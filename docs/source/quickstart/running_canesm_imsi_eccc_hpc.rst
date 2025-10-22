@@ -100,7 +100,7 @@ As `another` option, you can make use of `imsi status <https://imsi.readthedocs.
 
    imsi status
 
-or ``imsi ensemble --config-path=... status`` to see the status of various jobs in your simulation.
+or, if you're using the ensemble tool, use ``imsi ensemble --config-path={ensemble-config.yaml} status`` to see the status of various jobs in your simulation.
 
 
 Supported Models/Experiments
