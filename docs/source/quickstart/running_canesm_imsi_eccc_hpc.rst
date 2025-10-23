@@ -40,7 +40,7 @@ You may also install imsi yourself (not recommended unless you are an imsi devel
 Setup a test run
 ##################
 
-Navigate to your scratch space (ords or sitestore is good since all code is kept here--though remember that sitestore is not backed up) and setup a new piControl run as follows:
+Navigate to your scratch space (ords or sitestore is good since all code is kept in the setup directory) and setup a new piControl run as follows:
 
 .. code-block:: bash
     
