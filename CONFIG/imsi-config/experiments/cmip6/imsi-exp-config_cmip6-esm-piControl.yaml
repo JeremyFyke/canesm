@@ -1,5 +1,5 @@
 experiments:
-  cmip6-piFreeCO2:
+  cmip6-esm-piControl:
     experiment_id: esm-piControl
     inherits_from: cmip6-piControl
     parent_runid: v510-pict

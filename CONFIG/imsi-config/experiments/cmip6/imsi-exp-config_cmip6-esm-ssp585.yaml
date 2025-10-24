@@ -1,5 +1,5 @@
 experiments:
-  cmip6-ssp585FreeCO2:
+  cmip6-esm-ssp585:
     experiment_id: esm-ssp585
     activity_id: C4MIP
     inherits_from: cmip6-ssp585
