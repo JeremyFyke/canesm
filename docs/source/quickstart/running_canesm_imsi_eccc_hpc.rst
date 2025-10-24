@@ -40,7 +40,7 @@ You may also install imsi yourself (not recommended unless you are an imsi devel
 Setup a test run
 ##################
 
-Navigate to your scratch space (ords or sitestore is good since all code is kept here) and setup a new piControl run as follows:
+Navigate to your scratch space (ords or sitestore is good since all code is kept in the setup directory) and setup a new piControl run as follows:
 
 .. code-block:: bash
     
@@ -53,7 +53,7 @@ that won't clash with other users, and keep it below 20 characters. Using initia
 e.g. ``--runid=ncs-hist-tst-01``
 
 .. note::
-   Use **imsi setup-menu**  instead of `setup`, to select options from a menu, 
+   You can use **imsi setup-menu**  instead of `setup`, to select options from a menu, 
    based on a curated set of on disk repositories. See `imsi setup-menu -h` for details.
 
 If all goes right, you'll eventually see:
@@ -63,6 +63,8 @@ If all goes right, you'll eventually see:
    IMSI setup complete. You can now:
 
                     cd <runid>
+   to continue with configuration/compilation/submission, see:
+                    imsi -h
 
 So follow the directions and build the executables (or see `here <#how-to-alter-develop-configurations>`_
 to make config modifications prior):
@@ -98,7 +100,7 @@ As `another` option, you can make use of `imsi status <https://imsi.readthedocs.
 
    imsi status
 
-or ``imsi ensemble --config-path=... status`` to see the status of various jobs in your simulation.
+or, if you're using the ensemble tool, use ``imsi ensemble --config-path={ensemble-config.yaml} status`` to see the status of various jobs in your simulation.
 
 
 Supported Models/Experiments
@@ -106,7 +108,7 @@ Supported Models/Experiments
 
 In order to see what models/experiments are supported, you can utilize ``imsi
 list``. You can either call it from within a setup run directory, or
-you can utilize ``--repo /path/to/repo`` to query a specific ondisk repo.
+you can utilize ``--repo /path/to/repo`` to query a specific on-disk repo.
 See ``imsi list -h`` for additional details, but simply put:
 
 .. code-block:: bash
@@ -152,7 +154,7 @@ How to alter/develop configurations
 
 Following the directions above, and using supported ``experiment`` and ``model`` combinations, developers and users
 can easily setup and launch "canned configurations". However, there will be a time when one wishes
-to modify existing configurations to suite their needs or build entirely new experiments, models, post processing
+to modify existing configurations to suit their needs or build entirely new experiments, models, post processing
 profiles, etc.
 
 To do this, users are directed to the `imsi documentation for common
@@ -199,8 +201,9 @@ Setting up a test ensemble
 ##########################
 
 To aid in the setup of test/development/production ensembles, ``imsi`` has full
-ensemble support integrated directly into the tool.  Documentation on this
-useful extension can be found `here
+ensemble support integrated directly into the tool. 
+
+`Documentation on this useful extension can be found here
 <https://imsi.readthedocs.io/en/main/ensemble.html>`_ - see there for specifics
 on the commands used to setup/launch an ensemble. To help get users 
 started in the ``canesm`` world, we provide some simple ensemble config files here.
@@ -243,9 +246,9 @@ and adds the ability to create aliases to limit the column length of the tables.
 
     member_level:
         setup:
-            model: canesm6_p1
-            exp: dev-repeated-cycle-phy53
-            ver: v6.0-imsi-integration
+            model: CanESM6-0-MR_p1
+            exp: CanESM6-0-MR_cmip6-piControl
+            ver: v6.0_release
         sequencing:
             run_dates:
                 run_segment_stop_time: 3000
@@ -278,9 +281,9 @@ the default value for one run.
 
     member_level:
         setup:
-            model: canesm6_p1
-            exp: dev-repeated-cycle-phy53
-            ver: v6.0-imsi-integration
+            model: CanESM6-0-MR_p1
+            exp: CanESM6-0-MR_cmip6-piControl
+            ver: v6.0_release
         sequencing:
             run_dates:
                 run_segment_stop_time: 3000
@@ -323,9 +326,9 @@ can create a single ``config.yaml`` file to mimic the above ensemble with:
 
     member_level:
         setup:
-            model: canesm6_p1
-            exp: dev-repeated-cycle-phy53
-            ver: v6.0-imsi-integration
+            model: CanESM6-0-MR_p1
+            exp: CanESM6-0-MR_cmip6-piControl
+            ver: v6.0_release
             runid: [myrun01, myrun02, myrun03]
         uicefac: [ 4078.0351998582, 4084.30063527445, 3935.17992548678 ]
         facacc: [ 9.15046755786538, 14.0613122621687, 11.5656114129704 ]
@@ -353,31 +356,31 @@ the following config file
     member_level:
         setup:
             repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
-            ver: v6.0-imsi-integration
+            ver: v6.0_release
             runid: [
-                "${oc.select:prefix}-amip53",
+                "${oc.select:prefix}-amip",
                 "${oc.select:prefix}-omip",
-                "${oc.select:prefix}-esm53"
+                "${oc.select:prefix}-esm"
             ]
             exp: [
-                "dev-amip-v6-phy53",
-                "dev-omip1-v6",
-                "dev-repeated-cycle-phy53"
+                "CanAM6-0-MR_cccma-amip",
+                "CanNEMO6-0-MR_cmip6-omip1",
+                "CanESM6-0-MR_cmip6-piControl"
             ]
             model: [
-                "canam6_p1",
-                "cannemo6_p1",
-                "canesm6_p1"
+                "CanAM6-0-MR_p1",
+                "CanNEMO6-0-MR_p1",
+                "CanESM6-0-MR_p1"
             ]
         sequencing:
             run_dates:
                 run_segment_start_time: [
                     "2003",
-                    "0001",
-                    "1001"
+                    "1700",
+                    "1850"
                 ]
                 run_segment_stop_time: [
                     "2004",
-                    "0002",
-                    "1002"
+                    "1701",
+                    "1851"
                 ]
