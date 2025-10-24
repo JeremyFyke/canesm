@@ -30,6 +30,8 @@ machines:
     input_file_database: /space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db
     scratch_dir: /space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/\${USER}
     storage_dir: /space/hall6/sitestore/eccc/crd/ccrn/users/\${USER}
+    setup:
+      src_storage_dir: /home/ords/crd/ccrn/\${USER}/canesm_runs
     resources:
       cores_per_node: 80
       mem_per_node: 512GB
