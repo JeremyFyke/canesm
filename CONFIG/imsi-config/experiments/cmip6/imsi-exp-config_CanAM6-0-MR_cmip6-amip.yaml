@@ -11,6 +11,8 @@ experiments:
     end_time: '2014'
     parent_runid: c6a1-amip-dyn-init
     parent_branch_time: 2002_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     ocean_from_initialization: 'on'
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
