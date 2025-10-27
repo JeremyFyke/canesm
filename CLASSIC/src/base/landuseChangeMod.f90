@@ -1430,7 +1430,7 @@ contains
           if (diff < tolrance) rdif=0.
         end if
 
-        if (rdif > rel_tolerance_amount) then
+        if (rdif > rel_tolerance_density) then
         !if ( abs(pvgbioms(i) + pgavltms(i) + pgavscms(i) &
         !         + pluclitpool(i) + plucscpool(i) &
         !         - vgbiomas(i) - gavgltms(i) - gavgscms(i) &
