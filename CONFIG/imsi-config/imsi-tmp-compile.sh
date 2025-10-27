@@ -384,7 +384,7 @@ function compile_CanCPL(){
     fi
     $MAKE_CMD \
          MKMF_TEMPLATE=$full_template \
-         USE_GEM=1 \
+         USE_GEM=0 \
          CPL_EXE=${CanCPL_EXEC}
     return 0
 }
