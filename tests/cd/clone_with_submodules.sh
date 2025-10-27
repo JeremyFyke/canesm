@@ -1,13 +1,13 @@
 #!/bin/bash
 # Probably replaceable by a call to imsi
 ###############################################################################
-# shallow_clone_with_submodules.sh
+# clone_with_submodules.sh
 #
-# Shallow clone a git repository (branch/tag/commit) AND all its submodules,
+# Clone a git repository (branch/tag/commit) AND all its submodules,
 # recursively, to minimal depth, for minimal disk usage/fast CI setup.
 #
 # Usage:
-#   ./shallow_clone_with_submodules.sh <ref> [repo-url] [target-dir]
+#   ./clone_with_submodules.sh <ref> [repo-url] [target-dir]
 #
 # Arguments:
 #   <ref>       Branch, tag, or commit hash to check out (required)
@@ -15,12 +15,9 @@
 #   [target-dir] Optional: Dir to clone into (default: uses <ref> as directory)
 #
 # Example:
-#   ./shallow_clone_with_submodules.sh v2.4.0
-#   ./shallow_clone_with_submodules.sh develop https://gitlab.com/foo/bar.git mydir
+#   ./clone_with_submodules.sh v2.4.0
+#   ./clone_with_submodules.sh develop https://gitlab.com/foo/bar.git mydir
 #
-# Notes:
-#  - For specific commits, shallow clone may fail if commit not in shallow history.
-#    In this case, fetch may need a higher depth or unshallow.
 ###############################################################################
 
 set -e
@@ -53,13 +50,13 @@ fi
 echo "Cloning '$REPO_URL' at ref '$REF' into directory '$TARGET_DIR'..."
 
 # --- Clone ---
-git clone --depth 1 --branch "$REF" "$REPO_URL" "$TARGET_DIR"
+git clone --branch "$REF" "$REPO_URL" "$TARGET_DIR"
 
 CWD=$(pwd)
 cd "$TARGET_DIR"
 
 echo "Initializing submodules (shallow, recursively)..."
-git submodule update --init --recursive --depth 1
+git submodule update --init --recursive 
 
 echo "Clone completed for ref '$REF' in '$TARGET_DIR'."
 cd $CWD

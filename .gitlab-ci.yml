@@ -42,7 +42,6 @@ init:
     only:
         - develop_canesm
         - triggers
-        - refenv-cd-tst
 
 # Make sure CanAM passes linter standards
 lint:
