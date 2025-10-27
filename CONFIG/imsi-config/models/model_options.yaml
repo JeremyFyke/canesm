@@ -31,15 +31,12 @@ model_options:
             split_ocean_files:
               resources:
                 memory: 24G
-<<<<<<< Updated upstream
-=======
             netcdf_conv:
               resources:
                 memory: 80GB
             archive_data:
               resources:
                 memory: 60GB
->>>>>>> Stashed changes
     CanESM6-HR-CMOC_eccc-u2:
       sequencing:
         run_dates:
@@ -64,15 +61,12 @@ model_options:
             split_ocean_files:
               resources:
                 memory: 24G
-<<<<<<< Updated upstream
-=======
             netcdf_conv:
               resources:
                 memory: 80GB
             archive_data:
               resources:
                 memory: 60GB
->>>>>>> Stashed changes
     CanNEMO6-HR_eccc-u2:
       sequencing:
         run_dates:
