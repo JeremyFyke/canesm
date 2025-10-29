@@ -4,41 +4,27 @@ models:
     #variant_id: i1p1f1
     short_name: cantods025_p1
     inherits_from: CanNEMO6-0-MR_p1
-    #description: CanNEMO Ocean Model version 6
-    #Scientifically_validated: 'False'
-    #repository_tag: v6.0-rc1.0
+    Scientifically_validated: 'False'
     components:
       CanNEMO:
         #exec: nemo.exe
         config: CCC_CanTODS025_ICE                             # ocean only setting 
         config_dir: models/ocn/CCC_CanTODS025_ICE/EXPREF       # ocean only setting
         resources:
-          mpiprocs: 796                                    # ocean only setting
-          #ompthreads: 1dd
+          mpiprocs: 776                                        # ocean only setting
+          #REBUILDMEMORYHERE??
+          #WALLCLOCK??
+          #...
         namelists:
           namelist_cfg:
-            nambbc:
-              ln_trabbc: .true.
             namcfg:
-              ln_closea: .true.
-            namdom:
-              ln_meshmask: .true.
-            nammpp:
-              jpni: -1                                     # ocean only setting
-              jpnj: -1                                     # ocean only setting
-            namrun:
-              cn_exp: '{{runid}}'
+              ln_closea: .false.
+              ln_diaptr: .false.
             namsbc:
-              nn_fsbc: '1'                                 # ocean only setting
-              ln_rnf: .true.
-              ln_ssr: .true.                               # ocean only setting
-              nn_fwb: '3'                                  # ocean only setting
-              ln_apr_dyn: .true.
+              nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
             namsbc_ssr:
-              ln_rnf_depth: .true.
-              ln_rnf_mouth: .false. 
-            namzdf_tmx:
-              ln_leewmx: .false.
+              ln_rnf_depth: .false.
+              ln_rnf_mouth: .true.
           namelist_ice_ref: {}
           namelist_ice_cfg: {}
           namelist_ref: {}
@@ -55,15 +41,12 @@ models:
           iodef.xml: {}
           field_def_nemo-innerttrc.xml: {}
         input_files:
-          chlorophyll.nc: urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc
-          data_1m_potential_temperature_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
-          data_1m_salinity_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
-          domain_cfg.nc: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
-          geothermal_heating.nc: gh_flux_lucazeau-eorca1.nc
-          NEMORS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_nemors na nocp=off
-          NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors na nocp=off
-          subbasins.nc: urgs_eorca1_subbasins.nc
-          zdfiwm_forcing.nc: urdy_eorca1_zdfiwm.nc
+          domain_msk.nc: domain_cfg_eORCA025_gbl_msk_A26NP32N.nc # mask for domain to indicate boundary positions
+          chlorophyll.nc: urdy_eorca025_merged_esacci_biomer4v1r1_chl_reg05.nc
+          domain_cfg.nc: eorca025_domcfg_v2.2_caspian_only_v4.2.nc
+          geothermal_heating.nc: gh_flux_lucazeau-eorca025.nc
+          restart_ice_in.nc: cantods4-jra3qrep1993x5_00315360_restart_ice.nc
+          zdfiwm_forcing.nc: urdy_eorca025_zdfiwm.nc
         directory_packing:
           mesh_mask: mesh_mask_[0-9][0-9][0-9][0-9].nc
           tiled_nemors: \${runid}_*[0]\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc
