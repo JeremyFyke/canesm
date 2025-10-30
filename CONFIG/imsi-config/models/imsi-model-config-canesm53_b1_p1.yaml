@@ -85,8 +85,8 @@ models:
         input_files:
           bathy.orca.nc: uror_nemo4_eorca1_bathy_nomask.nc
           chlorophyll.nc: urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc
-          data_1m_temperature_nomask.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
-          data_1m_salinity_nomask.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
+          data_1m_temperature.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
+          data_1m_salinity.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           data_Alkalini_nomask.nc: uror_nemo4_eorca1_alkalini_nomask.nc
           data_DIC_nomask.nc: uror_nemo4_eorca1_dic_nomask.nc
           data_DOC_nomask.nc: uror_nemo4_eorca1_doc_nomask.nc
