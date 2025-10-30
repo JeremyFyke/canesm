@@ -1,5 +1,5 @@
 experiments:
-  CanNEMO6-0-rc1-MR_cmip6-omip1:
+  CanNEMO6-0-MR_cmip6-omip1:
     description: 'CCCma omip1 experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
     experiment_id: omip1
     subexperiment_id: none
@@ -11,9 +11,11 @@ experiments:
     model_type: OMIP
     parent_runid: omip1-nemo4.2
     parent_branch_time: 1700_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     ocean_from_initialization: 'on'
     supported_models:
-      - CanNEMO6-0-rc1-MR_p1
+      - CanNEMO6-0-MR_p1
     postproc_profile: postproc_omip
     components:
       CanNEMO:

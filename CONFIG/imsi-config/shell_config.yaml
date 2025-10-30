@@ -6,6 +6,8 @@ shell_config:
   RUNID: '{{runid}}'
   parent_runid: '{{parent_runid}}'
   parent_branch_time: '{{parent_branch_time}}'
+  parent_archive_user: '{{parent_archive_user}}'
+  parent_archive_class: '{{parent_archive_class}}'
   ocean_from_initialization: '{{ocean_from_initialization}}'
   agcm_from_initialization: '{{agcm_from_initialization}}'
   coupler_from_initialization: '{{coupler_from_initialization}}'
