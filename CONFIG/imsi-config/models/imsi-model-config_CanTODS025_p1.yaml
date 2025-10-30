@@ -3,7 +3,7 @@ models:
     #source_id: CanESM6-0-rc1-MR
     #variant_id: i1p1f1
     short_name: cantods025_p1
-    inherits_from: CanNEMO6-0-MR_p1
+    inherits_from: CanNEMO6-0-MR_p1 # we want to inherit most of the configuration from the "high resolution" (1/4-degree) global model
     Scientifically_validated: 'False'
     components:
       CanNEMO:
