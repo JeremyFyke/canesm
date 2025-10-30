@@ -13,7 +13,7 @@ experiments:
     components:
       CanAM:
         namelists:
-          model_settings.nml:
+          canam_settings:
             phys_options:
               specified_co2: .false.
  
