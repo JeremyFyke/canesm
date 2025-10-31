@@ -40,7 +40,7 @@ You may also install imsi yourself (not recommended unless you are an imsi devel
 Setup a test run
 ##################
 
-Navigate to your scratch space (ords or sitestore is good since all code is kept here) and setup a new piControl run as follows:
+Navigate to your scratch space (ords or sitestore is good since all code is kept in the setup directory) and setup a new piControl run as follows:
 
 .. code-block:: bash
     
@@ -53,7 +53,7 @@ that won't clash with other users, and keep it below 20 characters. Using initia
 e.g. ``--runid=ncs-hist-tst-01``
 
 .. note::
-   Use **imsi setup-menu**  instead of `setup`, to select options from a menu, 
+   You can use **imsi setup-menu**  instead of `setup`, to select options from a menu, 
    based on a curated set of on disk repositories. See `imsi setup-menu -h` for details.
 
 If all goes right, you'll eventually see:
@@ -63,6 +63,8 @@ If all goes right, you'll eventually see:
    IMSI setup complete. You can now:
 
                     cd <runid>
+   to continue with configuration/compilation/submission, see:
+                    imsi -h
 
 So follow the directions and build the executables (or see `here <#how-to-alter-develop-configurations>`_
 to make config modifications prior):
@@ -98,7 +100,7 @@ As `another` option, you can make use of `imsi status <https://imsi.readthedocs.
 
    imsi status
 
-or ``imsi ensemble --config-path=... status`` to see the status of various jobs in your simulation.
+or, if you're using the ensemble tool, use ``imsi ensemble --config-path={ensemble-config.yaml} status`` to see the status of various jobs in your simulation.
 
 
 Supported Models/Experiments
@@ -106,7 +108,7 @@ Supported Models/Experiments
 
 In order to see what models/experiments are supported, you can utilize ``imsi
 list``. You can either call it from within a setup run directory, or
-you can utilize ``--repo /path/to/repo`` to query a specific ondisk repo.
+you can utilize ``--repo /path/to/repo`` to query a specific on-disk repo.
 See ``imsi list -h`` for additional details, but simply put:
 
 .. code-block:: bash
@@ -152,7 +154,7 @@ How to alter/develop configurations
 
 Following the directions above, and using supported ``experiment`` and ``model`` combinations, developers and users
 can easily setup and launch "canned configurations". However, there will be a time when one wishes
-to modify existing configurations to suite their needs or build entirely new experiments, models, post processing
+to modify existing configurations to suit their needs or build entirely new experiments, models, post processing
 profiles, etc.
 
 To do this, users are directed to the `imsi documentation for common
@@ -198,186 +200,13 @@ to access them:
 Setting up a test ensemble
 ##########################
 
-To aid in the setup of test/development/production ensembles, ``imsi`` has full
-ensemble support integrated directly into the tool.  Documentation on this
-useful extension can be found `here
-<https://imsi.readthedocs.io/en/main/ensemble.html>`_ - see there for specifics
-on the commands used to setup/launch an ensemble. To help get users 
-started in the ``canesm`` world, we provide some simple ensemble config files here.
+To make it easier to set up test, development, or production ensembles, 
+imsi comes with built-in ensemble support. You can find comprehensive details in the imsi readthedocs, 
+`<https://imsi.readthedocs.io/en/main/ensemble.html>`_, which walks through configuring ensembles. 
+The links below are a good place to start if you're getting up and running with canesm.
 
-Simple ensemble with varying adjustable params:
------------------------------------------------
+`Simple ensemble with varying adjustable params <https://imsi.readthedocs.io/en/main/ensemble.html#simple-ensemble-with-varying-adjustable-params>`_
+------------------------------------------------------------------------------------------------------------------------------------------------------
 
-A very common use case of an ensemble is to use it to assess the affects of adjusting parameters. Say we
-are working with ``CanESM6`` and want to assess affect of varying ``ap_uicefac`` and ``ap_facacc``, where we
-we `also` want:
-
-* to share the source repo and executables
-* make the simulations go until year ``3000``
-
-
-Using the ``config_table`` parameter
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-This argument lets you organize member differences into a separate table file - either in ``*.csv`` or ``*.yaml`` format
-- see `here <https://imsi.readthedocs.io/en/latest/ensemble.html#supported-configuration-formats-for-ensemble-level-config-table>`_ for details.
-With this in mind, we can setup this ensemble with the following local files:
-
-``.csv`` format
-^^^^^^^^^^^^^^^
-
-The csv format offers a more explicitly controlled table format that `feels` similar to text file
-approach from the old ensemble tool. However, it improves on it by adding explicit delimiters
-and adds the ability to create aliases to limit the column length of the tables.
-
-.. code-block:: yaml
-
-    # config.yaml
-    ensemble_level:
-        user: ${oc.env:USER}
-        config_table: table.csv
-        share_repo: true
-        aliases:
-            uicefac: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_uicefac
-            facacc: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_facacc
-
-    member_level:
-        setup:
-            model: canesm6_p1
-            exp: dev-repeated-cycle-phy53
-            ver: v6.0-imsi-integration
-        sequencing:
-            run_dates:
-                run_segment_stop_time: 3000
-
-.. code-block:: text
-
-    # table.csv
-    setup:runid, uicefac, facacc
-    myrun01, 4078.0351998582, 9.15046755786538
-    myrun02, 4084.30063527445, 14.0613122621687
-    myrun03, 3935.17992548678, 11.5656114129704
-
-``yaml`` format
-^^^^^^^^^^^^^^^
-
-The yaml format lets you organize your run information explicitly and cleanly, and also makes it `easier` to
-only define the modifications you want applied to that single run - i.e. say you only want to modify
-the default value for one run.
-
-.. code-block:: yaml
-
-    # config.yaml
-    ensemble_level:
-        user: ${oc.env:USER}
-        config_table: table.yaml
-        share_repo: true
-        aliases:
-            uicefac: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_uicefac
-            facacc: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_facacc
-
-    member_level:
-        setup:
-            model: canesm6_p1
-            exp: dev-repeated-cycle-phy53
-            ver: v6.0-imsi-integration
-        sequencing:
-            run_dates:
-                run_segment_stop_time: 3000
-
-.. code-block:: yaml
-
-    # table.yaml
-    - setup:
-        runid: myrun07
-      uicefac: 4078.0351998582
-      facacc: 9.15046755786538
-
-    - setup:
-        runid: myrun08
-      uicefac: 4084.30063527445
-      facacc: 14.0613122621687
-
-    - setup:
-        runid: myrun09
-      uicefac: 3935.17992548678
-      facacc: 11.5656114129704
-
-
-
-Using a single config file
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-For simple experiments like this, it is also possible to set all the configuration in a single file. For example, we
-can create a single ``config.yaml`` file to mimic the above ensemble with:
-
-.. code-block:: yaml
-
-    # config.yaml
-    ensemble_level:
-        user: ${oc.env:USER}
-        share_repo: true
-        aliases:
-            uicefac: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_uicefac
-            facacc: components:CanAM:namelists:model_settings.nml:adjustable_parm:ap_facacc
-
-    member_level:
-        setup:
-            model: canesm6_p1
-            exp: dev-repeated-cycle-phy53
-            ver: v6.0-imsi-integration
-            runid: [myrun01, myrun02, myrun03]
-        uicefac: [ 4078.0351998582, 4084.30063527445, 3935.17992548678 ]
-        facacc: [ 9.15046755786538, 14.0613122621687, 11.5656114129704 ]
-        sequencing:
-            run_dates:
-                run_segment_stop_time: 3000
-
-
-Simple ensemble for testing experiments:
-----------------------------------------
-
-To help launch production/test ensembles, users may wish to launch an ensemble of multiple canned experiments. For example,
-for ``CanESM6``, we might want to test 2 years of the AMIP, ESM, and OMIP models in the same ensemble. This can easily be done with
-the following config file
-
-.. code-block:: yaml
-
-    # define a runid prefix to refer to runs in the ensemble
-    prefix: v6-sys
-
-    ensemble_level:
-        user: ${oc.env:USER} # pick up the user from the account running `imsi ensemble ...`
-        share_repo: true     # share execs and repo
-
-    member_level:
-        setup:
-            repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
-            ver: v6.0-imsi-integration
-            runid: [
-                "${oc.select:prefix}-amip53",
-                "${oc.select:prefix}-omip",
-                "${oc.select:prefix}-esm53"
-            ]
-            exp: [
-                "dev-amip-v6-phy53",
-                "dev-omip1-v6",
-                "dev-repeated-cycle-phy53"
-            ]
-            model: [
-                "canam6_p1",
-                "cannemo6_p1",
-                "canesm6_p1"
-            ]
-        sequencing:
-            run_dates:
-                run_segment_start_time: [
-                    "2003",
-                    "0001",
-                    "1001"
-                ]
-                run_segment_stop_time: [
-                    "2004",
-                    "0002",
-                    "1002"
-                ]
+`Simple ensemble for testing experiments <https://imsi.readthedocs.io/en/main/ensemble.html#simple-ensemble-for-testing-experiments>`_
+------------------------------------------------------------------------------------------------------------------------------------------

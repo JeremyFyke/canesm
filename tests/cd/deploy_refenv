@@ -16,14 +16,20 @@ else
   ENV_NAME="$CHECKOUT_REF"
 fi
 DEPLOY_BASE="/home/ords/crd/ccrn/scrd105/CanESM_reference_envs"
-DEPLOY_DIR="${DEPLOY_BASE}/${ENV_NAME}-${SHORT_SHA}"
+DEPLOY_DIR="${DEPLOY_BASE}/${ENV_NAME}"
 STAGE_DIR="${DEPLOY_DIR}_stage"
 echo DEPLOY_DIR: ${DEPLOY_BASE}, ${DEPLOY_DIR}
 echo STAGE_DIR: ${STAGE_DIR}
 echo "Cloning $CHECKOUT_REF ($CI_COMMIT_SHA), deploying to $DEPLOY_DIR"
 rm -rf "$STAGE_DIR"
-./tests/cd/shallow_clone_with_submodules.sh "$CHECKOUT_REF" "$CI_REPOSITORY_URL" "$STAGE_DIR"
+./tests/cd/clone_with_submodules.sh "$CHECKOUT_REF" "$CI_REPOSITORY_URL" "$STAGE_DIR"
 echo $PWD
-rm -rf "$DEPLOY_DIR"
+# Fail if deploy directory already exists
+if [ -d "$DEPLOY_DIR" ]; then
+    echo "Error: Deployment directory already exists: $DEPLOY_DIR"
+    echo "Remove it first or use a different tag/version"
+    rm -rf "$STAGE_DIR"
+    exit 1
+fi
 mv "$STAGE_DIR" "$DEPLOY_DIR"
 echo "Deployment completed to $DEPLOY_DIR"
