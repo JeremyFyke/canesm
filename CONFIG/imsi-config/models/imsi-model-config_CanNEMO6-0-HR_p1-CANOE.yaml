@@ -1,25 +1,25 @@
 models:
-  CanNEMO6-0-rc1-HR_p1-CMOC:
+  CanNEMO6-0-HR_p1-CANOE:
     source_id: CanESM6-0-rc1-HR
     variant_id: i1p1f1
-    short_name: cannemo6-0-rc1-HR_p1-cmoc
+    short_name: cannemo6-0-HR_p1-CANOE
     inherits_from: 
       - basemodel
-      - CanNEMO6-0-rc1-HR_p1
+      - CanNEMO6-0-HR_p1
     description: CanNEMO Ocean Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
     components:
       CanNEMO:
-        config: CCC_eORCA025_ICE_CMOC                        # ocean only setting 
-        config_dir: models/ocn/CCC_eORCA025_ICE_CMOC/EXPREF  # ocean only setting
+        config: CCC_eORCA025_ICE_CANOE                        # ocean only setting 
+        config_dir: models/ocn/CCC_eORCA025_ICE_CANOE/EXPREF  # ocean only setting
         resources:
           mpiprocs: 792                                    # ocean only setting
         namelists:
-          namelist_cmoc_cfg: {}
-          namelist_cmoc_ref: {}
-          field_def_nemo-cmoc.xml: {}
-          file_def_nemo-cmoc.xml: {}
+          namelist_canoe_cfg: {}
+          namelist_canoe_ref: {}
+          field_def_nemo-canoe.xml: {}
+          file_def_nemo-canoe.xml: {}
         input_files:
           data_Alkalini_nomask.nc: ukrr_nemo4_eorca025_alkalini_nomask.nc
           data_DIC_nomask.nc: ukrr_nemo4_eorca025_dic_nomask.nc

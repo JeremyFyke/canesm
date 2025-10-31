@@ -1,5 +1,5 @@
 experiments:
-  CanNEMO6-0-rc1-HR_cmip6-omip1:
+  CanNEMO6-0-HR_cmip6-omip1:
     description: 'CCCma omip1 experiment for CanESM6, high resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
     experiment_id: omip1
     subexperiment_id: none
@@ -13,7 +13,7 @@ experiments:
     parent_branch_time: 1700_m12
     ocean_from_initialization: 'on'
     supported_models:
-      - CanNEMO6-0-rc1-HR_p1
+      - CanNEMO6-0-HR_p1
     postproc_profile: postproc_omip
     components:
       CanNEMO:
