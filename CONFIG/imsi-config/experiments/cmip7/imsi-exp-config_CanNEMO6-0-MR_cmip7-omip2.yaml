@@ -1,18 +1,20 @@
 experiments:
-  CanNEMO6-0-rc1-HR_cmip7-omip2:
-    description: 'CCCma omip2 experiment for CanESM6, high resolution, with 5.3 atmospheric physics.'
+  CanNEMO6-0-MR_cmip7-omip2:
+    description: 'CCCma omip2 experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
     experiment_id: omip2
     subexperiment_id: none
     activity_id: OMIP
     mip_era: CMIP7
-    inherits_from: 'CanNEMO6-0-rc1-MR_cmip7-omip2'
+    inherits_from: ''
     start_time: '1700'
     end_time: '2029'
     model_type: OMIP
     parent_runid: omip2-nemo4.2
     parent_branch_time: 1700_m12
     supported_models:
-      - CanNEMO6-0-rc1-HR_p1
+      - CanNEMO6-0-MR_p1
+      - CanNEMO6-0-MR_p1-CMOC
+      - CanNEMO6-0-MR_p1-CANOE      
     postproc_profile: postproc_omip
     ocean_from_initialization: 'on'
     components:
@@ -70,7 +72,7 @@ experiments:
           qsr_yCurrentYear.nc: rsds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
           qsr_yNextYear.nc: rsds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
           qsr_yPrevYear.nc: rsds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
-          runoffs.nc: runoff_riv_mask_0.5_corev2_eorca025_rodepth_clim_1948-2009.nc
+          runoffs.nc: runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc
           slp_yCurrentYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
           slp_yNextYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
           slp_yPrevYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
@@ -78,7 +80,7 @@ experiments:
           snow_yNextYear.nc: prsn_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
           snow_yPrevYear.nc: prsn_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
           sss_data.nc: sos_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_195501-201212-clim.nc
-          subbasins.nc: urgs_eorca025_subbasins.nc
+          subbasins.nc: urgs_eorca1_subbasins.nc
           tair10m_yCurrentYear.nc: tas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
           tair10m_yNextYear.nc: tas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
           tair10m_yPrevYear.nc: tas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
@@ -88,11 +90,11 @@ experiments:
           vwnd10m_yCurrentYear.nc: vas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
           vwnd10m_yNextYear.nc: vas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
           vwnd10m_yPrevYear.nc: vas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
-          data_1m_potential_temperature_nomask.nc: urdy_eorca025_omip1_ic.nc
-          data_1m_salinity_nomask.nc: urdy_eorca025_omip1_ic.nc
-          weights_bil3.nc: rjoi_weights_bilinear_jra55_areacella-2-eorca025.nc
-          weights_bic3.nc: rjoi_weights_bicubic_jra55_areacella-2-eorca025.nc
-          weights_bil4.nc: rjoi_weights_bilinear_jra55_areacello-2-eorca025.nc
+          data_1m_potential_temperature_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
+          data_1m_salinity_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
+          weights_bil3.nc: rjoi_weights_bilinear_jra55_areacella-2-eorca1.nc
+          weights_bic3.nc: rjoi_weights_bicubic_jra55_areacella-2-eorca1.nc
+          weights_bil4.nc: rjoi_weights_bilinear_jra55_areacello-2-eorca1.nc
         forcing:
           atmos_forcing:
             iaf_year_offset: '1957'
