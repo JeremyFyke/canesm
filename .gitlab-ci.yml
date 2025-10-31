@@ -1,11 +1,17 @@
 stages:
     - init
     - lint
+    - imsi-validate-syntax
+    - imsi-validate-exps
     - setup
     - build
     - run
     - compare_outputs
+    - deploy
     - cleanup
+
+include:
+  - local: '.gitlab-cd-deploy_refenv.yml'
 
 # NOTE: we generally use tests/ci/ci.conf for global config vars, but we need to
 #   define SOURCE_REPO_STORAGE_DIR here as we need to first clone the code there
@@ -17,6 +23,8 @@ stages:
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: /home/scrd105/CanESM-CI-Repos
+    BRANCH_DEFAULT: 'v6.0_release'
+    IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
 
 # NOTE on "merge_request_event" -> our updated gitlab server now has support for this
 #   however it requires some sys admin problem solving. Notably.. the way this trigger works
@@ -45,9 +53,10 @@ init:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
-    rules:
-        #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
-        - if: $CI_COMMIT_BRANCH == 'v6.0_release'
+    rules: 
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+        - if: $CI_COMMIT_TAG 
         - if: $CI_PIPELINE_SOURCE == 'web'
 
 # Make sure CanAM passes linter standards
@@ -58,8 +67,31 @@ lint:
         - cd $REPO_PATH
         - source ./tests/ci/lint-ci
     rules:
-        #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
-        - if: $CI_COMMIT_BRANCH == 'v6.0_release'
+        - if: $CI_PIPELINE_SOURCE == 'web'
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+
+imsi-validate-syntax:
+    # runs basic syntax imsi validation 
+    stage: imsi-validate-syntax
+    script: |
+        # define repo path
+        REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        # use the latest imsi binary under scrd102
+        ${IMSI_BIN} validate --imsi-config-path=${REPO_PATH}/imsi-config syntax
+    rules:
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: $CI_PIPELINE_SOURCE == 'web'
+
+imsi-validate-exps:
+    # runs experiment/model imsi validation 
+    stage: imsi-validate-exps
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/imsi-validate-exps
+    rules:
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: $CI_PIPELINE_SOURCE == 'web'
 
 # template for setting up test runs
@@ -76,8 +108,8 @@ lint:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
     rules:
-        #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
-        - if: $CI_COMMIT_BRANCH == 'v6.0_release'
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
         - if: $CI_PIPELINE_SOURCE == 'web'
 
 # template for building the executables
@@ -95,9 +127,9 @@ lint:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
     rules:
-        #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
-        - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
 
 # template for running the model
 .run_template: &run_definition
@@ -114,9 +146,9 @@ lint:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
     rules:
-        #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
-        - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
 
 # template for comparing answers
 .compare_answers_template: &compare_answers_definition
@@ -133,9 +165,9 @@ lint:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
     rules:
-        #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
-        - if: $CI_COMMIT_BRANCH == 'v6.0_release'
         - if: $CI_PIPELINE_SOURCE == 'web'
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
     allow_failure: true  #This allows the clean up to proceed. The main point being keeping the directories from filling up. 
                          # Answers (as rank.0.oe files) are copied to the $CI_PROJECT_DIR and so are preserved
 
@@ -153,15 +185,15 @@ clean_up:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
     rules:
-        #- if: $CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'v6.0_release'
-        - if: $CI_COMMIT_BRANCH == 'v6.0_release'
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# ESM-PICONTROL TEST V5.3 physics
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.ESM-piControl_v53_config_template: &ESM-piControl_v53_config
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# ESM-PICONTROL TEST with setup-canesm
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ESM-piControl-sc_config_template: &ESM-piControl-sc_config
     variables:
-        IDENTIFIER: v6esma53
+        IDENTIFIER: sc6esm
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-pi
         START_YEAR: 1850
@@ -169,28 +201,29 @@ clean_up:
         RESTART_BRANCH_TIME: "0000_m12"
         MODEL_VARIANT: "v5.3"
 
-setup-ESM-piControl_v53:
-    <<: *ESM-piControl_v53_config
+setup-ESM-piControl-sc:
+    <<: *ESM-piControl-sc_config
     <<: *setup_definition
 
-build-ESM-piControl_v53:
-    <<: *ESM-piControl_v53_config
+build-ESM-piControl-sc:
+    <<: *ESM-piControl-sc_config
     <<: *build_definition
 
-run-ESM-piControl_v53:
-    <<: *ESM-piControl_v53_config
+run-ESM-piControl-sc:
+    <<: *ESM-piControl-sc_config
     <<: *run_definition
 
-comp-ans-ESM-piControl_v53:
-    <<: *ESM-piControl_v53_config
+comp-ans-ESM-piControl-sc:
+    <<: *ESM-piControl-sc_config
     <<: *compare_answers_definition
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# AMIP-DEV TEST v5.3 physics
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.AMIP-dev_v53_config_template: &AMIP-dev_v53_config
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# AMIP-DEV TEST with setup-canesm
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.AMIP-sc_config_template: &AMIP-sc_config
     variables:
-        IDENTIFIER: v6adev53
+        IDENTIFIER: sc6amip
         RUN_CONFIG: AMIP
         RUNMODE: CanAM-Dev-2003-2008
         START_YEAR: 2003
@@ -198,48 +231,139 @@ comp-ans-ESM-piControl_v53:
         RESTART_BRANCH_TIME: 2002_m12
         MODEL_VARIANT: "v5.3"
 
-setup-AMIP-dev_v53:
-    <<: *AMIP-dev_v53_config
+setup-AMIP-sc:
+    <<: *AMIP-sc_config
     <<: *setup_definition
 
-build-AMIP-dev_v53:
-    <<: *AMIP-dev_v53_config
+build-AMIP-sc:
+    <<: *AMIP-sc_config
     <<: *build_definition
 
-run-AMIP-dev_v53:
-    <<: *AMIP-dev_v53_config
+run-AMIP-sc:
+    <<: *AMIP-sc_config
     <<: *run_definition
 
-comp-ans-AMIP-dev_v53:
-    <<: *AMIP-dev_v53_config
+comp-ans-AMIP-sc:
+    <<: *AMIP-sc_config
     <<: *compare_answers_definition
 
 
-#~~~~~~~~~~~
-# OMIP TEST
-#~~~~~~~~~~~
-.OMIP_config_template: &OMIP_config
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# OMIP TEST with setup-canesm
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.OMIP-sc_config_template: &OMIP-sc_config
     variables:
-        IDENTIFIER: v6omip
+        IDENTIFIER: sc6omip
         RUN_CONFIG: OMIP
         RUNMODE: OMIP1
         START_YEAR: 1700
         RESTART_RUNID: omip1-nemo4.2 
         RESTART_BRANCH_TIME: 1700_m12
 
-setup-OMIP:
-    <<: *OMIP_config
+setup-OMIP-sc:
+    <<: *OMIP-sc_config
     <<: *setup_definition
 
-build-OMIP:
-    <<: *OMIP_config
+build-OMIP-sc:
+    <<: *OMIP-sc_config
     <<: *build_definition
 
-run-OMIP:
-    <<: *OMIP_config
+run-OMIP-sc:
+    <<: *OMIP-sc_config
     <<: *run_definition
 
-# todo: get BI check for omip, add here
-# comp-ans-OMIP:
-#     <<: *OMIP_config
-#     <<: *compare_answers_definition
+comp-ans-OMIP-sc:
+    <<: *OMIP-sc_config
+    <<: *compare_answers_definition
+
+
+#~~~~~~~~~~~~~~~~~~~~~~~~
+# ESM-PICONTROL with IMSI
+#~~~~~~~~~~~~~~~~~~~~~~~~
+.ESM-piControl-imsi_config_template: &ESM-piControl-imsi_config
+    variables:
+        IDENTIFIER: im6esm
+        RUN_CONFIG: CanESM6-0-MR_cmip6-piControl
+        RUNMODE: CanESM6-0-MR_p1
+        START_YEAR: 1850
+        RESTART_RUNID: "None"
+        RESTART_BRANCH_TIME: "0000_m12"
+        MODEL_VARIANT: "v5.3"
+        WITH_IMSI: '1'
+
+setup-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
+    <<: *setup_definition
+
+build-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
+    <<: *build_definition
+
+run-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
+    <<: *run_definition
+
+comp-ans-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
+    <<: *compare_answers_definition
+
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# AMIP-DEV TEST with IMSI
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.AMIP-imsi_config_template: &AMIP-imsi_config
+    variables:
+        IDENTIFIER: im6amip
+        RUN_CONFIG: CanAM6-0-MR_cccma-amip
+        RUNMODE: CanAM6-0-MR_p1
+        START_YEAR: 2003
+        RESTART_RUNID: c6a1-amip-dyn-init
+        RESTART_BRANCH_TIME: 2002_m12
+        MODEL_VARIANT: "v5.3"
+        WITH_IMSI: '1'
+
+setup-AMIP-imsi:
+    <<: *AMIP-imsi_config
+    <<: *setup_definition
+
+build-AMIP-imsi:
+    <<: *AMIP-imsi_config
+    <<: *build_definition
+
+run-AMIP-imsi:
+    <<: *AMIP-imsi_config
+    <<: *run_definition
+
+comp-ans-AMIP-imsi:
+    <<: *AMIP-imsi_config
+    <<: *compare_answers_definition
+
+
+#~~~~~~~~~~~~~~~~~~~~
+# OMIP TEST with IMSI
+#~~~~~~~~~~~~~~~~~~~~
+.OMIP-imsi_config_template: &OMIP-imsi_config
+    variables:
+        IDENTIFIER: im6omip
+        RUN_CONFIG: CanNEMO6-0-MR_cmip6-omip1
+        RUNMODE: CanNEMO6-0-MR_p1
+        START_YEAR: 1700
+        RESTART_RUNID: omip1-nemo4.2 
+        RESTART_BRANCH_TIME: 1700_m12
+        WITH_IMSI: '1'
+
+setup-OMIP-imsi:
+    <<: *OMIP-imsi_config
+    <<: *setup_definition
+
+build-OMIP-imsi:
+    <<: *OMIP-imsi_config
+    <<: *build_definition
+
+run-OMIP-imsi:
+    <<: *OMIP-imsi_config
+    <<: *run_definition
+
+comp-ans-OMIP-imsi:
+    <<: *OMIP-imsi_config
+    <<: *compare_answers_definition
