@@ -11,10 +11,12 @@ models:
         config: CCC_CanTODS025_ICE                             # ocean only setting 
         config_dir: models/ocn/CCC_CanTODS025_ICE/EXPREF       # ocean only setting
         resources:
-          mpiprocs: 776                                        # ocean only setting
+          mpiprocs: 768                                        # ocean only setting
           #REBUILDMEMORYHERE??
           #WALLCLOCK??
           #...
+        model_chunk_size: P6MS
+        model_internal_chunk_size: P6MS
         namelists:
           namelist_cfg:
             namcfg:

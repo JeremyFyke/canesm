@@ -19,24 +19,24 @@ experiments:
             namsbc_blk:
               rn_zqt: "2."
               rn_zU: "10."
-              sn_wndi: '''uwnd'',  1 , ''ugrd10m-hgt-fc-gauss'',     .true. , .false. , ''yearly''  , ''weights_bicubic_cantods025'',    ''U'' , '''''
-              sn_wndj: '''vwnd'',  1 , ''vgrd10m-hgt-fc-gauss'',     .true. , .false. , ''yearly''  , ''weights_bicubic_cantods025'',    ''V'' , '''''
-              sn_qsr: '''qsr'',   1 , ''dswrf1have-sfc-fc-gauss'',  .true. , .false. , ''yearly''  , ''weights_bilinear_canods025.nc'', '''',   '''''
-              sn_qlw: '''qlw'',   1 , ''dlwrf1have-sfc-fc-gauss'',  .true. , .false. , ''yearly''  , ''weights_bilinear_canods025.nc'', '''',   '''''
-              sn_tair: '''tair'',  1 , ''tmp2m-hgt-fc-gauss'',       .true. , .false. , ''yearly''  , ''weights_bilinear_canods025.nc'', '''',   '''''
-              sn_humi: '''humi'',  1 , ''spfh2m-hgt-fc-gauss'',      .true. , .false. , ''yearly''  , ''weights_bilinear_canods025.nc'', '''',   '''''
-              sn_prec: '''prec'',  1 , ''tprate1have-sfc-fc-gauss'', .true. , .false. , ''yearly''  , ''weights_bilinear_canods025.nc'', '''',   '''''
-              sn_snow: '''snow'',  1 , ''tsrwe1have-sfc-fc-gauss'',  .true. , .false. , ''yearly''  , ''weights_bilinear_canods025.nc'', '''',   '''''
-              sn_slp: '''slp'',   1 , ''prmsl-msl-fc-gauss'',       .true. , .false. , ''yearly''  , ''weights_bilinear_canods025.nc'', '''',   '''''
+              sn_wndi: '''uwnd'',    1 , ''ugrd10m-hgt-fc-gauss'',     .true. , .false. , ''yearly''  , ''weights_bicubic_cantods025'',    ''U'' , '''''
+              sn_wndj: '''vwnd'',    1 , ''vgrd10m-hgt-fc-gauss'',     .true. , .false. , ''yearly''  , ''weights_bicubic_cantods025'',    ''V'' , '''''
+              sn_qsr: '''qsr'',     1 , ''dswrf1have-sfc-fc-gauss'',  .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_qlw: '''qlw'',     1 , ''dlwrf1have-sfc-fc-gauss'',  .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_tair: '''tair'',    1 , ''tmp2m-hgt-fc-gauss'',       .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_humi: '''humi'',    1 , ''spfh2m-hgt-fc-gauss'',      .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_prec: '''precip'',  1 , ''tprate1have-sfc-fc-gauss'', .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_snow: '''snow'',    1 , ''tsrwe1have-sfc-fc-gauss'',  .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_slp: '''slp'',     1 , ''prmsl-msl-fc-gauss'',       .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
             namsbc_apr:
-              sn_apr: '''apr'',   1 , ''prmsl-msl-fc-gauss'',       .true. , .false. , ''yearly''  , ''weights_bilinear_canods025.nc'', '''',   '''''
+              sn_apr: '''apr'',     1 , ''prmsl-msl-fc-gauss'',       .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
             namsbc_rnf:
               sn_rnf: '''runoffs'' ,        3   , ''fout''     ,   .true.    , .false.  , ''yearly''  , '''', '''', '''''
-              sn_cnf: '''runoff_mask.nc'',  0   , ''fout''     ,   .true.    , .false.  , ''yearly''  , '''', '''', '''''
+              sn_cnf: '''runoff_mask.nc'',  0   , ''fout''     ,   .false.    , .true.  , ''yearly''  , '''', '''', '''''
               sn_dep_rnf: '''runoffs'' ,        0.  , ''rodepth''  ,   .false.    , .true.  , ''yearly''  , '''', '''', '''''
             namtsd:
-              sn_tem: '''data_1m_potential_temperature_nomask'',  -12 , ''thetao'' ,  .false. , .true. , ''yearly''  ,    ''''''   , ''''''  , '''''''
-              sn_sal: '''data_1m_salinity_nomask'',               -12 , ''so'' ,      .false. , .true. , ''yearly''  ,    ''''''   , ''''''  , '''''''
+              sn_tem: '''data_1m_potential_temperature_nomask'',  -12 , ''thetao'' ,  .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
+              sn_sal: '''data_1m_salinity_nomask'',               -12 , ''so'' ,      .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
         input_files:
           apr_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
           apr_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
@@ -62,10 +62,10 @@ experiments:
           qsr_yNextYear.nc: jra3q-solar_y\${forcing_year_plus1}.nc
           qsr_yPrevYear.nc: jra3q-solar_y\${forcing_year_minus1}.nc
           runoff_mask.nc: jra3q_runoff_mask.nc
-          #runoffs.nc: runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc
-          #runoffs_yCurrentYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year}.nc
-          #runoffs_yNextYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year_plus1}.nc
-          #runoffs_yPrevYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year_minus1}.nc
+          runoffs.nc: jra3q_runoff_mask.nc
+          runoffs_yCurrentYear.nc: jra3q_runoff_y\${forcing_year}.nc
+          runoffs_yNextYear.nc: jra3q_runoff_y\${forcing_year}.nc
+          runoffs_yPrevYear.nc: jra3q_runoff_y\${forcing_year}.nc
           slp_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
           slp_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
           slp_yPrevYear.nc: jra3q-P_y\${forcing_year_minus1}.nc
@@ -82,9 +82,9 @@ experiments:
           vwnd_yCurrentYear.nc: jra3q-V10_y\${forcing_year}.nc
           vwnd_yNextYear.nc: jra3q-V10_y\${forcing_year_plus1}.nc
           vwnd_yPrevYear.nc: jra3q-V10_y\${forcing_year_minus1}.nc
-          weights_bicubic_cantods025.nc: weights_bicubic_jra3q_2_cantods025.nc
-          weights_bilinear_cantods025.nc: weights_bilinear_jra3q_2_cantods025.nc
+          weights_bicubic_cantods025.nc: weights_bicubic_jra3q_2_eorca025.nc
+          weights_bilinear_cantods025.nc: weights_bilinear_jra3q_2_eorca025.nc
         forcing:
           atmos_forcing:
-            iaf_year_offset: '1993'
+            iaf_year_offset: '1992'
             iaf_loop_year: '2020'
