@@ -15,6 +15,7 @@ experiments:
     supported_models:
       - CanNEMO6-0-MR_p1-CMOC
       - CanNEMO6-0-MR_p1-CANOE
+      - CanNEMO6-0-C_p1
     postproc_profile: postproc_omip-bgc
     components:
       CanNEMO:
