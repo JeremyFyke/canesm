@@ -46,12 +46,12 @@ experiments:
           humi_yCurrentYear.nc: jra3q-Q2m_y\${forcing_year}.nc
           humi_yNextYear.nc: jra3q-Q2m_y\${forcing_year_plus1}.nc
           humi_yPrevYear.nc: jra3q-Q2m_y\${forcing_year_minus1}.nc
-          obc_southA_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year}.nc
-          obc_southA_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_plus1}.nc
-          obc_southA_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_minus1}.nc
-          obc_southP_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year}.nc
-          obc_southP_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_plus1}.nc
-          obc_southP_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_minus1}.nc
+          obc_atl_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year}.nc
+          obc_atl_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_plus1}.nc
+          obc_atl_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_minus1}.nc
+          obc_pac_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year}.nc
+          obc_pac_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_plus1}.nc
+          obc_pac_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_minus1}.nc
           precip_yCurrentYear.nc: jra3q-total_precip_y\${forcing_year}.nc
           precip_yNextYear.nc: jra3q-total_precip_y\${forcing_year_plus1}.nc
           precip_yPrevYear.nc: jra3q-total_precip_y\${forcing_year_minus1}.nc
@@ -72,7 +72,6 @@ experiments:
           snow_yCurrentYear.nc: jra3q-snow_y\${forcing_year}.nc
           snow_yNextYear.nc: jra3q-snow_y\${forcing_year_plus1}.nc
           snow_yPrevYear.nc: jra3q-snow_y\${forcing_year_minus1}.nc
-          sss_data.nc: urdy_eorca1_sss_phc22.2004_08_03_nomask_js.nc
           tair_yCurrentYear.nc: jra3q-T2m_y\${forcing_year}.nc
           tair_yNextYear.nc: jra3q-T2m_y\${forcing_year_plus1}.nc
           tair_yPrevYear.nc: jra3q-T2m_y\${forcing_year_minus1}.nc
@@ -82,8 +81,8 @@ experiments:
           vwnd_yCurrentYear.nc: jra3q-V10_y\${forcing_year}.nc
           vwnd_yNextYear.nc: jra3q-V10_y\${forcing_year_plus1}.nc
           vwnd_yPrevYear.nc: jra3q-V10_y\${forcing_year_minus1}.nc
-          weights_bicubic_cantods025.nc: weights_bicubic_jra3q_2_eorca025.nc
-          weights_bilinear_cantods025.nc: weights_bilinear_jra3q_2_eorca025.nc
+          weights_bicubic_cantods025.nc: weights_bicubic_jra3q-2-eorca025.nc
+          weights_bilinear_cantods025.nc: weights_bilinear_jra3q-2-eorca025.nc
         forcing:
           atmos_forcing:
             iaf_year_offset: '1992'
