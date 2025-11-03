@@ -3,7 +3,7 @@ models:
     source_id: CanESM6-0-rc1-MR
     variant_id: i1p1f1
     short_name: canesm6-0-MR_p1
-    inherits_from: CanAM6-0-MR_p1
+    inherits_from: CanESM6-0-MR_p1
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
