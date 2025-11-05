@@ -1,11 +1,11 @@
 models:
-  CanESM6-0-C_p1:
+  CanESM6-0-MR-C_p1:
     source_id: CanESM6-0-rc1-MR
     variant_id: i1p1f1
-    short_name: canesm6-0-C_p1
+    short_name: canesm6-0-MR-C_p1
     inherits_from:
       - basemodel
-      - CanAM6-0-C_p1
+      - CanAM6-0-MR-C_p1
       - CanNEMO6-0-MR_p1-CANOE
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
