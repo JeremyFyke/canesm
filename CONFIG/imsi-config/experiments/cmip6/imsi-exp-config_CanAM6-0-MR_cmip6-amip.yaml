@@ -1,5 +1,5 @@
 experiments:
-  CanAM6-0-rc1-MR_cmip6-amip:
+  CanAM6-0-MR_cmip6-amip:
     description: 'CMIP6 amip experiment (full 36 year) for CanESM6, medium resolution, with 5.3 atmospheric physics.'
     experiment_id: amip
     subexperiment_id: none
@@ -11,11 +11,13 @@ experiments:
     end_time: '2014'
     parent_runid: c6a1-amip-dyn-init
     parent_branch_time: 2002_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     ocean_from_initialization: 'on'
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
-      - CanAM6-0-rc1-MR_p1
+      - CanAM6-0-MR_p1
     postproc_profile: postproc_amip
     components:
       CanAM:

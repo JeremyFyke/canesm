@@ -175,3 +175,30 @@ model_options:
           ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFday CFmon day | 
             Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon  
           
+  diag_lvl: 
+    amip-rtd-only: &amip-rtd-only
+      postproc:
+        file_handling: &fh-amip-rtd-only
+          with_del_tser: 0  
+        netcdf_conversion: &nc-amip-rtd-only
+          with_netcdf_conv: 0  
+        canam_diagnostics: &canam-diag-rtd-only
+          with_diag: 0
+          with_time_series: 0
+    omip-rtd-only: &omip-rtd-only
+      postproc:
+        file_handling: &fh-omip-rtd-only
+          <<: *fh-amip-rtd-only
+          lists:
+            canesm_dump_histRS0_suffix_list_ocean:
+              - ''
+        netcdf_conversion: *nc-amip-rtd-only
+        nemo_diagnostics: &nemo-diag-rtd-only
+          with_nemo_diag: 0
+          with_nemo_bgc_diag: 0
+    esm-rtd-only:
+      postproc:
+        file_handling: *fh-omip-rtd-only
+        netcdf_conversion: *nc-amip-rtd-only
+        nemo_diagnostics: *nemo-diag-rtd-only
+        canam_diagnostics: *canam-diag-rtd-only
