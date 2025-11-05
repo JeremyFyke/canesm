@@ -1,0 +1,52 @@
+experiments:
+  cmip6-piClim-control:
+    experiment_id: piClim-control
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    inherits_from: 'cmip6-amip'
+    start_time: '1850'
+    end_time: '1899'
+    parent_runid: restart-canesm5d1rc1-01
+    parent_branch_time: 0001_m12
+    model_type: AMIP
+    supported_models:
+    - canam51_p1
+    postproc_profile: postproc_piclim
+    components:
+      CanAM:
+        namelists:
+          modl.dat:
+            agcm_options:
+              vtaufile_type: 2
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '01850'
+            phys_options:
+              with_solvar: .false.
+            diag_switches:
+              rad_flux_profs: .true.
+              radforce: .true.
+              radforce_scenario: "4XCO2_GHAN"
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -185001
+              conc_ozone_scn_mode: -185001
+              ghg_co2_scn_mode: 18500702
+              ghg_ch4_scn_mode: 18500702
+              ghg_n2o_scn_mode: 18500702
+              ghg_f11_scn_mode: 18500702
+              ghg_f12_scn_mode: 18500702
+              vtau_scn_mode: -185001
+        input_files:
+          HISTOZ_RAD: cmip6_radozone_picontrol_1850_monthly_128_64
+          LNDCVR18502100: uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_1850
+          TRANS: historical_slcf_em_input4mips_1850_1869_clim_v3
+          VTAU: cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4
+      CanCPL:
+        namelists:
+          nl_coupler_par:
+            comm_coupler_par:
+              specified_bc_file: coupler_specified_bc_file_clim
+              specified_bc_type: '1'
+        input_files:
+          coupler_specified_bc_file_clim.nc: td_p2-pictrl_555001-569912_monthly_clim_bc_v1.nc

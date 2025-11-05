@@ -1,0 +1,23 @@
+experiments:
+  cmip6-piClim-4xCO2:
+    experiment_id: piClim-4xCO2
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    inherits_from: 'cmip6-piClim-control'
+    start_time: '1850'
+    end_time: '1899'
+    parent_runid: restart-canesm5d1rc1-01
+    parent_branch_time: 0001_m12
+    model_type: AMIP
+    supported_models:
+    - canam51_p1
+    postproc_profile: postproc_piclim
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              co2_mult: '4.0'
+            diag_switches:
+              radforce_scenario: "GHAN"
