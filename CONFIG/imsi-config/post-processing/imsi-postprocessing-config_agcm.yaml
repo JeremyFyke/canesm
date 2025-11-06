@@ -1,24 +1,34 @@
 post-processing:
   postproc_agcm:
     inherits_from: postproc_common
+    runtime_diagnostics:
+      with_rtd: 1        # do AGCM rtds
+      rtd_xtrachem: 'on' # =on to save some extra chemistry rtds
+      rtd_ssvars: 'off'  # =on to save rtd stats from ss files.
+      rtd_sstrac: 'off'  # =on to save rtd tracers from ss files.
     canam_diagnostics:
-      with_diag: 1
-      with_gcmpak: 1
-      with_fst2cccma: 1
-      with_time_series: 1
-      diag2ts_prefix_list: dc
-      diag2ts_suffix_list: gp zp tp
-      nprocs_rebuild_agcm_tiles: '80'
-      agcm_diag_parallel: 1
+      with_diag: 1           # include creation of AGCM diagnostic
+      with_gcmpak: 1         # repack AGCM history files
+      with_fst2cccma: 1 
+      with_time_series: 1    # include creation of AGCM time series files
+      diag2ts_prefix_list: dc          # for time-series creation
+      diag2ts_suffix_list: gp zp tp    # for time-series creation
+      nprocs_rebuild_agcm_tiles: '80'  # number of parallel processes in rebuild task
+      agcm_diag_parallel: 1            # run AGCM diagnostic for all months in parallel
       diag_uxxx: dc
       AWK: awk
+      # canam_diag_decks = List of AGCM diagnostic decks to run.  They will be merged by the script make_merged_diag_deck
       canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh
         xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh
         epflux_cmip6.sh gwdiag_cmip6.sh cleanall.sh
       allow_candiag_deck_failures: 'yes'
-      year_offset: 0
+      year_offset: 0 
       nsavesgw_per_day: '   4'
-      nbands: '0'
+      nbands: '0'  # to process all zonal wavenumbers (k) within epflux_cmip6.dk
+      # daily data tiers (default tier is "1")
+      # 0: exit, i.e., not output daily files
+      # 1: all 2-D variables requested for CMIP6, saved in _dd file
+      # 2: all 3-D and zonal mean variables on pressure levels, saved in _dp and _dx files
       daily_cmip6_tiers: 1 2
       canam_diag_trac: ' BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4 '
       stat2nd: 'off'
@@ -26,14 +36,14 @@ post-processing:
       classic_rtd_env_command: source activate \${CCCMA_CONDA_ENV_PATH}/py3-classic-rtd_v2
       gcmtsav: 'on'
       gcm2plus: 'on'
-      wxstats: 'on'
-      splitfiles: 'off'
-      vorstat: 'on'
-      gssave: 'on'
-      spsave: 'off'
-      gpxsave: 'on'
-      dxsave: 'off'
-      nocleanup: 'off'
+      wxstats: 'on'      # =on to perform diagnostics on omega (dp/dt)
+      splitfiles: 'off'  # set it to off if model history files are already split
+      vorstat: 'on'      # =on to compute VORT/DIV on pressure levels
+      gssave: 'on'       # =on to save subdaily main prognostic gridded variables on eta levels (in gpintstats2.sh)
+      spsave: 'off'      # =on to save subdaily main prognostic spectral variables on pressure levels (in gpintstats2.sh)
+      gpxsave: 'on'      # =on to save subdaily traces on pressure levels (in xstats5.sh)
+      dxsave: 'off'      # =on to save daily zonal (mean) data (in epflux_cmip6.sh and gwdiag_cmip6.sh)
+      nocleanup: 'off'   # =on to deactivate cleanall.sh and leave all subdaily files saved as ${flabel}_* on disk
       lrt: '   63'
       lmt: '   63'
       typ: '    2'
@@ -111,33 +121,41 @@ post-processing:
       p48: '     '
       p49: '     '
       p50: '     '
+      full_cmorization: 'off' #this will control which output_settings file that GEM gets at runtime
     file_handling:
-      lists:
+      lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+        # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_histRS_suffix_list_agcm:
           - agcmrs+months_rs
           - cplrs+months_rs
+        # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_agcm:
           - $canesm_dump_histRS_suffix_list_agcm
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_agcm:
           - gs
           - ss
           - 3h
           - tm
           - cplhist.nc+months_gs
+        # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_diag_suffix_list_agcm:
           - gp
           - xp
           - zp
           - tp
+        # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_agcm:
           - gs
           - cplhist.nc
           - cplhist_riv.nc
           - gem
+        # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_agcm:
           - agcmrs
           - cplrs
           - tracers_info
+        # indicates diagnostic file suffixes to remove after diagnostics are done
         mdeleteDIAG_suffix_list_agcm:
           - gp
           - xp

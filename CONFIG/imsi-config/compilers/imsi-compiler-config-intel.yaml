@@ -48,7 +48,7 @@ compilers:
           - -I.
         INCLUDE_ESMF: []
         INCLUDE_XIOS:
-          - -I\${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/inc
+          - /CanNEMO/nemo/xios-2.6/inc
         BASE_XIOS:
           - -free -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -traceback 
           - -assume buffered_stdout,protect_parens -convert big_endian -r8 -align array64byte
@@ -65,7 +65,8 @@ compilers:
         ESMF: []
         NETCDF: []
         XIOS:
-          - -L\${CANESM_SRC_ROOT}/CanNEMO/nemo/xios-2.6/lib -lxios
+          - /CanNEMO/nemo/xios-2.6/lib
+          - -lxios
         XIOS_C:
           - -lstdc++
     c:

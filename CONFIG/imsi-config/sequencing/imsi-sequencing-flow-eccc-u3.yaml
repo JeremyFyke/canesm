@@ -45,6 +45,7 @@ sequencing:
         convert_agcm_data_format: *ppp8_resources
         regrid_fst2nc: *ppp8_resources
         agcm_runtime_diag: *ppp8_resources
+        canproc_runtime_diag: *ppp8_resources
         ocean_runtime_diag: *ppp8_resources
         agcm_diag: *ppp8_resources
         split_agcm_files: *ppp8_resources
@@ -104,6 +105,7 @@ sequencing:
         convert_agcm_data_format: *ppp8_resources
         regrid_fst2nc: *ppp8_resources
         agcm_runtime_diag: *ppp8_resources
+        canproc_runtime_diag: *ppp8_resources
         agcm_diag: *ppp8_resources
         split_agcm_files: *ppp8_resources
         canproc_diag: *ppp8_resources
@@ -158,6 +160,7 @@ sequencing:
             machine: conrad
             queue: development
         rebuild_ocean_tiles: *ppp8_resources
+        canproc_runtime_diag: *ppp8_resources
         ocean_runtime_diag: *ppp8_resources
         ocean_diag: *ppp8_resources
         split_ocean_files: *ppp8_resources
@@ -188,6 +191,7 @@ sequencing:
         convert_agcm_data_format: *ppp7_resources
         regrid_fst2nc: *ppp7_resources
         agcm_runtime_diag: *ppp7_resources
+        canproc_runtime_diag: *ppp7_resources
         ocean_runtime_diag: *ppp7_resources
         agcm_diag: *ppp7_resources
         split_agcm_files: *ppp7_resources
@@ -241,6 +245,7 @@ sequencing:
         convert_agcm_data_format: *ppp7_resources
         regrid_fst2nc: *ppp7_resources
         agcm_runtime_diag: *ppp7_resources
+        canproc_runtime_diag: *ppp7_resources
         agcm_diag: *ppp7_resources
         split_agcm_files: *ppp7_resources
         canproc_diag: *ppp7_resources
@@ -291,6 +296,7 @@ sequencing:
             machine: moira
             queue: development
         rebuild_ocean_tiles: *ppp7_resources
+        canproc_runtime_diag: *ppp7_resources
         ocean_runtime_diag: *ppp7_resources
         ocean_diag: *ppp7_resources
         split_ocean_files: *ppp7_resources
