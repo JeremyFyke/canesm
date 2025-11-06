@@ -1,0 +1,6 @@
+post-processing:
+  postproc_esm-cmip7:
+    inherits_from:
+      - postproc_esm
+    netcdf_conversion:
+      ncconv_conv_project: CMIP7
