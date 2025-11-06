@@ -174,7 +174,13 @@ model_options:
         netcdf_conversion:
           ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFday CFmon day | 
             Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon  
-          
+      sequencing:
+        sequencing_flow:
+          jobs:
+            netcdf_conv:
+              resources:
+                memory: 80GB 
+
   diag_lvl: 
     amip-rtd-only: &amip-rtd-only
       postproc:
