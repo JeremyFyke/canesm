@@ -11,3 +11,25 @@ for f in $nemo_restart_files; do
         fi
     fi
 done
+
+#TODO: BE CAREFUL NOT TO DELETE ACTUAL REPO FILES!!
+# if DADA, then remove temporary files from the database
+if [[ $dada_run == 1 ]] ; then
+  # loop over years and remove files
+  if FINAL CHUNK ; then
+    # remove all temporary DADA files
+    # delete river forcing
+    # delete sssr
+    # if CanTODS, delete boundary files
+    # atmospheric files are only linked, so do not need to alter (will be deleted when cleaned)
+    # TODO: should atmospheric files be copied for consistency?? Extra step, but useful??
+  else
+    # remove only DADA files from two years prior to current chunk (if they exist)
+    # year prior, current year, and future year could all be reused by subsequent loops
+    # delete river forcing
+    # delete sssr
+    # if CanTODS, delete boundary files
+    # atmospheric files are only linked, so do not need to alter (will be deleted when cleaned)
+    # TODO: should atmospheric files be copied for consistency?? Extra step, but useful??
+  fi
+fi
