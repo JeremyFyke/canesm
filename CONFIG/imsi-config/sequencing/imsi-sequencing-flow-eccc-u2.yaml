@@ -245,9 +245,9 @@ sequencing:
           resources:
             <<: *ppp6_resources
 
-    dada_split_job_flow-hall6:
+    cannemo_dada_split_job_flow-hall6:
       inherits_from: cannemo_split_job_flow-hall6
-      base_flow: dada_split_job_flow
+      base_flow: cannemo_dada_split_job_flow
       jobs:
         dada_wait:
           resources:
@@ -456,9 +456,9 @@ sequencing:
           resources:
             <<: *ppp5_resources
 
-    dada_split_job_flow-hall5:
+    cannemo_dada_split_job_flow-hall5:
       inherits_from: cannemo_split_job_flow-hall5
-      base_flow: dada_split_job_flow
+      base_flow: cannemo_dada_split_job_flow
       jobs:
         dada_wait:
           resources:

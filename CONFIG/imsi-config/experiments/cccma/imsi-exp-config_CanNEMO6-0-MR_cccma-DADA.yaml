@@ -8,8 +8,7 @@ experiments:
     inherits_from: 'CanNEMO6-0-MR_cmip6-omip1'
     start_time: '1700'
     end_time: '2009'
-    model_type: OMIP
-    dada_run: '1'
+    model_type: OMIP-DADA
     parent_runid: omip1-nemo4.2
     parent_branch_time: 1700_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)

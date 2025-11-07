@@ -372,17 +372,25 @@ sequencing:
             processors: '1'
             mpiprocs: ''
             ompthreads: ''
-    dada_split_job_flow:
+    cannemo_dada_split_job_flow:
       inherits_from: cannemo_split_job_flow
-      base_flow: dada_split_job_flow
+      base_flow: cannemo_dada_split_job_flow
       jobs:
         dada_wait:
-          ...
+          jobscript: 
+          depends_on: dada_wait
+          resources:
+            memory: 1MB
+            wallclock: '360'
+            nodes: ''
+            processors: ''
+            mpiprocs: ''
+            ompthreads: ''
         dada_run_prep:
           jobscript: 
-          depends_on: [dada_run_prep,dada_wait]
+          depends_on: dada_run_prep
           resources:
-            memory: 8GB
+            memory: 2GB
             wallclock: '360'
             nodes: ''
             processors: ''
