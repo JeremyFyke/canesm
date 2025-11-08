@@ -30,8 +30,6 @@ machines:
     input_file_database: /space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db
     scratch_dir: /space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/\${USER}
     storage_dir: /space/hall6/sitestore/eccc/crd/ccrn/users/\${USER}
-    setup:
-      src_storage_dir: /home/ords/crd/ccrn/\${USER}/canesm_runs
     resources:
       cores_per_node: 80
       mem_per_node: 512GB
@@ -44,7 +42,6 @@ machines:
           F_UFMTENDIAN: big
           OMP_STACKSIZE: 4G
           LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib/
-          FORT_BUFFERED: 'TRUE'
           CCC_TMPFSDIR: \${PBSTMPFSDIR}
           CANESM_UDUNITS_INSTALL_DIR: /home/scrd102/cccma_libs/udunits-1.12.11
           PYCMOR_DEPS: /home/scrd102/canesm_libs/pycmor_deps
@@ -57,7 +54,6 @@ machines:
           CANAMG_FORCINGS_DIR: /space/hall6/sitestore/eccc/crd/ccrn/forcing/data/canesm_input_data/CanAMg
       environment_commands:
         all:
-          ulimit: '-all -s unlimited || :'
           .  /fs/ssm/main/env/ordenv-boot-20240709.sh > /dev/null 2>&1: ''
           . ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl: ''
           . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2022.1.2/static/inteloneapi-2022.1.2/01: ''
@@ -65,5 +61,4 @@ machines:
           . ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20240402: ''
           . ssmuse-sh -x eccc/cmd/cmds/ext/20220331: ''
           . ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20220509: ''
-          . ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/diag/20220420: ''
           export PATH=${PATH}:${CCCMA_CONDA_PATH}: ''

@@ -23,6 +23,7 @@ models:
           phys_restart_type: fst
           ilev: 49
           USE_SAS: 0
+          AGCM_HXY_RES: 1.0
         namelists:
           canam_settings:
             adjustable_parm:
