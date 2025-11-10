@@ -17,8 +17,8 @@ experiments:
       CanNEMO:
         namelists:
           namelist_cfg:
-            rn_zqt: "2."  # heights of atmospheric variables
-            rn_zU: "10."
+            rn_zqt: '2.'  # heights of atmospheric variables
+            rn_zU: '10.'
             namsbc_blk:
               sn_qsr: '''qsr''         ,        3         , ''SWDN_MOD'',   .true.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
@@ -90,13 +90,13 @@ experiments:
           vwnd_yPrevYear.nc: v_dada_y\${forcing_year_minus1}.nc
         forcing:
           atmos_forcing:
-            dada_parent_run: CanESM5-NEMO4-esm-cannemo6a3-e1
-            dada_parent_path: /fs/site6/eccc/crd/ccrn/users/scrd111/canesm_runs/esm-cannemo6a3-e1/data/nc_output/CMIP6/CCCma/CCCma/CanESM5-NEMO4-esm-cannemo6a3-e1/
-            dada_loop_year: '1350'
-            dada_year_offset: '1299'
-            dada_parent_experiment: piControl
-            dada_parent_ensemble: r1i1p1f1
-            dada_parent_grid: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
-            dada_forcing_freq: 3hr
+            #dada_parent_run: CanESM5-NEMO4-esm-cannemo6a3-e1
+            #dada_parent_path: /fs/site6/eccc/crd/ccrn/users/scrd111/canesm_runs/esm-cannemo6a3-e1/data/nc_output/CMIP6/CCCma/CCCma/CanESM5-NEMO4-esm-cannemo6a3-e1/
+            #dada_loop_year: '1350'
+            #dada_year_offset: '1299'
+            #dada_parent_experiment: piControl
+            #dada_parent_ensemble: r1i1p1f1
+            #dada_parent_grid: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
+            #dada_forcing_freq: 3hr
             iaf_year_offset: '1947'
             iaf_loop_year: '2009'
