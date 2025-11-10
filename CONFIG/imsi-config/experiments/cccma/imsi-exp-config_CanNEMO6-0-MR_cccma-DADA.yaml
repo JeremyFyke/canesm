@@ -17,9 +17,9 @@ experiments:
       CanNEMO:
         namelists:
           namelist_cfg:
-            rn_zqt: '2.'  # heights of atmospheric variables
-            rn_zU: '10.'
             namsbc_blk:
+              rn_zqt: '2.'  # heights of atmospheric variables
+              rn_zU: '10.'
               sn_qsr: '''qsr''         ,        3         , ''SWDN_MOD'',   .true.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
               sn_tair: '''tair''     ,         3         , ''T_10_MOD'',   .true.    ,
