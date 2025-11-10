@@ -17,7 +17,7 @@ experiments:
         namelists:
           namelist_cfg:
             namsbc_blk:
-              rn_zqt: "2."
+              rn_zqt: "2."  # heights of atmospheric variables
               rn_zU: "10."
               sn_wndi: '''uwnd'',    1 , ''ugrd10m-hgt-fc-gauss'',     .true. , .false. , ''yearly''  , ''weights_bicubic_cantods025'',    ''U'' , '''''
               sn_wndj: '''vwnd'',    1 , ''vgrd10m-hgt-fc-gauss'',     .true. , .false. , ''yearly''  , ''weights_bicubic_cantods025'',    ''V'' , '''''
