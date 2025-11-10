@@ -251,10 +251,10 @@ sequencing:
       jobs:
         dada_wait:
           resources:
-          <<: *ppp6_resources
+            <<: *ppp6_resources
         dada_run_prep:
           resources:
-          <<: *ppp6_resources
+            <<: *ppp6_resources
         model_run:
           resources:
             model_run_commands: *omip_model_run_command
@@ -497,10 +497,10 @@ sequencing:
       jobs:
         dada_wait:
           resources:
-          <<: *ppp5_resources
+            <<: *ppp5_resources
         dada_run_prep:
           resources:
-          <<: *ppp5_resources
+            <<: *ppp5_resources
         model_run:
           resources:
             model_run_commands: *omip_model_run_command
