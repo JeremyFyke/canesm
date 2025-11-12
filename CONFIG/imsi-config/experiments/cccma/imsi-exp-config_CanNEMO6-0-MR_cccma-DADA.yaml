@@ -98,7 +98,7 @@ experiments:
             dada_parent_ensemble: r1i1p1f1
             dada_parent_grid: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
             dada_forcing_freq: 3hr
-            dada_env_setup_command: "source activate py3_analysis_v2"
+            DADA_VENV: /home/joi000/envs/juv
             dada_ic_year: 500
             dada_ic_month: 12
             iaf_year_offset: '1947'
