@@ -99,5 +99,7 @@ experiments:
             dada_parent_grid: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
             dada_forcing_freq: 3hr
             dada_env_setup_command: "source activate py3_analysis_v2"
+            dada_ic_year: 500
+            dada_ic_month: 12
             iaf_year_offset: '1947'
             iaf_loop_year: '2009'
