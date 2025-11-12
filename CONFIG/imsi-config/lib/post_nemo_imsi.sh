@@ -12,8 +12,8 @@ for f in $nemo_restart_files; do
     fi
 done
 
-# if DADA, then remove temporary files from the database
-if [[ $experiment == *"DADA"* ]] ; then
+# if a DADA run, then remove temporary files from the database
+if [[ $model_config == "OMIP-DADA" ]] ; then
 
   # if final chunk, delete all files in local database
   if [[ "$inner_loop_end_date" == "$run_end_date" ]] ; then
@@ -22,7 +22,7 @@ if [[ $experiment == *"DADA"* ]] ; then
       # check that it is not a history file or an RTD file
       if [[ $dbFile != "mc_"* ]] && [[ $dbFile != "sc_"* ]] ; then
         # delete file
-        (access tmp.nc ${dbFile/.00*/} && delete tmp.nc) || ( echo "Could not delete $dbFile" && release tmp.nc )
+        (access tmp.nc ${dbFile/.00*/} && delete tmp.nc) #|| ( echo "Could not delete $dbFile" && release tmp.nc )
       fi
     done
   else
@@ -38,8 +38,7 @@ if [[ $experiment == *"DADA"* ]] ; then
     # start by copying imsi_get_input_files (will be modified to identify only the relevant files)
     \cp ${WRK_DIR}/config/imsi_get_input_files.sh imsi_del_input_files.txt
     # delete all lines in that do not access a dada file
-    sed -i '/access/!d' imsi_del_input_files.txt
-    sed -i '/dada/!d' imsi_del_input_files.txt
+    sed -i '/access/!d; /dada/!d' imsi_del_input_files.txt
     # remove all NextYear and PreviousYear files from list (avoid duplication)
     sed -i '/NextYear\|PrevYear/d' imsi_del_input_files.txt
     # remove everything after .nc
@@ -62,7 +61,7 @@ if [[ $experiment == *"DADA"* ]] ; then
           # access the file two years prior to now (if available) and delete it
           lnkm2=${lnkFile/_y${fy}/_y${fym2}}
           release tmp.nc
-          (access tmp.nc ${lnkm2%.*} && delete tmp.nc && echo "Deleted $lnkm2" ) || (echo "Could not delete $lnkm2" && release tmp.nc)
+          (access tmp.nc ${lnkm2%.*} && delete tmp.nc && echo "Deleted $lnkm2" ) #|| (echo "Could not delete $lnkm2" && release tmp.nc)
         fi
       fi
     done < imsi_del_input_files.txt 
