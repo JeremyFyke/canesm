@@ -50,7 +50,7 @@ model_options:
                 processors: '1200'
             rebuild_ocean_tiles:
               resources:
-                memory: 8G
+                memory: 32G
                 wallclock: '180'
             ocean_runtime_diag:
               resources:
@@ -104,7 +104,7 @@ model_options:
                 processors: '792'
             rebuild_ocean_tiles:
               resources:
-                memory: 12G
+                memory: 32G
                 wallclock: '180'
             ocean_runtime_diag:
               resources:
