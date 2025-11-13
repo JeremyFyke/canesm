@@ -29,6 +29,8 @@ machines:
     input_file_database: /home/scrd102/site7/databases/datapath.db
     scratch_dir: /fs/site7/site7eb/\${USER}
     storage_dir: /fs/site7/site7eb/\${USER}
+    setup:
+      src_storage_dir: /home/ords/crd/cccma/\${USER}/canesm_runs
     resources:
       cores_per_node: 256
       mem_per_node: 700GB
