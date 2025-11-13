@@ -1,10 +1,6 @@
 experiments:
   CanNEMO6-0-HR_cmip7-omip2:
     description: 'CCCma omip2 experiment for CanESM6, high resolution, with 5.3 atmospheric physics.'
-    experiment_id: omip2
-    subexperiment_id: none
-    activity_id: OMIP
-    mip_era: CMIP7
     inherits_from: 'CanNEMO6-0-MR_cmip7-omip2'
     supported_models:
       - CanNEMO6-0-HR_p1
