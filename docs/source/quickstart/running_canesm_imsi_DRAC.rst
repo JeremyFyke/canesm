@@ -88,36 +88,40 @@ Specifying SLURM Directives
 Arguments passed to SLURM during the job submissions (model run and postprocessing) can be set by modifying ``imsi_configuration_<runid>.yaml``, and then calling ``imsi config``. The relevant section is under the following keys:
 
 .. code-block:: yaml
-   sequencing:
-     sequencing_flow:
-       jobs:
-         model:
-           resources:
-             directives:
-               - <SLURM directives for model run job>
-         postproc:
-           resources:
-             directives:
-               - <SLURM directives for post processing job>
+
+    sequencing:
+      sequencing_flow:
+        jobs:
+          model:
+            resources:
+              directives:
+                - <SLURM directives for model run job>
+          postproc:
+            resources:
+              directives:
+                - <SLURM directives for post processing job>
 
 Setting the DRAC account
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. note::
+
    You must be granted access by CP4C in order to use the ``rpp-cp4c`` allocation.
 
 Jobs will automatically run under your default group allocation. For some users, this will be for their primary research group and not the CP4C Research Platforms and Portals allocation ``rpp-cp4c``. Users can specify which allocation to use by setting the following SLURM directive:
 
 .. code-block:: yaml
-   - --account=<allocation-name>
+   
+    - --account=<allocation-name>
 
 Configuring email notifications
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Email notifications can be set by adding the following SLURM directives:
 
 .. code-block:: yaml
-   - --mail-type=<mail-option>
-   - --mail-user=<email-address>
+   
+    - --mail-type=<mail-option>
+    - --mail-user=<email-address>
 
 Replace <email-address> above with your email. See the `Slurm documentation <https://slurm.schedmd.com/documentation.html>`_ for a list of values for <mail-option>, but some useful options are ``BEGIN`` (notify you when run begins execution), ``END`` (notify when run ends), ``FAIL`` (notify when run fails), and ``ALL`` (notify `almost` any time Slurm does something).
 
