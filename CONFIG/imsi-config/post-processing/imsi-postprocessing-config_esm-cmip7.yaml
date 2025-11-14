@@ -4,9 +4,9 @@ post-processing:
       - postproc_esm
     netcdf_conversion:
       ncconv_conv_project: CMIP7
-      ncconv_tabs2conv: aerosol-mon-30S-90S aerosol-mon-glb aerosol-mon-nh atmos-mon-30S-90S atmos-mon-ata 
-                        atmos-mon-glb atmos-mon-grl atmosCHEM-mon-30S-90S atmosCHEM-mon-glb land-mon-ata 
-                        land-mon-glb land-mon-grl land-yr-ata land-yr-glb land-yr-grl |
-                        landIce-mon-ata landIce-mon-glb landIce-mon-grl landIce-yr-ata landIce-yr-grl 
-                        ocean-mon-30S-90S ocean-mon-glb ocnBgchem-mon-30S-90S ocnBgchem-mon-glb ocean-yr-glb
-                        seaIce-mon-30S-90S seaIce-mon-glb seaIce-mon-nh seaIce-mon-sh
+      ncconv_tabs2conv: aerosol_mon_30S-90S aerosol_mon_glb aerosol_mon_nh atmos_mon_30S-90S atmos_mon_ata 
+                        atmos_mon_glb atmos_mon_grl atmosCHEM_mon_30S-90S atmosCHEM_mon_glb land_mon_ata 
+                        land_mon_glb land_mon_grl land_yr_ata land_yr_glb land_yr_grl |
+                        landIce_mon_ata landIce_mon_glb landIce_mon_grl landIce_yr_ata landIce_yr_grl 
+                        ocean_mon_30S-90S ocean_mon_glb ocnBgchem_mon_30S-90S ocnBgchem_mon_glb ocean_yr_glb
+                        seaIce_mon_30S_90S seaIce_mon_glb seaIce_mon_nh seaIce_mon_sh
