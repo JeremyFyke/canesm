@@ -14,7 +14,7 @@ experiments:
     components:
       CanAM:
         namelists:
-          model_settings.nml:
+          canam_settings:
             em_scenario_cfgs:
               em_aerosol_scn_mode: -1
               em_co2_scn_mode: 0
@@ -28,13 +28,15 @@ experiments:
               vtaufile_type: 2
             CTEM_PARAMS:
               lndcvrmod: '12345'
+            phys_options:
+              with_solvar: .true.
+              phys_init_mode: .false.
+          classic_settings:
             job_options:
               transientPOPD: .true.
               transientDEP: .true.
               transientFER: .true.
-            phys_options:
-              with_solvar: .true.
-              phys_init_mode: .false.
+          gem_settings.nml:
             gem_cfgs:
               phy_rstr_anydate_l: .true.
         input_files:
