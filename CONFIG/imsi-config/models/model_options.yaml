@@ -179,8 +179,8 @@ model_options:
           jobs:
             netcdf_conv:
               resources:
-                memory: 80GB
-          
+                memory: 80GB 
+
   diag_lvl: 
     amip-rtd-only: &amip-rtd-only
       postproc:
