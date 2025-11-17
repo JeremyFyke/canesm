@@ -1,5 +1,5 @@
 post-processing:
-  postproc_omip:
+  postproc_omip-HR:
     inherits_from: postprocessing-config_omip
     file_handling:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
