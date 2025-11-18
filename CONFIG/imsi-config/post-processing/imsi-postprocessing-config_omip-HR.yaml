@@ -1,6 +1,6 @@
 post-processing:
   postproc_omip-HR:
-    inherits_from: postprocessing-config_omip
+    inherits_from: postproc_omip
     file_handling:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
         # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
