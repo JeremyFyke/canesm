@@ -32,3 +32,4 @@ shell_config:
   model: '{{model_filename_prefix}}'
   model_rs: '{{model_rs_filename_prefix}}'
   IMSI_VENV: '{{imsi_venv}}'
+  SEQ_EXP_HOME: '{{work_dir}}/sequencer'

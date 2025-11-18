@@ -168,17 +168,17 @@ contains
         end if
       end if
       !
-      if (FI(I) > 0. .and. ZSNOW(I) > 0.0001 .and. &
-          RHOSNO(I) < (RHOMAX(I) - 0.01)) then
-        RHOOLD = RHOSNO(I)
-        RHOSNO(I) = (RHOSNO(I) - RHOMAX(I)) * EXP( - 0.01 * DELT / 3600.0) + &
-                    RHOMAX(I)
-        ZSNOW(I) = ZSNOW(I) * RHOOLD / RHOSNO(I)
-        HCPSNO(I) = HCPICE * RHOSNO(I) / RHOICE + HCPW * WSNOW(I) / &
-                    (RHOW * ZSNOW(I))
+      if (FI(I) > 0. .and. ZSNOW(I) > 0.0001) then
+         if (RHOSNO(I) < (RHOMAX(I) - 0.01)) then
+            RHOOLD = RHOSNO(I)
+            RHOSNO(I) = (RHOSNO(I) - RHOMAX(I)) * EXP( - 0.01 * DELT / 3600.0) + &
+                        RHOMAX(I)
+            ZSNOW(I) = ZSNOW(I) * RHOOLD / RHOSNO(I)
+            HCPSNO(I) = HCPICE * RHOSNO(I) / RHOICE + HCPW * WSNOW(I) / &
+                         (RHOW * ZSNOW(I))
+         end if
+         if (ALBSNO(I) < 0.49 .or. ALBSNO(I) > 1.0) IPTBAD = I
       end if
-      if ((ALBSNO(I) < 0.49 .or. ALBSNO(I) > 1.0) .and. &
-          ZSNOW (I) > 0. .and. FI(I) > 0.)               IPTBAD = I
     end do ! loop 100
     !
     if (IPTBAD /= 0) then

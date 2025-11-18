@@ -143,7 +143,7 @@ module classicParams
   ! Relative tolerances to work with 32-bit mode. It seems the tolerance of 0.5 Kg C for a whole grid cell
   ! is too much for 32 bit to preserve. In addition, we need to a use a similar tolerance for denstities as wel.
   real, parameter :: rel_tolerance_amount = 1.5E-03
-  real, parameter :: rel_tolerance_density = 1.0E-06 
+  real, parameter :: rel_tolerance_density = 1.5E-03
 
   ! YW May 12, 2015 in peatland the C balance gap reaches 0.00016.
   real, parameter  :: tolrnce1 = 0.5      !< kg c, tolerance of total c balance (FOR LUC)
@@ -277,6 +277,9 @@ module classicParams
   real :: ALVSO  !< Visible albedo of organic matter (-)
   real :: ALIRO  !< Near-infrared albedo of organic matter (-)
   real :: ALBRCK !< Albedo of rock (-)
+
+  real, parameter :: SNOWCAP_ICE  = 10.0        !< maximum snow thickness over ice sheets  (m)
+  real, parameter :: SNOWCAP_LAND = SNOWCAP_ICE !< maximum snow thickness over land (inc. ice sheets) (m)
 
   real, dimension(18,4,2)  :: GROWYR !< The crop growth descriptor array (see calcLandSurfParams.f90 for description)
   real, dimension(ican)  :: ZORAT   !< the ratio of the roughness length for momentum to the roughness length for heat

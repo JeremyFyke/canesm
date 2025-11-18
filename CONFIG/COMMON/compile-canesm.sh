@@ -164,18 +164,22 @@ case $optimization_level in
     'debug'|'none')
         MAKE_CMD="make DEBUG=1"
         nemo_opt_suffix="-debug"
+        xios_mode="--debug"
         ;;
     'debug-lite')
         MAKE_CMD="make DEBUGLITE=1"
         nemo_opt_suffix="-debug-lite"
+        xios_mode="--dev"
         ;;
     'repro')
         MAKE_CMD="make REPRO=1"
         nemo_opt_suffix="-repro"
+        xios_mode="--dev"
         ;;
     'opt'|'default')
         MAKE_CMD="make OPT=1"
         nemo_opt_suffix=""
+        xios_mode="--prod"
         ;;
     *)
         echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
@@ -319,7 +323,7 @@ fi
 # Compile CanNEMO
 #-----------------
 if (( compile_nemo == 1 )) ; then
-    (( nemo_use_xios_server == 1 )) && echo "Compiling CanNEMO+XIOS..." || echo "Compiling CanNEMO..."
+    echo "Compiling CanNEMO+XIOS..."
     # build array of arguments for build-nemo
     #   -> array needed to handle space delimited list that may come from add_key/del_key
     NEMO_repo_path=${canesm_src}/CanNEMO
@@ -333,7 +337,8 @@ if (( compile_nemo == 1 )) ; then
     nemo_opts+=(    cfg=${CanNEMO_CONFIG} )
     nemo_opts+=(    nemo_arch=${nemo_arch} )
     nemo_opts+=( util_arch=${WRK_DIR}/config/make.template.${COMPILER} )
-    nemo_opts+=( xios_comp_np=8 xios_arch=$xios_arch xios_comp=$nemo_use_xios_server )
+    nemo_opts+=( xios_arch=${xios_arch} xios_mode=${xios_mode} )
+    nemo_opts+=( xios_comp_np=8 xios_server=$nemo_use_xios_server )
     [[ -n "$nemo_add_cpp_keys" ]] && nemo_opts+=( add_key="${nemo_add_cpp_keys}" )
     [[ -n "$nemo_del_cpp_keys" ]] && nemo_opts+=( del_key="${nemo_del_cpp_keys}" )
     (( clean_compile == 1 ))      && nemo_opts=( "-f" "${nemo_opts[@]}")
