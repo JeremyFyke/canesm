@@ -80,7 +80,6 @@ experiments:
           snow_yNextYear.nc: prsn_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
           snow_yPrevYear.nc: prsn_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
           sss_data.nc: sos_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_195501-201212-clim.nc
-          subbasins.nc: urgs_eorca1_subbasins.nc
           tair10m_yCurrentYear.nc: tas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
           tair10m_yNextYear.nc: tas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
           tair10m_yPrevYear.nc: tas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
