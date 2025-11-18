@@ -31,3 +31,9 @@ experiments:
           n_fertilizer_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
           population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_1850.fst
           vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst
+      CanCPL:
+        namelists:
+          nl_coupler_par:
+            comm_coupler_horz_dims:
+               nlat_a: 217
+               nlon_a: 593

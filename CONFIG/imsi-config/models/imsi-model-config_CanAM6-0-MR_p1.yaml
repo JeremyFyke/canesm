@@ -10,8 +10,8 @@ models:
     components:
       CanAM:
         exec: maingemdm
-        config: CanAM6_YY1_AMIP
-        config_dir: models/atm/CanAM6_YY1_AMIP
+        config: CanAM6_YY100_AMIP
+        config_dir: models/atm/CanAM6_YY100_AMIP
         resources:
           mpiprocs: 352
           ompthreads: 1
