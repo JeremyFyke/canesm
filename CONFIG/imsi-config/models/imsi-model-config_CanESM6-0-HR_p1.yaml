@@ -12,13 +12,10 @@ models:
     repository_tag: v6.0-rc1.0
     components:
       CanAM:
-        config: CanAM6_YY1_CLASSIC
-        config_dir: models/atm/CanAM6_YY1_CLASSIC
-        resources:
-          mpiprocs: 352
-          ompthreads: 1
+        config: CanAM6_YY1_AMIP
+        config_dir: models/atm/CanAM6_YY1_AMIP
         namelists:
-          model_settings.nml:
+          canam_settings:
             adjustable_parm:
               ap_facacc: 8.0
             em_scenario_cfgs:
@@ -70,8 +67,7 @@ models:
               nn_fsbc: '4' 
               nn_fwb: '0'         
             namsbc_rnf:
-              sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
-                .true. , ''yearly''  , '''', '''', '''' '
+              ln_rnf_depth: .true.
               sn_dep_rnf: '''runoffs''   ,         0.        , ''rodepth'' ,   .false.    ,
                 .true. , ''yearly'' , ''''       , ''''       , '''' '
           namelist_top_cfg:

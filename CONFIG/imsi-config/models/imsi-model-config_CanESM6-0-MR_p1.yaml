@@ -12,10 +12,10 @@ models:
     repository_tag: v6.0-rc1.0
     components:
       CanAM:
-        config: CanAM6_YY1_CLASSIC
-        config_dir: models/atm/CanAM6_YY1_CLASSIC
+        config: CanAM6_YY1_AMIP
+        config_dir: models/atm/CanAM6_YY1_AMIP
         namelists:
-          model_settings.nml:
+          canam_settings:
             em_scenario_cfgs:
               em_co2_scn_mode: '-185001'
       CanCPL:
@@ -60,6 +60,7 @@ models:
               nn_fsbc: '3'                                 
               nn_fwb: '0'         
             namsbc_rnf:
+              ln_rnf_depth: .true.
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''' '
               sn_dep_rnf: '''runoffs''   ,         0.        , ''rodepth'' ,   .false.    ,

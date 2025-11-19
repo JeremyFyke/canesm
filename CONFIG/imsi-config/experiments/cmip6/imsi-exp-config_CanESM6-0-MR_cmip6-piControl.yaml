@@ -19,10 +19,11 @@ experiments:
     supported_models:
       - CanESM6-0-MR_p1
       - CanESM6-0-HR_p1
+      - CanESM6-0-MR-C_p1
     components:
       CanAM:
         namelists:
-          model_settings.nml:
+          gem_settings.nml:
             gem_cfgs:
               phy_rstr_anydate_l: .true.
         input_files:
