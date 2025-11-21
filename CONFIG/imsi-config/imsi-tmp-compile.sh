@@ -112,12 +112,7 @@ function determine_required_compilation(){
         # only use the config if the user hasn't defined the compilation explicitly at the CLI
         case $config in
             ESM)  compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1 ;;
-            AMIP) if (( USE_SAS == 1 )) ; then
-                     compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1  
-                  else
-                     compile_agcm=1; compile_coupler=0; compile_candiag=1; compile_nemo=0  
-                  fi
-                  ;;
+            AMIP) compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=0 ;;
             OMIP) compile_agcm=0; compile_coupler=0; compile_candiag=0; compile_nemo=1 ;;
             *) >&2 echo "Unsupported config!"; exit 1 ;;
         esac
@@ -361,17 +356,12 @@ function check_CanAM_compilation_and_store_execs(){
 }
 
 function compile_CanCPL(){
-    local files2combine_into_template
     local full_template
     local cpl_build_dir
 
     # set local vars
-    files2combine_into_template="$WRK_DIR/config/compilation_template $WRK_DIR/config/CanAM/compilation/mkmf.template"
-    full_template="$WRK_DIR/config/CanCPL/compilation/mkmf.template.with_flags"
+    full_template="$WRK_DIR/config/mkmf.template"
     cpl_build_dir="$canesm_src/CanCPL/build"
-
-    # generate full template file (overwriting if already present)
-    cat $files2combine_into_template > $full_template
 
     # build!
     cd $cpl_build_dir
