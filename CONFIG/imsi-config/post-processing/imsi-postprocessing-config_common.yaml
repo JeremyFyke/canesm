@@ -2,7 +2,6 @@ post-processing:
   postproc_common:
     inherits_from: ''
     with_postprocessing: 1
-    full_cmorization: 'off'
     float1: 'on'
     netcdf_conversion:
       with_netcdf_conv: '1'             # whether or not to run cmorization
@@ -17,8 +16,8 @@ post-processing:
       ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
       ncconv_exptab_commit: ''
       ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt
-      ncconv_user_table: cccma_user_input.json
-      ncconv_override_license: ^.*$
+      ncconv_user_table: cccma_user_input_CMIP6.json
+      # ncconv_override_license: ^.*$   # remove?
       ncconv_conv_project: CMIP6
       ncconv_diagnostics_pipeline: CanDIAG   #diag pipeline that ncconv should pull from: CanDIAG | CanPROC
       # ncconv_tabs2conv -> space delimited list of tables to convert. If left empty, the conv code will attempt to convert all CMOR tables.
