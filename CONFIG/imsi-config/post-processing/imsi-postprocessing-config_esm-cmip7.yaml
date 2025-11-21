@@ -3,6 +3,7 @@ post-processing:
     inherits_from:
       - postproc_esm
     netcdf_conversion:
+      add_cccma_vars: '0'  #we don't have any vars yet to add to CMIP7
       ncconv_user_table: cccma_user_input_CMIP7.json
       ncconv_conv_project: CMIP7
       ncconv_drs_specs: 'MIP-DRS7'   # this path is needed in ncconv.sh for cmip7. need to assess the need for this
