@@ -180,6 +180,7 @@ model_options:
             netcdf_conv:
               resources:
                 memory: 80GB
+                
     full_cmorization_cmip7:
       postproc:
         canam_diagnostics:
