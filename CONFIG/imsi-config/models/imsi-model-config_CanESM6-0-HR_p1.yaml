@@ -59,7 +59,7 @@ models:
         namelists:
           namelist_cfg:
             namsbc:
-              nn_fsbc: '4' 
+              nn_fsbc: '6' 
               nn_fwb: '0'         
             namsbc_rnf:
               ln_rnf_depth: .true.
