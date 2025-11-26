@@ -48,10 +48,8 @@ experiments:
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''''
             namtsd:
-              sn_tem: '''data_1m_potential_temperature_nomask'',     -1.     ,''votemper'',   .true.    ,
-                .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
-              sn_sal: '''data_1m_salinity_nomask''             ,     -1.     ,''vosaline''   ,   .true.    ,
-                .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
+              sn_tem: '''data_1m_temperature'' ,     -12.         ,''temperature'',   .true.   , .true. , ''yearly''  ,    ''''            ,   ''''    ,    '''' '
+              sn_sal: '''data_1m_salinity''    ,     -12.         ,''salinity''   ,   .true.   , .true. , ''yearly''  ,    ''''            ,   ''''    ,    '''' '
           namelist_trc_cfg: {}
           namelist_trc_ref: {}
           namelist_top_cfg:
@@ -86,7 +84,7 @@ experiments:
           snow_yCurrentYear.nc: urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y\${forcing_year}.nc
           snow_yNextYear.nc: urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y\${forcing_year_plus1}.nc
           snow_yPrevYear.nc: urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y\${forcing_year_minus1}.nc
-          sss_data.nc: urdy_eorca1_sss_phc22.2004_08_03_nomask_js.nc
+          sss_data.nc: urgs_eorca1_omip1_sss_woav2013v2.nc
           subbasins.nc: urgs_eorca1_subbasins.nc
           tair10m_yCurrentYear.nc: urdy_eorca1_corev2_t_10_nomask_js_y\${forcing_year}.nc
           tair10m_yNextYear.nc: urdy_eorca1_corev2_t_10_nomask_js_y\${forcing_year_plus1}.nc
