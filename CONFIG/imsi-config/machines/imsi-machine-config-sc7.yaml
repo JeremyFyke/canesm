@@ -14,9 +14,9 @@ machines:
       mpi_exec: mpirun
     canam_rtd_staging_dir: /home/scrd102/rtd_files/canam
     cannemo_rtd_staging_dir: /home/scrd102/rtd_files/cannemo
-    input_file_database: /home/scrd102/site7/databases/datapath.db
-    scratch_dir: /fs/site7/site7eb/\${USER}
-    storage_dir: /fs/site7/site7eb/\${USER}
+    input_file_database: /home/scrd106/forcing_site7/databases/datapath.db
+    scratch_dir: /space/hall7/sitestore/eccc/crd/cccma/users/\${USER}
+    storage_dir: /space/hall7/sitestore/eccc/crd/cccma/users/\${USER}
     resources:
       cores_per_node: 256
       mem_per_node: 700GB
