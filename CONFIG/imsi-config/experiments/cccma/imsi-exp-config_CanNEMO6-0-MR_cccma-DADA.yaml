@@ -20,27 +20,27 @@ experiments:
             namsbc_blk:
               rn_zqt: '2.'  # heights of atmospheric variables
               rn_zU: '10.'
-              sn_qsr: '''qsr''         ,        3         , ''SWDN_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_tair: '''tair''     ,         3         , ''T_10_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_humi: '''humi''     ,         3         , ''Q_10_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_prec: '''precip''      ,        3         , ''TPRECIP'' ,   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_wndi: '''uwnd''     ,         3         , ''U_10_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , ''Uwnd'', '''''
-              sn_wndj: '''vwnd''     ,         3         , ''V_10_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , ''Vwnd'', '''''
-              sn_qlw: '''qlw''         ,        3         , ''LWDN_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_snow: '''snow''        ,        3         , ''SNOW''    ,   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_slp: '''slp''          ,          3        , ''SLP''     ,    .true.    ,
-                .false. , ''yearly''  , ''''        , ''''           , '''' '
+              sn_qsr: '''qsr''         ,        3         , ''rsds'',   .true.    ,
+                .false. , ''yearly''  , ''weights_bil'' , '''', '''''
+              sn_tair: '''tair''     ,         3         , ''tas'',   .true.    ,
+                .false. , ''yearly''  , ''weights_bil'' , '''', '''''
+              sn_humi: '''humi''     ,         3         , ''huss'',   .true.    ,
+                .false. , ''yearly''  , ''weights_bil'' , '''', '''''
+              sn_prec: '''precip''      ,        3         , ''pr'' ,   .true.    ,
+                .false. , ''yearly''  , ''weights_bil'' , '''', '''''
+              sn_wndi: '''uwnd''     ,         3         , ''uas'',   .true.    ,
+                .false. , ''yearly''  , ''weights_bic'' , ''Uwnd'', '''''
+              sn_wndj: '''vwnd''     ,         3         , ''vas'',   .true.    ,
+                .false. , ''yearly''  , ''weights_bic'' , ''Vwnd'', '''''
+              sn_qlw: '''qlw''         ,        3         , ''slds'',   .true.    ,
+                .false. , ''yearly''  , ''weights_bil'' , '''', '''''
+              sn_snow: '''snow''        ,        3         , ''pr''    ,   .true.    ,
+                .false. , ''yearly''  , ''weights_bil'' , '''', '''''
+              sn_slp: '''slp''          ,          3        , ''ps''     ,    .true.    ,
+                .false. , ''yearly''  , ''weights_bil''        , ''''           , '''' '
             namsbc_apr:
-              sn_apr: ' ''apr''          ,          3        , ''SLP''     ,    .true.    ,
-                .false. , ''yearly''  , ''''        , ''''           , '''' '
+              sn_apr: '''apr''          ,          3        , ''ps''     ,    .true.    ,
+                .false. , ''yearly''  , ''weights_bil''        , ''''           , '''' '
             namsbc_ssr:
               ln_rnf_depth: .false. # for now DADA doesn't handle rivers properly and so requires that there be no depth
             namsbc_rnf:
@@ -78,9 +78,9 @@ experiments:
           slp_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
           slp_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc
           slp_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc
-          snow_yCurrentYear.nc: prec_dada_y\${forcing_year}.nc
-          snow_yNextYear.nc: prec_dada_y\${forcing_year_plus1}.nc
-          snow_yPrevYear.nc: prec_dada_y\${forcing_year_minus1}.nc
+          snow_yCurrentYear.nc: snow_dada_y\${forcing_year}.nc
+          snow_yNextYear.nc: snow_dada_y\${forcing_year_plus1}.nc
+          snow_yPrevYear.nc: snow_dada_y\${forcing_year_minus1}.nc
           tair_yCurrentYear.nc: tair_dada_y\${forcing_year}.nc
           tair_yNextYear.nc: tair_dada_y\${forcing_year_plus1}.nc
           tair_yPrevYear.nc: tair_dada_y\${forcing_year_minus1}.nc
@@ -90,6 +90,8 @@ experiments:
           vwnd_yCurrentYear.nc: v_dada_y\${forcing_year}.nc
           vwnd_yNextYear.nc: v_dada_y\${forcing_year_plus1}.nc
           vwnd_yPrevYear.nc: v_dada_y\${forcing_year_minus1}.nc
+          weights_bil.nc: joi_weights_bil_canam-2-eorca1.nc
+          weights_bic.nc: joi_weights_bic_canam-2-eorca1.nc
         forcing:
           atmos_forcing:
             dada_parent_run: CanESM5-NEMO4-esm-cannemo6a3-e1
