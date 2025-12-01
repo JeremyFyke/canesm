@@ -55,8 +55,8 @@ experiments:
           apr_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
           apr_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc
           apr_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc
-          data_1m_temperature_nomask: dada_ic_temperature.nc
-          data_1m_salinity_nomask: dada_ic_salinity.nc
+          data_1m_temperature_nomask.nc: dada_ic_temperature.nc
+          data_1m_salinity_nomask.nc: dada_ic_salinity.nc
           humi_yCurrentYear.nc: humi_dada_y\${forcing_year}.nc
           humi_yNextYear.nc: humi_dada_y\${forcing_year_plus1}.nc
           humi_yPrevYear.nc: humi_dada_y\${forcing_year_minus1}.nc
@@ -69,10 +69,10 @@ experiments:
           qsr_yCurrentYear.nc: qsr_dada_y\${forcing_year}.nc
           qsr_yNextYear.nc: qsr_dada_y\${forcing_year_plus1}.nc
           qsr_yPrevYear.nc: qsr_dada_y\${forcing_year_minus1}.nc
-          runoffs.nc: rvr_dada.masked
-          runoffs_yCurrentYear.nc: rvr_dada.masked_y\${forcing_year}.nc
-          runoffs_yNextYear.nc: rvr_dada.masked_y\${forcing_year}.nc
-          runoffs_yPrevYear.nc: rvr_dada.masked_y\${forcing_year}.nc
+          runoffs.nc: rvr_dada.masked.nc
+          runoffs_yCurrentYear.nc: ""#rvr_dada.masked_y\${forcing_year}.nc
+          runoffs_yNextYear.nc: "" #rvr_dada.masked_y\${forcing_year}.nc
+          runoffs_yPrevYear.nc: "" #rvr_dada.masked_y\${forcing_year}.nc
           slp_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
           slp_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc
           slp_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc
