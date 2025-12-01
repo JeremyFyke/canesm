@@ -41,6 +41,8 @@ experiments:
             namsbc_apr:
               sn_apr: ' ''apr''          ,          3        , ''SLP''     ,    .true.    ,
                 .false. , ''yearly''  , ''''        , ''''           , '''' '
+            namsbc_ssr:
+              ln_rnf_depth: .false. # for now DADA doesn't handle rivers properly and so requires that there be no depth
             namsbc_rnf:
               sn_rnf: '''runoffs''       ,        -1         , ''friver''  ,   .true.    ,
                 .true. , ''yearly''  , '''', '''', '''''
