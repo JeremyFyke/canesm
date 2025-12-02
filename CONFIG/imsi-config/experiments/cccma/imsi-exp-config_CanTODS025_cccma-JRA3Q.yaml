@@ -46,9 +46,9 @@ experiments:
           humi_yCurrentYear.nc: jra3q-Q2m_y\${forcing_year}.nc
           humi_yNextYear.nc: jra3q-Q2m_y\${forcing_year_plus1}.nc
           humi_yPrevYear.nc: jra3q-Q2m_y\${forcing_year_minus1}.nc
-          obc_atl_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year}.nc
-          obc_atl_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_plus1}.nc
-          obc_atl_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_minus1}.nc
+          obc_atl_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_A26N_cantods025_y\${forcing_year}.nc
+          obc_atl_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_A26N_cantods025_y\${forcing_year_plus1}.nc
+          obc_atl_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_A26N_cantods025_y\${forcing_year_minus1}.nc
           obc_pac_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year}.nc
           obc_pac_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_plus1}.nc
           obc_pac_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_minus1}.nc

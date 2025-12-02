@@ -59,6 +59,7 @@ experiments:
           apr_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc
           data_1m_temperature_nomask.nc: dada_ic_temperature.nc
           data_1m_salinity_nomask.nc: dada_ic_salinity.nc
+          data_ic_template.nc: urdy_eorca1_omip1_ic_nomask_js.nc
           humi_yCurrentYear.nc: humi_dada_y\${forcing_year}.nc
           humi_yNextYear.nc: humi_dada_y\${forcing_year_plus1}.nc
           humi_yPrevYear.nc: humi_dada_y\${forcing_year_minus1}.nc
