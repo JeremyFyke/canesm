@@ -32,9 +32,9 @@ experiments:
                 .false. , ''yearly''  , ''weights_bic'' , ''Uwnd'', '''''
               sn_wndj: '''vwnd''     ,         3         , ''vas'',   .true.    ,
                 .false. , ''yearly''  , ''weights_bic'' , ''Vwnd'', '''''
-              sn_qlw: '''qlw''         ,        3         , ''slds'',   .true.    ,
+              sn_qlw: '''qlw''         ,        3         , ''rlds'',   .true.    ,
                 .false. , ''yearly''  , ''weights_bil'' , '''', '''''
-              sn_snow: '''snow''        ,        3         , ''pr''    ,   .true.    ,
+              sn_snow: '''snow''        ,        3         , ''prsn''    ,   .true.    ,
                 .false. , ''yearly''  , ''weights_bil'' , '''', '''''
               sn_slp: '''slp''          ,          3        , ''ps''     ,    .true.    ,
                 .false. , ''yearly''  , ''weights_bil''        , ''''           , '''' '
