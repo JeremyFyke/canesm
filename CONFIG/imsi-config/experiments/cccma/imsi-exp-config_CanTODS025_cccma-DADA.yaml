@@ -1,5 +1,5 @@
 experiments:
-  CanTODS025_cccma-JRA3Q:
+  CanTODS025_cccma-DADA:
     description: 'CCCma CanTODS experiment with 1/4-degree ocean on modified eORCA025 grid (boundaries at 32N in the Pacific and 26N in the Atlantic). Ocean-only simulation with atmospheric forcing boundary conditions from an existing CanESM run.'
     experiment_id: cantods
     inherits_from: 'CanNEMO6-0-HR_cccma-DADA'

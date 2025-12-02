@@ -1,7 +1,7 @@
 experiments:
-  CanNEMO6-0-MR_cccma-DADA:
+  CanNEMO6-0-HR_cccma-DADA:
     description: 'CCCma ocean-only experiment, high resolution. Atmospheric forcing is derived at run time from an existing CanESM run.'
-    inherits_from: 'CanNEMO6-0-MR_cmip6-omip1-DADA'
+    inherits_from: 'CanNEMO6-0-MR_cccma-DADA'
     supported_models:
       - CanNEMO6-0-HR_p1
     components:
