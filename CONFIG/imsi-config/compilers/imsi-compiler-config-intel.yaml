@@ -136,10 +136,10 @@ compilers:
         - -lnetcdff
     c:
       CC: cc
-  intel-drac-trillium:
+  intel-drac-stdenv2023:
     implementation: intel
     inherits_from: intel-base
-    description: Compiler options on DRAC Trillium
+    description: Compiler options on DRAC with StdEnv/2023 stack
     fortran:
       FC: mpif90
       LD: mpif90

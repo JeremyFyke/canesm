@@ -9,3 +9,5 @@ sites:
   - niagara
   drac-trillium:
   - trillium
+  drac-fir:
+  - fir
