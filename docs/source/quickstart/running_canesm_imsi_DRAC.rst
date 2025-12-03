@@ -5,16 +5,18 @@
 Overview and resources
 ######################
 
-This document provides instructions for running the CanESM5 model on the DRAC machines launched as a part of the 2025 DRAC Infrastructure Renewal. On these machines, CanESM runs using bare metal (no container). 
+This document provides instructions for running the CanESM5 model on the DRAC machines launched as a part of the 2025 DRAC Infrastructure Renewal. On these machines, CanESM runs using bare metal (no container). In general, the directory paths, software modules, and user interface are the same on each platform.
 
 Support for running CanESM on the updated DRAC machines will be rolled out over 2025-26. The following machines are currently supported:
 
-- Trillium (Scinet, hosted at the University of Toronto)
+- `Trillium <https://docs.alliancecan.ca/wiki/Trillium>`_ (Scinet, hosted at the University of Toronto)
+- `Fir <https://docs.alliancecan.ca/wiki/Fir>`_ (WESTGRID, hosted at Simon Fraser University)
 
 There are plans to support the following machines in the future:
-- Rorqual (Calcul Québec, hosted at the École de technologie supérieure).
-- Fir (hosted at Simon Fraser University)
-- Nibi (SHARCNET, hosted at the University of Waterloo)
+
+- `Rorqual <https://docs.alliancecan.ca/wiki/Rorqual/en>`_ (Calcul Québec, hosted at the École de technologie supérieure).
+- `Nibi <https://docs.alliancecan.ca/wiki/Nibi>`_ (SHARCNET, hosted at the University of Waterloo)
+
 
 Activating the imsi python environment
 ##########################################
@@ -41,8 +43,8 @@ Navigate to your scratch space and setup a new piControl run as follows [#f1]_:
     cd $SCRATCH
     imsi setup --repo=https://gitlab.com/cccma/canesm.git --ver=v5.1_cp4c --exp=cmip6-piControl --model=canesm51_p1 --runid=<unique-runid>
 
-where you replace `--ver` and `--exp` as needed. Be sure to specify a unique runid, that won't clash with other
-users, and keep it below about 15 characters. The latest version of imsi will enforce the character limit for runid. Using initials is good. e.g. `--runid=ncs-hist-tst-01` (see guidance below)
+where you replace ``--ver`` and ``--exp`` as needed. Be sure to specify a unique runid, that won't clash with other
+users, and keep it below about 15 characters. The latest version of imsi will enforce the character limit for runid. Using initials is good. e.g. ``--runid=ncs-hist-tst-01`` (see guidance below).
 
 
 Next change into the run directory (named for <runid>) and build the executables:
@@ -68,7 +70,7 @@ Submit the run to the batch queue:
     
     imsi submit
 
-This run will complete a year, and output will appear by year in the `output` directory.
+This run will complete a year, and output will appear by year in the directory ``$SCRATCH/canesm_runs/<runid>/data/``.
 
 Runid Guidance
 ^^^^^^^^^^^^^^
@@ -76,7 +78,9 @@ Runid Guidance
  will be used to differeniate their runs from others. In *general* the chosen
  runids are free form, but there are *some* restrictions, specifically, they
  must contain **only lower case alphanumeric characters [a-z] and [0-9], the
- hyphen "-" and the period "."**
+ hyphen "-" and the period "."**. To check if another user has already used your
+ runid, you can enter it into the `RTD Broswer <http://206.12.97.61:8500/>`_ (see below).
+ If no plot is made, then the runid you entered has not been previously used.
 
     .. warning::
 
@@ -108,7 +112,7 @@ Setting the DRAC account
 
    You must be granted access by CP4C in order to use the ``rpp-cp4c`` allocation.
 
-Jobs will automatically run under your default group allocation. For some users, this will be for their primary research group and not the CP4C Research Platforms and Portals allocation ``rpp-cp4c``. Users can specify which allocation to use by setting the following SLURM directive:
+Jobs will automatically run under your default group allocation, if you have one. For most users, this will be for their primary research group and not the CP4C Research Platforms and Portals allocation ``rpp-cp4c``. Users should specify which allocation to use by setting the following SLURM directive:
 
 .. code-block:: yaml
    
@@ -136,7 +140,7 @@ An interactive webpage called the `RTD Broswer <http://206.12.97.61:8500/>`_ can
 
 netCDF files
 ~~~~~~~~~~~~~~~~~~~~~
-With imsi v0.7 and later, the simulation output files are written to $SCRATCH/canesm_runs/<runid>/data. This differs from previous versions, where the ouput was saved to the case directory ($SCRATCH/<runid>/output).
+With imsi v0.7 and later, the simulation output files are written to ``$SCRATCH/canesm_runs/<runid>/data/``. This differs from previous versions (i.e. v0.3b. used on Niagara), where the ouput was saved to the case directory (``$SCRATCH/<runid>/output``).
 
 The model postprocessing job converts the output files from CCCma format to netCDF, which is a standard format for climate data. The `CanESM Output Tutorial <https://gitlab.com/CP4C/cp4c-docs/-/blob/e7ddb71995951d510992af6303cf6620a14e0483/cp4c-tutorial-apr-2024/canesm_output_tutorial.ipynb>`_ from the 2024 CP4C Workshop provides basic instructions for analyzing the netCDF output.
        

@@ -1,11 +1,6 @@
 Configuration Files
 ===================
 
-Unfortunately, Clint did not have a huge amount of time to add to this page, so it is pretty bare bones.
-Nevertheless, the ``imsi`` dev team, Neil Swart, and Nicolas Lambert are well equipped to elaborate and build on this.
-
-Updated by Mike Morris in August 2025 while porting CanESM5 to DRAC Trillium.
-
 .. contents::
    :local:
    :depth: 2
@@ -28,7 +23,7 @@ imsi
     - Compiler names (e.g. ``mpif90``) 
     - FFLAGS and LDFLAGS passed to the compiler (e.g. ``-qmkl``).
 - ``sequencing/imsi-sequencing-flow-<MACHINE>.yaml``: Machine specific flow definitions for desired model configurations (e.g. coupled model, AGCM).
-    - Model run commands (e.g. ``mpirun`` with specific flags like ``bind-to`` and ``map-by``)
+    - Model run commands (e.g. ``mpirun`` with specific flags like ``bind-to``, ``map-by`` and ``hostfile``)
     - Scheduler directive (e.g. ``ntasks-per-node``, etc.)
 - ``sequencing/imsi_sequencer_config_iss.yaml`` and/or ``sequencing/imsi_sequencer_config_maestro.yaml``: Add the new machine name under ``supported_machines``.
     - ``maestro`` is only used internally within ECCC. DRAC machines use the ``iss`` sequencer. 
@@ -72,7 +67,7 @@ Based on the contraints of the machine you're porting to, you may need to alter 
 
 CanCPL is fully serial and runs on one core. The total number of cores required by the default PE layout is therefore 225 (32x2 + 160 + 1).
 
-This PE layout has been found to work well on internall ECCC machines and on DRAC Niagara (now reaching end-of-life), but it may not be optimal for all machines. In particular, machines that require jobs to use whole nodes with a large number of cores per node. One such machine is DRAC Trillium, which has 192 cores per node. Its resources are used most efficiently by running CanESM5 on 1 node, with fewer tasks (32 + 156 + 1 = 189). Retaining the default PE layout would leave many cores idle during each job. The following changes were applied to the model config files.
+This PE layout has been found to work well on internall ECCC machines and on DRAC Niagara (no longer online), but it may not be optimal for all machines. In particular, machines that require jobs to use whole nodes with a large number of cores per node. One such machine is DRAC Trillium, which has 192 cores per node. Its resources are used most efficiently by running CanESM5 on 1 node, with fewer tasks (32 + 156 + 1 = 189). Retaining the default PE layout would leave many cores idle during each job. The following changes were applied to the model config files.
 
 ``imsi-model-config-canam51_p1.yaml``
 
@@ -142,6 +137,24 @@ The run command is specified in ``imsi-sequencing-flow-<MACHINE>.yml``. Differen
                   rm \${hostfile_canam}
 
 Other machines will likely require different run commands for best results. This is another area that requires some informed experimentation. Ideally, the run command should be designed to work independent of the number of nodes requested for the job.
+
+Postprocessing Sequencing Flow
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~`
+
+On DRAC Niagara and the current SciNet machine DRAC Trillium, users may only request full nodes, so the postprocessing job wastes CPU resources. On the other DRAC machines (Fir, Nibi, and Rorqual), users may request partial nodes. Changing the resource request for postprocessing is easy - simply alter the SLURM directives under ``imsi-sequencing-flow-<MACHINE>.yaml`` for the postprocessing job to request ``--ntasks-per-node=1`` (because there is no MPI for the postprocessing) and ``--cpus-per-task=12`` (because the postprocssing scripts work on data for each month in parallel). 
+
+Node-local scratch
+~~~~~~~~~~~~~~~~~~~~~~
+
+The DRAC machines Rorqual, Fir, and Nibi have SSDs mounted directly on the compute nodes. Doing I/O from this ``localscratch`` space is allegedly faster than from the main "network" scratch file system. To do I/O from this node-mounted temporary storage, set the following key/value pair in ``imsi-machine-config-<MACHINE>.yaml``:
+
+.. code-block:: yaml
+
+   machines:
+     <MACHINE NAME>:
+       scratch_dir: \${SLURM_TMPDIR}
+
+To monitor the job's file I/O, you can use ``squeue --me`` to find the name of the node running your job, and ``ssh`` to that node. The working directory will be under the directory ``/localscratch/``.
 
 config-canesm system
 --------------------
