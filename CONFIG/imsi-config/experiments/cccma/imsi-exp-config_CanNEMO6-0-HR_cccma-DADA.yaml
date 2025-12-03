@@ -7,6 +7,6 @@ experiments:
     components:
       CanNEMO:
         input_files:
-            dada_ic_template: urdy_eorca025_omip1_ic.nc
-            weight_bil.nc: joi_weights_bil_canam-2-eorca025.nc
-            weight_bic.nc: joi_weights_bic_canam-2-eorca025.nc
+            dada_ic_template.nc: urdy_eorca025_omip1_ic.nc
+            weights_bil.nc: joi_weights_bil_canam-2-eorca025.nc
+            weights_bic.nc: joi_weights_bic_canam-2-eorca025.nc
