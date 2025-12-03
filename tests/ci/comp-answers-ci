@@ -22,7 +22,14 @@ RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 DEV_ID=${RUNID}.${DAYS_TO_RUN}days
 CONTROL_ID=${IDENTIFIER}.${DAYS_TO_RUN}days
 DEV_ANSWER_LOCATION=${RUN_DIRECTORY}/answers
-CONTROL_ANSWER_LOCATION=${RUN_DIRECTORY}/CanESM/tests/ci/answers
+# we need to set the name of the repo with a setup run
+# it is always "src" under IMSI; varies with model version under setup-canesm
+if [[ $WITH_IMSI == '1' ]]; then
+    SRC_DIR="src"
+else
+    SRC_DIR="CanESM"
+fi
+CONTROL_ANSWER_LOCATION=${RUN_DIRECTORY}/${SRC_DIR}/tests/ci/answers
 
 # Depending on the config, we only compare certain files - set switches
 case $RUN_CONFIG in
