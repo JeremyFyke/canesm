@@ -191,7 +191,7 @@ if (( comp_ocean == 1 )); then
 
         # # rename them with the run duration for clarity
         for f in $(ls ${stored_answer_dir}/rs_final.state); do
-            mv ${f} ${f/final.state/rs_final.state}.${RUNID}.${DAYS_TO_RUN}days
+            mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
         done
     else
         scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/final.state ${stored_answer_dir}/
