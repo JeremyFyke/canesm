@@ -73,9 +73,9 @@ experiments:
           qsr_yNextYear.nc: qsr_dada_y\${forcing_year_plus1}.nc
           qsr_yPrevYear.nc: qsr_dada_y\${forcing_year_minus1}.nc
           runoffs.nc: rvr_dada.masked.nc
-          runoffs_yCurrentYear.nc: "" #rvr_dada.masked_y\${forcing_year}.nc
-          runoffs_yNextYear.nc: "" #rvr_dada.masked_y\${forcing_year}.nc
-          runoffs_yPrevYear.nc: "" #rvr_dada.masked_y\${forcing_year}.nc
+          runoffs_yCurrentYear.nc: '''' #rvr_dada.masked_y\${forcing_year}.nc
+          runoffs_yNextYear.nc: '''' #rvr_dada.masked_y\${forcing_year}.nc
+          runoffs_yPrevYear.nc: '''' #rvr_dada.masked_y\${forcing_year}.nc
           slp_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
           slp_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc
           slp_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc
@@ -106,5 +106,5 @@ experiments:
             DADA_VENV: /home/joi000/envs/juv
             dada_ic_year: 1001
             dada_ic_month: 1
-            iaf_year_offset: '1947'
-            iaf_loop_year: '2009'
+            #iaf_year_offset: '1947'
+            #iaf_loop_year: '2009'
