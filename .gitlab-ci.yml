@@ -377,7 +377,14 @@ comp-ans-OMIP-imsi:
         WITH_IMSI: '1'
 
 setup-ERROR:
-    <<: *OMIP-imsi_config   #borrow this to get past setup and fail in later stages
+    variables:  #set these sensibly just to get past setup and test failure later
+        IDENTIFIER: error6
+        RUN_CONFIG: CanNEMO6-0-MR_cmip6-omip1
+        RUNMODE: CanNEMO6-0-MR_p1
+        START_YEAR: 1700
+        RESTART_RUNID: omip1-nemo4.2 
+        RESTART_BRANCH_TIME: 1700_m12
+        WITH_IMSI: '1'
     <<: *setup_definition
 
 build-ERROR:
