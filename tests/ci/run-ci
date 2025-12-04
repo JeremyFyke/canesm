@@ -156,7 +156,8 @@ case $RUN_CONFIG in
     *AMIP*) comp_agcm=1; comp_ocean=0; ;;
     *CanAM*) comp_agcm=1; comp_ocean=0; ;;
     *OMIP*) comp_agcm=0; comp_ocean=1; ;;
-    *CanNEMO*) comp_agcm=0; comp_ocean=1; ;; 
+    *CanNEMO*) comp_agcm=0; comp_ocean=1; ;;
+    *) echo "Invalid RUN_CONFIG = ${RUN_CONFIG}"; exit 1; ;;  
 esac
 
 if (( comp_agcm == 1 )); then 
