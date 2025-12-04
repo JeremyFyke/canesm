@@ -55,19 +55,16 @@ if [[ $model_config == "OMIP-DADA" ]] ; then
       sed -i '/access/!d; /dada/!d' imsi_del_input_files.txt
       # remove all NextYear and PreviousYear files from list (avoid duplication)
       sed -i '/NextYear\|PrevYear/d' imsi_del_input_files.txt
-      # remove everything after .nc
-      sed -i 's/\.nc.*/.nc/' imsi_del_input_files.txt
-      # remove access from lines
-      sed -i 's/access //g' imsi_del_input_files.txt
   
       # loop through each file remaining in the list of names
       while read lne ; do
         # get the name of the file to delete and delete if it is associated
         # with the current year minus 2
         echo "$lne" >> /home/joi000/tmp_lne.txt
-        fle=${lne/yCurrentYear/y${fym2}}
+        fle=${lne/y\$\{forcing_year\}/y${fym2}}
+        fle=${fle##* }
         echo "$fle" >> /home/joi000/tmp_lne.txt
-        if [[ $fle == *"dada_"* ]] && [[ "$fle" == *"_y${fym2}"* ]] ; then
+        if [[ "$fle" == *"dada_"* ]] && [[ "$fle" == *"_y${fym2}"* ]] ; then
           echo "accessing and deleting..." >> /home/joi000/tmp_lne.txt
           ( access tmp.nc $fle && delete tmp.nc && echo "Deleted $fle" ) || ( echo "Could not delete $fle" && release tmp.nc )
         fi
