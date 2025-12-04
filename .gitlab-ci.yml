@@ -23,7 +23,7 @@ include:
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: /home/scrd108/CanESM-CI-Repos
-    BRANCH_DEFAULT: 'imsi-ci-v6-s108'
+    BRANCH_DEFAULT: 'ci-s108-ncs-update'
     IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
 
 # NOTE on "merge_request_event" -> our updated gitlab server now has support for this
@@ -360,4 +360,34 @@ run-OMIP-imsi:
 
 comp-ans-OMIP-imsi:
     <<: *OMIP-imsi_config
+    <<: *compare_answers_definition
+
+
+#~~~~~~~~~~~~~~~~~~~~
+# error test (should fail)
+#~~~~~~~~~~~~~~~~~~~~
+.ERROR_config_template: &ERROR_config
+    variables:
+        IDENTIFIER: error6
+        RUN_CONFIG: CanNEMO6-0-MR_cmip6-omip1
+        RUNMODE: floopo-mode
+        START_YEAR: 1700
+        RESTART_RUNID: omip1-nemo4.2 
+        RESTART_BRANCH_TIME: 1700_m12
+        WITH_IMSI: '1'
+
+setup-ERROR:
+    <<: *OMIP-imsi_config   #borrow this to get past setup and fail in later stages
+    <<: *setup_definition
+
+build-ERROR:
+    <<: *ERROR_config
+    <<: *build_definition
+
+run-ERROR:
+    <<: *ERROR_config
+    <<: *run_definition
+
+comp-ans-ERROR:
+    <<: *ERROR_config
     <<: *compare_answers_definition
