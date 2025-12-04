@@ -11,15 +11,18 @@ experiments:
     end_time: '2350'
     parent_runid: none
     parent_branch_time: 0000_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     ocean_from_initialization: 'on'
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
       - CanESM6-0-MR_p1
+      - CanESM6-0-MR-C_p1
     components:
       CanAM:
         namelists:
-          model_settings.nml:
+          gem_settings.nml:
             gem_cfgs:
               phy_rstr_anydate_l: .true.
         input_files:

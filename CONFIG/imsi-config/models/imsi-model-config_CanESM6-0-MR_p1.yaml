@@ -12,10 +12,10 @@ models:
     repository_tag: v6.0-rc1.0
     components:
       CanAM:
-        config: CanAM6_YY1_CLASSIC
-        config_dir: models/atm/CanAM6_YY1_CLASSIC
+        config: CanAM6_YY1_AMIP
+        config_dir: models/atm/CanAM6_YY1_AMIP
         namelists:
-          model_settings.nml:
+          canam_settings:
             em_scenario_cfgs:
               em_co2_scn_mode: '-185001'
       CanCPL:
@@ -52,5 +52,5 @@ models:
               ln_ssr: .false.                              
               nn_fwb: '0'         
         input_files:
-          data_1m_potential_temperature_nomask.nc: urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc  #temporary, pending discusion on CanNEMO issue 207
-          data_1m_salinity_nomask.nc: urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc               #temporary, pending discusion on CanNEMO issue 207
+          data_1m_temperature.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
+          data_1m_salinity.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc

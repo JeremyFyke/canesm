@@ -17,10 +17,13 @@ CANAM_SRC_ROOT=${CANESM_SRC_ROOT}/CanAM
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Move config files into GEM's assumed directory structure
 #   TODO: could do this better (looping/getting a list from the config)
-export config_namelist=${gem_config_dir}/model_settings.nml
 config_output_settings=${gem_config_dir}/output_settings
 config_phys_inp_table=${gem_input_dir}/cfg_0000/physics_input_table
-[[ -e $config_namelist ]]        || mv model_settings.nml $config_namelist
+export config_namelist=${gem_config_dir}/model_settings.nml
+cat gem_settings.nml >> model_settings.nml
+cat canam_settings >> model_settings.nml
+cat classic_settings >> model_settings.nml
+[[ -e $config_namelist ]] || mv model_settings.nml $config_namelist
 
 # if using full_cmorization, then get the correct output_settings file
 if [[ ${full_cmorization} == "on" ]]; then
@@ -46,7 +49,7 @@ vtau_scn_mode=$( get_namelist_var vtau_scn_mode $config_namelist )
 agcm_classic=$( get_namelist_var agcm_classic $config_namelist )
 lndcvrmod=$( get_namelist_var lndcvrmod $config_namelist )
 issp=$( get_namelist_var issp $config_namelist )
-if [[ "${CanAM_CONFIG}" == *"CLASSIC"* ]]; then
+if [[ "${agcm_classic}" == ".true." ]]; then
     Ncycle_on=$( get_namelist_var Ncycle_on $config_namelist )
 else
     Ncycle_on=.false.

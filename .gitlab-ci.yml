@@ -55,7 +55,6 @@ init:
         expire_in: 1 week
     rules: 
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
         - if: $CI_COMMIT_TAG 
         - if: $CI_PIPELINE_SOURCE == 'web'
 
@@ -69,7 +68,6 @@ lint:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
 
 imsi-validate-syntax:
     # runs basic syntax imsi validation 
@@ -109,7 +107,6 @@ imsi-validate-exps:
         expire_in: 1 week
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
         - if: $CI_PIPELINE_SOURCE == 'web'
 
 # template for building the executables
@@ -129,7 +126,6 @@ imsi-validate-exps:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
 
 # template for running the model
 .run_template: &run_definition
@@ -148,7 +144,6 @@ imsi-validate-exps:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
 
 # template for comparing answers
 .compare_answers_template: &compare_answers_definition
@@ -167,7 +162,6 @@ imsi-validate-exps:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
     allow_failure: true  #This allows the clean up to proceed. The main point being keeping the directories from filling up. 
                          # Answers (as rank.0.oe files) are copied to the $CI_PROJECT_DIR and so are preserved
 
