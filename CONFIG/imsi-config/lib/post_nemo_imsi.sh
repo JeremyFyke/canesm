@@ -25,13 +25,13 @@ if [[ $model_config == "OMIP-DADA" ]] ; then
     
     # if final chunk, delete all files in local database
     if [[ "$inner_loop_stop_date" == "$run_stop_date" ]] ; then
-      for dbFile in ${RUNPATH}/*dada_*.nc.* ; do
+      for dbFile in ${RUNPATH}/*dada*.nc.* ; do
         release tmp.nc
         # check that it is not a history file or an RTD file
         if [[ $dbFile != "mc_"* ]] && [[ $dbFile != "sc_"* ]] ; then
           # delete file
           bFile=$(basename $dbFile)
-          (access tmp.nc ${bFile%.nc*} && delete tmp.nc) || ( echo "Could not delete $dbFile" && release tmp.nc )
+          (access tmp.nc ${bFile%.nc*}.nc && delete tmp.nc) || ( echo "Could not delete $dbFile" && release tmp.nc )
         fi
       done
     else
@@ -60,12 +60,9 @@ if [[ $model_config == "OMIP-DADA" ]] ; then
       while read lne ; do
         # get the name of the file to delete and delete if it is associated
         # with the current year minus 2
-        echo "$lne" >> /home/joi000/tmp_lne.txt
         fle=${lne/y\$\{forcing_year\}/y${fym2}}
         fle=${fle##* }
-        echo "$fle" >> /home/joi000/tmp_lne.txt
         if [[ "$fle" == *"dada_"* ]] && [[ "$fle" == *"_y${fym2}"* ]] ; then
-          echo "accessing and deleting..." >> /home/joi000/tmp_lne.txt
           ( access tmp.nc $fle && delete tmp.nc && echo "Deleted $fle" ) || ( echo "Could not delete $fle" && release tmp.nc )
         fi
         #if [[ $fle == *"dada_"* ]] && [[ -L $fle ]] && [[ -e $fle ]]  ; then
