@@ -369,7 +369,7 @@ comp-ans-OMIP-imsi:
 .ERROR_config_template: &ERROR_config
     variables:
         IDENTIFIER: error6
-        RUN_CONFIG: CanNEMO6-0-MR_cmip6-omip1
+        RUN_CONFIG: floopo-run
         RUNMODE: floopo-mode
         START_YEAR: 1700
         RESTART_RUNID: omip1-nemo4.2 
