@@ -1,0 +1,7 @@
+postproc_profile: postproc_output-ocean-lev-1
+components:
+  CanNEMO:
+    namelists:
+      namelist_cfg:
+        namptr:
+          ln_diaptr: .true.
