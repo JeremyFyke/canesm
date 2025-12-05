@@ -49,17 +49,17 @@ experiments:
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''''
             namtsd:
-              sn_tem: '''data_1m_temperature_nomask'',     -12.     ,''thetao'',   .false.    ,
+              sn_tem: '''data_1m_temperature'',     -12.     ,''thetao'',   .false.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
-              sn_sal: '''data_1m_salinity_nomask''             ,     -12.     ,''so''   ,   .false.    ,
+              sn_sal: '''data_1m_salinity''             ,     -12.     ,''so''   ,   .false.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
         input_files:
           apr_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
           apr_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc
           apr_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc
-          data_1m_temperature_nomask.nc: dada_ic_temperature.nc
-          data_1m_salinity_nomask.nc: dada_ic_salinity.nc
-          dada_ic_template.nc: urdy_eorca1_omip1_ic_nomask_js.nc
+          data_1m_temperature.nc: dada_ic_temperature.nc
+          data_1m_salinity.nc: dada_ic_salinity.nc
+          dada_ic_template.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           humi_yCurrentYear.nc: humi_dada_y\${forcing_year}.nc
           humi_yNextYear.nc: humi_dada_y\${forcing_year_plus1}.nc
           humi_yPrevYear.nc: humi_dada_y\${forcing_year_minus1}.nc
