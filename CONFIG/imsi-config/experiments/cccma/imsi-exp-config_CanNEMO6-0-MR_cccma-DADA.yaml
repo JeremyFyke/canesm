@@ -106,5 +106,5 @@ experiments:
             DADA_VENV: /home/joi000/envs/juv
             dada_ic_year: 1001
             dada_ic_month: 1
-            iaf_year_offset: '1000' # In a DADA run, don't want offsets, but they can't be removed
-            iaf_loop_year: '1810'   # due to inheritance; simply set same as DADA values
+            iaf_year_offset: '1000'
+            iaf_loop_year: '1810'
