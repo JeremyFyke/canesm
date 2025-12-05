@@ -10,8 +10,8 @@ models:
     components:
       CanAM:
         exec: maingemdm
-        config: CanAM6_YY1_CLASSIC_AMIP
-        config_dir: models/atm/CanAM6_YY1_CLASSIC_AMIP
+        config: CanAM6_YY1_AMIP
+        config_dir: models/atm/CanAM6_YY1_AMIP
         resources:
           mpiprocs: 352
           ompthreads: 1
@@ -24,7 +24,7 @@ models:
           ilev: 49
           USE_SAS: 0
         namelists:
-          model_settings.nml:
+          canam_settings:
             adjustable_parm:
               ap_facacc: 15.0
               ap_deep_conv_scale_cvmc: 1.0
@@ -37,6 +37,7 @@ models:
               scheme_shallow_conv: VSM
               agcm_classic: .true.
               specified_co2: .true. 
+          classic_settings:
             job_options:
               EcTResistancePart: .true.
           output_settings_monthly: {}       # the full_cmorization switch will determine which of these gets used

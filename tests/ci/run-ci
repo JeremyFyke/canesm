@@ -156,7 +156,8 @@ case $RUN_CONFIG in
     *AMIP*) comp_agcm=1; comp_ocean=0; ;;
     *CanAM*) comp_agcm=1; comp_ocean=0; ;;
     *OMIP*) comp_agcm=0; comp_ocean=1; ;;
-    *CanNEMO*) comp_agcm=0; comp_ocean=1; ;; 
+    *CanNEMO*) comp_agcm=0; comp_ocean=1; ;;
+    *) echo "Invalid RUN_CONFIG = ${RUN_CONFIG}"; exit 1; ;;  
 esac
 
 if (( comp_agcm == 1 )); then 
@@ -191,7 +192,7 @@ if (( comp_ocean == 1 )); then
 
         # # rename them with the run duration for clarity
         for f in $(ls ${stored_answer_dir}/rs_final.state); do
-            mv ${f} ${f/final.state/rs_final.state}.${RUNID}.${DAYS_TO_RUN}days
+            mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
         done
     else
         scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/final.state ${stored_answer_dir}/
