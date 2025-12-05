@@ -1,0 +1,12 @@
+esm-rtd-only:
+  postproc:
+    file_handling:
+      with_del_tser: 0
+    netcdf_conversion:
+      with_netcdf_conv: 0
+    nemo_diagnostics:
+      with_nemo_diag: 0
+      with_nemo_bgc_diag: 0
+    canam_diagnostics:
+      with_diag: 0
+      with_time_series: 0
