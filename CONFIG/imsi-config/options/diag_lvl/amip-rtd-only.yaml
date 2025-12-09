@@ -1,8 +1,8 @@
 postproc:
-  file_handling: &fh-amip-rtd-only
-    with_del_tser: 0  
-  netcdf_conversion: &nc-amip-rtd-only
-    with_netcdf_conv: 0  
-  canam_diagnostics: &canam-diag-rtd-only
+  file_handling:
+    with_del_tser: 0
+  netcdf_conversion:
+    with_netcdf_conv: 0
+  canam_diagnostics:
     with_diag: 0
     with_time_series: 0
