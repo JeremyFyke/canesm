@@ -37,6 +37,8 @@ models:
             cplrs_\${CanCPL_EXEC} cplrs_river_restart.nc cplrs_river_parameters.nc
         output_files:
           CPLRS: \${model_rs}cplrs
+          cpl_history.nc: \${model}cplhist.nc
+          cpl_history_riv.nc: \${model}cplhist_riv.nc
       CanNEMO:
         config: CCC_CanCPL_eORCA1_ICE_CANOE
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CANOE/EXPREF
