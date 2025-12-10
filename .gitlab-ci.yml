@@ -57,8 +57,7 @@ init:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: $CI_COMMIT_TAG 
         - if: $CI_PIPELINE_SOURCE == 'web'
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    
+
 # Make sure CanAM passes linter standards
 lint:
     stage: lint
@@ -69,7 +68,6 @@ lint:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 imsi-validate-syntax:
     # runs basic syntax imsi validation 
@@ -82,7 +80,6 @@ imsi-validate-syntax:
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: $CI_PIPELINE_SOURCE == 'web'
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 imsi-validate-exps:
     # runs experiment/model imsi validation 
@@ -94,7 +91,6 @@ imsi-validate-exps:
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: $CI_PIPELINE_SOURCE == 'web'
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 # template for setting up test runs
 .setup_template: &setup_definition
@@ -112,7 +108,6 @@ imsi-validate-exps:
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: $CI_PIPELINE_SOURCE == 'web'
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 # template for building the executables
 .build_template: &build_definition
@@ -131,7 +126,6 @@ imsi-validate-exps:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 # template for running the model
 .run_template: &run_definition
@@ -150,7 +144,6 @@ imsi-validate-exps:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 # template for comparing answers
 .compare_answers_template: &compare_answers_definition
@@ -169,7 +162,6 @@ imsi-validate-exps:
     rules:
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
     allow_failure: true  #This allows the clean up to proceed. The main point being keeping the directories from filling up. 
                          # Answers (as rank.0.oe files) are copied to the $CI_PROJECT_DIR and so are preserved
 
@@ -189,7 +181,6 @@ clean_up:
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST with setup-canesm
