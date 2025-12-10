@@ -77,8 +77,6 @@ models:
               ln_ssr: .false.
               nn_fwb: '0'
               nn_fsbc: '3'
-            namtsd:
-              ln_tsd_init: .false.
             namsbc_rnf:
               ln_rnf_depth: .true.
               ln_rnf_mouth: .false.
@@ -86,6 +84,8 @@ models:
           namelist_cmoc_ref: {}
         input_files:
           bathy.orca.nc: uror_nemo4_eorca1_bathy_nomask.nc
+          data_1m_temperature.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
+          data_1m_salinity.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           chlorophyll.nc: urdy_eorca1_merged_esacci_biomer4v1r1_chl_reg05_js.nc
           data_Alkalini_nomask.nc: ukrr_nemo4_eorca1_alkalini_nomask.nc
           data_DIC_nomask.nc: ukrr_nemo4_eorca1_dic_nomask.nc
