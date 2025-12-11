@@ -134,9 +134,6 @@ post-processing:
         # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_agcm:
           - gs
-          - ss
-          - 3h
-          - tm
           - cplhist.nc+months_gs
           - cplhist_riv.nc+months_gs
         # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
