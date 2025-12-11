@@ -100,8 +100,8 @@ function parse_args(){
                 ;;
         esac
     fi
-    if (( clean_updates == 1 || full_compile == 1 )); then
-        echo "Warning: \"-f\" and \"-c\" options incompatible. Remove \"-c\""
+    if (( clean_compile == 1 && full_compile == 1 )); then
+        echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\""
         clean_compile=0
     fi
     return 0
