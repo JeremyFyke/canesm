@@ -73,9 +73,9 @@ models:
               mm(10): 13.71131415
               mm(11): 6.85565707
               mm(12): 0.0
-        output_settings_monthly: {}       # the full_cmorization switch will determine which of these gets used
-        output_settings_full_cmorize: {}  # the full_cmorization switch will determine which of these gets used
-        physics_input_table: {}
+          output_settings_monthly: {}       # the full_cmorization switch will determine which of these gets used
+          output_settings_full_cmorize: {}  # the full_cmorization switch will determine which of these gets used
+          physics_input_table: {}
         input_files:
           albedo_table: \${CANAMG_FORCINGS_DIR}/v6_a3/albtable_snow_ghg
           gem_constants_inputs: \${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts
