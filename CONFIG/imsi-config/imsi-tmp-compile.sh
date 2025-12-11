@@ -635,14 +635,14 @@ function compile_CanNEMO(){
     local nemo_config_path
 
     # generate fcm template file and place in appropriate location
-    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-nemo-imsi.fcm  "$nemo_mode"
-    cp ${WRK_DIR}/config/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
+    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm  "$nemo_mode"
+    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
 
-    _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.fcm
-    cp ${WRK_DIR}/config/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+    _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm
+    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
-    _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.path
-    cp ${WRK_DIR}/config/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+    _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path
+    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
     # build array of arguments for build nemo
     ARGS=( )
@@ -657,7 +657,7 @@ function compile_CanNEMO(){
     ARGS+=( refcfg=$CanNEMO_CONFIG )
     ARGS+=( nemo_arch=nemo-imsi )
     ARGS+=( xios_arch=xios-imsi xios_mode=${xios_mode} )
-    ARGS+=( xios_server=8 xios_server=0 )
+    ARGS+=( xios_server=0 )
     ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
     build-nemo -s "move" -p $EXEC_STORAGE_DIR "${ARGS[@]}"
     rm -f ${canesm_src}/CanNEMO/nemo/arch/arch-nemo-imsi.fcm
