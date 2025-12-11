@@ -448,7 +448,7 @@ function compile_CanNEMO(){
 		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the fcm file!
-		touch $target_fcm_file
+		echo > $target_fcm_file
 		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
         #
         # Set FFLAGS based on nemo_mode
@@ -516,7 +516,7 @@ function compile_CanNEMO(){
 		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the fcm file!
-		touch $target_fcm_file
+		echo > $target_fcm_file
 		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
 
         echo "
@@ -566,7 +566,7 @@ function compile_CanNEMO(){
 		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the path file!
-		touch $target_path_file
+		echo > $target_path_file
 		[[ -f "$target_path_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_path_file" ; exit 1 )
 
         echo "
