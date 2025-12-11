@@ -657,9 +657,9 @@ function compile_CanNEMO(){
     ARGS+=( refcfg=$CanNEMO_CONFIG )
     ARGS+=( nemo_arch=nemo-imsi )
     ARGS+=( xios_arch=xios-imsi xios_mode=${xios_mode} )
-    ARGS+=( xios_server=0 )
+    ARGS+=( xios_comp_np=8 xios_server=0 )
     ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
-    build-nemo -s "move" -p $EXEC_STORAGE_DIR "${ARGS[@]}"
+    build-nemo -s "move" -j 12 -p $EXEC_STORAGE_DIR "${ARGS[@]}"
     rm -f ${canesm_src}/CanNEMO/nemo/arch/arch-nemo-imsi.fcm
     rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.fcm
     rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.path
