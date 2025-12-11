@@ -51,6 +51,4 @@ models:
               nn_fsbc: '3'                                 
               ln_ssr: .false.                              
               nn_fwb: '0'         
-        input_files:
-          data_1m_potential_temperature_nomask.nc: urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc  #temporary, pending discusion on CanNEMO issue 207
-          data_1m_salinity_nomask.nc: urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc               #temporary, pending discusion on CanNEMO issue 207
+        
