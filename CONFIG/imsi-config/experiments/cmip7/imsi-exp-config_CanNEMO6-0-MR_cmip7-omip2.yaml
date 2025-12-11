@@ -84,8 +84,6 @@ experiments:
           vwnd10m_yCurrentYear.nc: vas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
           vwnd10m_yNextYear.nc: vas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
           vwnd10m_yPrevYear.nc: vas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
-          data_1m_potential_temperature_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
-          data_1m_salinity_nomask.nc: urdy_eorca1_omip1_ic_nomask_js.nc
           weights_bil3.nc: rjoi_weights_bilinear_jra55_areacella-2-eorca1.nc
           weights_bic3.nc: rjoi_weights_bicubic_jra55_areacella-2-eorca1.nc
           weights_bil4.nc: rjoi_weights_bilinear_jra55_areacello-2-eorca1.nc

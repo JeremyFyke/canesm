@@ -29,9 +29,12 @@ OCEAN_EXECS="nemo.exe nemo_carbon-canoe_rtd.exe nemo_carbon-cmoc_rtd.exe nemo_di
 AGCM_EXECS="maingemdm"
 COUPLER_EXECS="cancpl_gem"
 case $RUN_CONFIG in
-     ESM) need_agcm=1; need_ocean=1; need_coupler=1; need_agcm_diags=1 ;;
-    AMIP) need_agcm=1; need_ocean=0; need_coupler=0; need_agcm_diags=1 ;;
-    OMIP) need_agcm=0; need_ocean=1; need_coupler=0; need_agcm_diags=0 ;;
+     *ESM*) need_agcm=1; need_ocean=1; need_coupler=1; need_agcm_diags=1 ;;
+     *AMIP*) need_agcm=1; need_ocean=0; need_coupler=0; need_agcm_diags=1 ;;
+     *CanAM*) need_agcm=1; need_ocean=0; need_coupler=0; need_agcm_diags=1 ;;
+     *OMIP*) need_agcm=0; need_ocean=1; need_coupler=0; need_agcm_diags=0 ;;
+     *CanNEMO*) need_agcm=0; need_ocean=1; need_coupler=0; need_agcm_diags=0 ;;
+     *) echo "Invalid RUN_CONFIG = ${RUN_CONFIG}"; exit 1; ;; 
 esac
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -63,6 +66,9 @@ cd $RUN_DIRECTORY
 # source env_setup_file 2> /dev/null
 compilation_errors=0
 exec_storage_dir=$(grep -Po --color=never '(?<=EXEC_STORAGE_DIR=).*' config/${SHELL_PARAMS})
+# IMSI will put double quotes around the matched string above, and we need to remove them.
+# This is harmless in the case that the string does not contain double quotes
+exec_storage_dir=$(echo $exec_storage_dir | tr -d '"')
 function check_exec_list(){
     local exec_list=$@
     local execs_missing=0

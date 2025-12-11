@@ -77,6 +77,7 @@ else
     sed -i "s/^parent_runid=.*/parent_runid=${RESTART_RUNID}/" canesm.cfg
     sed -i "s/^parent_branch_time=.*/parent_branch_time=${RESTART_BRANCH_TIME}/" canesm.cfg
     sed -i "s/^model_variant=.*/model_variant=${MODEL_VARIANT}/" canesm.cfg
+    sed -i "s/^NODE_FILE_HACK=.*/NODE_FILE_HACK=0/" canesm.cfg
     config-canesm
 fi
 
