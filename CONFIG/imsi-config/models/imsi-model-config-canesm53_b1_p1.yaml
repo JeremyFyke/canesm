@@ -41,6 +41,8 @@ models:
           SOLVAR: solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1_v2
           VTAU: cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4
       CanCPL:
+        config: CanCPL53_T63_eORCA1
+        config_dir: models/cpl/CanCPL53_T63_eORCA1
         namelists:
           nl_coupler_par:
             main_coupler_par:
