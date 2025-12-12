@@ -5,6 +5,8 @@ experiments:
     parent_runid: v510-pict
     runmode_status: functional
     contact: CanESM group
+    parent_runid: mm-pic-esm-1
+    parent_branch_time: 6199_m12
     components:
       CanAM:
         namelists:
