@@ -15,8 +15,8 @@ models:
           #REBUILDMEMORYHERE??
           #WALLCLOCK??
           #...
-        #model_chunk_size: P6MS
-        #model_internal_chunk_size: P6MS
+        model_chunk_size: P6MS
+        model_internal_chunk_size: P6MS
         namelists:
           namelist_cfg:
             namcfg:
