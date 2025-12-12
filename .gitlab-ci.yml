@@ -18,7 +18,7 @@ include:
 #   We manually handle the repo cloning like this, so we can keep a persistent over
 #   the course of the run, and test merging easily there. Additionally, it means
 #   we only do git operations in the init stage. After that, each stage procedes
-#   using the already cloned code
+#   using the already cloned code 
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/$_USER/CanESM-CI-Repos' # _USER has to be set in the repo CI/CD settings
