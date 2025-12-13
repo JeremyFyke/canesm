@@ -5,7 +5,6 @@ experiments:
     inherits_from: cmip6-ssp585
     runmode_status: functional
     contact: CanESM group
-    experiment_id: esm-ssp126
     parent_runid: mm-esm-hist
     components:
       CanAM:
