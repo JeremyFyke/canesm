@@ -20,8 +20,8 @@ post-processing:
           - 1m_scalar.nc+months_gs
           - 1ts_cfg.nc+months_gs
           - 1m_diaptr.nc+months_gs
-          - 1y_heat_budget+months_gs
-          - 1y_mass_budget+months_gs
+          - 1y_heat_budget.nc+months_gs
+          - 1y_mass_budget.nc+months_gs
         nemo_rbld_hist_file_suffix_list:
           - 1m_grid_T
           - 1m_grid_U
