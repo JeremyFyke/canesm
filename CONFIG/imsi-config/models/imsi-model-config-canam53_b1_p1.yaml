@@ -20,6 +20,17 @@ models:
           canam_settings:
             CTEM_PARAMS:
               lndcvrmod: '12345'
+            phys_options:
+              reduced_lake_levels: .true.
+              switch_new_lltrans: .true.
+              scheme_deep_conv: "ZM"
+              scheme_shallow_conv: "VSM"
+            adjustable_parm:
+              ap_deep_conv_scale_cvmc: 1.0
+              ap_deep_conv_lambw: 3.84
+              ap_deep_conv_wmin: 0.25
+              ap_gwd_fcrit: 0.22
+              ap_gwd_gphil: 1.0
           classic_settings:
             joboptions:
               Ncycle_on: .true.

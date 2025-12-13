@@ -4,7 +4,7 @@ post-processing:
     with_postprocessing: 1
     float1: 'on'
     netcdf_conversion:
-      with_netcdf_conv: '0'
+      with_netcdf_conv: '1'
       variant_label: r1\${variant_id}
       override_source_id: ''
       override_activity_id: CCCma
