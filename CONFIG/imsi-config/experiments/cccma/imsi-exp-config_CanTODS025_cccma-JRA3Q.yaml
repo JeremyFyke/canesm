@@ -61,6 +61,7 @@ experiments:
           qsr_yCurrentYear.nc: jra3q-solar_y\${forcing_year}.nc
           qsr_yNextYear.nc: jra3q-solar_y\${forcing_year_plus1}.nc
           qsr_yPrevYear.nc: jra3q-solar_y\${forcing_year_minus1}.nc
+          restart_ice_in.nc: cantods4-jra3qrep1993x5_00315360_restart_ice.nc
           runoff_mask.nc: jra3q_runoff_mask.nc
           runoffs.nc: jra3q_runoff_mask.nc
           runoffs_yCurrentYear.nc: jra3q_runoff_y\${forcing_year}.nc

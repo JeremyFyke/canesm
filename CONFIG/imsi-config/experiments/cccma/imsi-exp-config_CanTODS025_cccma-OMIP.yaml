@@ -8,6 +8,10 @@ experiments:
       - CanTODS025_p1
     components:
       CanNEMO:
+        namelists:
+          namelist_ice_cfg:
+            namini:
+              nn_iceini_file: 0
         input_files:
           obc_atl_cantods025_yCurrentYear.nc: dada_obc_atl_y\${forcing_year}.nc
           obc_atl_cantods025_yNextYear.nc: dada_obc_atl_y\${forcing_year_plus1}.nc
