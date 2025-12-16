@@ -21,9 +21,6 @@ models:
             CTEM_PARAMS:
               lndcvrmod: '12345'
           classic_settings:
-            joboptions:
-              Ncycle_on: .true.
-              fracSnowParam: SL12
             classicparams:
               ZSNMIN: '5.E-2'
         compilation:
