@@ -20,9 +20,9 @@ models:
           canam_settings:
             CTEM_PARAMS:
               lndcvrmod: '12345'
-          classic_settings:
-            classicparams:
-              ZSNMIN: '5.E-2'
+          #classic_settings:
+            #joboptions: #add classic job options below this
+            #classicparams: #add classic params below this
         compilation:
           mkmf.template: {}
         input_files:
