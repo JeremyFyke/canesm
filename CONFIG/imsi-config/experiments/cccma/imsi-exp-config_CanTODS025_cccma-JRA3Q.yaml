@@ -64,9 +64,9 @@ experiments:
           restart_ice_in.nc: cantods4-jra3qrep1993x5_00315360_restart_ice.nc
           runoff_mask.nc: jra3q_runoff_mask.nc
           runoffs.nc: jra3q_runoff_mask.nc
-          runoffs_yCurrentYear.nc: jra3q_runoff_y\${forcing_year}.nc
-          runoffs_yNextYear.nc: jra3q_runoff_y\${forcing_year}.nc
-          runoffs_yPrevYear.nc: jra3q_runoff_y\${forcing_year}.nc
+          runoffs_yCurrentYear.nc: jra3q_runoff-remapped_y\${forcing_year}.nc
+          runoffs_yNextYear.nc: 'jra3q_runoff-remapped_y\${forcing_yeari_plus1}.nc na'
+          runoffs_yPrevYear.nc: 'jra3q_runoff-remapped_y\${forcing_year_minus1}.nc na'
           slp_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
           slp_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
           slp_yPrevYear.nc: jra3q-P_y\${forcing_year_minus1}.nc
