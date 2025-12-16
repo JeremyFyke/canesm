@@ -43,6 +43,7 @@ experiments:
                 .false. , ''yearly''  , ''weights_bil''        , ''''           , '''' '
             namsbc_ssr:
               ln_rnf_depth: .false. # for now DADA doesn't handle rivers properly and so requires that there be no depth
+              sn_sss: '''sss_data''              ,        -1.        , ''so'',    .true.   , .true. , ''yearly''  ,    ''''            ,    ''''    ,     '''''
             namsbc_rnf:
               sn_rnf: '''runoffs''       ,        -1         , ''friver''  ,   .true.    ,
                 .true. , ''yearly''  , '''', '''', '''''
@@ -53,8 +54,6 @@ experiments:
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
               sn_sal: '''data_1m_salinity''             ,     -12.     ,''so''   ,   .false.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
-            namsbc_ssr:
-              sn_sss: '''sss_data''              ,        -1.        , ''so'',    .true.   , .true. , ''yearly''  ,    ''''            ,    ''''    ,     '''''
         input_files:
           apr_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
           apr_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc
