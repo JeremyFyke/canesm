@@ -52,6 +52,8 @@ models:
               atm_forcing_from_file: .false.
               couple_serial: .false.
               use_nemo: .true.
+        compilation:
+          mkmf.template: {}
         input_files:
           cpl_river_parameters.nc: trip_river_parameters_05deg_oct_2023_slingshot.nc
         directory_packing:

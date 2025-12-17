@@ -87,7 +87,8 @@ models:
               atm_forcing_from_file: .true.
               use_nemo: .false.
               windstress_remap: bilinear
-        compilation: {}
+        compilation:
+          mkmf.template: {}
         input_files:
           CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs
         directory_packing:
