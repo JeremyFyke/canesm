@@ -96,3 +96,4 @@ models:
             cplrs_\${CanCPL_EXEC}
         output_files:
           CPLRS: \${model_rs}cplrs
+          cpl_history.nc: \${model}cplhist.nc
