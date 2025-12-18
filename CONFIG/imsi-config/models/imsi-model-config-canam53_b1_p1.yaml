@@ -63,8 +63,8 @@ models:
           TRACERS_INFO: \${model_rs}tracers_info
       CanCPL:
         exec: cancpl.exe
-        config: CanCPL53_T63_eORCA1
-        config_dir: models/cpl/CanCPL53_T63_eORCA1
+        config: CanCPL53_T63_BC
+        config_dir: models/cpl/CanCPL53_T63_BC
         resources:
           mpiprocs: 1
           ompthreads: 1
@@ -84,3 +84,5 @@ models:
             cplrs_\${CanCPL_EXEC}
         output_files:
           CPLRS: \${model_rs}cplrs
+          cpl_history.nc: \${model}cplhist.nc
+          cpl_history_riv.nc: \${model}cplhist_riv.nc
