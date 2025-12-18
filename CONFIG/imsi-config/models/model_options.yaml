@@ -2,14 +2,13 @@ model_options:
   output_level:
     '0': {}
     '1':
-      merged_model_experiment:
-        postproc_profile: postproc_output-level-gt-1
-        components:
-          CanNEMO:
-            namelists:
-              namelist:
-                namptr:
-                  ln_diaptr: .true.
+      postproc_profile: postproc_output-ocean-lev-1
+      components:
+        CanNEMO:
+          namelists:
+            namelist_cfg:
+              namptr:
+                ln_diaptr: .true.
   pe_config:
     2+4:
       sequencing:
@@ -18,128 +17,194 @@ model_options:
             model_run:
               resources:
                 processors: '224'
-      merged_model_experiment:
-        components:
-          CanAM:
-            resources:
-              mpiprocs: 32
-              ompthreads: 2
-            namelists:
-              modl.dat:
-                agcm_sizes:
-                  nnodex: 32
-          CanNEMO:
-            resources:
-              mpiprocs: 160
-              ompthreads: 1
-            namelists:
-              namelist:
-                nammpp:
-                  jpni: '16'
-                  jpnj: '10'
-                  jpnij: '160'
+      components:
+        CanAM:
+          resources:
+            mpiprocs: 32
+            ompthreads: 2
+          namelists:
+            modl.dat:
+              agcm_sizes:
+                nnodex: 32
+        CanNEMO:
+          resources:
+            mpiprocs: 160
+            ompthreads: 1
+          namelists:
+            namelist_cfg:
+              nammpp:
+                jpni: '16'
+                jpnj: '10'
+                jpnij: '160'
     3+4:
-      merged_model_experiment:
-        components:
-          CanAM:
-            resources:
-              mpiprocs: 32
-              ompthreads: 3
-            namelists:
-              modl.dat:
-                agcm_sizes:
-                  nnodex: 32
-          CanNEMO:
-            resources:
-              mpiprocs: 160
-              ompthreads: 1
-            namelists:
-              namelist:
-                nammpp:
-                  jpni: '16'
-                  jpnj: '10'
-                  jpnij: '160'
+      components:
+        CanAM:
+          resources:
+            mpiprocs: 32
+            ompthreads: 3
+          namelists:
+            modl.dat:
+              agcm_sizes:
+                nnodex: 32
+        CanNEMO:
+          resources:
+            mpiprocs: 160
+            ompthreads: 1
+          namelists:
+            namelist_cfg:
+              nammpp:
+                jpni: '16'
+                jpnj: '10'
+                jpnij: '160'
     4+4:
-      merged_model_experiment:
-        components:
-          CanAM:
-            resources:
-              mpiprocs: 32
-              ompthreads: 4
-            namelists:
-              modl.dat:
-                agcm_sizes:
-                  nnodex: 32
-          CanNEMO:
-            resources:
-              mpiprocs: 160
-              ompthreads: 1
-            namelists:
-              namelist:
-                nammpp:
-                  jpni: '16'
-                  jpnj: '10'
-                  jpnij: '160'
+      components:
+        CanAM:
+          resources:
+            mpiprocs: 32
+            ompthreads: 4
+          namelists:
+            modl.dat:
+              agcm_sizes:
+                nnodex: 32
+        CanNEMO:
+          resources:
+            mpiprocs: 160
+            ompthreads: 1
+          namelists:
+            namelist_cfg:
+              nammpp:
+                jpni: '16'
+                jpnj: '10'
+                jpnij: '160'
     2+2:
-      merged_model_experiment:
-        components:
-          CanAM:
-            resources:
-              mpiprocs: 32
-              ompthreads: 2
-            namelists:
-              modl.dat:
-                agcm_sizes:
-                  nnodex: 32
-          CanNEMO:
-            resources:
-              mpiprocs: 80
-              ompthreads: 1
-            namelists:
-              namelist:
-                nammpp:
-                  jpni: '10'
-                  jpnj: '8'
-                  jpnij: '80'
+      components:
+        CanAM:
+          resources:
+            mpiprocs: 32
+            ompthreads: 2
+          namelists:
+            modl.dat:
+              agcm_sizes:
+                nnodex: 32
+        CanNEMO:
+          resources:
+            mpiprocs: 80
+            ompthreads: 1
+          namelists:
+            namelist_cfg:
+              nammpp:
+                jpni: '10'
+                jpnj: '8'
+                jpnij: '80'
     2+3:
-      merged_model_experiment:
-        components:
-          CanAM:
-            resources:
-              mpiprocs: 32
-              ompthreads: 2
-            namelists:
-              modl.dat:
-                agcm_sizes:
-                  nnodex: 32
-          CanNEMO:
-            resources:
-              mpiprocs: 120
-              ompthreads: 1
-            namelists:
-              namelist:
-                nammpp:
-                  jpni: '12'
-                  jpnj: '10'
-                  jpnij: '120'
+      components:
+        CanAM:
+          resources:
+            mpiprocs: 32
+            ompthreads: 2
+          namelists:
+            modl.dat:
+              agcm_sizes:
+                nnodex: 32
+        CanNEMO:
+          resources:
+            mpiprocs: 120
+            ompthreads: 1
+          namelists:
+            namelist_cfg:
+              nammpp:
+                jpni: '12'
+                jpnj: '10'
+                jpnij: '120'
     2+5:
-      merged_model_experiment:
-        components:
-          CanAM:
-            resources:
-              mpiprocs: 32
-              ompthreads: 2
-            namelists:
-              modl.dat:
-                agcm_sizes:
-                  nnodex: 32
-          CanNEMO:
-            resources:
-              mpiprocs: 200
-              ompthreads: 1
-            namelists:
-              namelist:
-                nammpp:
-                  jpni: '20'
-                  jpnj: '10'
-                  jpnij: '200'
+      components:
+        CanAM:
+          resources:
+            mpiprocs: 32
+            ompthreads: 2
+          namelists:
+            modl.dat:
+              agcm_sizes:
+                nnodex: 32
+        CanNEMO:
+          resources:
+            mpiprocs: 200
+            ompthreads: 1
+          namelists:
+            namelist_cfg:
+              nammpp:
+                jpni: '20'
+                jpnj: '10'
+                jpnij: '200'
+  cmorize:
+    full_cmorization:
+      postproc:
+        canam_diagnostics:
+          diag2ts_suffix_list: gp zp tp dx dsd ds dp dd 6h 3h
+          canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh daily_cmip6.sh 
+            xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh 
+            gwdiag_cmip6.sh cosp4_monthly.sh cleanall.sh
+          full_cmorization: 'on'
+        file_handling:
+          lists:
+            canesm_dump_diag_suffix_list_agcm:
+              - gp
+              - xp
+              - zp
+              - tp
+              - dx
+              - dsd
+              - ds
+              - dp 
+              - dd
+              - 6h 
+              - 3h
+            mdeleteDIAG_suffix_list_agcm:
+              - gp
+              - xp
+              - zp
+              - tp
+              - dx
+              - dsd
+              - ds
+              - dp 
+              - dd
+              - 6h 
+              - 3h
+        netcdf_conversion:
+          ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFday CFmon day | 
+            Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon  
+      sequencing:
+        sequencing_flow:
+          jobs:
+            netcdf_conv:
+              resources:
+                memory: 80GB 
+
+  diag_lvl: 
+    amip-rtd-only: &amip-rtd-only
+      postproc:
+        file_handling: &fh-amip-rtd-only
+          with_del_tser: 0  
+        netcdf_conversion: &nc-amip-rtd-only
+          with_netcdf_conv: 0  
+        canam_diagnostics: &canam-diag-rtd-only
+          with_diag: 0
+          with_time_series: 0
+    omip-rtd-only: &omip-rtd-only
+      postproc:
+        file_handling: &fh-omip-rtd-only
+          <<: *fh-amip-rtd-only
+          lists:
+            canesm_dump_histRS0_suffix_list_ocean:
+              - ''
+        netcdf_conversion: *nc-amip-rtd-only
+        nemo_diagnostics: &nemo-diag-rtd-only
+          with_nemo_diag: 0
+          with_nemo_bgc_diag: 0
+    esm-rtd-only:
+      postproc:
+        file_handling: *fh-omip-rtd-only
+        netcdf_conversion: *nc-amip-rtd-only
+        nemo_diagnostics: *nemo-diag-rtd-only
+        canam_diagnostics: *canam-diag-rtd-only
