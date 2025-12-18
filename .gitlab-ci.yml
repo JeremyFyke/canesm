@@ -190,9 +190,9 @@ clean_up:
         IDENTIFIER: sc6esm
         RUN_CONFIG: ESM
         RUNMODE: NEMO-AGCM-pi
-        START_YEAR: 1850
-        RESTART_RUNID: "None"
-        RESTART_BRANCH_TIME: "0000_m12"
+        START_YEAR: 2650
+        RESTART_RUNID: "t30-esm60-wrcp-004c"
+        RESTART_BRANCH_TIME: "2649_m12"
         MODEL_VARIANT: "v5.3"
 
 setup-ESM-piControl-sc:
@@ -279,9 +279,9 @@ comp-ans-OMIP-sc:
         IDENTIFIER: im6esm
         RUN_CONFIG: CanESM6-0-MR_cmip6-piControl
         RUNMODE: CanESM6-0-MR_p1
-        START_YEAR: 1850
-        RESTART_RUNID: "None"
-        RESTART_BRANCH_TIME: "0000_m12"
+        START_YEAR: 2650
+        RESTART_RUNID: "t30-esm60-wrcp-004c"
+        RESTART_BRANCH_TIME: "2649_m12"
         MODEL_VARIANT: "v5.3"
         WITH_IMSI: '1'
 
