@@ -2,10 +2,11 @@ post-processing:
   postproc_omip-bgc:
     inherits_from: postproc_ocean-lev-0
     file_handling:
-      with_deldiag: 0
-      lists:
+      lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+        # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_ocean:
           - ''
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_ocean:
           - 1m_grid_t.nc+months_gs
           - 1m_grid_u.nc+months_gs
@@ -18,9 +19,10 @@ post-processing:
           - 1m_diad_t.nc+months_gs
           - 1ts_cfg.nc+months_gs
           - 1m_diaptr.nc+months_gs
-          - 1y_heat_budget+months_gs
-          - 1y_mass_budget+months_gs
+          - 1y_heat_budget.nc+months_gs
+          - 1y_mass_budget.nc+months_gs
           - 1m_cfc_t.nc+months_gs
+        # Nemo hist file suffixes and freqs for rebuilding from tiles
         nemo_rbld_hist_file_suffix_list:
           - 1m_grid_T
           - 1m_grid_U
@@ -34,6 +36,7 @@ post-processing:
           - 1ts_cfg
           - 1m_diaptr
           - 1m_cfc_T
+        # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
           - 1m_grid_t
           - 1m_grid_u
@@ -48,6 +51,7 @@ post-processing:
           - 1m_cfc_t
         nemo_diag_file_1y_suffix_list:
           - ''
+        # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_ocean:
           - 1m_grid_t.nc
           - 1m_grid_u.nc

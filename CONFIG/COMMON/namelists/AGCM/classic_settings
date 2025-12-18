@@ -80,7 +80,7 @@
         perlayerfireON = .false. , ! This switch makes it so fire only burns the top layer (note the model parameters may need to be changed after you turn on this switch)
   
       ! Switch for partitioning into canopy evaporation (Ec) and transpiration (T)
-        EcTResistancePart = .false. ,  ! Switch determining whether to use the leaf boundary layer and stomatal resistances to determine the partitioning 
+      EcTResistancePart = .true.
                                        ! into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
                                        ! there is no intercepted water on the canopy; set to false for original calculation in canopyWaterUpdate.f90
 
@@ -118,7 +118,7 @@
     IWF = 0 ,     ! if iwf->0, only overland flow and baseflow are modelled, and the ground surface slope is not modelled. if iwf->n (0<n<4),
                   ! the watflood calculations of overland flow and interflow are performed; interflow is drawn from the top n soil layers.
 ! Fractional snow cover switches:
-    fracSnowParam = 'Default' , !Default', ! Two options: 'Default' uses the original default CLASS scheme, SCF=SD/0.1.
+    fracSnowParam = 'SL12' , !Default', ! Two options: 'Default' uses the original default CLASS scheme, SCF=SD/0.1.
                                 ! while 'SL12' uses the SL12 scheme (Swenson and Lawrence, 2012).
     isnoalb = 1 , ! if isnoalb is set to 0, the original two-band snow albedo algorithms are used. 
                   ! if it is set to 1, the new four-band routines are used. 
@@ -455,7 +455,7 @@ DELT = 1800.0,
   grassPondLim = 0.003
   
   ! Interception capacity of canopy over bare ground for liquid water (unitless)
-  ICAPCWL = 0.20
+  ICAPCWL = 0.20223605
 
 ! Four-band albedo parameters:
 
@@ -1604,10 +1604,18 @@ kn(10:12) = 0.46, 0.44, 0.00,
      omega_phtsyn(10:12) = 0.15, 0.17, 0.00,
 
     ! parameter m used in photosynthesis-stomatal conductance coupling.
-     mm(1:3)   = 9.0, 9.0, 0.0,
-     mm(4:6)   = 12.0,12.0,12.0,
-     mm(7:9)   = 12.0, 6.0, 0.0,
-     mm(10:12) = 12.0, 6.0, 0.0,
+    mm(1) = 10.28348561
+    mm(2) = 10.28348561
+    mm(3) = 0.0
+    mm(4) = 13.71131415
+    mm(5) = 13.71131415
+    mm(6) = 13.71131415
+    mm(7) = 13.71131415
+    mm(8) = 6.85565707
+    mm(9) = 0.0
+    mm(10) = 13.71131415
+    mm(11) = 6.85565707
+    mm(12) = 0.0
 
     ! parameter b used in photosynthesis-stomatal conductance coupling.
      bb(1:3)   = 0.01, 0.01, 0.00,
