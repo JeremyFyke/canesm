@@ -55,7 +55,7 @@ models:
               agcm_classic: .true.
               specified_co2: .true.
             em_scenario_cfgs:
-              em_co2_scn_mode: '-185001'
+              em_co2_scn_mode: 0
           classic_settings:
             job_options:
               EcTResistancePart: .true.
