@@ -11,7 +11,6 @@ experiments:
           namelist_ice_cfg:
             namini:
               nn_iceini_file: 0
-          namelist_cfg:
         input_files:
           dada_bdy_pac.nc: joi_cantods12_bdy_P32N.nc
           dada_bdy_atl.nc: joi_cantods12_bdy_A26N.nc
