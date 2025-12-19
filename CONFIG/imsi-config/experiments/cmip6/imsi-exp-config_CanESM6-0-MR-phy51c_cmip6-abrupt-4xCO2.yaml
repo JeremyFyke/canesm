@@ -13,6 +13,6 @@ experiments:
     components:
       CanAM:
         namelists:
-          model_settings.nml:
+          canam_settings:
             phys_options:
               co2_mult: 4.0
