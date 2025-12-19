@@ -40,7 +40,8 @@ echo ""
 echo "Setting up ${RUN_CONFIG} run, ${RUNID}..."
 echo ""
 if [[ ${WITH_IMSI} == '1' ]]; then
-    imsi setup --fetch_method=copy --repo=${REPO_PATH} --exp=${RUN_CONFIG} --model=${RUNMODE} \
+    [[ -z $IMSI_EXP ]] && { echo "IMSI_EXP must be defined when WITH_IMSI=1"; exit 1; }
+    imsi setup --fetch_method=copy --repo=${REPO_PATH} --exp=${IMSI_EXP} --model=${RUNMODE} \
            --runid=${RUNID}
 else
     setup-canesm runid=${RUNID} config=${RUN_CONFIG} repo=${REPO_PATH} fetch_method=copy

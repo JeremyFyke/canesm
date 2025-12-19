@@ -501,7 +501,8 @@ comp-ans-OMIP:
 .ESM-piControl-imsi_config_template: &ESM-piControl-imsi_config
     variables:
         IDENTIFIER: im53pict
-        RUN_CONFIG: cmip6-piControl
+        RUN_CONFIG: ESM
+        IMSI_EXP: cmip6-piControl
         RUNMODE: canesm53_b1_p1
         START_YEAR: 6000
         RESTART_RUNID: "esm53-p53-b2"
