@@ -31,12 +31,9 @@ models:
               ap_deep_conv_wmin: 0.25
               ap_gwd_fcrit: 0.22
               ap_gwd_gphil: 1.0
-          classic_settings:
-            joboptions:
-              Ncycle_on: .true.
-              fracSnowParam: SL12
-            classicparams:
-              ZSNMIN: '5.E-2'
+          #classic_settings:
+            #joboptions: #add classic job options below this
+            #classicparams: #add classic params below this
         compilation:
           mkmf.template: {}
         input_files:
