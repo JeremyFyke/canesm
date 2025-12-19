@@ -5,16 +5,18 @@ experiments:
     inherits_from: CanESM6-0-MR_cmip6-piControl
     start_time: '1850'
     end_time: '2014'
-    parent_runid: none
-    parent_branch_time: 0000_m12
-    ocean_from_initialization: 'on'
-    coupler_from_initialization: 'on'
-    agcm_from_initialization: 'on'
+    parent_runid: t30-esm60-wrcp-004c
+    parent_branch_time: 2649_m12
+    parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_short_term  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'off'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
     postproc_profile: postproc_esm-cfc
     components:
       CanAM:
         namelists:
-          model_settings.nml:
+          canam_settings:
             em_scenario_cfgs:
               em_aerosol_scn_mode: -1
               em_co2_scn_mode: 0
@@ -28,13 +30,15 @@ experiments:
               vtaufile_type: 2
             CTEM_PARAMS:
               lndcvrmod: '12345'
+            phys_options:
+              with_solvar: .true.
+              phys_init_mode: .false.
+          classic_settings:
             job_options:
               transientPOPD: .true.
               transientDEP: .true.
               transientFER: .true.
-            phys_options:
-              with_solvar: .true.
-              phys_init_mode: .false.
+          gem_settings.nml:
             gem_cfgs:
               phy_rstr_anydate_l: .true.
         input_files:
