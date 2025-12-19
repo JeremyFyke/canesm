@@ -6,8 +6,8 @@ experiments:
     activity_id: OMIP
     mip_era: CMIP6
     inherits_from: 'CanNEMO6-0-MR_cmip6-omip1'
-    start_time: '1700'
-    end_time: '2009'
+    start_time: '1001'
+    end_time: '2000'
     model_type: OMIP-DADA
     ocean_from_initialization: 'on'
     supported_models:
@@ -99,7 +99,7 @@ experiments:
           atmos_forcing:
             dada_parent_run: CanESM5-NEMO4-esm-cannemo6a3-e1
             dada_parent_path: /fs/site6/eccc/crd/ccrn/users/scrd111/canesm_runs/esm-cannemo6a3-e1/data/nc_output/CMIP6/CCCma/CCCma/CanESM5-NEMO4-esm-cannemo6a3-e1/
-            dada_loop_year: '1810'
+            dada_loop_year: '1314'
             dada_year_offset: '1000'
             dada_parent_experiment: piControl
             dada_parent_ensemble: r1i1p1f1
@@ -109,4 +109,4 @@ experiments:
             dada_ic_year: 1001
             dada_ic_month: 1
             iaf_year_offset: '1000'
-            iaf_loop_year: '1810'
+            iaf_loop_year: '1314'
