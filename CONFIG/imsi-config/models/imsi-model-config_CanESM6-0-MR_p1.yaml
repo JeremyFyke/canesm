@@ -54,4 +54,4 @@ models:
               ln_ssr: .false.                              
               nn_fwb: '0'         
         input_files:
-          tsrefdata.nc: imsi-omip2-esm6tst_thetao_so_2359_ymean.nc
+          tsrefdata.nc: t30-esm60-w05p-004_thetao_so_2628_ymean.nc
