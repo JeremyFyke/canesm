@@ -2,6 +2,8 @@
 stages:
     - init
     - lint
+    - imsi-validate-syntax
+    - imsi-validate-exps
     - setup
     - build
     - run
@@ -23,6 +25,7 @@ variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/$_USER/CanESM-CI-Repos' # _USER has to be set in the repo CI/CD settings
     BRANCH_DEFAULT: 'develop_canesm'
+    IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
 
 # Setup the source repository
 init:
@@ -63,6 +66,31 @@ lint:
     rules: 
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: $CI_COMMIT_TAG 
+        - if: $CI_PIPELINE_SOURCE == 'web'
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+imsi-validate-syntax:
+    # runs basic syntax imsi validation 
+    stage: imsi-validate-syntax
+    script: |
+        # define repo path
+        REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        # use the latest imsi binary under scrd102
+        ${IMSI_BIN} validate --imsi-config-path=${REPO_PATH}/imsi-config syntax
+    rules:
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: $CI_PIPELINE_SOURCE == 'web'
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+imsi-validate-exps:
+    # runs experiment/model imsi validation 
+    stage: imsi-validate-exps
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/imsi-validate-exps
+    rules:
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
@@ -470,3 +498,28 @@ comp-ans-OMIP:
     <<: *OMIP_config
     <<: *compare_answers_definition
 
+.ESM-piControl-imsi_config_template: &ESM-piControl-imsi_config
+    variables:
+        IDENTIFIER: im53pict
+        RUN_CONFIG: cmip6-piControl
+        RUNMODE: canesm53_b1_p1
+        START_YEAR: 6000
+        RESTART_RUNID: "esm53-p53-b2"
+        RESTART_BRANCH_TIME: "1000_m12"
+        WITH_IMSI: '1'
+
+setup-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
+    <<: *setup_definition
+
+build-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
+    <<: *build_definition
+
+run-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
+    <<: *run_definition
+
+comp-ans-ESM-piControl-imsi:
+    <<: *ESM-piControl-imsi_config
+    <<: *compare_answers_definition

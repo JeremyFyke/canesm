@@ -1,0 +1,47 @@
+#!/bin/bash
+#
+#   IMSI VALIDATE EXPS CI
+#
+#   This script runs imsi validate on each experiment and supported model.
+#   Presently the lists have to be updated manually but we should
+#   replace with dynamic population or a 'validate all' type of functionality
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+set -e
+
+# source global ci config vars
+source ./tests/ci/ci.conf
+
+#activate imsi env
+source ${IMSI_VENV}/bin/activate
+
+#temporarily hardcoding the list of exps and models 
+#need to replace with automatic list generation when the right tools are in place
+#or an imsi validate experiment all functionality
+exps=( 
+    "cmip6-amip"
+    "cmip6-1pctCO2"
+    "cmip6-abrupt-4xCO2"
+    "cmip6-esm-hist"
+    "cmip6-esm-piControl"
+    "cmip6-historical"
+    "cmip6-piControl"
+    "cmip6-omip1"
+ )
+
+models=( 
+    "canam53_b1_p1"
+    "canesm53_b1_p1"
+    "canesm53_b1_p1"
+    "canesm53_b1_p1"
+    "canesm53_b1_p1"
+    "canesm53_b1_p1"
+    "canesm53_b1_p1"
+    "cannemo53_b1_p1"
+)
+
+len_exps=${#exps[@]}
+for i in $(seq 0 $(( len_exps -1 ))); do
+    echo "Running imsi validate on ${exps[$i]} with supported model ${models[$i]}..."
+    imsi validate --imsi-config-path $REPO_PATH/imsi-config experiment ${exps[$i]} ${models[$i]}
+done
