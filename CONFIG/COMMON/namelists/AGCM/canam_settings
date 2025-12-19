@@ -361,10 +361,9 @@
       ap_drngat = 1.0           ! soil drainage parameter in sfcproc2.f
       
       ! Vertical diffusion
-      ap_vrtdf_rkxmin = 0.1           ! background vertical diffusivity of tracers in vrtdf22.f
-      ap_vrtdf_rkmn = 0.1             ! background vertical diffusivity of momentum in vrtdf22.f
-      ap_vrtdf_rkhmin = 0.1           ! background vertical diffusivity of temperature in vrtdf22.f
-      ap_vrtdf_rkqmin = 0.1           ! background vertical diffusivity of moisture in vrtdf22.f
+      ap_vrtdf_rkmin = 0.1             ! background vertical diffusivity of momentum in 
+      ap_vrtdf_background_Prandtl = 1.0 ! Prandtl number of the vertical background diffusivity
+      ap_vrtdf_background_Schmidt = 1.0 ! Schmidt number of the vertical background diffusivity
       ap_vrtdf_xlmin = 10.0           ! finite stability cutoff in vrtdf22.f
       ap_vrtdf_almc_min_land = 600.0  ! Asymptotic cloudy mixing length over land in vrtdf22.f
       ap_vrtdf_almc_min_ocean = 600.0 ! Asymptotic cloudy mixing length over ocean in vrtdf22.f
