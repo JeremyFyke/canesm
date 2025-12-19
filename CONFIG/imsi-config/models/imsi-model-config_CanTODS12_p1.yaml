@@ -8,21 +8,37 @@ models:
         config: CCC_CanTODS12_ICE                              # ocean only setting 
         config_dir: models/ocn/CCC_CanTODS12_ICE/EXPREF       # ocean only setting
         resources:
-          mpiprocs: 768                                        # ocean only setting
-        model_chunk_size: P6MS
-        model_internal_chunk_size: P6MS
+          mpiprocs: 789                                        # ocean only setting
+        model_chunk_size: P3MS
+        model_internal_chunk_size: P3MS
         namelists:
           namelist_cfg:
+            nambbc:
+              ln_trabbc: .false.  # no geothermal heating for now
             namcfg:
               ln_closea: .false.
               ln_diaptr: .false.
+            namlbc:
+              rn_shlat: 0.1   # partial slip
+            namtra_mle:
+              ln_mle: .false. # no MLE scheme at 1/12
             namsbc:
+              ln_rnf: .false. # for now no runoff
               nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
             namsbc_ssr:
               ln_rnf_depth: .false.
-              ln_rnf_mouth: .true.
+              ln_rnf_mouth: .false
+            namtra_qsr:
+              nn_chldta: 0  # for now no chla
+            namzdf_tke:
+              ln_zdftmx: .false.
+            namzdf_tmx:
+              ln_tmx_itf: false.
+              ln_leewmx: .false.
           namelist_ice_ref: {}
-          namelist_ice_cfg: {}
+          namelist_ice_cfg:
+            namini:
+              nn_iceini_file: 2
           namelist_ref: {}
           namelist_top_cfg: {}
           namelist_top_ref: {}
