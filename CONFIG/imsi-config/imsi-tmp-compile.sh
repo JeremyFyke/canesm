@@ -700,7 +700,6 @@ cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
 # Build a concatenated mkmf.template for use in CanAM and CanCPL
-cat ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanAM/compilation/mkmf.template > ${WRK_DIR}/config/mkmf.template
 echo "Compiling!"
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
