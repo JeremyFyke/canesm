@@ -69,6 +69,8 @@ if [[ ${WITH_IMSI} == '1' ]]; then
     sed -i "s/\(\s*run_segment_stop_time:\s*\)'.*'/\1 '${job_stop_date}'/" imsi_configuration_${RUNID}.yaml
     sed -i "s/\(\s*parent_runid:\s*\)'.*'/\1 '${RESTART_RUNID}'/" imsi_configuration_${RUNID}.yaml
     sed -i "s/\(\s*parent_branch_time:\s*\)'.*'/\1 '${RESTART_BRANCH_TIME}'/" imsi_configuration_${RUNID}.yaml
+    job_start_date_no_hyph=$(printf "%04d%02d%02d" ${START_YEAR} 1 1)
+    sed -i "s/\(\s*nn_date0:\s*\)'.*'/\1 '${job_start_date_no_hyph}'/" imsi_configuration_${RUNID}.yaml
     imsi -f config
     # below, we'll ignore errors from imsi_save_output_files because some files only get created at the end of a month
     sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh  
