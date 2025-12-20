@@ -51,7 +51,6 @@ else
     backend_procs_per_node=$(grep -Po --color=never '(?<=BACKEND_PROC_PER_NODE=).*' config/${COMPUTE_SYSTEM}.compute_system.cfg)
 fi
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh 2> /dev/null
-backend_procs_per_node=$(grep -Po --color=never '(?<=BACKEND_PROC_PER_NODE=).*' config/${COMPUTE_SYSTEM}.compute_system.cfg)
 resource_request="-l select=${phys_node}:ncpus=${backend_procs_per_node}:mem=160G -l walltime=00:30:00"    # see note above about resources
 job_start_date=$(printf "%04d-%02d-%02d" $run_start_year $run_start_month $run_start_day)
 job_stop_date=$(increment_day $job_start_date $(( DAYS_TO_RUN - 1)) )
