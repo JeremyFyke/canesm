@@ -17,6 +17,9 @@ models:
           ompthreads: 1
         namelists:
           namelist_cfg:
+            namtsd:
+              sn_tem: '''data_1m_temperature'',     -12.     ,''temperature'',   .true. , .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
+              sn_sal: '''data_1m_salinity''   ,     -12.     ,''salinity''   ,   .true. , .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
             nambbc:
               ln_trabbc: .true.
             namcfg:
