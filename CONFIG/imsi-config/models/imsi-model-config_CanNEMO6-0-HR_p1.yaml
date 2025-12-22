@@ -30,9 +30,9 @@ models:
             namrun:
               cn_exp: '{{runid}}'
             namtsd:
-              sn_tem: '''data_1m_potential_temperature_nomask'',     -1.     ,''temperature'',   .true.    ,
+              sn_tem: '''data_1m_temperature'',     -1.     ,''temperature'',   .true.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
-              sn_sal: '''data_1m_salinity_nomask''             ,     -1.     ,''salinity''   ,   .true.    ,
+              sn_sal: '''data_1m_salinity''             ,     -1.     ,''salinity''   ,   .true.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
             namsbc:
               nn_fsbc: '1'
@@ -60,8 +60,8 @@ models:
           iodef.xml: {}
         input_files:
           domain_cfg.nc: eorca025_domcfg_v2.2_caspian_only_v4.2.nc
-          data_1m_potential_temperature_nomask.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
-          data_1m_salinity_nomask.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
+          data_1m_temperature.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
+          data_1m_salinity.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
           subbasins.nc: urgs_eorca025_subbasins.nc
           zdfiwm_forcing.nc: urdy_eorca025_zdfiwm.nc
           chlorophyll.nc: urdy_eorca025_merged_esacci_biomer4v1r1_chl_reg05.nc

@@ -80,7 +80,7 @@ experiments:
           snow_yCurrentYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year}.nc
           snow_yNextYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year_plus1}.nc
           snow_yPrevYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year_minus1}.nc
-          sss_data.nc: urdy_eorca025_sss_phc22.2004_08_03_nomask.nc
+          sss_data.nc: urgs_eorca025_omip1_sss_woav2013v2.nc
           tair10m_yCurrentYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year}.nc
           tair10m_yNextYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year_plus1}.nc
           tair10m_yPrevYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year_minus1}.nc
