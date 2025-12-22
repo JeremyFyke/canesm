@@ -310,7 +310,7 @@ function compile_CanAM(){
     local AGCM_build_dir
     AGCM_build_dir=${canesm_src}/CanAM/build
     files2combine_into_template="$WRK_DIR/config/compilation_template ${WRK_DIR}/config/CanAM/compilation/mkmf.template"
-    full_template="$WRK_DIR/config/CanCPL/compilation/mkmf.template.with_flags"
+    full_template="$WRK_DIR/config/CanAM/compilation/mkmf.template.with_flags"
     cat $files2combine_into_template > $full_template
 
     cd $AGCM_build_dir
@@ -360,8 +360,12 @@ function compile_CanCPL(){
     local cpl_build_dir
 
     # set local vars
-    full_template="$WRK_DIR/config/mkmf.template"
+    files2combine_into_template="$WRK_DIR/config/compilation_template $WRK_DIR/config/CanCPL/compilation/mkmf.template"
+    full_template="$WRK_DIR/config/CanCPL/compilation/mkmf.template.with_flags"
     cpl_build_dir="$canesm_src/CanCPL/build"
+
+    # generate full template file (overwriting if already present)
+    cat $files2combine_into_template > $full_template
 
     # build!
     cd $cpl_build_dir
