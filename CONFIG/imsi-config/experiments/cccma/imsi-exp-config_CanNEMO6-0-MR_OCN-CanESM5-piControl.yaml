@@ -2,11 +2,21 @@ experiments:
   CanNEMO6-0-MR_OCN-CanESM5-piControl:
     description: 'CCCma CanESM5-piControl forcing experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
     experiment_id: ocn-canesm5-picontol
-    inherits_from: 'CanNEMO6-0-MR_cmip6-omip1'
+    subexperiment_id: none
+    activity_id: OMIP
+    mip_era: CMIP6
+    inherits_from: ''
     start_time: '1700'
     end_time: '1799'
+    model_type: OMIP
     parent_runid: omip1-nemo4.2
     parent_branch_time: 1700_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'on'
+    supported_models:
+      - CanNEMO6-0-MR_p1
+    postproc_profile: postproc_omip
     components:
       CanNEMO:
         namelists:
