@@ -6,8 +6,8 @@ experiments:
     mip_era: CMIP6
     start_time: '2003'
     end_time: '2008'
-    parent_runid: esm53-p53-b2
-    parent_branch_time: 1000_m12
+    parent_runid: sc-landrev-par-rs1
+    parent_branch_time: 1072_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     model_type: AMIP
