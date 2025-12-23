@@ -47,9 +47,6 @@ experiments:
                 .false. , ''yearly''  , '''', '''', '''''
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''''
-            namtsd:
-              sn_tem: '''data_1m_temperature'' ,     -12.         ,''temperature'',   .true.   , .true. , ''yearly''  ,    ''''            ,   ''''    ,    '''' '
-              sn_sal: '''data_1m_salinity''    ,     -12.         ,''salinity''   ,   .true.   , .true. , ''yearly''  ,    ''''            ,   ''''    ,    '''' '
           namelist_trc_cfg: {}
           namelist_trc_ref: {}
           namelist_top_cfg:

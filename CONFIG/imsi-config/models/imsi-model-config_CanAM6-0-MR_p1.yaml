@@ -25,21 +25,54 @@ models:
           USE_SAS: 0
         namelists:
           canam_settings:
+            phys_parm:
+              pp_rdm_num_pert : 20
             adjustable_parm:
-              ap_facacc: 15.0
+              ap_facacc: 12.82787948
               ap_deep_conv_scale_cvmc: 1.0
               ap_deep_conv_lambw: 3.84
               ap_deep_conv_wmin: 0.25
-              ap_gwd_fcrit: 0.35
-              ap_gwd_gphil: 2.0
+              ap_gwd_fcrit: 0.64775472
+              ap_gwd_gphil: 0.5457795
+              ap_uicefac: 4775.85415183
+              ap_facaut: 0.67531275
+              ap_scale_cvsg: 0.00016458
+              ap_vrtdftke_c0: 2.1788551
+              ap_ct: 0.00093683
+              ap_weight: 0.87199259
+              ap_cdnc_fac: 100.4445824
+              ap_scale_scmbf: 0.0465139
+              ap_aphi: 0.00240669
+              ap_alf: 766800678.090935
+              ap_taus1: 2871.78874751
+              ap_gamma: 10.25922115
+              ap_c0fac: 0.01005482
+              ap_fmax: 0.00033725
+              ap_vrtdf_rkmn: 0.19985062
             phys_options:
               scheme_deep_conv: ZM
               scheme_shallow_conv: VSM
               agcm_classic: .true.
-              specified_co2: .true. 
+              specified_co2: .true.
+            em_scenario_cfgs:
+              em_co2_scn_mode: '-185001'
           classic_settings:
             job_options:
               EcTResistancePart: .true.
+            classicparams:
+              ICAPCWL: 0.20223605
+              mm(1): 10.28348561
+              mm(2): 10.28348561
+              mm(3): 0.0
+              mm(4): 13.71131415
+              mm(5): 13.71131415
+              mm(6): 13.71131415
+              mm(7): 13.71131415
+              mm(8): 6.85565707
+              mm(9): 0.0
+              mm(10): 13.71131415
+              mm(11): 6.85565707
+              mm(12): 0.0
           output_settings_monthly: {}       # the full_cmorization switch will determine which of these gets used
           output_settings_full_cmorize: {}  # the full_cmorization switch will determine which of these gets used
           physics_input_table: {}
