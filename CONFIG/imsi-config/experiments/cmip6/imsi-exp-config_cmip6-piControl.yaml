@@ -12,6 +12,9 @@ experiments:
     parent_branch_time: 1072_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'off'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
     supported_models:
       - canesm53_b1_p1
     components: {}
