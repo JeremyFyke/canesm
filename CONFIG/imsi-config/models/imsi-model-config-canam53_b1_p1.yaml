@@ -39,7 +39,7 @@ models:
         input_files:
           AGCMRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_agcmrs
           ALBTABLE: nasa_albedo_lookup_table_v3
-          CHEM: ipemi_canam_spectral_128x64_v1
+          CHEM: ipemi_clim_002-atm-spec-z06-z25-20251217
           CTEM_AN_FILE: ctem_an_file_cmip6_for_n_cycle_jul_2024.cccma
           EMCO2S: zero_emissions
           EM_CO2: zero_emissions
