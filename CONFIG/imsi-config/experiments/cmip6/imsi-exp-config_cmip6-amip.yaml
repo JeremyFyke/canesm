@@ -14,7 +14,8 @@ experiments:
     agcm_from_initialization: 'off'
     model_type: AMIP
     supported_models:
-      - canam53_b1_p1
+      - canam53_phy53_p1
+      - canam53_phy51c_p1
     postproc_profile: postproc_amip
     components:
       CanAM:

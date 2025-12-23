@@ -16,5 +16,6 @@ experiments:
     coupler_from_initialization: 'off'
     agcm_from_initialization: 'off'
     supported_models:
-      - canesm53_b1_p1
+      - canesm53_phy53_p1
+      - canesm53_phy51c_p1
     components: {}
