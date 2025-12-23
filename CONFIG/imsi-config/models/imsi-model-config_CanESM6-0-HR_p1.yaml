@@ -71,3 +71,4 @@ models:
               nn_patmint: '3'
         input_files:
           runoffs.nc: friver_1m_rodepth_canesm5-eorca025_pi_r1i1p2f1_gn_clim_6501-6600.nc
+          tsrefdata.nc: ocn-v6b10-r025cd01p5_thetao_so_0420_ymean.nc 
