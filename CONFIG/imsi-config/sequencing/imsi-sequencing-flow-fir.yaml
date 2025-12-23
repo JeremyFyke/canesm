@@ -31,7 +31,7 @@ sequencing:
             - --nodes=1
             - --ntasks-per-node=1
             - --cpus-per-task=12
-            - --mem-per-cpu=0
+            - --mem-per-cpu=3500M
 
     canam_two_job_flow-fir:
       inherits_from: canam_two_job_flow
@@ -62,4 +62,4 @@ sequencing:
             - --nodes=1
             - --ntasks-per-node=1
             - --cpus-per-task=12
-            - --mem-per-cpu=0
+            - --mem-per-cpu=3500M
