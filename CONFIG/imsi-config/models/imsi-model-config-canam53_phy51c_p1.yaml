@@ -17,4 +17,3 @@ models:
               scheme_rad: "RADDRIV10"
               rad_flux_nstrm: 0
               aeromxdata_resoln: "LOW"
-              switch_new_lltrans: .false.
