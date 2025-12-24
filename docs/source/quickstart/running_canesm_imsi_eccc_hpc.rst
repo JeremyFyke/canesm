@@ -1,4 +1,4 @@
-******************************************************** 
+********************************************************
  Running CanESM on ECCC U2 using imsi
 ********************************************************
 
@@ -12,7 +12,7 @@ Overview and resources
 ######################
 
 This document provides instructions for running the CanESM model on the
-ECCC HPC systems using IMSI. 
+ECCC HPC systems using IMSI.
 
 Read the `imsi documentation <https://imsi.readthedocs.io/en/latest/?version=latest>`_ to get an
 overview of how the tools work.
@@ -25,6 +25,9 @@ To activate the IMSI CLI environment:
 .. code-block:: bash
 
     source /home/scrd102/cccma_libs/imsi/latest/bin/activate
+
+    # or if you have the site profile loaded, simply:
+    load_imsi_latest
 
 .. note::
 
@@ -43,17 +46,17 @@ Setup a test run
 Navigate to your scratch space (ords or sitestore is good since all code is kept in the setup directory) and setup a new piControl run as follows:
 
 .. code-block:: bash
-    
+
     imsi setup --repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git --ver=<branch-name> --exp=<experiment-name> --model=<model-name> --runid=<unique-runid>
 
 where you should set the desired branch and appropriate model and experiment
 names. Use `imsi list` or see :ref:`here <Supported Models/Experiments>` for details on how
 to query what models/experiments are available for your repo/version. Be sure to specify a unique runid,
-that won't clash with other users, and keep it below 20 characters. Using initials is good. 
+that won't clash with other users, and keep it below 20 characters. Using initials is good.
 e.g. ``--runid=ncs-hist-tst-01``
 
 .. note::
-   You can use **imsi setup-menu**  instead of `setup`, to select options from a menu, 
+   Use **imsi setup-menu**  instead of `setup`, to select options from a menu,
    based on a curated set of on disk repositories. See `imsi setup-menu -h` for details.
 
 If all goes right, you'll eventually see:
@@ -70,24 +73,24 @@ So follow the directions and build the executables (or see `here <#how-to-alter-
 to make config modifications prior):
 
 .. code-block:: bash
-    
+
     imsi build
 
 Save the configured restart files:
 
 .. code-block:: bash
-    
+
     imsi save-restarts
 
 Submit the run to the batch queue:
 
 .. code-block:: bash
-    
+
     imsi submit
 
 By default, ``imsi`` will work with ``maestro``, so this will launch the imsi
 maestro suite, which has the same structure as the regular maestro suite.
-To monitor a run, you can ``export SEQ_EXP_HOME=$(pwd)/sequencer`` and use ``xflow`` as per normal, 
+To monitor a run, you can ``export SEQ_EXP_HOME=$(pwd)/sequencer`` and use ``xflow`` as per normal,
 or chain together via:
 
 .. code-block:: bash
@@ -119,7 +122,7 @@ or
 
 .. code-block:: bash
 
-   imsi list --repo /path/to/repo 
+   imsi list --repo /path/to/repo
 
 which will give you output about the supported options in the provided repo!
 
@@ -157,15 +160,180 @@ can easily setup and launch "canned configurations". However, there will be a ti
 to modify existing configurations to suit their needs or build entirely new experiments, models, post processing
 profiles, etc.
 
-To do this, users are directed to the `imsi documentation for common
-modifcations <https://imsi.readthedocs.io/en/main/usage.html#modifying-basic-run-parameters>`_, or the more specific links below:
+For developing new configurations, such as model or experiments, see the `imsi documentation for Developing
+or Modifying configurations <https://imsi.readthedocs.io/en/main/developing_configurations.html#adding-new-models-or-experiments>`_,
 
-- `changing restarts <https://imsi.readthedocs.io/en/main/usage.html#changing-restarts>`_, ``parent_runid``/``parent_branchtime``
-- `altering namelist parameters <https://imsi.readthedocs.io/en/main/usage.html#changing-namelist-parameters>`_
-- `changing input files <https://imsi.readthedocs.io/en/main/usage.html#changing-input-files>`_
-- `altering diagnostic settings <https://imsi.readthedocs.io/en/main/usage.html#altering-post-processing-settings>`_
-- `altering sequencing/resource settings <https://imsi.readthedocs.io/en/main/usage.html#altering-resource-settings>`_
-- `adding new experiments and or models <https://imsi.readthedocs.io/en/main/developing_configurations.html#adding-new-models-or-experiments>`_
+For simple workflows including one-off changes to "canned configurations" and modifying basic run
+parameters, see the examples below.
+
+
+Modifying common run parameters
+-------------------------------
+
+The following are all simple, standard modifications of single variables,
+which make them well posed for easy modification.
+
+Changing restarts
+^^^^^^^^^^^^^^^^^
+
+1. **one off changes for testing in a setup run**:
+
+    You can utilize quick testing by modifying the values in ``imsi_configuration_<runid>.yaml`` - so just
+    open the file and modify ``parent_runid`` and ``parent_branch_time``, then reconfigure ``imsi`` with
+
+    .. code-block::
+
+       >> imsi config
+
+2. **changing the defaults for a given experiment**:
+
+    To change the values in reproducible way, simply
+
+        1. navigate to ``imsi_config`` in your source repo
+        2. find the desired experiment definition (typically under ``experiments``)
+        3. modify ``parent_runid`` and ``parent_branch_time`` as desired
+
+    Then either setup a new run from the updated repo, or if you've already setup a run with the experiment you modified, run
+
+    .. code-block::
+
+       >> imsi reload
+
+    To have the new settings applied
+
+
+Changing namelist parameters
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **one off changes for testing in a setup run**:
+
+    For fast tests, open ``imsi_configuration_<runid>.yaml`` and modify the desired parameter, then
+    reconfigure with:
+
+    .. code-block::
+
+        >> imsi config
+
+2. **changing defaults for a given model/experiment combo**:
+
+    First it should be noted that, by design, experiment settings override the settings defined in model definitions. As such
+
+        1. navigate to ``imsi_config`` in the source repo
+        2. find desired model or experiment file
+        3. search for the desired setting under ``components`` and change the default value
+
+    Then either setup a new run with ``imsi setup`` or run ``imsi reload`` from a setup run.
+
+
+
+Changing input files
+^^^^^^^^^^^^^^^^^^^^
+
+See above notes on `changing namelist parameters <changing namelist parameters>`_, except note that you'd
+be altering fields under ``input_files``.
+
+Altering post processing settings
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **one off changes for testing in a setup run**:
+
+    For fast, non shareable tests that won't have
+    values in the ``config`` directory overwritten, open
+    ``imsi_configuration_<runid>.yaml`` search for ``postproc`` and modify the
+    desired parameter, then
+    reconfigure with:
+
+    .. code-block::
+
+        >> imsi config
+
+2. **changing defaults for a given "postproc profile"**:
+
+    For a given model/experiment combination, the postprocessing settings are defined by the ``postproc_profile``, which
+    contains the downstream settings for any postprocessing operations. So:
+
+        1. navigate to ``imsi_config`` in the source repo
+        2. identify what ``postproc_profile`` your model/experiment is using (experiment definition takes precedence)
+        3. find the associated ``postproc_profile`` definition
+        4. modify the desired settings
+
+    Then either setup a new run with ``imsi setup`` or run ``imsi reload`` from a setup run.
+
+
+
+Altering resource settings
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **one off changes for testing in a setup run**:
+
+    For fast, non shareable tests that won't have
+    values in the ``config`` directory overwritten, open
+    ``imsi_configuration_<runid>.yaml`` search for ``jobs`` and modify the
+    desired parameter, then
+    reconfigure with:
+
+    .. code-block::
+
+        >> imsi config
+
+2. **changing defaults for a given** ``sequencing_flow``:
+
+    With ``imsi``, the resource specifications are defined under the
+    ``sequencing_flow`` :ref:`section of the configuration <Sequencing Flow>`,
+    which specific job resources under ``jobs``. There is some nuance in how it is set
+    but you can find which files under the
+    ``imsi-config`` directory contain these sections via a simple:
+
+    .. code-block::
+
+       >> cd src/imsi-config
+       >> grep -nr "sequencing_flow"
+
+    Which one is selected depends on the ``sequencer`` (defaults to ``maestro``
+    for ECCC systems, and ``iss`` for Niagara), the value of ``model_type``
+    associated with your model (eg: ``ESM``, ``AMIP``, ``OMIP``), and
+    lastly the machine you're running on.
+
+    For example, say I have a config repo setup such that I have files like:
+
+    .. code-block:: yaml
+
+       sequencing:
+          sequencers:
+             maestro:
+                ...
+                baseflows:
+                   ESM:
+                      canesm_split_job_flow:
+                   AMIP:
+                      canam_split_job_flow:
+                   OMIP:
+                      cannemo_split_job_flow:
+
+    This will mean that for the "baseflow", ``ESM`` simulations will use ``canesm_split_job_flow``
+    as the default for ``maestro`` and likewise, ``AMIP`` will use
+    ``canam_split_job_flow``, while ``OMIP`` will use
+    ``cannemo_split_job_flow``. With this baseflow in hand, ``imsi`` uses this
+    combined with ``default_sequencing_suffix`` in the ``machine`` configuration files to build
+    the machine specific flow name : ``{baseflow}-{default_sequencing_suffix}``.
+
+    And so to alter default resources:
+
+    1. navigate to ``imsi_config`` in the source repo
+    2. determine the ``model_type`` used in your model/experiment
+    3. determine the ``baseflow`` used your sequencer
+    4. to modify resources for all machines that use this flow, change the values for the flows `without` ``default_sequencing_suffix``
+    5. to modify resources for a specific machine that uses this flow, find ``default_sequencing_suffix`` and modify the settings under ``{baseflow}-{default_sequencing_suffix}``
+
+    Then either setup a new run with ``imsi setup`` or run ``imsi reload`` from a setup run.
+
+
+.. note::
+
+   In some job specification sections you might see ``directives`` in addition to more specific ``resources`` fields like
+   ``wallclock``, ``memory``, or ``processors``. This is only utilized by specific sequencers - specifically, it is used for ``iss`` and
+   ignored by ``maestro``.
+
 
 Notes on model versions
 #######################
@@ -173,7 +341,7 @@ Notes on model versions
 As of June 2025, ``imsi`` supports multiple versions of ``canesm``, see below for notes on these versions and how
 to access them:
 
-* ``v5.1``: 
+* ``v5.1``:
 
    * via the ``v5.1.8`` `tag <https://gitlab.science.gc.ca/CanESM/CanESM5/-/tags/v5.1.8>`_
 
@@ -200,10 +368,15 @@ to access them:
 Setting up a test ensemble
 ##########################
 
-To make it easier to set up test, development, or production ensembles, 
-imsi comes with built-in ensemble support. You can find comprehensive details in the imsi readthedocs, 
-`<https://imsi.readthedocs.io/en/main/ensemble.html>`_, which walks through configuring ensembles. 
-The links below are a good place to start if you're getting up and running with canesm.
+To aid in the setup of test/development/production ensembles, ``imsi`` has full
+ensemble support integrated directly into the tool.  Documentation on this
+useful extension can be found `here
+<https://imsi.readthedocs.io/en/main/ensemble.html>`_ - see there for specifics
+on the commands used to setup/launch an ensemble. To help get users
+started in the ``canesm`` world, we provide some simple ensemble config files here.
+
+Simple ensemble with varying adjustable params:
+-----------------------------------------------
 
 `Simple ensemble with varying adjustable params <https://imsi.readthedocs.io/en/main/ensemble.html#simple-ensemble-with-varying-adjustable-params>`_
 ------------------------------------------------------------------------------------------------------------------------------------------------------

@@ -1,4 +1,9 @@
 ## 2025 Work on CanESM5-3
+- 2025-12-10
+   - changed the nemo_chlorophyll file in develop_canesm (CanNEMO!236)
+   - affects both ocean-only and coupled simulations
+   - results in a bit-pattern change
+
 - 2025-08-07
    - a host of changes to synchronize CanCPL code base with v6.0_release branch (!931)
 
