@@ -98,6 +98,30 @@ case $config in
           (( ${#agcm_restart_namelists_to_use[@]} ))    && bail "The use of agcm namelists isn't valid for an OMIP run!";
           (( ${#coupler_restart_namelists_to_use[@]} )) && bail "The use of coupler namelists isn't valid for an OMIP run!" ;;
 esac
+
+# disable the save_nemo_files if NEMO start from rest (no restart)
+if [[ $save_nemo_files == 1 ]] && [[ $ocean_from_initialization == "on" ]]; then
+    echo "Ignoring nemo save as ocean_from_initialization is on"
+    save_nemo_files=0
+fi
+
+# disable coupler save if initial conditions are to be used
+if [[ $save_coupler_files == 1 ]] && [[ $coupler_from_initialization == "on" ]]; then
+    echo "Ignoring coupler save as coupler_from_initialization is on"
+    save_coupler_files=0
+fi
+
+# disable the agcm restart grabbing if initialzing AGCM fields
+if [[ $save_agcm_files == 1 ]] && [[ $agcm_from_initialization == "on" ]]; then
+    echo "Ignoring agcm save as agcm_init == 1"
+    save_agcm_files=0
+fi
+
+if (( save_agcm_files + save_nemo_files + save_coupler_files == 0 )); then
+    echo "No restarts needed."
+    exit 0
+fi
+
 # derive start_year and start_month
 start_year=${run_segment_start_year} 
 start_month=${run_segment_start_month} 

@@ -1,12 +1,12 @@
 models:
-  canam53_b1_p1:
+  canam53_phy53_p1:
     source_id: CanESM5-3
     variant_id: i1p1f1
-    short_name: canam53_p1
+    short_name: canam53_phy53_p1
     inherits_from: basemodel
-    description: Canadian Atmospheric Model version 5-3 beta 1.0
+    description: Canadian Atmospheric Model version 5-3 release candidate 1, with 5.3 physics
     Scientifically_validated: 'False'
-    repository_tag: v5.3-b1.0
+    repository_tag: v5.3-rc1
     components:
       CanAM:
         exec: canam.exe
@@ -31,18 +31,15 @@ models:
               ap_deep_conv_wmin: 0.25
               ap_gwd_fcrit: 0.22
               ap_gwd_gphil: 1.0
-          classic_settings:
-            joboptions:
-              Ncycle_on: .true.
-              fracSnowParam: SL12
-            classicparams:
-              ZSNMIN: '5.E-2'
+          #classic_settings:
+            #joboptions: #add classic job options below this
+            #classicparams: #add classic params below this
         compilation:
           mkmf.template: {}
         input_files:
           AGCMRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_agcmrs
           ALBTABLE: nasa_albedo_lookup_table_v3
-          CHEM: ipemi_canam_spectral_128x64_v1
+          CHEM: ipemi_clim_002-atm-spec-z06-z25-20251217
           CTEM_AN_FILE: ctem_an_file_cmip6_for_n_cycle_jul_2024.cccma
           EMCO2S: zero_emissions
           EM_CO2: zero_emissions
