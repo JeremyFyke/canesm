@@ -20,5 +20,5 @@ experiments:
         compilation:
           cpp_CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP.fcm: {}
         input_files:
-          nemo_fafmip_wfo: cmip6_fafmip_fwf01_ant_orca1.nc
+          nemo_fafmip_wfo.nc: cmip6_fafmip_fwf01_ant_orca1.nc
           
