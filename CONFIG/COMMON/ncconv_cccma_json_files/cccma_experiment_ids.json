@@ -1385,6 +1385,22 @@
             "none"
         ],
         "tier":"3"
-    }
+    },
 
+    "sofia-antwater":{
+        "activity_id":[
+            "CCCma"
+        ],
+        "experiment":"piControl experiment with addition 0.1Sv of freshwater inserted around the Antarctic coastline",
+        "experiment_id": "sofia-natwater",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "piControl"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    }
 }

@@ -1,6 +1,6 @@
 experiments:
   sofia-antwater:
-    experiment_id: antwater
+    experiment_id: sofia-antwater
     activity_id: CCCma
     mip_era: CMIP6
     inherits_from: cmip6-piControl
