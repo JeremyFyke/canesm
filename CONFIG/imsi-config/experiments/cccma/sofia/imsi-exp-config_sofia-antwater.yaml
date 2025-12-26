@@ -1,0 +1,24 @@
+experiments:
+  sofia-antwater:
+    experiment_id: antwater
+    activity_id: CCCma
+    mip_era: CMIP6
+    inherits_from: cmip6-piControl
+    supported_models:
+    - canesm51_p1
+    components:
+      CanNEMO:
+        config: CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP
+        config_dir: ocn/CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP/EXP00
+        namelists:
+          namelist:
+            namsbc_fafmip:
+              ln_faftau: .false.
+              ln_fafemp: .true.
+              ln_fafhflx: .false.
+              ln_fafheat: .false.
+        compilation:
+          ../cpp_CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP.fcm: {}
+        input_files:
+          nemo_fafmip_wfo: cmip6_fafmip_fwf01_ant_orca1.nc
+          
