@@ -11,7 +11,7 @@ experiments:
         config: CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP
         config_dir: models/ocn/CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP
         namelists:
-          namelist:
+          EXP00/namelist:
             namsbc_fafmip:
               ln_faftau: .false.
               ln_fafemp: .true.
