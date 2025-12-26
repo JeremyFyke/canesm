@@ -18,7 +18,7 @@ experiments:
               ln_fafhflx: .false.
               ln_fafheat: .false.
         compilation:
-          ../cpp_CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP.fcm: {}
+          cpp_CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP.fcm: {}
         input_files:
           nemo_fafmip_wfo: cmip6_fafmip_fwf01_ant_orca1.nc
           
