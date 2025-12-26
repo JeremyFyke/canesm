@@ -9,7 +9,7 @@ experiments:
     components:
       CanNEMO:
         config: CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP
-        config_dir: ocn/CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP
+        config_dir: models/ocn/CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP
         namelists:
           namelist:
             namsbc_fafmip:
