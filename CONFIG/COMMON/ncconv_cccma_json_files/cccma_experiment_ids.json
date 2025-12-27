@@ -1392,7 +1392,7 @@
             "CCCma"
         ],
         "experiment":"piControl experiment with addition 0.1Sv of freshwater inserted around the Antarctic coastline",
-        "experiment_id": "sofia-natwater",
+        "experiment_id": "sofia-antwater",
         "parent_activity_id":[
             "CMIP"
         ],
