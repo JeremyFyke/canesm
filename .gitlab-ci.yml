@@ -569,7 +569,7 @@ comp-ans-AMIP-imsi:
         IDENTIFIER: imsiomip
         RUN_CONFIG: OMIP
         IMSI_EXP: cmip6-omip1
-        RUNMODE: OMIP1
+        RUNMODE: cannemo53_p1
         START_YEAR: 1700
         RESTART_RUNID: omip1-nemo4.2
         RESTART_BRANCH_TIME: 1700_m12
