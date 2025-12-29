@@ -1,8 +1,8 @@
 models:
-  cannemo53_b1_p1:
+  cannemo53_p1:
     source_id: CanESM5-3
     variant_id: i1p1f1
-    short_name: cannemo53_b1_p1
+    short_name: cannemo53_p1
     inherits_from: basemodel
     description: CanNEMO Ocean Model version 5-3 beta 1
     Scientifically_validated: 'False'

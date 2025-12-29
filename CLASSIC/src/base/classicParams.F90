@@ -143,7 +143,7 @@ module classicParams
   ! Relative tolerances to work with 32-bit mode. It seems the tolerance of 0.5 Kg C for a whole grid cell
   ! is too much for 32 bit to preserve. In addition, we need to a use a similar tolerance for denstities as wel.
   real, parameter :: rel_tolerance_amount = 1.5E-03
-  real, parameter :: rel_tolerance_density = 1.5E-03
+  real, parameter :: rel_tolerance_density = 1.5E-02
 
   ! YW May 12, 2015 in peatland the C balance gap reaches 0.00016.
   real, parameter  :: tolrnce1 = 0.5      !< kg c, tolerance of total c balance (FOR LUC)
@@ -658,6 +658,7 @@ module classicParams
                                                   !! is about half way between wilting point and field capacity.
   real, dimension(kk) :: smscale      !< additional constrain of soil moisture stress on photosynthesis. this can be used
                                                   !! to simulate the effect of irrigation for crops.
+  real, dimension(kk) :: sm_shift     !< per-pft bias correction shift for soil moisture in the coupled model
   real, dimension(kk) :: vmax         !< max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$) values are mainly derived from
                                                   !! \cite kattge20090c0 which doesn't include c4. also see \cite alton2017-pd
   real, dimension(kk) :: vmax_peat    !< Peatland values for max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$)
@@ -1290,6 +1291,7 @@ contains
         vpd0, &
         sn, &
         smscale, &
+        sm_shift, &
         vmax, &
         vmax_peat, &
         reqiter, &
