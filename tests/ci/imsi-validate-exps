@@ -20,6 +20,13 @@ source ${IMSI_VENV}/bin/activate
 #or an imsi validate experiment all functionality
 exps=( 
     "cmip6-amip"
+    "cmip6-amip"
+    "cmip6-1pctCO2"
+    "cmip6-abrupt-4xCO2"
+    "cmip6-esm-hist"
+    "cmip6-esm-piControl"
+    "cmip6-historical"
+    "cmip6-piControl"
     "cmip6-1pctCO2"
     "cmip6-abrupt-4xCO2"
     "cmip6-esm-hist"
@@ -30,14 +37,21 @@ exps=(
  )
 
 models=( 
-    "canam53_b1_p1"
-    "canesm53_b1_p1"
-    "canesm53_b1_p1"
-    "canesm53_b1_p1"
-    "canesm53_b1_p1"
-    "canesm53_b1_p1"
-    "canesm53_b1_p1"
-    "cannemo53_b1_p1"
+    "canam53_phy51c_p1"
+    "canam53_phy53_p1"
+    "canesm53_phy51c_p1"
+    "canesm53_phy51c_p1"
+    "canesm53_phy51c_p1"
+    "canesm53_phy51c_p1"
+    "canesm53_phy51c_p1"
+    "canesm53_phy51c_p1"
+    "canesm53_phy53_p1"
+    "canesm53_phy53_p1"
+    "canesm53_phy53_p1"
+    "canesm53_phy53_p1"
+    "canesm53_phy53_p1"
+    "canesm53_phy53_p1"
+    "cannemo53_p1"
 )
 
 len_exps=${#exps[@]}
