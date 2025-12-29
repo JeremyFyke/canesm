@@ -503,7 +503,7 @@ comp-ans-OMIP:
         IDENTIFIER: im53pict
         RUN_CONFIG: ESM
         IMSI_EXP: cmip6-piControl
-        RUNMODE: canesm53_b1_p1
+        RUNMODE: canesm53_phy53_p1
         START_YEAR: 6000
         RESTART_RUNID: "esm53-p53-b2"
         RESTART_BRANCH_TIME: "1000_m12"
