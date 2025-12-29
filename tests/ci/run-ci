@@ -152,22 +152,25 @@ fi
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # get the final state files
 stored_answer_dir=${RUN_DIRECTORY}/answers
-final_state_files_present=1
 mkdir $stored_answer_dir
 echo ""
 echo "Storing answers at ${stored_answer_dir}..."
 echo ""
-scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/*final.state ${stored_answer_dir}/ || final_state_files_present=0
-
-# rename them with the run duration for clarity
-if (( final_state_files_present == 1 )); then
+if [[ $WITH_IMSI == '1' ]]; then
+    #under IMSI, the final.state files will have gotten moved already, so we need to fetch them from RUNPATH
+    state_files=$(find ${RUNPATH}/${START_YEAR} -name *final.state)
+    for state_file in $state_files; do
+       # mv and rename them with the run duration for clarity
+       scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/${state_file}.${RUNID}.${DAYS_TO_RUN}days
+    done
+else
+    scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/*final.state ${stored_answer_dir}/ || final_state_files_present=0
+    # rename them with the run duration for clarity
     for f in $(ls ${stored_answer_dir}/*final.state); do
         mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
     done
-    echo "Stored!"
-else
-    echo "WARNING: no final.state files found! Comparison will fail"
 fi
+echo "Stored!"
 
 echo ""
 echo "Run stage successful!"
