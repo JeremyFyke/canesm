@@ -169,9 +169,9 @@ else
 fi
 
 for f in $(ls ${stored_answer_dir}/*final.state); do
-    if [[ $f == "*/agcmrs_agcm.final.state"]]; then
+    if [[ "$f" == "*/agcmrs_agcm.final.state" ]]; then
         mv ${f} ${f/agcmrs_agcm.final.state/agcm.final.state}.${RUNID}.${DAYS_TO_RUN}days
-    elif [[ $f == "*/rs_final.state"]]; then
+    elif [[ "$f" == "*/rs_final.state" ]]; then
         mv ${f} ${f/rs_final.state/final.state}.${RUNID}.${DAYS_TO_RUN}days
     else
         mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
