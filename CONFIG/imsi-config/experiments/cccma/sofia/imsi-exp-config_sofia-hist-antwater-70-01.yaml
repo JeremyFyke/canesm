@@ -6,6 +6,10 @@ experiments:
     inherits_from: cmip6-historical
     supported_models:
     - canesm51_p1
+    start_time: '1970'
+    end_time: '2020'
+    parent_runid: v5.1-histens-01
+    parent_branch_time: 1969_m12
     components:
       CanNEMO:
         config: CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP
