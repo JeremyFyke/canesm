@@ -10,6 +10,8 @@ experiments:
     end_time: '2020'
     parent_runid: v5.1-histens-01
     parent_branch_time: 1969_m12
+    parent_archive_user: scrd103
+    parent_archive_class: crd_short_term
     components:
       CanNEMO:
         config: CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP
@@ -23,7 +25,7 @@ experiments:
               ln_fafemp: .true.
               ln_fafhflx: .false.
               ln_fafheat: .false.
-              sn_emp: ' ''fafmip_wfo''   ,        -1         , ''water_flux_anom''   , ''.true.''      , ''.true.'', ''yearly''  , ''''       , '''' '
+              sn_emp: ' ''fafmip_wfo''   ,        -1         , ''water_flux_anom''   , ''.true.''      , ''.false.'', ''yearly''  , ''''       , '''' '
         compilation:
           cpp_CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP.fcm: {}
         input_files:
