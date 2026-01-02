@@ -1402,5 +1402,21 @@
         "sub_experiment_id":[
             "none"
         ]
+    },
+    "sofia-hist-antwater-70-01":{
+        "activity_id":[
+            "CCCma"
+        ],
+        "experiment":"CMIP6 historical experiment with addition of freshwater inserted around the Antarctic coastline, increasing at a linear rate of 0.0001Sv/yr starting in 1970",
+        "experiment_id": "sofia-antwater",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
     }
 }
