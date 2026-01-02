@@ -1,0 +1,39 @@
+experiments:
+  sofia-hist-antwater-70-05:
+    experiment_id: sofia-hist-antwater-70-05
+    activity_id: CCCma
+    mip_era: CMIP6
+    inherits_from: cmip6-historical
+    supported_models:
+    - canesm51_p1
+    start_time: '1970'
+    end_time: '2020'
+    parent_runid: v5.1-histens-01
+    parent_branch_time: 1969_m12
+    parent_archive_user: cpd103
+    parent_archive_class: crd_short_term
+    components:
+      CanNEMO:
+        config: CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP
+        config_dir: models/ocn/CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP
+        namelists:
+          EXP00/namelist:
+            namrun:
+              nn_istate: 0  
+            namsbc_fafmip:
+              ln_faftau: .false.
+              ln_fafemp: .true.
+              ln_fafhflx: .false.
+              ln_fafheat: .false.
+              sn_emp: ' ''fafmip_wfo''   ,        -1         , ''hist_antwater_70_05''   , .true.      , .false., ''yearly''  , ''''       , '''' '
+        compilation:
+          cpp_CCC_CANCPL_ORCA1_LIM_CMOC_FAFMIP.fcm: {}
+        input_files:
+          fafmip_wfo_yCurrentYear.nc: sofia_hist_antwater_70_05_y\${year}.nc
+          data_dic_nomask.nc: omip6_orca1_data_ct_preind_nomask.nc
+          data_alkalini_nomask.nc: omip6_orca1_data_at_nomask.nc
+          data_o2_nomask.nc: omip6_orca1_data_o2_nomask.nc
+          data_no3_nomask.nc: omip6_orca1_data_no3_nomask.nc
+          data_ct_abio_nomask.nc: omip6_orca1_data_ct_abio_nomask.nc
+          data_o2abio_nomask.nc: omip6_orca1_data_o2abio_nomask.nc
+          data_c14t_abio_nomask.nc: omip6_orca1_data_c14t_abio_nomask.nc
