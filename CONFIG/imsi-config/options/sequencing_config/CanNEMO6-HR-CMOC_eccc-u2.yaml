@@ -21,6 +21,9 @@ sequencing:
       split_ocean_files:
         resources:
           memory: 24G
+      netcdf_conv:
+        resources:
+          memory: 24GB
       archive_data:
         resources:
           memory: 60GB
