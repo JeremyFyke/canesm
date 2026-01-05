@@ -129,10 +129,10 @@
     atm_var_list(48) = "CO2flx_atm_yang",   "XSFX", "CO2 Flux (from Ocn)",  "kg m2 s-1",    0,      "atm_yang", "rcv_from_cpl", "conservative", "fracarea", .true., .false., .true.
 
     ! GENERAL ATM VARS THAT CANCPL NEEDS TO KNOW ABOUT
-    atm_var_list(49) = "FLND_atm_yin",  "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false., .true., .true.
-    atm_var_list(50) = "FLND_atm_yang", "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false., .true., .true.
-    atm_var_list(51) = "GMSK_atm_yin",  "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yin",  "misc", "", "",     .false., .true., .true.
-    atm_var_list(52) = "GMSK_atm_yang", "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yang", "misc", "", "",     .false., .true., .true.
+    atm_var_list(49) = "FLND_atm_yin",  "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yin",  "misc", "", "", .false., .false., .true.
+    atm_var_list(50) = "FLND_atm_yang", "FLND", "Non ocean fraction (from ATM)", "1", 0, "atm_yang", "misc", "", "", .false., .false., .true.
+    atm_var_list(51) = "GMSK_atm_yin",  "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yin",  "misc", "", "",     .false., .false., .true.
+    atm_var_list(52) = "GMSK_atm_yang", "GMSK", "Grid cell mask (from ATM)", "1", 0, "atm_yang", "misc", "", "",     .false., .false., .true.
 
     ! OCN 2 CPL (no regridding required)
     ocn_var_list(1)= "O_SSTSST", "NEMO", "Ocean Surface Temp",                  "K",        273.15, "ocn", "send_to_cpl", "", "", .false., .false., .true.
