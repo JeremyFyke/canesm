@@ -9,7 +9,7 @@ experiments:
     start_time: '1992'
     end_time: '2020'
     parent_runid: v5.1-histens-01
-    parent_branch_time: 1969_m12
+    parent_branch_time: 1991_m12
     parent_archive_user: cpd103
     parent_archive_class: crd_short_term
     components:
