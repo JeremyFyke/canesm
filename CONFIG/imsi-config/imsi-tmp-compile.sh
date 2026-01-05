@@ -1,6 +1,4 @@
 #!/bin/bash
-# TODO: integrate compilation of this mode with the normal canesm build script
-set -e
 
 # start by assuming no compilation (see parse_args)
 compile_agcm=0
@@ -520,8 +518,8 @@ function compile_CanNEMO(){
             %NCDF_INC           ${FFLAGS_NETCDF}
             %NCDF_LIB           ${LDFLAGS_NETCDF}
 
-            %XIOS_INC           -I${canesm_src}${FFLAGS_INCLUDE_XIOS}
-            %XIOS_LIB           -L${canesm_src}${LDFLAGS_XIOS} ${LDFLAGS_XIOS_C}
+            %XIOS_INC           -I${FFLAGS_INCLUDE_XIOS}
+            %XIOS_LIB           -L${LDFLAGS_XIOS} ${LDFLAGS_XIOS_C}
 
             %CPP                cpp
             %FC                 ${FC}
@@ -650,22 +648,39 @@ function compile_CanNEMO(){
     _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path
     cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
-    # build array of arguments for build nemo
-    ARGS=( )
+    # built CanNEMO with makenemo
+    cd ${canesm_src}/CanNEMO/nemo/
+    ARGS=( -j 12 -m nemo-imsi -n $CanNEMO_CONFIG -r $CanNEMO_CONFIG )
     if (( full_compile == 1 )); then
-        ARGS+=( -f )
+        ./makenemo -r $CanNEMO_CONFIG clean
+        ./makenemo "${ARGS[@]}"
     elif (( clean_compile == 1 )); then
-        ARGS+=( -r )
+        ./makenemo -r $CanNEMO_CONFIG clean
+    else
+        ./makenemo "${ARGS[@]}"
     fi
-    ARGS+=(  srcpath=${canesm_src}/CanNEMO )
-    ARGS+=( exec=$CanNEMO_EXEC )
-    ARGS+=( cfg=$CanNEMO_CONFIG )
-    ARGS+=( refcfg=$CanNEMO_CONFIG )
-    ARGS+=( nemo_arch=nemo-imsi )
-    ARGS+=( xios_arch=xios-imsi xios_mode=${xios_mode} )
-    ARGS+=( xios_comp_np=8 xios_server=0 )
-    ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
-    build-nemo -s "move" -j 12 -p $EXEC_STORAGE_DIR "${ARGS[@]}"
+    store_exec $EXEC_STORAGE_DIR ${canesm_src}/CanNEMO/nemo/cfgs/$CanNEMO_CONFIG/BLD/bin/$CanNEMO_EXEC
+
+    # build rbld tool, rtds, diag 
+    make_build_dirs="${canesm_src}/CanNEMO/rtd/build
+                     ${canesm_src}/CanNEMO/diag/build
+                     ${canesm_src}/CanNEMO/nemo/tools/REBUILD_NEMO/src/build"
+    for build_dir in $make_build_dirs; do
+        cd $build_dir
+        if (( full_compile == 1 )); then
+            make clean
+            make COMPILER_TEMPLATE="${WRK_DIR}/config/compilation_template"
+        elif (( clean_compile == 1 )); then #Clean compilation
+            make clean
+        else
+            make COMPILER_TEMPLATE="${WRK_DIR}/config/compilation_template"
+        fi
+        for exec_path in *.exe; do
+            store_exec $EXEC_STORAGE_DIR $exec_path
+        done
+
+    done
+
     rm -f ${canesm_src}/CanNEMO/nemo/arch/arch-nemo-imsi.fcm
     rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.fcm
     rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.path
@@ -767,7 +782,7 @@ if (( compile_coupler == 1)); then
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_nemo == 1 )); then
-    echo "  compiling XIOS+Ocean ..."
+    echo "  compiling Ocean ..."
     ( compile_CanNEMO > $cannemo_bld_log 2>&1) &
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
