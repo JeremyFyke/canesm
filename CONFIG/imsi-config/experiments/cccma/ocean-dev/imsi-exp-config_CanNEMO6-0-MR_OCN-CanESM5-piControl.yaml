@@ -22,22 +22,23 @@ experiments:
         namelists:
           namelist_cfg:
             namsbc_blk:
-              sn_wndi: '''uwnd10m''   ,   24  ,  ''uas''       ,   .true.  , .false. , ''yearly''  , '''' , ''Uwnd'', '''''
-              sn_wndj: '''vwnd10m''   ,   24  ,  ''vas''       ,   .true.  , .false. , ''yearly''  , '''' , ''Vwnd'', '''''
-              sn_qsr:  '''qsr''       ,   24  ,  ''rsds''      ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
-              sn_qlw:  '''qlw''       ,   24  ,  ''rlds''      ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
-              sn_tair: '''tair10m''   ,   24  ,  ''tas''       ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
-              sn_humi: '''humi10m''   ,   24  ,  ''huss''      ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
-              sn_prec: '''precip''    ,   24  ,  ''pr''        ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
-              sn_snow: '''snow''      ,   24  ,  ''prsn''      ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
-              sn_slp:  '''slp''       ,   24  ,  ''psl''       ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
+              sn_wndi: ' ''uwnd10m''   ,   24  ,  ''uas''       ,   .true.   , .false. , ''yearly''  , '''' , ''Uwnd'', '''' '
+              sn_wndj: ' ''vwnd10m''   ,   24  ,  ''vas''       ,   .true.   , .false. , ''yearly''  , '''' , ''Vwnd'', '''' '
+              sn_qsr:  ' ''qsr''       ,   24  ,  ''rsds''      ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_qlw:  ' ''qlw''       ,   24  ,  ''rlds''      ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_tair: ' ''tair10m''   ,   24  ,  ''tas''       ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_humi: ' ''humi10m''   ,   24  ,  ''huss''      ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_prec: ' ''precip''    ,   24  ,  ''pr''        ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_snow: ' ''snow''      ,   24  ,  ''prsn''      ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_slp:  ' ''slp''       ,   24  ,  ''psl''       ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
             namsbc_apr:
-              sn_apr:  '''apr''       ,   24  ,  ''psl''       ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
+              sn_apr:  ' ''apr''       ,   24  ,  ''psl''       ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
             namsbc_rnf:
-              sn_rnf:  '''runoffs''   ,   -1  ,  ''friver''    ,   .true.   , .true.  , ''yearly''  , '''' , ''''    , '''''
-              sn_cnf:  '''runoffs''   ,    0  ,  ''riv_mask''  ,   .false.  , .true.  , ''yearly''  , '''' , ''''    , '''''
+              sn_rnf:  ' ''runoffs''   ,   -1  ,  ''friver''    ,   .false.  , .true.  , ''yearly''  , '''' , ''''    , '''' '
+              sn_cnf:  ' ''runoffs''   ,    0  ,  ''riv_mask''  ,   .false.  , .true.  , ''yearly''  , '''' , ''''    , '''' '
+              sn_dep_rnf: ' ''runoffs'',    0  ,  ''rodepth''   ,   .false.  , .true.  , ''yearly''  , '''' , ''''    , ''''  '
             namsbc_ssr:
-              sn_sss:  '''sss_data''  ,   -1  ,  ''salinity''  ,   .true.   , .true.  , ''yearly''  , '''' , ''''    , '''''
+              sn_sss:  ' ''sss_data''  ,   -1  ,  ''salinity''  ,   .true.   , .true.  , ''yearly''  , '''' , ''''    , '''' '
         input_files:
           uwnd10m_yCurrentYear.nc: urdy_eorca1_uas_canesm5_pi_ofjs_y\${forcing_year}.nc
           uwnd10m_yNextYear.nc: urdy_eorca1_uas_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
