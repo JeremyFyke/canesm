@@ -34,10 +34,10 @@ experiments:
             namsbc_apr:
               sn_apr:  '''apr''       ,   24  ,  ''psl''       ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
             namsbc_rnf:
-              sn_rnf:  '''runoffs''   ,   -1  ,  ''friver''    ,   .true.   , .true.  , ''yearly''  , '''' , ''''    , '''''
-              sn_cnf:  '''runoffs''   ,    0  ,  ''riv_mask''  ,   .false.  , .true.  , ''yearly''  , '''' , ''''    , '''''
+              sn_rnf:  '''runoffs''   ,   -1  ,  ''friver''    ,   .false. , .true.  , ''yearly''  , '''' , ''''    , '''''
+              sn_cnf:  '''runoffs''   ,    0  ,  ''riv_mask''  ,   .false. , .true.  , ''yearly''  , '''' , ''''    , '''''
             namsbc_ssr:
-              sn_sss:  '''sss_data''  ,   -1  ,  ''salinity''  ,   .true.   , .true.  , ''yearly''  , '''' , ''''    , '''''
+              sn_sss:  '''sss_data''  ,   -1  ,  ''salinity''  ,   .true.  , .true.  , ''yearly''  , '''' , ''''    , '''''
         input_files:
           uwnd10m_yCurrentYear.nc: urdy_eorca1_uas_canesm5_pi_ofjs_y\${forcing_year}.nc
           uwnd10m_yNextYear.nc: urdy_eorca1_uas_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc

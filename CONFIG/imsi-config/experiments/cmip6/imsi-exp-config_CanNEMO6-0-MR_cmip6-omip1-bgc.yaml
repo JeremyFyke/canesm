@@ -43,7 +43,7 @@ experiments:
               sn_apr: ' ''apr''          ,          6        , ''SLP''     ,    .true.    ,
                 .false. , ''yearly''  , ''''        , ''''           , '''' '
             namsbc_rnf:
-              sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .true.    ,
+              sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .false.   ,
                 .false. , ''yearly''  , '''', '''', '''''
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''''
