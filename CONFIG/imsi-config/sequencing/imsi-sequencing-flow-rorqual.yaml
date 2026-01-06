@@ -16,11 +16,10 @@ sequencing:
                      -x OMP_NUM_THREADS=\${CanCPL_OMPTHREADS} -n \${CanCPL_MPIPROCS} ./\${CanCPL_EXEC} : \
                      -x OMP_NUM_THREADS=\${CanNEMO_OMPTHREADS} -n \${CanNEMO_MPIPROCS} ./\${CanNEMO_EXEC}
             directives:
-            - --time=03:00:00
+            - --time=24:00:00
             - --nodes=1
             - --ntasks-per-node=192
             - --mem-per-cpu=0
-            - --account=rpp-cp4c
         postproc:
           resources:
             machine: rorqual
@@ -28,12 +27,11 @@ sequencing:
             memory: 755GB
             wallclock: '120'
             directives:
-            - --time=02:00:00
+            - --time=24:00:00
             - --nodes=1
             - --ntasks-per-node=1
             - --cpus-per-task=12
-            - --mem-per-cpu=0
-            - --account=rpp-cp4c
+            - --mem-per-cpu=3900M
 
     canam_two_job_flow-rorqual:
       inherits_from: canam_two_job_flow
@@ -49,7 +47,7 @@ sequencing:
             wallclock: '120'
             processors: '192'
             directives:
-            - --time=03:00:00
+            - --time=24:00:00
             - --nodes=1
             - --mem-per-cpu=0
             - --ntasks-per-node=192
