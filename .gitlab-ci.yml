@@ -202,7 +202,7 @@ imsi-validate-exps:
         expire_in: 1 week
 
 clean_up_on_success:
-    <<: &clean_up_template
+    <<: *clean_up_template
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
           when: on_success
@@ -212,7 +212,7 @@ clean_up_on_success:
           when: on_success
     
 clean_up_on_failure:
-    <<: &clean_up_template
+    <<: *clean_up_template
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
           when: on_failure
