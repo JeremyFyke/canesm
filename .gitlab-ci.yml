@@ -35,13 +35,6 @@ variables:
 #   for users to deploy personal runners (likely the better option). This will be considered in the
 #   future.
 
-#this doesn't have the desired effect... gets run at the end of every task!
-# after_script:
-#   - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
-#   - cd $REPO_PATH
-#   - source ./tests/ci/cleanup-ci
-
-
 # Setup the source repository
 init:
     stage: init
