@@ -42,6 +42,9 @@ init:
         # VV this doesn't work quite as intended, as it only cleans the builds/<tag>/0 directory... need to think on how to do this for all dirs and if we want it always done 
         # rm -rf ci_log* # first clean old pipeline ci logs 
         REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        if [ -d "$REPO_PATH" ]; then
+            rm -rf "$REPO_PATH"
+        fi 
         if [[ -n "$CI_MERGE_REQUEST_SOURCE_PROJECT_URL" ]]; then
             echo "Pipeline is running for a fork. Cloning source project:"
             echo "  $CI_MERGE_REQUEST_SOURCE_PROJECT_URL"
