@@ -75,13 +75,3 @@ if (( super_repo_merge_fail == 1 )); then
     echo ""
     exit 1
 fi
-
-force_failure=1
-if (( force_failure == 1 )); then
-    echo ""
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    echo "Testing failure intentionally here!"
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    echo ""
-    exit 1
-fi
