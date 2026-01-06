@@ -11,10 +11,11 @@ Support for running CanESM on the updated DRAC machines will be rolled out over 
 
 - `Trillium <https://docs.alliancecan.ca/wiki/Trillium>`_ (Scinet, hosted at the University of Toronto)
 - `Fir <https://docs.alliancecan.ca/wiki/Fir>`_ (WESTGRID, hosted at Simon Fraser University)
+- `Rorqual <https://docs.alliancecan.ca/wiki/Rorqual/en>`_ (Calcul Québec, hosted at the École de technologie supérieure).
+  - See the :ref:`platform-specific notes <Platform-Specific Notes>` for information about ongoing issues with the Rorqual filesystem.
 
 There are plans to support the following machines in the future:
 
-- `Rorqual <https://docs.alliancecan.ca/wiki/Rorqual/en>`_ (Calcul Québec, hosted at the École de technologie supérieure).
 - `Nibi <https://docs.alliancecan.ca/wiki/Nibi>`_ (SHARCNET, hosted at the University of Waterloo)
 
 
@@ -128,6 +129,16 @@ Email notifications can be set by adding the following SLURM directives:
     - --mail-user=<email-address>
 
 Replace <email-address> above with your email. See the `Slurm documentation <https://slurm.schedmd.com/documentation.html>`_ for a list of values for <mail-option>, but some useful options are ``BEGIN`` (notify you when run begins execution), ``END`` (notify when run ends), ``FAIL`` (notify when run fails), and ``ALL`` (notify `almost` any time Slurm does something).
+
+
+Platform-Specific Notes
+##########################
+
+Rorqual I/O Stalls
+~~~~~~~~~~~~~~~~~~~~~~~~~
+Unfortunately, the Rorqual cluster has been experiencing issues that affect the performance of jobs that involve I/O from the scratch filesystem. Occasional I/O stalls delay the progress of reading and writing files. 
+This issue has a greater effect on the postprocessing jobs, which perform a large number of I/O operations from ``$SCRATCH``, i.e. the "network scratch" disks. The model jobs are less affected, since most of their I/O is done using the node-mounted storage, i.e. "local scratch" (``$SLURM_TMPDIR``). The nature of the CanESM database system makes it difficult to do the postprocessing I/O through the node-mounted storage. 
+The interim solution, advised by DRAC support, is to request more wall time for for jobs run on Rorqual, to allow for the longer I/O wait times. Users are reccomended to configure mail notifications so failed jobs can be re-submitted if necessary. CP4C is monitoring this issue, and will keep the community updated through the regular channels (e.g. CP4C working group meetings).
 
 CanESM Output
 ################
