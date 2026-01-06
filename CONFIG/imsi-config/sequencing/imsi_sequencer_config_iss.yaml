@@ -9,7 +9,9 @@ sequencing:
       - hpcr-vis
       - niagara
       - trillium
+      - rorqual
       - fir
+      - nibi
       sequencer_dir: '{{work_dir}}/sequencer'
       baseflows:
         ESM:

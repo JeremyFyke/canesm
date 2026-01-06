@@ -1,0 +1,67 @@
+sequencing:
+  sequencing_flow:
+    canesm_two_job_flow-rorqual:
+      inherits_from: canesm_two_job_flow
+      jobs:
+        model:
+          resources:
+            machine: rorqual
+            memory: 755GB
+            wallclock: '180'
+            processors: '192'
+            model_run_commands: |
+              export OMP_NUM_THREADS=1
+
+              mpirun -x OMP_NUM_THREADS=\${CanAM_OMPTHREADS} -n \${CanAM_MPIPROCS} ./\${CanAM_EXEC} : \
+                     -x OMP_NUM_THREADS=\${CanCPL_OMPTHREADS} -n \${CanCPL_MPIPROCS} ./\${CanCPL_EXEC} : \
+                     -x OMP_NUM_THREADS=\${CanNEMO_OMPTHREADS} -n \${CanNEMO_MPIPROCS} ./\${CanNEMO_EXEC}
+            directives:
+            - --time=03:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+            - --mem-per-cpu=0
+            - --account=rpp-cp4c
+        postproc:
+          resources:
+            machine: rorqual
+            processors: '12'
+            memory: 755GB
+            wallclock: '120'
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=1
+            - --cpus-per-task=12
+            - --mem-per-cpu=0
+            - --account=rpp-cp4c
+
+    canam_two_job_flow-rorqual:
+      inherits_from: canam_two_job_flow
+      jobs:
+        model:
+          resources:
+            model_run_commands: |
+              mpirun -x OMP_NUM_THREADS=\${CanAM_OMPTHREADS} \
+                -n \${CanAM_MPIPROCS} ./\${CanAM_EXEC} : -x OMP_NUM_THREADS=\${CanCPL_OMPTHREADS} \
+                -n \${CanCPL_MPIPROCS} ./\${CanCPL_EXEC}
+            machine: rorqual
+            memory: 755GB
+            wallclock: '120'
+            processors: '192'
+            directives:
+            - --time=03:00:00
+            - --nodes=1
+            - --mem-per-cpu=0
+            - --ntasks-per-node=192
+        postproc:
+          resources:
+            machine: rorqual
+            processors: '12'
+            memory: 755GB
+            wallclock: '120'
+            directives:
+            - --time=24:00:00
+            - --nodes=1
+            - --ntasks-per-node=1
+            - --cpus-per-task=12
+            - --mem-per-cpu=3900M

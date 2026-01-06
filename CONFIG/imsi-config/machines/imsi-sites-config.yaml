@@ -9,5 +9,9 @@ sites:
   - niagara
   drac-trillium:
   - trillium
+  drac-rorqual:
+  - rorqual
   drac-fir:
   - fir
+  drac-nibi:
+  - nibi
