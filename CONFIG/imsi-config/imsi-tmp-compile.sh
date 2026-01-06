@@ -110,17 +110,6 @@ function parse_args(){
 function determine_required_compilation(){
     if (( user_defined_comp == 0 )); then
         # only use the config if the user hasn't defined the compilation explicitly at the CLI
-        # case $config in
-        #     ESM)  compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1 ;;
-        #     AMIP) if (( USE_SAS == 1 )) ; then
-        #              compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1  
-        #           else
-        #              compile_agcm=1; compile_coupler=0; compile_candiag=1; compile_nemo=0  
-        #           fi
-        #           ;;
-        #     OMIP) compile_agcm=0; compile_coupler=0; compile_candiag=0; compile_nemo=1 ;;
-        #     *) >&2 echo "Unsupported config!"; exit 1 ;;
-        # esac
         if [[ -n "$CanAM_EXEC" ]]; then
             compile_agcm=1; compile_candiag=1
         fi
