@@ -202,9 +202,11 @@ clean_up_on_success:
         expire_in: 1 week
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+          when: on_success
         - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+          when: on_success
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-        - when: on_success
+          when: on_success
     
 clean_up_on_failure:
     stage: cleanup
@@ -220,9 +222,11 @@ clean_up_on_failure:
         expire_in: 1 week
     rules:
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+          when: on_failure
         - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+          when: on_failure
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-        - when: on_failure
+          when: on_failure
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL TEST with setup-canesm
