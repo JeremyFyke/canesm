@@ -183,7 +183,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
 
   ! local variables
 
-  integer :: i, j
+  integer :: i, j, k
   character(8) :: pftkind
   real :: temp, temp1, temp2, temp3
   real :: ns2t_nleaf_ratio  !< ratio of non-structural to total leaf nitrogen for each PFT
@@ -311,21 +311,23 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
  
 !***************************************************************************************************************
 
-  ! Convert litrmass and soilcmas from layered to bulk for use in N cycling:
-  soilcmas_bulk(:,:)=0.0
-  soilcmas_bulk=sum(soilcmas,dim=3)  ! add over all ignd soil layers
+  soilcmas_bulk(:,:) = 0.0
+  litrmass_bulk(:,:) = 0.0
+  humtrsvg_bulk(:,:) = 0.0
+  ltresveg_bulk(:,:) = 0.0
+  scresveg_bulk(:,:) = 0.0
 
-  litrmass_bulk(:,:)=0.0 
-  litrmass_bulk=sum(litrmass,dim=3)  ! add over all ignd soil layers
-
-  humtrsvg_bulk(:,:)=0.0 
-  humtrsvg_bulk=sum(humtrsvg,dim=3)  ! sum over all soil layers
-
-  ltresveg_bulk(:,:)=0.0 
-  ltresveg_bulk=sum(ltresveg,dim=3)  ! sum over all soil layers
-
-  scresveg_bulk(:,:)=0.0 
-  scresveg_bulk=sum(scresveg,dim=3)  ! sum over all soil layers
+  do k = 1,ignd
+     do j = 1,iccp2
+        do i = il1,il2
+           soilcmas_bulk(i,j) = soilcmas_bulk(i,j) + soilcmas(i,j,k)
+           litrmass_bulk(i,j) = litrmass_bulk(i,j) + litrmass(i,j,k)
+           humtrsvg_bulk(i,j) = humtrsvg_bulk(i,j) + humtrsvg(i,j,k)
+           ltresveg_bulk(i,j) = ltresveg_bulk(i,j) + ltresveg(i,j,k)
+           scresveg_bulk(i,j) = scresveg_bulk(i,j) + scresveg(i,j,k)
+        end do
+     end do
+  end do
 
   !> **A.** Initialize all variables 
   temp = 0.0

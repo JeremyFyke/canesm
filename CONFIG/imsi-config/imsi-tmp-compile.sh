@@ -1,5 +1,5 @@
 #!/bin/bash
-# TODO: integrate compilation of this mode with the normal canesm build script
+
 set -e
 
 # start by assuming no compilation (see parse_args)
@@ -100,7 +100,7 @@ function parse_args(){
                 ;;
         esac
     fi
-    if (( clean_compile == 1 || full_compile == 1 )); then
+    if (( clean_compile == 1 && full_compile == 1 )); then
         echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\""
         clean_compile=0
     fi
@@ -112,12 +112,7 @@ function determine_required_compilation(){
         # only use the config if the user hasn't defined the compilation explicitly at the CLI
         case $config in
             ESM)  compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1 ;;
-            AMIP) if (( USE_SAS == 1 )) ; then
-                     compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1  
-                  else
-                     compile_agcm=1; compile_coupler=0; compile_candiag=1; compile_nemo=0  
-                  fi
-                  ;;
+            AMIP) compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=0 ;;
             OMIP) compile_agcm=0; compile_coupler=0; compile_candiag=0; compile_nemo=1 ;;
             *) >&2 echo "Unsupported config!"; exit 1 ;;
         esac
@@ -315,7 +310,7 @@ function compile_CanAM(){
     local AGCM_build_dir
     AGCM_build_dir=${canesm_src}/CanAM/build
     files2combine_into_template="$WRK_DIR/config/compilation_template ${WRK_DIR}/config/CanAM/compilation/mkmf.template"
-    full_template="$WRK_DIR/config/CanCPL/compilation/mkmf.template.with_flags"
+    full_template="$WRK_DIR/config/CanAM/compilation/mkmf.template.with_flags"
     cat $files2combine_into_template > $full_template
 
     cd $AGCM_build_dir
@@ -361,12 +356,11 @@ function check_CanAM_compilation_and_store_execs(){
 }
 
 function compile_CanCPL(){
-    local files2combine_into_template
     local full_template
     local cpl_build_dir
 
     # set local vars
-    files2combine_into_template="$WRK_DIR/config/compilation_template $WRK_DIR/config/CanAM/compilation/mkmf.template"
+    files2combine_into_template="$WRK_DIR/config/compilation_template $WRK_DIR/config/CanCPL/compilation/mkmf.template"
     full_template="$WRK_DIR/config/CanCPL/compilation/mkmf.template.with_flags"
     cpl_build_dir="$canesm_src/CanCPL/build"
 
@@ -448,7 +442,7 @@ function compile_CanNEMO(){
 		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the fcm file!
-		touch $target_fcm_file
+		echo > $target_fcm_file
 		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
         #
         # Set FFLAGS based on nemo_mode
@@ -516,7 +510,7 @@ function compile_CanNEMO(){
 		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the fcm file!
-		touch $target_fcm_file
+		echo > $target_fcm_file
 		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
 
         echo "
@@ -566,7 +560,7 @@ function compile_CanNEMO(){
 		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the path file!
-		touch $target_path_file
+		echo > $target_path_file
 		[[ -f "$target_path_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_path_file" ; exit 1 )
 
         echo "
@@ -595,14 +589,14 @@ function compile_CanNEMO(){
     local nemo_config_path
 
     # generate fcm template file and place in appropriate location
-    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-nemo-imsi.fcm  "$nemo_mode"
-    cp ${WRK_DIR}/config/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
+    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}//config/CanNEMO/compilation/arch-nemo-imsi.fcm  "$nemo_mode"
+    cp ${WRK_DIR}//config/CanNEMO/compilation/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
 
-    _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.fcm
-    cp ${WRK_DIR}/config/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+    _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}//config/CanNEMO/compilation/arch-xios-imsi.fcm
+    cp ${WRK_DIR}//config/CanNEMO/compilation/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
-    _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.path
-    cp ${WRK_DIR}/config/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+    _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}//config/CanNEMO/compilation/arch-xios-imsi.path
+    cp ${WRK_DIR}//config/CanNEMO/compilation/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
     # build array of arguments for build nemo
     ARGS=( )
@@ -617,9 +611,9 @@ function compile_CanNEMO(){
     ARGS+=( refcfg=$CanNEMO_CONFIG )
     ARGS+=( nemo_arch=nemo-imsi )
     ARGS+=( xios_arch=xios-imsi xios_mode=${xios_mode} )
-    ARGS+=( xios_server=8 xios_server=0 )
+    ARGS+=( xios_comp_np=8 xios_server=0 )
     ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
-    build-nemo -s "move" -p $EXEC_STORAGE_DIR "${ARGS[@]}"
+    build-nemo -s "move"  -j 12 -p $EXEC_STORAGE_DIR "${ARGS[@]}"
     rm  ${canesm_src}/CanNEMO/nemo/arch/CCCMA/arch-nemo-imsi.fcm
     rm  ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.fcm
     rm  ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.path
@@ -710,7 +704,6 @@ cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
 # Build a concatenated mkmf.template for use in CanAM and CanCPL
-cat ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanAM/compilation/mkmf.template > ${WRK_DIR}/config/mkmf.template
 echo "Compiling!"
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
