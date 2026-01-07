@@ -68,13 +68,3 @@ if (( super_repo_merge_fail == 1 )); then
     echo ""
     exit 1
 fi
-
-intend_fail=1
-if (( intend_fail == 1 )); then
-    echo ""
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    echo "Intentional failure in CI"
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    echo ""
-    exit 1
-fi
