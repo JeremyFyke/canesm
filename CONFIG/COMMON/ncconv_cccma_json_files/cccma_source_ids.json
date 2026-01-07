@@ -529,7 +529,7 @@
                 "native_nominal_resolution":"100 km"
             },
             "ocean":{
-                "description":"NEMO4.2 (eORCA025 tripolar grid, 0.25 deg with refinement to 1/3 deg within 20 degrees of the equator; 1206 x 1440 longitude/latitude; 74 vertical levels; top grid cell 0-1.0m)",
+                "description":"NEMO4.2 (eORCA025 tripolar grid 0.25 deg ; 1206 x 1440 longitude/latitude; 74 vertical levels; top grid cell 0-1.0m)",
                 "native_nominal_resolution":"25 km"
             },
             "ocnBgchem":{
