@@ -87,6 +87,7 @@ case $config in
     ESM)  save_agcm_files=1; save_coupler_files=1; save_nemo_files=1 ;;
     AMIP) save_agcm_files=1; save_coupler_files=0; save_nemo_files=1 ;;
     OMIP) save_agcm_files=0; save_coupler_files=0; save_nemo_files=1 ;;
+    OMIP-DADA) save_agcm_files=0; save_coupler_files=0; save_nemo_files=1 ;;
     *) >&2 echo "Unsupported config!"; exit 1 ;;
 esac
 
