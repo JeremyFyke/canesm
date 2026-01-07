@@ -16,7 +16,7 @@ machines:
     cannemo_rtd_staging_dir: /home/scrd102/rtd_files/cannemo
     ncconv_env_setup_command: source activate \${CCCMA_CONDA_ENV_PATH}/py2_cmor_v2
     input_file_database: /home/scrd106/forcing_site7/databases/datapath.db
-    scratch_dir: /space/hall7/sitestore/eccc/crd/cccma/users/\${USER}
+    scratch_dir: /space/hall7/sitestore/eccc/crd/cccma/scratch/\${USER}
     storage_dir: /space/hall7/sitestore/eccc/crd/cccma/users/\${USER}
     setup:
       src_storage_dir: /home/ords/crd/cccma/\${USER}/canesm_runs
