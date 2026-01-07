@@ -44,12 +44,11 @@ Navigate to your scratch space and setup a new piControl run as follows [#f1]_:
     cd $SCRATCH
     imsi setup --repo=https://gitlab.com/cccma/canesm.git --ver=v5.1_cp4c --exp=cmip6-piControl --model=canesm51_p1 --runid=<unique-runid>
 
-where you replace ``--ver`` and ``--exp`` as needed. Be sure to specify a unique runid, that won't clash with other
+Be sure to specify a unique runid, that won't clash with other
 users, and keep it below about 15 characters. The latest version of imsi will enforce the character limit for runid. Using initials is good. e.g. ``--runid=ncs-hist-tst-01`` (see guidance below).
 
 
 Next change into the run directory (named for <runid>) and build the executables:
-
 
 .. code-block:: bash
     
@@ -61,10 +60,6 @@ Save the default restart files:
     
     imsi save-restarts
 
-At present, the default behavior for this run will execute 11 years, one year at a time, resubmitting jobs to the Slurm queue after each year. If you would like to change that or other run settings, see the IMSI documentation `here <https://imsi.readthedocs.io/en/latest/usage.html#modifying-basic-run-parameters>`_. 
-
-If you would like to configure email notifications for your jobs or use a non-default allocation account see :ref:`below <Specifying SLURM Directives>` and the `Slurm documentation <https://slurm.schedmd.com/documentation.html>`_.
-
 Submit the run to the batch queue:
 
 .. code-block:: bash
@@ -72,6 +67,10 @@ Submit the run to the batch queue:
     imsi submit
 
 This run will complete a year, and output will appear by year in the directory ``$SCRATCH/canesm_runs/<runid>/data/``.
+
+The default behavior for this run will execute 11 years, one year at a time, resubmitting jobs to the Slurm queue after each year. If you would like to change that or other run settings, see the IMSI documentation `here <https://imsi.readthedocs.io/en/latest/usage.html#modifying-basic-run-parameters>`_. 
+
+If you would like to configure email notifications for your jobs or use a non-default allocation account see :ref:`below <Specifying SLURM Directives>` and the `Slurm documentation <https://slurm.schedmd.com/documentation.html>`_.
 
 Runid Guidance
 ^^^^^^^^^^^^^^
@@ -86,7 +85,17 @@ Runid Guidance
     .. warning::
 
         **Do not** re-use runids of existing runs
-        
+
+Running different experiments
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+To run an experiment other than piControl, specify a different value of ``--exp`` to ``imsi setup``. The list of pre-configured experiments available to CP4C can be found in ``canesm/CONFIG/imsi-config/experiments/`` (`GitLab link <https://gitlab.com/cccma/canesm/-/tree/v5.1_cp4c/CONFIG/imsi-config/experiments?ref_type=heads/>`_). Common other experiments include cmip6-historical, cmip6-ssp370, cmip6-amip, and cmip6-piClim-control.
+
+   .. note::
+
+      For AMIP experiments, use ``--model canam51_p1`` instead of ``canesm51_p1``.
+
+Users can add new experiment files to their own CanESM fork. It is strongly recommended that new experiments (especially custom forcing files) are developed in collaboration with ECCC scientists, to ensure scientific and technical validity. To set up a run using a different fork and/or branch, change the values of ``--repo`` and ``--ver`` accordingly.
+
 Specifying SLURM Directives
 #################################
 
@@ -138,7 +147,9 @@ Rorqual I/O Stalls
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 Unfortunately, the Rorqual cluster has been experiencing issues that affect the performance of jobs that involve I/O from the scratch filesystem. Occasional I/O stalls delay the progress of reading and writing files. 
 This issue has a greater effect on the postprocessing jobs, which perform a large number of I/O operations from ``$SCRATCH``, i.e. the "network scratch" disks. The model jobs are less affected, since most of their I/O is done using the node-mounted storage, i.e. "local scratch" (``$SLURM_TMPDIR``). The nature of the CanESM database system makes it difficult to do the postprocessing I/O through the node-mounted storage. 
-The interim solution, advised by DRAC support, is to request more wall time for for jobs run on Rorqual, to allow for the longer I/O wait times. Users are reccomended to configure mail notifications so failed jobs can be re-submitted if necessary. CP4C is monitoring this issue, and will keep the community updated through the regular channels (e.g. CP4C working group meetings).
+The interim solution, advised by DRAC support, is to request more wall time for for jobs run on Rorqual, to allow for the longer I/O wait times. Users are reccomended to configure mail notifications so failed jobs can be re-submitted if necessary. Typical wall times for Rorqual jobs that do not experience any I/O issues are ~100 mins for a coupled model run (one year), and ~45 minutes for a postprocessing job.
+
+CP4C is monitoring this issue, and will keep the community updated through the regular channels (e.g. CP4C working group meetings).
 
 CanESM Output
 ################
