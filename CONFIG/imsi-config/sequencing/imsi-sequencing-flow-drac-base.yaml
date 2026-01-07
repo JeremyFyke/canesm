@@ -1,0 +1,43 @@
+sequencing:
+  sequencing_flow:
+    canesm_two_job_flow-drac-base:
+      inherits_from: canesm_two_job_flow
+      jobs:
+        model:
+          resources:
+            memory: 755GB
+            wallclock: '120'
+            processors: '192'
+            model_run_commands: |
+              export OMP_NUM_THREADS=1
+
+              mpirun -x OMP_NUM_THREADS=\${CanAM_OMPTHREADS} -n \${CanAM_MPIPROCS} ./\${CanAM_EXEC} : \
+                     -x OMP_NUM_THREADS=\${CanCPL_OMPTHREADS} -n \${CanCPL_MPIPROCS} ./\${CanCPL_EXEC} : \
+                     -x OMP_NUM_THREADS=\${CanNEMO_OMPTHREADS} -n \${CanNEMO_MPIPROCS} ./\${CanNEMO_EXEC}
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+        postproc:
+          resources:
+            processors: '192'
+            memory: 755GB
+            wallclock: '120'
+
+    canam_two_job_flow-drac-base:
+      inherits_from: canam_two_job_flow
+      jobs:
+        model:
+          resources:
+            model_run_commands: |
+              mpirun -x OMP_NUM_THREADS=\${CanAM_OMPTHREADS} \
+                -n \${CanAM_MPIPROCS} ./\${CanAM_EXEC} : -x OMP_NUM_THREADS=\${CanCPL_OMPTHREADS} \
+                -n \${CanCPL_MPIPROCS} ./\${CanCPL_EXEC}
+            memory: 755GB
+            wallclock: '120'
+            processors: '192'
+        postproc:
+          resources:
+            processors: '192'
+            memory: 72GB
+            wallclock: '180'

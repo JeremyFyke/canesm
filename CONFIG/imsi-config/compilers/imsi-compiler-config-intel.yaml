@@ -166,4 +166,11 @@ compilers:
         - -lnetcdf -lnetcdff
     c:
       CC: cc
-
+  intel-nibi-opt:
+    implementation: intel
+    inherits_from: intel-drac-stdenv2023
+    description: Compiler options for optimal performance on DRAC Nibi
+    fortran:
+       FFLAGS:
+         OPT: 
+         - -O2 -mp1 -xCORE-AVX512 -align array64byte

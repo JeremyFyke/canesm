@@ -1,36 +1,11 @@
 machines:
   fir:
-    inherits_from: trillium
+    inherits_from: drac-base
     nodename_regex: login[1-3]|fc*
     login_nodes:
     - login1
     - login2
     - login3
-    supported_compilers:
-    - intel-drac-stdenv2023
-    default_compiler: intel-drac-stdenv2023
-    computational_environment:
-      environment_variables:
-        all:
-          CANESM_UDUNITS_INSTALL_DIR: /project/rpp-cp4c/cp4c/reference_libs/udunits-1.12.11
-          PYCMOR_DEPS: /project/rpp-cp4c/cp4c/canesm_deps/pycmor/pycmor_deps
-    sequencers:
-    - iss
     default_sequencing_suffix: fir
-    input_file_database: /project/rpp-cp4c/cp4c/forcing_data/databases/datapath.db
     canam_rtd_staging_dir: /scratch/cp4c/rtdfiles/canam
     cannemo_rtd_staging_dir: /scratch/cp4c/rtdfiles/cannemo
-    ncconv_env_setup_command: module load arch/avx512 StdEnv/2020 gcc/9.3.0 intel/2020.1.217 netcdf/4.7.4 hdf5/1.10.6 ucx/1.8.0
-       openmpi/4.0.3 cmake/3.27.7 cdo/2.0.5 udunits/2.2.28 python/2.7.18 ; source /project/rpp-cp4c/cp4c/pyenvs/pyenv-ncconv-0.1/bin/activate
-    scratch_dir: \${SCRATCH}
-    storage_dir: \${SCRATCH}
-    resources:
-      cores_per_node: 192
-      mem_per_node: 750GB
-      max_mem_per_node: 750GB
-    batch_commands:
-      scheduler: slurm
-      mpi_exec: mpirun
-      pes_per_node: 192
-      submit_prefix: ''
-
