@@ -13,11 +13,8 @@ Support for running CanESM on the updated DRAC machines will be rolled out over 
 - `Fir <https://docs.alliancecan.ca/wiki/Fir>`_ (WESTGRID, hosted at Simon Fraser University)
 - `Rorqual <https://docs.alliancecan.ca/wiki/Rorqual/en>`_ (Calcul Québec, hosted at the École de technologie supérieure).
   - See the :ref:`platform-specific notes <Platform-Specific Notes>` for information about ongoing issues with the Rorqual filesystem.
-
-There are plans to support the following machines in the future:
-
 - `Nibi <https://docs.alliancecan.ca/wiki/Nibi>`_ (SHARCNET, hosted at the University of Waterloo)
-
+  -  - See the :ref:`platform-specific notes <Platform-Specific Notes>` for information about a possible bottleneck with the postprocessing jobs on Nibi.
 
 Activating the imsi python environment
 ##########################################
@@ -150,6 +147,10 @@ This issue has a greater effect on the postprocessing jobs, which perform a larg
 The interim solution, advised by DRAC support, is to request more wall time for for jobs run on Rorqual, to allow for the longer I/O wait times. Users are reccomended to configure mail notifications so failed jobs can be re-submitted if necessary. Typical wall times for Rorqual jobs that do not experience any I/O issues are ~100 mins for a coupled model run (one year), and ~45 minutes for a postprocessing job.
 
 CP4C is monitoring this issue, and will keep the community updated through the regular channels (e.g. CP4C working group meetings).
+
+Nibi AMIP postprocessing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The postprocessing jobs run slightly slower on Nibi compared to the other three DRAC platforms, because of hardware limitations. This is not a problem for coupled runs, since the postprocessing (~1 hour) is faster than the model jobs (~80 minutes). For AMIP runs however, the postprocessing (~50 mins) is usually slower than the model runs (~40 mins). For longer runs, the postprocessing could end up lagging a few years behind the model, leading to an accumulation of data (since the postprocessing reduces the data volume compared to the raw model output). Users should be aware of this possible bottleneck when managing their scratch storage.
 
 CanESM Output
 ################
