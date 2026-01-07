@@ -119,6 +119,7 @@ function determine_required_compilation(){
                   fi
                   ;;
             OMIP) compile_agcm=0; compile_coupler=0; compile_candiag=0; compile_nemo=1 ;;
+            OMIP-DADA) compile_agcm=0; compile_coupler=0; compile_candiag=0; compile_nemo=1 ;;
             *) >&2 echo "Unsupported config!"; exit 1 ;;
         esac
     fi
