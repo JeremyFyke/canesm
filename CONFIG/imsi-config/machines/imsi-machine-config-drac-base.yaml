@@ -1,6 +1,7 @@
 machines:
   drac-base:
     inherits_from: ''
+    nodename_regex: *
     supported_compilers:
     - intel-drac-stdenv2023
     default_compiler: intel-drac-stdenv2023
