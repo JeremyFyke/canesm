@@ -23,7 +23,7 @@ machines:
           unload: []
         intel:
           load: []
-environment_variables:
+      environment_variables:
         all:
           ATP_ENABLED: '1'
           FOR_IGNORE_EXCEPTIONS: 'true'
