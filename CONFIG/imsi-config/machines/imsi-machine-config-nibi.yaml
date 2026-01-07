@@ -1,6 +1,6 @@
 machines:
   nibi:
-    inherits_from: drac-base
+    inherits_from: trillium
     nodename_regex: l[1-5]\.nibi\.sharcnet|c*\.nibi\.sharcnet|m*\.nibi\.sharcnet
     login_nodes:
     - l1.nibi.sharcnet
@@ -20,3 +20,5 @@ machines:
     canam_rtd_staging_dir: /project/rpp-cp4c/cp4c/rtdfiles/canam
     cannemo_rtd_staging_dir: /project/rpp-cp4c/cp4c/rtdfiles/cannemo
     scratch_dir: \${SLURM_TMPDIR}
+    batch_commands:
+      submit_prefix: ''

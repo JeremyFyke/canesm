@@ -1,11 +1,11 @@
 machines:
   fir:
-    inherits_from: drac-base
+    inherits_from: trillium
     nodename_regex: login[1-3]|fc*
     login_nodes:
     - login1
     - login2
     - login3
     default_sequencing_suffix: fir
-    canam_rtd_staging_dir: /scratch/cp4c/rtdfiles/canam
-    cannemo_rtd_staging_dir: /scratch/cp4c/rtdfiles/cannemo
+    batch_commands:
+      submit_prefix: ''
