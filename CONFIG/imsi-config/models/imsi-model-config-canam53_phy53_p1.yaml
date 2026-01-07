@@ -7,6 +7,8 @@ models:
     description: Canadian Atmospheric Model version 5-3 release candidate 1, with 5.3 physics
     Scientifically_validated: 'False'
     repository_tag: v5.3-rc1
+    USE_CANAM: 1      # should compiler build canam?
+    USE_CANCPL: 1     # should compiler build cancpl?
     components:
       CanAM:
         exec: canam.exe

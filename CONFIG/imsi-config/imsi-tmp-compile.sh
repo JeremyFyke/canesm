@@ -110,15 +110,15 @@ function parse_args(){
 function determine_required_compilation(){
     if (( user_defined_comp == 0 )); then
         # only use the config if the user hasn't defined the compilation explicitly at the CLI
-        if [[ -n "$CanAM_EXEC" ]]; then
+        if [[ "USE_CANAM" == 1 ]]; then
             compile_agcm=1; compile_candiag=1
         fi
 
-        if [[ -n "$CanCPL_EXEC" ]]; then
+        if [[ "USE_CANCPL" == 1 ]]; then
             compile_coupler=1
         fi
             
-        if [[ -n "$CanNEMO_EXEC" ]]; then
+        if [[ "USE_CANNEMO" == 1 ]]; then
             compile_nemo=1
         fi
     fi
