@@ -1,0 +1,9 @@
+models:
+  canesm51_p2:
+    variant_id: i1p2f1
+    short_name: canesm51_p2
+    inherits_from:
+    - basemodel
+    - canam51_p2
+    - cannemo51_p1-esm
+
