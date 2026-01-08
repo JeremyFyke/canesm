@@ -8,6 +8,9 @@ models:
       CanNEMO:
         config: CCC_eORCA025_ICE                           # ocean only setting 
         config_dir: models/ocn/CCC_eORCA025_ICE/EXPREF     # ocean only setting
+        namelists:
+          namdom:
+            rn_Dt: 900.
         resources:
           mpiprocs: 792                                    # ocean only setting
         input_files:
