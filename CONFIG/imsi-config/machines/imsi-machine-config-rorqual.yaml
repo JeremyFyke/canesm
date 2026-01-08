@@ -1,7 +1,7 @@
 machines:
   rorqual:
     inherits_from: trillium
-    nodename_regex: rc:*|rorqual.
+    nodename_regex: rc:*|rorqual[1-8]
     login_nodes:
     - rorqual1
     - rorqual2
