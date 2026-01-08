@@ -1,7 +1,7 @@
 machines:
   trillium:
     inherits_from: ''
-    nodename_regex: tri:*
+    nodename_regex: tri*
     login_nodes:
     - tri-login01
     - tri-login02
