@@ -30,10 +30,8 @@ models:
             namrun:
               cn_exp: '{{runid}}'
             namtsd:
-              sn_tem: '''data_1m_temperature'',     -1.     ,''temperature'',   .true.    ,
-                .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
-              sn_sal: '''data_1m_salinity''             ,     -1.     ,''salinity''   ,   .true.    ,
-                .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
+              sn_tem: '''data_1m_temperature'',     -12.     ,''temperature'',   .true. , .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
+              sn_sal: '''data_1m_salinity''   ,     -12.     ,''salinity''   ,   .true. , .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
             namsbc:
               nn_fsbc: '1'
               ln_rnf: .true.
