@@ -7,13 +7,14 @@ models:
       CanAM:
         namelists:
           canam_settings: 
-            ap_uicefac: 5688.50406908683
-            ap_facaut: 0.235539137374664
-            ap_facacc: 5.3874285434851
-            ap_scale_scmbf: 0.0493452198378049
-            ap_weight: 0.816532120966597
-            ap_drngat: 0.174833656809892
-            ap_alf: 3970187.0502
-            ap_taus1: 2332.2139267756
-            ap_ct: 0.00115458389456105            
+            adjustable_parm: 
+              ap_uicefac: 5688.50406908683
+              ap_facaut: 0.235539137374664
+              ap_facacc: 5.3874285434851
+              ap_scale_scmbf: 0.0493452198378049
+              ap_weight: 0.816532120966597
+              ap_drngat: 0.174833656809892
+              ap_alf: 3970187.0502
+              ap_taus1: 2332.2139267756
+              ap_ct: 0.00115458389456105            
           
