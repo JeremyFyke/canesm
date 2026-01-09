@@ -10,11 +10,3 @@ rm -f  OLDRS
 mv NEWRS OLDRS
 rm -f OLDTS
 mv NEWTS OLDTS
-
-# agcm_restart_files="OLDRS OLDTS ${CanAM_EXEC} agcm.final.state modl.dat canam_settings"
-
-# for f in $agcm_restart_files; do
-#     rm -f agcmrs_${f}
-#     mv ${f} agcmrs_${f}
-# done
-
