@@ -21,6 +21,7 @@ experiments:
               initpool: '-1000'
               lndcvr_offset: '00000'
             adjustable_parm:
+              ap_dust_cuscale: 1.25
               ap_facaut: 0.185185
               ap_facacc: 10.0
             diag_switches:
