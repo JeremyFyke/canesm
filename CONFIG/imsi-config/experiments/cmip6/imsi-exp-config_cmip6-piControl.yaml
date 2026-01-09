@@ -18,4 +18,6 @@ experiments:
     supported_models:
       - canesm53_phy53_p1
       - canesm53_phy51c_p1
+      - canesm53_phy53_p2
+      - canesm53_phy51c_p2
     components: {}
