@@ -86,7 +86,13 @@ done
 next_year_YYYY=`echo $(( inner_loop_start_YYYY + 1 )) | awk '{printf "%04d",$1}'`
 next_year_list=$(find . -name "*NextYear*")
 for next_year_file in $next_year_list; do
-    mv $next_year_file ${next_year_file/NextYear/${next_year_YYYY}}
+    if [[ "$inner_loop_stop_date" == "$run_stop_date" ]]; then
+        #for the last run year, remove the NextYear files
+        #this is for consistency with config-canesm runs, and should be re-assessed
+        rm $next_year_file
+    else
+        mv $next_year_file ${next_year_file/NextYear/${next_year_YYYY}}
+    fi
 done
 
 # rename input files with "PrevYear" token
