@@ -20,6 +20,9 @@ experiments:
             CTEM_PARAMS:
               initpool: '-1000'
               lndcvr_offset: '00000'
+            adjustable_parm:
+              ap_facaut: 0.185185
+              ap_facacc: 10.0
             diag_switches:
               aodpth_masked: .true.
               xtrapla1: .true.
