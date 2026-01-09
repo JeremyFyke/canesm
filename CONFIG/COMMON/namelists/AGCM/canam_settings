@@ -303,6 +303,7 @@
       ap_csigma = 0.2           ! Large-scale variance in statistical cloud scheme in statcld5.f
       ap_scale_cvsg = 3.0E-3    ! Convective variance in statistical cloud scheme in statcld5.f
       ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
+      ap_dust_cuscale = 1.6     ! scale factor for wind stress threshold in dust emiision
 
       ! Gravity Wave
       ap_gwd_fcrit = 0.22  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
