@@ -39,6 +39,10 @@ cd $TEST_RUN_DIR
 echo ""
 echo "Setting up ${RUN_CONFIG} run, ${RUNID}..."
 echo ""
+if [ -d "$RUNID" ]; then
+    #clean up if this run directory already exists
+    rm -rf $RUNID
+fi
 if [[ ${WITH_IMSI} == '1' ]]; then
     [[ -z $IMSI_EXP ]] && { echo "IMSI_EXP must be defined when WITH_IMSI=1"; exit 1; }
     imsi setup --fetch_method=copy --repo=${REPO_PATH} --exp=${IMSI_EXP} --model=${RUNMODE} \
