@@ -93,7 +93,12 @@ done
 prev_year_YYYY=`echo $(( inner_loop_start_YYYY - 1 )) | awk '{printf "%04d",$1}'`
 prev_year_list=$(find . -name "*PrevYear*")
 for prev_year_file in $prev_year_list; do
-    mv $prev_year_file ${prev_year_file/PrevYear/${prev_year_YYYY}}
+    if [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
+        #for the first run year, remove the PrevYear files
+        rm $prev_year_file
+    else
+        mv $prev_year_file ${prev_year_file/PrevYear/${prev_year_YYYY}}
+    fi
 done
 
 # temporary fix for cmoc/canoe ESM configs without cfc enabled!
