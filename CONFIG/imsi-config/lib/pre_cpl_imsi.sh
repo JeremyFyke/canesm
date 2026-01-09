@@ -15,7 +15,7 @@ mod_nl nl_coupler_par cpl_use_initial_conditions
 # process restart if necessary
 if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
     rm -f cpl_restart.nc
-    cp CPLRS_IN/cplrs_cpl_restart.nc cpl_restart.nc
+    cp CPLRS_IN/cpl_restart.nc cpl_restart.nc
 
     # check if river routing is running
     # NOTE: this could be avoided if we make assuptions about filenaming in the
@@ -24,7 +24,7 @@ if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
     if [[ "$cancpl_river_route" == ".true." ]]; then
         # get the river restart file
         rm -f cpl_river_restart.nc
-        cp CPLRS_IN/cplrs_river_restart.nc cpl_river_restart.nc
+        cp CPLRS_IN/cpl_river_restart.nc cpl_river_restart.nc
     fi
 fi
 
