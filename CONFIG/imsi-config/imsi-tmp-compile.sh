@@ -2,6 +2,7 @@
 # start by assuming no compilation (see parse_args)
 compile_agcm=0
 compile_nemo=0
+compile_xios=0
 compile_coupler=0
 compile_candiag=0
 clean_compile=0
@@ -19,6 +20,7 @@ function usage(){
     echo "      -d compile CanDIAG"
     echo "      -c compile CanCPL"
     echo "      -n compile CanNEMO"
+    echo "      -x compile XIOS (along with CanNEMO)"
     echo "      -l copy the code compile code locally, as opposed to in the source repository"
     echo "      -r remove compilation objects"
     echo "      -f force a clean compilation"
@@ -40,11 +42,12 @@ function parse_args(){
 
     # Flags
     user_defined_comp=0
-    while getopts acnhdlrf opt; do
+    while getopts acnxhdlrf opt; do
         case $opt in
             a) user_defined_comp=1; compile_agcm=1;;
             c) user_defined_comp=1; compile_coupler=1;;
             n) user_defined_comp=1; compile_nemo=1;;
+            x)                      compile_xios=1;;
             d) user_defined_comp=1; compile_candiag=1;;
             l) local_compilation=1  ;;
             r) clean_compile=1      ;;
@@ -354,7 +357,6 @@ function compile_CanNEMO(){
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
         local comp_template=$1
         local target_fcm_file=$2
-        local nemo_mode="$3"
 		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
 		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" )
         if [ -z "$nemo_mode" ]; then
@@ -392,13 +394,19 @@ function compile_CanNEMO(){
                 FFLAGS_NEMO="${FFLAGS_DEFAULT_NEMO}"
             ;;
         esac
+        FFLAGS_INCLUDE_XIOS_COMP=${FFLAGS_INCLUDE_XIOS}
+        LDFLAGS_XIOS_COMP=$LDFLAGS_XIOS
+        if (( compile_xios == 1 )); then
+          FFLAGS_INCLUDE_XIOS_COMP=${canesm_src}/CanNEMO/nemo/xios-2.6/inc
+          LDFLAGS_XIOS_COMP="${canesm_src}/CanNEMO/nemo/xios-2.6/lib -lxios"
+        fi
 
         echo "
             %NCDF_INC           ${FFLAGS_NETCDF}
             %NCDF_LIB           ${LDFLAGS_NETCDF}
 
-            %XIOS_INC           -I${FFLAGS_INCLUDE_XIOS}
-            %XIOS_LIB           -L${LDFLAGS_XIOS} ${LDFLAGS_XIOS_C}
+            %XIOS_INC           -I${FFLAGS_INCLUDE_XIOS_COMP}
+            %XIOS_LIB           -L${LDFLAGS_XIOS_COMP} ${LDFLAGS_XIOS_C}
 
             %CPP                cpp
             %FC                 ${FC}
@@ -518,7 +526,7 @@ function compile_CanNEMO(){
     local nemo_config_path
 
     # generate fcm template file and place in appropriate location
-    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm  "$nemo_mode"
+    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm
     cp ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
 
     _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm
@@ -526,6 +534,18 @@ function compile_CanNEMO(){
 
     _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path
     cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+
+    # built XIOS (only if requested)
+    if (( compile_xios == 1 )); then
+        cd ${canesm_src}/CanNEMO/nemo/xios-2.6/
+        if (( full_compile == 1 )); then
+            ./make_xios --job 12 --arch xios-imsi $xios_mode --full
+        elif (( clean_compile == 1 )); then
+            ./make_xios --job 12 --arch xios-imsi $xios_mode --clean
+        else
+            ./make_xios --job 12 --arch xios-imsi $xios_mode
+        fi
+    fi
 
     # built CanNEMO with makenemo
     cd ${canesm_src}/CanNEMO/nemo/
@@ -636,7 +656,11 @@ if (( compile_coupler == 1)); then
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_nemo == 1 )); then
-    echo "  compiling Ocean ..."
+    if (( compile_xios == 1 )); then
+        echo "  compiling Ocean+XIOS ..."
+    else
+        echo "  compiling Ocean ..."
+    fi
     ( compile_CanNEMO > $cannemo_bld_log 2>&1) & pid_nemo=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
