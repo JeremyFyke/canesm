@@ -220,6 +220,7 @@ function get_candiag_checksum_file(){
 }
 
 function compile_CanDIAG(){
+    set -e  # required so any failure in the function will return 1
     local candiag_ref_exist
     local user_candiag_src
     local user_tmp_md5sum_file
@@ -278,42 +279,13 @@ function compile_CanDIAG(){
         make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
         ln -s ${CANDIAG_REF_PATH}/build/bin bin
     fi
-}
-
-function check_CanDIAG_compilation_and_store_execs(){
-    # would probably be good to more indepth checks here, but we don't need that for the
-    #   GEM dev system
-    local bin_exists
-    local target
-    bin_exists=0
-    find $canesm_src/CanDIAG/build -name "bin" | grep . > /dev/null && bin_exists=1
-    if (( bin_exists == 1 )); then
-        if [[ -L ${canesm_src}/CanDIAG/build/bin ]]; then
-            # make sure its a valid link
-            target=$(readlink ${canesm_src}/CanDIAG/build/bin)
-            if [[ ! -e $target ]]; then
-                >&2 echo "Produced a BROKEN link in CanDIAG/build/bin!"
-                return 0
-            fi
-        fi
-
-        # create link back to CanDIAG/build/bin
-        echo "Produced CanDIAG/build/bin!"
-        if (( local_compilation == 1 )); then
-            echo "  creating copy in ${EXEC_STORAGE_DIR}.."
-            rm -rf $EXEC_STORAGE_DIR/bin_diag
-            cp -r ${canesm_src}/CanDIAG/build/bin $EXEC_STORAGE_DIR/bin_diag
-        else
-            echo "  creating link in ${EXEC_STORAGE_DIR}.."
-            ( cd $EXEC_STORAGE_DIR; rm -rf bin_diag ;ln -s ${canesm_src}/CanDIAG/build/bin bin_diag ; ) 
-        fi
-    else
-        >&2 echo "Failed to produce any CanDIAG binaries!"
-        return 0
-    fi
+    rm -rf $EXEC_STORAGE_DIR/bin_diag
+    ln -s ${canesm_src}/CanDIAG/build/bin $EXEC_STORAGE_DIR/bin_diag 
+    return 0
 }
 
 function compile_CanAM(){
+    set -e  # required so any failure in the function will return 1
     # TODO
     #   - integrate compilation flag/environment configuration with imsi system
     local build_dir work_dir gem_dir
@@ -322,6 +294,7 @@ function compile_CanAM(){
     source .eccc_setup_intel
 
     # GEM_ARCH and GEM_WORK are defined by .eccc_setup_intel above
+    GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin
     echo "GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin"
     
     # check for existing build directories
@@ -345,66 +318,24 @@ function compile_CanAM(){
 
     make -j 16
     make -j work
-    return 0
-}
 
-function check_CanAM_compilation_and_store_execs(){
-    # TODO:
-    #   - do we need the special consideration for the extra diag utils?
-    local gem_exec_exists
-    local gem_exec_was_built_in_current_invocation
-    local editfst_exists
-    local rfstinfo_exists
-    local pgsm_exists
-    local exec_path
-
-    # first check if the exec exists
-    gem_exec_exists=0
-
-    eval "$(grep "GEM_WRK_BINDIR=" $canam_bld_log)"
-    [[ -z $GEM_WRK_BINDIR ]] && { >&2 echo "GEM_WRK_BINDIR must be defined!"; exit 1; }
-
-    find ${GEM_WRK_BINDIR} -name "${CanAM_EXEC}" | grep . > /dev/null && gem_exec_exists=1
-
-    if (( gem_exec_exists == 1 )); then
-        # make sure that this was built in the most recent invocation
-        #   (as opposed to a stale one)
-        gem_exec_was_built_in_current_invocation=0
-        grep "Built target ${CanAM_EXEC}" $canam_bld_log > /dev/null && gem_exec_was_built_in_current_invocation=1
-        if (( gem_exec_was_built_in_current_invocation == 0 )); then
-            >&2 echo "Failed to build ${CanAM_EXEC}!"
-        else
-            echo "Built ${CanAM_EXEC} successful"
-            exec_path=$(find ${GEM_WRK_BINDIR} -name "${CanAM_EXEC}")
-            store_exec $EXEC_STORAGE_DIR $exec_path
-        fi
-    else
-        >&2 echo "Failed to build ${CanAM_EXEC}!"
-    fi
-
-    # check if needed FST utilities are built successffully, and if so, save them to appropriate paths
+    # Copy executable
+    store_exec $EXEC_STORAGE_DIR ${GEM_WRK_BINDIR}/${CanAM_EXEC}
     fst_tools="editfst pgsm r.fstinfo canam_fst2nc"
     for fst_tool in ${fst_tools} ; do
-       tool_exists=0
-       find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*" | grep . > /dev/null && tool_exists=1
-       if (( tool_exists == 1 )); then
-          exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
-          exec_path=$(readlink -f $exec_path)
+        exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
+        exec_path=$(readlink -f $exec_path)
           if [ "${fst_tool}" == "canam_fst2nc" ]; then
              store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
           else
-             store_exec $WRK_DIR/bin $exec_path ${fst_tool}
+             store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
           fi
-          echo "Built ${fst_tool} successful"
-       else
-          echo "Failed to build ${fst_tool}!"
-       fi
     done
-    
     return 0
 }
 
 function compile_CanCPL(){
+    set -e  # required so any failure in the function will return 1
     local files2combine_into_template
     local full_template
     local cpl_build_dir
@@ -430,40 +361,14 @@ function compile_CanCPL(){
          MKMF_TEMPLATE=$full_template \
          USE_GEM=$canam_use_gem \
          CPL_EXE=${CanCPL_EXEC}
-    return 0
-}
 
-function check_CanCPL_compilation_and_store_execs(){
-    local exec_exists
-    local exec_was_built_in_current_invocation
-    local exec_path
-    local cpl_build_dir="$canesm_src/CanCPL/build"
+    store_exec $EXEC_STORAGE_DIR ${cpl_build_dir}/$CanCPL_EXEC
 
-    # first check if the exec exists
-    exec_exists=0
-    find ${cpl_build_dir} -name "${CanCPL_EXEC}" | grep . > /dev/null && exec_exists=1
-
-    if (( exec_exists == 1 )); then
-        # make sure that this was built in the most recent invocation
-        #   (as opposed to a stale one)
-        exec_was_built_in_current_invocation=0
-        grep "compilation aborted" $cancpl_bld_log > /dev/null || exec_was_built_in_current_invocation=1
-        if (( exec_was_built_in_current_invocation == 0 )); then
-            >&2 echo "Failed to build ${CanCPL_EXEC}!"
-        else
-            echo "Built ${CanCPL_EXEC} successful"
-            exec_path=$(find ${cpl_build_dir} -name "${CanCPL_EXEC}")
-            store_exec $EXEC_STORAGE_DIR $exec_path
-        fi
-    else
-        >&2 echo "Failed to build ${CanCPL_EXEC}"
-    fi
     return 0
 }
 
 function compile_CanNEMO(){
-    # NOTES:
-    #   - hard coded the switch to avoid trying to compile detached xios
+    set -e  # required so any failure in the function will return 1
 
     function _create_nemo_fcm_template(){
 		# Convert a shell-like compilation template to the fcm format for NEMO
@@ -654,12 +559,13 @@ function compile_CanNEMO(){
     if (( full_compile == 1 )); then
         ./makenemo -r $CanNEMO_CONFIG clean
         ./makenemo "${ARGS[@]}"
+        store_exec $EXEC_STORAGE_DIR ${canesm_src}/CanNEMO/nemo/cfgs/$CanNEMO_CONFIG/BLD/bin/$CanNEMO_EXEC
     elif (( clean_compile == 1 )); then
         ./makenemo -r $CanNEMO_CONFIG clean
     else
         ./makenemo "${ARGS[@]}"
+        store_exec $EXEC_STORAGE_DIR ${canesm_src}/CanNEMO/nemo/cfgs/$CanNEMO_CONFIG/BLD/bin/$CanNEMO_EXEC
     fi
-    store_exec $EXEC_STORAGE_DIR ${canesm_src}/CanNEMO/nemo/cfgs/$CanNEMO_CONFIG/BLD/bin/$CanNEMO_EXEC
 
     # build rbld tool, rtds, diag 
     make_build_dirs="${canesm_src}/CanNEMO/rtd/build
@@ -672,6 +578,7 @@ function compile_CanNEMO(){
             make COMPILER_TEMPLATE="${WRK_DIR}/config/compilation_template"
         elif (( clean_compile == 1 )); then #Clean compilation
             make clean
+            continue # skip here to not try to "store_exec" when only clean compile
         else
             make COMPILER_TEMPLATE="${WRK_DIR}/config/compilation_template"
         fi
@@ -684,33 +591,8 @@ function compile_CanNEMO(){
     rm -f ${canesm_src}/CanNEMO/nemo/arch/arch-nemo-imsi.fcm
     rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.fcm
     rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.path
-    return 0
-}
 
-function check_CanNEMO_compilation(){
-    # we only need to check the compilation as build-nemo stores it
-    if is_file_or_valid_link ${EXEC_STORAGE_DIR}/${CanNEMO_EXEC}; then
-        echo "Built $CanNEMO_EXEC successful"
-        echo "  stored in ${EXEC_STORAGE_DIR} .."
-    else
-        >&2 echo "Failed to build ${CanNEMO_EXEC}"
-    fi
     return 0
-}
-
-function is_file_or_valid_link(){
-	local obj
-    local exit_status
-    obj=$1
-    if [[ -L $obj ]]; then
-        obj=$(readlink $obj)
-    fi
-    if [[ -e $obj ]]; then
-        exit_status=0
-    else
-        exit_status=1
-    fi
-    return $exit_status
 }
 
 function store_exec(){
@@ -734,10 +616,7 @@ function store_exec(){
     if [[ -e $target_path ]]; then
         rm $target_path
     fi
-    echo "  storing $(basename $target_path) in $storage_dir .."
     cp $exec_path $target_path
-    # Note for future development (nil001, oct 2025): 
-    #     executables can't be moved if local_compilation == 1
 }
 
 function check_repo_status(){
@@ -769,51 +648,80 @@ canam_bld_log="${WRK_DIR}/.compile-canam_$$.log"
 cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
-# Build a concatenated mkmf.template for use in CanAM and CanCPL
 echo "Compiling!"
+
+# Launch all the compilation, keep the pids for later
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
-    ( compile_CanAM   > $canam_bld_log 2>&1)   &
+    ( compile_CanAM   > $canam_bld_log 2>&1)   & pid_agcm=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_coupler == 1)); then
     echo "  compiling Coupler ..."
-    ( compile_CanCPL  > $cancpl_bld_log 2>&1)  &
+    ( compile_CanCPL  > $cancpl_bld_log 2>&1)  & pid_cpl=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_nemo == 1 )); then
     echo "  compiling Ocean ..."
-    ( compile_CanNEMO > $cannemo_bld_log 2>&1) &
+    ( compile_CanNEMO > $cannemo_bld_log 2>&1) & pid_nemo=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_candiag == 1 )); then
     echo "  compiling CanDIAG lib ..."
-    ( compile_CanDIAG > $candiag_bld_log 2>&1) &
+    ( compile_CanDIAG > $candiag_bld_log 2>&1) & pid_diag=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
-wait
-# quit if this is to clean the compilation objects
-if (( clean_compile == 1 )); then
-    echo "Compilation objects cleaned (nothing was compiled)."
-    exit 0
-fi
 
-if (( compile_agcm == 1 )); then
-    check_CanAM_compilation_and_store_execs
+# wait that the background compilation on after the other 
+# (will work even in disorder)
+echo Waiting for the builds
+echo ...
+if (( compile_candiag == 1 )); then
+    wait $pid_diag 
+    status=$?
+    if  [[ $status -eq 0 ]]; then
+        echo "  Built CanDIAG successful"
+    else
+        echo "  Failed to build CanDIAG"
+    fi
 fi
 if (( compile_coupler == 1 )); then
-    check_CanCPL_compilation_and_store_execs
+    wait $pid_cpl 
+    status=$?
+    if  [[ $status -eq 0 ]]; then
+        echo "  Built CanCPL successful"
+    else
+        echo "  Failed to build CanCPL"
+    fi
 fi
 if (( compile_nemo == 1 )); then
-    check_CanNEMO_compilation
+    wait $pid_nemo 
+    status=$?
+    if  [[ $status -eq 0 ]]; then
+        echo "  Built CanNEMO & tools successful"
+    else
+        echo "  Failed to build CanNEMO & tools"
+    fi
 fi
-if (( compile_candiag == 1 )); then
-    check_CanDIAG_compilation_and_store_execs
+if (( compile_agcm == 1 )); then
+    wait $pid_agcm 
+    status=$?
+    if  [[ $status -eq 0 ]]; then
+        echo "  Built CanAM & tools successful"
+    else
+        echo "  Failed to build CanAM & tools"
+    fi
 fi
 
 if (( local_compilation == 1 )); then
     # clean up temporary local repo
     rm -rf ${canesm_src}
+fi
+
+# quit if this is to clean the compilation objects
+if (( clean_compile == 1 )); then
+    echo "Compilation objects cleaned."
+    exit 0
 fi
 
 echo "Compilation complete! See .compile*_$$.log files for errors"
