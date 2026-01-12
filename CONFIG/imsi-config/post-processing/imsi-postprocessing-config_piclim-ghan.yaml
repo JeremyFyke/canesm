@@ -1,0 +1,5 @@
+post-processing:
+  postproc_piclim_ghan:
+    inherits_from: postproc_piclim
+    diag_switches:
+      radforce_scenario: "GHAN"
