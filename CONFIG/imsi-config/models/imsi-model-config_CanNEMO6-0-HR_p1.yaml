@@ -11,7 +11,7 @@ models:
         namelists:
           namelist_cfg:
             namdom:
-              rn_Dt: 900.
+              rn_Dt: 900
         resources:
           mpiprocs: 792                                    # ocean only setting
         input_files:
