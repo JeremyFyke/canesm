@@ -58,7 +58,7 @@ compilers:
           - -I.
         INCLUDE_ESMF: []
         INCLUDE_XIOS:
-          - \${CANESM_XIOS_INSTALL_DIR}/inc
+          - \${CANESM_XIOS_REF_PATH}/inc
         BASE_XIOS:
           - -free 
           - -fpp 
@@ -83,7 +83,7 @@ compilers:
         ESMF: []
         NETCDF: []
         XIOS:
-          - \${CANESM_XIOS_INSTALL_DIR}/lib
+          - \${CANESM_XIOS_REF_PATH}/lib
           - -lxios
         XIOS_C:
           - -lstdc++
