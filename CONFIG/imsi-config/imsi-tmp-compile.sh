@@ -21,7 +21,7 @@ function usage(){
     echo "      -d compile CanDIAG"
     echo "      -c compile CanCPL"
     echo "      -n compile CanNEMO"
-    echo "      -x compile XIOS (along with CanNEMO)"
+    echo "      -x if building NEMO, additionally compile XIOS from source"
     echo "      -l copy the code compile code locally, as opposed to in the source repository"
     echo "      -r remove compilation objects"
     echo "      -f force a clean compilation"
@@ -105,6 +105,7 @@ function parse_args(){
         echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\", full compilation proceed."
         clean_compile=0
     fi
+
     return 0
 }
 
@@ -381,22 +382,12 @@ function compile_CanNEMO(){
 		# The second input the the fcm template output name / path
 		#
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
-        local comp_template=$1
-        local target_fcm_file=$2
-		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
+        local target_fcm_file=$1
 		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" )
         if [ -z "$nemo_mode" ]; then
            echo "make to_fcm:  Warning, nemo_mode not defined, set to --prod by default"
            nemo_mode="--prod"
         fi
-
-		# The compilation template variables need to be quoted to use in shell
-		sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > .tmp_compilation_template_bash
-		source .tmp_compilation_template_bash
-		rm .tmp_compilation_template_bash
-
-        # make sure we have the information we need
-		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the fcm file!
 		echo > $target_fcm_file
@@ -459,18 +450,9 @@ function compile_CanNEMO(){
 		# The second input the the fcm template output name / path
 		#
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
-        local comp_template=$1
-        local target_fcm_file=$2
-		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
+        local target_fcm_file=$1
 		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" )
 
-		# The compilation template variables need to be quoted to use in shell
-		sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > .tmp_compilation_template_bash
-		source .tmp_compilation_template_bash
-		rm .tmp_compilation_template_bash
-
-        # make sure we have the information we need
-		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the fcm file!
 		echo > $target_fcm_file
@@ -509,18 +491,8 @@ function compile_CanNEMO(){
 		# The second input the the fcm template output name / path
 		#
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
-        local comp_template=$1
-        local target_path_file=$2
-		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
+        local target_path_file=$1
 		[[ -f "$target_path_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output path file $target_path_file" )
-
-		# The compilation template variables need to be quoted to use in shell
-		sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > .tmp_compilation_template_bash
-		source .tmp_compilation_template_bash
-		rm .tmp_compilation_template_bash
-
-        # make sure we have the information we need
-		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the path file!
 		echo > $target_path_file
@@ -551,14 +523,24 @@ function compile_CanNEMO(){
     local ARGS
     local nemo_config_path
 
+	# The compilation template variables need to be quoted to use in shell
+	sed 's/=/="/ ; /^#/! s/.$/&"/' ${WRK_DIR}/config/compilation_template > .tmp_compilation_template_bash
+	source .tmp_compilation_template_bash
+	rm .tmp_compilation_template_bash
+
+    if (( compile_xios == 0 )) && [[ ! -d "${FFLAGS_INCLUDE_XIOS}" ]]; then
+        echo "${FFLAGS_INCLUDE_XIOS}" does not exist, compiling the local XIOS libraries
+        compile_xios=1
+    fi
+
     # generate fcm template file and place in appropriate location
-    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm
+    _create_nemo_fcm_template ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm
     cp ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
 
-    _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm
+    _create_xios_fcm_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm
     cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
-    _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path
+    _create_xios_path_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path
     cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
     # built XIOS (only if requested)
