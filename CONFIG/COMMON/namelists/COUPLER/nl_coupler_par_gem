@@ -66,7 +66,7 @@
     !~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     ! FIELD SPECS
     !           Coupler Var Name , CCC Name , Description, Units, Initialized Value, Grid Identifier, Var Use, Interpolation Method , 
-    !                                                                                      Normalization Method, Use Src Mask, Use Dest Mask, Save to History file
+    !                                                                                      Normalization Method, Use Src Mask, Use Dest Mask, Save to History File
     !
     ! Regrid reference:http://www.earthsystemmodeling.org/esmf_releases/last_built/esmpy_doc/html/RegridMethod.html
     !   NOTES: 
@@ -74,7 +74,11 @@
     !           - 'send_to_cpl'  : component sends during main communication step
     !           - 'rcv_from_cpl' : component receives during main communication step
     !           - 'misc'         : general catch all for other variable types
-    !       - The last four columns only apply for variables that are received by components (i.e. use the rcv_from_cpl value)
+    !           - 'Save to History File: if write_time_dependent_history = .true. (above), AND, variable-specific value of Save to History File (below) is .true., then
+    !             coupler-frequency output for this variable will be sent to coupler history file.  Else, if write_time_dependent_history = .false., then only
+    !             first timestep (e.g. restart or initial condition values) will be sent, for fields with Save to History Fileset set to .true.  
+    !             Model will error out if write_time_dependent_history = .true. but no fields below have Save to History Fileset set to .true.
+    !       - Columns 8-11 only apply for variables that are received by components (i.e. use the rcv_from_cpl value)
     !~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     ! ATM 2 CPL (no regridding required)
     atm_var_list(1)  = "UFSO_atm_yin",  "UFSO", "Zonal Atm-Ocn Wind Stress",                                "N m-2",        0,      "atm_yin",  "send_to_cpl", "", "", .false., .false., .true.
