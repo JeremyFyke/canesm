@@ -188,6 +188,16 @@ if (( comp_ocean == 1 )); then
     if [[ $WITH_IMSI == '1' ]]; then
         #under IMSI, the final.state file will have gotten moved already, so we need to fetch it from RUNPATH
         state_file=$(find ${RUNPATH}/${START_YEAR} -name *final.state)
+        
+        if [ -z "${state_file}" ]; then
+            echo ""
+            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+            echo "Ocean final.state file not found!"
+            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+            echo ""
+            exit 1
+        fi 
+
         scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
 
         # # rename them with the run duration for clarity
