@@ -84,7 +84,7 @@ sequencing:
         rebuild_ocean_tiles:
           resources:
             <<: *ppp7_resources
-            wallclock: '240'
+            wallclock: '180'
         agcm_runtime_diag:
          resources:
             <<: *ppp7_resources
@@ -132,10 +132,11 @@ sequencing:
             directives: *esm_directives
         postproc:
           resources:
-            <<: *ppp7_resources
+            machine: ppp8
             processors: '12'
             memory: 72GB
             wallclock: '180'
+            queue: development
             directives: *postproc_directives
 
     canam_split_job_flow-hall7:
@@ -256,7 +257,7 @@ sequencing:
         rebuild_ocean_tiles:
           resources:
             <<: *ppp8_resources
-            wallclock: '240'
+            wallclock: '180'
         agcm_runtime_diag:
           resources:
             <<: *ppp8_resources
