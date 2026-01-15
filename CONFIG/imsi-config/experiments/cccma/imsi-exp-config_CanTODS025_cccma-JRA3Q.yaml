@@ -41,8 +41,8 @@ experiments:
           apr_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
           apr_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
           apr_yPrevYear.nc: jra3q-P_y\${forcing_year_minus1}.nc
-          data_1m_temperature.nc: data_1m_temperature_nomask_teos10.nc
-          data_1m_salinity.nc: data_1m_salinity_nomask_teos10.nc
+          data_1m_temperature.nc: unar_cantods025_a26np32n_temperature_ic_glorys12_y1993m01.nc
+          data_1m_salinity.nc: unar_cantods025_a26np32n_salinity_ic_glorys12_y1993m01.nc
           humi_yCurrentYear.nc: jra3q-Q2m_y\${forcing_year}.nc
           humi_yNextYear.nc: jra3q-Q2m_y\${forcing_year_plus1}.nc
           humi_yPrevYear.nc: jra3q-Q2m_y\${forcing_year_minus1}.nc
