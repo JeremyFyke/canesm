@@ -1,6 +1,6 @@
 post-processing:
   postproc_omip:
-    inherits_from: postproc_ocean-lev-0
+    inherits_from: postproc_ocean
     runtime_diagnostics:
       nemo_carbon: 'off'
     nemo_diagnostics:
