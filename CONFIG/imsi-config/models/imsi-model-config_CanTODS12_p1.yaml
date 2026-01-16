@@ -9,10 +9,10 @@ models:
         config_dir: models/ocn/CCC_CanTODS12_ICE/EXPREF       # ocean only setting
         resources:
           mpiprocs: 789                                        # ocean only setting
-        model_chunk_size: P3MS
-        model_internal_chunk_size: P3MS
         namelists:
           namelist_cfg:
+            namdom:
+              rn_Dt: 300
             nambbc:
               ln_trabbc: .false.  # no geothermal heating for now
             namcfg:
