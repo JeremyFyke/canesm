@@ -18,6 +18,7 @@ experiments:
     agcm_from_initialization: 'off'
     supported_models:
       - CanESM6-0-MR_p1
+      - CanESM6-0-HR_p1
       - CanESM6-0-MR-C_p1
     components:
       CanAM:

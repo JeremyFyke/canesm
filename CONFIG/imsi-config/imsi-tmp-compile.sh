@@ -101,7 +101,7 @@ function parse_args(){
         esac
     fi
     if (( clean_compile == 1 && full_compile == 1 )); then
-        echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\""
+        echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\", full compilation proceed."
         clean_compile=0
     fi
     return 0
@@ -772,7 +772,7 @@ fi
 wait
 # quit if this is to clean the compilation objects
 if (( clean_compile == 1 )); then
-    echo "Compilation objects cleaned."
+    echo "Compilation objects cleaned (nothing was compiled)."
     exit 0
 fi
 

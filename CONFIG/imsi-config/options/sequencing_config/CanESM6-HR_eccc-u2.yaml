@@ -1,3 +1,7 @@
+components:
+  CanNEMO:
+    resources:
+      mpiprocs: 846
 sequencing:
   run_dates:
     model_chunk_size: P4MS

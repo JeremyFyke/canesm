@@ -18,6 +18,7 @@ experiments:
     agcm_from_initialization: 'on'
     supported_models:
       - CanESM6-0-MR_p1
+      - CanESM6-0-HR_p1
       - CanESM6-0-MR-C_p1
     components:
       CanAM:
@@ -33,3 +34,13 @@ experiments:
           ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_1850.fst
           population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_1850.fst
           vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst
+      CanNEMO:
+        namelists:
+          namelist_cfg:
+            namsbc_rnf:
+              sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
+                .true. , ''yearly''  , '''', '''', '''' '
+              sn_dep_rnf: '''runoffs''   ,         0.        , ''rodepth'' ,   .false.    ,
+                .true. , ''yearly'' , ''''       , ''''       , '''' '
+        input_files:
+          runoffs.nc: friver_omon_canesm5-nemo4-picontrol_120101-125012_clim.nc
