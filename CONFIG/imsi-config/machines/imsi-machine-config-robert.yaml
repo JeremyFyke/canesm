@@ -33,7 +33,8 @@ machines:
           I_MPI_PIN_DOMAIN: auto:scatter
           F_UFMTENDIAN: big
           OMP_STACKSIZE: 1G
-          LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib/
+          CANESM_ESMF_REF_PATH: /home/scrd102/cccma_libs/esmf/ESMF_8_1_1
+          LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:\${CANESM_ESMF_REF_PATH}/lib
           FORT_BUFFERED: 'TRUE'
           BUFFERED: 'yes'
           KMP_AFFINITY: compact
