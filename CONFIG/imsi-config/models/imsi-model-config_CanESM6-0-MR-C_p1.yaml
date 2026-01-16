@@ -26,7 +26,9 @@ models:
           mpiprocs: 1
           ompthreads: 1
         namelists:
-          nl_coupler_par: {}
+          nl_coupler_par: 
+            comm_coupler_par:
+              cpl_verbosity: 0 # Verbosity of CanCPL rank file output. 0 is mainly initialization information, 1 adds component model data transfer inforation, 2 adds all regrid information
         compilation:
           mkmf.template: {}
         input_files:
