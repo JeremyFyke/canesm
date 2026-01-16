@@ -1,6 +1,6 @@
 post-processing:
   postproc_omip:
-    inherits_from: postproc_ocean-lev-0
+    inherits_from: postproc_ocean
     runtime_diagnostics:
       nemo_carbon: 'off'  # switch to turn off/on CMOC or CanOE (depends on the nemo_config)
     file_handling:
