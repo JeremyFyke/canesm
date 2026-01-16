@@ -12,5 +12,7 @@ experiments:
             namini:
               nn_iceini_file: 0
         input_files:
+          weights_bil.nc: joi_weights_bil_canam-2-eorca12.nc
+          weights_bic.nc: joi_weights_bic_canam-2-eorca12.nc
           dada_bdy_pac.nc: joi_cantods12_bdy_P32N.nc
           dada_bdy_atl.nc: joi_cantods12_bdy_A26N.nc
