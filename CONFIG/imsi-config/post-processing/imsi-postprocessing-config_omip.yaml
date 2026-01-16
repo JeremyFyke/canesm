@@ -1,6 +1,10 @@
 post-processing:
   postproc_omip:
-    inherits_from: postproc_ocean-lev-1
+    inherits_from: postproc_ocean
+    runtime_diagnostics:
+      nemo_carbon: 'off'
+    nemo_diagnostics:
+      with_merge_1y_nemo: 1
     file_handling:
       with_deldiag: 0
       lists:

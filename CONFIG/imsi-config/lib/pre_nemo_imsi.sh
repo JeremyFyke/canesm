@@ -11,6 +11,8 @@ else
  exit 1
 fi
 
+# change the output_level in the context.xml file
+sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" "iodef.xml"
 
 # Update nemo namelists to recognize the restart input prefix?
 # Untiled pattern
