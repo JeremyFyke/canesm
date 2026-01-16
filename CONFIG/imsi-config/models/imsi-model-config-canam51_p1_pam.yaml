@@ -15,3 +15,13 @@ models:
           CHEM: ipemi_cl_128_64_duemi_orilai_l10_suz0_sah
           COAGDAT: coagdat
           SSDAT: ssdat
+        namelists:
+          canam_settings:
+            adjustable_parm:
+              ap_dust_cuscale: 1.25
+              ap_facaut: 0.185185
+              ap_facacc: 10.0
+            phys_options:
+              pla: .true.
+              pam: .true.
+

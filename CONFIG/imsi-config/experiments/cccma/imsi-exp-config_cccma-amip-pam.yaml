@@ -17,22 +17,9 @@ experiments:
       CanAM:
         namelists:
           canam_settings:
-            CTEM_PARAMS:
-              initpool: '-1000'
-              lndcvr_offset: '00000'
-            adjustable_parm:
-              ap_dust_cuscale: 1.25
-              ap_facaut: 0.185185
-              ap_facacc: 10.0
             diag_switches:
               aodpth_masked: .true.
               xtrapla1: .true.
               xtrapla2: .false.
             phys_options:
-              pla: .true.
-              pam: .true.
               with_2022_emissions: .true.
-            phys_dims:
-              ioztyp: '6'
-            em_scenario_cfgs:
-              vtaufile_type: 2
