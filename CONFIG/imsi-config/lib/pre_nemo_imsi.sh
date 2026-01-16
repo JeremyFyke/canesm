@@ -7,16 +7,18 @@ echo "#################### Start NEMO pre-processing #################"
 # Toggle initial conditions
 if [[ "$ocean_from_initialization" == "on" ]] && [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
     ln_rstart=.false.
+    ln_tsd_init=.true.
     ln_rsttr=.false.
     nn_istate=1
     nemo_from_rest="on"
 else
     ln_rstart=.true.
+    ln_tsd_init=.false.
     ln_rsttr=.true.
     nn_istate=0
     nemo_from_rest="off"
 fi
-mod_nl namelist_cfg ln_rstart nn_istate
+mod_nl namelist_cfg ln_rstart ln_tsd_init nn_istate
 if [ -e namelist_top_cfg ]; then
     # we don't use the top file in AMIP + SAS mode
     mod_nl namelist_top_cfg ln_rsttr
@@ -26,9 +28,9 @@ if [[ "$nemo_from_rest" == "off" ]]; then
     if [[ -d NEMORS_IN_tiled ]]; then
         restart_dir=NEMORS_IN_tiled
     elif [[ -d NEMORS_IN ]]; then
-        restart_dir=NEMORS_IN
+        restart_dir=NEMORS_IN 
     else
-        >&2 echo "No nemo restart available!"
+        >&2 echo "No nemo restart available!" 
     fi
     cp -Lr ${restart_dir}/*restart*.nc .
 
@@ -37,7 +39,7 @@ if [[ "$nemo_from_rest" == "off" ]]; then
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # check untiled pattern
     rs_files=$(ls -1 *[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_restart.nc || :)
-
+    
     # if non found check tiled pattern
     [[ -z "$rs_files" ]] && rs_files=$(ls -1 *[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_restart_[0-9][0-9][0-9][0-9].nc || :)
     [[ -z "$rs_files" ]] && { >&2 echo "Failed to find any restart files!"; exit 1; }
@@ -97,11 +99,19 @@ done
 prev_year_YYYY=`echo $(( inner_loop_start_YYYY - 1 )) | awk '{printf "%04d",$1}'`
 prev_year_list=$(find . -name "*PrevYear*")
 for prev_year_file in $prev_year_list; do
-    if [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
-        #for the first run year, remove the PrevYear files
-        #this is for consistency with config-canesm runs, and should be re-assessed
-        rm $prev_year_file
-    else
-        mv $prev_year_file ${prev_year_file/PrevYear/${prev_year_YYYY}}
-    fi
+    mv $prev_year_file ${prev_year_file/PrevYear/${prev_year_YYYY}}
 done
+
+# temporary fix for cmoc/canoe ESM configs without cfc enabled!
+# needs to be replaced with imsi functionality that can parse/edit xml files!
+if [[ $CanNEMO_CONFIG == *"CANOE" ]]; then
+    if  [[ "$experiment_id" != "historical" ]] && [[ "$experiment_id" != "omip1" ]]; then 
+        sed -i '/cfc_T/s/enabled=".TRUE."/enabled=".FALSE."/' file_def_nemo-canoe.xml
+    fi
+fi
+
+if [[ $CanNEMO_CONFIG == *"CMOC" ]]; then
+    if  [[ "$experiment_id" != "historical" ]] && [[ "$experiment_id" != "omip1" ]]; then 
+        sed -i '/cfc_T/s/enabled=".TRUE."/enabled=".FALSE."/' file_def_nemo-cmoc.xml
+    fi
+fi
