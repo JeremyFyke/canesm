@@ -7,6 +7,7 @@ models:
     description: CanNEMO Ocean Model version 5-3 beta 1
     Scientifically_validated: 'False'
     repository_tag: v5.3-b1.0
+    USE_CANNEMO: 1    # should compiler build cannemo?
     components:
       CanNEMO:
         exec: nemo.exe
