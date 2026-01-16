@@ -1,0 +1,6 @@
+postproc:
+  netcdf_conversion:
+    with_netcdf_conv: 0
+  canam_diagnostics:
+    with_diag: 0
+    with_time_series: 0

@@ -21,6 +21,9 @@ experiments:
       CanNEMO:
         namelists:
           namelist_cfg:
+            namsbc:
+              ln_ssr: .true.
+              nn_fwb: '3' 
             namsbc_blk:
               rn_zqt: '10.' # heights of atmospheric variables
               rn_zU: '10.'

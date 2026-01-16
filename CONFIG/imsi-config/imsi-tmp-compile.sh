@@ -101,7 +101,7 @@ function parse_args(){
         esac
     fi
     if (( clean_compile == 1 && full_compile == 1 )); then
-        echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\""
+        echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\", full compilation proceed."
         clean_compile=0
     fi
     return 0
@@ -110,18 +110,17 @@ function parse_args(){
 function determine_required_compilation(){
     if (( user_defined_comp == 0 )); then
         # only use the config if the user hasn't defined the compilation explicitly at the CLI
-        case $config in
-            ESM)  compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1 ;;
-            AMIP) if (( USE_SAS == 1 )) ; then
-                     compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1  
-                  else
-                     compile_agcm=1; compile_coupler=0; compile_candiag=1; compile_nemo=0  
-                  fi
-                  ;;
-            OMIP) compile_agcm=0; compile_coupler=0; compile_candiag=0; compile_nemo=1 ;;
-            OMIP-DADA) compile_agcm=0; compile_coupler=0; compile_candiag=0; compile_nemo=1 ;;
-            *) >&2 echo "Unsupported config!"; exit 1 ;;
-        esac
+        if [[ "${USE_CANAM}" == 1 ]]; then
+            compile_agcm=1; compile_candiag=1
+        fi
+
+        if [[ "${USE_CANCPL}" == 1 ]]; then
+            compile_coupler=1
+        fi
+            
+        if [[ "${USE_CANNEMO}" == 1 ]]; then
+            compile_nemo=1
+        fi
     fi
 
     # override the optimization level with CLI option, if necessary
@@ -175,6 +174,12 @@ function determine_required_compilation(){
     else
         # compile in the source location
         export canesm_src=${CANESM_SRC_ROOT}
+    fi
+
+    if [[ "$CanAM_CONFIG" == "CanAM6"* ]]; then
+        canam_use_gem=1
+    else
+        canam_use_gem=0
     fi
 
     return 0
@@ -425,7 +430,7 @@ function compile_CanCPL(){
     fi
     $MAKE_CMD \
          MKMF_TEMPLATE=$full_template \
-         USE_GEM=1 \
+         USE_GEM=$canam_use_gem \
          CPL_EXE=${CanCPL_EXEC}
     return 0
 }
@@ -749,6 +754,7 @@ canam_bld_log="${WRK_DIR}/.compile-canam_$$.log"
 cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
+# Build a concatenated mkmf.template for use in CanAM and CanCPL
 echo "Compiling!"
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
@@ -773,7 +779,7 @@ fi
 wait
 # quit if this is to clean the compilation objects
 if (( clean_compile == 1 )); then
-    echo "Compilation objects cleaned."
+    echo "Compilation objects cleaned (nothing was compiled)."
     exit 0
 fi
 
