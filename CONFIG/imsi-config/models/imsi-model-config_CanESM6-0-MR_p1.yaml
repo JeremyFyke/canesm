@@ -10,6 +10,7 @@ models:
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
+    USE_CANCPL: 1      # should compiler build cancpl?
     components:
       CanAM:
         config: CanAM6_YY1_AMIP
