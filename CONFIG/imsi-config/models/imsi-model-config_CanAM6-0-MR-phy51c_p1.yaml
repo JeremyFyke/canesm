@@ -1,0 +1,66 @@
+models:
+  CanAM6-0-MR-phy51c_p1:
+    source_id: CanESM6-0-rc1-MR
+    variant_id: i1p1f1
+    short_name: canam6-0-MR-phy51c_p1
+    inherits_from: CanAM6-0-MR_p1
+    description: Canadian Atmospheric Model version 6
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-rc1.0
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_parm:
+              pp_rdm_num_pert : 0
+            adjustable_parm:
+              ap_uicefac: 4200.0
+              ap_facaut: 0.1203704
+              ap_facacc: 15.0
+              ap_cdnc_fac: 60 
+              ap_scale_scmbf: 0.03 
+              ap_weight: 0.75
+              ap_fmax: 0.0002
+              ap_alf: 5.0E8
+              ap_taus1: 21600.0
+              ap_c0fac: 0.02
+              ap_scale_cvsg: 3.0E-3      
+              ap_gamma: 5.0                
+              ap_aphi: 4.E-04         
+              ap_deep_conv_scale_cvmc: 1.0
+              ap_deep_conv_lambw: 3.84
+              ap_deep_conv_wmin: 0.25
+              ap_gwd_fcrit: 0.35
+              ap_gwd_gphil: 2.0
+              ap_ct: 1.00E-3
+              ap_vrtdf_rkmn: 0.1  
+              ap_vrtdftke_c0: 5.88 
+            phys_options:
+              use_tke: .false.
+              cslm_mod: .false.
+              scheme_rad: RADDRIV10
+              rad_flux_nstrm: 0
+              aeromxdata_resoln: LOW
+              scheme_deep_conv: ZM
+              scheme_shallow_conv: VSM
+          classic_settings:
+            classicparams:
+              ICAPCWL: 0.20
+              mm(1): 9.0
+              mm(2): 9.0
+              mm(3): 0.0
+              mm(4): 12.0
+              mm(5): 12.0
+              mm(6): 12.0
+              mm(7): 12.0
+              mm(8): 6.0
+              mm(9): 0.0
+              mm(10): 12.0
+              mm(11): 6.0
+              mm(12): 0.0
+          gem_settings.nml:
+            step:
+              Fcst_gstat_s: 30d
+            out:
+              Out3_postproc_fact: 240 
+          
