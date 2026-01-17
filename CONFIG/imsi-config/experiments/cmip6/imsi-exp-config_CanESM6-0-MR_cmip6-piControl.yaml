@@ -1,6 +1,6 @@
 experiments:
   CanESM6-0-MR_cmip6-piControl: 
-    description: 'CMIP6 piControl experiment for CanESM6, medium resolution, with 5.3 atmospheric physics.'
+    description: 'CMIP6 piControl experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics.'
     experiment_id: piControl
     subexperiment_id: none
     activity_id: CMIP
@@ -18,6 +18,8 @@ experiments:
     agcm_from_initialization: 'off'
     supported_models:
       - CanESM6-0-MR_p1
+      - CanESM6-0-HR_p1
+      - CanESM6-0-MR-phy51c_p1
       - CanESM6-0-MR-C_p1
     components:
       CanAM:

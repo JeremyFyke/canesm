@@ -19,8 +19,6 @@ post-processing:
           - 1m_scalar.nc+months_gs
           - 1ts_cfg.nc+months_gs
           - 1m_diaptr.nc+months_gs
-          - 1y_heat_budget.nc+months_gs
-          - 1y_mass_budget.nc+months_gs
         # Nemo hist file suffixes and freqs for rebuilding from tiles
         nemo_rbld_hist_file_suffix_list:
           - 1m_grid_T
@@ -28,8 +26,6 @@ post-processing:
           - 1m_grid_V
           - 1m_grid_W
           - 1m_icemod
-          - 1y_heat_budget
-          - 1y_mass_budget
           - 1ts_cfg
           - 1m_diaptr
         # Nemo offline diag & hist suffixes for timeseries splitting
@@ -55,7 +51,5 @@ post-processing:
           - mesh_mask.nc
           - 1m_scalar.nc
           - 1ts_cfg.nc
-          - 1y_heat_budget.nc
-          - 1y_mass_budget.nc
           - domain_cfg.nc
           - 1m_diaptr.nc

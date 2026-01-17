@@ -9,3 +9,8 @@ machines:
     input_file_database: /home/scrd106/forcing_site8/databases/datapath.db
     scratch_dir: /space/hall8/sitestore/eccc/crd/cccma/users/\${USER}
     storage_dir: /space/hall8/sitestore/eccc/crd/cccma/users/\${USER}
+    computational_environment:
+      environment_variables:
+        all:
+          CANAMG_FORCINGS_DIR: /space/hall8/sitestore/eccc/crd/cccma/forcing/data/canesm_input_data/CanAMg
+

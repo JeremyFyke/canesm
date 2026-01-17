@@ -21,6 +21,9 @@ experiments:
       CanNEMO:
         namelists:
           namelist_cfg:
+            namsbc:
+              ln_ssr: .true.
+              nn_fwb: '3' 
             namsbc_blk:
               sn_qsr:  '''qsr''       ,   24  ,  ''SWDN_MOD''  ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''''
               sn_tair: '''tair10m''   ,    6  ,  ''T_10_MOD''  ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''''
