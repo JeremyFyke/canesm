@@ -56,3 +56,4 @@ models:
         input_files:
           data_1m_temperature.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           data_1m_salinity.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
+          runoffs.nc: friver_1m_rodepth_canesm5-eorca1_pi_r1i1p2f1_gn_clim_6501-6600.nc
