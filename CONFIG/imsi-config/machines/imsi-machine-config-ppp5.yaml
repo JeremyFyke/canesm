@@ -7,7 +7,3 @@ machines:
       cores_per_node: 80
       mem_per_node: 512GB
       max_mem_per_node: 187GB
-    computational_environment:
-      environment_variables:
-        all:
-          FORT_BUFFERED: 'TRUE'

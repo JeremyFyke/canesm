@@ -19,6 +19,7 @@ experiments:
     supported_models:
       - CanESM6-0-MR_p1
       - CanESM6-0-MR-C_p1
+      - CanESM6-0-HR05_p1
     components:
       CanAM:
         namelists:

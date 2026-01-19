@@ -18,6 +18,7 @@ experiments:
     agcm_from_initialization: 'on'
     supported_models:
       - CanAM6-0-MR_p1
+      - CanAM6-0-HR05_p1
     postproc_profile: postproc_amip
     components:
       CanAM:

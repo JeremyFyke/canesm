@@ -30,6 +30,8 @@ machines:
     input_file_database: /space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db
     scratch_dir: /space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/\${USER}
     storage_dir: /space/hall6/sitestore/eccc/crd/ccrn/users/\${USER}
+    setup:
+      src_storage_dir: /home/ords/crd/ccrn/\${USER}/canesm_runs
     resources:
       cores_per_node: 80
       mem_per_node: 512GB
@@ -42,6 +44,7 @@ machines:
           F_UFMTENDIAN: big
           OMP_STACKSIZE: 4G
           LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib/
+          FORT_BUFFERED: 'TRUE'
           CCC_TMPFSDIR: \${PBSTMPFSDIR}
           CANESM_UDUNITS_INSTALL_DIR: /home/scrd102/cccma_libs/udunits-1.12.11
           PYCMOR_DEPS: /home/scrd102/canesm_libs/pycmor_deps
