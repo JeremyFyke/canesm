@@ -100,8 +100,8 @@ function parse_args(){
                 ;;
         esac
     fi
-    if (( clean_updates == 1 || full_compile == 1 )); then
-        echo "Warning: \"-f\" and \"-c\" options incompatible. Remove \"-c\""
+    if (( clean_compile == 1 && full_compile == 1 )); then
+        echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\", full compilation proceed."
         clean_compile=0
     fi
     return 0
@@ -110,17 +110,17 @@ function parse_args(){
 function determine_required_compilation(){
     if (( user_defined_comp == 0 )); then
         # only use the config if the user hasn't defined the compilation explicitly at the CLI
-        case $config in
-            ESM)  compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1 ;;
-            AMIP) if (( USE_SAS == 1 )) ; then
-                     compile_agcm=1; compile_coupler=1; compile_candiag=1; compile_nemo=1  
-                  else
-                     compile_agcm=1; compile_coupler=0; compile_candiag=1; compile_nemo=0  
-                  fi
-                  ;;
-            OMIP) compile_agcm=0; compile_coupler=0; compile_candiag=0; compile_nemo=1 ;;
-            *) >&2 echo "Unsupported config!"; exit 1 ;;
-        esac
+        if [[ "${USE_CANAM}" == 1 ]]; then
+            compile_agcm=1; compile_candiag=1
+        fi
+
+        if [[ "${USE_CANCPL}" == 1 ]]; then
+            compile_coupler=1
+        fi
+            
+        if [[ "${USE_CANNEMO}" == 1 ]]; then
+            compile_nemo=1
+        fi
     fi
 
     # override the optimization level with CLI option, if necessary
@@ -174,6 +174,12 @@ function determine_required_compilation(){
     else
         # compile in the source location
         export canesm_src=${CANESM_SRC_ROOT}
+    fi
+
+    if [[ "$CanAM_CONFIG" == "CanAM6"* ]]; then
+        canam_use_gem=1
+    else
+        canam_use_gem=0
     fi
 
     return 0
@@ -424,7 +430,7 @@ function compile_CanCPL(){
     fi
     $MAKE_CMD \
          MKMF_TEMPLATE=$full_template \
-         USE_GEM=1 \
+         USE_GEM=$canam_use_gem \
          CPL_EXE=${CanCPL_EXEC}
     return 0
 }
@@ -488,7 +494,7 @@ function compile_CanNEMO(){
 		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the fcm file!
-		touch $target_fcm_file
+		echo > $target_fcm_file
 		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
         #
         # Set FFLAGS based on nemo_mode
@@ -556,7 +562,7 @@ function compile_CanNEMO(){
 		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the fcm file!
-		touch $target_fcm_file
+		echo > $target_fcm_file
 		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
 
         echo "
@@ -606,7 +612,7 @@ function compile_CanNEMO(){
 		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the path file!
-		touch $target_path_file
+		echo > $target_path_file
 		[[ -f "$target_path_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_path_file" ; exit 1 )
 
         echo "
@@ -635,14 +641,14 @@ function compile_CanNEMO(){
     local nemo_config_path
 
     # generate fcm template file and place in appropriate location
-    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-nemo-imsi.fcm  "$nemo_mode"
-    cp ${WRK_DIR}/config/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
+    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm  "$nemo_mode"
+    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
 
-    _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.fcm
-    cp ${WRK_DIR}/config/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+    _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm
+    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
-    _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/arch-xios-imsi.path
-    cp ${WRK_DIR}/config/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+    _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path
+    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
     # build array of arguments for build nemo
     ARGS=( )
@@ -657,9 +663,9 @@ function compile_CanNEMO(){
     ARGS+=( refcfg=$CanNEMO_CONFIG )
     ARGS+=( nemo_arch=nemo-imsi )
     ARGS+=( xios_arch=xios-imsi xios_mode=${xios_mode} )
-    ARGS+=( xios_server=8 xios_server=0 )
+    ARGS+=( xios_comp_np=8 xios_server=0 )
     ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
-    build-nemo -s "move" -p $EXEC_STORAGE_DIR "${ARGS[@]}"
+    build-nemo -s "move" -j 12 -p $EXEC_STORAGE_DIR "${ARGS[@]}"
     rm -f ${canesm_src}/CanNEMO/nemo/arch/arch-nemo-imsi.fcm
     rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.fcm
     rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.path
@@ -748,6 +754,7 @@ canam_bld_log="${WRK_DIR}/.compile-canam_$$.log"
 cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
+# Build a concatenated mkmf.template for use in CanAM and CanCPL
 echo "Compiling!"
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
@@ -772,7 +779,7 @@ fi
 wait
 # quit if this is to clean the compilation objects
 if (( clean_compile == 1 )); then
-    echo "Compilation objects cleaned."
+    echo "Compilation objects cleaned (nothing was compiled)."
     exit 0
 fi
 

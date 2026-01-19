@@ -1,23 +1,25 @@
 experiments:
   CanESM6-0-MR_cmip7-piControl: 
-    description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. Needs forcing updates for CMIP7'
+    description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Needs forcing updates for CMIP7'
     experiment_id: piControl
     subexperiment_id: none
     activity_id: CMIP
     mip_era: CMIP7
     model_type: ESM
     inherits_from: ''
-    start_time: '1850'
-    end_time: '2350'
-    parent_runid: none
-    parent_branch_time: 0000_m12
-    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
-    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
-    ocean_from_initialization: 'on'
-    coupler_from_initialization: 'on'
-    agcm_from_initialization: 'on'
+    start_time: '2650'
+    end_time: '2659'
+    parent_runid: t30-esm60-wrcp-004c
+    parent_branch_time: 2649_m12
+    parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_short_term  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'off'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
     supported_models:
       - CanESM6-0-MR_p1
+      - CanESM6-0-HR_p1
+      - CanESM6-0-MR-phy51c_p1
       - CanESM6-0-MR-C_p1
       - CanESM6-0-HR05_p1
     components:
@@ -34,3 +36,13 @@ experiments:
           ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_1850.fst
           population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_1850.fst
           vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst
+      CanNEMO:
+        namelists:
+          namelist_cfg:
+            namsbc_rnf:
+              sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
+                .true. , ''yearly''  , '''', '''', '''' '
+              sn_dep_rnf: '''runoffs''   ,         0.        , ''rodepth'' ,   .false.    ,
+                .true. , ''yearly'' , ''''       , ''''       , '''' '
+        input_files:
+          runoffs.nc: friver_omon_canesm5-nemo4-picontrol_120101-125012_clim.nc

@@ -35,3 +35,6 @@ shell_config:
   model_rs: '{{model_rs_filename_prefix}}'
   IMSI_VENV: '{{imsi_venv}}'
   SEQ_EXP_HOME: '{{work_dir}}/sequencer'
+  USE_CANAM: '{{USE_CANAM}}'
+  USE_CANCPL: '{{USE_CANCPL}}'
+  USE_CANNEMO: '{{USE_CANNEMO}}'

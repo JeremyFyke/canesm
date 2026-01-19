@@ -476,7 +476,7 @@
         "source_id":"CanESM6-0-rc1-PAM",
         "source":"CanESM6-0-rc1-PAM"
     },
-    "CanESM6-0-HR050":{
+    "CanESM6-0-rc1-HR":{
         "activity_participation":[
             "C4MIP",
             "CDRMIP",
@@ -505,6 +505,46 @@
         "institution_id":[
             "CCCma"
         ],
+        "label":"CanESM6-0-rc1-HR",
+        "label_extended":"CanESM6-0-rc1-HR",
+        "model_component":{
+            "aerosol":{
+                "description":"interactive",
+                "native_nominal_resolution":"100 km"
+            },
+            "atmos":{
+                "description":"CanAM6",
+                "native_nominal_resolution":"100 km"
+            },
+            "atmosChem":{
+                "description":"specified oxidants for aerosols",
+                "native_nominal_resolution":"100 km"
+            },
+            "land":{
+                "description":"CLASSIC",
+                "native_nominal_resolution":"100 km"
+            },
+            "landIce":{
+                "description":"specified ice sheets",
+                "native_nominal_resolution":"100 km"
+            },
+            "ocean":{
+                "description":"NEMO4.2 (eORCA025 tripolar grid 0.25 deg ; 1206 x 1440 longitude/latitude; 74 vertical levels; top grid cell 0-1.0m)",
+                "native_nominal_resolution":"25 km"
+            },
+            "ocnBgchem":{
+                "description":"(If enabled) Canadian Model of Ocean Carbon (CMOC); NPZD ecosystem with OMIP prescribed carbonate chemistry",
+                "native_nominal_resolution":"25 km"
+            },
+            "seaIce":{
+                "description":"SI3",
+                "native_nominal_resolution":"25 km"
+            }
+        },
+        "release_year":"2025",
+        "source_id":"CanESM6-0-rc1-HR",
+        "source":"CanESM6-0-rc1-HR"
+    "CanESM6-0-HR050":{
         "label":"CanESM6-0-HR050",
         "label_extended":"CanESM6-0-HR050",
         "model_component":{
