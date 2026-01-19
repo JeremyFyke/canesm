@@ -18,6 +18,7 @@ machines:
     input_file_database: /home/scrd106/forcing_site7/databases/datapath.db
     scratch_dir: /space/hall7/sitestore/eccc/crd/cccma/scratch/\${USER}
     storage_dir: /space/hall7/sitestore/eccc/crd/cccma/users/\${USER}
+    exe_storage_dir: /home/ords/crd/cccma/\${USER}/canesm_runs
     setup:
       src_storage_dir: /home/ords/crd/cccma/\${USER}/canesm_runs
     resources:

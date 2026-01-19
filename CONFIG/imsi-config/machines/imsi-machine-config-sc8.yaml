@@ -6,5 +6,5 @@ machines:
     canam_rtd_staging_dir: /space/hall8/sitestore/eccc/crd/ccrn/rtd_files/canam
     cannemo_rtd_staging_dir: /space/hall8/sitestore/eccc/crd/ccrn/rtd_files/cannemo
     input_file_database: /home/scrd106/forcing_site8/databases/datapath.db
-    scratch_dir: /space/hall8/sitestore/eccc/crd/cccma/users/\${USER}
+    scratch_dir: /space/hall8/sitestore/eccc/crd/cccma/scratch/\${USER}
     storage_dir: /space/hall8/sitestore/eccc/crd/cccma/users/\${USER}
