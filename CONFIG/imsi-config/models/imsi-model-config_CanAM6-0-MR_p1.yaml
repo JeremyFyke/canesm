@@ -81,11 +81,14 @@ models:
         input_files:
           albedo_table: \${CANAMG_FORCINGS_DIR}/v6_a3/albtable_snow_ghg
           gem_constants_inputs: \${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts
-          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/v6_a3/canam_init1850010100.rpn
+          gemdyn_init_file: /space/hall5/sitestore/eccc/crd/ccrn/forcing/data/CanRCM/era5data/era5_6hr_\${job_start_YYYY}0101.rpn
           geophy_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/Gem_geophy_classic.fst
           input_agcm_restart: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_agcmrs na nocp=off
+          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_\${job_start_YYYY}.fst
+          amip_bc_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/amipdata/amipbc_\${job_start_YYYY}.rpn
           ipemi_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ipemi_cgem_yinyang.fst
           oxidants_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/iphoxlp_CanAM6.fst
+          ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_\${job_start_YYYY}.fst
           solvar_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/varsolar
           srf_aux_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/classic_wetf_lightning_soilph.fst
           srf_analysis_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/classic_ctem_init.fst

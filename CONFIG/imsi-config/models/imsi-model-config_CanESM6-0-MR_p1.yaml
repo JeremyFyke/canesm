@@ -19,6 +19,8 @@ models:
           canam_settings:
             em_scenario_cfgs:
               em_co2_scn_mode: '-185001'
+        input_files:
+          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/v6_a3/canam_init1850010100.rpn
       CanCPL:
         exec: cancpl_gem
         config: CanCPL6_YY1_ORCA1

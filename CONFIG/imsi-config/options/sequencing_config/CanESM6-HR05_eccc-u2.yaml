@@ -1,0 +1,34 @@
+components:
+  CanNEMO:
+    resources:
+      mpiprocs: 1274
+sequencing:
+  run_dates:
+    model_chunk_size: P4MS
+    model_internal_chunk_size: P4MS
+  sequencing_flow:
+    jobs:
+      model_run:
+        resources:
+          memory: 1800GB
+          processors: '1280'
+      rebuild_ocean_tiles:
+        resources:
+          memory: 12G
+          wallclock: '180'
+      regrid_fst2nc:
+        resources:
+          processors: '24'
+          wallclock: '150'
+      ocean_diag:
+        resources:
+          memory: 48G
+      split_ocean_files:
+        resources:
+          memory: 24G
+      netcdf_conv:
+        resources:
+          memory: 80GB
+      archive_data:
+        resources:
+          memory: 60GB

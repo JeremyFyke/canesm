@@ -544,7 +544,36 @@
         "release_year":"2025",
         "source_id":"CanESM6-0-rc1-HR",
         "source":"CanESM6-0-rc1-HR"
+    },
     "CanESM6-0-HR050":{
+        "activity_participation":[
+            "C4MIP",
+            "CDRMIP",
+            "CFMIP",
+            "CMIP",
+            "CORDEX",
+            "DAMIP",
+            "DCPP",
+            "DynVarMIP",
+            "FAFMIP",
+            "GMMIP",
+            "GeoMIP",
+            "ISMIP6",
+            "LS3MIP",
+            "LUMIP",
+            "OMIP",
+            "RFMIP",
+            "SIMIP",
+            "ScenarioMIP",
+            "VIACSAB",
+            "VolMIP"
+        ],
+        "cohort":[
+            "Registered"
+        ],
+        "institution_id":[
+            "CCCma"
+        ],
         "label":"CanESM6-0-HR050",
         "label_extended":"CanESM6-0-HR050",
         "model_component":{

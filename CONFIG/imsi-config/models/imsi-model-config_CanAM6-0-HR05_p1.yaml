@@ -1,6 +1,6 @@
 models:
   CanAM6-0-HR05_p1:
-    source_id: CanESM6-0-rc1-HR05
+    source_id: CanESM6-0-HR050
     variant_id: i1p1f1
     short_name: canam6-0-HR05_p1
     inherits_from:
@@ -24,11 +24,8 @@ models:
           gem_settings.nml:
             step:
               Step_dt: 1200
-          output_settings_monthly: {}       # the full_cmorization switch will determine which of these gets used
-          output_settings_full_cmorize: {}  # the full_cmorization switch will determine which of these gets used
-          physics_input_table: {}
         input_files:
-          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/v6_a3/canam_init1850010100.rpn
+          gemdyn_init_file: /space/hall5/sitestore/eccc/crd/ccrn/forcing/data/CanRCM/era5data/era5_6hr_\${job_start_YYYY}0101.rpn
           geophy_inputs: /space/hall5/sitestore/eccc/crd/ccrn/users/rlg001/repos/gy050init/GEOPHY_LUKE_19_08_2025/geophy_yinyang.rpn
           ipemi_inputs: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ipemi/IPEMI-CLIM-001/YG050/IPEMI-CLIM-001_YG050_Z6_Z25_20251027_1979.fst
           oxidants_inputs: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/oxidants/OX-CLIM-001/YG050/OX-CLIM-001_YG050_Z19_20251027_1849.fst
