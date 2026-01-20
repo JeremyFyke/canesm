@@ -67,6 +67,7 @@ models=(
     "canesm51_p1"
     "canesm51_p1"
     "canesm51_p1"
+    "canesm51_p1"
 )
 
 len_exps=${#exps[@]}
