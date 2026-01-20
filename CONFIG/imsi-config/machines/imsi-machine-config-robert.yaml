@@ -45,8 +45,8 @@ machines:
         all:
           F_UFMTENDIAN: big
           OMP_STACKSIZE: 4G
-          CANESM_ESMF_REF_PATH: /home/scrd102/cccma_libs/esmf/ESMF_8_1_1
-          LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:\${CANESM_ESMF_REF_PATH}/lib
+          CANESM_ESMF_INSTALL_DIR: /home/scrd102/cccma_libs/esmf/ESMF_8_1_1
+          LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:\${CANESM_ESMF_INSTALL_DIR}/lib
           FORT_BUFFERED: 'TRUE'
           CCC_TMPFSDIR: \${PBSTMPFSDIR}
           CANESM_UDUNITS_INSTALL_DIR: /home/scrd102/cccma_libs/udunits-1.12.11
