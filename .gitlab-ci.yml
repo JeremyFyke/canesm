@@ -109,3 +109,16 @@ imsi-validate-exps:
         - if: $CI_COMMIT_TAG 
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
+#~~~~~~~~~~~~~~~~~~~~
+# ESM-PICONTROL TEST
+#~~~~~~~~~~~~~~~~~~~~
+.ESM-piControl_config_template: &ESM-piControl_config
+    variables:
+        IDENTIFIER: pict
+        IMSI_MODEL: canesm51_p1
+        IMSI_EXP: cmip6-piControl
+
+setup-ESM-piControl:
+    <<: *ESM-piControl_config
+    <<: *setup_definition
