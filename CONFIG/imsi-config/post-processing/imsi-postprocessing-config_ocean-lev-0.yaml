@@ -18,7 +18,6 @@ post-processing:
       nemo_carbon: 'on'
       nemo_carbon_rtd_exe: nemo_carbon-cmoc_rtd.exe
     file_handling:
-      with_del_tiled_hist: 0
       lists:
         canesm_dump_histRS_suffix_list_ocean:
           - nemors+months_rs
