@@ -21,7 +21,7 @@ source ${IMSI_VENV}/bin/activate
 [[ -z $REPO_PATH ]]             && { echo "REPO_PATH must be defined"; exit 1; }
 [[ -z $IDENTIFIER ]]            && { echo "IDENTIFIER must be defined"; exit 1; }
 [[ -z $IMSI_EXP ]]              && { echo "IMSI_EXP must be defined"; exit 1; }
-[[ -z $IMSI_MODEL ]]             && { echo "IMSI_MODEL must be defined"; exit 1; }
+[[ -z $IMSI_MODEL ]]            && { echo "IMSI_MODEL must be defined"; exit 1; }
 [[ -z $TEST_RUN_DIR ]]          && { echo "TEST_RUN_DIR must be definied"; exit 1; }
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 
@@ -52,7 +52,7 @@ cd $RUNID
 echo ""
 echo "Configuring test run..."
 echo ""
-imsi override -o ci-dates/7days.yaml
+imsi -f override -o ci-dates/7days.yaml
 # below, hack to ignore errors from imsi_save_output_files because some files only get created at the end of a month
 sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh  
 echo -e "\nset -e" >> config/imsi_save_output_files.sh 
