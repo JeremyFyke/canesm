@@ -145,3 +145,37 @@ setup-ESM-piControl:
 build-ESM-piControl:
     <<: *ESM-piControl_config
     <<: *build_definition
+
+#~~~~~~~~~~~~~~~
+# AMIP TEST
+#~~~~~~~~~~~~~~~
+.AMIP_config_template: &AMIP_config
+    variables:
+        IDENTIFIER: amip
+        IMSI_MODEL: canam51_p1
+        IMSI_EXP: cmip6-amip
+
+setup-AMIP:
+    <<: *AMIP_config
+    <<: *setup_definition
+
+build-AMIP:
+    <<: *AMIP_config
+    <<: *build_definition
+
+#~~~~~~~~~~~
+# OMIP TEST
+#~~~~~~~~~~~
+.OMIP_config_template: &OMIP_config
+    variables:
+        IDENTIFIER: omip
+        IMSI_MODEL: cannemo51_p1
+        IMSI_EXP: cmip6-omip1
+
+setup-OMIP:
+    <<: *OMIP_config
+    <<: *setup_definition
+
+build-OMIP:
+    <<: *OMIP_config
+    <<: *build_definition
