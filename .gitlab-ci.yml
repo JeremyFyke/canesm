@@ -20,7 +20,7 @@ variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/scrd108/CanESM-CI-Repos'
     BRANCH_DEFAULT: 'v51-imsi-ci' #'v5.1_maint'
-    IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
+    IMSI_BIN: /home/rrd001/venvs/imsi_exp/bin_imsi # /home/scrd102/canesm_libs/imsi/latest/bin/imsi
 
 # Setup the source repository
 init:
