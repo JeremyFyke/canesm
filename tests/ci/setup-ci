@@ -52,7 +52,7 @@ cd $RUNID
 echo ""
 echo "Configuring test run..."
 echo ""
-imsi -f override -o ci-dates/7days.yaml
+imsi -f override -o ci-sequencing/7days.yaml
 # below, hack to ignore errors from imsi_save_output_files because some files only get created at the end of a month
 sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh  
 echo -e "\nset -e" >> config/imsi_save_output_files.sh 

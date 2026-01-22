@@ -1,0 +1,23 @@
+sequencing:
+  run_dates:
+    model_chunk_size: P7D
+    model_internal_chunk_size: P7D
+    postproc_chunk_size: P7D
+  baseflows:
+    flow:
+      model:
+        submit_next: 0
+        submit_dependents: 0
+      postproc:
+        submit_next: 0
+        submit_dependents: 0
+  sequencing_flow:
+    jobs:
+      model:
+        wallclock: '30'
+        directives:
+          - -S /bin/bash
+          - -q development
+          - -j oe
+          - -l walltime=00:30:00
+          - -lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb
