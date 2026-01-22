@@ -268,7 +268,7 @@ function compile_CanDIAG(){
         echo "Compiling CanDIAG.."
 
 		# clean the build directory if the reference lib was previously linked in
-        if [[ -L "bin" ]]; then
+        if [[ -L "bin" ]] || (( full_compile == 1 )); then
             make clean 2> /dev/null # swallow warnings about no arguments
         fi
 
@@ -278,6 +278,7 @@ function compile_CanDIAG(){
 
 		# compile (get everything for now)
         make all_diag_bins -j 4 COMPILER_TEMPLATE=${make_template}
+        rm $make_template
     else
         echo "Using CanDIAG reference library.."
         make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
