@@ -11,7 +11,7 @@ sequencing:
       model_run:
         resources:
           memory: 1800GB
-          processors: '960'
+          processors: '1200'
       rebuild_ocean_tiles:
         resources:
           memory: 12G

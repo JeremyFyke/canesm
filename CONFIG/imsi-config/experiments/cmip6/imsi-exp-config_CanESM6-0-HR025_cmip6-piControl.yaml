@@ -1,0 +1,35 @@
+experiments:
+  CanESM6-0-HR025_cmip6-piControl:
+    description: 'CMIP6 piControl experiment for CanESM6, YY025 resolution, with 5.3/5.1c atmospheric physics.'
+    experiment_id: piControl
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    model_type: ESM
+    inherits_from: ''
+    start_time: '1850'
+    end_time: '2350'
+    parent_runid: none
+    parent_branch_time: 0000_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
+    supported_models:
+      - CanESM6-0-HR025_p1
+    components:
+      CanAM:
+        namelists:
+          gem_settings.nml:
+            gem_cfgs:
+              phy_rstr_anydate_l: .true.
+        input_files:
+          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/v6_a3/canam_init1850010100.rpn
+          aerosol_inputs: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP6HIST-NEWSECTORS-001/YG025/AER-EMIS-CMIP6HIST-NEWSECTORS-001_YG025_Z0_20251027_1850.fst
+          ozone_inputs: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-HIST-001/YG025/OZONE-HIST-001_Y025_Z49_20251027_1850.fst
+          landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_1850.fst
+          n_deposition_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
+          n_fertilizer_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
+          population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_1850.fst
+          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst

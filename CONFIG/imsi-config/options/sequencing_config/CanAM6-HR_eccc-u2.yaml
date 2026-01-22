@@ -1,7 +1,7 @@
 components:
   CanAM:
     resources:
-      mpiprocs: 780
+      mpiprocs: 792
 sequencing:
   run_dates:
     model_chunk_size: P4MS
