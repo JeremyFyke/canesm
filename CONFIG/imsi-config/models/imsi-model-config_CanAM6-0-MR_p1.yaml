@@ -7,6 +7,7 @@ models:
     description: Canadian Atmospheric Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
+    USE_CANAM: 1      # should compiler build canam?
     components:
       CanAM:
         exec: maingemdm
@@ -55,7 +56,7 @@ models:
               agcm_classic: .true.
               specified_co2: .true.
             em_scenario_cfgs:
-              em_co2_scn_mode: '-185001'
+              em_co2_scn_mode: 0
           classic_settings:
             job_options:
               EcTResistancePart: .true.
