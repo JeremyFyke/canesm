@@ -1,0 +1,25 @@
+#!/bin/bash
+#
+#   RUN CI
+#   
+
+set -ex 
+
+source ./tests/ci/ci.conf
+
+# activate imsi
+source ${IMSI_VENV}/bin/activate
+
+# check for necessary config vars and set downstream ones
+[[ -z $IDENTIFIER ]]                && { echo "IDENTIFIER must be defined"; exit 1; }
+[[ -z $TEST_RUN_DIR ]]              && { echo "TEST_RUN_DIR must be defined"; exit 1; }
+
+RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
+RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
+
+cd $RUN_DIRECTORY
+
+# launch the run in iss
+# as long as we set this up right, the run will not submit postproc or the next loop
+imsi submit
+
