@@ -39,7 +39,7 @@ if [ -d "$RUNID" ]; then
 fi
 
 imsi setup --fetch_method=copy --repo=${REPO_PATH} --exp=${IMSI_EXP} --model=${IMSI_MODEL} \
-        --runid=${RUNID}
+        --runid=${RUNID} --seq=iss
 
 cd $RUNID
 
