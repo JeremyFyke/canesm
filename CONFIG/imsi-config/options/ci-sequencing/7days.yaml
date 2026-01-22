@@ -3,14 +3,15 @@ sequencing:
     model_chunk_size: P7D
     model_internal_chunk_size: P7D
     postproc_chunk_size: P7D
-  baseflows:
-    flow:
-      model:
-        submit_next: 0
-        submit_dependents: 0
-      postproc:
-        submit_next: 0
-        submit_dependents: 0
+  sequencer:  
+    baseflows:
+      flow:
+        model:
+          submit_next: 0
+          submit_dependents: 0
+        postproc:
+          submit_next: 0
+          submit_dependents: 0
   sequencing_flow:
     jobs:
       model:
