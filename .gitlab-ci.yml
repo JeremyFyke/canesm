@@ -166,6 +166,10 @@ build-ESM-piControl:
     <<: *ESM-piControl_config
     <<: *build_definition
 
+run-ESM-piControl:
+    <<: *ESM-piControl_config
+    <<: *run_definition
+
 #~~~~~~~~~~~~~~~
 # AMIP TEST
 #~~~~~~~~~~~~~~~
