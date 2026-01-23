@@ -12,8 +12,8 @@ machines:
     batch_commands:
       scheduler: pbs
       mpi_exec: mpirun
-    canam_rtd_staging_dir: /home/scrd102/rtd_files/canam
-    cannemo_rtd_staging_dir: /home/scrd102/rtd_files/cannemo
+    canam_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/canam
+    cannemo_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/cannemo
     input_file_database: /home/scrd106/forcing_site7/databases/datapath.db
     scratch_dir: /space/hall7/sitestore/eccc/crd/cccma/scratch/\${USER}
     storage_dir: /space/hall7/sitestore/eccc/crd/cccma/users/\${USER}
