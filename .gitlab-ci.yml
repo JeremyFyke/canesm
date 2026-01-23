@@ -156,6 +156,7 @@ imsi-validate-exps:
         IDENTIFIER: pict
         IMSI_MODEL: canesm51_p1
         IMSI_EXP: cmip6-piControl
+        IMSI_CI_DURATION: 7days
 
 setup-ESM-piControl:
     <<: *ESM-piControl_config
@@ -173,6 +174,7 @@ build-ESM-piControl:
         IDENTIFIER: amip
         IMSI_MODEL: canam51_p1
         IMSI_EXP: cmip6-amip
+        IMSI_CI_DURATION: 7days
 
 setup-AMIP:
     <<: *AMIP_config
