@@ -31,6 +31,7 @@ post-processing:
           - 1m_icemod.nc+months_gs
           - mesh_mask.nc+months_gs
           - 1m_scalar.nc+months_gs
+          - 1m_diaptr.nc+months_gs
           - 1m_btrc_t.nc+months_gs
           - 1m_diad_t.nc+months_gs
           - 1ts_cfg.nc+months_gs
@@ -55,6 +56,7 @@ post-processing:
           - 1m_btrc_t
           - 1m_diad_t
           - 1ts_cfg
+          - 1m_diaptr
         nemo_diag_file_1y_suffix_list:
           - ''
         mdeleteHIST_suffix_list_ocean:
@@ -70,6 +72,7 @@ post-processing:
           - 1m_diad_t.nc
           - 1ts_cfg.nc
           - domain_cfg.nc
+          - 1m_diaptr.nc
         mdeleteRS_suffix_list_ocean:
           - nemors
           - tiled_nemors
