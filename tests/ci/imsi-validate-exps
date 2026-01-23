@@ -76,4 +76,5 @@ source ${IMSI_VENV}/bin/activate
 #     imsi validate --imsi-config-path $REPO_PATH/imsi-config experiment ${exps[$i]} ${models[$i]}
 # done
 
+# use all-experiments functionality for complete coverage
 imsi validate --imsi-config-path $REPO_PATH/imsi-config all-experiments
