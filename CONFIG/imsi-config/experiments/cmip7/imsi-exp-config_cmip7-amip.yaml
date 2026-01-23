@@ -44,13 +44,13 @@ experiments:
               ghg_f114_scn_mode: 0
               vtau_scn_mode: -1
         input_files:
-          SOLVAR: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-51-CMIP7-HIST-001/GM/SOLAR_TRANS_ANOM_51_CMIP7_HIST_001-ATM-GM-Z0-20260107-18491215120000_20240115120000
+          SOLVAR: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-51-CMIP7-HIST-001/GM/SOLAR_TRANS_ANOM_51_CMIP7_HIST_001-ATM-GM-Z0-20260116-18491215120000_20240115120000
           GHG_SCENARIO: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-HIST-001/GM/GHG_CMIP7_HIST_001-ATM-GM-Z0-20251217-00000702120000_20230702120000
           HISTOZ_RAD: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-HIST-001/SPEC/OZONE_CMIP7_HIST_001-SPEC-Z49-20251212-184901_202212/OZONE_CMIP7_HIST_001-SPEC-Z49-20251212-\${year}
           TRANS: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-51-CMIP7-HIST-001/SPEC/AER_EMIS_51_CMIP7_HIST_001-ATM-SPEC-Z0-20251211-184912_202401/AER_EMIS_51_CMIP7_HIST_001-ATM-SPEC-Z0-20251211-${year}
+          VTAU: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-HIST-001/SPEC/STRAT_AER_CMIP7_HIST_001-SPEC-Z70-20260123-184912_202401
 
           LNDCVR18502100: uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_\${year}
-          VTAU: cmip_canesm_strat_aerosol_radiation_185001-201412_v3_v4_\${year}
       CanCPL:
         namelists:
           nl_coupler_par:
