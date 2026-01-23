@@ -1,0 +1,39 @@
+experiment:
+  start_time: '1001'
+  end_time: '1010'
+  parent_runid: esm53-p53-rc1-025
+  parent_branch_time: 0001_m12
+  ocean_from_initialization: 'on'
+components:
+  CanNEMO:
+    resources:
+      mpiprocs: 800
+sequencing:
+  run_dates:
+    model_chunk_size: P2MS
+    model_internal_chunk_size: P2MS
+  sequencing_flow:
+    jobs:
+      model_run:
+        resources:
+          memory: 1760GB
+          processors: '880'
+      rebuild_ocean_tiles:
+        resources:
+          memory: 12G
+          wallclock: '180'
+      ocean_runtime_diag:
+        resources:
+          memory: 80G
+      ocean_diag:
+        resources:
+          memory: 48G
+      split_ocean_files:
+        resources:
+          memory: 24G
+      netcdf_conv:
+        resources:
+          memory: 80GB
+      archive_data:
+        resources:
+          memory: 60GB
