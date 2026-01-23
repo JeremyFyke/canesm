@@ -86,7 +86,7 @@ stored_job_stderr=${output_storage_dir}/$(basename $job_stderr)
 stored_job_stdout=${output_storage_dir}/$(basename $job_stdout)
 rm -rf $output_storage_dir
 mkdir $output_storage_dir
-scp $(whoami)@${RUN_MACH}:${job_stderr} ${stored_job_stderr}
+# scp $(whoami)@${RUN_MACH}:${job_stderr} ${stored_job_stderr}
 scp $(whoami)@${RUN_MACH}:${job_stdout} ${stored_job_stdout}
 if is_string_in_file "CI run failed" $stored_job_stdout; then
     echo ""
