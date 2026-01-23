@@ -82,11 +82,11 @@ models:
           nl_coupler_par:
             main_coupler_par:
               balance_hc_watermass: .false.
+              windstress_remap: bilinear
+            comm_coupler_par:
               couple_serial: .true.
               atm_forcing_from_file: .true.
               use_nemo: .false.
-              windstress_remap: bilinear
-            comm_coupler_par:
               cpl_verbosity: 0 # Verbosity of CanCPL rank file output. 0 is mainly initialization information, 1 adds component model data transfer inforation, 2 adds all regrid information
         compilation:
           mkmf.template: {}
