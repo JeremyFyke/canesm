@@ -171,6 +171,32 @@ sequencing:
         clean_exp_workspace: *ppp6_resources
         clean_loop_files: *ppp6_resources
 
+    cannemo_two_job_flow-hall6:
+      inherits_from: cannemo_two_job_flow
+      jobs:
+        model:
+          resources:
+            <<: *ppp6_defaults
+            model_run_commands: &cannemo_two_job_flow |
+              mpirun -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS=\${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
+            memory: 480GB
+            wallclock: '120'
+            processors: '320'
+            directives:
+            - -S /bin/bash
+            - -q development
+            - -j oe
+            - -l walltime=02:00:00
+            - -lplace=scatter -lselect=4:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb
+        postproc:
+          resources:
+            <<: *ppp6_defaults
+            processors: '12'
+            memory: 72GB
+            wallclock: '180'
+            resources: ''
+            <<: *postproc_directives
+
     canesm_split_job_flow-hall5:
       inherits_from: canesm_split_job_flow
       jobs:
@@ -285,3 +311,27 @@ sequencing:
         netcdf_concat: *ppp5_resources
         clean_exp_workspace: *ppp5_resources
         clean_loop_files: *ppp5_resources
+
+    cannemo_two_job_flow-hall5:
+      inherits_from: cannemo_two_job_flow
+      jobs:
+        model:
+          resources:
+            <<: *ppp5_defaults
+            model_run_commands: *cannemo_two_job_flow
+            memory: 480GB
+            wallclock: '120'
+            processors: '320'
+            directives:
+            - -S /bin/bash
+            - -q development
+            - -j oe
+            - -l walltime=02:00:00
+            - -lplace=scatter -lselect=4:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb
+        postproc:
+          resources:
+            <<: *ppp5_defaults
+            processors: '12'
+            memory: 72GB
+            wallclock: '180'
+            <<: *postproc_directives
