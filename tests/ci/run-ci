@@ -20,6 +20,7 @@ RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 
 cd $RUN_DIRECTORY
 
+job_name=${RUNID}-model-run
 job_stderr=${RUN_DIRECTORY}/${job_name}_err.txt
 job_stdout=${RUN_DIRECTORY}/${job_name}_out.txt
 
