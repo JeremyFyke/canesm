@@ -1,10 +1,9 @@
 #!/bin/bash
-# TODO: integrate compilation of this mode with the normal canesm build script
-set -e
 
 # start by assuming no compilation (see parse_args)
 compile_agcm=0
 compile_nemo=0
+compile_xios=0
 compile_coupler=0
 compile_candiag=0
 clean_compile=0
@@ -22,6 +21,7 @@ function usage(){
     echo "      -d compile CanDIAG"
     echo "      -c compile CanCPL"
     echo "      -n compile CanNEMO"
+    echo "      -x if building NEMO, additionally compile XIOS from source"
     echo "      -l copy the code compile code locally, as opposed to in the source repository"
     echo "      -r remove compilation objects"
     echo "      -f force a clean compilation"
@@ -43,11 +43,12 @@ function parse_args(){
 
     # Flags
     user_defined_comp=0
-    while getopts acnhdlrf opt; do
+    while getopts acnxhdlrf opt; do
         case $opt in
             a) user_defined_comp=1; compile_agcm=1;;
             c) user_defined_comp=1; compile_coupler=1;;
             n) user_defined_comp=1; compile_nemo=1;;
+            x)                      compile_xios=1;;
             d) user_defined_comp=1; compile_candiag=1;;
             l) local_compilation=1  ;;
             r) clean_compile=1      ;;
@@ -104,6 +105,7 @@ function parse_args(){
         echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\", full compilation proceed."
         clean_compile=0
     fi
+
     return 0
 }
 
@@ -222,6 +224,7 @@ function get_candiag_checksum_file(){
 }
 
 function compile_CanDIAG(){
+    set -e  # required so any failure in the function will return 1
     local candiag_ref_exist
     local user_candiag_src
     local user_tmp_md5sum_file
@@ -265,7 +268,7 @@ function compile_CanDIAG(){
         echo "Compiling CanDIAG.."
 
 		# clean the build directory if the reference lib was previously linked in
-        if [[ -L "bin" ]]; then
+        if [[ -L "bin" ]] || (( full_compile == 1 )); then
             make clean 2> /dev/null # swallow warnings about no arguments
         fi
 
@@ -275,47 +278,19 @@ function compile_CanDIAG(){
 
 		# compile (get everything for now)
         make all_diag_bins -j 4 COMPILER_TEMPLATE=${make_template}
+        rm $make_template
     else
         echo "Using CanDIAG reference library.."
         make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
         ln -s ${CANDIAG_REF_PATH}/build/bin bin
     fi
-}
-
-function check_CanDIAG_compilation_and_store_execs(){
-    # would probably be good to more indepth checks here, but we don't need that for the
-    #   GEM dev system
-    local bin_exists
-    local target
-    bin_exists=0
-    find $canesm_src/CanDIAG/build -name "bin" | grep . > /dev/null && bin_exists=1
-    if (( bin_exists == 1 )); then
-        if [[ -L ${canesm_src}/CanDIAG/build/bin ]]; then
-            # make sure its a valid link
-            target=$(readlink ${canesm_src}/CanDIAG/build/bin)
-            if [[ ! -e $target ]]; then
-                >&2 echo "Produced a BROKEN link in CanDIAG/build/bin!"
-                return 0
-            fi
-        fi
-
-        # create link back to CanDIAG/build/bin
-        echo "Produced CanDIAG/build/bin!"
-        if (( local_compilation == 1 )); then
-            echo "  creating copy in ${EXEC_STORAGE_DIR}.."
-            rm -rf $EXEC_STORAGE_DIR/bin_diag
-            cp -r ${canesm_src}/CanDIAG/build/bin $EXEC_STORAGE_DIR/bin_diag
-        else
-            echo "  creating link in ${EXEC_STORAGE_DIR}.."
-            ( cd $EXEC_STORAGE_DIR; rm -rf bin_diag ;ln -s ${canesm_src}/CanDIAG/build/bin bin_diag ; ) 
-        fi
-    else
-        >&2 echo "Failed to produce any CanDIAG binaries!"
-        return 0
-    fi
+    rm -rf $EXEC_STORAGE_DIR/bin_diag
+    ln -s ${canesm_src}/CanDIAG/build/bin $EXEC_STORAGE_DIR/bin_diag 
+    return 0
 }
 
 function compile_CanAM(){
+    set -e  # required so any failure in the function will return 1
     # TODO
     #   - integrate compilation flag/environment configuration with imsi system
     local build_dir work_dir gem_dir
@@ -329,6 +304,7 @@ function compile_CanAM(){
     source ${GEM_setup}
 
     # GEM_ARCH and GEM_WORK are defined by .eccc_setup_intel above
+    GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin
     echo "GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin"
     
     # check for existing build directories
@@ -352,66 +328,24 @@ function compile_CanAM(){
 
     make -j 16
     make -j work
-    return 0
-}
 
-function check_CanAM_compilation_and_store_execs(){
-    # TODO:
-    #   - do we need the special consideration for the extra diag utils?
-    local gem_exec_exists
-    local gem_exec_was_built_in_current_invocation
-    local editfst_exists
-    local rfstinfo_exists
-    local pgsm_exists
-    local exec_path
-
-    # first check if the exec exists
-    gem_exec_exists=0
-
-    eval "$(grep "GEM_WRK_BINDIR=" $canam_bld_log)"
-    [[ -z $GEM_WRK_BINDIR ]] && { >&2 echo "GEM_WRK_BINDIR must be defined!"; exit 1; }
-
-    find ${GEM_WRK_BINDIR} -name "${CanAM_EXEC}" | grep . > /dev/null && gem_exec_exists=1
-
-    if (( gem_exec_exists == 1 )); then
-        # make sure that this was built in the most recent invocation
-        #   (as opposed to a stale one)
-        gem_exec_was_built_in_current_invocation=0
-        grep "Built target ${CanAM_EXEC}" $canam_bld_log > /dev/null && gem_exec_was_built_in_current_invocation=1
-        if (( gem_exec_was_built_in_current_invocation == 0 )); then
-            >&2 echo "Failed to build ${CanAM_EXEC}!"
-        else
-            echo "Built ${CanAM_EXEC} successful."
-            exec_path=$(find ${GEM_WRK_BINDIR} -name "${CanAM_EXEC}")
-            store_exec $EXEC_STORAGE_DIR $exec_path
-        fi
-    else
-        >&2 echo "Failed to build ${CanAM_EXEC}!"
-    fi
-
-    # check if needed FST utilities are built successfully, and if so, save them to appropriate paths
+    # Copy executable
+    store_exec $EXEC_STORAGE_DIR ${GEM_WRK_BINDIR}/${CanAM_EXEC}
     fst_tools="editfst pgsm r.fstinfo canam_fst2nc"
     for fst_tool in ${fst_tools} ; do
-       tool_exists=0
-       find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*" | grep . > /dev/null && tool_exists=1
-       if (( tool_exists == 1 )); then
-          exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
-          exec_path=$(readlink -f $exec_path)
+        exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
+        exec_path=$(readlink -f $exec_path)
           if [ "${fst_tool}" == "canam_fst2nc" ]; then
              store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
           else
-             store_exec $WRK_DIR/bin $exec_path ${fst_tool}
+             store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
           fi
-          echo "Built ${fst_tool} successful."
-       else
-          echo "Failed to build ${fst_tool}!"
-       fi
     done
-    
     return 0
 }
 
 function compile_CanCPL(){
+    set -e  # required so any failure in the function will return 1
     local files2combine_into_template
     local full_template
     local cpl_build_dir
@@ -437,40 +371,14 @@ function compile_CanCPL(){
          MKMF_TEMPLATE=$full_template \
          USE_GEM=$canam_use_gem \
          CPL_EXE=${CanCPL_EXEC}
-    return 0
-}
 
-function check_CanCPL_compilation_and_store_execs(){
-    local exec_exists
-    local exec_was_built_in_current_invocation
-    local exec_path
-    local cpl_build_dir="$canesm_src/CanCPL/build"
+    store_exec $EXEC_STORAGE_DIR ${cpl_build_dir}/$CanCPL_EXEC
 
-    # first check if the exec exists
-    exec_exists=0
-    find ${cpl_build_dir} -name "${CanCPL_EXEC}" | grep . > /dev/null && exec_exists=1
-
-    if (( exec_exists == 1 )); then
-        # make sure that this was built in the most recent invocation
-        #   (as opposed to a stale one)
-        exec_was_built_in_current_invocation=0
-        grep "compilation aborted" $cancpl_bld_log > /dev/null || exec_was_built_in_current_invocation=1
-        if (( exec_was_built_in_current_invocation == 0 )); then
-            >&2 echo "Failed to build ${CanCPL_EXEC}!"
-        else
-            echo "Built ${CanCPL_EXEC} successful."
-            exec_path=$(find ${cpl_build_dir} -name "${CanCPL_EXEC}")
-            store_exec $EXEC_STORAGE_DIR $exec_path
-        fi
-    else
-        >&2 echo "Failed to build ${CanCPL_EXEC}"
-    fi
     return 0
 }
 
 function compile_CanNEMO(){
-    # NOTES:
-    #   - hard coded the switch to avoid trying to compile detached xios
+    set -e  # required so any failure in the function will return 1
 
     function _create_nemo_fcm_template(){
 		# Convert a shell-like compilation template to the fcm format for NEMO
@@ -480,23 +388,12 @@ function compile_CanNEMO(){
 		# The second input the the fcm template output name / path
 		#
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
-        local comp_template=$1
-        local target_fcm_file=$2
-        local nemo_mode="$3"
-		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
+        local target_fcm_file=$1
 		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" )
         if [ -z "$nemo_mode" ]; then
            echo "make to_fcm:  Warning, nemo_mode not defined, set to --prod by default"
            nemo_mode="--prod"
         fi
-
-		# The compilation template variables need to be quoted to use in shell
-		sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > .tmp_compilation_template_bash
-		source .tmp_compilation_template_bash
-		rm .tmp_compilation_template_bash
-
-        # make sure we have the information we need
-		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the fcm file!
 		echo > $target_fcm_file
@@ -520,13 +417,19 @@ function compile_CanNEMO(){
                 FFLAGS_NEMO="${FFLAGS_DEFAULT_NEMO}"
             ;;
         esac
+        FFLAGS_INCLUDE_XIOS_COMP=${FFLAGS_INCLUDE_XIOS}
+        LDFLAGS_XIOS_COMP=$LDFLAGS_XIOS
+        if (( compile_xios == 1 )); then
+          FFLAGS_INCLUDE_XIOS_COMP=${canesm_src}/CanNEMO/nemo/xios-2.6/inc
+          LDFLAGS_XIOS_COMP="${canesm_src}/CanNEMO/nemo/xios-2.6/lib -lxios"
+        fi
 
         echo "
             %NCDF_INC           ${FFLAGS_NETCDF}
             %NCDF_LIB           ${LDFLAGS_NETCDF}
 
-            %XIOS_INC           -I${canesm_src}${FFLAGS_INCLUDE_XIOS}
-            %XIOS_LIB           -L${canesm_src}${LDFLAGS_XIOS} ${LDFLAGS_XIOS_C}
+            %XIOS_INC           -I${FFLAGS_INCLUDE_XIOS_COMP}
+            %XIOS_LIB           -L${LDFLAGS_XIOS_COMP} ${LDFLAGS_XIOS_C}
 
             %CPP                cpp
             %FC                 ${FC}
@@ -553,18 +456,9 @@ function compile_CanNEMO(){
 		# The second input the the fcm template output name / path
 		#
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
-        local comp_template=$1
-        local target_fcm_file=$2
-		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
+        local target_fcm_file=$1
 		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" )
 
-		# The compilation template variables need to be quoted to use in shell
-		sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > .tmp_compilation_template_bash
-		source .tmp_compilation_template_bash
-		rm .tmp_compilation_template_bash
-
-        # make sure we have the information we need
-		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the fcm file!
 		echo > $target_fcm_file
@@ -603,18 +497,8 @@ function compile_CanNEMO(){
 		# The second input the the fcm template output name / path
 		#
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
-        local comp_template=$1
-        local target_path_file=$2
-		[[ -f "$comp_template" ]]   || ( >&2 echo "$FUNCNAME: Input file $comp_template does not exist. Specify input as first arg" ; exit 1 )
+        local target_path_file=$1
 		[[ -f "$target_path_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output path file $target_path_file" )
-
-		# The compilation template variables need to be quoted to use in shell
-		sed 's/=/="/ ; /^#/! s/.$/&"/' $1 > .tmp_compilation_template_bash
-		source .tmp_compilation_template_bash
-		rm .tmp_compilation_template_bash
-
-        # make sure we have the information we need
-		[[ -z ${FFLAGS_DEFAULT_NEMO} ]] && ( >&2 echo "$FUNCNAME: Input file $comp_template does not contain FFLAGS_DEFAULT_NEMO or its set to an empty string! This is needed for nemo compilation" ; exit 1 )
 
         # create the path file!
 		echo > $target_path_file
@@ -645,62 +529,78 @@ function compile_CanNEMO(){
     local ARGS
     local nemo_config_path
 
+	# The compilation template variables need to be quoted to use in shell
+	sed 's/=/="/ ; /^#/! s/.$/&"/' ${WRK_DIR}/config/compilation_template > .tmp_compilation_template_bash
+	source .tmp_compilation_template_bash
+	rm .tmp_compilation_template_bash
+
+    if (( compile_xios == 0 )) && [[ ! -d "${FFLAGS_INCLUDE_XIOS}" ]]; then
+        echo "${FFLAGS_INCLUDE_XIOS}" does not exist, compiling the local XIOS libraries
+        compile_xios=1
+    fi
+
     # generate fcm template file and place in appropriate location
-    _create_nemo_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm  "$nemo_mode"
+    _create_nemo_fcm_template ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm
     cp ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
 
-    _create_xios_fcm_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm
+    _create_xios_fcm_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm
     cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
-    _create_xios_path_template ${WRK_DIR}/config/compilation_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path
+    _create_xios_path_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path
     cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
 
-    # build array of arguments for build nemo
-    ARGS=( )
-    if (( full_compile == 1 )); then
-        ARGS+=( -f )
-    elif (( clean_compile == 1 )); then
-        ARGS+=( -r )
+    # built XIOS (only if requested)
+    if (( compile_xios == 1 )); then
+        cd ${canesm_src}/CanNEMO/nemo/xios-2.6/
+        if (( full_compile == 1 )); then
+            ./make_xios --job 12 --arch xios-imsi $xios_mode --full
+        elif (( clean_compile == 1 )); then
+            ./make_xios --job 12 --arch xios-imsi $xios_mode --clean
+        else
+            ./make_xios --job 12 --arch xios-imsi $xios_mode
+        fi
     fi
-    ARGS+=(  srcpath=${canesm_src}/CanNEMO )
-    ARGS+=( exec=$CanNEMO_EXEC )
-    ARGS+=( cfg=$CanNEMO_CONFIG )
-    ARGS+=( refcfg=$CanNEMO_CONFIG )
-    ARGS+=( nemo_arch=nemo-imsi )
-    ARGS+=( xios_arch=xios-imsi xios_mode=${xios_mode} )
-    ARGS+=( xios_comp_np=8 xios_server=0 )
-    ARGS+=( util_arch=${WRK_DIR}/config/compilation_template )
-    build-nemo -s "move" -j 12 -p $EXEC_STORAGE_DIR "${ARGS[@]}"
+
+    # built CanNEMO with makenemo
+    cd ${canesm_src}/CanNEMO/nemo/
+    ARGS=( -j 12 -m nemo-imsi -n $CanNEMO_CONFIG -r $CanNEMO_CONFIG )
+    if (( full_compile == 1 )); then
+        ./makenemo -r $CanNEMO_CONFIG clean
+        ./makenemo "${ARGS[@]}"
+        store_exec $EXEC_STORAGE_DIR ${canesm_src}/CanNEMO/nemo/cfgs/$CanNEMO_CONFIG/BLD/bin/$CanNEMO_EXEC
+    elif (( clean_compile == 1 )); then
+        ./makenemo -r $CanNEMO_CONFIG clean
+    else
+        ./makenemo "${ARGS[@]}"
+        store_exec $EXEC_STORAGE_DIR ${canesm_src}/CanNEMO/nemo/cfgs/$CanNEMO_CONFIG/BLD/bin/$CanNEMO_EXEC
+    fi
+
+    # build rbld tool, rtds, diag 
+    make_build_dirs="${canesm_src}/CanNEMO/rtd/build
+                     ${canesm_src}/CanNEMO/diag/build
+                     ${canesm_src}/CanNEMO/nemo/tools/REBUILD_NEMO/src/build"
+    for build_dir in $make_build_dirs; do
+        cd $build_dir
+        if (( full_compile == 1 )); then
+            make clean
+            make COMPILER_TEMPLATE="${WRK_DIR}/config/compilation_template"
+        elif (( clean_compile == 1 )); then #Clean compilation
+            make clean
+            continue # skip here to not try to "store_exec" when only clean compile
+        else
+            make COMPILER_TEMPLATE="${WRK_DIR}/config/compilation_template"
+        fi
+        for exec_path in *.exe; do
+            store_exec $EXEC_STORAGE_DIR $exec_path
+        done
+
+    done
+
     rm -f ${canesm_src}/CanNEMO/nemo/arch/arch-nemo-imsi.fcm
     rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.fcm
     rm -f ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.path
-    return 0
-}
 
-function check_CanNEMO_compilation(){
-    # we only need to check the compilation as build-nemo stores it
-    if is_file_or_valid_link ${EXEC_STORAGE_DIR}/${CanNEMO_EXEC}; then
-        echo "Built $CanNEMO_EXEC successful."
-        echo "  stored in ${EXEC_STORAGE_DIR} .."
-    else
-        >&2 echo "Failed to build ${CanNEMO_EXEC}"
-    fi
     return 0
-}
-
-function is_file_or_valid_link(){
-	local obj
-    local exit_status
-    obj=$1
-    if [[ -L $obj ]]; then
-        obj=$(readlink $obj)
-    fi
-    if [[ -e $obj ]]; then
-        exit_status=0
-    else
-        exit_status=1
-    fi
-    return $exit_status
 }
 
 function store_exec(){
@@ -724,10 +624,7 @@ function store_exec(){
     if [[ -e $target_path ]]; then
         rm $target_path
     fi
-    echo "  storing $(basename $target_path) in $storage_dir .."
     cp $exec_path $target_path
-    # Note for future development (nil001, oct 2025): 
-    #     executables can't be moved if local_compilation == 1
 }
 
 function check_repo_status(){
@@ -759,51 +656,84 @@ canam_bld_log="${WRK_DIR}/.compile-canam_$$.log"
 cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
-# Build a concatenated mkmf.template for use in CanAM and CanCPL
 echo "Compiling!"
+
+# Launch all the compilation, keep the pids for later
 if (( compile_agcm == 1)); then
     echo "  compiling AGCM ..."
-    ( compile_CanAM   > $canam_bld_log 2>&1)   &
+    ( compile_CanAM   > $canam_bld_log 2>&1)   & pid_agcm=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_coupler == 1)); then
     echo "  compiling Coupler ..."
-    ( compile_CanCPL  > $cancpl_bld_log 2>&1)  &
+    ( compile_CanCPL  > $cancpl_bld_log 2>&1)  & pid_cpl=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_nemo == 1 )); then
-    echo "  compiling XIOS+Ocean ..."
-    ( compile_CanNEMO > $cannemo_bld_log 2>&1) &
+    if (( compile_xios == 1 )); then
+        echo "  compiling Ocean+XIOS ..."
+    else
+        echo "  compiling Ocean ..."
+    fi
+    ( compile_CanNEMO > $cannemo_bld_log 2>&1) & pid_nemo=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_candiag == 1 )); then
     echo "  compiling CanDIAG lib ..."
-    ( compile_CanDIAG > $candiag_bld_log 2>&1) &
+    ( compile_CanDIAG > $candiag_bld_log 2>&1) & pid_diag=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
-wait
-# quit if this is to clean the compilation objects
-if (( clean_compile == 1 )); then
-    echo "Compilation objects cleaned (nothing was compiled)."
-    exit 0
-fi
 
-if (( compile_agcm == 1 )); then
-    check_CanAM_compilation_and_store_execs
+# wait that the background compilation on after the other 
+# (will work even in disorder)
+echo Waiting for the builds
+echo ...
+if (( compile_candiag == 1 )); then
+    wait $pid_diag 
+    status=$?
+    if  [[ $status -eq 0 ]]; then
+        echo "  Built CanDIAG successful"
+    else
+        echo "  Failed to build CanDIAG"
+    fi
 fi
 if (( compile_coupler == 1 )); then
-    check_CanCPL_compilation_and_store_execs
+    wait $pid_cpl 
+    status=$?
+    if  [[ $status -eq 0 ]]; then
+        echo "  Built CanCPL successful"
+    else
+        echo "  Failed to build CanCPL"
+    fi
 fi
 if (( compile_nemo == 1 )); then
-    check_CanNEMO_compilation
+    wait $pid_nemo 
+    status=$?
+    if  [[ $status -eq 0 ]]; then
+        echo "  Built CanNEMO & tools successful"
+    else
+        echo "  Failed to build CanNEMO & tools"
+    fi
 fi
-if (( compile_candiag == 1 )); then
-    check_CanDIAG_compilation_and_store_execs
+if (( compile_agcm == 1 )); then
+    wait $pid_agcm 
+    status=$?
+    if  [[ $status -eq 0 ]]; then
+        echo "  Built CanAM & tools successful"
+    else
+        echo "  Failed to build CanAM & tools"
+    fi
 fi
 
 if (( local_compilation == 1 )); then
     # clean up temporary local repo
     rm -rf ${canesm_src}
+fi
+
+# quit if this is to clean the compilation objects
+if (( clean_compile == 1 )); then
+    echo "Compilation objects cleaned."
+    exit 0
 fi
 
 echo "Compilation complete! See .compile*_$$.log files for errors"
