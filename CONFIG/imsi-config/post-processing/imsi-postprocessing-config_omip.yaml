@@ -6,6 +6,7 @@ post-processing:
     nemo_diagnostics:
       with_merge_1y_nemo: 1
     file_handling:
+      with_del_tiled_hist: 0
       with_deldiag: 0
       lists:
         canesm_dump_histRS0_suffix_list_ocean:
