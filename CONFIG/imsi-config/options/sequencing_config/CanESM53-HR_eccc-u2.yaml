@@ -1,9 +1,3 @@
-experiment:
-  start_time: '1001'
-  end_time: '1010'
-  parent_runid: esm53-p53-rc1-025
-  parent_branch_time: 0001_m12
-  ocean_from_initialization: 'on'
 components:
   CanNEMO:
     resources:
