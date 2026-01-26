@@ -1,7 +1,7 @@
 experiments:
   CanNEMO6-0-MR_cccma-DADA:
     description: 'CCCma ocean-only experiment, medium resolution, with 5.3 atmospheric physics. Atmospheric forcing is derived at run time from an existing CanESM run.'
-    experiment_id: omip1
+    experiment_id: cccma-DADA
     subexperiment_id: none
     activity_id: OMIP
     mip_era: CMIP6
