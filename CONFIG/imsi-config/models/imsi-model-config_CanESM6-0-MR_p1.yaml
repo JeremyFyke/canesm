@@ -48,7 +48,7 @@ models:
         config: CCC_CanCPL_eORCA1_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF
         resources: 
-          mpiprocs: 160
+          mpiprocs: 159
         namelists:
           namelist_cfg:
             namdom:

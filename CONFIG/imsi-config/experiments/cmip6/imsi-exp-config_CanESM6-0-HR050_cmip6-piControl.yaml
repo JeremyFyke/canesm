@@ -1,5 +1,5 @@
 experiments:
-  CanESM6-0-HR05_cmip6-piControl:
+  CanESM6-0-HR050_cmip6-piControl:
     description: 'CMIP6 piControl experiment for CanESM6, YY050 resolution, with 5.3/5.1c atmospheric physics.'
     experiment_id: piControl
     subexperiment_id: none
@@ -17,7 +17,7 @@ experiments:
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
-      - CanESM6-0-HR05_p1
+      - CanESM6-0-HR050_p1
     components:
       CanAM:
         namelists:

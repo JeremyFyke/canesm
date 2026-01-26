@@ -15,8 +15,9 @@ sequencing:
           processors: '800'
       regrid_fst2nc:
         resources:
+          memory: 8GB
           processors: '24'
-          wallclock: '150'
+          wallclock: '120'
       amip_plotmix:
         resources:
           wallclock: '60'
