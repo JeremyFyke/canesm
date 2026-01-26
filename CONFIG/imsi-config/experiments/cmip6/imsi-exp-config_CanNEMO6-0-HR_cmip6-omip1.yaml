@@ -9,6 +9,8 @@ experiments:
     start_time: '1700'
     end_time: '2009'
     model_type: OMIP
+    parent_runid: omip1-nemo4.2
+    parent_branch_time: 1700_m12
     ocean_from_initialization: 'on'
     supported_models:
       - CanNEMO6-0-HR_p1
