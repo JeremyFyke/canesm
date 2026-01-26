@@ -23,6 +23,7 @@ fi
 config_file="config/shell_parameters" # unless user specifies this file assume it is present in calling directory
 call_dir=$(pwd)
 access_log_file="${call_dir}/.save_restarts_$$_access.log"
+
 #~~~~~~~~~~~~~~~
 # Parse Options
 #~~~~~~~~~~~~~~~
@@ -303,6 +304,27 @@ if (( save_coupler_files == 1 )); then
     coupler_restart=${uxxx}_${runid_out}_${date_out}_cplrs
     env DATAPATH_DB=$DATAPATH_DB1 access ${coupler_restart} mc_${runid_in_c}_${date_in_c}_cplrs nocp=off >> ${access_log_file} 2>&1
 
+    cd $coupler_restart
+     
+    # for backwards compatibility, remove cplrs_ prefix
+    # there's a couple of files with a slightly different renaming pattern
+    if is_file "cplrs_cpl_restart.nc"; then
+        mv cplrs_cpl_restart.nc cpl_restart.nc
+    fi
+
+    if is_file "cplrs_nl_coupler_par"; then
+        mv cplrs_nl_coupler_par nl_coupler_par
+    fi
+
+    for file_tmp in *; do 
+        if [[ "$file_tmp" == "cplrs_"* ]]; then
+            #all other files fit this pattern (cplrs_ <--> cpl_)
+            mv $file_tmp ${file_tmp/cplrs_/cpl_}
+        fi
+    done
+
+    cd $tmpdir
+
     # save
     save ${coupler_restart} ${coupler_restart}
     release ${coupler_restart}
@@ -326,6 +348,15 @@ if (( save_nemo_files == 1 )) ; then
         tar -xvf ../tmp_${nemo_restart} >> /dev/null 2>&1
         cd -
     fi
+    cd $nemo_restart
+
+    #for backwards compatibility, remove rs_ prefix
+    for file_tmp in *; do 
+        if [[ "$file_tmp" == "rs_"* ]]; then
+            mv $file_tmp ${file_tmp/rs_/}
+        fi
+    done
+    cd $tmpdir
 
     # save
     save ${nemo_restart} ${nemo_restart}
