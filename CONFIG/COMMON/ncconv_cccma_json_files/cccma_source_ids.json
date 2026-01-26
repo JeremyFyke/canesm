@@ -613,6 +613,36 @@
         "release_year":"2024",
         "source_id":"CanESM5-GEM",
         "source":"CanESM5-GEM"
+    },
+    "CanTODS025":{
+        "activity_participation":[
+            "OMIP"
+        ],
+        "cohort":[
+            "Unregistered"
+        ],
+        "institution_id":[
+            "CCCma"
+        ],
+        "label":"CanTODS025",
+        "label_extended":"CanTODS025",
+        "model_component":{
+            "ocean":{
+                "description":"NEMO4.2 (eORCA025 tripolar grid 0.25 deg ; 1206 x 1440 longitude/latitude; 74 vertical levels; top grid cell 0-1.0m)",
+                "native_nominal_resolution":"25 km"
+            },
+            "ocnBgchem":{
+                "description":"(If enabled) Canadian Model of Ocean Carbon (CMOC); NPZD ecosystem with OMIP prescribed carbonate chemistry",
+                "native_nominal_resolution":"25 km"
+            },
+            "seaIce":{
+                "description":"SI3",
+                "native_nominal_resolution":"25 km"
+            }
+        },
+        "release_year":"2025",
+        "source_id":"CanTODS025",
+        "source":"CanTODS025"
     }
 }
 
