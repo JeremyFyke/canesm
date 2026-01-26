@@ -293,7 +293,7 @@ sequencing:
           depends_on: model_run
           resources:
             memory: 430GB
-            wallclock: '120'
+            wallclock: '180'
             nodes: ''
             processors: '320'
             mpiprocs: ''
