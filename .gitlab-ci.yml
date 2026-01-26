@@ -208,7 +208,7 @@ clean_up_on_failure:
     variables:
         IDENTIFIER: pict
         IMSI_MODEL: canesm51_p1
-        IMSI_EXP: cmip6-piControl
+        IMSI_EXP: ci-piControl
         IMSI_CI_DURATION: 7days
 
 setup-ESM-piControl:
@@ -234,7 +234,7 @@ comp-ans-ESM-piControl:
     variables:
         IDENTIFIER: amip
         IMSI_MODEL: canam51_p1
-        IMSI_EXP: cmip6-amip
+        IMSI_EXP: ci-amip
         IMSI_CI_DURATION: 7days
 
 setup-AMIP:
@@ -260,7 +260,7 @@ comp-ans-AMIP:
     variables:
         IDENTIFIER: omip
         IMSI_MODEL: cannemo51_p1
-        IMSI_EXP: cmip6-omip1
+        IMSI_EXP: ci-omip1
         IMSI_CI_DURATION: 7days
 
 setup-OMIP:

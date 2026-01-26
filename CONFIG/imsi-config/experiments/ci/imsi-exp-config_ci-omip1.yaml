@@ -1,0 +1,7 @@
+experiments:
+  ci-omip1:
+    inherits_from: 'cmip6-omip1'
+    start_time: '1700-01-01'
+    end_time: '1700-01-07'
+    postproc_profile: postproc_omip
+ 
