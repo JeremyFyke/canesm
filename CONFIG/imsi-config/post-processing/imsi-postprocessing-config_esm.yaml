@@ -2,7 +2,7 @@ post-processing:
   postproc_esm:
     inherits_from:
       - postproc_agcm
-      - postproc_ocean-lev-0
+      - postproc_ocean
     netcdf_conversion:
       ncconv_tabs2conv: >-
         fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday
