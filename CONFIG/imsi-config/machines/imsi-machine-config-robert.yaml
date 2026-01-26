@@ -48,6 +48,7 @@ machines:
           FORT_BUFFERED: 'TRUE'
           CCC_TMPFSDIR: \${PBSTMPFSDIR}
           CANESM_UDUNITS_INSTALL_DIR: /home/scrd102/cccma_libs/udunits-1.12.11
+          CANESM_XIOS_REF_PATH: /home/scrd102/cccma_libs/CanXIOS/
           PYCMOR_DEPS: /home/scrd102/canesm_libs/pycmor_deps
           CANDIAG_REF_PATH: /home/ords/crd/ccrn/scrd102/canesm_runs/v6.0.0-c4a466d0/CanESM/CanDIAG
           CCCMA_CONDA_PATH: /home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin
@@ -58,7 +59,8 @@ machines:
           CANAMG_FORCINGS_DIR: /space/hall6/sitestore/eccc/crd/ccrn/forcing/data/canesm_input_data/CanAMg
       environment_commands:
         all:
-          .  /fs/ssm/main/env/ordenv-boot-20240709.sh > /dev/null 2>&1: ''
+          ulimit: '-all -s unlimited || :'
+          . /fs/ssm/main/env/ordenv-boot-20240709.sh > /dev/null 2>&1: ''
           . ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl: ''
           . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2022.1.2/static/inteloneapi-2022.1.2/01: ''
           . ssmuse-sh -x hpci/opt/hpcarchive-latest: ''
