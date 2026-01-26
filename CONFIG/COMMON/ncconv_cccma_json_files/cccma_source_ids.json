@@ -628,7 +628,7 @@
         "label_extended":"CanTODS025",
         "model_component":{
             "ocean":{
-                "description":"NEMO4.2 (eORCA025 tripolar grid 0.25 deg ; 1206 x 1440 longitude/latitude; 74 vertical levels; top grid cell 0-1.0m)",
+                "description":"NEMO4.2 (eORCA025 tripolar grid 0.25 deg ; 1206 x 1440 longitude/latitude; 74 vertical levels; top grid cell 0-1.0m) Domain masked with boundaries at 26N in the Atlantic and 32N in the Pacific",
                 "native_nominal_resolution":"25 km"
             },
             "ocnBgchem":{
