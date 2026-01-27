@@ -3,4 +3,4 @@ experiments:
     inherits_from: 'cmip6-amip'
     start_time: '2003-01-01'
     end_time: '2003-01-07'
-    postproc_profile: postproc_amip
+    flow: ci
