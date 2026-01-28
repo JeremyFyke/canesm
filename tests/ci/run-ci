@@ -28,20 +28,23 @@ job_stdout=${RUN_DIRECTORY}/${job_name}_out.txt
 # Bring pbs script to remote mach and submit!
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-# for this part, we can use the iss generated script
-# as long as we set this up right, the run will not submit postproc or the next loop
-unique_jobscript=${job_name}.run-ci.pbs
-scp ${RUN_DIRECTORY}/sequencer/model-${RUNID}.sh $(whoami)@${RUN_MACH}:~/${unique_jobscript}
+imsi submit
 
-# ssh, export the environment vars (so they can be passed to the job) and submit
-echo ""
-echo "Submitting test run to ${RUN_MACH}..."
-echo ""
-ssh $RUN_MACH << EOF
-    set -e
-    qsub -N $job_name -o $job_stdout -e $job_stderr  ${unique_jobscript} > ${unique_jobscript}.jobid
-    rm ${unique_jobscript}
-EOF
+# wait for the nodelog to appear
+nodelog=$(find ${RUN_DIRECTORY}/sequencer/logs -name *nodelog)
+
+while [[ -z "$nodelog" ]]; do
+    sleep 15
+    nodelog=$(find ${RUN_DIRECTORY}/sequencer/logs -name *nodelog)
+done 
+
+# use sed on the nodelog to get the job id
+job_id=$(sed -n 's/.*model_run:MSGTYPE=postsubmit.*job_ID=//p' ${nodelog})
+
+while [[ -z "$job_id" ]]; do
+    sleep 15
+    job_id=$(sed -n 's/.*model_run:MSGTYPE=postsubmit.*job_ID=//p' ${nodelog})
+done
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Monitor job for completion, pull logs, and check status
@@ -66,7 +69,7 @@ function is_string_in_file(){
 }
 
 # wait for job to end
-job_id=$(ssh ${RUN_MACH} "cat ${unique_jobscript}.jobid; rm ${unique_jobscript}.jobid")
+# job_id=$(ssh ${RUN_MACH} "cat ${unique_jobscript}.jobid; rm ${unique_jobscript}.jobid")
 echo ""
 echo "Monitoring $job_id on $RUN_MACH..."
 echo ""
@@ -89,8 +92,7 @@ mkdir $output_storage_dir
 # scp $(whoami)@${RUN_MACH}:${job_stderr} ${stored_job_stderr}
 scp $(whoami)@${RUN_MACH}:${job_stdout} ${stored_job_stdout}
 
-status_file=$(find ${RUN_DIRECTORY}/sequencer -name model_*.status)
-if is_string_in_file "COMPLETED" $status_file; then
+if is_string_in_file "model_run:MSGTYPE=end" $nodelog; then
     echo ""
     echo "CI run successful!"
     echo ""
