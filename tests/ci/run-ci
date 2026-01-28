@@ -106,6 +106,13 @@ mkdir $output_storage_dir
 model_listing=$(find ${RUN_DIRECTORY}/sequencer/listings/latest/canesm/model/model_loop -name model_run*success*)
 gunzip -c ${model_listing} > $stored_job_stdout
 
+# scrape the stdout for walltime 
+walltime=$(sed -nE 's/.*JOB_ENDED.*WallTime=([0-9]+)s.*/\1/p' ${stored_job_stdout})
+
+echo ""
+echo "Walltime of model run = ${walltime} seconds"
+echo ""
+
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Store results in setup directory
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
