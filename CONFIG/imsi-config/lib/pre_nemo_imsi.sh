@@ -22,6 +22,10 @@ if [ -z "$nemo_rs_files" ] ; then
     [ -z "$nemo_rs_files" ] && bail "Could not find valid nemo restart file pattern"
 fi
 
+# change the output_level in the iodef.xml file
+# TODO: replace with xml editing, if/when possible
+sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" "iodef.xml"
+
 # This is the part including runid and end step, but not including the restart name or tile or .nc
 nemo_restart_prefix=`echo $nemo_rs_files | cut -d' ' -f1 | cut -d'_' -f1-2`
 
