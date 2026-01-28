@@ -23,6 +23,7 @@ post-processing:
         - 1d_grid_t_ar6.nc+months_gs
         - 1d_grid_u_ar6.nc+months_gs
         - 1d_grid_v_ar6.nc+months_gs
+        - 1d_scalar_ar6.nc+months_gs
         - 1d_icemod.nc+months_gs
         - 1d_diaptr.nc+months_gs
         - 1y_grid_t_ar6.nc+months_gs
@@ -64,6 +65,7 @@ post-processing:
         - 1d_icemod
         - 1d_diaptr
         - 3h_grid_t_ar6
+        - 1d_scalar_ar6
         - 1m_scalar_ar6
         nemo_diag_file_1y_suffix_list:
         - 1y_grid_t_ar6
@@ -84,6 +86,7 @@ post-processing:
         - 1d_grid_t_ar6.nc
         - 1d_grid_u_ar6.nc
         - 1d_grid_v_ar6.nc
+        - 1d_scalar_ar6.nc
         - 1d_icemod.nc
         - 1d_diaptr.nc
         - 1y_grid_t_ar6.nc
