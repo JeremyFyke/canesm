@@ -188,158 +188,158 @@ clean_up_on_failure:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
           when: on_failure
 
-#~~~~~~~~~~~~~~~~~~~~
-# ESM-PICONTROL TEST
-#~~~~~~~~~~~~~~~~~~~~
-.ESM-piControl_config_template: &ESM-piControl_config
+#~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-PICONTROL TEST
+#~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-piControl_config_template: &CanESM-piControl_config
     variables:
         IDENTIFIER: pict
         IMSI_MODEL: canesm51_p1
         IMSI_EXP: ci-piControl
         IMSI_CI_DURATION: 7days
 
-setup-ESM-piControl:
-    <<: *ESM-piControl_config
+setup-CanESM-piControl:
+    <<: *CanESM-piControl_config
     <<: *setup_definition
 
-build-ESM-piControl:
-    <<: *ESM-piControl_config
+build-CanESM-piControl:
+    <<: *CanESM-piControl_config
     <<: *build_definition
 
-run-ESM-piControl:
-    <<: *ESM-piControl_config
+run-CanESM-piControl:
+    <<: *CanESM-piControl_config
     <<: *run_definition
 
-comp-ans-ESM-piControl:
-    <<: *ESM-piControl_config
+comp-ans-CanESM-piControl:
+    <<: *CanESM-piControl_config
     <<: *compare_answers_definition
 
-#~~~~~~~~~~~~~~~~~~~~~
-# ESM-HISTORICAL TEST
-#~~~~~~~~~~~~~~~~~~~~~
-.ESM-historical_config_template: &ESM-historical_config
+#~~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-HISTORICAL TEST
+#~~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-historical_config_template: &CanESM-historical_config
     variables:
         IDENTIFIER: hist
         IMSI_MODEL: canesm51_p1
         IMSI_EXP: ci-historical
         IMSI_CI_DURATION: 7days
 
-setup-ESM-historical:
-    <<: *ESM-historical_config
+setup-CanESM-historical:
+    <<: *CanESM-historical_config
     <<: *setup_definition
 
-build-ESM-historical:
-    <<: *ESM-historical_config
+build-CanESM-historical:
+    <<: *CanESM-historical_config
     <<: *build_definition
 
-run-ESM-historical:
-    <<: *ESM-historical_config
+run-CanESM-historical:
+    <<: *CanESM-historical_config
     <<: *run_definition
 
-comp-ans-ESM-historical:
-    <<: *ESM-historical_config
+comp-ans-CanESM-historical:
+    <<: *CanESM-historical_config
     <<: *compare_answers_definition
 
-#~~~~~~~~~~~~~~~~~
-# ESM-SSP585 TEST
-#~~~~~~~~~~~~~~~~~
-.ESM-ssp585_config_template: &ESM-ssp585_config
+#~~~~~~~~~~~~~~~~~~~
+# CanESM-SSP585 TEST
+#~~~~~~~~~~~~~~~~~~~
+.CanESM-ssp585_config_template: &CanESM-ssp585_config
     variables:
         IDENTIFIER: ssp585
         IMSI_MODEL: canesm51_p1
         IMSI_EXP: ci-ssp585
         IMSI_CI_DURATION: 7days
 
-setup-ESM-ssp585:
-    <<: *ESM-ssp585_config
+setup-CanESM-ssp585:
+    <<: *CanESM-ssp585_config
     <<: *setup_definition
 
-build-ESM-ssp585:
-    <<: *ESM-ssp585_config
+build-CanESM-ssp585:
+    <<: *CanESM-ssp585_config
     <<: *build_definition
 
-run-ESM-ssp585:
-    <<: *ESM-ssp585_config
+run-CanESM-ssp585:
+    <<: *CanESM-ssp585_config
     <<: *run_definition
 
-comp-ans-ESM-ssp585:
-    <<: *ESM-ssp585_config
+comp-ans-CanESM-ssp585:
+    <<: *CanESM-ssp585_config
     <<: *compare_answers_definition
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# ESM-esm-hist (free co2) TEST
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-.ESM-esm-hist_config_template: &ESM-esm-hist_config
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-esm-hist (free co2) TEST
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-esm-hist_config_template: &CanESM-esm-hist_config
     variables:
         IDENTIFIER: esm-hist
         IMSI_MODEL: canesm51_p1
         IMSI_EXP: ci-esm-hist
         IMSI_CI_DURATION: 7days
 
-setup-ESM-esm-hist:
-    <<: *ESM-esm-hist_config
+setup-CanESM-esm-hist:
+    <<: *CanESM-esm-hist_config
     <<: *setup_definition
 
-build-ESM-esm-hist:
-    <<: *ESM-esm-hist_config
+build-CanESM-esm-hist:
+    <<: *CanESM-esm-hist_config
     <<: *build_definition
 
-run-ESM-esm-hist:
-    <<: *ESM-esm-hist_config
+run-CanESM-esm-hist:
+    <<: *CanESM-esm-hist_config
     <<: *run_definition
 
-comp-ans-ESM-esm-hist:
-    <<: *ESM-esm-hist_config
+comp-ans-CanESM-esm-hist:
+    <<: *CanESM-esm-hist_config
     <<: *compare_answers_definition
 
-#~~~~~~~~~~~~~~~
-# AMIP TEST
-#~~~~~~~~~~~~~~~
-.AMIP_config_template: &AMIP_config
+#~~~~~~~~~~~~~~~~
+# CanAM-amip TEST
+#~~~~~~~~~~~~~~~~
+.CanAM-amip_config_template: &CanAM-amip_config
     variables:
         IDENTIFIER: amip
         IMSI_MODEL: canam51_p1
         IMSI_EXP: ci-amip
         IMSI_CI_DURATION: 7days
 
-setup-AMIP:
-    <<: *AMIP_config
+setup-CanAM-amip:
+    <<: *CanAM-amip_config
     <<: *setup_definition
 
-build-AMIP:
-    <<: *AMIP_config
+build-CanAM-amip:
+    <<: *CanAM-amip_config
     <<: *build_definition
 
-run-AMIP:
-    <<: *AMIP_config
+run-CanAM-amip:
+    <<: *CanAM-amip_config
     <<: *run_definition
 
-comp-ans-AMIP:
-    <<: *AMIP_config
+comp-ans-CanAM-amip:
+    <<: *CanAM-amip_config
     <<: *compare_answers_definition
 
-#~~~~~~~~~~~
-# OMIP TEST
-#~~~~~~~~~~~
-.OMIP_config_template: &OMIP_config
+#~~~~~~~~~~~~~~~~~~~~
+# CanNEMO-omip1 TEST
+#~~~~~~~~~~~~~~~~~~~~
+.CanNEMO-omip1_config_template: &CanNEMO-omip1_config
     variables:
-        IDENTIFIER: omip
+        IDENTIFIER: omip1
         IMSI_MODEL: cannemo51_p1
         IMSI_EXP: ci-omip1
         IMSI_CI_DURATION: 7days
 
-setup-OMIP:
-    <<: *OMIP_config
+setup-CanNEMO-omip1:
+    <<: *CanNEMO-omip1_config
     <<: *setup_definition
 
-build-OMIP:
-    <<: *OMIP_config
+build-CanNEMO-omip1:
+    <<: *CanNEMO-omip1_config
     <<: *build_definition
 
-run-OMIP:
-    <<: *OMIP_config
+run-CanNEMO-omip1:
+    <<: *CanNEMO-omip1_config
     <<: *run_definition
 
-comp-ans-OMIP:
-    <<: *OMIP_config
+comp-ans-CanNEMO-omip1:
+    <<: *CanNEMO-omip1_config
     <<: *compare_answers_definition
