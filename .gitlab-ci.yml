@@ -266,30 +266,30 @@ comp-ans-ESM-ssp585:
     <<: *ESM-ssp585_config
     <<: *compare_answers_definition
 
-#~~~~~~~~~~~~~~~~~~~~~
-# ESM-FCO2-HIST TEST
-#~~~~~~~~~~~~~~~~~~~~
-.ESM-fco2-hist_config_template: &ESM-fco2-hist_config
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# ESM-esm-hist (free co2) TEST
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.ESM-esm-hist_config_template: &ESM-esm-hist_config
     variables:
-        IDENTIFIER: fco2hist
+        IDENTIFIER: esm-hist
         IMSI_MODEL: canesm51_p1
         IMSI_EXP: ci-esm-hist
         IMSI_CI_DURATION: 7days
 
-setup-ESM-fco2-hist:
-    <<: *ESM-fco2-hist_config
+setup-ESM-esm-hist:
+    <<: *ESM-esm-hist_config
     <<: *setup_definition
 
-build-ESM-fco2-hist:
-    <<: *ESM-fco2-hist_config
+build-ESM-esm-hist:
+    <<: *ESM-esm-hist_config
     <<: *build_definition
 
-run-ESM-fco2-hist:
-    <<: *ESM-fco2-hist_config
+run-ESM-esm-hist:
+    <<: *ESM-esm-hist_config
     <<: *run_definition
 
-comp-ans-ESM-fco2-hist:
-    <<: *ESM-fco2-hist_config
+comp-ans-ESM-esm-hist:
+    <<: *ESM-esm-hist_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~
