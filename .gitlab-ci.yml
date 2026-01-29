@@ -25,12 +25,15 @@ variables:
 .common_trigger_rules: &common_trigger_rules
     # run if pushing directly to the central repo, this branch
     - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+      when: on_success
 
     # run when creating a new tag
     - if: $CI_COMMIT_TAG 
+      when: on_success
 
     # run when triggered via web browser
     - if: $CI_PIPELINE_SOURCE == 'web'
+      when: on_success
 
     # do not run if merge request is in draft state
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE =~ /^Draft:/'
@@ -38,6 +41,7 @@ variables:
 
     # run on merge request, as long as not in Draft
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: on_success
 
 
 
