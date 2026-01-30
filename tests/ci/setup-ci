@@ -39,6 +39,10 @@ cd $TEST_RUN_DIR
 echo ""
 echo "Setting up ${RUN_CONFIG} run, ${RUNID}..."
 echo ""
+if [ -d "$RUNID" ]; then
+    #clean up if this run directory already exists
+    rm -rf $RUNID
+fi
 if [[ ${WITH_IMSI} == '1' ]]; then
     imsi setup --fetch_method=copy --repo=${REPO_PATH} --exp=${RUN_CONFIG} --model=${RUNMODE} \
            --runid=${RUNID}
@@ -77,6 +81,7 @@ else
     sed -i "s/^parent_runid=.*/parent_runid=${RESTART_RUNID}/" canesm.cfg
     sed -i "s/^parent_branch_time=.*/parent_branch_time=${RESTART_BRANCH_TIME}/" canesm.cfg
     sed -i "s/^model_variant=.*/model_variant=${MODEL_VARIANT}/" canesm.cfg
+    sed -i "s/^NODE_FILE_HACK=.*/NODE_FILE_HACK=0/" canesm.cfg
     config-canesm
 fi
 

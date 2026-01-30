@@ -1,15 +1,17 @@
 experiments:
   CanESM6-0-MR_cmip6-historical:
-    description: 'CMIP6 historical experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
+    description: 'CMIP6 historical experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
     experiment_id: historical
     inherits_from: CanESM6-0-MR_cmip6-piControl
     start_time: '1850'
     end_time: '2014'
-    parent_runid: none
-    parent_branch_time: 0000_m12
-    ocean_from_initialization: 'on'
-    coupler_from_initialization: 'on'
-    agcm_from_initialization: 'on'
+    parent_runid: t30-esm60-wrcp-004c
+    parent_branch_time: 2649_m12
+    parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_short_term  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'off'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
     postproc_profile: postproc_esm-cfc
     components:
       CanAM:

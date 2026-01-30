@@ -18,6 +18,7 @@ experiments:
     agcm_from_initialization: 'on'
     supported_models:
       - CanAM6-0-MR_p1
+      - CanAM6-0-MR-phy51c_p1
       - CanAM6-0-MR-C_p1
     postproc_profile: postproc_amip
     components:
@@ -39,9 +40,6 @@ experiments:
               with_solvar: .true.
             freq_cfgs:
               isbeg: 86400
-            adjustable_parm:
-              ap_facacc: 15.0
-              ap_drngat: 1.0
           classic_settings:
             job_options:
               transientPOPD: .true.
@@ -67,4 +65,3 @@ experiments:
           ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_\${job_start_YYYY}.fst
           population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_\${job_start_YYYY}.fst
           vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
-          

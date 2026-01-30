@@ -30,6 +30,7 @@ machines:
     input_file_database: /space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db
     scratch_dir: /space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/\${USER}
     storage_dir: /space/hall6/sitestore/eccc/crd/ccrn/users/\${USER}
+    exe_storage_dir: /home/ords/crd/ccrn/\${USER}/canesm_runs
     setup:
       src_storage_dir: /home/ords/crd/ccrn/\${USER}/canesm_runs
     resources:
@@ -47,6 +48,7 @@ machines:
           FORT_BUFFERED: 'TRUE'
           CCC_TMPFSDIR: \${PBSTMPFSDIR}
           CANESM_UDUNITS_INSTALL_DIR: /home/scrd102/cccma_libs/udunits-1.12.11
+          CANESM_XIOS_REF_PATH: /home/scrd102/cccma_libs/CanXIOS/
           PYCMOR_DEPS: /home/scrd102/canesm_libs/pycmor_deps
           CANDIAG_REF_PATH: /home/ords/crd/ccrn/scrd102/canesm_runs/v6.0.0-c4a466d0/CanESM/CanDIAG
           CCCMA_CONDA_PATH: /home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin
@@ -58,7 +60,7 @@ machines:
       environment_commands:
         all:
           ulimit: '-all -s unlimited || :'
-          .  /fs/ssm/main/env/ordenv-boot-20240709.sh > /dev/null 2>&1: ''
+          . /fs/ssm/main/env/ordenv-boot-20240709.sh > /dev/null 2>&1: ''
           . ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl: ''
           . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2022.1.2/static/inteloneapi-2022.1.2/01: ''
           . ssmuse-sh -x hpci/opt/hpcarchive-latest: ''
