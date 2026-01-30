@@ -14,6 +14,7 @@ post-processing:
       with_dump_nc: 0
       with_del_nc: 0
       ncconv_commit: ''
+      ncconv_env_setup_command: source activate \${CCCMA_CONDA_ENV_PATH}/py3_cmor_v1
       ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
       ncconv_exptab_commit: ''
       ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt

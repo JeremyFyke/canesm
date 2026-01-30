@@ -438,7 +438,7 @@ function compile_CanNEMO(){
             %FCOMPILER      ${FC}
             %LINKER         ${LD}
 
-            %BASE_CFLAGS    
+            %BASE_CFLAGS    -Wno-register
 
             %PROD_CFLAGS    ${CFLAGS_PROD_XIOS}
             %DEV_CFLAGS     ${CFLAGS_DEV_XIOS}
