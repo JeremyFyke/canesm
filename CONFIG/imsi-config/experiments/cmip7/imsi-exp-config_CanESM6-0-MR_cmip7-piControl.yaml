@@ -19,7 +19,7 @@ experiments:
     supported_models:
       - CanESM6-0-MR_p1
       - CanESM6-0-MR-C_p1
-    postproc_profile: postproc_esm-cmip7
+    postproc_profile: postproc_esm-cmip7-lev-1
     components:
       CanAM:
         namelists:
