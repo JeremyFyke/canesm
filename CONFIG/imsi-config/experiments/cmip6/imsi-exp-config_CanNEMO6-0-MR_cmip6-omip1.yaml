@@ -9,8 +9,8 @@ experiments:
     start_time: '1700'
     end_time: '2009'
     model_type: OMIP
-    parent_runid: omip1-nemo4.2
-    parent_branch_time: 1700_m12
+    parent_runid: none
+    parent_branch_time: none
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     ocean_from_initialization: 'on'
