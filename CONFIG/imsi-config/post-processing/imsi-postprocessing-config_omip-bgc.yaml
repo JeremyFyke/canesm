@@ -1,6 +1,8 @@
 post-processing:
   postproc_omip-bgc:
     inherits_from: postproc_ocean-lev-0
+    netcdf_conversion:
+      ncconv_tabs2conv: 3hr SIday SImon | Ofx Oclim Oday Omon Oyr
     file_handling:
       with_del_tiled_hist: 0
       with_deldiag: 0

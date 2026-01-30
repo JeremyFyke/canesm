@@ -5,6 +5,8 @@ post-processing:
       nemo_carbon: 'off'
     nemo_diagnostics:
       with_merge_1y_nemo: 1
+    netcdf_conversion:
+      ncconv_tabs2conv: 3hr SIday SImon | Ofx Oclim Oday Omon Oyr
     file_handling:
       with_del_tiled_hist: 0
       with_deldiag: 0
