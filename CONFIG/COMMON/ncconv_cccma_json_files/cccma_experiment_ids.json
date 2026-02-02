@@ -1377,48 +1377,42 @@
              "none"
         ]
     },
-    "cccma-JRA3Q":{
+    "cccma-jra3q":{
         "activity_id":[
             "OMIP",
             "CCCma"
         ],
-        "additional_allowed_model_components":[],
-        "experiment":"Ocean-only simulation forced with atmosphere from the JRA-3Q re-analysis.",
-        "experiment_id":"cccma-JRA3Q",
+        "experiment":"Ocean-only simulation forced with JRA-3Q atmosphere.",
+        "experiment_id": "cccma-jra3q",
         "parent_activity_id":[
-            "no parent"
+            "CMIP"
         ],
         "parent_experiment_id":[
-            "omip1"
-        ],
-        "required_model_components":[
-             "OGCM",
-             "BGC"
+            "historical",
+            "piControl",
+            "piControl-spinup"
         ],
         "sub_experiment_id":[
-             "none"
+            "none"
         ]
     },
-    "cccma-DADA":{
+    "cccma-dada":{
         "activity_id":[
-            "OMIP",
+            "CMIP",
             "CCCma"
         ],
-        "additional_allowed_model_components":[],
-        "experiment":"Ocean-only simulation forced with atmosphere from an ESM simulation using the DADA protocol.",
-        "experiment_id":"cccma-DADA",
+        "experiment":"Ocean-only simulation forced with ESM atmosphere.",
+        "experiment_id": "cccma-dev-exp",
         "parent_activity_id":[
-            "no parent"
+            "CMIP"
         ],
         "parent_experiment_id":[
-            "omip1"
-        ],
-        "required_model_components":[
-             "OGCM",
-             "BGC"
+            "historical",
+            "piControl",
+            "piControl-spinup"
         ],
         "sub_experiment_id":[
-             "none"
+            "none"
         ]
     }
 }
