@@ -24,7 +24,7 @@ include:
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: '/home/$_USER/CanESM-CI-Repos' # _USER has to be set in the repo CI/CD settings
-    BRANCH_DEFAULT: 'develop_canesm'
+    BRANCH_DEFAULT: 'dc-u3-ci'
     IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
 
 # Setup the source repository
