@@ -13,7 +13,7 @@ experiments:
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     supported_models:
-      - cannemo53_b1_p1
+      - cannemo53_p1
     postproc_profile: postproc_omip
     ocean_from_initialization: 'on'
     components:
@@ -44,7 +44,7 @@ experiments:
                 .false. , ''yearly''  , ''''        , ''''           , '''' '
             namsbc_rnf:
               sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .true.    ,
-                .true. , ''yearly''  , '''', '''', '''''
+                .false. , ''yearly''  , '''', '''', '''''
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''''
             namtsd:

@@ -1,5 +1,5 @@
 post-processing:
-  postproc_ocean-lev-0:
+  postproc_ocean:
     inherits_from: postproc_common
     nemo_diagnostics:
       output_level: 0
@@ -8,6 +8,7 @@ post-processing:
       canesm_nemo_rbld_save_hist: '1'
       canesm_nemo_rbld1st_save_hist: '0'
       with_nemo_diag: 1
+      nemo_data_si_nomask: ukrr_nemo4_eorca1_si_nomask.nc
       with_nemo_bgc_diag: 1
       nemo_calc_diag: 0
       with_nemo_time_series: 1
@@ -18,7 +19,6 @@ post-processing:
       nemo_carbon: 'on'
       nemo_carbon_rtd_exe: nemo_carbon-cmoc_rtd.exe
     file_handling:
-      with_del_tiled_hist: 0
       lists:
         canesm_dump_histRS_suffix_list_ocean:
           - nemors+months_rs

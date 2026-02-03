@@ -5,5 +5,11 @@ sites:
   eccc-u2-hall6:
     - robert
     - ppp6
+  eccc-u3-hall7:
+    - moira
+    - ppp7
+  eccc-u3-hall8:
+    - conrad
+    - ppp8   
   drac-niagara:
     - niagara
