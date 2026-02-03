@@ -29,7 +29,7 @@ if [[ $WITH_IMSI == '1' ]]; then
 else
     SRC_DIR="CanESM_source_link"
 fi
-CONTROL_ANSWER_LOCATION=${RUN_DIRECTORY}/${SRC_DIR}/tests/ci/answers
+CONTROL_ANSWER_LOCATION=${RUN_DIRECTORY}/${SRC_DIR}/tests/ci/answers-u3
 
 # Depending on the config, we only compare certain files - set switches
 case $RUN_CONFIG in
