@@ -20,7 +20,7 @@ contains
   !> Initializes and checks over the PFT fractional cover.
   !> @author Joe Melton
 
-  subroutine initializeLandCover(vrot, class_rot)
+  subroutine initializeLandCover(vrot, class_rot, il1, il2)
     !
     !    6   Oct  2017  - Rewrote now to only initialize and not read in the LUC since that
     !     J. Melton       is now done via netcdfs files. Also removed onetile_perPFT since we
@@ -54,6 +54,7 @@ contains
 
     implicit none
 
+    integer, intent(in) :: il1, il2
     type(class_rowtile(nlat, nmos, ignd, nbs)), intent(inout) :: class_rot
     type(veg_rot(nlat, nmos, ignd)),            intent(inout) :: vrot
     
@@ -86,7 +87,7 @@ contains
     nfcancmxrow(:,:,:) = fcancmxrow(:,:,:)
 
     if (PFTCompetition) then
-      do i = 1,nlat
+      do i = il1, il2
         do m = 1,nmos
           k = 1  ! reset k for next tile
           do j = 1,icc
@@ -115,7 +116,7 @@ contains
 
       !> check that in making these seed fraction we haven't made our total fraction
       !> more than 1.0.
-      do i = 1,nlat
+      do i = il1, il2
         do m = 1,nmos
           if (barfm(i,m) < 0.) then
 
@@ -142,7 +143,7 @@ contains
               if (nfcancmxrow(i,m,j) < 0.) then
                 write(6, * )' lat/pft/tile',i,m,j,' is negative after adding seed to all. nfcancmx:',nfcancmxrow(i,m,j),' Check if initial values given are reasonable.'
                 call errorHandler('initializeLandCover', - 1)
-          end if
+              end if
             end if 
           end if
         end do ! nmos
@@ -152,7 +153,7 @@ contains
     !> get fcans for use by class using the nfcancmxs just read in
     do j = 1,ican
       do n = reindexPFTs(j,1),reindexPFTs(j,2)
-        do i = 1,nlat
+        do i = il1, il2
           do m = 1,nmos
             FCANROT(i,m,j) = FCANROT(i,m,j) + nfcancmxrow(i,m,n)
           end do

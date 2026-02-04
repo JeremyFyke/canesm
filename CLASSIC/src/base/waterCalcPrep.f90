@@ -223,8 +223,8 @@ subroutine waterCalcPrep (THLQCO, THLQGO, THLQCS, THLQGS, THICCO, THICGO, & ! Fo
   real, intent(out) :: TBASGS(ILG) !< Subarea temperature of bedrock in third soil layer [C]
   !
   !
-  real, intent(inout) :: SUBLC (ILG) !< Subarea sublimation rate from vegetation \f$[m s^{-1}]\f$
-  real, intent(inout) :: SUBLCS(ILG) !< Subarea sublimation rate from vegetation \f$[m s^{-1}]\f$
+  real, intent(out) :: SUBLC (ILG) !< Subarea sublimation rate from vegetation \f$[m s^{-1}]\f$
+  real, intent(out) :: SUBLCS(ILG) !< Subarea sublimation rate from vegetation \f$[m s^{-1}]\f$
 
   real, intent(out) :: WLOSTC(ILG) !< Subarea residual water not met by surface stores \f$[kg m^{-2}]\f$
   real, intent(out) :: WLOSTG(ILG) !< Subarea residual water not met by surface stores \f$[kg m^{-2}]\f$
@@ -443,6 +443,16 @@ subroutine waterCalcPrep (THLQCO, THLQGO, THLQCS, THLQGS, THICCO, THICGO, & ! Fo
     RDUMMY(I) = 0.
     ZERO  (I) = 0.
     IZERO (I) = 0
+    SUBLC (I) = 0.
+    SUBLCS(I) = 0.
+    RPCCS (I) = 0.
+    SPCCS (I) = 0.
+    RPCGS (I) = 0.
+    SPCGS (I) = 0.
+    RPCC  (I) = 0.
+    SPCC  (I) = 0.
+    RPCG  (I) = 0.
+    SPCG  (I) = 0.
     !
     !     * PRECIPITATION DIAGNOSTICS.
     !

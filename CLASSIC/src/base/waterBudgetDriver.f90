@@ -416,7 +416,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   integer :: IGRN  (ILG), IGRD  (ILG), IZERO (ILG), &
              IFILL (ILG), LZF   (ILG), NINF  (ILG), &
              IFIND (ILG), ITER  (ILG), NEND  (ILG), &
-             ISIMP (ILG), ICONT (ILG)
+             ISIMP (ILG)
   !
   !     * INTERNAL WORK ARRAYS FOR canopyWaterUpdate AND snowAging.
   !

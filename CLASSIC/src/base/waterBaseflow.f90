@@ -264,7 +264,7 @@ subroutine waterBaseflow (THLIQX, THICEX, TBARWX, ZPOND, TPOND, & ! Formerly WEN
   ! end do ! loop 300
   do I = IL1, IL2
     if (IGRN(I) > 0) then
-      ZMAT(I,1:NINF(I),:) = 0.
+      ZMAT(I,:,:) = 0.
     end if 
   end do
 
