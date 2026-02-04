@@ -24,7 +24,11 @@ To get a pre-installed, stable version of imsi, and load the required modules:
 
 .. code-block:: bash
 
-    source /project/rpp-cp4c/cp4c/pyenvs/activate_pyenv-imsi_v0.7.6.sh
+    source /project/rpp-cp4c/cp4c/pyenvs/activate_pyenv-imsi_latest.sh
+
+This will load the version of imsi compatible with the branch ``v5.1_cp4c`` in the CCCma CanESM GitLab repository. 
+
+Python environments (and the associated activate scripts) for older versions of imsi, no longer compatible with ``v5.1_cp4c`` will be retained in the same directory. If you are returning to an experiment that was created using a previous version of imsi, you can still load the corresponding Python environments using these activate scripts. 
 
 
 You may also install imsi yourself (see `imsi repo <https://gitlab.com/cccma/imsi>`_).
