@@ -22,9 +22,10 @@ if [ -e namelist_top_cfg ]; then
     mod_nl namelist_top_cfg ln_rsttr
 fi
 
-# change the output_level in the context.xml file
+# change the output_level in the context_nemo.xml file
+# TODO: replace with xml editing, if/when possible
 sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" "context_nemo.xml"
-
+ 
 if [[ "$nemo_from_rest" == "off" ]]; then
     if [[ -d NEMORS_IN_tiled ]]; then
         restart_dir=NEMORS_IN_tiled
