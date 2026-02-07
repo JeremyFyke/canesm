@@ -58,7 +58,7 @@ source ${config_file}
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
 # we need some stuff for fst functionality
-. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20220509 
+. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20251231
 
 # make sure the RUNPATH is created
 mkdir -p $RUNPATH
