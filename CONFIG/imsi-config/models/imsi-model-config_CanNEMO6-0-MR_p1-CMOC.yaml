@@ -1,0 +1,37 @@
+models:
+  CanNEMO6-0-MR_p1-CMOC:
+    source_id: CanESM6-0-rc1-MR
+    variant_id: i1p1f1
+    short_name: cannemo6-0-MR_p1-cmoc
+    inherits_from: 
+      - basemodel
+      - CanNEMO6-0-MR_p1
+    description: CanNEMO Ocean Model version 6
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-rc1.0
+    components:
+      CanNEMO:
+        config: CCC_eORCA1_ICE_CMOC                        # ocean only setting 
+        config_dir: models/ocn/CCC_eORCA1_ICE_CMOC/EXPREF  # ocean only setting
+        namelists:
+          namelist_cmoc_cfg: {}
+          namelist_cmoc_ref: {}
+          field_def_nemo-cmoc.xml: {}
+          file_def_nemo-cmoc.xml: {}
+        input_files:
+          data_Alkalini_nomask.nc: ukrr_nemo4_eorca1_alkalini_nomask.nc
+          data_DIC_nomask.nc: ukrr_nemo4_eorca1_dic_nomask.nc
+          data_NO3_nomask.nc: ukrr_nemo4_eorca1_no3_nomask.nc
+          data_O2_nomask.nc: ukrr_nemo4_eorca1_o2_nomask.nc
+          data_Si_nomask.nc: ukrr_nemo4_eorca1_si_nomask.nc
+          dust.orca.nc: uror_nemo4_eorca1_surf_dust_nomask.nc
+          femask.nc: uror_nemo4_eorca1_surf_femask_nomask.nc  
+          hydrofe.orca.nc: uror_nemo4_eorca1_epsdb_nomask.nc
+          ndeposition.orca.nc: uror_nemo4_eorca1_surf_ndepo_nomask.nc
+          par.orca.nc: uror_nemo4_eorca1_surf_par_nomask.nc
+          presatm.nc: uncs_orca1_presatm.nc
+          river.orca.nc: uror_nemo4_eorca1_surf_rivercarbon_nomask.nc
+          solubility.orca.nc: uror_nemo4_eorca1_surf_fesolub_nomask.nc
+        output_files:
+          ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: \${model}1m_btrc_t.nc
+          ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: \${model}1m_diad_t.nc
