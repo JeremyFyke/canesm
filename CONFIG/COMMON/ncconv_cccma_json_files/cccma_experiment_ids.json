@@ -1,4 +1,23 @@
 {
+    "cccma-dev-exp":{
+        "activity_id":[
+            "CMIP",
+            "CCCma"
+        ],
+        "experiment":"Development experiments at the CCCma",
+        "experiment_id": "cccma-dev-exp",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical",
+            "piControl",
+            "piControl-spinup"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
     "hist-noCFC":{
         "activity_id":[
             "CMIP",
