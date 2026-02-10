@@ -1,13 +1,15 @@
 
 post-processing:
-  postproc_ocean-lev-0:
+  postproc_ocean:
     inherits_from: postproc_common
     nemo_diagnostics:
       output_level: 0    # NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
       with_rbld_nemo: 1  # with_rbld_nemo = 1 means to rebuild the nemo tiles, 0 means do not rebuild the nemo tiles
       canesm_nemo_rbld_save_hist: '1'
       canesm_nemo_rbld1st_save_hist: '0'
-      with_nemo_diag: 1         # run with CMIP6 NEMO diagnostics (with_rbld_nemo must be 1)
+      with_nemo_diag: 1  # run with CMIP6 NEMO diagnostics (with_rbld_nemo must be 1)
+      nemo_calc_diag: 1  # to have the calcualtion of the diagnostics in `nemko_diag` done
+      nemo_data_si_nomask: ukrr_nemo4_eorca1_si_nomask.nc # required in nemo_diag_carbon when output_level>0
       with_nemo_bgc_diag: 1     # offline biogeochemical diagnostics will be calculated
       with_nemo_time_series: 1  # include creation of Ocean time series files
       with_merge_1y_nemo: 1     # with_merge_1y_nemo = 1 means to merge the sub-yearly outputs into a 1y file, 0 means do not merge the sub-yearly outputs
@@ -51,7 +53,6 @@ post-processing:
           - 1m_btrc_T
           - 1m_diad_T
           - 1ts_cfg
-          - 1m_diaptr
         # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
           - 1m_grid_t

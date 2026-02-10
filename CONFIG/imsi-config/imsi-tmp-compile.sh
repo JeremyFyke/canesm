@@ -296,7 +296,12 @@ function compile_CanAM(){
     local build_dir work_dir gem_dir
     gem_dir=${canesm_src}/CanAM/gem/RPN_GEM
     cd ${gem_dir}
-    source .eccc_setup_intel
+
+    # The compilation template variables need to be quoted to use in shell
+    sed 's/=/="/ ; /^#/! s/.$/&"/' $WRK_DIR/config/compilation_template > .tmp_compilation_template_bash
+    source .tmp_compilation_template_bash
+    rm .tmp_compilation_template_bash
+    source ${GEM_setup}
 
     # GEM_ARCH and GEM_WORK are defined by .eccc_setup_intel above
     GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin
@@ -464,7 +469,7 @@ function compile_CanNEMO(){
             %FCOMPILER      ${FC}
             %LINKER         ${LD}
 
-            %BASE_CFLAGS    
+            %BASE_CFLAGS    -Wno-register
 
             %PROD_CFLAGS    ${CFLAGS_PROD_XIOS}
             %DEV_CFLAGS     ${CFLAGS_DEV_XIOS}

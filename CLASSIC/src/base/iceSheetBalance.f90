@@ -8,7 +8,7 @@ subroutine iceSheetBalance (TBAR, TPOND, ZPOND, TSNOW, RHOSNO, ZSNOW, HCPSNO, & 
                             RUNOFF, TRUNOF, OVRFLW, TOVRFL, ZPLIM, GGEO, &
                             FI, EVAP, R, TR, GZERO, G12, G23, HCP, QMELT, WSNOW, &
                             ZMAT, TMOVE, WMOVE, ZRMDR, TADD, ZMOVE, TBOT, DELZ, &
-                            ISAND, ICONT, IWF, IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
+                            ISAND, IWF, IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
   !
   !     * OCT 03/14 - D.VERSEGHY. CHANGE LIMITING VALUE OF SNOW ON ICE
   !     *                         FROM 100 KG/M2 TO 10 M.
@@ -112,7 +112,7 @@ subroutine iceSheetBalance (TBAR, TPOND, ZPOND, TSNOW, RHOSNO, ZSNOW, HCPSNO, & 
   real, intent(inout) :: ZMOVE (ILG)
   real, intent(inout) :: TBOT  (ILG)
   !
-  integer, intent(inout) :: ICONT (ILG)
+  integer :: ICONT (ILG)
   !
   !     * TEMPORARY VARIABLES.
   !
@@ -437,10 +437,11 @@ subroutine iceSheetBalance (TBAR, TPOND, ZPOND, TSNOW, RHOSNO, ZSNOW, HCPSNO, & 
   !
   do J = 1,IG ! loop 400
     do I = IL1,IL2
-      if (FI(I) > 0. .and. ISAND(I,1) == - 4 .and. &
-          (QMELT(I) > 0. .or. EVAP(I) > 0.)) then
-        TBAR(I,J) = (TBAR(I,J) * (DELZ(J) - ZMOVE(I)) + TMOVE(I,J) * &
-                    ZMOVE(I)) / DELZ(J)
+      if (FI(I) > 0. .and. ISAND(I,1) == - 4) then
+         if (QMELT(I) > 0. .or. EVAP(I) > 0.) then
+            TBAR(I,J) = (TBAR(I,J) * (DELZ(J) - ZMOVE(I)) + TMOVE(I,J) * &
+                         ZMOVE(I)) / DELZ(J)
+         end if
       end if
     end do
   end do ! loop 400
@@ -466,9 +467,9 @@ subroutine iceSheetBalance (TBAR, TPOND, ZPOND, TSNOW, RHOSNO, ZSNOW, HCPSNO, & 
   !     * 900 KG M-3, CONVERT EXCESS TO ICE AND MOVE THE LOCATIONS
   !     * OF THE ICE LAYERS ACCORDINGLY.
   !
+  ICONT(IL1:IL2) = 0
   do I = IL1,IL2
     if (FI(I) > 0. .and. ISAND(I,1) == - 4) then
-      ICONT(I) = 0
       SNOCONV = 0.
       HTCS(I) = HTCS(I) - FI(I) * (TSNOW(I) + TFREZ) * HCPSNO(I) * &
                 ZSNOW(I) / DELT
