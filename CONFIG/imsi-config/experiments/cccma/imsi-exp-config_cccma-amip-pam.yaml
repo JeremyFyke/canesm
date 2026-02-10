@@ -23,3 +23,5 @@ experiments:
               xtrapla2: .false.
             phys_options:
               with_2022_emissions: .true.
+        input_files:
+          TRANS: slcf_full_cmip6hist_oldsec_spectral_185001_201412
