@@ -34,7 +34,7 @@ models:
           nl_coupler_par:
             main_coupler_par:
               use_routehandle_files: .true.
-              use_runoff_spreading: .false.
+              use_runoff_spreading: .true.
             comm_coupler_horz_dims:
               nlon_o: 1440
               nlat_o: 1206

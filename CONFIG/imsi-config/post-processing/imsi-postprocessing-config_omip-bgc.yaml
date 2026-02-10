@@ -1,6 +1,6 @@
 post-processing:
   postproc_omip-bgc:
-    inherits_from: postproc_ocean-lev-0
+    inherits_from: postproc_ocean
     netcdf_conversion:
       ncconv_tabs2conv: 3hr SIday SImon | Ofx Oclim Oday Omon Oyr
     file_handling:
@@ -32,7 +32,6 @@ post-processing:
           - 1m_btrc_T
           - 1m_diad_T
           - 1ts_cfg
-          - 1m_diaptr
           - 1m_cfc_T
         # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:

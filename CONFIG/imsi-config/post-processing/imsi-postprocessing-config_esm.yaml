@@ -2,7 +2,7 @@ post-processing:
   postproc_esm:
     inherits_from:
       - postproc_agcm
-      - postproc_ocean-lev-0
+      - postproc_ocean
     netcdf_conversion:
       # ncconv_tabs2conv -> space delimited list of tables to convert. If left empty, the conv code will attempt to convert all CMOR tables.
       # To have the conversion job be parrallized across table groups simply put a "|" between the desired groupings. 
