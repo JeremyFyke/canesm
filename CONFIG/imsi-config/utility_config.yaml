@@ -3,4 +3,5 @@ utility_config:
     save_restart_files.sh: models/save_restart_files.sh
     tapeload_rs.sh: models/tapeload_rs.sh
     imsi-tmp-compile.sh: imsi-tmp-compile.sh
+    imsi-archive-run: arch-run
 
