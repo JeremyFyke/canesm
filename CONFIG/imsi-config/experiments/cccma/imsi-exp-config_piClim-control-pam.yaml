@@ -23,3 +23,5 @@ experiments:
             diag_switches:
               xtrapla1: .true.
               xtrapla2: .false.
+        input_files:
+          TRANS: slcf_full_cmip6hist_oldsec_spectral_185001_201412

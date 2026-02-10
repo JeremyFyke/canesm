@@ -15,6 +15,7 @@ models:
           CHEM: ipemi_cl_128_64_duemi_orilai_l10_suz0_sah
           COAGDAT: coagdat
           SSDAT: ssdat
+          TRANS: slcf_full_cmip6hist_oldsec_spectral_185001_201412
         namelists:
           canam_settings:
             adjustable_parm:
