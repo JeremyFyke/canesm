@@ -1,12 +1,16 @@
-post-processing:
-  postproc_ocean-lev-1:
-    inherits_from: postproc_ocean-lev-0
-    nemo_diagnostics:
-      output_level: 1
-      nemo_calc_diag: 1
-    file_handling:
-      lists:
-        canesm_dump_hist_suffix_list_ocean:
+components:
+  CanNEMO:
+    namelists:
+      EXP00/namelist:
+        namptr:
+          ln_diaptr: .true.
+postproc:
+  nemo_diagnostics:
+    output_level: 1
+    nemo_calc_diag: 1
+  file_handling:
+    lists:
+      canesm_dump_hist_suffix_list_ocean:
         - 1m_grid_t.nc+months_gs
         - 1m_grid_u.nc+months_gs
         - 1m_grid_v.nc+months_gs
@@ -28,7 +32,7 @@ post-processing:
         - 1d_diaptr.nc+months_gs
         - 1y_grid_t_ar6.nc+months_gs
         - 3h_grid_t_ar6.nc+months_gs
-        nemo_rbld_hist_file_suffix_list:
+      nemo_rbld_hist_file_suffix_list:
         - 1m_grid_T
         - 1m_grid_U
         - 1m_grid_V
@@ -47,7 +51,7 @@ post-processing:
         - 1d_diaptr
         - 1y_grid_T_ar6
         - 3h_grid_T_ar6
-        nemo_diag_file_suffix_list:
+      nemo_diag_file_suffix_list:
         - 1m_grid_t
         - 1m_grid_u
         - 1m_grid_v
@@ -67,9 +71,9 @@ post-processing:
         - 3h_grid_t_ar6
         - 1d_scalar_ar6
         - 1m_scalar_ar6
-        nemo_diag_file_1y_suffix_list:
+      nemo_diag_file_1y_suffix_list:
         - 1y_grid_t_ar6
-        mdeleteHIST_suffix_list_ocean:
+      mdeleteHIST_suffix_list_ocean:
         - 1m_grid_t.nc
         - 1m_grid_u.nc
         - 1m_grid_v.nc
@@ -77,6 +81,7 @@ post-processing:
         - 1m_icemod.nc
         - 1m_ptrc_t.nc
         - 1m_diad_t.nc
+        - domain_cfg.nc
         - mesh_mask.nc
         - 1m_grid_t_ar6.nc
         - 1m_grid_u_ar6.nc
