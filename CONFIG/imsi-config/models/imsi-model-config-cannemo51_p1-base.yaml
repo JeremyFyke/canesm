@@ -84,6 +84,4 @@ models:
           1m_diad_T: \${model}1m_diad_t
           1m_icemod: \${model}1m_icemod
           mesh_mask: \${model}mesh_mask
-          ${runid}_1d_*[0-9]_*[0-9]_scalar_ar6.nc: \${model}1d_scalar_ar6.nc
-          ${runid}_1m_*[0-9]_*[0-9]_scalar_ar6.nc: \${model}1m_scalar_ar6.nc
           tiled_nemors: \${model_rs}tiled_nemors
