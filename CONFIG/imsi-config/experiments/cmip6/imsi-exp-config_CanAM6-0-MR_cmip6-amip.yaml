@@ -51,7 +51,11 @@ experiments:
               Out3_close_interval_S: 6h
             canam_gem_cfgs:
               cplocn_l: .false.
+        resources:
+          mpiprocs: 240
         env_params:
+          GEM_NPEX: 15
+          GEM_NPEY: 8
           cpl_bc_to_gem: .false.
           amip_bc_mode: -1
         input_files:
