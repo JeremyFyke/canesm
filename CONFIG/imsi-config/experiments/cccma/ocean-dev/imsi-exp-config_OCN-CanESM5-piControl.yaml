@@ -1,4 +1,4 @@
-gxperiments:
+experiments:
   OCN-CanESM5-piControl:
     description: 'CCCma CanESM5-piControl forcing experiment for CanESM5.3, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
     experiment_id: ocn-canesm5-picontol

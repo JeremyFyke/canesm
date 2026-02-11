@@ -2,7 +2,7 @@ experiments:
   OCN-CanESM5-piControl-HR:
     description: 'CCCma CanESM5-piControl forcing experiment for CanESM5.3, high resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
     experiment_id: ocn-canesm5-picontol
-    inherits_from: 'OCN-CanESM5-piControl-MR'
+    inherits_from: 'OCN-CanESM5-piControl'
     supported_models:
       - cannemo53-HR_p1
     components:
