@@ -13,10 +13,10 @@ experiments:
     parent_branch_time: 1700_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'on'
     supported_models:
       - cannemo53_p1
     postproc_profile: postproc_omip
-    ocean_from_initialization: 'on'
     components:
       CanNEMO:
         namelists:
@@ -35,7 +35,7 @@ experiments:
               sn_snow: ' ''snow''      ,   -1  ,  ''SNOW''      ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
               sn_slp:  ' ''slp''       ,    6  ,  ''SLP''       ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
             namsbc_apr:
-              sn_apr:  ' ''apr''       ,    6  ,  ''SLP''       ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '                    
+              sn_apr:  ' ''apr''       ,    6  ,  ''SLP''       ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
             namsbc_rnf:
               sn_rnf:  ' ''runoffs''   ,   -1  ,  ''runoff''    ,   .false.  , .false. , ''yearly''  , '''' , ''''    , '''' '
               sn_cnf:  ' ''runoffs''   ,    0  ,  ''riv_mask''  ,   .false.  , .true.  , ''yearly''  , '''' , ''''    , '''' '
