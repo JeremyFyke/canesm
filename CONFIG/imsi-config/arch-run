@@ -285,7 +285,6 @@ def save_data_files(setup_dir):
     user_id = getpass.getuser()
     data_dir = get_export_variable((setup_dir / "config" / "shell_parameters"), "RUNID_ROOT")
     data_dir = Path(str(data_dir).replace('${USER}', user_id))
-    breakpoint()
 
     return data_dir
 
