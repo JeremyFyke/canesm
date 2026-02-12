@@ -26,10 +26,11 @@ import re
 import os
 import subprocess as sp
 import sys
-import distutils.spawn
+# import distutils.spawn
 import getpass
 import datetime
 import tarfile
+from pathlib import Path
 
 def call_hpcarchive(hpcarch_cmd):
     prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
@@ -73,7 +74,8 @@ def process_args(raw_args):
                 Dictionary of process arguments
 
     """
-    args = { 'runid' : raw_args.RUNID, 'extract' : raw_args.extract }
+
+    args = { 'runid' : Path(os.getcwd()).name, 'extract' : raw_args.extract }
 
     # Check that the user has access to hpcarchive
     hpcarch_cmd = ['which','hpcarchive']
@@ -86,18 +88,16 @@ def process_args(raw_args):
     #==============
     # set arguments
     #==============
-    args['delete'] = raw_args.delete
-
-    args['store_data'] = raw_args.store_data
+    args['data'] = raw_args.data
 
     # archive project
     args['archproj'] = raw_args.archproj
 
-    # setup directory
-    if raw_args.stpdir: 
-        args['setup_dir'] = os.path.abspath(raw_args.stpdir)
-    else:
-        args['setup_dir'] = os.path.join(os.getcwd(), raw_args.RUNID)
+    setup_dir = Path(os.getcwd())
+    runid = setup_dir.name
+
+    args['runid'] = runid
+    args['setup_dir'] = setup_dir
 
     # archive name
     if raw_args.archname:
@@ -137,13 +137,6 @@ def check_archive_args(args):
             args : dict
                 A dictionary that contains the arguments
     """
-    
-    # make sure the specified setup directory exists
-    if not os.path.isdir(args['setup_dir']):
-        err_txt  = "Run directory {0} doesn't exist!\n".format(args['setup_dir'])
-        err_txt += "Please specify a valid path."
-        print(err_txt,file=sys.stderr)
-        sys.exit(1)
 
     # check if the given archive name already exists
     hpcarch_cmd = "hpcarchive -Lj -p {0} -c {1}".format(args['archproj'],args['archname']).split()
@@ -188,14 +181,6 @@ def check_extract_args(args):
                 the 'archname' field gets modified if this function is 
                 successful.
     """
-
-    # make sure that directory doesn't exist
-    if os.path.isdir(args['setup_dir']):
-        err_txt  = "{0} already exists!\n".format(args['setup_dir'])
-        err_txt += "Please clean this directory or specify a different one with --stpdir"
-        err_txt += " before attempting to extract an archive."
-        print(err_txt,file=sys.stderr)
-        sys.exit(1)
 
     # check if archive exists, and if multiple do, pick most recent
     hpcarch_cmd = "hpcarchive -Lxj -p {0} -c ^{1}$".format(args['archproj'],args['archname']).split()
@@ -315,7 +300,7 @@ def save_data_files(runid):
     data_dir = f"{runpath_root}/users/{user}/canesm_runs/{runid}/"
     return data_dir
 
-def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, store_data=False, pad_fname='PAD_FILE'):
+def archive_rundirs(runid, setup_dir, archname, archproj, data=False, pad_fname='PAD_FILE'):
     """ 
         Archive the given setup directory, and its associated source/code directory, deleting
         the archived directories once completed, if desired.
@@ -330,9 +315,6 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, store_da
                 name of resulting hpcarchive entry
             archproj : str
                 name of the hpcarhive project to archive to
-            delete : bool **optional**
-                if True, delete the directories after successfully archiving them. 
-                Defaults to ``False``.
             padd_fname : str **optional**
                 defines the name of a 'padding file' that is created if it is required
                 to meet hpcarchive's minimum archive size. Defaults to 'PAD_FILE'.
@@ -349,7 +331,7 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, store_da
         tar.add(ccrnsrc_dir, arcname=os.path.basename(ccrnsrc_dir))
 
     # check size of tar files and pad archive files if necessary
-    if store_data:
+    if data:
         print("store data as well")
         data_dir = save_data_files(runid)
         data_tarf = "{0}-data.tar".format(runid)
@@ -486,7 +468,7 @@ def extract_rundirs(runid, setup_dir, archname, archproj, store_data=False, pad_
 
     print("Setup archive extracted : Check that WRK_DIR in the environment setup file is as expected! ")
 
-    if store_data:
+    if data:
         print("Extracting data...")
         data_archname = f"{archname}_data"
         hpcarch_cmd = "hpcarchive -r . -c {0} -p {1}".format(data_archname,archproj).split()
@@ -533,21 +515,7 @@ if __name__ == '__main__':
                    " and optionally run data for the given RUNID using hpcarchive.")
     parser = argparse.ArgumentParser(description=description)
     
-    # REQUIRED
-    parser.add_argument("RUNID", action="store", 
-                help=("The runid defining what dirs are to be extracted or archived. If '--stpdir' isn't used   "+
-                      "then {0} will look for, or create, a directory matching given runid in the ".format(scrpt_name)+
-                      "current working directory. WARNING: If you are extracting data, and the runid you provide does not match the " 
-                      "original runid, you will get a prompt to change it back to the orignal if you prefer. If you do not " 
-                      "switch back to the orignal runid, this will NOT function as a run."))
-
     # OPTIONAL
-    parser.add_argument("--stpdir", metavar="SETUP_DIRECTORY", action="store", default=None,
-                help=("Path to the setup directory. If not given, assumes the desired directory "+
-                      "should be in the users current working directory, with the name of RUNID."))
-    parser.add_argument("-d","--delete",action="store_true",default=False,
-                help=("When archiving, delete the run directories after operation is successful."+
-                      " No effect when extracting."))
     parser.add_argument("-e","--extract",action="store_true",default=False,
                 help=("Instead of trying to archive the run directories for the given runid, extract "+
                       "the setup directory, and restore the source/code directory to its original location."))
@@ -561,6 +529,7 @@ if __name__ == '__main__':
                       " If not used while archiving, defaults to RUNID_USER_DATEOFARCHIVE_archtool."+
                       " If not used while extracting, defaults to looking for archives of the form RUNID_*_archtool"+
                       " and selects the one with the most recent archive date."))
+    
 
     #==========================================
     # Parse arguments and perform sanity checks
@@ -577,9 +546,6 @@ if __name__ == '__main__':
     # Archive or Extract! 
     #====================
     if extract:
-        # delete flag has no effect when extracting
-        if args['delete']: print("Delete flag ignored when extracting..")
-        del args['delete']
         extract_rundirs(pad_fname=pad_fname, **args)
     else:
         archive_rundirs(pad_fname=pad_fname, **args)
