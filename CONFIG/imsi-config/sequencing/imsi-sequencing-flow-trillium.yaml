@@ -35,18 +35,11 @@ sequencing:
             - --nodes=1
     
     canam_two_job_flow-pam-trillium:
-      inherits_from: canam_two_job_flow-drac-base
+      inherits_from: canam_two_job_flow-trillium
       jobs:
         model:
           resources:
-            machine: trillium
             directives:
             - --time=06:00:00
             - --nodes=1
             - --ntasks-per-node=192
-        postproc:
-          resources:
-            machine: trillium
-            directives:
-            - --time=02:00:00
-            - --nodes=1
