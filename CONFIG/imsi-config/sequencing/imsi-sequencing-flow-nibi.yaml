@@ -50,7 +50,7 @@ sequencing:
         model:
           resources:
             directives:
-            - --time=02:00:00
+            - --time=06:00:00
             - --nodes=1
             - --ntasks-per-node=192
             - --mem-per-cpu=0
