@@ -1,0 +1,19 @@
+components:
+  CanAM:
+    resources:
+      mpiprocs: 32
+      ompthreads: 3
+    namelists:
+      modl.dat:
+        agcm_sizes:
+          nnodex: 32
+  CanNEMO:
+    resources:
+      mpiprocs: 160
+      ompthreads: 1
+    namelists:
+      EXP00/namelist:
+        nammpp:
+          jpni: '16'
+          jpnj: '10'
+          jpnij: '160'
