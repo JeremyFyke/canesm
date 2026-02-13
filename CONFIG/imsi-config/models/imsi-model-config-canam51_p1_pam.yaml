@@ -8,6 +8,7 @@ models:
     Scientifically_validated: 'True'
     repository_tag: v5.1.6
     postproc_profile: postproc_amip_pam
+    flow: pam
     components:
       CanAM:
         input_files:
