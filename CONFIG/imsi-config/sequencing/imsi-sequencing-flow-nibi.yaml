@@ -44,7 +44,7 @@ sequencing:
             - --cpus-per-task=12
             - --mem-per-cpu=3900M
     
-    canam_two_job_flow-nibi:
+    canam_two_job_flow-pam-nibi:
       inherits_from: canam_two_job_flow-nibi
       jobs:
         model:
