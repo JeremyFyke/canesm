@@ -2,7 +2,8 @@
     "cccma-dev-exp":{
         "activity_id":[
             "CMIP",
-            "CCCma"
+            "CCCma",
+            "OMIP"
         ],
         "experiment":"Development experiments at the CCCma",
         "experiment_id": "cccma-dev-exp",
