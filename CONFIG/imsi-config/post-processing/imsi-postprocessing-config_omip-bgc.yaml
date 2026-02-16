@@ -1,6 +1,6 @@
 post-processing:
   postproc_omip-bgc:
-    inherits_from: postproc_ocean-lev-0
+    inherits_from: postproc_ocean
     file_handling:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
         # list of restart files before the very 1st year.
@@ -30,7 +30,6 @@ post-processing:
           - 1m_btrc_T
           - 1m_diad_T
           - 1ts_cfg
-          - 1m_diaptr
           - 1m_cfc_T
         # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:

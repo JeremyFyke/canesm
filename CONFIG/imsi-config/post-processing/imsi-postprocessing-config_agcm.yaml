@@ -33,7 +33,7 @@ post-processing:
       canam_diag_trac: ' BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4 '
       stat2nd: 'off'
       canam_diag_datatype: gridsig
-      classic_rtd_env_command: 'source activate py3-classic-rtd_v2'
+      classic_rtd_env_command: source activate \${CCCMA_CONDA_ENV_PATH}/py3-classic-rtd_v2
       gcmtsav: 'on'
       gcm2plus: 'on'
       wxstats: 'on'      # =on to perform diagnostics on omega (dp/dt)

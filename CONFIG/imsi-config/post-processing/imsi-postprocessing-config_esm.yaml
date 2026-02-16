@@ -2,6 +2,6 @@ post-processing:
   postproc_esm:
     inherits_from:
       - postproc_agcm
-      - postproc_ocean-lev-0
+      - postproc_ocean
     file_handling:
       with_deldiag: 1 # 0/1 -> delete diagnostic files 
