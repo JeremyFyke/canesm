@@ -39,7 +39,7 @@ experiments:
             namsbc_apr:
               sn_apr:  '''apr''       ,    6  ,  ''SLP''       ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''''
             namsbc_rnf:
-              sn_rnf:  '''runoffs''   ,   -1  ,  ''runoff''    ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''''
+              sn_rnf:  '''runoffs''   ,   -1  ,  ''runoff''    ,   .false.  , .false. , ''yearly''  , '''' , ''''    , '''''
               sn_cnf:  '''runoffs''   ,    0  ,  ''riv_mask''  ,   .false.  , .true.  , ''yearly''  , '''' , ''''    , '''''
             namsbc_ssr:
               sn_sss:  '''sss_data''  ,   -1  ,  ''salinity''  ,   .true.   , .true.  , ''yearly''  , '''' , ''''    , '''''

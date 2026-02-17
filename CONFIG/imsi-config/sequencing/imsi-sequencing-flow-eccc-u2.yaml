@@ -60,7 +60,7 @@ sequencing:
           resources:
             <<: *ppp6_resources
             wallclock: '240'
-        convert_agcm_data_format: 
+        convert_agcm_data_format:
           resources:
             <<: *ppp6_resources
         regrid_fst2nc:
@@ -91,6 +91,9 @@ sequencing:
           resources:
             <<: *ppp6_resources
         netcdf_conv:
+          resources:
+            <<: *ppp6_resources
+        cmorization:
           resources:
             <<: *ppp6_resources
         archive_data:
@@ -162,6 +165,9 @@ sequencing:
           resources:
             <<: *ppp6_resources
         netcdf_conv:
+          resources:
+            <<: *ppp6_resources
+        cmorization:
           resources:
             <<: *ppp6_resources
         archive_data:
@@ -347,6 +353,9 @@ sequencing:
         netcdf_conv:
           resources:
             <<: *ppp5_resources
+        cmorization:
+          resources:
+            <<: *ppp5_resources
         archive_data:
           resources:
             <<: *ppp5_resources
@@ -416,6 +425,9 @@ sequencing:
           resources:
             <<: *ppp5_resources
         netcdf_conv:
+          resources:
+            <<: *ppp5_resources
+        cmorization:
           resources:
             <<: *ppp5_resources
         archive_data:
