@@ -1,4 +1,12 @@
+- 2026-02-17: Add support for PAM.
+
+- 2026-02-06: change imsi-config files to work with imsi v0.8.
+
+- 2026-01-19: add config files to support DRAC Rorqual and Nibi with imsi v0.7. Also added a 
+                new postproc_profile for GHAN radiative diagnostics.
+
 - 2025-09-18: imsi-config JSON files updated to support running CanESM on Trillium using imsi v0.3b.
+
 - 2025-09-18: Added support for running CanESM on DRAC Trillium with imsi v0.7
 
 - 2024-07-04: NEMO rebuild and history save lists were collapsed into single lists formatted like
