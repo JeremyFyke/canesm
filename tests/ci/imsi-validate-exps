@@ -1,10 +1,8 @@
 #!/bin/bash
 #
-#   IMSI VALIDATE EXPS CI
+#   IMSI VALIDATE MODELS AND EXPERIMENTS CI
 #
 #   This script runs imsi validate on each experiment and supported model.
-#   Presently the lists have to be updated manually but we should
-#   replace with dynamic population or a 'validate all' type of functionality
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 set -e
