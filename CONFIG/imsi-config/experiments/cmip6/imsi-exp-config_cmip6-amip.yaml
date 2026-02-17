@@ -1,7 +1,7 @@
 experiments:
   cmip6-amip:
     experiment_id: amip
-    subexperiment_id: none
+    #subexperiment_id: none
     activity_id: CMIP
     mip_era: CMIP6
     inherits_from: ''
