@@ -2,6 +2,7 @@ post-processing:
   postproc_common:
     inherits_from: ''
     with_postprocessing: 1
+    stop_when_postproc_fails: 1
     float1: 'on'
     netcdf_conversion:
       with_netcdf_conv: '1'             # whether or not to run cmorization
