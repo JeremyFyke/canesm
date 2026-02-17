@@ -13,5 +13,22 @@ source ./tests/ci/ci.conf
 #activate imsi env
 source ${IMSI_VENV}/bin/activate
 
-# use all-experiments functionality for complete coverage
-imsi validate --imsi-config-path $REPO_PATH/imsi-config all-experiments
+# list of model|experiment pairs
+#   - discard the first line (contains repo src information)
+info=$( imsi list models --with-supports --plain --repo-path=$REPO_PATH)
+modex="$(echo "$info" | tail -n +2)"
+
+# Validate for each model-experiment pair
+#   - model validation must be called separately
+checked=""
+for pair in $modex; do
+  model=${pair%%|*}
+  experiment=${pair#*|}
+  if [[ "$checked" != *"$model"* ]]; then
+    # validate the model (if not done yet)
+    imsi validate --imsi-config-path=$REPO_PATH/imsi-config model $model
+    checked+="$model"
+  fi
+  # validate experiment
+  imsi validate --imsi-config-path=$REPO_PATH/imsi-config experiment $experiment $model
+done
