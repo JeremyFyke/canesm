@@ -124,6 +124,15 @@ sequencing:
             processors: '2'
             mpiprocs: ''
             ompthreads: ''
+        cmorization:
+          resources:
+            catchup: '9'
+            memory: 6GB
+            wallclock: '30'
+            nodes: ''
+            processors: '2'
+            mpiprocs: ''
+            ompthreads: ''
         archive_data:
           resources:
             memory: 2GB
@@ -237,6 +246,15 @@ sequencing:
           resources:
             memory: 16GB
             wallclock: '120'
+            nodes: ''
+            processors: '2'
+            mpiprocs: ''
+            ompthreads: ''
+        cmorization:
+          resources:
+            catchup: '9'
+            memory: 6GB
+            wallclock: '30'
             nodes: ''
             processors: '2'
             mpiprocs: ''
