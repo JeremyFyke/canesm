@@ -53,6 +53,7 @@ sequencing:
         split_ocean_files: *ppp8_resources
         canproc_diag: *ppp8_resources
         netcdf_conv: *ppp8_resources
+        cmorization: *ppp8_resources
         archive_data: *ppp8_resources
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
@@ -110,6 +111,7 @@ sequencing:
         split_agcm_files: *ppp8_resources
         canproc_diag: *ppp8_resources
         netcdf_conv: *ppp8_resources
+        cmorization: *ppp8_resources
         archive_data: *ppp8_resources
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
@@ -172,6 +174,33 @@ sequencing:
         clean_exp_workspace: *ppp8_resources
         clean_loop_files: *ppp8_resources
 
+    cannemo_dada_split_job_flow-hall8:
+      inherits_from: cannemo_split_job_flow
+      base_flow: cannemo_dada_split_job_flow
+      jobs:
+        dada_wait: *ppp8_resources
+        dada_run_prep: *ppp8_resources
+        model_run:
+          resources:
+            memory: 1200GB
+            wallclock: '180'
+            processors: '512'
+            model_run_commands: *cannemo_split_job_flow
+            machine: conrad
+            queue: development
+        rebuild_ocean_tiles: *ppp8_resources
+        canproc_runtime_diag: *ppp8_resources
+        ocean_runtime_diag: *ppp8_resources
+        ocean_diag: *ppp8_resources
+        split_ocean_files: *ppp8_resources
+        canproc_diag: *ppp8_resources
+        netcdf_conv: *ppp8_resources
+        archive_data: *ppp8_resources
+        clean_run_files: *ppp8_resources
+        netcdf_concat: *ppp8_resources
+        clean_exp_workspace: *ppp8_resources
+        clean_loop_files: *ppp8_resources
+
     canesm_split_job_flow-hall7:
       inherits_from: canesm_split_job_flow
       jobs:
@@ -199,6 +228,7 @@ sequencing:
         split_ocean_files: *ppp7_resources
         canproc_diag: *ppp7_resources
         netcdf_conv: *ppp7_resources
+        cmorization: *ppp7_resources
         archive_data: *ppp7_resources
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
@@ -250,6 +280,7 @@ sequencing:
         split_agcm_files: *ppp7_resources
         canproc_diag: *ppp7_resources
         netcdf_conv: *ppp7_resources
+        cmorization: *ppp7_resources
         archive_data: *ppp7_resources
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
@@ -287,6 +318,33 @@ sequencing:
       inherits_from: cannemo_split_job_flow
       base_flow: cannemo_split_job_flow
       jobs:
+        model_run:
+          resources:
+            memory: 1200GB
+            wallclock: '180'
+            processors: '512'
+            model_run_commands: *cannemo_split_job_flow
+            machine: moira
+            queue: development
+        rebuild_ocean_tiles: *ppp7_resources
+        canproc_runtime_diag: *ppp7_resources
+        ocean_runtime_diag: *ppp7_resources
+        ocean_diag: *ppp7_resources
+        split_ocean_files: *ppp7_resources
+        canproc_diag: *ppp7_resources
+        netcdf_conv: *ppp7_resources
+        archive_data: *ppp7_resources
+        clean_run_files: *ppp7_resources
+        netcdf_concat: *ppp7_resources
+        clean_exp_workspace: *ppp7_resources
+        clean_loop_files: *ppp7_resources
+
+    cannemo_dada_split_job_flow-hall7:
+      inherits_from: cannemo_split_job_flow
+      base_flow: cannemo_dada_split_job_flow
+      jobs:
+        dada_wait: *ppp7_resources
+        dada_run_prep: *ppp7_resources
         model_run:
           resources:
             memory: 1200GB
