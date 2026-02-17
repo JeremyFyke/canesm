@@ -3,6 +3,8 @@ post-processing:
     inherits_from: postproc_ocean
     runtime_diagnostics:
       nemo_carbon: 'off'  # switch to turn off/on CMOC or CanOE (depends on the nemo_config)
+    netcdf_conversion:
+      ncconv_tabs2conv: 3hr SIday SImon | Ofx Oclim Oday Omon Oyr
     file_handling:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
         # list of restart files before the very 1st year.
