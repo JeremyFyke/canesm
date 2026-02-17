@@ -43,3 +43,9 @@ sequencing:
             - --time=06:00:00
             - --nodes=1
             - --ntasks-per-node=192
+        postproc:
+          resources:
+            machine: trillium
+            directives:
+            - --time=03:00:00
+            - --nodes=1
