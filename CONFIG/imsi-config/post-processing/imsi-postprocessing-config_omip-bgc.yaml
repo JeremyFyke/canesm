@@ -61,6 +61,4 @@ post-processing:
           - 1ts_cfg.nc
           - domain_cfg.nc
           - 1m_diaptr.nc
-          - 1m_btrc_t.nc
-          - 1m_diad_t.nc
           - 1m_cfc_t.nc
