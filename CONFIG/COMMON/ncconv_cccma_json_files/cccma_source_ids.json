@@ -80,6 +80,83 @@
         "source_id":"CanESM5-3",
         "source":"CanESM5-3"
     },
+    "CanESM5-3-HR":{
+        "activity_participation":[
+            "C4MIP",
+            "CDRMIP",
+            "CFMIP",
+            "CMIP",
+            "CORDEX",
+            "DAMIP",
+            "DCPP",
+            "DynVarMIP",
+            "FAFMIP",
+            "GMMIP",
+            "GeoMIP",
+            "ISMIP6",
+            "LS3MIP",
+            "LUMIP",
+            "OMIP",
+            "PAMIP",
+            "RFMIP",
+            "SIMIP",
+            "ScenarioMIP",
+            "VIACSAB",
+            "VolMIP"
+        ],
+        "cohort":[
+            "Registered"
+        ],
+        "institution_id":[
+            "CCCma"
+        ],
+        "label":"CanESM5-3-HR",
+        "label_extended":"CanESM5-3-HR",
+        "license_info":{
+            "exceptions_contact":"@ec.gc.ca <- f.cccma.info-info.ccmac.f",
+            "history":"",
+            "id":"CC BY 4.0",
+            "license":"Creative Commons Attribution 4.0 International (CC BY 4.0; https://creativecommons.org/licenses/by/4.0/)",
+            "url":"https://creativecommons.org/licenses/by/4.0/"
+        },
+        "model_component":{
+            "aerosol":{
+                "description":"interactive",
+                "native_nominal_resolution":"500 km"
+            },
+            "atmos":{
+                "description":"CanAM5.3 (T63L49 native atmosphere, T63 Linear Gaussian Grid; 128 x 64 longitude/latitude; 49 levels; top level 1 hPa)",
+                "native_nominal_resolution":"500 km"
+            },
+            "atmosChem":{
+                "description":"specified oxidants for aerosols",
+                "native_nominal_resolution":"500 km"
+            },
+            "land":{
+                "description":"CLASSIC1.5",
+                "native_nominal_resolution":"500 km"
+            },
+            "landIce":{
+                "description":"specified ice sheets",
+                "native_nominal_resolution":"500 km"
+            },
+            "ocean":{
+                "description":"NEMO4.2 (eORCA025 tripolar grid 0.25 deg ; 1206 x 1440 longitude/latitude; 74 vertical levels; top grid cell 0-1.0m)",
+                "native_nominal_resolution":"25 km"
+            },
+            "ocnBgchem":{
+                "description":"Canadian Model of Ocean Carbon (CMOC) with OMIP prescribed carbon chemistry",
+                "native_nominal_resolution":"25 km"
+            },
+            "seaIce":{
+                "description":"SI3",
+                "native_nominal_resolution":"25 km"
+            }
+        },
+        "release_year":"2026",
+        "source_id":"CanESM5-3-HR",
+        "source":"CanESM5-3-HR"
+    },
     "CanESM5-3-PAM":{
         "activity_participation":[
             "CMIP",

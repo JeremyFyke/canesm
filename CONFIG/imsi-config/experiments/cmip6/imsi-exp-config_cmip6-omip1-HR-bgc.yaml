@@ -1,0 +1,22 @@
+experiments:
+  cmip6-omip1-HR-bgc:
+    description: 'CCCma omip1 experiment for CanESM6, high resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
+    inherits_from: 'cmip6-omip1-HR'
+    supported_models:
+      - cannemo53-HR_p1-CMOC
+      - cannemo53-HR_p1-CANOE
+    postproc_profile: postproc_omip-bgc
+    components:
+      CanNEMO:
+        namelists:
+          namelist_trc_cfg: {}
+          namelist_trc_ref: {}
+          namelist_top_cfg:
+            namtrc:
+              ln_cfc11: .true.
+              ln_cfc12: .true.
+              ln_sf6: .true.      
+        input_files:
+          cfc.dat: krr000_nemo_cfc_atmhist.dat
+        output_files:
+          ${runid}_1m_*[0-9]_*[0-9]*_cfc_T.nc: \${model}1m_cfc_t.nc
