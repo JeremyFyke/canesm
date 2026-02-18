@@ -37,7 +37,7 @@ variables:
 
     # do not run if merge request is in draft state
     # - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE =~ /^Draft:/'
-    #   when: never 
+    #   when: never
 
     # run on merge request, as long as not in Draft
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
