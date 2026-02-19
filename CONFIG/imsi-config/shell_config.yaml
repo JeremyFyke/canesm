@@ -6,6 +6,8 @@ shell_config:
   RUNID: '{{runid}}'
   parent_runid: '{{parent_runid}}'
   parent_branch_time: '{{parent_branch_time}}'
+  parent_archive_user: '{{parent_archive_user}}'
+  parent_archive_class: '{{parent_archive_class}}'
   model_type: '{{model_type}}'
   config: '{{model_type}}'
   WRK_DIR: '{{work_dir}}'
@@ -29,3 +31,4 @@ shell_config:
   model: '{{model_filename_prefix}}'
   model_rs: '{{model_rs_filename_prefix}}'
   IMSI_VENV: '{{imsi_venv}}'
+  SEQ_EXP_HOME: '{{work_dir}}/sequencer'
