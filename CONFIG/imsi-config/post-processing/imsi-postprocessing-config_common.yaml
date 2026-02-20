@@ -8,7 +8,7 @@ post-processing:
       variant_label: r1\${variant_id}
       override_source_id: ''
       override_activity_id: ''
-      override_experiment_id: ''
+      override_experiment_id: 'cccma-dev-exp'
       override_subexperiment_id: ''
       add_cccma_vars: '0'
       with_dump_nc: 0
