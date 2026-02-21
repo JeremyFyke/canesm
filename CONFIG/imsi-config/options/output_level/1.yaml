@@ -22,6 +22,7 @@ components:
       1m_grid_V_ar6: ${model}1m_grid_v_ar6
       1m_grid_W_ar6: ${model}1m_grid_w_ar6
       ${runid}_1m_*[0-9]_*[0-9]_scalar_ar6.nc: ${model}1m_scalar_ar6.nc
+      ${runid}_1d_*[0-9]_*[0-9]_scalar_ar6.nc: ${model}1d_scalar_ar6.nc
       1d_grid_T_ar6: ${model}1d_grid_t_ar6
       1d_grid_U_ar6: ${model}1d_grid_u_ar6
       1d_grid_V_ar6: ${model}1d_grid_v_ar6
