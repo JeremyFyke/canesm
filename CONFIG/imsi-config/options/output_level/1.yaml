@@ -12,8 +12,6 @@ components:
       mesh_mask: ${model}mesh_mask
       tiled_nemors: ${model_rs}tiled_nemors
       domain_cfg.nc: ${model}domain_cfg.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: ${model}1m_btrc_t.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: ${model}1m_diad_t.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}1m_grid_t_ar6.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_U_ar6.nc: ${model}1m_grid_u_ar6.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_V_ar6.nc: ${model}1m_grid_v_ar6.nc
@@ -37,8 +35,6 @@ postproc:
         - 1m_grid_v.nc+months_gs
         - 1m_grid_w.nc+months_gs
         - 1m_icemod.nc+months_gs
-        - 1m_btrc_t.nc+months_gs
-        - 1m_diad_t.nc+months_gs
         - mesh_mask.nc+months_gs
         - 1m_scalar.nc+months_gs
         - 1ts_cfg.nc+months_gs
@@ -63,8 +59,6 @@ postproc:
         - 1y_heat_budget
         - 1y_mass_budget
         - 1ts_cfg
-        - 1m_btrc_T
-        - 1m_diad_T
         - 1m_grid_T_ar6
         - 1m_grid_U_ar6
         - 1m_grid_V_ar6
@@ -81,8 +75,6 @@ postproc:
         - 1m_icemod
         - 1m_scalar
         - 1ts_cfg
-        - 1m_btrc_t
-        - 1m_diad_t
         - 1m_diaptr
         - 1m_grid_t_ar6
         - 1m_grid_u_ar6
@@ -101,8 +93,6 @@ postproc:
         - 1m_grid_v.nc
         - 1m_grid_w.nc
         - 1m_icemod.nc
-        - 1m_btrc_t.nc
-        - 1m_diad_t.nc
         - 1m_scalar.nc
         - 1ts_cfg.nc
         - 1y_heat_budget.nc
