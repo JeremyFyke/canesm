@@ -20,28 +20,4 @@
         "ok_min_mean_abs": "", 
         "ok_max_mean_abs": ""
     },
-    "zos": {
-        "CMOR table" : "Oday",
-        "CCCma TS var name": " sossheig sshtot ",
-        "CCCma diag file": "1d_grid_t 1d_scalar",
-        "CCCma optional deck": "sub_timeseries",
-        "CCCma units": " m ",
-        "CCCma hist file": " 1d_grid_t (sossheig) 1d_scalar (sshtot) ",
-        "frequency": "day", 
-        "modeling_realm": "ocean", 
-        "standard_name": "sea_surface_height_above_geoid", 
-        "units": "m", 
-        "cell_methods": "area: mean where sea time: mean", 
-        "cell_measures": "area: areacello", 
-        "long_name": "Sea Surface Height Above Geoid", 
-        "comment": "This is the dynamic sea level, so should have zero global area mean. It should not include inverse barometer depressions from sea ice.", 
-        "dimensions": "longitude latitude time", 
-        "out_name": "zos", 
-        "type": "real", 
-        "positive": "", 
-        "valid_min": "", 
-        "valid_max": "", 
-        "ok_min_mean_abs": "", 
-        "ok_max_mean_abs": ""
-    }
 }
