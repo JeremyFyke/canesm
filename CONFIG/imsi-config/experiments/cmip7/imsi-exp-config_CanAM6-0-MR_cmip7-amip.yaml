@@ -20,7 +20,7 @@ experiments:
       - CanAM6-0-MR_p1
       - CanAM6-0-MR-phy51c_p1
       - CanAM6-0-MR-C_p1
-    postproc_profile: postproc_amip
+    postproc_profile: postproc_amip-cmip7
     components:
       CanAM:
         namelists:
