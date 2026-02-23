@@ -1,0 +1,8 @@
+machines:
+  ppp8:
+    inherits_from: conrad
+    nodename_regex: ppp8.*
+    resources:
+      cores_per_node: 256
+      mem_per_node: 700GB
+      max_mem_per_node: 700GB

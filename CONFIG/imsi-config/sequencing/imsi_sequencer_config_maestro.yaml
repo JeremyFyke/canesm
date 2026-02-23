@@ -3,11 +3,15 @@ sequencing:
     # Information to be used in setup/config maestro (along with others)
     maestro:
       supported_machines:
-        - robert
-        - underhill
-        - ppp5
-        - ppp6
-        - hpcr-vis
+      - robert
+      - underhill
+      - ppp5
+      - ppp6
+      - hpcr-vis
+      - moira
+      - conrad
+      - ppp7
+      - ppp8
       SEQ_EXP_HOME: '{{work_dir}}/sequencer'
       baseflows:
         ESM:
@@ -30,6 +34,13 @@ sequencing:
             flow_definitions:
               canesm: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/canesm_flow.xml'
               model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/model_flow.xml'
+              postproc: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/omip_postproc_flow.xml'
+        OMIP-DADA:
+          cannemo_dada_split_job_flow:
+            maestro_defaults_src: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi'
+            flow_definitions:
+              canesm: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/canesm_flow.xml'
+              model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/dada_model_flow.xml'
               postproc: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/omip_postproc_flow.xml'
       experiment.cfg: 
         MAESTRO_CLEAN_TMPDIRS: 1
