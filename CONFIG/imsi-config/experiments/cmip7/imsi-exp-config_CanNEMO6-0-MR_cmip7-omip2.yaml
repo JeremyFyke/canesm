@@ -22,35 +22,22 @@ experiments:
         namelists:
           namelist_cfg:
             namsbc_blk:
-              sn_qsr:  '''qsr''       ,           3         , ''rsds'',     .true.    ,
-                .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
-              sn_tair: '''tair10m''   ,           3      ,    ''-tas'' ,     .true.    ,
-                .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
-              sn_humi: '''humi10m''   ,           3      ,    ''-huss'',     .true.    ,
-                .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
-              sn_prec: '''precip''    ,           3      ,    ''tprc'',     .true.    ,
-                .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
-              sn_wndi: '''uwnd10m''   ,           3      ,    ''-uas'' ,     .true.    ,
-                .false. , ''yearly''  , ''weights_bic3'' , ''Uwnd'', '''''
-              sn_wndj: '''vwnd10m''   ,           3      ,    ''-vas'' ,     .true.    ,
-                .false. , ''yearly''  , ''weights_bic3'' , ''Vwnd'', '''''
-              sn_qlw:  '''qlw''       ,           3      ,    ''rlds'',     .true.    ,
-                .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
-              sn_snow: '''snow''      ,           3      ,    ''prsn'',     .true.    ,
-                .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''''
-              sn_slp:  '''slp''       ,           3      ,    ''-psl'' ,     .true.    ,
-                .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_qsr:  ' ''qsr''       ,           3      ,    ''rsds''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_tair: ' ''tair10m''   ,           3      ,    ''-tas''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_humi: ' ''humi10m''   ,           3      ,    ''-huss''   ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_prec: ' ''precip''    ,           3      ,    ''tprc''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_wndi: ' ''uwnd10m''   ,           3      ,    ''-uas''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bic3'' , ''Uwnd'', '''' '
+              sn_wndj: ' ''vwnd10m''   ,           3      ,    ''-vas''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bic3'' , ''Vwnd'', '''' '
+              sn_qlw:  ' ''qlw''       ,           3      ,    ''rlds''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_snow: ' ''snow''      ,           3      ,    ''prsn''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_slp:  ' ''slp''       ,           3      ,    ''-psl''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
             namsbc_apr:
-              sn_apr:  ' ''apr''      ,           3      ,    ''-psl'' ,     .true.    ,
-                .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_apr:  ' ''apr''       ,           3      ,    ''-psl''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
             namsbc_rnf:
-              sn_rnf:  '''runoffs''   ,          -1      ,    ''runoff'',   .true.    ,
-                .true.  , ''yearly''  , ''''             , ''''    , '''' '
-              sn_cnf:  '''runoffs''   ,           0      ,    ''riv_mask'', .false.   ,
-                .true.  , ''yearly''  , ''''             , ''''    , '''' '
+              sn_rnf:  ' ''runoffs''   ,          -1      ,    ''runoff''  ,  .false. ,  .true.  , ''yearly''  , ''''             , ''''    , '''' '
+              sn_cnf:  ' ''runoffs''   ,           0      ,    ''riv_mask'',  .false. ,  .true.  , ''yearly''  , ''''             , ''''    , '''' '
             namsbc_ssr:
-              sn_sss:  '''sss_data''  ,         -1       ,    ''sos''     , .true.   , 
-                .true.  , ''yearly''  , ''weights_bil4'' , ''''    , '''''
+              sn_sss:  ' ''sss_data''  ,          -1      ,    ''sos''     ,  .true.  ,  .true.  , ''yearly''  , ''weights_bil4'' , ''''    , '''' '
         input_files:
           apr_yCurrentYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
           apr_yNextYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc

@@ -1377,5 +1377,62 @@
         "sub_experiment_id":[
              "none"
         ]
+    },
+    "omip1":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
+        ],
+        "experiment":"OMIP experiment forced by Large and Yeager (CORE-2, NCEP) atmospheric data set and initialized with observed physical and biogeochemical ocean data",
+        "experiment_id": "omip1",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical",
+            "piControl",
+            "piControl-spinup"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+    "cccma-jra3q":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
+        ],
+        "experiment":"Ocean-only simulation forced with JRA-3Q atmosphere.",
+        "experiment_id": "cccma-jra3q",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical",
+            "piControl",
+            "piControl-spinup"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+    "cccma-dada":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
+        ],
+        "experiment":"Ocean-only simulation forced with ESM atmosphere.",
+        "experiment_id": "cccma-dada",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical",
+            "piControl",
+            "piControl-spinup"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
     }
 }
