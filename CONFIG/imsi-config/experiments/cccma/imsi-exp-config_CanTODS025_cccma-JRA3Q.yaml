@@ -1,0 +1,95 @@
+experiments:
+  CanTODS025_cccma-JRA3Q:
+    description: 'CCCma CanTODS experiment with 1/4-degree ocean on modified eORCA025 grid (boundaries at 32N in the Pacific and 26N in the Atlantic. Ocean-only simulation with JRA-3Q atmospheric forcing and GLORYS boundary conditions spanning 1993-2009.'
+    experiment_id: cccma-jra3q
+    subexperiment_id: none
+    activity_id: OMIP
+    mip_era: CMIP6
+    inherits_from: 'CanNEMO6-0-HR_cmip6-omip1'
+    start_time: '1993'
+    end_time: '2020'
+    model_type: OMIP
+    supported_models:
+      - CanTODS025_p1
+    postproc_profile: postproc_omip
+    components:
+      CanNEMO:
+        namelists:
+          namelist_cfg:
+            namsbc:
+              nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
+            namsbc_blk:
+              rn_zqt: "2."  # heights of atmospheric variables
+              rn_zU: "10."
+              sn_wndi: '''uwnd'',    1 , ''ugrd10m-hgt-fc-gauss'',     .true. , .false. , ''yearly''  , ''weights_bicubic_cantods025'',    ''U'' , '''''
+              sn_wndj: '''vwnd'',    1 , ''vgrd10m-hgt-fc-gauss'',     .true. , .false. , ''yearly''  , ''weights_bicubic_cantods025'',    ''V'' , '''''
+              sn_qsr: '''qsr'',     1 , ''dswrf1have-sfc-fc-gauss'',  .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_qlw: '''qlw'',     1 , ''dlwrf1have-sfc-fc-gauss'',  .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_tair: '''tair'',    1 , ''tmp2m-hgt-fc-gauss'',       .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_humi: '''humi'',    1 , ''spfh2m-hgt-fc-gauss'',      .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_prec: '''precip'',  1 , ''tprate1have-sfc-fc-gauss'', .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_snow: '''snow'',    1 , ''tsrwe1have-sfc-fc-gauss'',  .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+              sn_slp: '''slp'',     1 , ''prmsl-msl-fc-gauss'',       .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+            namsbc_apr:
+              sn_apr: '''apr'',     1 , ''prmsl-msl-fc-gauss'',       .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
+            namsbc_rnf:
+              sn_rnf: '''runoffs'' ,        3   , ''fout''     ,   .true.    , .false.  , ''yearly''  , '''', '''', '''''
+              sn_cnf: '''runoff_mask.nc'',  0   , ''fout''     ,   .false.    , .true.  , ''yearly''  , '''', '''', '''''
+              sn_dep_rnf: '''runoffs'' ,        0.  , ''rodepth''  ,   .false.    , .true.  , ''yearly''  , '''', '''', '''''
+            namtsd:
+              sn_tem: '''data_1m_temperature'',  -12 , ''conservative_temperature'' ,  .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
+              sn_sal: '''data_1m_salinity'',               -12 , ''preformed_salinity'' ,      .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
+        input_files:
+          apr_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
+          apr_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
+          apr_yPrevYear.nc: jra3q-P_y\${forcing_year_minus1}.nc
+          data_1m_temperature.nc: unar_cantods025_a26np32n_temperature_ic_glorys12_y1993m01.nc
+          data_1m_salinity.nc: unar_cantods025_a26np32n_salinity_ic_glorys12_y1993m01.nc
+          humi_yCurrentYear.nc: jra3q-Q2m_y\${forcing_year}.nc
+          humi_yNextYear.nc: jra3q-Q2m_y\${forcing_year_plus1}.nc
+          humi_yPrevYear.nc: jra3q-Q2m_y\${forcing_year_minus1}.nc
+          # NOTE: THE BOUNDARIES ARE CURRENTLY SET UP TO USE EOS80 T & S, not TEOS10
+          # SINCE THE NAMELIST USES THE SAME VARIABLE NAME, THIS CANNOT BE CHANGED EASILY
+          # ENSURE CORRECT VARIABLES ARE USED IN NAMELIST_CFG
+          obc_atl_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_A26N_cantods025_y\${forcing_year}.nc
+          obc_atl_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_A26N_cantods025_y\${forcing_year_plus1}.nc
+          obc_atl_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_A26N_cantods025_y\${forcing_year_minus1}.nc
+          obc_pac_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year}.nc
+          obc_pac_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_plus1}.nc
+          obc_pac_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_minus1}.nc
+          precip_yCurrentYear.nc: jra3q-total_precip_y\${forcing_year}.nc
+          precip_yNextYear.nc: jra3q-total_precip_y\${forcing_year_plus1}.nc
+          precip_yPrevYear.nc: jra3q-total_precip_y\${forcing_year_minus1}.nc
+          qlw_yCurrentYear.nc: jra3q-long_y\${forcing_year}.nc
+          qlw_yNextYear.nc: jra3q-long_y\${forcing_year_plus1}.nc
+          qlw_yPrevYear.nc: jra3q-long_y\${forcing_year_minus1}.nc
+          qsr_yCurrentYear.nc: jra3q-solar_y\${forcing_year}.nc
+          qsr_yNextYear.nc: jra3q-solar_y\${forcing_year_plus1}.nc
+          qsr_yPrevYear.nc: jra3q-solar_y\${forcing_year_minus1}.nc
+          restart_ice_in.nc: cantods4-jra3qrep1993x5_00315360_restart_ice.nc
+          runoff_mask.nc: jra3q_runoff_mask.nc
+          runoffs.nc: jra3q_runoff_mask.nc
+          runoffs_yCurrentYear.nc: jra3q_runoff-remapped_y\${forcing_year}.nc
+          runoffs_yNextYear.nc: 'jra3q_runoff-remapped_y\${forcing_yeari_plus1}.nc na'
+          runoffs_yPrevYear.nc: 'jra3q_runoff-remapped_y\${forcing_year_minus1}.nc na'
+          slp_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
+          slp_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
+          slp_yPrevYear.nc: jra3q-P_y\${forcing_year_minus1}.nc
+          snow_yCurrentYear.nc: jra3q-snow_y\${forcing_year}.nc
+          snow_yNextYear.nc: jra3q-snow_y\${forcing_year_plus1}.nc
+          snow_yPrevYear.nc: jra3q-snow_y\${forcing_year_minus1}.nc
+          tair_yCurrentYear.nc: jra3q-T2m_y\${forcing_year}.nc
+          tair_yNextYear.nc: jra3q-T2m_y\${forcing_year_plus1}.nc
+          tair_yPrevYear.nc: jra3q-T2m_y\${forcing_year_minus1}.nc
+          uwnd_yCurrentYear.nc: jra3q-U10_y\${forcing_year}.nc
+          uwnd_yNextYear.nc: jra3q-U10_y\${forcing_year_plus1}.nc
+          uwnd_yPrevYear.nc: jra3q-U10_y\${forcing_year_minus1}.nc
+          vwnd_yCurrentYear.nc: jra3q-V10_y\${forcing_year}.nc
+          vwnd_yNextYear.nc: jra3q-V10_y\${forcing_year_plus1}.nc
+          vwnd_yPrevYear.nc: jra3q-V10_y\${forcing_year_minus1}.nc
+          weights_bicubic_cantods025.nc: weights_bicubic_jra3q-2-eorca025.nc
+          weights_bilinear_cantods025.nc: weights_bilinear_jra3q-2-eorca025.nc
+        forcing:
+          atmos_forcing:
+            iaf_year_offset: '1992'
+            iaf_loop_year: '2020'

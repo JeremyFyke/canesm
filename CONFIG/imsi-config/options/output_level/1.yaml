@@ -12,8 +12,6 @@ components:
       mesh_mask: ${model}mesh_mask
       tiled_nemors: ${model_rs}tiled_nemors
       domain_cfg.nc: ${model}domain_cfg.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: ${model}1m_btrc_t.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: ${model}1m_diad_t.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}1m_grid_t_ar6.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_U_ar6.nc: ${model}1m_grid_u_ar6.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_V_ar6.nc: ${model}1m_grid_v_ar6.nc
@@ -25,19 +23,18 @@ components:
       ${runid}_3h_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}3h_grid_t_ar6.nc
 postproc:
   nemo_diagnostics:
-    output_level: 1
+    output_level: 1 #NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
     nemo_calc_diag: 1
     nemo_data_si_nomask: ukrr_nemo4_eorca1_si_nomask.nc
   file_handling:
-    lists:
+    lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+      # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
       canesm_dump_hist_suffix_list_ocean:
         - 1m_grid_t.nc+months_gs
         - 1m_grid_u.nc+months_gs
         - 1m_grid_v.nc+months_gs
         - 1m_grid_w.nc+months_gs
         - 1m_icemod.nc+months_gs
-        - 1m_btrc_t.nc+months_gs
-        - 1m_diad_t.nc+months_gs
         - mesh_mask.nc+months_gs
         - 1m_scalar.nc+months_gs
         - 1ts_cfg.nc+months_gs
@@ -62,8 +59,6 @@ postproc:
         - 1y_heat_budget
         - 1y_mass_budget
         - 1ts_cfg
-        - 1m_btrc_T
-        - 1m_diad_T
         - 1m_grid_T_ar6
         - 1m_grid_U_ar6
         - 1m_grid_V_ar6
@@ -80,8 +75,6 @@ postproc:
         - 1m_icemod
         - 1m_scalar
         - 1ts_cfg
-        - 1m_btrc_t
-        - 1m_diad_t
         - 1m_diaptr
         - 1m_grid_t_ar6
         - 1m_grid_u_ar6
@@ -93,14 +86,13 @@ postproc:
         - 1m_scalar_ar6
       nemo_diag_file_1y_suffix_list:
         - 1y_grid_t_ar6
+      # indicates history file suffixes to remove after diagnostics are done
       mdeleteHIST_suffix_list_ocean:
         - 1m_grid_t.nc
         - 1m_grid_u.nc
         - 1m_grid_v.nc
         - 1m_grid_w.nc
         - 1m_icemod.nc
-        - 1m_btrc_t.nc
-        - 1m_diad_t.nc
         - 1m_scalar.nc
         - 1ts_cfg.nc
         - 1y_heat_budget.nc
