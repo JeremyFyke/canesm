@@ -78,7 +78,9 @@ mkdir -p $RUNPATH
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set inherited variables
 #~~~~~~~~~~~~~~~~~~~~~~~~~
-run_namelist_dir=${WRK_DIR}/config/namelists
+agcm_namelist_dir=${WRK_DIR}/config/CanAM/namelists
+cpl_namelist_dir=${WRK_DIR}/config/CanCPL/namelists
+nemo_namelist_dir=${WRK_DIR}/config/CanNEMO/namelists
 
 # parent information is taken from canesm.cfg file but can be overwritten below
 runid_in=${override_restart_runid:-$parent_runid}       # Parent runid to be used as restart
@@ -214,10 +216,10 @@ if (( save_agcm_files == 1 )); then
         cd ${agcm_restart_out}
 
         # pull in RS (AGCM) file
-        cp ../mc_${runid_in}_${date_in}_rs_nmf ${agcm_restart_identifier}_OLDRS
+        cp ../mc_${runid_in}_${date_in}_rs_nmf OLDRS
 
         # pull in TS (CTEM) file
-        cp ../mc_${runid_in}_${date_in}_ts_nmf ${agcm_restart_identifier}_OLDTS
+        cp ../mc_${runid_in}_${date_in}_ts_nmf OLDTS
 
         # If explicitly asked for, we try to access the namelists from the parent runid 
         #   - note: if not asked for, we only pull in the _required_ files 
@@ -225,7 +227,7 @@ if (( save_agcm_files == 1 )); then
             for nl_file in "${agcm_restart_namelists_to_use[@]}"; do
                 # need to convert to lower name due to access/save behaviour that lowercases all letters
                 nl_file_lower=$(echo $nl_file | tr '[:upper:]' '[:lower:]')
-                nl_file_in_restart_bundle=${agcm_restart_identifier}_${nl_file}
+                nl_file_in_restart_bundle=${nl_file}
                 file_in_restart_archive="../mc_${runid_in}_${date_in}_${nl_file_lower}"
 
                 # pull requested namelist file in so it can be extracted and used in the run (happens below)
@@ -249,27 +251,35 @@ if (( save_agcm_files == 1 )); then
     #-----------
     cd $agcm_restart_out
 
+    #for backwards compatibility, remove ${agcm_restart_identifier}_ prefix
+    for file_tmp in *; do 
+        if [[ "$file_tmp" == "${agcm_restart_identifier}_"* ]]; then
+            mv $file_tmp ${file_tmp/${agcm_restart_identifier}_/}
+        fi
+    done
+
     # pack files if necessary
     if [[ $agcm32bit == off ]]; then
         # pack TS and RS file
         echo "Packing RS and TS file!"
         for file_type in OLDTS OLDRS; do
-            pakrs_float1 ${agcm_restart_identifier}_${file_type} tmp_${file_type}
-            rm -f ${agcm_restart_identifier}_${file_type} 
-            mv tmp_${file_type} ${agcm_restart_identifier}_${file_type} 
+            pakrs_float1 ${file_type} tmp_${file_type}
+            rm -f ${file_type} 
+            mv tmp_${file_type} ${file_type} 
         done
     fi
 
     # store restart namelist files and use for this run, if requested
     if (( ${#agcm_restart_namelists_to_use[@]} )); then           # if this array has elements
+        agcm_namelists=$(ls $agcm_namelist_dir)
         for nl_file in "${agcm_restart_namelists_to_use[@]}"; do
-            nl_file_in_restart_bundle=${agcm_restart_identifier}_${nl_file}
+            nl_file_in_restart_bundle=${nl_file}
             if ! is_file $nl_file_in_restart_bundle; then
                 echo "$nl_file requested from user but it isn't present in restart bundle!"
                 echo "Unable to use $nl_file from $runid_in!"
             else
                 echo "Using $nl_file from agcm restart bundle"
-                cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
+                cp -f $nl_file_in_restart_bundle ${agcm_namelist_dir}/${nl_file}
 
                 # print warning if this file isn't in the agcm namelist file list
                 if [[ $agcm_namelists != *${nl_file}* ]]; then
@@ -294,7 +304,22 @@ if (( save_coupler_files == 1 )); then
         # if bundle doesn't exist, create one
         mkdir $coupler_restart_out
         cd $coupler_restart_out
-        cp ../cplrs_* . || bail "No coupler restart files available in the retrieved archive!"
+
+        cpl_files_found=0
+        if ls ../cplrs_* 1> /dev/null 2>&1; then 
+            cp ../cplrs_* .
+            cpl_files_found=1
+        fi
+
+        if ls ../cpl_* 1> /dev/null 2>&1; then 
+            cp ../cpl_* .
+            cp ../nl_coupler_par .
+            cpl_files_found=1
+        fi
+        
+        if [[ "${cpl_files_found}" == 0 ]]; then
+            bail "No coupler restart files available in the retrieved archive!"
+        fi
     else
         # just rename if necesary
         if ! [[ $coupler_restart_in == $coupler_restart_out ]]; then
@@ -302,17 +327,36 @@ if (( save_coupler_files == 1 )); then
         fi
     fi
 
+    cd $coupler_restart_out
+
+    # for backwards compatibility, remove cplrs_ prefix
+    # there's a couple of files with a slightly different renaming pattern
+    if is_file "cplrs_cpl_restart.nc"; then
+        mv cplrs_cpl_restart.nc cpl_restart.nc
+    fi
+
+    if is_file "cplrs_nl_coupler_par"; then
+        mv cplrs_nl_coupler_par nl_coupler_par
+    fi
+
+    for file_tmp in *; do 
+        if [[ "$file_tmp" == "cplrs_"* ]]; then
+            #all other files fit this pattern (cplrs_ <--> cpl_)
+            mv $file_tmp ${file_tmp/cplrs_/cpl_}
+        fi
+    done
+
     # if desired, pull namelists from restart and use for this run
     if (( ${#coupler_restart_namelists_to_use[@]} )); then
-        cd $coupler_restart_out
+        coupler_namelists=$(ls $cpl_namelist_dir)
         for nl_file in "${coupler_restart_namelists_to_use[@]}"; do
-            nl_file_in_restart_bundle=cplrs_${nl_file}
+            nl_file_in_restart_bundle=${nl_file}
             if ! is_file $nl_file_in_restart_bundle; then
                 echo "$nl_file requested from user but it isn't present in restart bundle!"
                 echo "Unable to use $nl_file from $runid_in!"
             else
                 echo "Using $nl_file from coupler restart bundle"
-                cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
+                cp -f $nl_file_in_restart_bundle ${cpl_namelist_dir}/${nl_file}
 
                 # print warning if this file isn't in the agcm namelist file list
                 if [[ $coupler_namelists != *${nl_file}* ]]; then
@@ -320,8 +364,8 @@ if (( save_coupler_files == 1 )); then
                 fi
             fi
         done
-        cd $tmpdir
     fi
+    cd $tmpdir
 
     # save
     save ${coupler_restart_out} ${coupler_restart_out}
@@ -345,26 +389,35 @@ if (( save_nemo_files == 1 )) ; then
         bail "No nemo restart available in the retrieved archive!"
     fi
 
+    cd $nemo_restart_out
+
+    #for backwards compatibility, remove rs_ prefix
+    for file_tmp in *; do 
+        if [[ "$file_tmp" == "rs_"* ]]; then
+            mv $file_tmp ${file_tmp/rs_/}
+        fi
+    done
+
     # if desired, pull namelists from restart and use for this run
     if (( ${#nemo_restart_namelists_to_use[@]} )); then
-        cd $nemo_restart_out
+        nemo_namelists=$(ls $nemo_namelist_dir)
         for nl_file in "${nemo_restart_namelists_to_use[@]}"; do
-            nl_file_in_restart_bundle=rs_${nl_file}
+            nl_file_in_restart_bundle=${nl_file}
             if ! is_file $nl_file_in_restart_bundle; then
                 echo "$nl_file requested from user but it isn't present in restart bundle!"
                 echo "Unable to use $nl_file from $runid_in!"
             else
                 echo "Using $nl_file from nemo restart bundle"
-                cp -f $nl_file_in_restart_bundle ${run_namelist_dir}/${nl_file}
+                cp -f $nl_file_in_restart_bundle ${nemo_namelist_dir}/${nl_file}
 
                 # print warning if this file isn't in the agcm namelist file list
                 if [[ $nemo_namelists != *${nl_file}* ]]; then
                     echo "WARNING: $nl_file was extracted from $runid_in but its not contained in \$nemo_namelists!"
                 fi
             fi
-        done
-        cd $tmpdir
+        done 
     fi
+    cd $tmpdir
 
     # save
     save ${nemo_restart_out} ${nemo_restart_out}

@@ -80,6 +80,7 @@ sequencing:
           resources:
             machine: robert
             queue: development
+            wallclock: '180'
             model_run_commands: *esm_split_model_run_commands
         rebuild_agcm_tiles:
           resources:
@@ -219,6 +220,7 @@ sequencing:
           resources:
             model_run_commands: *omip_model_run_command
             machine: robert
+            wallclock: '180'
             queue: development
         rebuild_ocean_tiles:
           resources:
@@ -258,6 +260,7 @@ sequencing:
           resources:
             model_run_commands: *esm_split_model_run_commands
             machine: underhill
+            wallclock: '180'
             queue: development
         rebuild_agcm_tiles:
           resources:
@@ -395,6 +398,7 @@ sequencing:
         model_run:
           resources:
             model_run_commands: *omip_model_run_command
+            wallclock: '180'
             machine: underhill
             queue: development
         rebuild_ocean_tiles:

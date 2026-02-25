@@ -4,8 +4,13 @@ post-processing:
       - postproc_agcm
       - postproc_ocean
     netcdf_conversion:
+      # ncconv_tabs2conv -> space delimited list of tables to convert. If left empty, the conv code will attempt to convert all CMOR tables.
+      # To have the conversion job be parrallized across table groups simply put a "|" between the desired groupings. 
+      # i.e. "table1 table2 | table3 table4" would result in two parallel table groups
       ncconv_tabs2conv: >-
         fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday
         AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day |
         E1hr E3hr E3hrPt Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre
         LImon Lmon Oclim Oday Omon Oyr SIday SImon
+    file_handling:
+      with_deldiag: 1 # 0/1 -> delete diagnostic files 
