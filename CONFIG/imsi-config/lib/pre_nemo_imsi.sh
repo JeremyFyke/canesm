@@ -11,6 +11,8 @@ else
  exit 1
 fi
 
+# change the output_level in the context.xml file
+sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" "iodef.xml"
 
 # Update nemo namelists to recognize the restart input prefix?
 # Untiled pattern
@@ -21,6 +23,10 @@ if [ -z "$nemo_rs_files" ] ; then
     nemo_rs_files=`ls -1 *[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_restart_[0-9][0-9][0-9][0-9].nc`
     [ -z "$nemo_rs_files" ] && bail "Could not find valid nemo restart file pattern"
 fi
+
+# change the output_level in the iodef.xml file
+# TODO: replace with xml editing, if/when possible
+sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" "iodef.xml"
 
 # This is the part including runid and end step, but not including the restart name or tile or .nc
 nemo_restart_prefix=`echo $nemo_rs_files | cut -d' ' -f1 | cut -d'_' -f1-2`

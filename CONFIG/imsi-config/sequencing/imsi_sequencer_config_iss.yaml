@@ -8,6 +8,8 @@ sequencing:
       - ppp6
       - hpcr-vis
       - niagara
+      - sc7
+      - ppp7
       sequencer_dir: '{{work_dir}}/sequencer'
       baseflows:
         ESM:
