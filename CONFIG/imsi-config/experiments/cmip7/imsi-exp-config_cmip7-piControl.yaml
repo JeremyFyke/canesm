@@ -3,18 +3,17 @@ experiments:
     experiment_id: piControl
     subexperiment_id: none
     activity_id: CMIP
-    mip_era: CMIP6
+    mip_era: CMIP7
     model_type: ESM
     inherits_from: ''
     start_time: '6000'
     end_time: '6010'
     parent_runid: v510-pict
     parent_branch_time: 5999_m12
-    parent_archive_user: scrd103
-    parent_archive_class: crd_cccma
     supported_models:
     - canesm51_p1
     - canesm51_p2
+    postproc_profile: postproc_esm-cmip7
     components:
       CanAM:
         namelists:

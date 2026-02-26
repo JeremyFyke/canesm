@@ -3,7 +3,7 @@ experiments:
     experiment_id: amip
     subexperiment_id: none
     activity_id: CMIP
-    mip_era: CMIP6
+    mip_era: CMIP7
     inherits_from: ''
     start_time: '2003'
     end_time: '2008'
@@ -13,7 +13,7 @@ experiments:
     supported_models:
     - canam51_p1
     - canam51_p2
-    postproc_profile: postproc_amip
+    postproc_profile: postproc_amip-cmip7
     components:
       CanAM:
         namelists:
