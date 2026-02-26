@@ -5,10 +5,10 @@
 #       This script simply makes sure that CanAM meets
 #       required language standards.
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-set -x
+set -ex
 
 source ./tests/ci/ci.conf
 export PATH=${PATH}:${CONDA_PATH}/bin
-source activate $LINTER_ENV #2> /dev/null # avoid overly verbose conda output
+source activate $LINTER_ENV 2> /dev/null # avoid overly verbose conda output
 cd CanAM
 python ../CCCma_tools/linter/fast.py
