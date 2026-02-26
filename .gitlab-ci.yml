@@ -207,15 +207,15 @@ clean_up_on_success:
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
           when: on_success
     
-# clean_up_on_failure:
-#     <<: *clean_up_template
-#     rules:
-#         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-#           when: on_failure
-#         - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
-#           when: on_failure
-#         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-#           when: on_failure
+clean_up_on_failure:
+    <<: *clean_up_template
+    rules:
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+          when: on_failure
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+          when: on_failure
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+          when: on_failure
 
 #~~~~~~~~~~~~~~~~~~~~~~~~
 # ESM-PICONTROL with IMSI
