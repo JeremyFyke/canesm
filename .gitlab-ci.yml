@@ -39,7 +39,8 @@ variables:
 init:
     stage: init
     script: |
-        # VV this doesn't work quite as intended, as it only cleans the builds/<tag>/0 directory... need to think on how to do this for all dirs and if we want it always done 
+        # This cleanup doesn't work quite as intended, as it only cleans the builds/<tag>/0 directory... need to think on how to do this for all dirs and if we want it always done 
+        # This also removes answer files, so if we want to preserve the convenience of the copy+paste step in the CI logs (for updating answers), we need to not do this. 
         # rm -rf ci_log* # first clean old pipeline ci logs 
         REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         if [ -d "$REPO_PATH" ]; then
