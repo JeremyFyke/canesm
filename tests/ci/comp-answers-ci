@@ -23,7 +23,7 @@ RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 DEV_ID=${RUNID}.${IMSI_CI_DURATION}
 CONTROL_ID=${IDENTIFIER}.${IMSI_CI_DURATION}
 DEV_ANSWER_LOCATION=${RUN_DIRECTORY}/answers
-CONTROL_ANSWER_LOCATION=${REPO_PATH}/tests/ci/answers
+CONTROL_ANSWER_LOCATION=${REPO_PATH}/tests/ci/answers-u3
 
 # Depending on the config, we only compare certain files - set switches
 case $IMSI_MODEL in
