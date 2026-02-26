@@ -5,7 +5,7 @@
 #       This script simply makes sure that CanAM meets
 #       required language standards.
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-set -ex
+set -x
 
 source ./tests/ci/ci.conf
 export PATH=${PATH}:${CONDA_PATH}/bin
