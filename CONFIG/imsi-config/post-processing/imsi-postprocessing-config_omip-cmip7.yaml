@@ -1,0 +1,7 @@
+post-processing:
+  postproc_omip-cmip7:
+    inherits_from:
+    - postproc_common-cmip7
+    - postproc_omip
+    netcdf_conversion:
+      override_activity_id: 'CCCma'          # override the "activity_id" determined from the runmode if a string is given
