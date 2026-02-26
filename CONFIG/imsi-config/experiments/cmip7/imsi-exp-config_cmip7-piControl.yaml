@@ -29,3 +29,5 @@ experiments:
           HISTOZ_RAD: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-HIST-001/SPEC/OZONE_CMIP7_HIST_001-SPEC-Z49-20260218-184901_202212
           TRANS: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-51-CMIP7-HIST-001/SPEC/AER_EMIS_51_CMIP7_HIST_001-ATM-SPEC-Z0-20251211-184912_202401/AER_EMIS_51_CMIP7_HIST_001-ATM-SPEC-Z0-20251211-1850
           VTAU: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-PI-001/SPEC/STRAT_AER_CMIP7_PI_001-SPEC-Z70-20260205-1850
+          LNDCVR18502100: /fs/site5/eccc/crd/ccrn/users/rlg001/repos/landcover/ccc/t63/ulg-cmip7-landcover-hist-monthly-9pft-ESACCI-LUH311_LAND_SPEC_20260107_1700_2024.ccc
+
