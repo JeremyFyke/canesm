@@ -1,3 +1,9 @@
+components:
+  CanAM:
+    namelists:
+      gem_settings.nml:
+        out:
+          Out3_close_interval_S: '3h'
 postproc:
   canam_diagnostics:
     diag2ts_suffix_list: gp zp tp dx dsd ds dp dd 6h 3h
@@ -7,6 +13,13 @@ postproc:
     full_cmorization: 'on'
   file_handling:
     lists:
+      canesm_dump_hist_suffix_list_agcm:
+        - gs
+        - ss
+        - 3h
+        - tm
+        - cplhist.nc+months_gs
+        - cplhist_riv.nc+months_gs
       canesm_dump_diag_suffix_list_agcm:
         - gp
         - xp
@@ -37,6 +50,10 @@ postproc:
 sequencing:
   sequencing_flow:
     jobs:
+      regrid_fst2nc:
+        resources:
+          memory: 192GB
+          processors: '24'
       netcdf_conv:
         resources:
           memory: 80GB

@@ -36,8 +36,8 @@ models:
           CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na nocp=off
           cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
         directory_packing:
-          CPLRS: cplrs_cpl_restart.nc cplrs_nl_coupler_par
-            cplrs_\${CanCPL_EXEC} cplrs_river_restart.nc cplrs_river_parameters.nc
+          CPLRS: cpl_restart.nc nl_coupler_par
+            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc
         output_files:
           CPLRS: \${model_rs}cplrs
           cpl_history.nc: \${model}cplhist.nc
@@ -46,7 +46,7 @@ models:
         config: CCC_CanCPL_eORCA1_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF
         resources: 
-          mpiprocs: 160
+          mpiprocs: 159
         namelists:
           namelist_cfg:
             namdom:
@@ -68,4 +68,7 @@ models:
               nn_co2int: '3'
               nn_patmint: '3'
         input_files:
+          data_1m_temperature.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
+          data_1m_salinity.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           runoffs.nc: friver_omon_canesm5-nemo4-picontrol_120101-125012_clim.nc
+          tsrefdata.nc: t30-esm60-w05p-004_thetao_so_2628_ymean.nc

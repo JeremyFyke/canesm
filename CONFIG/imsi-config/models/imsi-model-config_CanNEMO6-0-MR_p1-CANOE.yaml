@@ -25,6 +25,13 @@ models:
           data_O2_nomask.nc: ukrr_nemo4_eorca1_o2_nomask.nc
           data_Si_nomask.nc: ukrr_nemo4_eorca1_si_nomask.nc
           dust.orca.nc: uror_nemo4_eorca1_surf_dust_nomask.nc
+          femask.nc: uror_nemo4_eorca1_surf_femask_nomask.nc  
+          hydrofe.orca.nc: uror_nemo4_eorca1_epsdb_nomask.nc
+          ndeposition.orca.nc: uror_nemo4_eorca1_surf_ndepo_nomask.nc
+          par.orca.nc: uror_nemo4_eorca1_surf_par_nomask.nc
+          presatm.nc: uncs_orca1_presatm.nc
+          river.orca.nc: uror_nemo4_eorca1_surf_rivercarbon_nomask.nc
+          solubility.orca.nc: uror_nemo4_eorca1_surf_fesolub_nomask.nc
         output_files:
           ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: \${model}1m_btrc_t.nc
           ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: \${model}1m_diad_t.nc
