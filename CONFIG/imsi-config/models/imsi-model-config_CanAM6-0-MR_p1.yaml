@@ -26,30 +26,32 @@ models:
           USE_SAS: 0
         namelists:
           canam_settings:
+            tracer_config:
+              tr_intp: "'tricub'"
             phys_parm:
               pp_rdm_num_pert : 20
             adjustable_parm:
-              ap_facacc: 12.82787948
+              ap_facacc: 13.28364093
               ap_deep_conv_scale_cvmc: 1.0
               ap_deep_conv_lambw: 3.84
               ap_deep_conv_wmin: 0.25
-              ap_gwd_fcrit: 0.64775472
-              ap_gwd_gphil: 0.5457795
-              ap_uicefac: 4775.85415183
-              ap_facaut: 0.67531275
-              ap_scale_cvsg: 0.00016458
-              ap_vrtdftke_c0: 2.1788551
-              ap_ct: 0.00093683
-              ap_weight: 0.87199259
-              ap_cdnc_fac: 100.4445824
-              ap_scale_scmbf: 0.0465139
-              ap_aphi: 0.00240669
-              ap_alf: 766800678.090935
-              ap_taus1: 2871.78874751
-              ap_gamma: 10.25922115
-              ap_c0fac: 0.01005482
-              ap_fmax: 0.00033725
-              ap_vrtdf_rkmn: 0.19985062
+              ap_gwd_fcrit: 0.65063251
+              ap_gwd_gphil: 0.53953366 
+              ap_uicefac: 4815.46225077
+              ap_facaut: 0.70251016  
+              ap_scale_cvsg: 0.00016666     
+              ap_vrtdftke_c0: 2.15131962
+              ap_ct: 0.00093288   
+              ap_weight: 0.87224693 
+              ap_cdnc_fac: 97.69410518 
+              ap_scale_scmbf: 0.04624673 
+              ap_aphi: 0.00230196 
+              ap_alf: 777695048.95940399 
+              ap_c0fac: 0.01019620 
+              ap_taus1: 2943.19018343 
+              ap_gamma: 10.16913807 
+              ap_fmax: 0.00032444 
+              ap_vrtdf_rkmn: 0.20662309 
             phys_options:
               scheme_deep_conv: ZM
               scheme_shallow_conv: VSM
@@ -61,19 +63,22 @@ models:
             job_options:
               EcTResistancePart: .true.
             classicparams:
-              ICAPCWL: 0.20223605
-              mm(1): 10.28348561
-              mm(2): 10.28348561
-              mm(3): 0.0
-              mm(4): 13.71131415
-              mm(5): 13.71131415
-              mm(6): 13.71131415
-              mm(7): 13.71131415
-              mm(8): 6.85565707
-              mm(9): 0.0
-              mm(10): 13.71131415
-              mm(11): 6.85565707
-              mm(12): 0.0
+              ICAPCWL: 0.19706058 
+              mm(1): 10.25224921
+              mm(2): 10.25224921
+              mm(3): 0.00000000
+              mm(4): 13.66966561
+              mm(5): 13.66966561
+              mm(6): 13.66966561
+              mm(7): 13.66966561
+              mm(8): 6.83483280
+              mm(9): 0.00000000 
+              mm(10): 13.66966561
+              mm(11): 6.83483280
+              mm(12): 0.00000000
+          gem_settings.nml:
+            gem_cfgs:
+              Tr3d_list_S: "'HU,hzd=0,mono=1,mass=1,min=1.0e-20,intp=TRICUB',"
           output_settings_monthly: {}       # the full_cmorization switch will determine which of these gets used
           output_settings_full_cmorize: {}  # the full_cmorization switch will determine which of these gets used
           physics_input_table: {}
