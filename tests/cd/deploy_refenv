@@ -1,0 +1,35 @@
+#!/bin/bash
+# Figure out what to clone by (must be branch or tag)
+if [[ -n "$CI_COMMIT_TAG" ]]; then
+  CHECKOUT_REF="$CI_COMMIT_TAG"
+elif [[ -n "$CI_COMMIT_REF_NAME" ]]; then
+  CHECKOUT_REF="$CI_COMMIT_REF_NAME"
+else
+  echo "ERROR: Job is running in detached state, no branch or tag to checkout!"
+  exit 1
+fi
+SHORT_SHA="${CI_COMMIT_SHA:0:8}"
+# Pick env name—override with ${REFENV_NAME} if given, else branch/tag
+if [[ -n "$REFENV_NAME" ]]; then
+  ENV_NAME="$REFENV_NAME"
+else
+  ENV_NAME="$CHECKOUT_REF"
+fi
+DEPLOY_BASE="/home/ords/crd/cccma/$_USER/CanESM_reference_envs"
+DEPLOY_DIR="${DEPLOY_BASE}/${ENV_NAME}"
+STAGE_DIR="${DEPLOY_DIR}_stage"
+echo DEPLOY_DIR: ${DEPLOY_BASE}, ${DEPLOY_DIR}
+echo STAGE_DIR: ${STAGE_DIR}
+echo "Cloning $CHECKOUT_REF ($CI_COMMIT_SHA), deploying to $DEPLOY_DIR"
+rm -rf "$STAGE_DIR"
+./tests/cd/clone_with_submodules.sh "$CHECKOUT_REF" "$CI_REPOSITORY_URL" "$STAGE_DIR"
+echo $PWD
+# Fail if deploy directory already exists
+if [ -d "$DEPLOY_DIR" ]; then
+    echo "Error: Deployment directory already exists: $DEPLOY_DIR"
+    echo "Remove it first or use a different tag/version"
+    rm -rf "$STAGE_DIR"
+    exit 1
+fi
+mv "$STAGE_DIR" "$DEPLOY_DIR"
+echo "Deployment completed to $DEPLOY_DIR"
