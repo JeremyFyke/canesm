@@ -1,7 +1,7 @@
 experiments:
   CanTODS025_cccma-JRA3Q:
     description: 'CCCma CanTODS experiment with 1/4-degree ocean on modified eORCA025 grid (boundaries at 32N in the Pacific and 26N in the Atlantic. Ocean-only simulation with JRA-3Q atmospheric forcing and GLORYS boundary conditions spanning 1993-2009.'
-    experiment_id: cantods
+    experiment_id: cccma-jra3q
     subexperiment_id: none
     activity_id: OMIP
     mip_era: CMIP6
@@ -16,6 +16,8 @@ experiments:
       CanNEMO:
         namelists:
           namelist_cfg:
+            namsbc:
+              nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
             namsbc_blk:
               rn_zqt: "2."  # heights of atmospheric variables
               rn_zU: "10."

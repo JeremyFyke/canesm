@@ -65,7 +65,7 @@ answer_diffs=0
 #in place. Also, set the flag comp_ocean = 1 for ESM and OMIP above.
 if (( comp_ocean == 1 )); then  
     ocean_files_missing=0
-    file_prefix="rs_final.state"
+    file_prefix="final.state"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
     if ! [[ -e $dev_file ]]; then

@@ -1,42 +1,11 @@
 # NOTES FOR RUNNING CANTODS
-# You will want to run imsi setup [...] --postproc=postproc_omip-HR
-# (https://gitlab.science.gc.ca/CanESM/CanESM5/-/merge_requests/1030#note_1282628)
+# Following imsi setup [...], you will need to ensure the appropriate resources are allocated.
+# To do this, simply run:
+#   imsi override -o sequencing_config/CanNEMO6-HR_eccc-u2.yaml
 #
-# You will also need to change the resolved configuration file to reflect the following:
-# (https://gitlab.science.gc.ca/CanESM/CanESM5/-/merge_requests/1030#:~:text=List%20of%20the%20one%2Doff%20changes%20made%20in%20the%20eORCA025%20imsi_configuration_%24%7Brunid%7D.yaml%20files%3A)
-# sequencing:
-#   run_dates:
-#     model_chunk_size: P6MS
-#     model_internal_chunk_size: P6MS
-#   sequencing_flow:
-#     jobs:
-#       model_run:
-#         resources:
-#           processors: '800'
-#       rebuild_ocean_tiles:
-#         resources:
-#           memory: 12GB
-#           wallclock: '180'
-#       ocean_runtime_diag:
-#         resources:
-#           memory: 12GB
-#       ocean_diag:
-#         resources:
-#           memory: 48GB
-#       split_ocean_files:
-#         resources:
-#           memory: 24GB
-#       netcdf_conv:
-#         resources:
-#           memory: 32GB
-#           wallclock: '180'
-#       archive_data:
-#         resources:
-#           memory: 60GB
-# ...at least until further IMSI development.
-# (https://gitlab.science.gc.ca/CanESM/CanESM5/-/merge_requests/1014)
 models:
   CanTODS025_p1:
+    source_id: CanTODS025
     short_name: cantods025_p1
     inherits_from: CanNEMO6-0-HR_p1 # we want to inherit most of the configuration from the "high resolution" (1/4-degree) global model
     Scientifically_validated: 'False'

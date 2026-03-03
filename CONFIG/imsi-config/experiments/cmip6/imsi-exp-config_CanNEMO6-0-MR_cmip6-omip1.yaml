@@ -9,7 +9,7 @@ experiments:
     start_time: '1700'
     end_time: '2009'
     model_type: OMIP
-    parent_runid: omip1-nemo4.2
+    parent_runid: none
     parent_branch_time: 1700_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
@@ -21,6 +21,9 @@ experiments:
       CanNEMO:
         namelists:
           namelist_cfg:
+            namsbc:
+              ln_ssr: .true.
+              nn_fwb: '3' 
             namsbc_blk:
               rn_zqt: '10.' # heights of atmospheric variables
               rn_zU: '10.'
@@ -36,7 +39,7 @@ experiments:
             namsbc_apr:
               sn_apr:  '''apr''       ,    6  ,  ''SLP''       ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''''
             namsbc_rnf:
-              sn_rnf:  '''runoffs''   ,   -1  ,  ''runoff''    ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''''
+              sn_rnf:  '''runoffs''   ,   -1  ,  ''runoff''    ,   .false.  , .false. , ''yearly''  , '''' , ''''    , '''''
               sn_cnf:  '''runoffs''   ,    0  ,  ''riv_mask''  ,   .false.  , .true.  , ''yearly''  , '''' , ''''    , '''''
             namsbc_ssr:
               sn_sss:  '''sss_data''  ,   -1  ,  ''salinity''  ,   .true.   , .true.  , ''yearly''  , '''' , ''''    , '''''

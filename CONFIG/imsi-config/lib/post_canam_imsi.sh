@@ -64,7 +64,7 @@ mv ${gem_output_dir}/cfg_0000/laststep_* GEM_OUTPUT
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 agcm_restart_files="${CanAM_EXEC}"  #TODO: is there anything else we want saved?
 
-for f in $agcm_restart_files; do
-    rm -f agcmrs_${f}
-    mv ${f} agcmrs_${f}
-done
+# for f in $agcm_restart_files; do  #need to check what happens at beginning--is agcmrs_maingemdm pulled from the restart bundle??
+#     rm -f agcmrs_${f}
+#     mv ${f} agcmrs_${f}
+# done
