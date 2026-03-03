@@ -85,8 +85,8 @@ models:
           geophy_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/Gem_geophy_classic.fst
           input_agcm_restart: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_agcmrs na nocp=off
           amip_bc_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/amipdata/amipbc_\${job_start_YYYY}.rpn
-          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_\${job_start_YYYY}.fst
-          ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_\${job_start_YYYY}.fst
+          aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
+          ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_\${job_start_YYYY}.fst
           ipemi_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ipemi_cgem_yinyang.fst
           oxidants_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/iphoxlp_CanAM6.fst
           solvar_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/varsolar
