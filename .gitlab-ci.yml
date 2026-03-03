@@ -26,6 +26,7 @@ variables:
     SOURCE_REPO_STORAGE_DIR: '/home/$_USER/CanESM-CI-Repos' # _USER has to be set in the repo CI/CD settings
     BRANCH_DEFAULT: 'develop_canesm'
     IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
+    PROJECT_SPACE: "rrd001/CanESM5"
 
 # Setup the source repository
 init:
@@ -57,7 +58,7 @@ init:
         expire_in: 1 week
     rules: 
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-        - if: $CI_COMMIT_TAG 
+        - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
         - if: $CI_PIPELINE_SOURCE == 'web'
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
@@ -189,7 +190,7 @@ clean_up_on_success:
     rules: 
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
           when: on_success
-        - if: $CI_COMMIT_TAG 
+        - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
           when: on_success
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
           when: on_success
@@ -199,7 +200,7 @@ clean_up_on_failure:
     rules: 
         - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
           when: on_failure
-        - if: $CI_COMMIT_TAG 
+        - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
           when: on_failure
         - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
           when: on_failure
