@@ -11,8 +11,8 @@ models:
     components:
       CanAM:
         exec: maingemdm
-        config: CanAM6_YY1_AMIP
-        config_dir: models/atm/CanAM6_YY1_AMIP
+        config: CanAM6_YY100_AMIP
+        config_dir: models/atm/CanAM6_YY100_AMIP
         resources:
           mpiprocs: 352
           ompthreads: 1
@@ -24,6 +24,7 @@ models:
           phys_restart_type: fst
           ilev: 49
           USE_SAS: 0
+          AGCM_HXY_RES: 1.0
         namelists:
           canam_settings:
             tracer_config:
@@ -85,7 +86,7 @@ models:
         input_files:
           albedo_table: \${CANAMG_FORCINGS_DIR}/v6_a3/albtable_snow_ghg
           gem_constants_inputs: \${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts
-          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/v6_a3/canam_init1850010100.rpn
+          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/../../CanRCM/era5data/era5_6hr_\${job_start_YYYY}0101.rpn
           geophy_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/Gem_geophy_classic.fst
           input_agcm_restart: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_agcmrs na nocp=off
           ipemi_inputs: ipemi_clim_002-atm-yy100-z06-z25-20260209.fst

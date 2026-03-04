@@ -1,0 +1,26 @@
+components:
+  CanAM:
+    resources:
+      mpiprocs: 792
+sequencing:
+  run_dates:
+    model_chunk_size: P4MS
+    model_internal_chunk_size: P4MS
+  sequencing_flow:
+    jobs:
+      model_run:
+        resources:
+          memory: 1800GB
+          wallclock: '150'
+          processors: '800'
+      regrid_fst2nc:
+        resources:
+          memory: 8GB
+          processors: '24'
+          wallclock: '120'
+      amip_plotmix:
+        resources:
+          wallclock: '60'
+      amip_pooling:
+        resources:
+          wallclock: '60'
