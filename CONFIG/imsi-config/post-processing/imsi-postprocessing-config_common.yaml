@@ -23,7 +23,7 @@ post-processing:
       ncconv_diagnostics_pipeline: CanDIAG   #diag pipeline that ncconv should pull from: CanDIAG | CanPROC
       # ncconv_tabs2conv -> space delimited list of tables to convert. If left empty, the conv code will attempt to convert all CMOR tables.
       # To have the conversion job be parrallized across table groups simply put a "|" between the desired groupings. i.e. "table1 table2 | table3 table4" would result in two parallel table groups
-      ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFmon CFsubhr day | Eday 
+      ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFmon CFsubhr day | Eday
         EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon
       keep_vartab_pairs: '' # **IF with_del_nc=1**, keep the desired variable/table pairs, given in "keep_vartab_pairs", as a
                             #   space delimited list with the format of variable_name:table_name. If this list is empty and

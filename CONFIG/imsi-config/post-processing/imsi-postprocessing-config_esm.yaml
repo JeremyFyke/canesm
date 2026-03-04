@@ -10,4 +10,22 @@ post-processing:
       ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFmon CFsubhr day | Eday 
         EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon
     file_handling:
-      with_deldiag: 1 # 0/1 -> delete diagnostic files 
+      with_deldiag: 1 # 0/1 -> delete diagnostic files
+      lists:
+        canesm_dump_histRS_suffix_list_cpl:
+          - cplrs+months_rs
+        # list of restart files before the very 1st year.
+        canesm_dump_histRS0_suffix_list_cpl:
+          - $canesm_dump_histRS_suffix_list_cpl
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_hist_suffix_list_cpl:
+          - cplhist.nc+months_gs
+          - cplhist_riv.nc+months_gs
+        # indicates history file suffixes to remove after diagnostics are done
+        mdeleteHIST_suffix_list_cpl:
+          - cplhist.nc
+          - cplhist_riv.nc
+        # indicates restart file suffixes to remove after diagnostics are done
+        mdeleteRS_suffix_list_cpl:
+          - cplrs
+
