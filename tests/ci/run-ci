@@ -2,70 +2,48 @@
 #
 #   RUN CI
 #   
-#       This script takes run-ci.pbs template
-#       and modifies the resources as necessary
-#       and then submits it to the proper machines
-#
-# NOTE: 
-#   for now we use the same cpu request as that is used in
-#   the maestro system, which works fine because we currently
-#   source model_run.tsk, but after verifying that we get proper
-#   results with this, we should make it so we make a more fine-grained
-#   pbs request (i.e. something that won't require task pinning) and
-#   avoid the use of model_run.task
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-set -ex
 
-# source global ci config vars
+set -ex 
+
 source ./tests/ci/ci.conf
+
+# activate imsi
+source ${IMSI_VENV}/bin/activate
 
 # check for necessary config vars and set downstream ones
 [[ -z $IDENTIFIER ]]                && { echo "IDENTIFIER must be defined"; exit 1; }
 [[ -z $TEST_RUN_DIR ]]              && { echo "TEST_RUN_DIR must be defined"; exit 1; }
 [[ -z $RUN_MACH ]]                  && { echo "RUN_MACH must be defined"; exit 1; }
-[[ -z $DAYS_TO_RUN ]]               && { echo "DAYS_TO_RUN must be defined"; exit 1; }
-[[ -z $COMPUTE_SYSTEM ]]            && { echo "COMPUTE_SYSTEM must be defined"; exit 1; }
-[[ -z $CI_SCRATCH_SPACE ]]          && { echo "CI_SCRATCH_SPACE must be defined"; exit 1; }
+
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Determine run parameters/qsub arguments
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 cd $RUN_DIRECTORY
-source env_setup_file 2> /dev/null
-source config/canesm-shell-params.sh 2> /dev/null
-source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh 2> /dev/null
-backend_procs_per_node=$(grep -Po --color=never '(?<=BACKEND_PROC_PER_NODE=).*' config/${COMPUTE_SYSTEM}.compute_system.cfg)
-resource_request="-l select=${phys_node}:ncpus=${backend_procs_per_node}:mem=160G -l walltime=00:30:00"    # see note above about resources
-job_start_date=$run_start_date
-job_stop_date=$(increment_day $job_start_date $(( DAYS_TO_RUN - 1)) )
+
 job_name=${RUNID}-model-run
-job_stderr=${CI_SCRATCH_SPACE}/${job_name}_err.txt
-job_stdout=${CI_SCRATCH_SPACE}/${job_name}_out.txt
-WRK_DIR=${RUN_DIRECTORY}
-SCRATCH_SPACE=${CI_SCRATCH_SPACE}/${job_name}
-variables_to_pass_job="SCRATCH_SPACE,WRK_DIR,job_start_date,job_stop_date"
+job_stdout=${RUN_DIRECTORY}/${job_name}_out.txt
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Bring pbs script to remote mach and submit!
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-unique_jobscript=${job_name}.run-ci.pbs
-scp ${CANESM_SRC_ROOT}/tests/ci/run-ci.pbs $(whoami)@${RUN_MACH}:~/${unique_jobscript}
 
-# ssh, export the environment vars (so they can be passed to the job) and submit
-echo ""
-echo "Submitting test run to ${RUN_MACH}..."
-echo ""
-ssh $RUN_MACH << EOF
-    set -e
-    export WRK_DIR=${WRK_DIR}
-    export job_start_date=${job_start_date}
-    export job_stop_date=${job_stop_date}
-    export SCRATCH_SPACE=${SCRATCH_SPACE}
-    qsub -N $job_name -o $job_stdout -e $job_stderr -v $variables_to_pass_job $resource_request ${unique_jobscript} > ${unique_jobscript}.jobid
-    rm ${unique_jobscript}
-EOF
+imsi submit
+
+# wait for the nodelog to appear
+nodelog=$(find ${RUN_DIRECTORY}/sequencer/logs -name *nodelog)
+
+while [[ -z "$nodelog" ]]; do
+    sleep 15
+    nodelog=$(find ${RUN_DIRECTORY}/sequencer/logs -name *nodelog)
+done 
+
+# use sed on the nodelog to get the job id
+job_id=$(sed -n 's/.*model_run:MSGTYPE=postsubmit.*job_ID=//p' ${nodelog})
+
+while [[ -z "$job_id" ]]; do
+    sleep 15
+    job_id=$(sed -n 's/.*model_run:MSGTYPE=postsubmit.*job_ID=//p' ${nodelog})
+done
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Monitor job for completion, pull logs, and check status
@@ -90,7 +68,7 @@ function is_string_in_file(){
 }
 
 # wait for job to end
-job_id=$(ssh ${RUN_MACH} "cat ${unique_jobscript}.jobid; rm ${unique_jobscript}.jobid")
+# job_id=$(ssh ${RUN_MACH} "cat ${unique_jobscript}.jobid; rm ${unique_jobscript}.jobid")
 echo ""
 echo "Monitoring $job_id on $RUN_MACH..."
 echo ""
@@ -104,33 +82,36 @@ echo ""
 echo "$job_id complete! Checking status..."
 echo ""
 
-# pull job stderr/stdout and check for "CI run failed/successful"
-output_storage_dir=${CI_PROJECT_DIR}/ci_logs_run_output_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
-stored_job_stderr=${output_storage_dir}/$(basename $job_stderr)
-stored_job_stdout=${output_storage_dir}/$(basename $job_stdout)
-rm -rf $output_storage_dir
-mkdir $output_storage_dir
-scp $(whoami)@${RUN_MACH}:${job_stderr} ${stored_job_stderr}
-scp $(whoami)@${RUN_MACH}:${job_stdout} ${stored_job_stdout}
-if is_string_in_file "CI run failed" $stored_job_stdout; then
-    echo ""
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    echo "CI run failed! Check logs (in the artifacts!)"     
-    echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    echo ""
-    exit 1
-elif is_string_in_file "CI run successful" $stored_job_stdout; then
+# check nodelog file for success
+if is_string_in_file "model_run:MSGTYPE=end" $nodelog; then
     echo ""
     echo "CI run successful!"
     echo ""
 else
     echo ""
     echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-    echo "UNABLE TO DETERMINE JOB STATUS!"
+    echo "CI run failed! Check logs (in the artifacts!)"     
     echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
     echo ""
     exit 1
 fi
+
+# setup for storage of output
+output_storage_dir=${CI_PROJECT_DIR}/ci_logs_run_output_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
+stored_job_stdout=${output_storage_dir}/$(basename $job_stdout)
+rm -rf $output_storage_dir
+mkdir $output_storage_dir
+
+# find job listing and dump into stored_job_stdout
+model_listing=$(find ${RUN_DIRECTORY}/sequencer/listings/latest/canesm/model/model_loop -name model_run*success*)
+gunzip -c ${model_listing} > $stored_job_stdout
+
+# scrape the stdout for walltime 
+walltime=$(sed -nE 's/.*JOB_ENDED.*WallTime=([0-9]+)s.*/\1/p' ${stored_job_stdout})
+
+echo ""
+echo "Walltime of model run = ${walltime} seconds"
+echo ""
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Store results in setup directory
@@ -141,11 +122,25 @@ mkdir $stored_answer_dir
 echo ""
 echo "Storing answers at ${stored_answer_dir}..."
 echo ""
-scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/*final.state ${stored_answer_dir}/
+
+source ${RUN_DIRECTORY}/config/shell_parameters
+START_YEAR=$(printf "%04d" $run_start_year)  #make sure this is zero padded
+#under IMSI, the final.state files will have gotten moved already, so we need to fetch them from RUNPATH
+state_files=$(find ${RUNPATH}/${START_YEAR} -name *final.state)
+for state_file in $state_files; do
+    # mv 
+    scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
+done
 
 # rename them with the run duration for clarity
 for f in $(ls ${stored_answer_dir}/*final.state); do
-    mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
+    if [[ "$f" == *"agcmrs_agcm.final.state" ]]; then
+        mv ${f} ${f/agcmrs_agcm.final.state/agcm.final.state}.${RUNID}.${IMSI_CI_DURATION}
+    elif [[ "$f" == *"rs_final.state" ]]; then
+        mv ${f} ${f/rs_final.state/final.state}.${RUNID}.${IMSI_CI_DURATION}
+    else
+        mv ${f} ${f}.${RUNID}.${IMSI_CI_DURATION}
+    fi
 done
 echo "Stored!"
 
