@@ -34,10 +34,13 @@ experiments:
               ghg_f11_scn_mode: -1
               ghg_f12_scn_mode: -1
               vtau_scn_mode: -1
+              vtaufile_type: 3
             CTEM_PARAMS:
               lndcvrmod: '12345'
             phys_options:
               with_solvar: .true.
+            phys_parm:
+              pp_solar_const: 1361.617
             freq_cfgs:
               isbeg: 86400
           classic_settings:
@@ -55,13 +58,15 @@ experiments:
           cpl_bc_to_gem: .false.
           amip_bc_mode: -1
         input_files:
-          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_rc1/aerosols/aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
+          aerosol_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-HIST-001/YY100/AER_EMIS_CMIP7_HIST_001-ATM-YY100-Z0-20251218-\${job_start_YYYY}.fst
+          albedo_table: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-HIST-001/GM/GHG_ALB_CMIP7_HIST_001-ATM-GM-Z0-20260123-00000702120000_20230702120000.fst
           amip_bc_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/amipdata/amipbc_\${job_start_YYYY}.rpn
           gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/../../CanRCM/era5data/era5_6hr_\${job_start_YYYY}0101.rpn
-          landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_\${job_start_YYYY}.fst
-          landcover_inputs_next_year: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_$(( job_start_YYYY + 1 )).fst
-          n_deposition_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
-          n_fertilizer_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
-          ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_rc1/ozone/ozone_cmip6_hist_002-atm-yy100-z49-20260203_\${job_start_YYYY}.fst
-          population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_\${job_start_YYYY}.fst
-          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
+          landcover_inputs: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_grid/hist/fst/ulg-cmip7-landcover-hist-9pft-ESACCI-LUH311-LAND_YG100_20260216_\${job_start_YYYY}.fst
+          landcover_inputs_next_year: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_grid/hist/fst/ulg-cmip7-landcover-hist-9pft-ESACCI-LUH311-LAND_YG100_20260216_$(( job_start_YYYY + 1 )).fst
+          n_deposition_inputs: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/nitrogen/deposition/model_input/yinyang_grid/hist/fst/ulg-cmip7-deposition-hist_LAND_YG100_20260217_\${job_start_YYYY}.fst 
+          n_fertilizer_inputs: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/nitrogen/fertilizer/model_input/yinyang_grid/hist/fst/ulg-cmip7-fertilizer-hist_LAND_YG100_20260216_\${job_start_YYYY}.fst
+          ozone_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-HIST-001/YY100/OZONE_CMIP7_HIST_001-YY100-Z49-20260213_\${job_start_YYY}.fst 
+          population_density_inputs: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/population/model_input/yinyang_grid/hist/fst/ulg-cmip7-popd-hist_LAND_YG100_20260212_\${job_start_YYY}.fst
+          solvar_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-CMIP7-HIST-001/GM/SOLAR_TRANS_ANOM_CMIP7_HIST_001-ATM-GM-Z0-20260116-18491215120000_20240115120000.fst
+          vtau_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-HIST-001/YY100/STRAT_AER_CMIP7_HIST_001-YY100-Z70-20260218-\${job_start_YYYY}.fst
