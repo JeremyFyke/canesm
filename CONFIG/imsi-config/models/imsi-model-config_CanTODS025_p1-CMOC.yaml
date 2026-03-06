@@ -1,0 +1,19 @@
+# NOTES FOR RUNNING CANTODS
+# Following imsi setup [...], you will need to ensure the appropriate resources are allocated.
+# To do this, simply run:
+#   imsi override -o sequencing_config/CanNEMO6-HR_eccc-u2.yaml
+#
+models:
+  CanTODS025_p1-CMOC:
+    source_id: CanTODS025
+    short_name: cantods025_p1-cmoc
+    inherits_from: 
+      - CanTODS025_p1 # CanTODS which in turn inherit most of the configuration from the "high resolution" (1/4-degree) global model
+      - CanNEMO6-0-HR_p1-CMOC # CanNEMO HR with CMOC for BGC files
+    Scientifically_validated: 'False'
+    components:
+      CanNEMO:
+        config: CCC_CanTODS025_ICE_CMOC                             # ocean only setting 
+        config_dir: models/ocn/CCC_CanTODS025_ICE_CMOC/EXPREF       # ocean only setting
+        resources:
+          mpiprocs: 768                                        # ocean only setting
