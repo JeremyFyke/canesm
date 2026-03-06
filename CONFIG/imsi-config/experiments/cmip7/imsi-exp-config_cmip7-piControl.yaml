@@ -24,9 +24,9 @@ experiments:
               conc_ozone_scn_mode: -184901
               vtaufile_type: 3
         input_files:
-          SOLVAR: solar-trans-anom-51-cmip7-hist-001/gm/solar_trans_anom_51_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000
+          SOLVAR: solar_trans_anom_51_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000
           GHG_SCENARIO: ghg_cmip7_hist_001-atm-gm-z0-20251217-00000702120000_20230702120000
-          HISTOZ_RAD: ozone-cmip7-hist-001/spec/ozone_cmip7_hist_001-spec-z49-20260218-184901_202212
+          HISTOZ_RAD: ozone_cmip7_hist_001-spec-z49-20260218-184901_202212
           TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-1850
           VTAU: strat_aer_cmip7_pi_001-spec-z70-20260205-1850
           LNDCVR18502100: ulg-cmip7-landcover-hist-monthly-9pft-esacci-luh311_land_spec_20260107_1700_2024.ccc
