@@ -1,0 +1,15 @@
+experiments:
+  cmip7-esm-hist:
+    experiment_id: esm-hist
+    inherits_from: cmip7-historical
+    runmode_status: functional
+    contact: CanESM group
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+        input_files:
+          EMCO2S: co2_cmip7_hist_001-spec-z0-20251204-184912_202401
+          EM_CO2: co2_cmip7_hist_001-spec-z0-20251204-184912_202401
