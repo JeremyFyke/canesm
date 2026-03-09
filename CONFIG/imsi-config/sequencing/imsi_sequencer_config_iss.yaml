@@ -36,3 +36,16 @@ sequencing:
                 submit_next: 1
                 depends_on:
                   model: END
+        OMIP:
+          cannemo_two_job_flow:
+            flow_definitions:
+              model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk'
+              postproc: '{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh'
+            flow:
+              model:
+                submit_next: 1
+              postproc:
+                submit_next: 1
+                depends_on:
+                  model: END
+

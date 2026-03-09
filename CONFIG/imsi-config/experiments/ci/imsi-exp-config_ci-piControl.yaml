@@ -1,0 +1,6 @@
+experiments:
+  ci-piControl:
+    inherits_from: cmip6-piControl
+    start_time: '6000-01-01'
+    end_time: '6000-01-07' 
+    flow: ci
