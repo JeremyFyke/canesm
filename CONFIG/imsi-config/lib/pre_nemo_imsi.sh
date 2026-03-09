@@ -11,6 +11,8 @@ else
  exit 1
 fi
 
+# change the output_level in the context.xml file
+sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" "iodef.xml"
 
 # Update nemo namelists to recognize the restart input prefix?
 # Untiled pattern
@@ -21,6 +23,10 @@ if [ -z "$nemo_rs_files" ] ; then
     nemo_rs_files=`ls -1 *[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_restart_[0-9][0-9][0-9][0-9].nc`
     [ -z "$nemo_rs_files" ] && bail "Could not find valid nemo restart file pattern"
 fi
+
+# change the output_level in the iodef.xml file
+# TODO: replace with xml editing, if/when possible
+sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" "iodef.xml"
 
 # This is the part including runid and end step, but not including the restart name or tile or .nc
 nemo_restart_prefix=`echo $nemo_rs_files | cut -d' ' -f1 | cut -d'_' -f1-2`
@@ -45,3 +51,28 @@ fi
 # update counters
 run_start_date_with_space="${run_start_date//T/ }"  
 update_nemo_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} nemo_timestep=3600 ref_date=${run_start_date_with_space% *} namelist_file=namelist
+
+# rename input files with "CurrentYear" token
+current_year_list=$(find . -name "*CurrentYear*")
+for current_year_file in $current_year_list; do
+    mv $current_year_file ${current_year_file/CurrentYear/${inner_loop_start_YYYY}}
+done
+
+# rename input files with "NextYear" token
+next_year_YYYY=`echo $(( inner_loop_start_YYYY + 1 )) | awk '{printf "%04d",$1}'`
+next_year_list=$(find . -name "*NextYear*")
+for next_year_file in $next_year_list; do
+    mv $next_year_file ${next_year_file/NextYear/${next_year_YYYY}}
+done
+
+# rename input files with "PrevYear" token
+prev_year_YYYY=`echo $(( inner_loop_start_YYYY - 1 )) | awk '{printf "%04d",$1}'`
+prev_year_list=$(find . -name "*PrevYear*")
+for prev_year_file in $prev_year_list; do
+    if [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
+        #for the first run year, remove the PrevYear files
+        rm $prev_year_file
+    else
+        mv $prev_year_file ${prev_year_file/PrevYear/${prev_year_YYYY}}
+    fi
+done

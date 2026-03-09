@@ -1,0 +1,7 @@
+experiments:
+  ci-historical:
+    inherits_from: cmip6-historical
+    start_time: '1850-01-01'
+    end_time: '1850-01-07' 
+    flow: ci
+
