@@ -1,0 +1,8 @@
+experiments:
+  ci-esm-hist:
+    inherits_from: cmip6-esm-hist
+    start_time: '1850-01-01'
+    end_time: '1850-01-07' 
+    flow: ci
+    parent_runid: v510-pict
+    parent_branch_time: 5999_m12
