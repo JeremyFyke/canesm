@@ -1,6 +1,6 @@
 experiments:
   cmip6-amip-p4k:
-    experiment_id: "amip-p4k"
+    experiment_id: "amip-p4K"
     subexperiment_id: none
     activity_id: CMIP
     mip_era: CMIP6
