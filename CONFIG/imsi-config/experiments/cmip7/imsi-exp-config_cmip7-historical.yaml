@@ -26,6 +26,6 @@ experiments:
               vtau_scn_mode: -1
         input_files:
           TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-51-CMIP7-HIST-001/SPEC/AER_EMIS_51_CMIP7_HIST_001-ATM-SPEC-Z0-20251211-184912_202401.999
-          VTAU: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-HIST-001/SPEC/STRAT_AER_CMIP7_HIST_001-SPEC-Z70-20260205-184912_202401
+          VTAU: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-HIST-001/SPEC/STRAT_AER_CMIP7_HIST_001-SPEC-Z70-20260309-184912_202401
       CanCPL: {}
       CanNEMO: {}
