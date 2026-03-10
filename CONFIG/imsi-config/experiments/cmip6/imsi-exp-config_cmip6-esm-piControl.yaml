@@ -21,7 +21,7 @@ experiments:
               ghg_f11_scn_mode: -185001
               ghg_f12_scn_mode: -185001
               vtau_scn_mode: -185001
-              vtaulfile_type: 2
+              vtaufile_type: 2
             phys_dims:
               ioztyp: '    6'
             phys_options:
