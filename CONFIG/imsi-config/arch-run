@@ -74,7 +74,7 @@ def process_args(raw_args):
 
     """
 
-    args = { 'runid' : Path(os.getcwd()).name, 'extract' : raw_args.extract }
+    args = { 'runid' : Path(os.getcwd()).name}
 
     # Check that the user has access to hpcarchive
     hpcarch_cmd = ['which','hpcarchive']
@@ -102,23 +102,15 @@ def process_args(raw_args):
     if raw_args.archname:
         args['archname'] = raw_args.archname
     else:
-        if args['extract']:
-            # set regular expression that will be used to look for archives
-            # Note: this gets changed to an actual archive name is 'check_extract_args'
-            args['archname'] = '{0}_.*_archtool'.format(args['runid'])
-        else:
-            # specify name of archive being created
-            user = getpass.getuser() 
-            date = datetime.date.today().strftime("%Y%m%d") 
-            args['archname'] = "{0}_{1}_{2}_archtool".format(args['runid'],user,date)
+        # specify name of archive being created
+        user = getpass.getuser() 
+        date = datetime.date.today().strftime("%Y%m%d") 
+        args['archname'] = "{0}_{1}_{2}_archtool".format(args['runid'],user,date)
 
     #========================
     # Perform validity checks
     #========================
-    if args['extract']:
-        check_extract_args(args)
-    else:
-        check_archive_args(args)
+    check_archive_args(args)
     return args
 
 def check_archive_args(args):
@@ -159,60 +151,6 @@ def check_archive_args(args):
         print("or the project does not exist!",file=sys.stderr)
         print("Please specify a valid project. Aborting..",file=sys.stderr)
         sys.exit(1)
-
-def check_extract_args(args):
-    """
-        Check that the given argument dictionary will work for archiving,
-        exiting with a non-zero exit status if not.
-
-        .. note::
-            
-            Execution is terminated via ``sys.exit(1)`` if any errors in the 
-            arguments are encountered.
-
-        Parameters
-        ----------
-            args : dict
-                A dictionary that contains the arguments.
-
-            .. note::
-                
-                the 'archname' field gets modified if this function is 
-                successful.
-    """
-
-    # check if archive exists, and if multiple do, pick most recent
-    hpcarch_cmd = "hpcarchive -Lxj -p {0} -c ^{1}$".format(args['archproj'],args['archname']).split()
-    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
-
-    if not proc.returncode == 0:
-        print("A problem occured when searching for archives in hpcarchive")
-        print("hpcarchive output:")
-        print(err)
-        sys.exit(1)
-
-    otp = json.loads(tmp_otp)['results']
-    archive_ind = 0
-    if len(otp) > 1:
-        print("Multiple archives found matching the regex pattern {0}".format(args['archname']))
-        print("Extracting the archive with the most recent 'archive_time'.")
-        # define hpcarchive date format
-        fmt = "%Y-%m-%dT%H:%M:%S.%f"
-
-        # get most recent entry
-        mostrecent_archive_time = datetime.datetime.strptime(otp[0]['file']['archive_time'], fmt)
-        for i,entry in enumerate(otp):
-            arch_time = datetime.datetime.strptime(entry['file']['archive_time'], fmt)
-            if arch_time > mostrecent_archive_time:
-                mostrecent_archive_time = arch_time
-                archive_ind = i
-    elif len(otp) == 0:
-        print("\nNo archives found in project {0} matching the expected archive name : {1}".format(args['archproj'],args['archname']),file=sys.stderr)
-        print("If you wish to look in a different project, use the '--archproj' flag to specify it.\n",file=sys.stderr)
-        sys.exit(1)
-
-    # assign archive name 
-    args['archname'] = otp[archive_ind]['archivename']
 
 def get_src(setup_dir):
 
