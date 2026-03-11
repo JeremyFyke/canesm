@@ -78,7 +78,7 @@ compilers:
     inherits_from: intel-base
     description: Intel compiler settings on U2 platform
     fortran:
-      GEM_setup: .eccc_setup_intel
+      GEM_setup: .eccc_setup_intel_2022.1.2
       FC: mpif90
       LD: mpif90
       FFLAGS:
