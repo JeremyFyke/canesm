@@ -54,7 +54,7 @@ models:
           SNOWRTLUT: snow_rt_lut2
           SPFILT: hoskfilt_r_12_n61_t63_tst
           TARGET: uva_river_parameters_128_64_canesm5_eorca1
-          TRANS: slcf_full_cmip6hist-newsec_spectral_185001_201412
+          TRANS: aer-emis-cmip6hist-newsectors-001_atm_spec_z0_20250819_184912-201501
           TROPC: trop_clim_ms_z_t63_monthly
         directory_packing:
           OUTGCM: OUTGCM[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]
