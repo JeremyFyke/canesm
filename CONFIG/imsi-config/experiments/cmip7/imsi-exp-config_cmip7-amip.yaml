@@ -49,7 +49,7 @@ experiments:
           GHG_SCENARIO: ghg_cmip7_hist_001-atm-gm-z0-20251217-00000702120000_20230702120000
           HISTOZ_RAD: ozone_cmip7_hist_001-spec-z49-20260218-184901_202212
           TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-184912_202401.999
-          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260205-184912_202401
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401
           LNDCVR18502100: ulg-cmip7-landcover-hist-monthly-9pft-esacci-luh311_land_spec_20260107_1700_2024.ccc
       CanCPL:
         namelists:

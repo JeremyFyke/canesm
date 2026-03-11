@@ -10,6 +10,17 @@ experiments:
       CanAM:
         namelists:
           canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: 01850
+            em_scenario_cfgs:
+              em_co2_scn_mode: -185001
+              conc_ozone_scn_mode: -185001
+              ghg_co2_scn_mode: -185001
+              ghg_ch4_scn_mode: -185001
+              ghg_n2o_scn_mode: -185001
+              ghg_f11_scn_mode: -185001
+              ghg_f12_scn_mode: -185001
+              vtau_scn_mode: -185001
             phys_options:
               specified_co2: .false.
         input_files:
