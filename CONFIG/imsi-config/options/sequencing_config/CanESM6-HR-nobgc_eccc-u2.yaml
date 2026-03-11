@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 components:
   CanNEMO:
     resources:
@@ -29,50 +28,3 @@ sequencing:
       archive_data:
         resources:
           memory: 60GB
-||||||| e49113e42
-=======
-components:
-  CanNEMO:
-    resources:
-<<<<<<< HEAD:CONFIG/imsi-config/options/sequencing_config/CanESM6-HR-nobgc_eccc-u3.yaml
-      mpiprocs: 671
-||||||| e49113e42:CONFIG/imsi-config/options/sequencing_config/CanESM6-HR-CMOC_eccc-u3.yaml
-      mpiprocs: 927
-=======
-      mpiprocs: 846
->>>>>>> origin/v6.0_release:CONFIG/imsi-config/options/sequencing_config/CanESM6-HR-nobgc_eccc-u2.yaml
-sequencing:
-  run_dates:
-    model_chunk_size: P4MS
-    model_internal_chunk_size: P4MS
-  sequencing_flow:
-    jobs:
-      model_run:
-        resources:
-<<<<<<< HEAD:CONFIG/imsi-config/options/sequencing_config/CanESM6-HR-nobgc_eccc-u3.yaml
-          memory: 2048GB
-          processors: '1024'
-||||||| e49113e42:CONFIG/imsi-config/options/sequencing_config/CanESM6-HR-CMOC_eccc-u3.yaml
-          memory: 2560GB
-          processors: '1280'
-=======
-          memory: 1800GB
-          processors: '960'
->>>>>>> origin/v6.0_release:CONFIG/imsi-config/options/sequencing_config/CanESM6-HR-nobgc_eccc-u2.yaml
-      rebuild_ocean_tiles:
-        resources:
-          memory: 12G
-          wallclock: '180'
-      ocean_diag:
-        resources:
-          memory: 48G
-      split_ocean_files:
-        resources:
-          memory: 24G
-      netcdf_conv:
-        resources:
-          memory: 80GB
-      archive_data:
-        resources:
-          memory: 60GB
->>>>>>> origin/v6.0_release

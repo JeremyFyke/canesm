@@ -1,7 +1,8 @@
  grid=1,model;
 
  levels=1,eta,-1;
- levels=2,pres,[1000.,950.,925.,900.,850.,800.,750.,700.,600.,500.,400.,300.,250.,200.,150.,100.,70.,50.,30.,20.,15.,10.,6.,5.,4.,2.,1.];
+ levels=2,pres,[1000.,925.,850.,700.,600.,500.,400.,300.,250.,200.,150.,100.,70.,50.,30.,20.,10.,5.,1.];
+ levels=3,pres,[1000.,925.,850.,700.,600.,500.,400.,300.,250.,200.,170.,150.,130.,115.,100.,90.,80.,70.,50.,30.,20.,15.,10.,7.,5.,3.,2.,1.5, 1.,0.7,0.5,0.4,0.3,0.2,0.15,0.1,0.07,0.05,0.03];
 
  steps=1,hour,0;
  steps=2,hour,<0,laststep,israd_hr>;
@@ -15,8 +16,7 @@
  sortie([P0,PN,TT,GZ,HU,HR,UU,VV,WW,PX,SSA,SSC,DUA,DUC,DMS,SO2,
          SO4,BCO,BCY,OCO,OCY,CO2]                               , grid, 1, levels, 1, steps, 8)
 
- sortie([TT,GZ,HU,HR,UU,VV,WW]                                  , grid, 1, levels, 2, steps, 8)
- sortie([SSA,SSC,DUA,DUC,DMS,SO2,SO4,BCO,BCY,OCO,OCY,CO2]       , grid, 1, levels, 2, steps, 4)
+ sortie([TT,GZ,HU,HR,UU,VV,WW]                                  , grid, 1, levels, 3, steps, 8)
 
  sortie([ME]                                                    , grid, 1, levels, 1, steps, 1)
  sortie_p([LA,LO,DX,GMSK,FLND,FLKU,FLKR,DZG,PORG,DPTH]          , grid, 1, levels, 1, steps, 1)
