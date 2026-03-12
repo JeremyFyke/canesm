@@ -1,0 +1,21 @@
+experiments:
+  cmip6-amip-4xCO2:
+    experiment_id: "amip-4xCO2"
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    inherits_from: cmip6-amip
+    start_time: '2003'
+    end_time: '2008'
+    parent_runid: restart-canesm5d1rc1-01
+    parent_branch_time: 0001_m12
+    model_type: AMIP
+    supported_models:
+    - canam51_p1
+    postproc_profile: postproc_amip
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              co2_mult: '4.0'

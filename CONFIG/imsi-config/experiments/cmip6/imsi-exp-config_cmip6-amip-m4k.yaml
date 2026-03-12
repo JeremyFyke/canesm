@@ -1,0 +1,19 @@
+experiments:
+  cmip6-amip-m4k:
+    experiment_id: "amip-m4K"
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    inherits_from: cmip6-amip
+    start_time: '2003'
+    end_time: '2008'
+    parent_runid: restart-canesm5d1rc1-01
+    parent_branch_time: 0001_m12
+    model_type: AMIP
+    supported_models:
+    - canam51_p1
+    postproc_profile: postproc_amip
+    components:
+      CanCPL:
+        input_files:
+          coupler_specified_bc_file_gtano.nc: cfmip2_m4k_uniformed_sst_forcing.vn1.0_128_64.nc
