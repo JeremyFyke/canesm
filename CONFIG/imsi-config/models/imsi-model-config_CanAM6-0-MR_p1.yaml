@@ -53,6 +53,7 @@ models:
               ap_gamma: 10.19086399
               ap_fmax: 0.00032749
               ap_vrtdf_rkmn: 0.20498973
+              ap_dust_cuscale: 1.4
             phys_options:
               scheme_deep_conv: ZM
               scheme_shallow_conv: VSM
