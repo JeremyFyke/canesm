@@ -133,16 +133,11 @@ def check_archive_args(args):
     hpcarch_cmd = "hpcarchive -Lj -p {0} -c {1}".format(args['archproj'],args['archname']).split()
     proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
 
-    if not proc.returncode == 0:
-        print("An error occurred while inspecting archive names!",file=sys.stderr)
-        print("hpcarchive error:",file=sys.stderr)
-        print(err,file=sys.stderr)
-        sys.exit(1)
-
-    otp = json.loads(tmp_otp)['results']
-    if otp:
-        print("{0} already exists! Specify a new name for your archive or delete the existing one!".format(args['archname']),file=sys.stderr)
-        sys.exit(1)
+    if proc.returncode == 0:
+        if len(json.loads(tmp_otp)['results']) == 1:
+            print("{0} already exists for project {1}! Specify a new name for your archive or delete the existing one!".format(args['archname'], args['archproj']),file=sys.stderr)
+            sys.exit(1)
+        
 
     # check that the user can write to the given project
     writeable_projects = get_writeable_projects()
