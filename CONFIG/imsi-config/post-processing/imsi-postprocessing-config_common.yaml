@@ -48,11 +48,13 @@ post-processing:
       with_del_tser: 1
       with_load_tser: 0
       with_dump_diag: 0
+      with_dump_config: 1
       tser_load_vars: ''
       keep_old_rtdiag: 'off'
       canesm_dump_nc_short_term: 'on'
       canesm_dump_hist_short_term: 'on'
       canesm_dump_histRS_short_term: 'on'
+      canesm_dump_cfg_short_term: 'on'
       hpcarc_user: unknown
       canesm_dump_diag_short_term: 'on'
       canesm_dump_tser_short_term: 'on'
@@ -88,6 +90,12 @@ post-processing:
         - $canesm_dump_hist_prefix
         canesm_load_hist_suffix_list_common:
         - $canesm_dump_hist_suffix_list_common
+        canesm_dump_cfg_files:
+        - \${WRK_DIR}/config
+        - \${WRK_DIR}/.imsi
+        - \${WRK_DIR}/.imsi-cli.log
+        - \${WRK_DIR}/.imsi-setup.log
+        - \${WRK_DIR}/imsi_configuration_\${runid}.yaml
         mdeleteHIST_suffix_list_common:
         - ''
         mdeleteTILEDHIST_suffix_list_common:

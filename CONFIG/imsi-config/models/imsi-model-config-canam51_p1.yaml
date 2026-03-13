@@ -38,7 +38,7 @@ models:
           OUTEND: OUTEND[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]
           OUTCTM: OUTCTM[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]
           AGCMRS: OLDRS OLDTS \${CanAM_EXEC} agcm.final.state
-            modl.dat canam_settings
+            modl.dat canam_settings experiments_agcm.txt
         output_files:
           OUTGCM: \${model}gcm
           OUTINV: \${model}inv

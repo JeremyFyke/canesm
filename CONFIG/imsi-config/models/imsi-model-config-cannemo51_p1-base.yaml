@@ -74,7 +74,7 @@ models:
           tiled_nemors: \${runid}_*[0]\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc
             \${runid}_*[0]\${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc \${runid}_*[0]\${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc
             ocean.output namelist* timing.output final.state \${CanNEMO_EXEC}
-            time.step
+            time.step experiments_nemo.txt
         output_files:
           1m_grid_T: \${model}1m_grid_t
           1m_grid_U: \${model}1m_grid_u

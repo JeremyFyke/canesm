@@ -11,4 +11,5 @@ mv NEWRS OLDRS
 rm -f OLDTS
 mv NEWTS OLDTS
 
+cp ${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt experiments_agcm.txt
 
