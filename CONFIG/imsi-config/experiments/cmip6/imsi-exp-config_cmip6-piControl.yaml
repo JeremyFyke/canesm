@@ -15,4 +15,12 @@ experiments:
     supported_models:
     - canesm51_p1
     - canesm51_p2
-    components: {}
+    components: 
+      CanAM:
+        input_files:
+          LNDCVR18502100: uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_1850
+          GHG_SCENARIO: mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1
+          HISTOZ_RAD: cmip6_radozone_picontrol_1850_monthly_128_64
+          SOLVAR: solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1
+          TRANS: historical_slcf_em_input4mips_1850_1869_clim_v3
+          VTAU: cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4        

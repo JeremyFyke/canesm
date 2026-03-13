@@ -1,0 +1,19 @@
+experiments:
+  cmip7-esm-hist:
+    experiment_id: esm-hist
+    inherits_from: cmip7-historical
+    runmode_status: functional
+    contact: CanESM group
+    parent_runid: mm-pic-esm-1
+    parent_branch_time: 6199_m12
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+            em_scenario_cfgs:
+              em_co2_scn_mode: -1
+        input_files:
+          EMCO2S: co2_cmip7_hist_001-spec-z0-20251204-184912_202401
+          EM_CO2: co2_cmip7_hist_001-spec-z0-20251204-184912_202401
