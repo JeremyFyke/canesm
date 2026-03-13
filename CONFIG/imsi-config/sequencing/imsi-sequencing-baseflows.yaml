@@ -84,7 +84,7 @@ sequencing:
             ompthreads: ''
         netcdf_conv:
           resources:
-            memory: 8GB
+            memory: 16GB
             wallclock: '120'
             nodes: ''
             processors: '2'
@@ -172,7 +172,7 @@ sequencing:
             ompthreads: ''
         netcdf_conv:
           resources:
-            memory: 8GB
+            memory: 16GB
             wallclock: '120'
             nodes: ''
             processors: '2'
@@ -263,7 +263,7 @@ sequencing:
             ompthreads: ''
         netcdf_conv:
           resources:
-            memory: 8GB
+            memory: 16GB
             wallclock: '120'
             nodes: ''
             processors: '2'
