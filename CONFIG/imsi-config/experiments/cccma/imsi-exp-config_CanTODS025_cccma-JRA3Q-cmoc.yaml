@@ -36,12 +36,12 @@ experiments:
     #          sn_tem: '''data_1m_temperature'',  -12 , ''conservative_temperature'' ,  .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
     #          sn_sal: '''data_1m_salinity'',               -12 , ''preformed_salinity'' ,      .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
         input_files:
-          bdy_dta_trc_pac_yCurrentYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year}.nc
-          bdy_dta_trc_pac_yNextYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year_plus1}.nc
-          bdy_dta_trc_pac_yPrevYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year_minus1}.nc
-          bdy_dta_trc_atl_yCurrentYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year}.nc
-          bdy_dta_trc_atl_yNextYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year_plus1}.nc
-          bdy_dta_trc_atl_yPrevYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year_minus1}.nc
+          bdy_dta_trc_pac_yCurrentYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year}.nc
+          bdy_dta_trc_pac_yNextYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year_plus1}.nc
+          bdy_dta_trc_pac_yPrevYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year_minus1}.nc
+          bdy_dta_trc_atl_yCurrentYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year}.nc
+          bdy_dta_trc_atl_yNextYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year_plus1}.nc
+          bdy_dta_trc_atl_yPrevYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year_minus1}.nc
     #      apr_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
     #      apr_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
     #      apr_yPrevYear.nc: jra3q-P_y\${forcing_year_minus1}.nc
