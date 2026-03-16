@@ -47,8 +47,8 @@ experiments:
           landcover_inputs_next_year: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_grid/hist/fst/ulg-cmip7-landcover-hist-9pft-ESACCI-LUH311-LAND_YG100_20260216_$(( job_start_YYYY + 1 )).fst
           n_deposition_inputs: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/nitrogen/deposition/model_input/yinyang_grid/hist/fst/ulg-cmip7-deposition-hist_LAND_YG100_20260217_\${job_start_YYYY}.fst
           n_fertilizer_inputs: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/nitrogen/fertilizer/model_input/yinyang_grid/hist/fst/ulg-cmip7-fertilizer-hist_LAND_YG100_20260216_\${job_start_YYYY}.fst
-          ozone_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-HIST-001/YY100/OZONE_CMIP7_HIST_001-YY100-Z49-20260213_\${job_start_YYY}.fst
-          population_density_inputs: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/population/model_input/yinyang_grid/hist/fst/ulg-cmip7-popd-hist_LAND_YG100_20260212_\${job_start_YYY}.fst
+          ozone_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-HIST-001/YY100/OZONE_CMIP7_HIST_001-YY100-Z49-20260213_\${job_start_YYYY}.fst
+          population_density_inputs: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/population/model_input/yinyang_grid/hist/fst/ulg-cmip7-popd-hist_LAND_YG100_20260212_\${job_start_YYYY}.fst
           vtau_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-HIST-001/YY100/STRAT_AER_CMIP7_HIST_001-YY100-Z70-20260218-\${job_start_YYYY}.fst
       CanNEMO:
         namelists:
