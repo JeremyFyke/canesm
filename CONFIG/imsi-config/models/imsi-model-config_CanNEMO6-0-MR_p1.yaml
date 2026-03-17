@@ -33,6 +33,7 @@ models:
               jpnj: -1    
             namrun:
               cn_exp: '{{runid}}'
+              nn_istate: 0
             namsbc:
               nn_fsbc: '1' 
               ln_rnf: .true.
