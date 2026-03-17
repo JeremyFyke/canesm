@@ -36,15 +36,15 @@ member_level:
   sequencing:
     run_dates:
       run_segment_start_time: [
-        "2003",
-        "2650",
+        "1979",
+        "1850",
         "1850",
         "2650",
         "1700"
       ]
       run_segment_stop_time: [
-        "2003",
-        "2650",
+        "1979",
+        "1850",
         "1850",
         "2650",
         "1700"
