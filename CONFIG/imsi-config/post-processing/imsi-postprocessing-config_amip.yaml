@@ -3,3 +3,7 @@ post-processing:
     inherits_from: postproc_agcm
     file_handling:
       with_deldiag: 0
+    netcdf_conversion:
+      ncconv_exptab_src: # list of alternative for experiment.txt, get the first valid table
+        - mc_\${parent_runid}_\${parent_branch_time}_agcmrs # parent restarts
+        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case agcmrs does not exist

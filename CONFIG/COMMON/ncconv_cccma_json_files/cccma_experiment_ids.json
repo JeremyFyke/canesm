@@ -12,6 +12,7 @@
         "parent_experiment_id":[
             "historical",
             "piControl",
+            "cccma-dev-exp",
             "piControl-spinup"
         ],
         "sub_experiment_id":[

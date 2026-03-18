@@ -9,3 +9,6 @@ post-processing:
         AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day |
         E1hr E3hr E3hrPt Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre
         LImon Lmon Oclim Oday Omon Oyr SIday SImon
+      ncconv_exptab_src:  # list of alternative for experiment.txt, get the first valid table
+        - mc_\${parent_runid}_\${parent_branch_time}_cplrs # parent restarts
+        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case cplrs does not exist

@@ -10,3 +10,7 @@ post-processing:
       lists:
         canesm_dump_histRS0_suffix_list_ocean:
         - ''
+    netcdf_conversion:
+      ncconv_exptab_src:  # list of alternative for experiment.txt, get the first valid table
+        - mc_\${parent_runid}_\${parent_branch_time}_nemors # parent restarts
+        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case nemors does not exist
