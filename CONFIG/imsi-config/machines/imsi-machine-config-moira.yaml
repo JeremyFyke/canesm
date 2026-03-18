@@ -61,8 +61,8 @@ machines:
         all:
           ulimit: '-all -s unlimited || :'
           . /fs/ssm/main/env/ordenv-boot-20250226.sh: ' > /dev/null 2>&1'
-          . r.load.dot rpn/code-tools/20251202/env/inteloneapi-2025.1.0: ' > /dev/null 2>&1'
-          . r.load.dot rpn/utils/20251231: ' > /dev/null 2>&1'
+          . r.load.dot rpn/code-tools/20260219/env/inteloneapi-2025.1.0: ' > /dev/null 2>&1'
+          . r.load.dot rpn/utils/20260224: ' > /dev/null 2>&1'
           . r.load.dot /fs/ssm/eccc/cmd/cmds/ext/20250808: ' > /dev/null 2>&1'
           . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2025.1.0/alllib/inteloneapi-2025.1.0/01: ' > /dev/null 2>&1'
           . ssmuse-sh -x hpci/opt/hpcarchive-latest: ' > /dev/null 2>&1'
