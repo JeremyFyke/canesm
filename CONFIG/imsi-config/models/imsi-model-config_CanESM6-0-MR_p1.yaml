@@ -44,14 +44,14 @@ models:
         config: CCC_CanCPL_eORCA1_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF
         resources: 
-          mpiprocs: 159
+          mpiprocs: 109
         namelists:
           namelist_cfg:
             namdom:
               rn_Dt: 3600
             nammpp:
-              jpni: 16
-              jpnj: 10 
+              jpni: -1
+              jpnj: -1 
             namsbc:
               nn_fsbc: '3'                                 
               nn_fwb: '0'         

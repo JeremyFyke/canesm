@@ -44,7 +44,7 @@ sequencing:
             processors: '12'
         agcm_runtime_diag:
           resources:
-            memory: 16GB
+            memory: 20GB
             wallclock: '90'
             nodes: ''
             processors: '1'
@@ -61,7 +61,7 @@ sequencing:
             ompthreads: ''
         ocean_runtime_diag:
           resources:
-            memory: 12GB
+            memory: 16GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -135,10 +135,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -202,7 +202,7 @@ sequencing:
             processors: '12'
         agcm_runtime_diag:
           resources:
-            memory: 16GB
+            memory: 20GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -261,10 +261,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -328,7 +328,7 @@ sequencing:
             ompthreads: ''
         ocean_runtime_diag:
           resources:
-            memory: 12GB
+            memory: 16GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -360,10 +360,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -468,10 +468,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:

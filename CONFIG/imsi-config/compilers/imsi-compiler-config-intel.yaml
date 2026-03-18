@@ -10,7 +10,7 @@ compilers:
         DEFAULT:
           - -traceback -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -convert big_endian -threads -DIntelFTN
         DEFAULT_NEMO:
-          - -i4 -r8 -O3 -xHost -fno-alias -qmkl -threads
+          - -i4 -r8 -O3 -xHost -fno-alias -qmkl -threads -fp-model precise
         REPRO_NEMO:
           - -i4 -r8 -O2 -fp-model strict -xHost -fno-alias
         DEBUG_NEMO_LITE:
@@ -141,7 +141,7 @@ compilers:
         BASE:
           - -O0
         PROD_XIOS:
-          - -O0 -mp1 -xCORE-AVX512
+          - -O2 -mp1 -xCORE-AVX512
         DEV_XIOS:
           - -O2
         DEBUG_XIOS:
