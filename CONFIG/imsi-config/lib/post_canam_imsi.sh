@@ -63,6 +63,7 @@ mv ${gem_output_dir}/cfg_0000/laststep_* GEM_OUTPUT
 # Additional files to be picked up by imsi_directory_packing
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 agcm_restart_files="${CanAM_EXEC}"  #TODO: is there anything else we want saved?
+cp ${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt experiments_agcm.txt
 
 # for f in $agcm_restart_files; do  #need to check what happens at beginning--is agcmrs_maingemdm pulled from the restart bundle??
 #     rm -f agcmrs_${f}

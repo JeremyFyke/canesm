@@ -9,6 +9,9 @@ post-processing:
       # i.e. "table1 table2 | table3 table4" would result in two parallel table groups
       ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFmon CFsubhr day | Eday 
         EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon
+      ncconv_exptab_src:  # list of alternative for experiment.txt, get the first valid table
+        - mc_\${parent_runid}_\${parent_branch_time}_cplrs # parent restarts
+        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case cplrs does not exist
     file_handling:
       with_deldiag: 1 # 0/1 -> delete diagnostic files
       lists:
@@ -28,4 +31,3 @@ post-processing:
         # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_cpl:
           - cplrs
-
