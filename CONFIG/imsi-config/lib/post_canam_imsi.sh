@@ -41,10 +41,6 @@ mkdir AGCMRS
 for f in $agcm_restart_files; do
     mv ${f} AGCMRS
 done
-# temporatry final.state
-grep -a "FGMRES" rank.0.oe | tail -3 > AGCMRS/agcm.final.state
-# save ${model_rs}agcmrs ${model_rs}agcmrs
-
 # save ${model_rs}agcmrs ${model_rs}agcmrs
 
 #~~~~~~~~~~~~~~~~~~~
