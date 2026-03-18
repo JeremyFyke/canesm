@@ -22,7 +22,7 @@ models:
             em_scenario_cfgs:
               em_co2_scn_mode: '-185001'
         input_files:
-          geophy_inputs: \${CANAMG_FORCINGS_DIR}/v6_rc1/Gem_geophy_eorca025_yy1.fst
+          geophy_inputs: gem_geophy_eorca025_yy1.fst
       CanCPL:
         exec: cancpl_gem
         config: CanCPL6_YY1_ORCA1
