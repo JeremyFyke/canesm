@@ -6,17 +6,19 @@ post-processing:
     netcdf_conversion:
       with_netcdf_conv: '1'
       variant_label: r1\${variant_id}
-      override_source_id: ''
+      override_source_id: '\${source_id}-\${runid}'
       override_activity_id: ''
       override_experiment_id: 'cccma-dev-exp'
       override_subexperiment_id: ''
-      add_cccma_vars: '0'
+      add_cccma_vars: '1' # add cccma specific variables from src/CONFIG/COMMON/ncconv_cccma_json_files/cccma_vars.json
+      add_cccma_json: '1' # add other cccma specific json from src/CONFIG/COMMON/ncconv_cccma_json_files/
       with_dump_nc: 0
       with_del_nc: 0
-      ncconv_commit: ''
-      ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
-      ncconv_exptab_commit: ''
-      ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt
+      ncconv_commit: ''                                                                                  # rename to ncconv_cmmt        in imsi:config_hooks_collection.py
+      ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt  # rename to ncconv_exptab_repo in imsi:config_hooks_collection.py
+      ncconv_exptab_commit: ''                                                                           # rename to ncconv_exptab_cmmt in imsi:config_hooks_collection.py
+      ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt 
+      ncconv_exptab_strict_parent: 0  # requires that the parent exist in the exptab
       ncconv_user_table: cccma_user_input_CMIP6.json
       ncconv_conv_project: CMIP6
       ncconv_diagnostics_pipeline: CanDIAG   #diag pipeline that ncconv should pull from: CanDIAG | CanPROC

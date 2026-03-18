@@ -1,0 +1,17 @@
+# Set of options when doing a development run
+postproc:
+  netcdf_conversion:
+    with_dump_nc: 0
+    override_source_id: '${source_id}-${runid}'
+    override_experiment_id: 'cccma-dev-exp'
+    add_cccma_vars: '1'
+    add_cccma_json: '1'
+    ncconv_exptab_strict_parent: 0
+  file_handling:
+    with_dump_diag: 0
+    canesm_dump_nc_project: 'crd_short_term'
+    canesm_dump_hist_project: 'crd_short_term'
+    canesm_dump_rs_project: 'crd_short_term'
+    canesm_dump_cfg_project: 'crd_short_term'
+    canesm_dump_diag_project: 'crd_short_term'
+    canesm_dump_tser_project: 'crd_short_term'
