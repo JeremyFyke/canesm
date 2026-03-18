@@ -79,10 +79,10 @@ models:
           physics_input_table: {}
         input_files:
           gem_constants_inputs: \${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts
-          geophy_inputs: Gem_geophy_classic.fst
+          geophy_inputs: gem_geophy_classic.fst
           input_agcm_restart: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_agcmrs na nocp=off
           ipemi_inputs: ipemi_cgem_yinyang.fst
-          oxidants_inputs: iphoxlp_CanAM6.fst
+          oxidants_inputs: iphoxlp_canam6.fst
           srf_aux_inputs: classic_wetf_lightning_soilph.fst
           srf_analysis_inputs: classic_ctem_init.fst
         directory_packing:
