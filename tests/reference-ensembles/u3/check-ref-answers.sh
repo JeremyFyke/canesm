@@ -18,7 +18,7 @@ for i in $runid_prefix-*; do
   agcm_present=0
 
   ogcm_final=${answers_dir}/${exp}.${flag}.*.ogcm.final.state
-  agcm_final=${answers_dir}/${exp}.${flag}.*.agcm.final.state
+  agcm_final=${answers_dir}/${exp}.${flag}.*.gem.final.state
   if [ -f $ogcm_final ]; then
     cdate=`basename $ogcm_final | cut -d'.' -f3`
     year=$(echo $cdate | cut -d'_' -f1)
