@@ -9,6 +9,7 @@ experiments:
     inherits_from: ''
     start_time: '1850'
     end_time: '2350'
+    production_checks: 0 # indicator if the run has the "production_checks" activated (can only be changed by run_type/production).
     parent_runid: none
     parent_branch_time: 0000_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
