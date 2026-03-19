@@ -17,6 +17,8 @@ experiments:
       CanAM:
         namelists:
           canam_settings:
+            phys_parm:
+              pp_rdm_num_pert : 30
             em_scenario_cfgs:
               em_aerosol_scn_mode: -1
               em_co2_scn_mode: 0
