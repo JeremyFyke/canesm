@@ -85,14 +85,11 @@ models:
           output_settings_full_cmorize: {}  # the full_cmorization switch will determine which of these gets used
           physics_input_table: {}
         input_files:
-          albedo_table: \${CANAMG_FORCINGS_DIR}/v6_a3/albtable_snow_ghg
           gem_constants_inputs: \${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts
-          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/../../CanRCM/era5data/era5_6hr_\${job_start_YYYY}0101.rpn
           geophy_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/Gem_geophy_classic.fst
           input_agcm_restart: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_agcmrs na nocp=off
           ipemi_inputs: ipemi_clim_002-atm-yy100-z06-z25-20260209.fst
           oxidants_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/iphoxlp_CanAM6.fst
-          solvar_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/varsolar
           srf_aux_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/classic_wetf_lightning_soilph.fst
           srf_analysis_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/classic_ctem_init.fst
         directory_packing:

@@ -24,17 +24,25 @@ experiments:
     components:
       CanAM:
         namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              vtaufile_type: 3
+            phys_parm:
+              pp_solar_const: 1361.617
           gem_settings.nml:
             gem_cfgs:
               phy_rstr_anydate_l: .true.
         input_files:
-          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_rc1/aerosols/aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-1850.fst
-          landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_1850.fst
-          n_deposition_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
-          n_fertilizer_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
-          ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_rc1/ozone/ozone_cmip6_hist_002-atm-yy100-z49-20260203_1850.fst
-          population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_1850.fst
-          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-1850.fst
+          albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
+          gemdyn_init_file: canam_init1850010100.rpn
+          landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_1850.fst 
+          n_deposition_inputs: ulg-cmip7-deposition-hist_land_yg100_20260217_1850.fst
+          n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_1850.fst
+          ozone_inputs: ozone_cmip7_pi_001-yy100-z49-20260218_1850.fst
+          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260212_1850.fst
+          solvar_inputs: varsolar
+          vtau_inputs: strat_aer_cmip7_hist_001-yy100-z70-20260218-1850.fst
       CanNEMO:
         namelists:
           namelist_cfg:
