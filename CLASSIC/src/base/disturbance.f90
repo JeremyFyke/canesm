@@ -250,7 +250,6 @@ contains
     real :: sprdrate_veg(ilg,icc) !< per PFT fire spread rate
     real :: arbn1day_veg(ilg,icc) !< per PFT area burned in 1 day
     real :: burnarea_veg(ilg,icc) !< per PFT area burned over fire duration
-    logical :: fire_veg(ilg,icc)  !< fire occuring logical, Vivek
     real :: soilterm_veg, duffterm_veg, betmsprd_veg, betmsprd_duff      ! temporary variables
     real :: tracerLitTemp, tracerEmitTemp ! temp tracer variables
     real :: fractionPFTburned  !< temp variable.
@@ -357,7 +356,6 @@ contains
         bterm_veg(i,j) = 0.0
         mterm_veg(i,j) = 0.0
         probfire_veg(i,j) = 0.0
-        fire_veg(i,j) = .false.
         duff_frac_veg(i,j) = 0.0
         smfunc_veg(i,j) = 0.0
         sprdrate_veg(i,j) = 0.0
@@ -599,13 +597,19 @@ contains
       !> ----------------------- Number of fire calculations ----------------------//
     end do ! loop 400
 
-    !> calculate fire probability for each PFT. Recall that lightning term is still grid averaged
+    !> fire extinguishing probability as a function of grid-cell averaged population density
+    do i = il1,il2
+       !> account for low suppression in Savanna regions, see above for
+       !> increase in ignition due to cultural practices
+       extn_par1 = - 0.015 ! Value based on Vivek's testing. Jul 14 2016. old = -0.025 FLAG MOVE TO PARAM !
+
+       ! change 0.9 to 1.0 in eqn. A78 of Melton and Arora, 2016, GMD competition paper
+       extnprob(i) = max(0.0,1.0 - exp(extn_par1 * popdin(i)))
+       extnprob(i) = 0.5 + extnprob(i)/2.0
+    end do
 
     do j = 1,icc
       do i = il1,il2
-        probfire_veg(i,j) = bterm_veg(i,j) * mterm_veg(i,j) * lterm(i)
-        if (probfire_veg(i,j) > zero) fire_veg(i,j) = .true.
-
         !> ----------------------- Number of fire calculations ----------------------\\
         !!
         !! This is not used in CTEM in general but we keep the code here for testing purposes
@@ -636,7 +640,10 @@ contains
 
     do j = 1,icc
       do i = il1,il2
-        if (fire_veg(i,j) ) then
+        !> calculate fire probability for each PFT. Recall that lightning term is still grid averaged
+        probfire_veg(i,j) = bterm_veg(i,j) * mterm_veg(i,j) * lterm(i)
+
+        if (probfire_veg(i,j) > zero) then
 
           !> soil moisture dependence on fire spread rate
           betmsprd_veg = (1. - min(1., (drgtstrs(i,j)/extnmois_veg) )) ** 2
@@ -663,16 +670,6 @@ contains
 
           !> area burned in 1 day for that PFT
           arbn1day_veg(i,j) = (pi * 24.0 * 24.0 * sprdrate_veg(i,j) ** 2)/(4.0 * lbratio(i)) * (1.0 + 1.0 / hbratio(i)) ** 2
-
-          !> fire extinguishing probability as a function of grid-cell averaged population density
-
-          !> account for low suppression in Savanna regions, see above for
-          !> increase in ignition due to cultural practices
-          extn_par1 = - 0.015 ! Value based on Vivek's testing. Jul 14 2016. old = -0.025 FLAG MOVE TO PARAM !
-
-          ! change 0.9 to 1.0 in eqn. A78 of Melton and Arora, 2016, GMD competition paper
-          extnprob(i) = max(0.0,1.0 - exp(extn_par1 * popdin(i)))
-          extnprob(i) = 0.5 + extnprob(i)/2.0
 
           !> area multipler to calculate area burned over the duration of the fire
           areamult(i) = ((1.0 - extnprob(i)) * (2.0 - extnprob(i)))/ extnprob(i) ** 2

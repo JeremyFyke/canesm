@@ -10,6 +10,7 @@ models:
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
+    USE_CANCPL: 1      # should compiler build cancpl?
     components:
       CanAM:
         config: CanAM6_YY1_AMIP
@@ -33,8 +34,8 @@ models:
           CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na nocp=off
           cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
         directory_packing:
-          CPLRS: cplrs_cpl_restart.nc cplrs_nl_coupler_par
-            cplrs_\${CanCPL_EXEC} cplrs_river_restart.nc cplrs_river_parameters.nc
+          CPLRS: cpl_restart.nc nl_coupler_par
+            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc
         output_files:
           CPLRS: \${model_rs}cplrs
           cpl_history.nc: \${model}cplhist.nc
@@ -43,12 +44,12 @@ models:
         config: CCC_CanCPL_eORCA1_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF
         resources: 
-          mpiprocs: 160
+          mpiprocs: 109
         namelists:
           namelist_cfg:
             nammpp:
-              jpni: 16
-              jpnj: 10 
+              jpni: -1
+              jpnj: -1 
             namsbc:
               nn_fsbc: '3'                                 
               ln_ssr: .false.                              
