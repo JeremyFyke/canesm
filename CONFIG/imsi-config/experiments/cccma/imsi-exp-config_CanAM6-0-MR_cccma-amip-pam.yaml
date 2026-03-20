@@ -9,8 +9,8 @@ experiments:
     postproc_profile: postproc_amip-pam
     components:
       CanAM:
-        config: CanAM6_YY1_AMIP_PAM
-        config_dir: models/atm/CanAM6_YY1_AMIP_PAM
+        config: CanAM6_YY100_AMIP_PAM
+        config_dir: models/atm/CanAM6_YY100_AMIP_PAM
         env_params:
           pam_opt: .true.
         namelists:
