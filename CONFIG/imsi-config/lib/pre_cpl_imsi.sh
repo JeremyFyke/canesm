@@ -5,17 +5,18 @@
 
 
 # Determine if we're starting from initialization or not
-if [[ "$coupler_from_initialization" == "on" ]] && [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
+if [[ "$coupler_from_initialization" == "on" ]] && [[ "$job_start_date" == "$run_start_date" ]]; then
     cpl_use_initial_conditions=".true."
 else
     cpl_use_initial_conditions=".false."
 fi
 mod_nl nl_coupler_par cpl_use_initial_conditions
 
+mkdir -p ${prep_config_dir}
 # process restart if necessary
 if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
     rm -f cpl_restart.nc
-    cp CPLRS_IN/cpl_restart.nc cpl_restart.nc
+    cp CPLRS_IN/cpl_restart.nc ${prep_config_dir}/cpl_restart.nc
 
     # check if river routing is running
     # NOTE: this could be avoided if we make assuptions about filenaming in the
@@ -24,19 +25,15 @@ if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
     if [[ "$cancpl_river_route" == ".true." ]]; then
         # get the river restart file
         rm -f cpl_river_restart.nc
-        cp CPLRS_IN/cpl_river_restart.nc cpl_river_restart.nc
+        cp CPLRS_IN/cpl_river_restart.nc ${prep_config_dir}/cpl_river_restart.nc
     fi
 
     # get the .RH traceroute from ESMF for the remaping
     cancpl_routehandle=$( get_namelist_var use_routehandle_files nl_coupler_par )
     if [[ "$cancpl_routehandle" == ".true." ]]; then
         # get the river restart file
-        cp CPLRS_IN/*.RH ./
+        cp CPLRS_IN/*.RH ${prep_config_dir}/
     fi
 fi
 
-# update counters
-update_coupler_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} \
-                        stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} \
-                        namelist_file=nl_coupler_par \
-                        runid=$RUNID
+mv nl_coupler_par ${prep_config_dir}/

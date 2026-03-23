@@ -27,6 +27,3 @@ models:
           data_O2_nomask.nc: ukrr_nemo4_eorca025_o2_nomask.nc
           data_Si_nomask.nc: ukrr_nemo4_eorca025_si_nomask.nc
           dust.orca.nc: ukrr_nemo4_eorca025_surf_dust_nomask.nc
-        output_files:
-          ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: \${model}1m_btrc_t.nc
-          ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: \${model}1m_diad_t.nc

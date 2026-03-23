@@ -32,6 +32,3 @@ models:
           presatm.nc: uncs_orca1_presatm.nc
           river.orca.nc: uror_nemo4_eorca1_surf_rivercarbon_nomask.nc
           solubility.orca.nc: uror_nemo4_eorca1_surf_fesolub_nomask.nc
-        output_files:
-          ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: \${model}1m_btrc_t.nc
-          ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: \${model}1m_diad_t.nc

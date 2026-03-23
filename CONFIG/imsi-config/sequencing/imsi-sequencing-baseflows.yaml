@@ -4,8 +4,13 @@ sequencing:
       inherits_from: ''
       base_flow: canesm_split_job_flow
       jobs:
+        pre_model_run:
+          resources:
+            memory: 3GB
+            wallclock: '30'
+            processors: '1'
+            ompthreads: ''
         model_run:
-          depends_on: model_run
           resources:
             memory: 3029GB
             wallclock: '180'
@@ -169,8 +174,13 @@ sequencing:
       inherits_from: ''
       base_flow: canam_split_job_flow
       jobs:
+        pre_model_run:
+          resources:
+            memory: 3GB
+            wallclock: '30'
+            processors: '1'
+            ompthreads: ''
         model_run:
-          depends_on: model_run
           resources:
             memory: 2160GB
             wallclock: '180'
@@ -306,9 +316,14 @@ sequencing:
       inherits_from: ''
       base_flow: cannemo_split_job_flow
       jobs:
+        pre_model_run:
+          resources:
+            memory: 3GB
+            wallclock: '30'
+            processors: '1'
+            ompthreads: ''
         model_run:
           jobscript: gcmrun.sh
-          depends_on: model_run
           resources:
             memory: 430GB
             wallclock: '180'
