@@ -1,0 +1,46 @@
+components:
+  CanAM:
+    namelists:
+      model.dat:
+        agcm_options:
+          cf_sites: .true.
+    input_files:
+      CF_SITES: cmip6-cfsites-locations.txt
+    output_files:
+      OUTSIT: ${model}sit
+    directory_packing:
+      OUTSIT: OUTSIT[0-9][0-9][0-9][0-9][0-1][0-9]
+postproc:
+  canam_diagnostics:
+    diag2ts_prefix_list: dc:mc
+    diag2ts_suffix_list: gp zp tp dd dp 6h 1h dx ds dsd:3h site
+  file_handling:
+    with_deldiag: 0
+    with_del_tser: 0
+    lists:
+      mdeleteDIAG_suffix_list_agcm:
+      - gp
+      - zp
+      - tp
+      - dd
+      - dp
+      - 6h
+      - 1h
+      - dx
+      - xp
+      - ds
+      - dsd
+      - site
+      canesm_dump_diag_suffix_list_agcm:
+      - gp
+      - xp
+      - zp
+      - tp
+      - dd
+      - dp
+      - 6h
+      - 1h
+      - dx
+      - ds
+      - dsd
+      - site
