@@ -6,7 +6,7 @@ post-processing:
     netcdf_conversion:
       with_netcdf_conv: '1'
       variant_label: r1\${variant_id}
-      override_source_id: ''
+      override_source_id: '\${source_id}-\${runid}'
       override_activity_id: ''
       override_experiment_id: 'cccma-dev-exp'
       override_subexperiment_id: ''
