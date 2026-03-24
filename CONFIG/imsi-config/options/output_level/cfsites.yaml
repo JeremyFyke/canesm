@@ -4,6 +4,9 @@ components:
       model.dat:
         agcm_options:
           cf_sites: .true.
+      canam_settings:
+        diag_switches:
+          radforce_scenario: "4XCO2_GHAN"
     input_files:
       CF_SITES: cmip6-cfsites-locations.txt
     output_files:
