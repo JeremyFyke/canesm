@@ -3,7 +3,7 @@ models:
     postproc_profile: postproc_esm
     uxxx: mc
     prefix: mc_\${runid}
-    model_filename_prefix: \${prefix}_\${job_start_YYYY}_m\${job_start_MM}_
+    model_filename_prefix: \${prefix}_\${job_start_YYYY}\${job_start_MM}\${job_start_DD}_
     model_rs_filename_prefix: \${prefix}_\${job_stop_YYYY}_m\${job_stop_MM}_
     USE_CANAM: 0      # should compiler build canam?
     USE_CANCPL: 0     # should compiler build cancpl?

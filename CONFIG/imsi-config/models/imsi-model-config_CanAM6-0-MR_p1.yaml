@@ -25,6 +25,7 @@ models:
           ilev: 49
           USE_SAS: 0
           AGCM_HXY_RES: 1.0
+          grid_label_atm: 'YY100'
         namelists:
           canam_settings:
             tracer_config:
@@ -87,7 +88,7 @@ models:
         input_files:
           gem_constants_inputs: \${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts
           geophy_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/Gem_geophy_classic.fst
-          input_agcm_restart: mc_\${runid}_\${job_restart_YYYY}_m\${job_restart_MM}_agcmrs na nocp=off
+          input_agcm_restart: \${prefix}_\${grid_label_atm}_\${job_restart_YYYY}\${job_restart_MM}\${job_restart_DD}_agcmrs na nocp=off
           ipemi_inputs: ipemi_clim_002-atm-yy100-z06-z25-20260209.fst
           oxidants_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/iphoxlp_CanAM6.fst
           srf_aux_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/classic_wetf_lightning_soilph.fst
@@ -95,7 +96,7 @@ models:
         directory_packing:
           AGCMRS: \${CanAM_EXEC}
         output_files:
-          AGCMRS: \${model_rs}agcmrs
-          TRACERS_INFO: \${model_rs}tracers_info
+          AGCMRS: \${model_rs_atm}agcmrs
+          TRACERS_INFO: \${model_rs_atm}tracers_info
           GEM_OUTPUT: \${model}tiled_gem
-          output_settings: \${model_rs}canamg_outcfg
+          output_settings: \${model_rs_atm}canamg_outcfg

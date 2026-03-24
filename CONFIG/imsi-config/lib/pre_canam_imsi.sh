@@ -75,13 +75,6 @@ cp -L geophy_inputs $geophy_target
 mv $(pwd)/analysis.fst $analysis_target
 ln -s $phys_forcing_dir/canam_gem_clim_forcings.fst $climato_target
 
-# The next 5 lines are work-around against the earlier creation of "input_agcm_restart" in the
-# "get_imsi_input_file.sh" script.
-if [ -e input_agcm_restart ] ; then
-  rm -rf input_agcm_restart
-fi
-padded_restart_MM=$(printf "%02d" ${job_restart_month})
-access input_agcm_restart mc_${runid}_${job_restart_year}_m${padded_restart_MM}_agcmrs na nocp=off
 source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_restart.sh
 
 #~~~~~~~~~~~~~~~~~

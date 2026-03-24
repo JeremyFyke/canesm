@@ -58,7 +58,7 @@ source ${config_file}
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
 # we need some stuff for fst functionality
-. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20251231
+. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20260202
 
 # make sure the RUNPATH is created
 mkdir -p $RUNPATH
@@ -72,12 +72,20 @@ gemphys_rstrt_inp_prefix=rs
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set inherited variables
 #~~~~~~~~~~~~~~~~~~~~~~~~~
-# parent information is taken from canesm.cfg file but can be overwritten below
+# parent information is taken from the config file but can be overwritten below
 runid_in_a=${override_restart_runid:-$parent_runid}     # Parent runid to be used as AGCM restart
 date_in_a=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for AGCM
 
-runid_in_c=${override_restart_runid:-$parent_runid}     # Parent runid to be used as Coupler/NEMO restart
-date_in_c=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for Coupler/NEMO
+runid_in_c=${override_restart_runid:-$parent_runid}     # Parent runid to be used as Coupler restart
+date_in_c=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for Coupler
+
+runid_in_o=${override_restart_runid:-$parent_runid}     # Parent runid to be used as NEMO restart
+date_in_o=${override_restart_time:-$parent_branch_time} # Restart date in the parent run for NEMO
+#Update for new restart name convention if necessary
+if ! [[ ${parent_branch_time} =~ "_m" ]] ; then #new restart name
+  runid_in_a=${runid_in_a}"_"${grid_label_atm}
+  runid_in_o=${runid_in_o}"_"${grid_label_ocn}
+fi
 
 # Optional local database to access files from another run on the same machine:
 # edit $USER of the input runid, if it comes from a different user.
@@ -115,25 +123,12 @@ if (( save_agcm_files + save_nemo_files + save_coupler_files == 0 )); then
     exit 0
 fi
 
-# get start_year and start_month
-start_year=${run_start_year}
-start_month=${run_start_month}
-
-# derive date_out from start_year/start_month
-if (( $start_month == 1 )) ; then
-  year_out=$(( start_year - 1 ))
-  year_out=$(pad_integer $year_out 4 )
-  month_out=12
-else
-  year_out=$start_year
-  month_out=$(( start_month - 1 ))
-  month_out=$(pad_integer $month_out 2 )
-fi
-
 runid_out=${runid}                 # runid of your run
-date_out=${year_out}_m${month_out} # restart date of your run
+date_out=$(increment_day $(echo ${run_start_date} | cut -c1-10) -1) # restart date of your run
+date_out=$(echo ${date_out} | sed "s/-//g")
 echo runid_in_a=${runid_in_a} date_in_a=${date_in_a}
 echo runid_in_c=${runid_in_c} date_in_c=${date_in_c}
+echo runid_in_o=${runid_in_o} date_in_o=${date_in_o}
 echo runid_out=${runid_out} date_out=${date_out}
 
 DATAPATH_DB1=$DATAPATH_DB
@@ -144,26 +139,6 @@ fi
 # modify DATAPATH_DB to search for restart files in system-wide database on ppp
 DATAPATH_DB1="$DATAPATH_DB1:$SITESTORE_ROOT/../ppp_data/database_dir/datapath_$(echo $CMCFEDEST | cut -f2 -d-).db"
 echo $DATAPATH_DB1
-
-# extract year from date_out
-year_out=$(echo $date_out | cut -f1 -d'_')
-month_out=$(echo $date_out | cut -f2 -d'_' | cut -c2-3)
-# initial year
-if [[ $month_out == "12" ]] ; then
-  iyear=$(( year_out + 1 ))
-else
-  iyear=$year_out
-fi
-echo year_out=$year_out month_out=$month_out iyear=$iyear
-
-# compare restart months
-month_in_a=$(echo $date_in_a | cut -f2 -d'_' | cut -c2-3)
-month_in_c=$(echo $date_in_c | cut -f2 -d'_' | cut -c2-3)
-if [[ $month_in_a != $month_out ]] || [[ $month_in_a != $month_in_c ]]; then
-  echo "month_in_a=$month_in_a month_in_c=$month_in_c month_out=$month_out"
-  echo "ERROR in save_restart_files: Input and output restart months must be the same."
-  exit 1
-fi
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Retrieve, Process, and Save restart files
@@ -195,9 +170,9 @@ cd $tmpdir
 if (( save_agcm_files == 1 )); then
 
     # get restart
-    agcm_restart=${uxxx}_${runid_out}_${date_out}_${agcm_restart_identifier}
+    agcm_restart=${uxxx}_${runid_out}_${grid_label_atm}_${date_out}_${agcm_restart_identifier}
     env DATAPATH_DB=$DATAPATH_DB1 access ${agcm_restart} ${uxxx}_${runid_in_a}_${date_in_a}_${agcm_restart_identifier} nocp=no na >> ${access_log_file} 2>&1
-    gem_date_string=$(printf "%04d%02d%02d.000000" $start_year $start_month 1)
+    gem_date_string=$(printf "%04d%02d%02d.000000" $run_start_year $run_start_month $run_start_day)
 
     # Process the Physics Restart (Physics Bus)
     #------------------------------------------
@@ -235,7 +210,7 @@ if (( save_agcm_files == 1 )); then
         #-- create directive file to modify the date stamps!
         directive_file=tmp_gemphys_datestamp_change.directive
         echo " desire("P",-1,-1,-1,-1,-1)"                          >  $directive_file # select all non-positional fields
-        echo " zap(-1,-1,-1,${gem_encoded_date_stamp},-1,-1,-1)"    >> $directive_file # change the date
+        echo " zap(-1,-1,-1,${gem_encoded_date_stamp},-1,-1,-1)"     >> $directive_file # change the date
         echo " stdcopi(-1)"                                         >> $directive_file # copy fields
         echo " desire("X",-1,-1,-1,-1,-1)"                          >> $directive_file # select positional fields
         echo " stdcopi(-1)"                                         >> $directive_file # add them to file
@@ -254,14 +229,6 @@ if (( save_agcm_files == 1 )); then
     # NOTES:
     #   - this currently requires r.date, which isn't in the source tree
     #       We will either need to bring in, or think of some other way to handle this
-    #   - FST files rely on "date of origin" and "hour of forecast" (ip2) to determine the actual
-    #       date stamp - "date of validity". When modifying the files, we are able to modify
-    #       the date of origin. Currently, we don't know of a way to consistently reset the hour
-    #       of forecast back to 0, so we need to set the date of origin N hours back, where N is
-    #       the hour of forecast in the parent's file. It IS possible modify ip2 explicitly, but
-    #       when looking at fst2nc or when the model loads the file, it doesn't seem to respect it.
-    #       This is likely cuz there is another combination of vars tha get used (deet and npas
-    #       which represent timestep, and num of time steps, repsectively in the parent run)
     gemdyn_file=$(find -name "${gemdyn_rstrt_bundle}")
 
     # extract the hour of sim, for the last datestamp, using 'P0' as a representative dyanmics variable
@@ -284,7 +251,7 @@ if (( save_agcm_files == 1 )); then
     # create an editfst directive to modify the date of origin
     directive_file=tmp_gemdyn_datestamp_change.directive
     echo " desire("P",-1,-1,-1,-1,-1)"                          >  $directive_file # select all non-positional fields
-    echo " zap(-1,-1,-1,${gem_encoded_date_stamp},-1,-1,-1)"    >> $directive_file # change the date
+    echo " zap(-1,-1,-1,${gem_encoded_date_stamp},-1,-1,-1)"     >> $directive_file # change the date
     echo " stdcopi(-1)"                                         >> $directive_file # copy fields
     echo " desire("X",-1,-1,-1,-1,-1)"                          >> $directive_file # select positional fields
     echo " stdcopi(-1)"                                         >> $directive_file # add them to file
@@ -332,7 +299,7 @@ fi
 
 if (( save_nemo_files == 1 )) ; then
     # get NEMO restart bundle
-    nemo_restart=${uxxx}_${runid_out}_${date_out}_nemors
+    nemo_restart=${uxxx}_${runid_out}_${grid_label_ocn}_${date_out}_nemors
     env DATAPATH_DB=$DATAPATH_DB1 access ${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors nocp=off na >> ${access_log_file} 2>&1
 
     # Try tiled restart if the rebuilt one doesn't exist

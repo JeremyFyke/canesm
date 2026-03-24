@@ -21,8 +21,6 @@ export agcm_restart_identifier=agcmrs
 # Prep GEM restart files
 #~~~~~~~~~~~~~~~~~~~~~~~
 # vars used by gem_bundle_restart.sh
-export chunk_start_date=$(echo ${job_start_date} | cut -c1-10)
-export chunk_stop_date=$(echo ${job_stop_date} | cut -c1-10)
 export gemdyn_rstrt_inp_prefix_list=dm
 export gemphys_rstrt_inp_prefix=rs
 

@@ -44,7 +44,7 @@ sequencing:
           depends_on: rebuild_agcm_tiles
           resources:
             catchup: '9'
-            memory: 96GB
+            memory: 120GB
             wallclock: '60'
             processors: '12'
         agcm_runtime_diag:
@@ -207,7 +207,7 @@ sequencing:
           depends_on: rebuild_agcm_tiles
           resources:
             catchup: '9'
-            memory: 96GB
+            memory: 120GB
             wallclock: '60'
             processors: '12'
         agcm_runtime_diag:
