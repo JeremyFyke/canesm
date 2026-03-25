@@ -1,7 +1,7 @@
 components:
   CanAM:
     namelists:
-      model.dat:
+      modl.dat:
         agcm_options:
           cf_sites: .true.
       canam_settings:
