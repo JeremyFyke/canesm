@@ -5,7 +5,7 @@ models:
     short_name: canesm6-0-HR025_p1
     inherits_from:
       - basemodel
-      - CanAM6-0-HR_p1
+      - CanAM6-0-HR025_p1
       - CanNEMO6-0-HR_p1-CMOC
       - CanCPL6-0
     description: Canadian Earth System Model version 6
