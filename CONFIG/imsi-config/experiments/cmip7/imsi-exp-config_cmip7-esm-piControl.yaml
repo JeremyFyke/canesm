@@ -1,0 +1,15 @@
+experiments:
+  cmip7-esm-piControl:
+    experiment_id: esm-piControl
+    inherits_from: cmip7-piControl
+    runmode_status: functional
+    contact: CanESM group
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+        input_files:
+          EMCO2S: zero_emissions
+          EM_CO2: zero_emissions

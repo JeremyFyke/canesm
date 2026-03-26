@@ -130,7 +130,7 @@ sequencing:
           resources:
             <<: *ppp6_defaults
             model_run_commands: &canam_two_job_flow >
-              mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} :
+              mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
                      -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC}
             memory: 130GB
             wallclock: '180'

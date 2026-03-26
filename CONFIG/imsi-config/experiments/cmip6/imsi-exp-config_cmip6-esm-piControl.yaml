@@ -10,30 +10,12 @@ experiments:
       CanAM:
         namelists:
           canam_settings:
-            CTEM_PARAMS:
-              lndcvrmod: 01850
             em_scenario_cfgs:
               em_co2_scn_mode: -185001
-              conc_ozone_scn_mode: -185001
-              ghg_co2_scn_mode: -185001
-              ghg_ch4_scn_mode: -185001
-              ghg_n2o_scn_mode: -185001
-              ghg_f11_scn_mode: -185001
-              ghg_f12_scn_mode: -185001
-              vtau_scn_mode: -185001
-              vtaulfile_type: 2
-            phys_dims:
-              ioztyp: '    6'
             phys_options:
               specified_co2: .false.
         input_files:
-          HISTOZ_RAD: cmip6_radozone_picontrol_1850_monthly_128_64
-          TRANS: historical_slcf_em_input4mips_1850_1869_clim_v3
-          VTAU: cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4
-          LNDCVR18502100: uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_1850
           EMCO2S: zero_emissions
           EM_CO2: zero_emissions
-          GHG_SCENARIO: mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1
-          SOLVAR: solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1_v2
       CanCPL: {}
       CanNEMO: {}
