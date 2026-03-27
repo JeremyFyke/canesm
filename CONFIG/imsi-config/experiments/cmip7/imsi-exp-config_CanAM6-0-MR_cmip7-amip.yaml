@@ -67,7 +67,6 @@ experiments:
           amip_bc_inputs: gt_sic_sicn_cmip7_hist_001-ll100-z0-20260316_\${job_start_YYYY}.fst
           gemdyn_init_file: era5_6hr_\${job_start_YYYY}0101.rpn
           landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_\${job_start_YYYY}.fst
-          landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_$(( job_start_YYYY + 1 )).fst
           n_deposition_inputs: ulg-cmip7-deposition-hist_land_yg100_20260217_\${job_start_YYYY}.fst 
           n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_\${job_start_YYYY}.fst
           ozone_inputs: ozone_cmip7_hist_001-yy100-z49-20260213_\${job_start_YYYY}.fst 
