@@ -21,7 +21,7 @@ components:
       ${runid}_1m_*[0-9]_*[0-9]*_scalar_ar6.nc: ${model}1m_scalar_ar6.nc
       ${runid}_1d_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}1d_grid_t_ar6.nc
       ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: ${model}1d_icemod.nc
-      ${runid}_1d_*[0-9]_*[0-9]*_btrc_T.nc: ${model}1d_diad_t.nc
+      ${runid}_1d_*[0-9]_*[0-9]*_diad_T.nc: ${model}1d_diad_t.nc
       ${runid}_1y_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}1y_grid_t_ar6.nc
       ${runid}_3h_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}3h_grid_t_ar6.nc
 postproc:
