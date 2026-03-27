@@ -152,7 +152,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''
@@ -278,7 +278,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''
@@ -377,7 +377,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''
@@ -485,7 +485,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''

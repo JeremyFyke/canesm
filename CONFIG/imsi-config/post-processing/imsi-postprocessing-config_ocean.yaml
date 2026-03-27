@@ -43,16 +43,9 @@ post-processing:
         # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_diag_suffix_list_ocean:
           - ''
-        # Nemo hist file suffixes and freqs for rebuilding from tiles
+        # Nemo hist file suffixes and freqs for rebuilding from tiles (none, rebuilt in XIOS)
         nemo_rbld_hist_file_suffix_list:
-          - 1m_grid_T
-          - 1m_grid_U
-          - 1m_grid_V
-          - 1m_grid_W
-          - 1m_icemod
-          - 1m_btrc_T
-          - 1m_diad_T
-          - 1ts_cfg
+          - ''
         # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
           - 1m_grid_t
