@@ -121,14 +121,13 @@ subroutine waterInfiltrateSat (WMOVE, TMOVE, LZF, NINF, TRMDR, TPOND, ZPOND, & !
     end do
   end do ! loop 75
   !
-  !ignoreLint(1)
-100 continue ! anchor for a GO TO statement that needs to be removed
-
+  NPNTS = 1
+  do while (NPNTS > 0)
   !     * BEGINNING OF ITERATION SEQUENCE.
   !     * SET OR RESET NUMBER OF POINTS TO BE PROCESSED ON THE CURRENT
   !     * LATITUDE CIRCLE(S).
   !
-  NPNTS = 0
+    NPNTS = 0
   !>
   !! In loop 200, a check is performed to determine whether the
   !! liquid water content of the current soil layer, THLIQX, equals
@@ -173,57 +172,57 @@ subroutine waterInfiltrateSat (WMOVE, TMOVE, LZF, NINF, TRMDR, TPOND, ZPOND, & !
   !     * (SOME ARRAYS ARE GATHERED (ON LZF) TO AVOID MULTIPLE INDIRECT-
   !     * ADDRESSING REFERENCES IN THE ENSUING LOOPS.)
   !
-  do I = IL1,IL2 ! loop 200
-    if (ITER(I) == 1) then
-      THLNLZ(I) = THLINF(I,LZF(I))
-      THLQLZ(I) = THLIQX(I,LZF(I))
-      if (THLQLZ(I) > (THLNLZ(I) - 1.0E-6) .and. LZF(I) < IGP1 &
-          .and. THLQLZ(I) > 0.0001) then
-        ZF(I) = ZBOTX(I,LZF(I))
-        WMOVE(I,NINF(I)) = THLQLZ(I) * DELZX(I,LZF(I))
-        TMOVE(I,NINF(I)) = TBARWX(I,LZF(I))
-        FINF = GRKINF(I,LZF(I)) * (ZF(I) + ZPOND(I) + PSIF (I,LZF(I))) / &
-               ZF(I)
-        FMAX(I) = MIN(FMAX(I),FINF)
-        LZF(I) = LZF(I) + 1
-        NINF(I) = NINF(I) + 1
-        ISIMP(I) = 1
+    do I = IL1,IL2 ! loop 200
+      if (ITER(I) == 1) then
+        THLNLZ(I) = THLINF(I,LZF(I))
+        THLQLZ(I) = THLIQX(I,LZF(I))
+        if (THLQLZ(I) > (THLNLZ(I) - 1.0E-6) .and. LZF(I) < IGP1 &
+            .and. THLQLZ(I) > 0.0001) then
+          ZF(I) = ZBOTX(I,LZF(I))
+          WMOVE(I,NINF(I)) = THLQLZ(I) * DELZX(I,LZF(I))
+          TMOVE(I,NINF(I)) = TBARWX(I,LZF(I))
+          FINF = GRKINF(I,LZF(I)) * (ZF(I) + ZPOND(I) + PSIF (I,LZF(I))) / &
+                 ZF(I)
+          FMAX(I) = MIN(FMAX(I),FINF)
+          LZF(I) = LZF(I) + 1
+          NINF(I) = NINF(I) + 1
+          ISIMP(I) = 1
+        else
+          ISIMP(I) = 0
+        end if
       else
         ISIMP(I) = 0
       end if
-    else
-      ISIMP(I) = 0
-    end if
-  end do ! loop 200
+    end do ! loop 200
   !
   !     * INFILTRATION CALCULATIONS TAKING FINITE TIME. SET TIMESTEP OF
   !     * CURRENT ITERATION PASS AND CHECK HYDRAULIC CONDUCTIVITY OF
   !     * CURRENT SOIL LAYER. IF ZERO, RECALCULATE POND DEPTH AND POND
   !     * TEMPERATURE AND SET "ISIMP" TO -1; ELSE SET "ISIMP" TO -2.
   !
-  do I = IL1,IL2 ! loop 300
-    if (ITER(I) == 1 .and. ISIMP(I) /= 1) then
-      DTFLOW(I) = MIN(TRMDR(I),120.)
-      if (GRKINF(I,LZF(I)) > 1.0E-12) then
-        ISIMP(I) = - 2
-      else
-        TPOND(I) = (ZPOND(I) * TPOND(I) + R(I) * DTFLOW(I) * TR(I)) / &
-                   (ZPOND(I) + R(I) * DTFLOW(I))
-        if (ABS(R(I) - EVAP(I)) > 1.0E-11) then
-          ZPTEST = ZPOND(I) + (R(I) - EVAP(I)) * DTFLOW(I)
+    do I = IL1,IL2 ! loop 300
+      if (ITER(I) == 1 .and. ISIMP(I) /= 1) then
+        DTFLOW(I) = MIN(TRMDR(I),120.)
+        if (GRKINF(I,LZF(I)) > 1.0E-12) then
+          ISIMP(I) = - 2
         else
-          ZPTEST = ZPOND(I)
+          TPOND(I) = (ZPOND(I) * TPOND(I) + R(I) * DTFLOW(I) * TR(I)) / &
+                     (ZPOND(I) + R(I) * DTFLOW(I))
+          if (ABS(R(I) - EVAP(I)) > 1.0E-11) then
+            ZPTEST = ZPOND(I) + (R(I) - EVAP(I)) * DTFLOW(I)
+          else
+            ZPTEST = ZPOND(I)
+          end if
+          if (ZPTEST < 0.) then
+            DTFLOW(I) = ZPOND(I) / (EVAP(I) - R(I))
+            ZPOND(I) = 0.0
+          else
+            ZPOND(I) = ZPTEST
+          end if
+          ISIMP(I) = - 1
         end if
-        if (ZPTEST < 0.) then
-          DTFLOW(I) = ZPOND(I) / (EVAP(I) - R(I))
-          ZPOND(I) = 0.0
-        else
-          ZPOND(I) = ZPTEST
-        end if
-        ISIMP(I) = - 1
       end if
-    end if
-  end do ! loop 300
+    end do ! loop 300
   !>
   !! The 400 loop addresses the infiltration process under saturated conditions. Such infiltration is modelled
   !! as “piston flow”. First the current infiltration rate FINF is calculated using the equation given above.
@@ -259,81 +258,81 @@ subroutine waterInfiltrateSat (WMOVE, TMOVE, LZF, NINF, TRMDR, TPOND, ZPOND, & !
   !     * RE-EVALUATE POND TEMPERATURE AND POND DEPTH; UPDATE WATER
   !     * MOVEMENT MATRIX; ADJUST CURRENT POSITION OF WETTING FRONT.
   !
-  do I = IL1,IL2 ! loop 400
-    if (ITER(I) == 1 .and. ISIMP(I) == - 2) then
-      if (LZF(I) < IGP1) then
-        if (ZF(I) > 1.0E-7) then
-          FINF = GRKINF(I,LZF(I)) * (ZF(I) + ZPOND(I) + &
-                 PSIF (I,LZF(I))) / ZF(I)
+    do I = IL1,IL2 ! loop 400
+      if (ITER(I) == 1 .and. ISIMP(I) == - 2) then
+        if (LZF(I) < IGP1) then
+          if (ZF(I) > 1.0E-7) then
+            FINF = GRKINF(I,LZF(I)) * (ZF(I) + ZPOND(I) + &
+                   PSIF (I,LZF(I))) / ZF(I)
+          else
+            FINF = GRKINF(I,1)
+          end if
         else
-          FINF = GRKINF(I,1)
+          FINF = GRKINF(I,LZF(I)) * (ZF(I) + ZPOND(I)) / ZF(I)
         end if
-      else
-        FINF = GRKINF(I,LZF(I)) * (ZF(I) + ZPOND(I)) / ZF(I)
-      end if
-      if (ZPOND(I) < 1.0E-8 .and. FINF > R(I))      FINF = R(I)
-      if (FINF > FMAX(I)) FINF = FMAX(I)
-      WINF = FINF * DTFLOW(I)
-      if (LZF(I) < IGP1) then
-        DZF(I) = WINF / THLNLZ(I)
-        WDISP(I) = DZF(I) * THLQLZ(I)
-        DZDISP(I) = WDISP(I) / (THLNLZ(I) - THLQLZ(I))
-        WABS(I) = DZDISP(I) * THLQLZ(I)
-        if ((ZF(I) + DZF(I) + DZDISP(I)) > ZBOTX(I,LZF(I))) then
-          DTFLOW(I) = (ZBOTX(I,LZF(I)) - ZF(I)) / &
-                      (FINF / THLNLZ(I) + &
-                      (FINF * THLQLZ(I)) / &
-                      (THLNLZ(I) * &
-                      (THLNLZ(I) - THLQLZ(I))))
-          WINF = FINF * DTFLOW(I)
-          DZF(I) = WINF / THLNLZ(I)
-          WDISP(I) = DZF(I) * THLQLZ(I)
-          DZDISP(I) = WDISP(I) / (THLNLZ(I) - THLQLZ(I))
-          WABS(I) = DZDISP(I) * THLQLZ(I)
-        end if
-      end if
-      if (ZPOND(I) + R(I) * DTFLOW(I) > 1.0E-8) then
-        TPOND(I) = (ZPOND(I) * TPOND(I) + R(I) * DTFLOW(I) * TR(I)) / &
-                   (ZPOND(I) + R(I) * DTFLOW(I))
-      end if
-      if (ABS(R(I) - FINF - EVAP(I)) > 1.0E-11) then
-        ZPTEST = ZPOND(I) + R(I) * DTFLOW(I) - WINF - EVAP(I) * &
-                 DTFLOW(I)
-      else
-        ZPTEST = ZPOND(I)
-      end if
-      if (ZPTEST < 0.) then
-        DTFLOW(I) = ZPOND(I) / (FINF + EVAP(I) - R(I))
+        if (ZPOND(I) < 1.0E-8 .and. FINF > R(I))      FINF = R(I)
+        if (FINF > FMAX(I)) FINF = FMAX(I)
         WINF = FINF * DTFLOW(I)
-        ZPOND(I) = 0.0
         if (LZF(I) < IGP1) then
           DZF(I) = WINF / THLNLZ(I)
           WDISP(I) = DZF(I) * THLQLZ(I)
           DZDISP(I) = WDISP(I) / (THLNLZ(I) - THLQLZ(I))
           WABS(I) = DZDISP(I) * THLQLZ(I)
+          if ((ZF(I) + DZF(I) + DZDISP(I)) > ZBOTX(I,LZF(I))) then
+            DTFLOW(I) = (ZBOTX(I,LZF(I)) - ZF(I)) / &
+                        (FINF / THLNLZ(I) + &
+                        (FINF * THLQLZ(I)) / &
+                        (THLNLZ(I) * &
+                        (THLNLZ(I) - THLQLZ(I))))
+            WINF = FINF * DTFLOW(I)
+            DZF(I) = WINF / THLNLZ(I)
+            WDISP(I) = DZF(I) * THLQLZ(I)
+            DZDISP(I) = WDISP(I) / (THLNLZ(I) - THLQLZ(I))
+            WABS(I) = DZDISP(I) * THLQLZ(I)
+          end if
         end if
-      else
-        ZPOND(I) = ZPTEST
+        if (ZPOND(I) + R(I) * DTFLOW(I) > 1.0E-8) then
+          TPOND(I) = (ZPOND(I) * TPOND(I) + R(I) * DTFLOW(I) * TR(I)) / &
+                     (ZPOND(I) + R(I) * DTFLOW(I))
+        end if
+        if (ABS(R(I) - FINF - EVAP(I)) > 1.0E-11) then
+          ZPTEST = ZPOND(I) + R(I) * DTFLOW(I) - WINF - EVAP(I) * &
+                   DTFLOW(I)
+        else
+          ZPTEST = ZPOND(I)
+        end if
+        if (ZPTEST < 0.) then
+          DTFLOW(I) = ZPOND(I) / (FINF + EVAP(I) - R(I))
+          WINF = FINF * DTFLOW(I)
+          ZPOND(I) = 0.0
+          if (LZF(I) < IGP1) then
+            DZF(I) = WINF / THLNLZ(I)
+            WDISP(I) = DZF(I) * THLQLZ(I)
+            DZDISP(I) = WDISP(I) / (THLNLZ(I) - THLQLZ(I))
+            WABS(I) = DZDISP(I) * THLQLZ(I)
+          end if
+        else
+          ZPOND(I) = ZPTEST
+        end if
+        if ((WMOVE(I,1) + WINF) > 0.) then
+          TMOVE(I,1) = (WMOVE(I,1) * TMOVE(I,1) + WINF * TPOND(I)) / &
+                       (WMOVE(I,1) + WINF)
+        end if
+        WMOVE(I,1) = WMOVE(I,1) + WINF
       end if
-      if ((WMOVE(I,1) + WINF) > 0.) then
-        TMOVE(I,1) = (WMOVE(I,1) * TMOVE(I,1) + WINF * TPOND(I)) / &
-                     (WMOVE(I,1) + WINF)
-      end if
-      WMOVE(I,1) = WMOVE(I,1) + WINF
-    end if
-  end do ! loop 400
+    end do ! loop 400
   !
   !     * (THIS PORTION OF THE ABOVE DO-LOOP WAS SPLIT OFF ON THE CRAY
   !     * BECAUSE IT WOULD NOT VECTORIZE. ONE MIGHT TRY AND RE-COMBINE
   !     * IT ON THE SX-3 (GOES IN FIRST PART OF IF BLOCK)).
   !
-  do I = IL1,IL2 ! loop 450
-    if (ITER(I) == 1 .and. ISIMP(I) == - 2 .and. &
-        LZF(I) < IGP1) then
-      WMOVE(I,NINF(I)) = WMOVE(I,NINF(I)) + WDISP(I) + WABS(I)
-      ZF(I) = ZF(I) + DZF(I) + DZDISP(I)
-    end if
-  end do ! loop 450
+    do I = IL1,IL2 ! loop 450
+      if (ITER(I) == 1 .and. ISIMP(I) == - 2 .and. &
+          LZF(I) < IGP1) then
+        WMOVE(I,NINF(I)) = WMOVE(I,NINF(I)) + WDISP(I) + WABS(I)
+        ZF(I) = ZF(I) + DZF(I) + DZDISP(I)
+      end if
+    end do ! loop 450
   !>
   !! In the 500 loop, if ISIMP < 0 (i.e. water movement has occurred), the time remaining in the
   !! current time step is recalculated. If the wetting front is at a soil layer boundary, if the
@@ -345,27 +344,27 @@ subroutine waterInfiltrateSat (WMOVE, TMOVE, LZF, NINF, TRMDR, TPOND, ZPOND, & !
   !     * CALCULATE REMAINING ITERATION TIME; RE-EVALUATE INFILTRATION
   !     * PARAMETERS.
   !
-  do I = IL1,IL2 ! loop 500
-    if (ITER(I) == 1 .and. ISIMP(I) /= 1) then
-      TRMDR(I) = TRMDR(I) - DTFLOW(I)
-      if (ABS(ZF(I) - ZBOTX(I,LZF(I))) < 1.0E-6 .and. &
-          TRMDR(I) > 0. .and. LZF(I) < IGP1 .and. &
-          THLQLZ(I) > 0.0001) then
-        FINF = GRKINF(I,LZF(I)) * (ZBOTX(I,LZF(I)) + ZPOND(I) + &
-               PSIF (I,LZF(I))) / ZBOTX(I,LZF(I))
-        FMAX(I) = MIN(FMAX(I),FINF)
-        LZF(I) = LZF(I) + 1
-        NINF(I) = NINF(I) + 1
-        TMOVE(I,NINF(I)) = TBARWX(I,LZF(I))
+    do I = IL1,IL2 ! loop 500
+      if (ITER(I) == 1 .and. ISIMP(I) /= 1) then
+        TRMDR(I) = TRMDR(I) - DTFLOW(I)
+        if (ABS(ZF(I) - ZBOTX(I,LZF(I))) < 1.0E-6 .and. &
+            TRMDR(I) > 0. .and. LZF(I) < IGP1 .and. &
+            THLQLZ(I) > 0.0001) then
+          FINF = GRKINF(I,LZF(I)) * (ZBOTX(I,LZF(I)) + ZPOND(I) + &
+                 PSIF (I,LZF(I))) / ZBOTX(I,LZF(I))
+          FMAX(I) = MIN(FMAX(I),FINF)
+          LZF(I) = LZF(I) + 1
+          NINF(I) = NINF(I) + 1
+          TMOVE(I,NINF(I)) = TBARWX(I,LZF(I))
+        end if
       end if
-    end if
-  end do ! loop 500
+    end do ! loop 500
   !
   !     * INCREMENT ITERATION COUNTER ("NIT") AND SEE IF ANY POINTS STILL
   !     * REMAIN TO BE DONE (USING "NPNTS"). IF SO, RETURN TO BEGINNING
   !     * TO COMPLETE THESE REMAINING POINTS.
   !
-  NIT = NIT + 1
+    NIT = NIT + 1
   !>
   !! At the end of the iteration pass, checks are done in the 600 loop to ascertain whether the number
   !! of iteration passes is still less than NEND, whether either ponded water still exists or rain is
@@ -375,19 +374,19 @@ subroutine waterInfiltrateSat (WMOVE, TMOVE, LZF, NINF, TRMDR, TPOND, ZPOND, & !
   !! the current tile is changed from 1 to 0, signaling the end of the saturated infiltration calculations
   !! for that tile.
   !!
-  do I = IL1,IL2 ! loop 600
-    if (IGRN(I) > 0) then
-      if (NIT <= NEND(I) .and. ITER(I) == 1 .and. &
-          (ZPOND(I) > 1.0E-8 .or. R(I) > 0.)  .and. &
-          TRMDR(I) > 0.) then
-        NPNTS = NPNTS + 1
-      else
-        ITER(I) = 0
+    do I = IL1,IL2 ! loop 600
+      if (IGRN(I) > 0) then
+        if (NIT <= NEND(I) .and. ITER(I) == 1 .and. &
+            (ZPOND(I) > 1.0E-8 .or. R(I) > 0.)  .and. &
+            TRMDR(I) > 0.) then
+          NPNTS = NPNTS + 1
+        else
+          ITER(I) = 0
+        end if
       end if
-    end if
-  end do ! loop 600
+    end do ! loop 600
   !
-  if (NPNTS > 0) GO TO 100
+  end do
   !
   return
 end subroutine waterInfiltrateSat

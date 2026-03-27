@@ -69,5 +69,4 @@ machines:
           . ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20240402: ''
           . ssmuse-sh -x eccc/cmd/cmds/ext/20220331: ''
           . ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20220509: ''
-          . ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/diag/20220420: ''
           export PATH=${PATH}:${CCCMA_CONDA_PATH}: ''
