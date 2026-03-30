@@ -82,17 +82,14 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
   real,intent(out),dimension(ilg,icc) :: nstress             !< plant nitrogen stress
 
   ! local variables
-  integer :: i, j
+  integer :: i, j, jsort
   character(8) :: pftkind
   real :: temp_cn             !< temporary denominator of nitrogen allocation (for NPP < 0)
   real :: temp_ndemand        !< temporary denominator of nitrogen allocation (during leaf offset)
   real :: temp_reallocation_onset   !< temporary denominator of nitrogen reallocation during leaf onset
   real :: temp_reallocation_offset  !< temporary denominator of nitrogen reallocation during leaf offset
-  real :: temp_reallocation   !< temporary denomination of nitrogen reallocation when leaf C:N ratio less than minimum leaf C:N ratio 
   real :: gleafltr_fr         !< total leaf carbon litter fall as a fraction of green leaf carbon 
   real :: ns2t_nleaf_ratio    !< temporary ratio of non-structural leaf nitrogen to total leaf nitrogen 
-  real :: ns2t_nstem_ratio    !< temporary ratio of non-structural stem nitrogen to total stem nitrogen 
-  real :: ns2t_nroot_ratio    !< temporary ratio of non-structural root nitrogen to total root nitrogen 
   real :: ngleafmas_resorped  !< nitrogen from leaf allocated to stem and root during leaf offset, \f$g N m^{-2}\f$
   real :: nstemns2t           !< temporary ratio of non-structural stem nitrogen to total stem nitrogen 
   real :: nrootns2t           !< temporary ratio of non-structural root nitrogen to total root nitrogen
@@ -111,18 +108,12 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
   real,dimension(ilg,icc) :: temp_ns           !< temporary nitrogen flux to non-structural nitrogen 
   real,dimension(ilg,icc) :: temp_s            !< temporary nitrogen flux to structural nitrogen
   temp_cn = 0.0
-  temp_ndemand = 0.0
-  temp_reallocation_onset = 0.0
   temp_reallocation_offset = 0.0
-  temp_reallocation = 0.0
   gleafltr_fr = 0.0
   ngleafmas_resorped = 0.0
   ns2t_nleaf_ratio = 0.0
-  ns2t_nstem_ratio = 0.0
-  ns2t_nroot_ratio = 0.0
   do i = il1,il2
      do j = 1,icc
-        pftkind = ctempfts(j)
         temp_ns(i,j) = 0.0
         temp_s(i,j) = 0.0
         nallocveg_l(i,j) = 0.0
@@ -158,6 +149,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
  ! Symbiotic BNF:
     do j = 1,icc
        pftkind = ctempfts(j)
+       jsort = sort(j)
        do i = il1,il2
 
          ! Calculate N stress:
@@ -172,9 +164,9 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
          case ('NdlEvgTr','NdlDcdTr','BdlEvgTr','BdlDCoTr','BdlDDrTr','GrassC3 ','GrassC4 ','Sedge   ','BdlEvgSh','BdlDCoSh')  
            if (ntchrveg(i,j) > 0.0 .and. isand(i,1) /= -4 .and. isand(i,1) /= -3) then
              if ((tbar(i,1)-273.16)<44.83 .and. (tbar(i,1)-273.16)>1.41) then
-               bnf_nat(i,j) = max(0.,(r_bnf_s(sort(j)) * (nstress(i,j) + b_bnf(sort(j))))&
+               bnf_nat(i,j) = max(0.,(r_bnf_s(jsort) * (nstress(i,j) + b_bnf(jsort)))&
                                      * max(0.,(44.83-(tbar(i,1)-273.16))/(44.83-32.71)*(((tbar(i,1)-273.16)-1.41)/(32.71-1.41))**((32.71-1.41)/(44.83-32.71))))
-               if(C_cost_bnf_s > 0.) bnf_nat(i,j) = min(bnf_nat(i,j),max_frac_bnf(sort(j))*1000*rootmass_ns(i,j)/C_cost_bnf_s)
+               if(C_cost_bnf_s > 0.) bnf_nat(i,j) = min(bnf_nat(i,j),max_frac_bnf(jsort)*1000*rootmass_ns(i,j)/C_cost_bnf_s)
              else
                bnf_nat(i,j) = 0.
              end if
@@ -185,8 +177,8 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
            if (ntchrveg(i,j) > 0.0 .and. isand(i,1) /= -4 .and. isand(i,1) /= -3) then
              bnf_nat(i,j) = 0.
              if ((tbar(i,1)-273.16)<44.83 .and. (tbar(i,1)-273.16)>1.41) then
-               bnf_ant(i,j) = max(0.,(r_bnf_s(sort(j)) * nstress(i,j) + b_bnf(sort(j)))) !&
-               if(C_cost_bnf_s > 0.) bnf_ant(i,j) = min(bnf_ant(i,j),max_frac_bnf(sort(j))*1000*rootmass_ns(i,j)/C_cost_bnf_s)
+               bnf_ant(i,j) = max(0.,(r_bnf_s(jsort) * nstress(i,j) + b_bnf(jsort))) !&
+               if(C_cost_bnf_s > 0.) bnf_ant(i,j) = min(bnf_ant(i,j),max_frac_bnf(jsort)*1000*rootmass_ns(i,j)/C_cost_bnf_s)
              else
                bnf_ant(i,j) = 0.
              end if
@@ -204,6 +196,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
   ! Nitrogen allocation to tissues:
   do j = 1,icc ! loop 120
      pftkind = ctempfts(j)
+     jsort = sort(j)
      do i = il1,il2 ! loop 130
 
         !> 1) NITROGEN ALLOCATION TO ALL TISSUES: N uptake is distributed to leaf, stem, and root:
@@ -233,7 +226,6 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
                        nallocveg_s(i,j) = 0.0
                        nallocveg_r(i,j) = 0.0
                   end if
-                  temp_ndemand = 0.0
 
                 else
                   nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
@@ -277,33 +269,33 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
                    if (gleafmas(i,j) < zero .or. lfstatus(i,j) == 3 .or. lfstatus(i,j) == 4) then
                       nallocveg_l(i,j) = 0.0
-                      temp_cn = (1. / c2n_smin(sort(j))) + (1. / c2n_rmin(sort(j)))
+                      temp_cn = (1. / c2n_smin(jsort)) + (1. / c2n_rmin(jsort))
                       nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
-                                         * (1. / c2n_smin(sort(j))) / temp_cn
+                                         * (1. / c2n_smin(jsort)) / temp_cn
                       nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
-                                         * (1. / c2n_rmin(sort(j))) / temp_cn
+                                         * (1. / c2n_rmin(jsort)) / temp_cn
                    else
-                      temp_cn = (1. / c2n_lmin(sort(j))) + (1. / c2n_smin(sort(j))) &
-                        + (1. / c2n_rmin(sort(j)))
+                      temp_cn = (1. / c2n_lmin(jsort)) + (1. / c2n_smin(jsort)) &
+                        + (1. / c2n_rmin(jsort))
                       nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
-                                         * (1. / c2n_lmin(sort(j))) / temp_cn
+                                         * (1. / c2n_lmin(jsort)) / temp_cn
                       nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
-                                         * (1. / c2n_smin(sort(j))) / temp_cn
+                                         * (1. / c2n_smin(jsort)) / temp_cn
                       nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
-                                         * (1. / c2n_rmin(sort(j))) / temp_cn
+                                         * (1. / c2n_rmin(jsort)) / temp_cn
                    end if
 
              case ('GrassC3 ','GrassC4 ','Sedge   ')
 
-                   temp_cn = (1. / c2n_lmin(sort(j))) + (1. / c2n_rmin(sort(j)))
+                   temp_cn = (1. / c2n_lmin(jsort)) + (1. / c2n_rmin(jsort))
                    if (gleafmas(i,j) <  zero .or. lfstatus(i,j) == 3 .or. lfstatus(i,j) == 4) then
                       nallocveg_l(i,j) = 0.0
                       nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) 
                    else
                       nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
-                                         * (1. / c2n_lmin(sort(j))) / temp_cn
+                                         * (1. / c2n_lmin(jsort)) / temp_cn
                       nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
-                                         * (1. / c2n_rmin(sort(j))) / temp_cn
+                                         * (1. / c2n_rmin(jsort)) / temp_cn
                    end if
 
              case default
@@ -330,7 +322,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
             gleafltr_fr = min((deltat/963.62) * tltrleaf(i,j) / ((deltat/963.62) * tltrleaf(i,j) + gleafmas(i,j)), 1.0)
 
-            ngleafmas_resorped = nresorp_coeff(sort(j)) * gleafltr_fr &
+            ngleafmas_resorped = nresorp_coeff(jsort) * gleafltr_fr &
                                * ngleafmas(i,j)
 
             !! Resorped N from leaves to be allocated to stem and roots
@@ -372,12 +364,13 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
   !! \f$ R_{S2L} = \frac{R_{S2L,C}}{C:N_L} \frac{N_{S,NS}}{N_{R,NS}+N_{S,NS}} \f$
   do j = 1,icc
      pftkind = ctempfts(j)
+     jsort = sort(j)
      do i = il1,il2
 
         if (&!lfstatus(i,j) == 1 .and. ailcg(i,j) < lfthrs(i,j) .and. & ! removed because re_alloc_sr2l already takes into account leaf status
             re_alloc_sr2l(i,j) > zero .and. gleafmas(i,j) > zero) then
 
-            nre_allocveg_sr2l(i,j) = re_alloc_sr2l(i,j) / c2n_lmin(sort(j))
+            nre_allocveg_sr2l(i,j) = re_alloc_sr2l(i,j) / c2n_lmin(jsort)
 
             select case (pftkind)
 
@@ -392,36 +385,35 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
                      if (temp_reallocation_onset > 0.0) then
                         ns_s2sr = nstemmass_ns(i,j) / temp_reallocation_onset
                         ns_r2sr = nrootmass_ns(i,j) / temp_reallocation_onset
-                        temp_reallocation_onset = 0.0
                      end if
 
-                      if (nstemns2t > min_ns2t_s(sort(j)) &
-                          .and. nrootns2t > min_ns2t_r(sort(j)) &
+                      if (nstemns2t > min_ns2t_s(jsort))  then
+                         if (nrootns2t > min_ns2t_r(jsort) &
                           .and. nre_allocveg_sr2l(i,j) * ns_s2sr <= nstemmass_ns(i,j) &
                           .and. nre_allocveg_sr2l(i,j) * ns_r2sr <= nrootmass_ns(i,j)) then
 
                           nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j) * ns_s2sr
                           nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j) * ns_r2sr
 
-                      else if (nstemns2t > min_ns2t_s(sort(j)) &
-                          .and. nrootns2t <= min_ns2t_r(sort(j)) &
+                         else if (nrootns2t <= min_ns2t_r(jsort) &
                           .and. nre_allocveg_sr2l(i,j) <= nstemmass_ns(i,j)) then
 
                           nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)
                           nre_allocveg_r2l(i,j) = 0.0
+                         end if
 
-                      else if (nstemns2t <= min_ns2t_s(sort(j)) &
-                          .and. nrootns2t > min_ns2t_r(sort(j)) &
+                      else 
+                         if (nrootns2t > min_ns2t_r(jsort) &
                           .and. nre_allocveg_sr2l(i,j) <= nrootmass_ns(i,j)) then
 
                           nre_allocveg_s2l(i,j) = 0.0
                           nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
 
-                      else if (nstemns2t <= min_ns2t_s(sort(j)) &
-                          .and. nrootns2t <= min_ns2t_r(sort(j))) then
+                         else if (nrootns2t <= min_ns2t_r(jsort)) then
 
                           nre_allocveg_s2l(i,j) = 0.0
                           nre_allocveg_r2l(i,j) = 0.0
+                         end if
 
                       end if
 
@@ -437,7 +429,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
                   !if (nrootns2t /= 1.0) then
 
-                     if (nrootns2t > min_ns2t_r(sort(j)) .and. &
+                     if (nrootns2t > min_ns2t_r(jsort) .and. &
                          nre_allocveg_sr2l(i,j) < nrootmass_ns(i,j)) then
                          nre_allocveg_s2l(i,j) = 0.0
                          nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
@@ -487,6 +479,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
   !! 1) N GREEN LEAF MASS
   do j = 1,icc
      pftkind = ctempfts(j)
+     jsort = sort(j)
      do i = il1,il2
        select case (pftkind)
 
@@ -499,8 +492,8 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
          !! Nitrogen flux from non-structural to structural leaf nitrogen
          if (nntchveg_l(i,j) > 0.0 .and. ngleafmas(i,j) > 0.0) then
-             nleafns2sveg(i,j) = Fmax_leaf_N(sort(j)) * nntchveg_l(i,j) * &
-                                 max(0., ngleafmas_ns(i,j) / ngleafmas(i,j) - min_ns2t_l(sort(j)))
+             nleafns2sveg(i,j) = Fmax_leaf_N(jsort) * nntchveg_l(i,j) * &
+                                 max(0., ngleafmas_ns(i,j) / ngleafmas(i,j) - min_ns2t_l(jsort))
          end if
 
          !! A) Preventing negative ngleafmas_ns(i,j) when nntchveg_l(i,j) is negative
@@ -625,6 +618,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
   !> 2) N STEM MASS
 
   do j = 1,icc
+     jsort = sort(j)
      do i = il1,il2
 
        nstemmass_in(i,j) = nstemmass(i,j) 
@@ -633,8 +627,8 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
        !! Nitrogen flux from non-structural to structural stem nitrogen
        if (nntchveg_s(i,j) > 0.0 .and. nstemmass(i,j) > 0.0) then 
-          nstemns2sveg(i,j) = Fmax_stem_N(sort(j)) * nntchveg_s(i,j) * &
-                              max(0.,nstemmass_ns(i,j) / nstemmass(i,j) - min_ns2t_s(sort(j)))
+          nstemns2sveg(i,j) = Fmax_stem_N(jsort) * nntchveg_s(i,j) * &
+                              max(0.,nstemmass_ns(i,j) / nstemmass(i,j) - min_ns2t_s(jsort))
        end if
 
        !! A) Preventing negative nstemmass_ns(i,j) resulting from negative nntchveg_s(i,j)
@@ -747,6 +741,7 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
   do j = 1,icc
      pftkind = ctempfts(j)
+     jsort = sort(j)
      do i = il1,il2
 
        nrootmass_in(i,j) = nrootmass(i,j)
@@ -755,8 +750,8 @@ subroutine nallocate(il1, il2, fcancmx, lfstatus, sort, ailcg, lfthrs, radj, & !
 
        !! Nitrogen flux from non-structural to structural root nitrogen
        if (nntchveg_r(i,j) > 0.0 .and. nrootmass(i,j) > 0.0) then
-           nrootns2sveg(i,j) = Fmax_root_N(sort(j)) * nntchveg_r(i,j) * &
-                               max(0., nrootmass_ns(i,j) / nrootmass(i,j) - min_ns2t_r(sort(j)))
+           nrootns2sveg(i,j) = Fmax_root_N(jsort) * nntchveg_r(i,j) * &
+                               max(0., nrootmass_ns(i,j) / nrootmass(i,j) - min_ns2t_r(jsort))
        end if
 
        !! A) Preventing negative nrootmass_ns(i,j) resulting from negative nntchveg_r(i,j) 

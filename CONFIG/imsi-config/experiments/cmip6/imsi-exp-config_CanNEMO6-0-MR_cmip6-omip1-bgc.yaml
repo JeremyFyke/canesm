@@ -9,6 +9,8 @@ experiments:
     components:
       CanNEMO:
         namelists:
+          namelist_trc_cfg: {}
+          namelist_trc_ref: {}
           namelist_top_cfg:
             namtrc:
               ln_cfc11: .true.

@@ -379,7 +379,7 @@
       ap_seaice_coni = 2.25       ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
 
       ! Dust emission
-      ap_dust_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
+      ap_dust_cuscale = 1.4    ! scale factor for wind stress threshold in dust emission \f$[]\f$
       ap_dust_soil_moisture_threshold = 0.25  ! soil moisture threshold for dust emissions \f$[]\f$
 
 /
