@@ -21,7 +21,6 @@ post-processing:
           - 1m_diad_t.nc+months_gs
           - 1ts_cfg.nc+months_gs
           - 1m_diaptr.nc+months_gs
-          - 1m_cfc_t.nc+months_gs
         # Nemo hist file suffixes and freqs for rebuilding from tiles
         nemo_rbld_hist_file_suffix_list:
           - 1m_grid_T
@@ -32,7 +31,6 @@ post-processing:
           - 1m_btrc_T
           - 1m_diad_T
           - 1ts_cfg
-          - 1m_cfc_T
         # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
           - 1m_grid_t
@@ -45,7 +43,6 @@ post-processing:
           - 1m_diad_t
           - 1ts_cfg
           - 1m_diaptr
-          - 1m_cfc_t
         nemo_diag_file_1y_suffix_list:
           - ''
         # indicates history file suffixes to remove after diagnostics are done
@@ -63,4 +60,3 @@ post-processing:
           - 1ts_cfg.nc
           - domain_cfg.nc
           - 1m_diaptr.nc
-          - 1m_cfc_t.nc
