@@ -9,7 +9,7 @@ experiments:
     start_time: '1700'
     end_time: '1799'
     model_type: OMIP
-    production_checks: 0 # indicator if the run has the "production_checks" activated (can only be changed by run_type/production).
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
     parent_runid: omip1-nemo4.2
     parent_branch_time: 1700_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)

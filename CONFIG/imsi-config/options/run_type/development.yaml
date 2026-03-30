@@ -1,6 +1,6 @@
 # Set of options when doing a development run
 experiment:
-  production_checks: 0
+  production_staged_checks: 0
 postproc:
   netcdf_conversion:
     with_dump_nc: 0
