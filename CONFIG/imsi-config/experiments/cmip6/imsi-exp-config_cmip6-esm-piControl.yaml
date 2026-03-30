@@ -2,6 +2,8 @@ experiments:
   cmip6-esm-piControl:
     experiment_id: esm-piControl
     inherits_from: cmip6-piControl
+    parent_runid: tri-esm-pic-2
+    parent_branch_time: 6199_m12
     runmode_status: functional
     contact: CanESM group
     components:
