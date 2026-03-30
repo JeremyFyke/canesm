@@ -5,7 +5,9 @@
 echo "#################### Start NEMO pre-processing #################"
 
 # Toggle initial conditions
-if [[ "$ocean_from_initialization" == "on" ]] && [[ "$job_start_date" == "$run_start_date" ]]; then
+job_start_yyyymmdd=$(echo ${job_start_date} | cut -c1-10)
+run_start_yyyymmdd=$(echo ${run_start_date} | cut -c1-10)
+if [[ "$ocean_from_initialization" == "on" ]] && [[ "$job_start_yyyymmdd" == "$run_start_yyyymmdd" ]]; then
     ln_rstart=.false.
     ln_rsttr=.false.
     nn_istate=1

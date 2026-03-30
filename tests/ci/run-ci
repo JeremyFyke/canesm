@@ -34,32 +34,28 @@ RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 # Determine run parameters/qsub arguments
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 cd $RUN_DIRECTORY
-if [[ $WITH_IMSI == '1' ]]; then
-    source config/computational_environment 2> /dev/null
-    source config/shell_parameters 2> /dev/null
-    source config/diag_parameters 2> /dev/null
-    backend_procs_per_node=80 #temporary just to get this working. need to work out a good way to generalize... could use ISS and hack the dates??
-    total_procs=$(( CanNEMO_MPIPROCS + CanCPL_MPIPROCS + CanAM_MPIPROCS ))
-    if [[ $(( total_procs%backend_procs_per_node )) == 0 ]]; then
-        phys_node=$(( total_procs/backend_procs_per_node ))
-    else
-        phys_node=$(( total_procs/backend_procs_per_node + 1 ))
-    fi
+source config/computational_environment 2> /dev/null
+source config/shell_parameters 2> /dev/null
+source config/diag_parameters 2> /dev/null
+backend_procs_per_node=256 #temporary just to get this working. need to work out a good way to generalize... could use ISS and hack the dates??
+total_procs=$(( CanNEMO_MPIPROCS + CanCPL_MPIPROCS + CanAM_MPIPROCS ))
+if [[ $(( total_procs%backend_procs_per_node )) == 0 ]]; then
+    phys_node=$(( total_procs/backend_procs_per_node ))
 else
-    source env_setup_file 2> /dev/null
-    source config/canesm-shell-params.sh 2> /dev/null
-    backend_procs_per_node=$(grep -Po --color=never '(?<=BACKEND_PROC_PER_NODE=).*' config/${COMPUTE_SYSTEM}.compute_system.cfg)
+    phys_node=$(( total_procs/backend_procs_per_node + 1 ))
 fi
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh 2> /dev/null
-resource_request="-l select=${phys_node}:ncpus=${backend_procs_per_node}:mem=432G:mpiprocs=80:ompthreads=1 -l walltime=00:30:00"    # see note above about resources
+resource_request="-l select=${phys_node}:ncpus=${backend_procs_per_node}:mem=680G:mpiprocs=256:ompthreads=1 -l walltime=00:30:00"    # see note above about resources
 job_start_date=$(printf "%04d-%02d-%02d" $run_start_year $run_start_month $run_start_day)
 job_stop_date=$(increment_day $job_start_date $(( DAYS_TO_RUN - 1)) )
 job_name=${RUNID}-model-run
+prep_job_name=${RUNID}-prep-model-run
 job_stderr=${CI_SCRATCH_SPACE}/${job_name}_err.txt
 job_stdout=${CI_SCRATCH_SPACE}/${job_name}_out.txt
 WRK_DIR=${RUN_DIRECTORY}
 SCRATCH_SPACE=${CI_SCRATCH_SPACE}/${job_name}
-variables_to_pass_job="SCRATCH_SPACE,WRK_DIR,job_start_date,job_stop_date,WITH_IMSI"
+PREP_SCRATCH_SPACE=${CI_SCRATCH_SPACE}/${prep_job_name}
+variables_to_pass_job="SCRATCH_SPACE,WRK_DIR,job_start_date,job_stop_date,PREP_SCRATCH_SPACE"
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Bring pbs script to remote mach and submit!
@@ -77,7 +73,7 @@ ssh $RUN_MACH << EOF
     export job_start_date=${job_start_date}
     export job_stop_date=${job_stop_date}
     export SCRATCH_SPACE=${SCRATCH_SPACE}
-    export WITH_IMSI=${WITH_IMSI}
+    export PREP_SCRATCH_SPACE=${PREP_SCRATCH_SPACE}
     qsub -N $job_name -o $job_stdout -e $job_stderr -v $variables_to_pass_job $resource_request ${unique_jobscript} > ${unique_jobscript}.jobid
     rm ${unique_jobscript}
 EOF
@@ -185,33 +181,23 @@ if (( comp_ocean == 1 )); then
     echo "Storing ocean final.state at ${stored_answer_dir}..."
     echo ""
 
-    if [[ $WITH_IMSI == '1' ]]; then
-        #under IMSI, the final.state file will have gotten moved already, so we need to fetch it from RUNPATH
-        state_file=$(find ${RUNPATH}/${START_YEAR} -name *final.state)
-        
-        if [ -z "${state_file}" ]; then
-            echo ""
-            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-            echo "Ocean final.state file not found!"
-            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
-            echo ""
-            exit 1
-        fi 
+    state_file=$(find ${SCRATCH_SPACE}/work -name *final.state)
 
-        scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
-
-        # # rename them with the run duration for clarity
-        for f in $(ls ${stored_answer_dir}/final.state); do
-            mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
-        done
-    else
-        scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/final.state ${stored_answer_dir}/
-
-        # # rename them with the run duration for clarity
-        for f in $(ls ${stored_answer_dir}/final.state); do
-            mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
-        done
+    if [ -z "${state_file}" ]; then
+        echo ""
+        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+        echo "Ocean final.state file not found!"
+        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+        echo ""
+        exit 1
     fi
+
+    scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
+
+    # # rename them with the run duration for clarity
+    for f in $(ls ${stored_answer_dir}/final.state); do
+        mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
+    done
     echo "Stored!"
 fi
 

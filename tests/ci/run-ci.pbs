@@ -41,14 +41,10 @@ mkdir -p ${SCRATCH_SPACE}
 cd $SCRATCH_SPACE
 
 # setup the environment
-if [[ $WITH_IMSI == '1' ]]; then
-    source ${WRK_DIR}/config/computational_environment
-    source ${WRK_DIR}/config/shell_parameters
-    source ${WRK_DIR}/config/diag_parameters
-else
-    source ${WRK_DIR}/env_setup_file
-    source ${WRK_DIR}/config/canesm-shell-params.sh
-fi
+source ${WRK_DIR}/config/computational_environment
+source ${WRK_DIR}/config/shell_parameters
+source ${WRK_DIR}/config/diag_parameters
+
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
 # set the necessary date params
@@ -81,9 +77,8 @@ tmp_workspace=${tmp_rundir}/work
 mkdir -p $tmp_workspace
 cd $tmp_workspace
 
+model_run=0
+PREP_BASEDIR=$PREP_SCRATCH_SPACE/output
+
 # run the model script!
-if [[ $WITH_IMSI == '1' ]]; then
-    source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk
-else
-    source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-config-canesm/modules/model/model_loop/model_run.tsk
-fi
+source ${CANESM_SRC_ROOT}/imsi-config/lib/canesm6_run.sh

@@ -52,10 +52,12 @@ else
     Ncycle_on=.false.
 fi
 
+job_start_yyyymmdd=$(echo ${job_start_date} | cut -c1-10)
+run_start_yyyymmdd=$(echo ${run_start_date} | cut -c1-10)
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Determine if initialization chunk or not
 phys_from_rest=.false.
-if [[ $agcm_from_initialization == "on" ]] && [[ $job_start_date == $run_start_date ]]; then
+if [[ $agcm_from_initialization == "on" ]] && [[ $job_start_yyyymmdd == $run_start_yyyymmdd ]]; then
     phys_from_rest=.true.
 fi
 
@@ -79,7 +81,7 @@ source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_restart.sh
 
 #~~~~~~~~~~~~~~~~~
 # Set date-time information in the model input namelist
-update_gem_counters start_date=$(echo ${job_start_date} | cut -c1-10) \
+update_gem_counters start_date=$job_start_yyyymmdd \
                     stop_date=$(echo ${job_stop_date} | cut -c1-10) \
                     namelist_file=$config_namelist \
                     output_settings_file=$config_output_settings \

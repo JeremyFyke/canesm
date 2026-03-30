@@ -34,22 +34,15 @@ source $CANESM_SRC_ROOT/CanAM/scripts/gem_bundle_restart.sh
 # Bundle the AGCM restart and save it
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 agcm_restart_files="${gemphys_rstrt_bundle} ${gemdyn_rstrt_bundle}"
+agcm_restart_files="${agcm_restart_files} ${job_workspace}/cfg_0000/model_settings.nml"
 rm -rf AGCMRS
 mkdir AGCMRS
 for f in $agcm_restart_files; do
     mv ${f} AGCMRS
 done
-# save ${model_rs}agcmrs ${model_rs}agcmrs
-
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Additional files to be picked up by imsi_directory_packing
+# ${CanAM_EXEC} to be picked up by imsi_directory_packing
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-agcm_restart_files="${CanAM_EXEC}"  #TODO: is there anything else we want saved?
-
-for f in $agcm_restart_files; do
-    rm -f agcmrs_${f}
-    cp -p ${WRK_DIR}/bin/${f} agcmrs_${f}
-done
 
 #~~~~~~~~~~~~~~~~~~~
 # Save output files
@@ -67,12 +60,3 @@ cp ${prep_config_dir}/output_settings ./
 mkdir GEM_OUTPUT
 mv ${gem_output_dir}/cfg_0000/laststep_* GEM_OUTPUT
 
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Additional files to be picked up by imsi_directory_packing
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-agcm_restart_files="${CanAM_EXEC}"  #TODO: is there anything else we want saved?
-
-# for f in $agcm_restart_files; do  #need to check what happens at beginning--is agcmrs_maingemdm pulled from the restart bundle??
-#     rm -f agcmrs_${f}
-#     mv ${f} agcmrs_${f}
-# done

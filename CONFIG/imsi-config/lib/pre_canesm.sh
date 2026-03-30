@@ -29,7 +29,7 @@ if [ "${model_config}" = "ESM" ] || ([ "${model_config}" = "AMIP" ] && (( USE_SA
   source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
 fi
 
-if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP"* ] || (( USE_SAS == 1 )); then
+if [ "${model_config}" = "ESM" ] || [[ "${model_config}" == OMIP* ]] || (( USE_SAS == 1 )); then
   prep_config_dir=${prep_output_dir}/ocn
   source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
 fi

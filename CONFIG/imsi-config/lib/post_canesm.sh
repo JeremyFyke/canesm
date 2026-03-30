@@ -7,7 +7,7 @@ if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
   source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
 fi
 
-if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP*" ] || (( USE_SAS == 1 )); then
+if [ "${model_config}" = "ESM" ] || [[ "${model_config}" = OMIP* ]] || (( USE_SAS == 1 )); then
     source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
     nemo_end_step=$(get_namelist_var nn_itend namelist_cfg) # this is required by directory packing below to know the RS to use
 fi

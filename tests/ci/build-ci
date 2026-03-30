@@ -13,10 +13,8 @@ set -ex
 # source global ci config vars
 source ./tests/ci/ci.conf
 
-if [[ ${WITH_IMSI} == '1' ]]; then
-    # activate imsi
-    source ${IMSI_VENV}/bin/activate
-fi
+# activate imsi
+source ${IMSI_VENV}/bin/activate
 
 # check for necessary config vars and set downstream ones
 [[ -z $IDENTIFIER ]]    && { echo "IDENTIFIER must be defined"; exit 1; }
@@ -29,9 +27,9 @@ OCEAN_EXECS="nemo.exe nemo_carbon-canoe_rtd.exe nemo_carbon-cmoc_rtd.exe nemo_di
 AGCM_EXECS="maingemdm"
 COUPLER_EXECS="cancpl_gem"
 case $RUN_CONFIG in
-     *ESM*) need_agcm=1; need_ocean=1; need_coupler=1; need_agcm_diags=1 ;;
-     *AMIP*) need_agcm=1; need_ocean=0; need_coupler=0; need_agcm_diags=1 ;;
-     *CanAM*) need_agcm=1; need_ocean=0; need_coupler=0; need_agcm_diags=1 ;;
+     *ESM*) need_agcm=1; need_ocean=1; need_coupler=1; need_agcm_diags=0 ;;
+     *AMIP*) need_agcm=1; need_ocean=0; need_coupler=0; need_agcm_diags=0 ;;
+     *CanAM*) need_agcm=1; need_ocean=0; need_coupler=0; need_agcm_diags=0 ;;
      *OMIP*) need_agcm=0; need_ocean=1; need_coupler=0; need_agcm_diags=0 ;;
      *CanNEMO*) need_agcm=0; need_ocean=1; need_coupler=0; need_agcm_diags=0 ;;
      *) echo "Invalid RUN_CONFIG = ${RUN_CONFIG}"; exit 1; ;; 
@@ -44,21 +42,12 @@ esac
 echo ""
 echo "Comping executables for $RUNID..."
 echo ""
-if [[ ${WITH_IMSI} == '1' ]]; then
-    ssh $BUILD_MACH << EOF
+ssh $BUILD_MACH << EOF
         cd $RUN_DIRECTORY
         source ${IMSI_VENV}/bin/activate
         imsi build
 EOF
 SHELL_PARAMS=shell_parameters
-else
-    ssh $BUILD_MACH << EOF
-        cd $RUN_DIRECTORY
-        source env_setup_file
-        compile-canesm.sh
-EOF
-SHELL_PARAMS=canesm-shell-params.sh
-fi
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # check for executables and output log if any failures occurred
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
