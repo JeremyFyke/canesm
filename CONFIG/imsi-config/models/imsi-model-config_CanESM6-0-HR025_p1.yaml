@@ -35,8 +35,7 @@ models:
               nlon_i: 1440
               nlat_i: 1206
         directory_packing:
-          CPLRS: cpl_restart.nc nl_coupler_par
-            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc *.RH
+          CPLRS: cpl_restart.nc nl_coupler_par \${CanCPL_EXEC} cpl_river_restart.nc *.RH
       CanNEMO:
         config: CCC_CanCPL_eORCA025_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE_CMOC/EXPREF

@@ -34,7 +34,7 @@ source $CANESM_SRC_ROOT/CanAM/scripts/gem_bundle_restart.sh
 # Bundle the AGCM restart and save it
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 agcm_restart_files="${gemphys_rstrt_bundle} ${gemdyn_rstrt_bundle}"
-agcm_restart_files="${agcm_restart_files} ${job_workspace}/cfg_0000/model_settings.nml"
+agcm_restart_files="${agcm_restart_files} ${job_workspace}/cfg_0000/model_settings.nml ${job_workspace}/cfg_0000/output_settings"
 rm -rf AGCMRS
 mkdir AGCMRS
 for f in $agcm_restart_files; do
