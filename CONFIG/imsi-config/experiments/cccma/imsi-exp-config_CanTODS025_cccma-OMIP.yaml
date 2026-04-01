@@ -1,0 +1,35 @@
+experiments:
+  CanTODS025_cccma-OMIP:
+    description: 'CCCma CanTODS experiment with 1/4-degree ocean on modified eORCA025 grid (boundaries at 32N in the Pacific and 26N in the Atlantic). Ocean-only simulation with OMIP atmospheric forcing.'
+    inherits_from: 'CanNEMO6-0-HR_cmip6-omip1'
+    model_type: OMIP-DADA
+    supported_models:
+      - CanTODS025_p1
+    components:
+      CanNEMO:
+        namelists:
+          namelist_ice_cfg:
+            namini:
+              nn_iceini_file: 0
+          namelist_cfg:
+            namsbc:
+              nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
+        input_files:
+          obc_atl_cantods025_yCurrentYear.nc: dada_obc_atl_y\${forcing_year}.nc
+          obc_atl_cantods025_yNextYear.nc: dada_obc_atl_y\${forcing_year_plus1}.nc
+          obc_atl_cantods025_yPrevYear.nc: dada_obc_atl_y\${forcing_year_minus1}.nc
+          obc_pac_cantods025_yCurrentYear.nc: dada_obc_pac_y\${forcing_year}.nc
+          obc_pac_cantods025_yNextYear.nc: dada_obc_pac_y\${forcing_year_plus1}.nc
+          obc_pac_cantods025_yPrevYear.nc: dada_obc_pac_y\${forcing_year_minus1}.nc
+          dada_bdy_pac.nc: joi_cantods025_bdy_P32N.nc
+          dada_bdy_atl.nc: joi_cantods025_bdy_A26N.nc
+        forcing:
+          atmos_forcing:
+            dada_parent_run: ocn-v6-0-60m-drgice
+            dada_parent_path: /fs/site6/eccc/crd/ccrn/users/scrd111/canesm_runs/ocn-v6-0-60m-drgice/data/nc_output/CMIP6/CCCma/CCCma/CanESM6/
+            dada_loop_year: '2000'
+            dada_year_offset: '1001'
+            dada_parent_experiment: omip1
+            dada_parent_ensemble: r1i1p1f1
+            dada_parent_grid: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
+            DADA_VENV: /home/scrd118/envs/pyenv_3.12_remap_canesm_20260114

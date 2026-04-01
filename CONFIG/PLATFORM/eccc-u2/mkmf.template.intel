@@ -8,9 +8,9 @@ LD := mpif90
 ## OPT:   The fastest possible
 ## DEBUG: Enable debug-compatible flags
 ## REPRO: Ensures reproducibility while retaining some speed
-OPT   ?= 0
-DEBUG ?= 0
-REPRO ?= 0
+OPT         ?= 0
+DEBUG       ?= 0
+REPRO       ?= 0
 DEBUGLITE   ?= 0
 
 # By default, choose the fastest settings to compile

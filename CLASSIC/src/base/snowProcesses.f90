@@ -308,28 +308,28 @@ contains
             endif
                 
         !Use recession curve        
-          FSNOW(I) = MAX(0.,MIN(1.,1. - ((1./PI) * ACOS(2. * SNO(I) / &
-                   maxSNO(I) - 1.)) ** TOPOIND))
+            FSNOW(I) = MAX(0.,MIN(1.,1. - ((1./PI) * ACOS(2. * SNO(I) / &
+                       maxSNO(I) - 1.)) ** TOPOIND))
           else 
-          FSNOW(I) = FSNOPRE(I)
-          maxSNO(I) = MAX(0.,SNO(I) / (0.5 * (COS(PI * (1. - &
-                     MAX(FSNOW(I),2.E-3))** (1. / TOPOIND)) + 1.)))
+            FSNOW(I) = FSNOPRE(I)
+            maxSNO(I) = MAX(0.,SNO(I) / (0.5 * (COS(PI * (1. - &
+                      MAX(FSNOW(I),2.E-3))** (1. / TOPOIND)) + 1.)))
           endif
-       maxSNO(I) = MAX(0.,MIN(maxSNO(I),1.E+6))
+          maxSNO(I) = MAX(0.,MIN(maxSNO(I),1.E+6))
        else !(ISAND == -4)
           ZSNOW(I) = SNO(I) / RHOSNO(I)
           if (ZSNOW(I) >= (SNOLIM(I) - 0.00001)) then
-          FSNOW(I) = 1.0
+             FSNOW(I) = 1.0
           else
-          FSNOW(I) = ZSNOW(I) / SNOLIM(I)
-          ZSNOW(I) = SNOLIM(I)
+             FSNOW(I) = ZSNOW(I) / SNOLIM(I)
+             ZSNOW(I) = SNOLIM(I)
           end if   
        end if   
        FSNOW(I)=MAX(FSNOW(I),1.E-5)
-      else
+     else
          ZSNOW(I) = 0.0
          FSNOW(I) = 0.0   
-    end if
+     end if
 
   end do
 

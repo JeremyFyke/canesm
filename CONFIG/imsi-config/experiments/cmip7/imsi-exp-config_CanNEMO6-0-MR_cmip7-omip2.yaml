@@ -1,0 +1,80 @@
+experiments:
+  CanNEMO6-0-MR_cmip7-omip2:
+    description: 'CCCma omip2 experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
+    experiment_id: omip2
+    subexperiment_id: none
+    activity_id: OMIP
+    mip_era: CMIP7
+    inherits_from: ''
+    start_time: '1700'
+    end_time: '2029'
+    model_type: OMIP
+    parent_runid: omip2-nemo4.2
+    parent_branch_time: 1700_m12
+    supported_models:
+      - CanNEMO6-0-MR_p1
+      - CanNEMO6-0-MR_p1-CMOC
+      - CanNEMO6-0-MR_p1-CANOE      
+    postproc_profile: postproc_omip-cmip7
+    ocean_from_initialization: 'on'
+    components:
+      CanNEMO:
+        namelists:
+          namelist_cfg:
+            namsbc_blk:
+              sn_qsr:  ' ''qsr''       ,           3      ,    ''rsds''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_tair: ' ''tair''      ,           3      ,    ''-tas''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_humi: ' ''humi''      ,           3      ,    ''-huss''   ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_prec: ' ''precip''    ,           3      ,    ''tprc''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_wndi: ' ''uwnd''      ,           3      ,    ''-uas''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bic3'' , ''Uwnd'', '''' '
+              sn_wndj: ' ''vwnd''      ,           3      ,    ''-vas''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bic3'' , ''Vwnd'', '''' '
+              sn_qlw:  ' ''qlw''       ,           3      ,    ''rlds''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_snow: ' ''snow''      ,           3      ,    ''prsn''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+              sn_slp:  ' ''slp''       ,           3      ,    ''-psl''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+            namsbc_apr:
+              sn_apr:  ' ''apr''       ,           3      ,    ''-psl''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
+            namsbc_rnf:
+              sn_rnf:  ' ''runoffs''   ,          -1      ,    ''runoff''  ,  .false. ,  .true.  , ''yearly''  , ''''             , ''''    , '''' '
+              sn_cnf:  ' ''runoffs''   ,           0      ,    ''riv_mask'',  .false. ,  .true.  , ''yearly''  , ''''             , ''''    , '''' '
+            namsbc_ssr:
+              sn_sss:  ' ''sss_data''  ,          -1      ,    ''sos''     ,  .true.  ,  .true.  , ''yearly''  , ''weights_bil4'' , ''''    , '''' '
+        input_files:
+          apr_yCurrentYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
+          apr_yNextYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
+          apr_yPrevYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
+          humi_yCurrentYear.nc: huss_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
+          humi_yNextYear.nc: huss_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
+          humi_yPrevYear.nc: huss_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
+          precip_yCurrentYear.nc: tprc_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
+          precip_yNextYear.nc: tprc_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
+          precip_yPrevYear.nc: tprc_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
+          qlw_yCurrentYear.nc: rlds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
+          qlw_yNextYear.nc: rlds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
+          qlw_yPrevYear.nc: rlds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
+          qsr_yCurrentYear.nc: rsds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
+          qsr_yNextYear.nc: rsds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
+          qsr_yPrevYear.nc: rsds_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
+          runoffs.nc: runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc
+          slp_yCurrentYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
+          slp_yNextYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
+          slp_yPrevYear.nc: psl_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
+          snow_yCurrentYear.nc: prsn_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
+          snow_yNextYear.nc: prsn_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
+          snow_yPrevYear.nc: prsn_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
+          sss_data.nc: sos_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_195501-201212-clim.nc
+          tair_yCurrentYear.nc: tas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
+          tair_yNextYear.nc: tas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
+          tair_yPrevYear.nc: tas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
+          uwnd_yCurrentYear.nc: uas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
+          uwnd_yNextYear.nc: uas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
+          uwnd_yPrevYear.nc: uas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
+          vwnd_yCurrentYear.nc: vas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year}.nc
+          vwnd_yNextYear.nc: vas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_plus1}.nc
+          vwnd_yPrevYear.nc: vas_input4MIPs_atmosphericState_OMIP_MRI-JRA55-do-1-6-0_gr_y\${forcing_year_minus1}.nc
+          weights_bil3.nc: rjoi_weights_bilinear_jra55_areacella-2-eorca1.nc
+          weights_bic3.nc: rjoi_weights_bicubic_jra55_areacella-2-eorca1.nc
+          weights_bil4.nc: rjoi_weights_bilinear_jra55_areacello-2-eorca1.nc
+        forcing:
+          atmos_forcing:
+            iaf_year_offset: '1957'
+            iaf_loop_year: '2023'

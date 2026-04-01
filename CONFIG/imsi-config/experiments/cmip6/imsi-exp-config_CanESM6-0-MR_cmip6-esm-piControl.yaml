@@ -1,0 +1,13 @@
+experiments:
+  CanESM6-0-MR_cmip6-esm-piControl:
+    description: 'CMIP6 free CO2 experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
+    experiment_id: esm-picontrol
+    inherits_from: CanESM6-0-MR_cmip6-piControl
+    start_time: '1850'
+    end_time: '2000'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.

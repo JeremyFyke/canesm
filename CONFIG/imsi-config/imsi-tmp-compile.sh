@@ -1,4 +1,5 @@
 #!/bin/bash
+
 # start by assuming no compilation (see parse_args)
 compile_agcm=0
 compile_nemo=0
@@ -101,7 +102,7 @@ function parse_args(){
         esac
     fi
     if (( clean_compile == 1 && full_compile == 1 )); then
-        echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\""
+        echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\", full compilation proceed."
         clean_compile=0
     fi
 
@@ -148,7 +149,8 @@ function determine_required_compilation(){
         'repro')
             MAKE_CMD="make REPRO=1"
             nemo_opt_suffix="-repro"
-            gem_cmake_command="cmake-all-repro"
+         #   gem_cmake_command="cmake-all-repro"
+            gem_cmake_command="cmake-all-debug-lite"
             xios_mode="--dev"
             nemo_mode="--repro"
             ;;
@@ -292,24 +294,54 @@ function compile_CanAM(){
     set -e  # required so any failure in the function will return 1
     # TODO
     #   - integrate compilation flag/environment configuration with imsi system
-    local AGCM_build_dir
-    AGCM_build_dir=${canesm_src}/CanAM/build
-    files2combine_into_template="$WRK_DIR/config/compilation_template ${WRK_DIR}/config/CanAM/compilation/mkmf.template"
-    full_template="$WRK_DIR/config/CanAM/compilation/mkmf.template.with_flags"
-    cat $files2combine_into_template > $full_template
+    local build_dir work_dir gem_dir
+    gem_dir=${canesm_src}/CanAM/gem/RPN_GEM
+    cd ${gem_dir}
 
-    cd $AGCM_build_dir
+    # The compilation template variables need to be quoted to use in shell
+    sed 's/=/="/ ; /^#/! s/.$/&"/' $WRK_DIR/config/compilation_template > .tmp_compilation_template_bash
+    source .tmp_compilation_template_bash
+    rm .tmp_compilation_template_bash
+    source ${GEM_setup}
+
+    # GEM_ARCH and GEM_WORK are defined by .eccc_setup_intel above
+    GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin
+    echo "GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin"
+    
+    # check for existing build directories
+    build_dir=build-${GEM_ARCH}
     if (( clean_compile == 1 )); then
-        make clean
-        return 0 # retunr when only for clean
+       make distclean
+       return 0
     fi
     if (( full_compile == 1 )); then
-        make clean
+       make distclean
+    fi
+    if [[ ! -d $build_dir ]] || [[ ! -d ${GEM_WORK} ]]; then
+        # need to initiate the build directories
+        source .initial_setup
     fi
 
-    # compile and place into background
-    $MAKE_CMD AGCM_32BIT=1 MKMF_TEMPLATE=${full_template}
-    store_exec $EXEC_STORAGE_DIR ${AGCM_build_dir}/bin/${CanAM_EXEC}
+    # check if the cmake files have been generated and make them if needed
+    if [[ ! -d ${build_dir}/CMakeFiles ]]; then
+        $gem_cmake_command
+    fi
+
+    make -j 16
+    make -j work
+
+    # Copy executable
+    store_exec $EXEC_STORAGE_DIR ${GEM_WRK_BINDIR}/${CanAM_EXEC}
+    fst_tools="editfst pgsm r.fstinfo canam_fst2nc"
+    for fst_tool in ${fst_tools} ; do
+        exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
+        exec_path=$(readlink -f $exec_path)
+          if [ "${fst_tool}" == "canam_fst2nc" ]; then
+             store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
+          else
+             store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
+          fi
+    done
     return 0
 }
 
@@ -655,7 +687,7 @@ fi
 
 # wait that the background compilation on after the other 
 # (will work even in disorder)
-echo Waiting for builds
+echo Waiting for the builds
 echo ...
 if (( compile_candiag == 1 )); then
     wait $pid_diag 

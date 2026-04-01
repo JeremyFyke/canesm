@@ -5,6 +5,12 @@ machines:
     default_sequencing_suffix: hall8
     canam_rtd_staging_dir: /space/hall8/sitestore/eccc/crd/cccma/rtd_files/canam
     cannemo_rtd_staging_dir: /space/hall8/sitestore/eccc/crd/cccma/rtd_files/cannemo
+    classic_rtd_staging_dir: /space/hall8/sitestore/eccc/crd/cccma/rtd_files/classic
     input_file_database: /home/scrd106/forcing_site8/databases/datapath.db
     scratch_dir: /space/hall8/sitestore/eccc/crd/cccma/scratch/\${USER}
     storage_dir: /space/hall8/sitestore/eccc/crd/cccma/users/\${USER}
+    computational_environment:
+      environment_variables:
+        all:
+          CANAMG_FORCINGS_DIR: /space/hall8/sitestore/eccc/crd/cccma/forcing/data/canesm_input_data/CanAMg
+

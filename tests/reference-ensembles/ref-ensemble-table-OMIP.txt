@@ -1,2 +1,2 @@
-runid      restart_files   restart_dates   tapeload    canesm_cfg:run_start_time   canesm_cfg:run_stop_time    start_time      stop_time   canesm_cfg:runmode
-omip-REF    omip1-nemo4.2    1700_m12        False       0001                        0001                        0001_m01        0001_m12    OMIP1
+runid      restart_files   restart_dates   tapeload    canesm_cfg:run_start_time   canesm_cfg:run_stop_time    start_time      stop_time
+v6omip-REF    dummy-value    1900_m12        False       1900                        1901                        1900_m01        1901_m12

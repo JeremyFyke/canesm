@@ -47,40 +47,43 @@ if [[ $WITH_IMSI == '1' ]]; then
     source ${WRK_DIR}/config/diag_parameters
 else
     source ${WRK_DIR}/env_setup_file
-    source ${WRK_DIR}/config/model_run_basefile_defaults.cfg
     source ${WRK_DIR}/config/canesm-shell-params.sh
 fi
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
+# set the necessary date params
+restart_date=$(increment_day $job_start_date -1)
+job_start_date_array=( ${job_start_date//-/ } )
+job_stop_date_array=( ${job_stop_date//-/ } )
+restart_date_array=( ${restart_date//-/ } )
+job_stop_year=$( strip_leading_zeros ${job_stop_date_array[0]} )
+job_stop_month=$( strip_leading_zeros ${job_stop_date_array[1]} )
+job_stop_day=$( strip_leading_zeros ${job_stop_date_array[2]} )
+job_stop_YYYY=${job_stop_date_array[0]}
+job_stop_MM=${job_stop_date_array[1]}
+job_stop_DD=${job_stop_date_array[2]}
+job_start_year=$( strip_leading_zeros ${job_start_date_array[0]} )
+job_start_month=$( strip_leading_zeros ${job_start_date_array[1]} )
+job_start_day=$( strip_leading_zeros ${job_start_date_array[2]} )
+job_start_YYYY=${job_start_date_array[0]}
+job_start_MM=${job_start_date_array[1]}
+job_start_DD=${job_start_date_array[2]}
+job_restart_year=$( strip_leading_zeros ${restart_date_array[0]} )
+job_restart_month=$( strip_leading_zeros ${restart_date_array[1]} )
+job_restart_day=$( strip_leading_zeros ${restart_date_array[2]} )
+job_restart_YYYY=${restart_date_array[0]}
+job_restart_MM=${restart_date_array[1]}
+job_restart_DD=${restart_date_array[2]}
+
+#preemptively handling some directory stuff needed for GEM
+tmp_rundir=$(pwd)    # above the "work" directory created by maestro
+tmp_workspace=${tmp_rundir}/work
+mkdir -p $tmp_workspace
+cd $tmp_workspace
+
 # run the model script!
 if [[ $WITH_IMSI == '1' ]]; then
-    model_loop=1   # when running without maestro, we need to set this for the container script
-    source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/container.cfg
     source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk
 else
-    # set the necessary date params
-    job_restart_date=$(increment_day $job_start_date -1)
-    job_start_date_array=( ${job_start_date//-/ } )
-    job_stop_date_array=( ${job_stop_date//-/ } )
-    job_restart_date_array=( ${job_restart_date//-/ } )
-    job_stop_year=$( strip_leading_zeros ${job_stop_date_array[0]} )
-    job_stop_month=$( strip_leading_zeros ${job_stop_date_array[1]} )
-    job_stop_day=$( strip_leading_zeros ${job_stop_date_array[2]} )
-    job_stop_YYYY=${job_stop_date_array[0]}
-    job_stop_MM=${job_stop_date_array[1]}
-    job_stop_DD=${job_stop_date_array[2]}
-    job_start_year=$( strip_leading_zeros ${job_start_date_array[0]} )
-    job_start_month=$( strip_leading_zeros ${job_start_date_array[1]} )
-    job_start_day=$( strip_leading_zeros ${job_start_date_array[2]} )
-    job_start_YYYY=${job_start_date_array[0]}
-    job_start_MM=${job_start_date_array[1]}
-    job_start_DD=${job_start_date_array[2]}job_restart_month=$( strip_leading_zeros ${job_restart_date_array[1]} )
-    job_restart_year=$( strip_leading_zeros ${job_restart_date_array[0]} )
-    job_restart_month=$( strip_leading_zeros ${restart_date_array[1]} )
-    job_restart_day=$( strip_leading_zeros ${job_restart_date_array[2]} )
-    job_restart_YYYY=${restart_date_array[0]}
-    job_restart_MM=${restart_date_array[1]}
-    job_restart_DD=${restart_date_array[2]}
-    # run the model script!
     source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-config-canesm/modules/model/model_loop/model_run.tsk
 fi

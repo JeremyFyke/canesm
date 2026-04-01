@@ -1,29 +1,33 @@
+
 post-processing:
   postproc_ocean:
     inherits_from: postproc_common
     nemo_diagnostics:
-      output_level: 0
-      with_rbld_nemo: 1
-      with_merge_1y_nemo: 1
+      output_level: 0    # NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
+      with_rbld_nemo: 1  # with_rbld_nemo = 1 means to rebuild the nemo tiles, 0 means do not rebuild the nemo tiles
       canesm_nemo_rbld_save_hist: '1'
       canesm_nemo_rbld1st_save_hist: '0'
-      with_nemo_diag: 1
-      nemo_data_si_nomask: ukrr_nemo4_eorca1_si_nomask.nc
-      with_nemo_bgc_diag: 1
-      nemo_calc_diag: 0
-      with_nemo_time_series: 1
-    runtime_diagnostics:
-      with_rtd_nemo: 1
+      with_nemo_diag: 1  # run with CMIP6 NEMO diagnostics (with_rbld_nemo must be 1)
+      nemo_calc_diag: 1  # to have the calcualtion of the diagnostics in `nemko_diag` done
+      nemo_data_si_nomask: ukrr_nemo4_eorca1_si_nomask.nc # required in nemo_diag_carbon when output_level>0
+      with_nemo_bgc_diag: 1     # offline biogeochemical diagnostics will be calculated
+      with_nemo_time_series: 1  # include creation of Ocean time series files
+      with_merge_1y_nemo: 1     # with_merge_1y_nemo = 1 means to merge the sub-yearly outputs into a 1y file, 0 means do not merge the sub-yearly outputs
+    runtime_diagnostics: 
+      with_rtd_nemo: 1    # include creation of NEMO RTD
       nemo_physical_rtd_exe: nemo_physical_rtd.exe
       nemo_ice_rtd_exe: nemo_ice_rtd.exe
-      nemo_carbon: 'on'
+      nemo_carbon: 'on'   # switch to turn off/on CMOC or CanOE (depends on the nemo_config)
       nemo_carbon_rtd_exe: nemo_carbon-cmoc_rtd.exe
     file_handling:
-      lists:
+      lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+        # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_histRS_suffix_list_ocean:
           - nemors+months_rs
+        # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_ocean:
           - $canesm_dump_histRS_suffix_list_ocean
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_ocean:
           - 1m_grid_t.nc+months_gs
           - 1m_grid_u.nc+months_gs
@@ -32,12 +36,14 @@ post-processing:
           - 1m_icemod.nc+months_gs
           - mesh_mask.nc+months_gs
           - 1m_scalar.nc+months_gs
-          - 1m_diaptr.nc+months_gs
           - 1m_btrc_t.nc+months_gs
           - 1m_diad_t.nc+months_gs
           - 1ts_cfg.nc+months_gs
+          - 1m_diaptr.nc+months_gs
+        # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_diag_suffix_list_ocean:
           - ''
+        # Nemo hist file suffixes and freqs for rebuilding from tiles
         nemo_rbld_hist_file_suffix_list:
           - 1m_grid_T
           - 1m_grid_U
@@ -47,6 +53,7 @@ post-processing:
           - 1m_btrc_T
           - 1m_diad_T
           - 1ts_cfg
+        # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
           - 1m_grid_t
           - 1m_grid_u
@@ -60,6 +67,7 @@ post-processing:
           - 1m_diaptr
         nemo_diag_file_1y_suffix_list:
           - ''
+        # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_ocean:
           - 1m_grid_t.nc
           - 1m_grid_u.nc
@@ -74,10 +82,10 @@ post-processing:
           - 1ts_cfg.nc
           - domain_cfg.nc
           - 1m_diaptr.nc
+        # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_ocean:
           - nemors
           - tiled_nemors
+        # indicates diagnostic file suffixes to remove after diagnostics are done
         mdeleteDIAG_suffix_list_ocean:
           - ''
-    netcdf_conversion:
-      ncconv_tabs2conv: Ofx Oclim Oday Omon Oyr | SIday SImon

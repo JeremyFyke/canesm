@@ -7,7 +7,6 @@ echo "#################### Start NEMO pre-processing #################"
 # Toggle initial conditions
 if [[ "$ocean_from_initialization" == "on" ]] && [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
     ln_rstart=.false.
-    ln_tsd_init=.true.
     ln_rsttr=.false.
     nn_istate=1
     nemo_from_rest="on"
@@ -18,15 +17,16 @@ else
     nn_istate=0
     nemo_from_rest="off"
 fi
-mod_nl namelist_cfg ln_rstart ln_tsd_init nn_istate
+mod_nl namelist_cfg ln_rstart nn_istate
 if [ -e namelist_top_cfg ]; then
     # we don't use the top file in AMIP + SAS mode
     mod_nl namelist_top_cfg ln_rsttr
 fi
 
-# change the output_level in the context.xml file
+# change the output_level in the context_nemo.xml file
+# TODO: replace with xml editing, if/when possible
 sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" "context_nemo.xml"
-
+ 
 if [[ "$nemo_from_rest" == "off" ]]; then
     if [[ -d NEMORS_IN_tiled ]]; then
         restart_dir=NEMORS_IN_tiled
@@ -89,13 +89,7 @@ done
 next_year_YYYY=`echo $(( inner_loop_start_YYYY + 1 )) | awk '{printf "%04d",$1}'`
 next_year_list=$(find . -name "*NextYear*")
 for next_year_file in $next_year_list; do
-    if [[ "$inner_loop_stop_date" == "$run_stop_date" ]]; then
-        #for the last run year, remove the NextYear files
-        #this is for consistency with config-canesm runs, and should be re-assessed
-        rm $next_year_file
-    else
-        mv $next_year_file ${next_year_file/NextYear/${next_year_YYYY}}
-    fi
+    mv $next_year_file ${next_year_file/NextYear/${next_year_YYYY}}
 done
 
 # rename input files with "PrevYear" token

@@ -12,4 +12,8 @@ deploy_canesm_manual:
 
   rules:
     # Run only when a merge lands in central branches
-    - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == "CanESM/CanESM5"
+    - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == "ncs001/CanESM5" 
+    - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
+ 
+  allow_failure: false
+  tags: []

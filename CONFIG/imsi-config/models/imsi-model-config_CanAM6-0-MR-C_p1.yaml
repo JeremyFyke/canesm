@@ -1,0 +1,9 @@
+models:
+  CanAM6-0-MR-C_p1:
+    source_id: CanESM6-0-rc1-MR-C
+    variant_id: i1p1f1
+    short_name: canam6-0-MR-C_p1
+    inherits_from: CanAM6-0-MR_p1
+    description: Canadian Atmospheric Model version 6
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-rc1.0

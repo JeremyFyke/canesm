@@ -1,0 +1,33 @@
+# Our CI pipeline is now split into two downstream pipelines 
+# The first is the main pipeline that runs through building, 
+# running, and checking results of CanESM
+# The second is a clean up script that can be manually 
+# triggered in the web UI in the event of failure of the 
+# main pipeline. The status of the full pipeline that
+# is reported in the web UI does not depend on the status
+# of the manual clean up task. 
+
+# NOTE that in principle we can use this same concept
+# to introduce new pipelines (using IMSI, e.g.)
+# or to subdivide the current pipeline into more
+# granular pipelines (e.g., an amip pipeline, an esm 
+# pipeline, etc.)
+
+variables:
+    BRANCH_DEFAULT: 'v6.0_release'
+
+main_pipeline:
+    trigger:
+        include:
+            - local: tests/ci/.main-ci-pipeline.yml
+        strategy: depend
+    rules: 
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'
+manual_cleanup:
+    trigger:
+        include:
+            - local: tests/ci/.manual-cleanup-ci.yml
+    rules: 
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: '$CI_COMMIT_BRANCH == "refenv-cd-v6"'

@@ -1,0 +1,55 @@
+experiments:
+  CanESM6-0-MR_cmip7-piControl: 
+    description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Needs forcing updates for CMIP7'
+    experiment_id: piControl
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP7
+    model_type: ESM
+    inherits_from: ''
+    start_time: '2650'
+    end_time: '2659'
+    parent_runid: t30-esm60-wrcp-004c
+    parent_branch_time: 2649_m12
+    parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_short_term  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'off'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
+    supported_models:
+      - CanESM6-0-MR_p1
+      - CanESM6-0-MR-phy51c_p1
+      - CanESM6-0-MR-C_p1
+    postproc_profile: postproc_esm-cmip7
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              vtaufile_type: 3
+            phys_parm:
+              pp_solar_const: 1361.617
+          gem_settings.nml:
+            gem_cfgs:
+              phy_rstr_anydate_l: .true.
+        input_files:
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-1850.fst
+          albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
+          gemdyn_init_file: canam_init1850010100.rpn
+          landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_1850.fst 
+          n_deposition_inputs: ulg-cmip7-deposition-hist_land_yg100_20260217_1850.fst
+          n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_1850.fst
+          ozone_inputs: ozone_cmip7_pi_001-yy100-z49-20260218_1850.fst
+          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260212_1850.fst
+          solvar_inputs: varsolar
+          vtau_inputs: strat_aer_cmip7_hist_001-yy100-z70-20260218-1850.fst
+      CanNEMO:
+        namelists:
+          namelist_cfg:
+            namsbc_rnf:
+              sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
+                .true. , ''yearly''  , '''', '''', '''' '
+              sn_dep_rnf: '''runoffs''   ,         0.        , ''rodepth'' ,   .false.    ,
+                .true. , ''yearly'' , ''''       , ''''       , '''' '
+        input_files:
+          runoffs.nc: friver_omon_canesm5-nemo4-picontrol_120101-125012_clim.nc

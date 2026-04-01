@@ -2,10 +2,29 @@ post-processing:
   postproc_amip:
     inherits_from: postproc_agcm
     netcdf_conversion:
-      ncconv_tabs2conv: >-
-        fx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday
-        AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr | day 
-        E1hr E3hr E3hrPt Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre
-        LImon Lmon 
+      ncconv_tabs2conv: fx Efx IfxAnt IfxGre AERmon AERmonZ Amon | CFmon Emon EmonZ ImonAnt ImonGre LImon Lmon
     file_handling:
-      with_deldiag: 0
+      lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+        # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_histRS_suffix_list_agcm:
+          - agcmrs+months_rs
+        # list of restart files before the very 1st year.
+        canesm_dump_histRS0_suffix_list_agcm:
+          - $canesm_dump_histRS_suffix_list_agcm
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_hist_suffix_list_agcm:
+          - gs
+        # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_diag_suffix_list_agcm:
+          - gp
+          - xp
+          - zp
+          - tp
+        # indicates history file suffixes to remove after diagnostics are done
+        mdeleteHIST_suffix_list_agcm:
+          - gs
+          - gem
+        # indicates restart file suffixes to remove after diagnostics are done
+        mdeleteRS_suffix_list_agcm:
+          - agcmrs
+          - tracers_info

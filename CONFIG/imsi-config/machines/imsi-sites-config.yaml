@@ -1,7 +1,7 @@
 sites:
   eccc-u2-hall5:
-    - underhill
-    - ppp5
+  - underhill
+  - ppp5
   eccc-u2-hall6:
     - robert
     - ppp6
@@ -12,4 +12,4 @@ sites:
     - conrad
     - ppp8   
   drac-niagara:
-    - niagara
+  - niagara

@@ -44,8 +44,7 @@ if [ -d "$RUNID" ]; then
     rm -rf $RUNID
 fi
 if [[ ${WITH_IMSI} == '1' ]]; then
-    [[ -z $IMSI_EXP ]] && { echo "IMSI_EXP must be defined when WITH_IMSI=1"; exit 1; }
-    imsi setup --fetch_method=copy --repo=${REPO_PATH} --exp=${IMSI_EXP} --model=${RUNMODE} \
+    imsi setup --fetch_method=copy --repo=${REPO_PATH} --exp=${RUN_CONFIG} --model=${RUNMODE} \
            --runid=${RUNID}
 else
     setup-canesm runid=${RUNID} config=${RUN_CONFIG} repo=${REPO_PATH} fetch_method=copy
@@ -63,20 +62,10 @@ echo ""
 echo "Configuring test run..."
 echo ""
 if [[ ${WITH_IMSI} == '1' ]]; then
-    # Need to set the dates based on $DAYS_TO_RUN (which is used to label answer file names)
-    # There is probably a more "IMSI" way to do this, perhaps setting start time and stop time in the .gitlab-ci.yml
-    # and determining DAYS_TO_RUN from those, or even using the full dates in file names instead of DAYS_TO_RUN
-    source ${REPO_PATH}/CCCma_tools/tools/CanESM_shell_functions.sh 2> /dev/null
-    job_start_date=$(printf "%04d-%02d-%02d" ${START_YEAR} 1 1)
-    job_stop_date=$(increment_day $job_start_date $(( DAYS_TO_RUN - 1)) )
-    sed -i "s/\(\s*run_start_time:\s*\).*/\1'${job_start_date}'/" imsi_configuration_${RUNID}.yaml
-    sed -i "s/\(\s*run_stop_time:\s*\).*/\1'${job_stop_date}'/" imsi_configuration_${RUNID}.yaml
-    sed -i "s/\(\s*run_segment_start_time:\s*\).*/\1'${job_start_date}'/" imsi_configuration_${RUNID}.yaml
-    sed -i "s/\(\s*run_segment_stop_time:\s*\).*/\1'${job_stop_date}'/" imsi_configuration_${RUNID}.yaml
-    sed -i "s/\(\s*parent_runid:\s*\).*/\1'${RESTART_RUNID}'/" imsi_configuration_${RUNID}.yaml
-    sed -i "s/\(\s*parent_branch_time:\s*\).*/\1'${RESTART_BRANCH_TIME}'/" imsi_configuration_${RUNID}.yaml
-    job_start_date_no_hyph=$(printf "%04d%02d%02d" ${START_YEAR} 1 1)
-    sed -i "s/\(\s*nn_date0:\s*\).*/\1'${job_start_date_no_hyph}'/" imsi_configuration_${RUNID}.yaml
+    sed -i "s/\(\s*run_segment_start_time:\s*\)'.*'/\1 '${START_YEAR}'/" imsi_configuration_${RUNID}.yaml
+    sed -i "s/\(\s*run_segment_stop_time:\s*\)'.*'/\1 '${START_YEAR}'/" imsi_configuration_${RUNID}.yaml
+    sed -i "s/\(\s*parent_runid:\s*\)'.*'/\1 '${RESTART_RUNID}'/" imsi_configuration_${RUNID}.yaml
+    sed -i "s/\(\s*parent_branch_time:\s*\)'.*'/\1 '${RESTART_BRANCH_TIME}'/" imsi_configuration_${RUNID}.yaml
     imsi -f config
     # below, we'll ignore errors from imsi_save_output_files because some files only get created at the end of a month
     sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh  
@@ -91,7 +80,9 @@ else
     sed -i "s/^runmode=.*/runmode=${RUNMODE}/" canesm.cfg
     sed -i "s/^parent_runid=.*/parent_runid=${RESTART_RUNID}/" canesm.cfg
     sed -i "s/^parent_branch_time=.*/parent_branch_time=${RESTART_BRANCH_TIME}/" canesm.cfg
-    echo "Y" | config-canesm # sending in the Y response incase this runmode isn't validated yet
+    sed -i "s/^model_variant=.*/model_variant=${MODEL_VARIANT}/" canesm.cfg
+    sed -i "s/^NODE_FILE_HACK=.*/NODE_FILE_HACK=0/" canesm.cfg
+    config-canesm
 fi
 
 #~~~~~~~~~~~~~~~~~~

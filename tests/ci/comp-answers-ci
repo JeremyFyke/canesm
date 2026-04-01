@@ -27,7 +27,7 @@ DEV_ANSWER_LOCATION=${RUN_DIRECTORY}/answers
 if [[ $WITH_IMSI == '1' ]]; then
     SRC_DIR="src"
 else
-    SRC_DIR="CanESM_source_link"
+    SRC_DIR="CanESM"
 fi
 CONTROL_ANSWER_LOCATION=${RUN_DIRECTORY}/${SRC_DIR}/tests/ci/answers
 
@@ -59,10 +59,12 @@ echo ""
 echo "Comparing answers..."
 echo ""
 answer_diffs=0
-agcm_files_present=0
-ocean_files_present=0
-if (( comp_ocean == 1 )); then
-    ocean_files_present=1
+
+#The block below is currently unused because we don't have an easy BI check in 
+#the ocean in v6. This will need to be updated and tested once the BI check is
+#in place. Also, set the flag comp_ocean = 1 for ESM and OMIP above.
+if (( comp_ocean == 1 )); then  
+    ocean_files_missing=0
     file_prefix="final.state"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
@@ -101,9 +103,9 @@ if (( comp_ocean == 1 )); then
         fi
     fi
 fi
-if (( comp_agcm == 1 )); then
-    agcm_files_present=1
-    file_prefix="agcm.final.state"
+if (( comp_agcm == 1 )); then  
+    agcm_files_missing=0
+    file_prefix="gem_final"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
     if ! [[ -e $dev_file ]]; then
@@ -122,8 +124,8 @@ if (( comp_agcm == 1 )); then
         echo ""
         agcm_files_present=0
     fi
-    if (( agcm_files_present == 1 )); then
-        if are_identical $dev_file $control_file; then
+    if (( agcm_files_missing == 0 )); then
+        if are_identical ${dev_file} ${control_file}; then
             echo ""
             echo "AGCM STATE IDENTICAL"
             echo ""

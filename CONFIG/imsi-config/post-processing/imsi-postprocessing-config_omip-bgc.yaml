@@ -1,11 +1,9 @@
 post-processing:
   postproc_omip-bgc:
-    inherits_from: postproc_ocean-lev-0
+    inherits_from: postproc_ocean
     netcdf_conversion:
       ncconv_tabs2conv: 3hr SIday SImon | Ofx Oclim Oday Omon Oyr
     file_handling:
-      with_del_tiled_hist: 0
-      with_deldiag: 0
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
         # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_ocean:
@@ -65,6 +63,4 @@ post-processing:
           - 1ts_cfg.nc
           - domain_cfg.nc
           - 1m_diaptr.nc
-          - 1m_btrc_t.nc
-          - 1m_diad_t.nc
           - 1m_cfc_t.nc

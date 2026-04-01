@@ -2,17 +2,15 @@ post-processing:
   postproc_omip:
     inherits_from: postproc_ocean
     runtime_diagnostics:
-      nemo_carbon: 'off'
-    nemo_diagnostics:
-      with_merge_1y_nemo: 1
+      nemo_carbon: 'off'  # switch to turn off/on CMOC or CanOE (depends on the nemo_config)
     netcdf_conversion:
       ncconv_tabs2conv: 3hr SIday SImon | Ofx Oclim Oday Omon Oyr
     file_handling:
-      with_del_tiled_hist: 0
-      with_deldiag: 0
-      lists:
+      lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+        # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_ocean:
           - ''
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_ocean:
           - 1m_grid_t.nc+months_gs
           - 1m_grid_u.nc+months_gs
@@ -23,17 +21,15 @@ post-processing:
           - 1m_scalar.nc+months_gs
           - 1ts_cfg.nc+months_gs
           - 1m_diaptr.nc+months_gs
-          - 1y_heat_budget.nc+months_gs
-          - 1y_mass_budget.nc+months_gs
+        # Nemo hist file suffixes and freqs for rebuilding from tiles
         nemo_rbld_hist_file_suffix_list:
           - 1m_grid_T
           - 1m_grid_U
           - 1m_grid_V
           - 1m_grid_W
           - 1m_icemod
-          - 1y_heat_budget
-          - 1y_mass_budget
           - 1ts_cfg
+        # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
           - 1m_grid_t
           - 1m_grid_u
@@ -45,6 +41,7 @@ post-processing:
           - 1m_diaptr
         nemo_diag_file_1y_suffix_list:
           - ''
+        # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_ocean:
           - 1m_grid_t.nc
           - 1m_grid_u.nc
@@ -55,7 +52,5 @@ post-processing:
           - mesh_mask.nc
           - 1m_scalar.nc
           - 1ts_cfg.nc
-          - 1y_heat_budget.nc
-          - 1y_mass_budget.nc
           - domain_cfg.nc
           - 1m_diaptr.nc

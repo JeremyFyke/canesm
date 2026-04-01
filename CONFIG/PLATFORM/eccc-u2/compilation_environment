@@ -1,4 +1,7 @@
 # CanAM/CanCPL/CanDIAG compilation environment
 #   NOTE: the way we have this right now doesn't support gnu
-. ssmuse-sh -x main/opt/intelcomp/inteloneapi-2023.2.0/intelcomp+mpi+mkl >> /dev/null 2>&1 || echo "IntelOneApi already loaded" # intel compiler
-. ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2022.1.2/static/inteloneapi-2022.1.2/01 
+. ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl >> /dev/null 2>&1 || echo "IntelOneApi already loaded" # intel compiler
+. ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2022.1.2/static/inteloneapi-2022.1.2/01 # netcdf libraries
+
+# Cmake
+. ssmuse-sh -x main/opt/cmake/cmake-3.21.1

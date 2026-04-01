@@ -51,7 +51,7 @@ else
     backend_procs_per_node=$(grep -Po --color=never '(?<=BACKEND_PROC_PER_NODE=).*' config/${COMPUTE_SYSTEM}.compute_system.cfg)
 fi
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh 2> /dev/null
-resource_request="-l select=${phys_node}:ncpus=${backend_procs_per_node}:mem=160G -l walltime=00:30:00"    # see note above about resources
+resource_request="-l select=${phys_node}:ncpus=${backend_procs_per_node}:mem=432G:mpiprocs=80:ompthreads=1 -l walltime=00:30:00"    # see note above about resources
 job_start_date=$(printf "%04d-%02d-%02d" $run_start_year $run_start_month $run_start_day)
 job_stop_date=$(increment_day $job_start_date $(( DAYS_TO_RUN - 1)) )
 job_name=${RUNID}-model-run
@@ -150,34 +150,70 @@ fi
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Store results in setup directory
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# get the final state files
-stored_answer_dir=${RUN_DIRECTORY}/answers
-mkdir $stored_answer_dir
-echo ""
-echo "Storing answers at ${stored_answer_dir}..."
-echo ""
-if [[ $WITH_IMSI == '1' ]]; then
-    #under IMSI, the final.state files will have gotten moved already, so we need to fetch them from RUNPATH
-    state_files=$(find ${RUNPATH}/${START_YEAR} -name *final.state)
-    for state_file in $state_files; do
-        # mv and rename them with the run duration for clarity
-        scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
+# Depending on the config, we only compare certain files - set switches
+case $RUN_CONFIG in
+    *ESM*) comp_agcm=1; comp_ocean=1; ;;
+    *AMIP*) comp_agcm=1; comp_ocean=0; ;;
+    *CanAM*) comp_agcm=1; comp_ocean=0; ;;
+    *OMIP*) comp_agcm=0; comp_ocean=1; ;;
+    *CanNEMO*) comp_agcm=0; comp_ocean=1; ;;
+    *) echo "Invalid RUN_CONFIG = ${RUN_CONFIG}"; exit 1; ;;  
+esac
+
+if (( comp_agcm == 1 )); then 
+    # get the rank.0.oe log for answer checking
+    stored_answer_dir=${RUN_DIRECTORY}/answers
+    mkdir -p $stored_answer_dir
+    echo ""
+    echo "Storing rank.0.oe at ${stored_answer_dir}..."
+    echo ""
+    scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/rank.0.oe ${stored_answer_dir}/
+
+    # # rename them with the run duration for clarity
+    for f in $(ls ${stored_answer_dir}/rank.0.oe); do
+        mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
+        grep -a "FGMRES" ${f}.${RUNID}.${DAYS_TO_RUN}days | tail -n 3 > ${stored_answer_dir}/gem_final.${RUNID}.${DAYS_TO_RUN}days
     done
-else
-    scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/*final.state ${stored_answer_dir}/
-    # rename them with the run duration for clarity
+    echo "Stored!"
 fi
 
-for f in $(ls ${stored_answer_dir}/*final.state); do
-    if [[ "$f" == *"agcmrs_agcm.final.state" ]]; then
-        mv ${f} ${f/agcmrs_agcm.final.state/agcm.final.state}.${RUNID}.${DAYS_TO_RUN}days
-    elif [[ "$f" == *"rs_final.state" ]]; then
-        mv ${f} ${f/rs_final.state/final.state}.${RUNID}.${DAYS_TO_RUN}days
+if (( comp_ocean == 1 )); then 
+    # get the final.state file for answer checking
+    stored_answer_dir=${RUN_DIRECTORY}/answers
+    mkdir -p $stored_answer_dir
+    echo ""
+    echo "Storing ocean final.state at ${stored_answer_dir}..."
+    echo ""
+
+    if [[ $WITH_IMSI == '1' ]]; then
+        #under IMSI, the final.state file will have gotten moved already, so we need to fetch it from RUNPATH
+        state_file=$(find ${RUNPATH}/${START_YEAR} -name *final.state)
+        
+        if [ -z "${state_file}" ]; then
+            echo ""
+            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+            echo "Ocean final.state file not found!"
+            echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+            echo ""
+            exit 1
+        fi 
+
+        scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
+
+        # # rename them with the run duration for clarity
+        for f in $(ls ${stored_answer_dir}/final.state); do
+            mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
+        done
     else
-        mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
+        scp $(whoami)@${RUN_MACH}:${SCRATCH_SPACE}/work/final.state ${stored_answer_dir}/
+
+        # # rename them with the run duration for clarity
+        for f in $(ls ${stored_answer_dir}/final.state); do
+            mv ${f} ${f}.${RUNID}.${DAYS_TO_RUN}days
+        done
     fi
-done
-echo "Stored!"
+    echo "Stored!"
+fi
 
 echo ""
 echo "Run stage successful!"

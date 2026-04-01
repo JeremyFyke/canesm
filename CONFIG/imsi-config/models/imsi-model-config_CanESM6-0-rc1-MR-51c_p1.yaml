@@ -1,0 +1,59 @@
+models:
+  CanESM6-0-rc1-MR-51c_p1:
+    source_id: CanESM6-0-rc1-MR-51c
+    variant_id: i1p1f1
+    short_name: canesm6-0-rc1-MR-51c_p1
+    inherits_from:
+      - basemodel
+      - CanAM6-0-rc1-MR-51c_p1
+      - CanNEMO6-0-rc1-MR_p1-CMOC
+    description: Canadian Earth System Model version 6
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-rc1.0
+    USE_CANCPL: 1      # should compiler build cancpl?
+    components:
+      CanAM:
+        config: CanAM6_YY1_CLASSIC
+        config_dir: models/atm/CanAM6_YY1_CLASSIC
+        namelists:
+          model_settings.nml:
+            em_scenario_cfgs:
+              em_co2_scn_mode: '-185001'
+      CanCPL:
+        exec: cancpl_gem
+        config: CanCPL6_YY1_ORCA1
+        config_dir: models/cpl/CanCPL6_YY1_ORCA1
+        resources:
+          mpiprocs: 1
+          ompthreads: 1
+        namelists:
+          nl_coupler_par: {}
+        compilation:
+          mkmf.template: {}
+        input_files:
+          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na nocp=off
+          cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
+        directory_packing:
+          CPLRS: cpl_restart.nc nl_coupler_par
+            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc
+        output_files:
+          CPLRS: \${model_rs}cplrs
+          cpl_history.nc: \${model}cplhist.nc
+          cpl_history_riv.nc: \${model}cplhist_riv.nc
+      CanNEMO:
+        config: CCC_CanCPL_eORCA1_ICE_CMOC
+        config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF
+        resources: 
+          mpiprocs: 159
+        namelists:
+          namelist_cfg:
+            nammpp:
+              jpni: 16
+              jpnj: 10 
+            namsbc:
+              nn_fsbc: '3'                                 
+              ln_ssr: .false.                              
+              nn_fwb: '0'         
+        input_files:
+          data_1m_potential_temperature_nomask.nc: urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc  #temporary, pending discusion on CanNEMO issue 207
+          data_1m_salinity_nomask.nc: urdy_eorca1_en4_v1.1.1995_2014.monthlymean_eorca1t_nemo_l75_jstart.nc               #temporary, pending discusion on CanNEMO issue 207

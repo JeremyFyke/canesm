@@ -1,325 +1,92 @@
-# common configuration
-common_resources:
-  ppp7_resources: &ppp7_resources
-    machine: ppp7
-    queue: development
-  ppp8_resources: &ppp8_resources
-    machine: ppp8
-    queue: development
+# Default section populates the main config
+ppp8_defaults: &ppp8_defaults
+  machine: ppp8
+  queue: development
 
-common_directives:
-  # currently all PBS
-  amip_directives: &amip_directives
-    - -S /bin/bash
-    - -q development
-    - -j oe
-    - -l walltime=03:00:00
-    - -lplace=scatter -lselect=1:ncpus=80:mpiprocs=80:ompthreads=1:mem=433gb
-  esm_directives: &esm_directives
-    - -S /bin/bash
-    - -q development
-    - -j oe
-    - -l walltime=03:00:00
-    - -lplace=pack -lselect=1:ncpus=64:mpiprocs=32:ompthreads=2:mem=130gb+1:ncpus=161:mpiprocs=161:ompthreads=1:mem=300gb
-  postproc_pbs_directives: &postproc_directives
-    - -l walltime=03:00:00
-    - -l select=1:mem=100GB
-    - -j oe
+ppp8_resources: &ppp8_resources
+  resources: *ppp8_defaults
 
-common_model_run_commands:
-  # the "split job" ESM flow include the "nodefile hack" in the model
-  # run command (a workaround for using maestro/ord_soumet to specify
-  # the number of omp threads/mpi procs)
-  esm_split_model_run_commands: &esm_split_model_run_commands |
-    # determine number of MPI processes for AGCM/coupler:
-    AGCM_COUPLER_MPI_PROCS=$((CanAM_MPIPROCS + CanCPL_MPIPROCS))
-    NUM_MPI_PROCS=$AGCM_COUPLER_MPI_PROCS
+ppp7_defaults: &ppp7_defaults
+  machine: ppp7
+  queue: development
 
-    # remove entries from the PBS_NODEFILE (by producing a new one)
-    # that correspond to the first node such that we only have NUM_MPI_PROCS
-    # available on it
-    for node in $(sort -u $PBS_NODEFILE); do
-      for i in $(seq $NUM_MPI_PROCS); do
-        echo $node >> $PWD/pbs_nodefile.$PBS_JOBID
-      done
-      # after the first node, reset the number of mpi procs to the allowed number
-      if (( NUM_MPI_PROCS == AGCM_COUPLER_MPI_PROCS )); then
-        NUM_MPI_PROCS=80
-      fi
-    done
-    # ensure that the updated nodefile is used
-    export PBS_NODEFILE=$PWD/pbs_nodefile.$PBS_JOBID
+ppp7_resources: &ppp7_resources
+  resources: *ppp7_defaults
 
-    mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-          -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
-          -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \
-          -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
-  esm_model_run_command: &esm_model_run_command |
-    mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-           -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
-           -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \
-           -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
-  amip_model_run_command: &amip_model_run_command |
-    mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-           -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
-           -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC}
-  omip_model_run_command: &omip_model_run_command |
-    mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-            -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
+postproc_directives: &postproc_directives
+  directives:
+  - -l walltime=03:00:00
+  - -l select=1:mem=100GB
+  - -j oe
 
-# main sequencing configuration
+# main config
 sequencing:
   sequencing_flow:
-    canesm_split_job_flow-hall7:
-      inherits_from: canesm_split_job_flow
-      jobs:
-        model_run:
-          resources:
-            machine: moira
-            queue: development
-            model_run_commands: *esm_split_model_run_commands
-        rebuild_agcm_tiles:
-          resources:
-            <<: *ppp7_resources
-        rebuild_ocean_tiles:
-          resources:
-            <<: *ppp7_resources
-            wallclock: '180'
-        agcm_runtime_diag:
-         resources:
-            <<: *ppp7_resources
-        ocean_runtime_diag:
-          resources:
-            <<: *ppp7_resources
-        agcm_diag:
-          resources:
-            <<: *ppp7_resources
-        split_agcm_files:
-          resources:
-            <<: *ppp7_resources
-        ocean_diag:
-          resources:
-            <<: *ppp7_resources
-        split_ocean_files:
-          resources:
-            <<: *ppp7_resources
-        netcdf_conv:
-          resources:
-            <<: *ppp7_resources
-        archive_data:
-          resources:
-            <<: *ppp7_resources
-        clean_run_files:
-          resources:
-            <<: *ppp7_resources
-        netcdf_concat:
-          resources:
-            <<: *ppp7_resources
-        clean_exp_workspace:
-          resources:
-            <<: *ppp7_resources
-        clean_loop_files:
-          resources:
-            <<: *ppp7_resources
-
-    canesm_two_job_flow-hall7:
-      inherits_from: canesm_two_job_flow
-      jobs:
-        model:
-          resources:
-            model_run_commands: *esm_model_run_command
-            <<: *ppp7_resources
-            memory: 480GB
-            wallclock: '180'
-            processors: '240'
-            directives: *esm_directives
-        postproc:
-          resources:
-            machine: ppp8
-            processors: '12'
-            memory: 72GB
-            wallclock: '180'
-            queue: development
-            directives: *postproc_directives
-
-    canam_split_job_flow-hall7:
-      inherits_from: canam_split_job_flow
-      base_flow: canam_split_job_flow
-      jobs:
-        model_run:
-          resources:
-            model_run_commands: *amip_model_run_command
-            machine: moira
-            queue: development
-        rebuild_agcm_tiles:
-          resources:
-            <<: *ppp7_resources
-        agcm_runtime_diag:
-          resources:
-            <<: *ppp7_resources
-        agcm_diag:
-          resources:
-            <<: *ppp7_resources
-        split_agcm_files:
-          resources:
-            <<: *ppp7_resources
-        netcdf_conv:
-          resources:
-            <<: *ppp7_resources
-        archive_data:
-          resources:
-            <<: *ppp7_resources
-        clean_run_files:
-          resources:
-            <<: *ppp7_resources
-        netcdf_concat:
-          resources:
-            <<: *ppp7_resources
-        clean_exp_workspace:
-          resources:
-            <<: *ppp7_resources
-        clean_loop_files:
-          resources:
-            <<: *ppp7_resources
-        amip_pooling:
-          resources:
-            <<: *ppp7_resources
-        amip_plotmix:
-          resources:
-            <<: *ppp7_resources
-
-    canam_two_job_flow-hall7:
-      inherits_from: canam_two_job_flow
-      jobs:
-        model:
-          resources:
-            model_run_commands: *amip_model_run_command
-            machine: ppp7
-            memory: 130GB
-            wallclock: '180'
-            processors: '80'
-            queue: development
-            directives: *amip_directives
-        postproc:
-          resources:
-            machine: ppp7
-            processors: '12'
-            memory: 72GB
-            wallclock: '180'
-            queue: development
-            directives: *postproc_directives
-
-    cannemo_split_job_flow-hall7:
-      inherits_from: cannemo_split_job_flow
-      base_flow: cannemo_split_job_flow
-      jobs:
-        model_run:
-          resources:
-            model_run_commands: *omip_model_run_command
-            machine: moira
-            queue: development
-        rebuild_ocean_tiles:
-          resources:
-            <<: *ppp7_resources
-        ocean_runtime_diag:
-          resources:
-            <<: *ppp7_resources
-        ocean_diag:
-          resources:
-            <<: *ppp7_resources
-        split_ocean_files:
-          resources:
-            <<: *ppp7_resources
-        netcdf_conv:
-          resources:
-            <<: *ppp7_resources
-        archive_data:
-          resources:
-            <<: *ppp7_resources
-        clean_run_files:
-          resources:
-            <<: *ppp7_resources
-        netcdf_concat:
-          resources:
-            <<: *ppp7_resources
-        clean_exp_workspace:
-          resources:
-            <<: *ppp7_resources
-        clean_loop_files:
-          resources:
-            <<: *ppp7_resources
-
     canesm_split_job_flow-hall8:
       inherits_from: canesm_split_job_flow
       jobs:
         model_run:
           resources:
-            model_run_commands: *esm_split_model_run_commands
+            memory: 1024GB
+            wallclock: '180'
+            processors: '512'
             machine: conrad
             queue: development
-        rebuild_agcm_tiles:
-          resources:
-            <<: *ppp8_resources
+            model_run_commands: &canesm_split_job_flow |
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
+                     -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
+                     -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \
+                     -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
+        rebuild_agcm_tiles: *ppp8_resources
         rebuild_ocean_tiles:
           resources:
-            <<: *ppp8_resources
-            wallclock: '180'
-        agcm_runtime_diag:
-          resources:
-            <<: *ppp8_resources
-        ocean_runtime_diag:
-          resources:
-            <<: *ppp8_resources
-        agcm_diag:
-          resources:
-            <<: *ppp8_resources
-        split_agcm_files:
-          resources:
-            <<: *ppp8_resources
-        ocean_diag:
-          resources:
-            <<: *ppp8_resources
-        split_ocean_files:
-          resources:
-            <<: *ppp8_resources
-        netcdf_conv:
-          resources:
-            <<: *ppp8_resources
-        archive_data:
-          resources:
-            <<: *ppp8_resources
-        clean_run_files:
-          resources:
-            <<: *ppp8_resources
-        netcdf_concat:
-          resources:
-            <<: *ppp8_resources
-        clean_exp_workspace:
-          resources:
-            <<: *ppp8_resources
-        clean_loop_files:
-          resources:
-            <<: *ppp8_resources
+            <<: *ppp8_defaults
+            wallclock: '240'
+        convert_agcm_data_format: *ppp8_resources
+        regrid_fst2nc: *ppp8_resources
+        agcm_runtime_diag: *ppp8_resources
+        canproc_runtime_diag: *ppp8_resources
+        ocean_runtime_diag: *ppp8_resources
+        agcm_diag: *ppp8_resources
+        split_agcm_files: *ppp8_resources
+        ocean_diag: *ppp8_resources
+        split_ocean_files: *ppp8_resources
+        canproc_diag: *ppp8_resources
+        netcdf_conv: *ppp8_resources
+        cmorization: *ppp8_resources
+        archive_data: *ppp8_resources
+        clean_run_files: *ppp8_resources
+        netcdf_concat: *ppp8_resources
+        clean_exp_workspace: *ppp8_resources
+        clean_loop_files: *ppp8_resources
 
     canesm_two_job_flow-hall8:
       inherits_from: canesm_two_job_flow
       jobs:
         model:
           resources:
-            model_run_commands: *esm_model_run_command
-            <<: *ppp8_resources
-            memory: 480GB
+            <<: *ppp8_defaults
+            model_run_commands: &canesm_two_job_flow |
+              mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
+                     -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS} ./\${CanCPL_EXEC} : \
+                     -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
+            memory: 1024GB
             wallclock: '180'
-            processors: '240'
-            directives: *esm_directives
+            processors: '512'
+            directives:
+              - -S /bin/bash
+              - -q development
+              - -j oe
+              - -l walltime=03:00:00
+              - -lplace=scatter -lselect=2:ncpus=256:mpiprocs=256:ompthreads=1:mem=690gb
         postproc:
           resources:
-            machine: ppp8
+            <<: *ppp8_defaults
             processors: '12'
             memory: 72GB
             wallclock: '180'
-            queue: development
-            directives: *postproc_directives
+            resources: ''
+            <<: *postproc_directives
 
     canam_split_job_flow-hall8:
       inherits_from: canam_split_job_flow
@@ -327,64 +94,58 @@ sequencing:
       jobs:
         model_run:
           resources:
-            model_run_commands: *amip_model_run_command
+            memory: 512GB
+            wallclock: '150'
+            processors: '256'
+            model_run_commands: &canam_split_job_flow >
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
+                     -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
             machine: conrad
             queue: development
-        rebuild_agcm_tiles:
-          resources:
-            <<: *ppp8_resources
-        agcm_runtime_diag:
-          resources:
-            <<: *ppp8_resources
-        agcm_diag:
-          resources:
-            <<: *ppp8_resources
-        split_agcm_files:
-          resources:
-            <<: *ppp8_resources
-        netcdf_conv:
-          resources:
-            <<: *ppp8_resources
-        archive_data:
-          resources:
-            <<: *ppp8_resources
-        clean_run_files:
-          resources:
-            <<: *ppp8_resources
-        netcdf_concat:
-          resources:
-            <<: *ppp8_resources
-        clean_exp_workspace:
-          resources:
-            <<: *ppp8_resources
-        clean_loop_files:
-          resources:
-            <<: *ppp8_resources
-        amip_pooling:
-          resources:
-            <<: *ppp8_resources
-        amip_plotmix:
-          resources:
-            <<: *ppp8_resources
+        rebuild_agcm_tiles: *ppp8_resources
+        convert_agcm_data_format: *ppp8_resources
+        regrid_fst2nc: *ppp8_resources
+        agcm_runtime_diag: *ppp8_resources
+        canproc_runtime_diag: *ppp8_resources
+        agcm_diag: *ppp8_resources
+        split_agcm_files: *ppp8_resources
+        canproc_diag: *ppp8_resources
+        netcdf_conv: *ppp8_resources
+        cmorization: *ppp8_resources
+        archive_data: *ppp8_resources
+        clean_run_files: *ppp8_resources
+        netcdf_concat: *ppp8_resources
+        clean_exp_workspace: *ppp8_resources
+        clean_loop_files: *ppp8_resources
+        amip_pooling: *ppp8_resources
+        amip_plotmix: *ppp8_resources
 
     canam_two_job_flow-hall8:
       inherits_from: canam_two_job_flow
       jobs:
         model:
           resources:
-            model_run_commands: *amip_model_run_command
-            <<: *ppp8_resources
-            memory: 130GB
+            <<: *ppp8_defaults
+            model_run_commands: &canam_two_job_flow >
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
+                     -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
+            memory: 512GB
             wallclock: '180'
-            processors: '80'
-            directives: *amip_directives
+            processors: '256'
+            directives:
+              - -S /bin/bash
+              - -q development
+              - -j oe
+              - -l walltime=02:30:00
+              - -lplace=scatter -lselect=1:ncpus=256:mpiprocs=256:ompthreads=1:mem=512gb
         postproc:
           resources:
-            <<: *ppp8_resources
+            <<: *ppp8_defaults
             processors: '12'
             memory: 72GB
             wallclock: '180'
-            directives: *postproc_directives
+            resources: ''
+            <<: *postproc_directives
 
     cannemo_split_job_flow-hall8:
       inherits_from: cannemo_split_job_flow
@@ -392,36 +153,215 @@ sequencing:
       jobs:
         model_run:
           resources:
-            model_run_commands: *omip_model_run_command
+            memory: 1200GB
+            wallclock: '180'
+            processors: '512'
+            model_run_commands: &cannemo_split_job_flow >
+              mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n \${CanNEMO_MPIPROCS} \
+                     -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
             machine: conrad
             queue: development
+        rebuild_ocean_tiles: *ppp8_resources
+        canproc_runtime_diag: *ppp8_resources
+        ocean_runtime_diag: *ppp8_resources
+        ocean_diag: *ppp8_resources
+        split_ocean_files: *ppp8_resources
+        canproc_diag: *ppp8_resources
+        netcdf_conv: *ppp8_resources
+        archive_data: *ppp8_resources
+        clean_run_files: *ppp8_resources
+        netcdf_concat: *ppp8_resources
+        clean_exp_workspace: *ppp8_resources
+        clean_loop_files: *ppp8_resources
+
+    cannemo_dada_split_job_flow-hall8:
+      inherits_from: cannemo_split_job_flow
+      base_flow: cannemo_dada_split_job_flow
+      jobs:
+        dada_wait: *ppp8_resources
+        dada_run_prep: *ppp8_resources
+        model_run:
+          resources:
+            memory: 1200GB
+            wallclock: '180'
+            processors: '512'
+            model_run_commands: *cannemo_split_job_flow
+            machine: conrad
+            queue: development
+        rebuild_ocean_tiles: *ppp8_resources
+        canproc_runtime_diag: *ppp8_resources
+        ocean_runtime_diag: *ppp8_resources
+        ocean_diag: *ppp8_resources
+        split_ocean_files: *ppp8_resources
+        canproc_diag: *ppp8_resources
+        netcdf_conv: *ppp8_resources
+        archive_data: *ppp8_resources
+        clean_run_files: *ppp8_resources
+        netcdf_concat: *ppp8_resources
+        clean_exp_workspace: *ppp8_resources
+        clean_loop_files: *ppp8_resources
+
+    canesm_split_job_flow-hall7:
+      inherits_from: canesm_split_job_flow
+      jobs:
+        model_run:
+          resources:
+            memory: 1024GB
+            wallclock: '180'
+            processors: '512'
+            machine: moira
+            queue: development
+            model_run_commands: *canesm_split_job_flow
+        rebuild_agcm_tiles: *ppp7_resources
         rebuild_ocean_tiles:
           resources:
-            <<: *ppp8_resources
-        ocean_runtime_diag:
+            <<: *ppp7_defaults
+            wallclock: '240'
+        convert_agcm_data_format: *ppp7_resources
+        regrid_fst2nc: *ppp7_resources
+        agcm_runtime_diag: *ppp7_resources
+        canproc_runtime_diag: *ppp7_resources
+        ocean_runtime_diag: *ppp7_resources
+        agcm_diag: *ppp7_resources
+        split_agcm_files: *ppp7_resources
+        ocean_diag: *ppp7_resources
+        split_ocean_files: *ppp7_resources
+        canproc_diag: *ppp7_resources
+        netcdf_conv: *ppp7_resources
+        cmorization: *ppp7_resources
+        archive_data: *ppp7_resources
+        clean_run_files: *ppp7_resources
+        netcdf_concat: *ppp7_resources
+        clean_exp_workspace: *ppp7_resources
+        clean_loop_files: *ppp7_resources
+
+    canesm_two_job_flow-hall7:
+      inherits_from: canesm_two_job_flow
+      jobs:
+        model:
           resources:
-            <<: *ppp8_resources
-        ocean_diag:
+            <<: *ppp7_defaults
+            model_run_commands: *canesm_two_job_flow
+            memory: 1024GB
+            wallclock: '180'
+            processors: '512'
+            directives:
+              - -S /bin/bash
+              - -q development
+              - -j oe
+              - -l walltime=03:00:00
+              - -lplace=scatter -lselect=2:ncpus=256:mpiprocs=256:ompthreads=1:mem=690gb
+        postproc:
           resources:
-            <<: *ppp8_resources
-        split_ocean_files:
+            <<: *ppp7_defaults
+            processors: '12'
+            memory: 72GB
+            wallclock: '180'
+            <<: *postproc_directives
+
+    canam_split_job_flow-hall7:
+      inherits_from: canam_split_job_flow
+      base_flow: canam_split_job_flow
+      jobs:
+        model_run:
           resources:
-            <<: *ppp8_resources
-        netcdf_conv:
+            memory: 512GB
+            wallclock: '150'
+            processors: '256'
+            model_run_commands: *canam_split_job_flow
+            machine: moira
+            queue: development
+        rebuild_agcm_tiles: *ppp7_resources
+        convert_agcm_data_format: *ppp7_resources
+        regrid_fst2nc: *ppp7_resources
+        agcm_runtime_diag: *ppp7_resources
+        canproc_runtime_diag: *ppp7_resources
+        agcm_diag: *ppp7_resources
+        split_agcm_files: *ppp7_resources
+        canproc_diag: *ppp7_resources
+        netcdf_conv: *ppp7_resources
+        cmorization: *ppp7_resources
+        archive_data: *ppp7_resources
+        clean_run_files: *ppp7_resources
+        netcdf_concat: *ppp7_resources
+        clean_exp_workspace: *ppp7_resources
+        clean_loop_files: *ppp7_resources
+        amip_pooling: *ppp7_resources
+        amip_plotmix: *ppp7_resources
+
+    canam_two_job_flow-hall7:
+      inherits_from: canam_two_job_flow
+      jobs:
+        model:
           resources:
-            <<: *ppp8_resources
-        archive_data:
+            <<: *ppp7_defaults
+            model_run_commands: *canam_two_job_flow
+            memory: 512GB
+            wallclock: '150'
+            processors: '256'
+            directives:
+              - -S /bin/bash
+              - -q development
+              - -j oe
+              - -l walltime=02:30:00
+              - -lplace=scatter -lselect=1:ncpus=256:mpiprocs=256:ompthreads=1:mem=512gb
+        postproc:
           resources:
-            <<: *ppp8_resources
-        clean_run_files:
+            <<: *ppp7_defaults
+            processors: '12'
+            memory: 72GB
+            wallclock: '180'
+            resources: ''
+            <<: *postproc_directives
+
+    cannemo_split_job_flow-hall7:
+      inherits_from: cannemo_split_job_flow
+      base_flow: cannemo_split_job_flow
+      jobs:
+        model_run:
           resources:
-            <<: *ppp8_resources
-        netcdf_concat:
+            memory: 1200GB
+            wallclock: '180'
+            processors: '512'
+            model_run_commands: *cannemo_split_job_flow
+            machine: moira
+            queue: development
+        rebuild_ocean_tiles: *ppp7_resources
+        canproc_runtime_diag: *ppp7_resources
+        ocean_runtime_diag: *ppp7_resources
+        ocean_diag: *ppp7_resources
+        split_ocean_files: *ppp7_resources
+        canproc_diag: *ppp7_resources
+        netcdf_conv: *ppp7_resources
+        archive_data: *ppp7_resources
+        clean_run_files: *ppp7_resources
+        netcdf_concat: *ppp7_resources
+        clean_exp_workspace: *ppp7_resources
+        clean_loop_files: *ppp7_resources
+
+    cannemo_dada_split_job_flow-hall7:
+      inherits_from: cannemo_split_job_flow
+      base_flow: cannemo_dada_split_job_flow
+      jobs:
+        dada_wait: *ppp7_resources
+        dada_run_prep: *ppp7_resources
+        model_run:
           resources:
-            <<: *ppp8_resources
-        clean_exp_workspace:
-          resources:
-            <<: *ppp8_resources
-        clean_loop_files:
-          resources:
-            <<: *ppp8_resources
+            memory: 1200GB
+            wallclock: '180'
+            processors: '512'
+            model_run_commands: *cannemo_split_job_flow
+            machine: moira
+            queue: development
+        rebuild_ocean_tiles: *ppp7_resources
+        canproc_runtime_diag: *ppp7_resources
+        ocean_runtime_diag: *ppp7_resources
+        ocean_diag: *ppp7_resources
+        split_ocean_files: *ppp7_resources
+        canproc_diag: *ppp7_resources
+        netcdf_conv: *ppp7_resources
+        archive_data: *ppp7_resources
+        clean_run_files: *ppp7_resources
+        netcdf_concat: *ppp7_resources
+        clean_exp_workspace: *ppp7_resources
+        clean_loop_files: *ppp7_resources

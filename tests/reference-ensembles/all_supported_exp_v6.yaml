@@ -1,0 +1,72 @@
+prefix: v6-imsi
+
+ensemble_level:
+  user: ${oc.env:USER}
+  share_repo: true
+
+member_level:
+  setup:
+    runid: [
+      "${oc.select:prefix}-amip",
+      "${oc.select:prefix}-ccc-amip",
+      "${oc.select:prefix}-omip",
+      "${oc.select:prefix}-omip-cmoc",
+      "${oc.select:prefix}-omip-canoe",
+      "${oc.select:prefix}-c6-picon",
+      "${oc.select:prefix}-hist",
+      "${oc.select:prefix}-4xco2",
+      "${oc.select:prefix}-1ppy",
+      "${oc.select:prefix}-c7-picon",
+    ]
+    repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
+    ver: v6.0-imsi-integration
+    exp: [
+      "CanAM6-0-MR_cmip6-amip", 
+      "CanAM6-0-MR_cccma-amip", 
+      "CanNEMO6-0-MR_cmip6-omip1", 
+      "CanNEMO6-0-MR_cmip6-omip1-bgc", 
+      "CanNEMO6-0-MR_cmip6-omip1-bgc", 
+      "CanESM6-0-MR_cmip6-piControl", 
+      "CanESM6-0-MR_cmip6-historical", 
+      "CanESM6-0-MR_cmip6-abrupt-4xCO2", 
+      "CanESM6-0-MR_cmip6-1pctCO2", 
+      "CanESM6-0-MR_cmip7-piControl", 
+    ]
+    model: [
+      "CanAM6-0-MR_p1", 
+      "CanAM6-0-MR_p1", 
+      "CanNEMO6-0-MR_p1", 
+      "CanNEMO6-0-MR_p1-CMOC", 
+      "CanNEMO6-0-MR_p1-CANOE", 
+      "CanESM6-0-MR_p1", 
+      "CanESM6-0-MR_p1", 
+      "CanESM6-0-MR_p1", 
+      "CanESM6-0-MR_p1", 
+      "CanESM6-0-MR_p1", 
+    ]
+  sequencing:
+    run_dates:
+      run_segment_start_time: [
+        "1979", 
+        "2003", 
+        "1700", 
+        "1700", 
+        "1700", 
+        "1850", 
+        "1850", 
+        "1850", 
+        "1850",
+        "1850"
+      ]
+      run_segment_stop_time: [
+        "1980",
+        "2004", 
+        "1701", 
+        "1701", 
+        "1701", 
+        "1851", 
+        "1851", 
+        "1851",
+        "1851", 
+        "1851", 
+      ]
