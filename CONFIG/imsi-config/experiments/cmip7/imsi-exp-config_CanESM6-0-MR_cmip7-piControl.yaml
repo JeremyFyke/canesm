@@ -41,7 +41,7 @@ experiments:
           n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_1850.fst
           ozone_inputs: ozone_cmip7_pi_001-yy100-z49-20260218_1850.fst
           population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260212_1850.fst
-          solvar_inputs: varsolar
+          solvar_inputs: solar_trans_anom_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000.fst
           vtau_inputs: strat_aer_cmip7_pi_001-yy100-z70-20260225-1850.fst
       CanNEMO:
         namelists:
