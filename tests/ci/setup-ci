@@ -55,9 +55,9 @@ echo ""
 
 # we need a shortened model name for the options file
 case $IMSI_MODEL in
-    *canesm*) short_model_name="canesm" ;;
-    *canam*) short_model_name="canam" ;;
-    *cannemo*) short_model_name="cannemo" ;;
+    *CanESM*) short_model_name="canesm" ;;
+    *CanAM*) short_model_name="canam" ;;
+    *CanNEMO*) short_model_name="cannemo" ;;
     *) echo "Unrecognized IMSI_MODEL = ${IMSI_MODEL}"; exit 1; ;; 
 esac
 

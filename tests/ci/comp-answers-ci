@@ -27,9 +27,9 @@ CONTROL_ANSWER_LOCATION=${REPO_PATH}/tests/ci/answers
 
 # Depending on the config, we only compare certain files - set switches
 case $IMSI_MODEL in
-    *canesm*) comp_agcm=1; comp_ocean=1; ;;
-    *canam*) comp_agcm=1; comp_ocean=0; ;;
-    *cannemo*) comp_agcm=0; comp_ocean=1; ;; 
+    *CanESM*) comp_agcm=1; comp_ocean=1; ;;
+    *CanAM*) comp_agcm=1; comp_ocean=0; ;;
+    *CanNEMO*) comp_agcm=0; comp_ocean=1; ;; 
     *) echo "Invalid IMSI_MODEL = ${IMSI_MODEL}"; exit 1; ;; 
 esac
 

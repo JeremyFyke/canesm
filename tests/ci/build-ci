@@ -28,9 +28,9 @@ OCEAN_EXECS="cannemo.exe nemo_carbon-canoe_rtd.exe nemo_carbon-cmoc_rtd.exe nemo
 AGCM_EXECS="canam.exe"
 COUPLER_EXECS="cancpl.exe"
 case $IMSI_MODEL in
-    *canesm*) need_agcm=1; need_ocean=1; need_coupler=1; need_agcm_diags=1 ;;
-    *canam*) need_agcm=1; need_ocean=0; need_coupler=1; need_agcm_diags=1 ;;
-    *cannemo*) need_agcm=0; need_ocean=1; need_coupler=0; need_agcm_diags=0 ;;
+    *CanESM*) need_agcm=1; need_ocean=1; need_coupler=1; need_agcm_diags=1 ;;
+    *CanAM*) need_agcm=1; need_ocean=0; need_coupler=1; need_agcm_diags=1 ;;
+    *CanNEMO*) need_agcm=0; need_ocean=1; need_coupler=0; need_agcm_diags=0 ;;
     *) echo "Unrecognized IMSI_MODEL = ${IMSI_MODEL}"; exit 1; ;; 
 esac
 
