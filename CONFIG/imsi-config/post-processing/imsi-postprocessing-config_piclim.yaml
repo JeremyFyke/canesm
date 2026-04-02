@@ -1,0 +1,12 @@
+post-processing:
+  postproc_piclim:
+    inherits_from: postproc_agcm
+    canam_diagnostics:
+      canesm_diag_decks: delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk
+        xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk
+        tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk
+        radprof_radforce_cmip6.dk cleanall.dk
+    diag_switches:
+      rad_flux_profs: .true.
+      radforce: .true.
+      radforce_scenario: "4XCO2_GHAN"

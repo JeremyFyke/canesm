@@ -1,0 +1,46 @@
+experiments:
+  CanAM6-0-MR_cmip6-piClim-control:
+    description: 'CMIP6 piClim control experiment for CanESM6, medium resolution.'
+    experiment_id: piClim-control
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    model_type: AMIP
+    inherits_from: 'CanAM6-0-MR_cmip6-amip'
+    start_time: '1850'
+    end_time: '1899'
+    parent_runid: c6a1-amip-dyn-init
+    parent_branch_time: 2002_m12
+    supported_models:
+      - CanAM6-0-MR_p1
+      - CanAM6-0-MR-phy51c_p1
+      - CanAM6-0-MR-C_p1
+    postproc_profile: postproc_piclim
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '01850'
+            phys_options:
+              with_solvar: .false.
+            diag_switches:
+              rad_flux_profs: .true.
+              radforce: .true.
+              radforce_scenario: "4XCO2_GHAN"
+            em_scenario_cfgs:
+              vtaufile_type: 2
+              em_aerosol_scn_mode: -185001
+              conc_ozone_scn_mode: -185001
+              ghg_co2_scn_mode: 18500702
+              ghg_ch4_scn_mode: 18500702
+              ghg_n2o_scn_mode: 18500702
+              ghg_f11_scn_mode: 18500702
+              ghg_f12_scn_mode: 18500702
+              vtau_scn_mode: -185001
+        input_files:
+          ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_1850.fst
+          landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_1850.fst
+          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_1850.fst
+          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst
+          amip_bc_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/amipdata/amipbc_\${job_start_YYYY}.rpn
