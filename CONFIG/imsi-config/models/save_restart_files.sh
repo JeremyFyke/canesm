@@ -311,7 +311,6 @@ if (( save_coupler_files == 1 )); then
     if is_file "cplrs_cpl_restart.nc"; then
         mv cplrs_cpl_restart.nc cpl_restart.nc
     fi
-    cd $tmpdir
 
     if is_file "cplrs_nl_coupler_par"; then
         mv cplrs_nl_coupler_par nl_coupler_par
