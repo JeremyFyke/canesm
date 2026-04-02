@@ -10,7 +10,7 @@ compilers:
         DEFAULT:
           - -traceback -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -convert big_endian -threads -DIntelFTN
         DEFAULT_NEMO:
-          - -i4 -r8 -O3 -xHost -fno-alias -qmkl -threads
+          - -i4 -r8 -O3 -xHost -fno-alias -qmkl -threads -fp-model precise
         REPRO_NEMO:
           - -i4 -r8 -O2 -fp-model strict -xHost -fno-alias
         DEBUG_NEMO_LITE:
@@ -78,7 +78,7 @@ compilers:
     inherits_from: intel-base
     description: Intel compiler settings on U2 platform
     fortran:
-      GEM_setup: .eccc_setup_intel
+      GEM_setup: .eccc_setup_intel_2022.1.2
       FC: mpif90
       LD: mpif90
       FFLAGS:
@@ -122,7 +122,9 @@ compilers:
           - -traceback -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -convert big_endian
           - -threads -DIntelFTN -qmkl -static-intel -assume buffered_stdout,protect_parens
         OPT:
-          - -O2 -mp1 -xCORE-AVX512 -align array64byte
+          - -O2 -xgraniterapids -align array64byte
+        FLOAT_CONTROL:
+          - -fp-model strict
         NETCDF:
           - -I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.6.2-inteloneapi-2025.1.0_rhel-9-amd64-64/include
         INCLUDE_ESMF:
@@ -141,7 +143,7 @@ compilers:
         BASE:
           - -O0
         PROD_XIOS:
-          - -O0 -mp1 -xCORE-AVX512
+          - -O2 -xgraniterapids
         DEV_XIOS:
           - -O2
         DEBUG_XIOS:

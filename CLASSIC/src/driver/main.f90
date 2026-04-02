@@ -269,7 +269,7 @@ contains
       end if
       !> Regardless of whether lnduseon or not, we need to check the land cover that was read in
       !! and assign the CLASS PFTs as they are not read in when ctem_on.
-      call initializeLandCover(vrot, class_rot)
+      call initializeLandCover(vrot, class_rot, 1, nlat)
     end if
 
     !> Read in the meteorological forcing data to a suite of arrays

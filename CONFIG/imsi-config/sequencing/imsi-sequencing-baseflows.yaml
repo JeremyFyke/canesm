@@ -39,7 +39,7 @@ sequencing:
           depends_on: rebuild_agcm_tiles
           resources:
             catchup: '9'
-            memory: 72GB
+            memory: 96GB
             wallclock: '60'
             processors: '12'
         agcm_runtime_diag:
@@ -110,7 +110,7 @@ sequencing:
         canproc_diag:
           resources:
             catchup: '9'
-            memory: 40GB
+            memory: 80GB
             wallclock: '120'
             nodes: ''
             processors: '10'
@@ -135,10 +135,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -197,7 +197,7 @@ sequencing:
           depends_on: rebuild_agcm_tiles
           resources:
             catchup: '9'
-            memory: 72GB
+            memory: 96GB
             wallclock: '60'
             processors: '12'
         agcm_runtime_diag:
@@ -236,7 +236,7 @@ sequencing:
         canproc_diag:
           resources:
             catchup: '9'
-            memory: 40GB
+            memory: 80GB
             wallclock: '120'
             nodes: ''
             processors: '10'
@@ -261,10 +261,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -360,10 +360,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -468,10 +468,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:

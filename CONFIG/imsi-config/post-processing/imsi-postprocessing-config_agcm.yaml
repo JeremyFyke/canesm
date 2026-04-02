@@ -47,8 +47,6 @@ post-processing:
       lrt: '   63'
       lmt: '   63'
       typ: '    2'
-      canam_diag_lon: '360'
-      canam_diag_lat: '180'
       npg: '    2'
       t1: '        1'
       t2: '999999999'

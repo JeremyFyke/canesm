@@ -264,7 +264,7 @@ subroutine waterBaseflow (THLIQX, THICEX, TBARWX, ZPOND, TPOND, & ! Formerly WEN
   ! end do ! loop 300
   do I = IL1, IL2
     if (IGRN(I) > 0) then
-      ZMAT(I,1:NINF(I),:) = 0.
+      ZMAT(I,:,:) = 0.
     end if 
   end do
 
@@ -296,10 +296,12 @@ subroutine waterBaseflow (THLIQX, THICEX, TBARWX, ZPOND, TPOND, & ! Formerly WEN
   !
   do J = 1,IGP1 ! loop 450
     do I = IL1,IL2
-      if (IGRN(I) > 0 .and. WMOVE(I,J) > 0.0) then
-        TPOND(I) = (TPOND(I) * ZPOND(I) + TMOVE(I,J) * WMOVE(I,J)) / &
-                   (ZPOND(I) + WMOVE(I,J))
-        ZPOND(I) = ZPOND(I) + WMOVE(I,J)
+      if (IGRN(I) > 0) then
+        if (WMOVE(I,J) > 0.0) then
+           TPOND(I) = (TPOND(I) * ZPOND(I) + TMOVE(I,J) * WMOVE(I,J)) / &
+                      (ZPOND(I) + WMOVE(I,J))
+           ZPOND(I) = ZPOND(I) + WMOVE(I,J)
+        end if
       end if
     end do
   end do ! loop 450
