@@ -53,15 +53,6 @@ echo ""
 echo "Configuring test run..."
 echo ""
 
-# we need a shortened model name for the options file
-case $IMSI_MODEL in
-    *CanESM*) short_model_name="canesm" ;;
-    *CanAM*) short_model_name="canam" ;;
-    *CanNEMO*) short_model_name="cannemo" ;;
-    *) echo "Unrecognized IMSI_MODEL = ${IMSI_MODEL}"; exit 1; ;; 
-esac
-
-# imsi -f override -o ci-sequencing/${short_model_name}-${IMSI_CI_DURATION}.yaml
 # below, hack to ignore errors from imsi_save_output_files because some files only get created at the end of a month or year
 sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh  
 echo -e "\nset -e" >> config/imsi_save_output_files.sh 
