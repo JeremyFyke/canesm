@@ -24,9 +24,9 @@ source ${IMSI_VENV}/bin/activate
 
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
-OCEAN_EXECS="cannemo.exe nemo_carbon-canoe_rtd.exe nemo_carbon-cmoc_rtd.exe nemo_diag.exe nemo_diag_canoe.exe nemo_diag_cmoc.exe nemo_ice_rtd.exe nemo_physical_rtd.exe rebuild_nemo.exe rebuild_nemo_mpi.exe"
-AGCM_EXECS="canam.exe"
-COUPLER_EXECS="cancpl.exe"
+OCEAN_EXECS="nemo.exe nemo_carbon-canoe_rtd.exe nemo_carbon-cmoc_rtd.exe nemo_diag.exe nemo_diag_canoe.exe nemo_diag_cmoc.exe nemo_ice_rtd.exe nemo_physical_rtd.exe rebuild_nemo.exe rebuild_nemo_mpi.exe"
+AGCM_EXECS="maingemdm"
+COUPLER_EXECS="cancpl_gem"
 case $IMSI_MODEL in
     *CanESM*) need_agcm=1; need_ocean=1; need_coupler=1; need_agcm_diags=1 ;;
     *CanAM*) need_agcm=1; need_ocean=0; need_coupler=1; need_agcm_diags=1 ;;
