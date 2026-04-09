@@ -12,8 +12,8 @@ models:
     components:
       CanAM:
         exec: maingemdm
-        config: CanAM6_YY100_dynMAM
-        config_dir: models/atm/CanAM6_YY100_dynMAM
+        config: CanAM6_YY100_CMAM
+        config_dir: models/atm/CanAM6_YY100_CMAM
         resources:
           mpiprocs: 352
           ompthreads: 1
