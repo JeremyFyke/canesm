@@ -1,0 +1,6 @@
+post-processing:
+  postproc_cmam_amip:
+    inherits_from: postproc_cmam
+    netcdf_conversion:
+      ncconv_tabs2conv: fx Efx IfxAnt IfxGre AERmon AERmonZ Amon | CFmon Emon EmonZ ImonAnt ImonGre LImon Lmon
+    file_handling:

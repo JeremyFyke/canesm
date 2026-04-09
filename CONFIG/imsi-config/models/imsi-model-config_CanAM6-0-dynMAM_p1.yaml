@@ -1,0 +1,100 @@
+models:
+  CanAM6-0-dynMAM_p1:
+    source_id: CanESM6-0-rc1-MR
+    variant_id: i1p1f1
+    short_name: canam6-0-dynmam_p1
+    flow: cmam
+    inherits_from: basemodel
+    description: Canadian Atmospheric Model version 6 for the Middle Atmosphere
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-rc1.0
+    USE_CANAM: 1      # should compiler build canam?
+    components:
+      CanAM:
+        exec: maingemdm
+        config: CanAM6_YY100_dynMAM
+        config_dir: models/atm/CanAM6_YY100_dynMAM
+        resources:
+          mpiprocs: 352
+          ompthreads: 1
+        env_params:
+          GEM_NPEX: 22
+          GEM_NPEY: 8
+          GEM_NGRIDS: 2
+          NEWDATE_OPTIONS: year=365_day
+          phys_restart_type: fst
+          ilev: 49
+          USE_SAS: 0
+          AGCM_HXY_RES: 1.0
+        namelists:
+          canam_settings:
+            tracer_config:
+              tr_intp: "'tricub'"
+            phys_parm:
+              pp_rdm_num_pert : 20
+            adjustable_parm:
+              ap_facacc: 13.17372199
+              ap_deep_conv_scale_cvmc: 1.0
+              ap_deep_conv_lambw: 3.84
+              ap_deep_conv_wmin: 0.25
+              ap_uicefac: 4805.90970926
+              ap_facaut: 0.69595079
+              ap_scale_cvsg: 0.00016616
+              ap_vrtdftke_c0: 2.15796053
+              ap_ct: 0.00093383
+              ap_weight: 0.87218559
+              ap_cdnc_fac: 98.35745557
+              ap_scale_scmbf: 0.04631116
+              ap_aphi: 0.00232679
+              ap_alf: 775053502.23930001
+              ap_c0fac: 0.01016211
+              ap_taus1: 2925.64688309
+              ap_gamma: 10.19086399
+              ap_fmax: 0.00032749
+              ap_vrtdf_rkmn: 0.20498973
+              ap_dust_cuscale: 1.4
+            phys_options:
+              scheme_deep_conv: ZM
+              scheme_shallow_conv: VSM
+              agcm_classic: .true.
+              specified_co2: .true.
+            em_scenario_cfgs:
+              em_co2_scn_mode: 0
+          classic_settings:
+            job_options:
+              EcTResistancePart: .true.
+            classicparams:
+              ICAPCWL: 0.19830878 
+              mm(1): 10.25978269                             
+              mm(2): 10.25978269                              
+              mm(3): 0.00000000                             
+              mm(4): 13.67971026                             
+              mm(5): 13.67971026                             
+              mm(6): 13.67971026                             
+              mm(7): 13.67971026                              
+              mm(8): 6.83985513                              
+              mm(9): 0.00000000                              
+              mm(10): 13.67971026                               
+              mm(11): 6.83985513                               
+              mm(12): 0.00000000
+          gem_settings.nml:
+            gem_cfgs:
+              Tr3d_list_S: "'HU,hzd=0,mono=1,mass=1,min=1.0e-20,intp=TRICUB',"
+          output_settings_monthly: {}       # the full_cmorization switch will determine which of these gets used
+          output_settings_full_cmorize: {}  # the full_cmorization switch will determine which of these gets used
+          physics_input_table: {}
+        input_files:
+          gem_constants_inputs: \${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts
+          geophy_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/Gem_geophy_classic.fst
+          input_agcm_restart: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_agcmrs na nocp=off
+          ipemi_inputs: ipemi_clim_002-atm-yy100-z06-z25-20260209.fst
+          oxidants_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/iphoxlp_CanAM6.fst
+          srf_aux_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/classic_wetf_lightning_soilph.fst
+          srf_analysis_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/classic_ctem_init.fst
+        directory_packing:
+          AGCMRS: \${CanAM_EXEC}
+        output_files:
+          AGCMRS: \${model_rs}agcmrs
+          TRACERS_INFO: \${model_rs}tracers_info
+          GEM_OUTPUT: \${model}tiled_gem
+          output_settings: \${model_rs}canamg_outcfg
