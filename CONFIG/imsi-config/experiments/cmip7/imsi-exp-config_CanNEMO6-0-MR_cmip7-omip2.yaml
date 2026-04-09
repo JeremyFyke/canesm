@@ -8,6 +8,8 @@ experiments:
     inherits_from: ''
     start_time: '1700'
     end_time: '2029'
+    chunk_size: P12MS
+    internal_chunk_size: P12MS
     model_type: OMIP
     parent_runid: omip2-nemo4.2
     parent_branch_time: 1700_m12

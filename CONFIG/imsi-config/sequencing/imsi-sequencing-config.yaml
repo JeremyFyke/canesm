@@ -5,6 +5,10 @@ sequencing:
     run_stop_time: '{{end_time}}'
     run_segment_start_time: '{{start_time}}'
     run_segment_stop_time: '{{end_time}}'
-    model_chunk_size: P12MS
-    model_internal_chunk_size: P12MS
+    # Model chunk sizes are also filled from experiments
+    #model_chunk_size: P12MS
+    #model_internal_chunk_size: P12MS
+    model_chunk_size: '{{chunk_size}}'
+    model_internal_chunk_size: '{{internal_chunk_size}}'
+    # Post-processing is always in yearly chunks.
     postproc_chunk_size: P12MS
