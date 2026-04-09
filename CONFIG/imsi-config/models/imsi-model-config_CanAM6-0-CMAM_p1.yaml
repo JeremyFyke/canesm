@@ -3,7 +3,6 @@ models:
     source_id: CanESM6-0-rc1-MR
     variant_id: i1p1f1
     short_name: canam6-0-cmam_p1
-    flow: cmam
     inherits_from: basemodel
     description: Canadian Atmospheric Model version 6 for the Middle Atmosphere
     Scientifically_validated: 'False'
