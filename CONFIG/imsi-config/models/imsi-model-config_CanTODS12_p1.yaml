@@ -8,26 +8,28 @@ models:
         config: CCC_CanTODS12_ICE                              # ocean only setting 
         config_dir: models/ocn/CCC_CanTODS12_ICE/EXPREF       # ocean only setting
         resources:
-          mpiprocs: 789                                        # ocean only setting
+          mpiprocs: 1036                                      # ocean only setting
         namelists:
           namelist_cfg:
             namdom:
-              rn_Dt: 300
-            nambbc:
-              ln_trabbc: .false.  # no geothermal heating for now
+              rn_Dt: 450
             namcfg:
               ln_closea: .false.
               ln_diaptr: .false.
             namlbc:
-              rn_shlat: 0.1   # partial slip
+              rn_shlat: 0.0   # free slip
             namtra_mle:
               ln_mle: .false. # no MLE scheme at 1/12
             namsbc:
-              ln_rnf: .false. # for now no runoff
               nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
-            namsbc_ssr:
+              ln_apr_dyn: .false. # While testing... 
+              ln_ssr: .false.     # While testing...
+            namsbc_rnf:
               ln_rnf_depth: .false.
-              ln_rnf_mouth: .false
+              ln_rnf_mouth: .true.
+              sn_rnf: '''runoffs''       ,        -1       , ''sornficb''     ,   .true.   , .true. , ''yearly'' , '''', '''', '''''
+              sn_cnf: '''runoffs''       ,        0        , ''socoefr''      ,   .false.  , .true. , ''yearly'' , '''', '''', '''''
+              sn_t_rnf: '''runoffs''       ,        -12      , ''icbrnftemper'' ,   .false.  , .true. , ''yearly'' , '''', '''', '''''
             namtra_qsr:
               nn_chldta: 0  # for now no chla
             namzdf_tke:
@@ -53,8 +55,10 @@ models:
           iodef.xml: {}
           field_def_nemo-innerttrc.xml: {}
         input_files:
-          domain_cfg.nc: domaincfg_eORCA12_v2.0.nc
+          domain_cfg.nc: domaincfg_cantods12.nc
           domain_msk.nc: joi_cantods12_msk_a26np32n.nc # mask for domain to indicate boundary positions
+          geothermal_weights.nc: cantods12_ghweight.nc
+          bfr_coef.nc: cantods12_bfr_coef.nc
         directory_packing:
           mesh_mask: mesh_mask_[0-9][0-9][0-9][0-9].nc
           tiled_nemors: \${runid}_*[0]\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc

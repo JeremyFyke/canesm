@@ -5,14 +5,18 @@ experiments:
     inherits_from: 'CanTODS025_cccma-DADA'
     supported_models:
       - CanTODS12_p1
+    ocean_from_initialization: 'off'
     components:
       CanNEMO:
         namelists:
+          namelist_cfg:
+            namtsd:
+              ln_tsd_init: .false.
           namelist_ice_cfg:
             namini:
               nn_iceini_file: 0
         input_files:
-          weights_bil.nc: joi_weights_bil_canam-2-eorca12.nc
-          weights_bic.nc: joi_weights_bic_canam-2-eorca12.nc
+          weights_bil.nc: joi_weights_bil_canam-2-cantods12.nc
+          weights_bic.nc: joi_weights_bic_canam-2-cantods12.nc
           dada_bdy_pac.nc: joi_cantods12_bdy_P32N.nc
           dada_bdy_atl.nc: joi_cantods12_bdy_A26N.nc
