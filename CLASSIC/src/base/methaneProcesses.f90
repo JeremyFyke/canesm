@@ -74,7 +74,7 @@ contains
     !! The soil oxidation methane sink is assumed to only operate in the first model
     !! soil layer, thus we only consider that layer here.
     layer = 1
-
+    CH4_soills = 0.0
     do i = IL1,IL2
 
       if (isand(i,layer) <= - 1) cycle !> not soil so move on.
