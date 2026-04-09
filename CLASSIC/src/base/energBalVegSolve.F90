@@ -683,118 +683,118 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   !! flag NUMIT are each incremented by one, and upon exiting the loop, if NUMIT > 0, the iteration cycle is
   !! repeated from line 100 on.
   !!
-  !ignoreLint(1)
-100 continue ! anchor for a GO TO statement that needs to be removed
+  numit = 1
+  iter_loop1: do while (numit > 0)
   !
-  NUMIT = 0
-  do I = IL1,IL2 ! loop 125
-    if (FI(I) > 0. .and. ITER(I) == 1) then
-      WZERO(I) = 0.622 * calcEsat(TZERO(I)) / PADRY(I)
-      Q0SAT(I) = WZERO(I) / (1.0 + WZERO(I))
-      if (IWATER(I) > 0) then
-        EVBETA(I) = 1.0
-        QZERO(I) = Q0SAT(I)
-      else
-        !    evaporation coefficient is moss-controlled for peatland--
-        if (ipeatland(i) == 0) then
-          ! modify EVBETA to use CEVAP calculated for DSL (G. Meyer, Sept2020)
-          EVBETA(I) = MIN(1 / (MAX(CFLUX(I),0.) * RSOILC(I) + 1), CEVAPC(I))
-        else
-          ievap(i) = ievapmoss(i)
-          evbeta(i) = cevapmoss(i)
-          if (ipeatland(i) > 2) print*,'Warning: energBalVegSolve - check if correctly setup for ipeatland > 2'
-        end if
-        QZERO(I) = EVBETA(I) * Q0SAT(I) + (1.0 - EVBETA(I)) * QAC(I)
-        if (QZERO(I) > QAC(I) .and. IEVAP(I) == 0) then
-          EVBETA(I) = 0.0
-          QZERO(I) = QAC(I)
-        end if
-      end if
-      !
-      TPOTG(I) = TZERO(I) - 8.0 * ZOM(I) * GRAV / SPHAIR
-      TVIRTG(I) = TPOTG(I) * (1.0 + 0.61 * QZERO(I))
-      if (TVIRTG(I) > TVRTAC(I) + 1.) then
-        RAGINV(I) = RAGCO * (TVIRTG(I) - TVRTAC(I)) ** 0.333333
-        DRAGIN(I) = 0.333 * RAGCO * (TVIRTG(I) - TVRTAC(I)) ** ( - .667)
-      else if (TVIRTG(I) > (TVRTAC(I) + 0.001)) then
-        RAGINV(I) = RAGCO * (TVIRTG(I) - TVRTAC(I))
-        DRAGIN(I) = RAGCO
-      else
-        RAGINV(I) = 0.0
-        DRAGIN(I) = 0.0
-      end if
-      !
-      QLWOG(I) = SBC * TZERO(I) * TZERO(I) * TZERO(I) * TZERO(I)
-      QSENSG(I) = RHOAIR(I) * SPHAIR * RAGINV(I) * &
-                  (TPOTG(I) - TAC(I))
-      EVAPG (I) = RHOAIR(I) * (QZERO(I) - QAC(I)) * RAGINV(I)
-      if (EVAPG(I) > EVPMAX(I)) EVAPG(I) = EVPMAX(I)
-      QEVAPG(I) = CPHCHG(I) * EVAPG(I)
-      GZERO(I) = GCOEFF(I) * TZERO(I) + GCONST(I)
-      RESID(I) = QSWNG(I) + FSVF(I) * QLWIN(I) + (1.0 - FSVF(I)) * &
-                 QLWOC(I) - QLWOG(I) - QSENSG(I) - QEVAPG(I) - GZERO(I)
-      if (ABS(RESID(I)) < 5.0)                     ITER(I) = 0
-      if (ABS(TSTEP(I)) < 1.0E-2)                  ITER(I) = 0
-      if (NITER(I) == ITERMX .and. ITER(I) == 1)    ITER(I) = - 1
-    end if
-  end do ! loop 125
-  !
-  if (ITCG < 2) then
-    !
-    !     * OPTION #1: BISECTION ITERATION METHOD.
-    !
-    do I = IL1,IL2 ! loop 150
+    NUMIT = 0
+    do I = IL1,IL2 ! loop 125
       if (FI(I) > 0. .and. ITER(I) == 1) then
-        if (NITER(I) == 1) then
-          if (RESID(I) > 0.0) then
-            TZERO(I) = TZERO(I) + TSTEP(I)
+        WZERO(I) = 0.622 * calcEsat(TZERO(I)) / PADRY(I)
+        Q0SAT(I) = WZERO(I) / (1.0 + WZERO(I))
+        if (IWATER(I) > 0) then
+          EVBETA(I) = 1.0
+          QZERO(I) = Q0SAT(I)
+        else
+          !    evaporation coefficient is moss-controlled for peatland--
+          if (ipeatland(i) == 0) then
+            ! modify EVBETA to use CEVAP calculated for DSL (G. Meyer, Sept2020)
+            EVBETA(I) = MIN(1 / (MAX(CFLUX(I),0.) * RSOILC(I) + 1), CEVAPC(I))
           else
-            TZERO(I) = TZERO(I) - TSTEP(I)
+            ievap(i) = ievapmoss(i)
+            evbeta(i) = cevapmoss(i)
+            if (ipeatland(i) > 2) print*,'Warning: energBalVegSolve - check if correctly setup for ipeatland > 2'
           end if
+          QZERO(I) = EVBETA(I) * Q0SAT(I) + (1.0 - EVBETA(I)) * QAC(I)
+          if (QZERO(I) > QAC(I) .and. IEVAP(I) == 0) then
+            EVBETA(I) = 0.0
+            QZERO(I) = QAC(I)
+          end if
+        end if
+        !
+        TPOTG(I) = TZERO(I) - 8.0 * ZOM(I) * GRAV / SPHAIR
+        TVIRTG(I) = TPOTG(I) * (1.0 + 0.61 * QZERO(I))
+        if (TVIRTG(I) > TVRTAC(I) + 1.) then
+          RAGINV(I) = RAGCO * (TVIRTG(I) - TVRTAC(I)) ** 0.333333
+          DRAGIN(I) = 0.333 * RAGCO * (TVIRTG(I) - TVRTAC(I)) ** ( - .667)
+        else if (TVIRTG(I) > (TVRTAC(I) + 0.001)) then
+          RAGINV(I) = RAGCO * (TVIRTG(I) - TVRTAC(I))
+          DRAGIN(I) = RAGCO
         else
-          if ((RESID(I) > 0. .and. TSTEP(I) < 0.) .or. &
-              (RESID(I) < 0. .and. TSTEP(I) > 0.)) then
-            TSTEP(I) = - TSTEP(I) / 2.0
+          RAGINV(I) = 0.0
+          DRAGIN(I) = 0.0
+        end if
+        !
+        QLWOG(I) = SBC * TZERO(I) * TZERO(I) * TZERO(I) * TZERO(I)
+        QSENSG(I) = RHOAIR(I) * SPHAIR * RAGINV(I) * &
+                    (TPOTG(I) - TAC(I))
+        EVAPG (I) = RHOAIR(I) * (QZERO(I) - QAC(I)) * RAGINV(I)
+        if (EVAPG(I) > EVPMAX(I)) EVAPG(I) = EVPMAX(I)
+        QEVAPG(I) = CPHCHG(I) * EVAPG(I)
+        GZERO(I) = GCOEFF(I) * TZERO(I) + GCONST(I)
+        RESID(I) = QSWNG(I) + FSVF(I) * QLWIN(I) + (1.0 - FSVF(I)) * &
+                   QLWOC(I) - QLWOG(I) - QSENSG(I) - QEVAPG(I) - GZERO(I)
+        if (ABS(RESID(I)) < 5.0)                     ITER(I) = 0
+        if (ABS(TSTEP(I)) < 1.0E-2)                  ITER(I) = 0
+        if (NITER(I) == ITERMX .and. ITER(I) == 1)    ITER(I) = - 1
+      end if
+    end do ! loop 125
+    !
+    if (ITCG < 2) then
+      !
+      !     * OPTION #1: BISECTION ITERATION METHOD.
+      !
+      do I = IL1,IL2 ! loop 150
+        if (FI(I) > 0. .and. ITER(I) == 1) then
+          if (NITER(I) == 1) then
+            if (RESID(I) > 0.0) then
+              TZERO(I) = TZERO(I) + TSTEP(I)
+            else
+              TZERO(I) = TZERO(I) - TSTEP(I)
+            end if
+          else
+            if ((RESID(I) > 0. .and. TSTEP(I) < 0.) .or. &
+                (RESID(I) < 0. .and. TSTEP(I) > 0.)) then
+              TSTEP(I) = - TSTEP(I) / 2.0
+            end if
+            TZERO(I) = TZERO(I) + TSTEP(I)
           end if
+          NITER(I) = NITER(I) + 1
+          NUMIT = NUMIT + 1
+        end if
+      end do ! loop 150
+      !
+    else
+      !
+      !     * OPTION #2: NEWTON-RAPHSON ITERATION METHOD.
+      !
+      do I = IL1,IL2 ! loop 175
+        if (FI(I) > 0. .and. ITER(I) == 1) then
+          ! These are used below so determine their values now.
+          if (TZERO(I) >= TFREZ) then
+            A(I) = 17.269
+            B(I) = 35.86
+          else
+            A(I) = 21.874
+            B(I) = 7.66
+          end if
+          DQ0DT = - WZERO(I) * A(I) * (B(I) - TFREZ) / ((TZERO(I) - B(I)) * &
+                  (1.0 + WZERO(I))) ** 2 * EVBETA(I)
+          DRDT0 = - 4.0 * SBC * TZERO(I) ** 3 &
+                  - GCOEFF(I) - RHOAIR(I) * SPHAIR * &
+                  (RAGINV(I) + (TPOTG(I) - TAC(I)) * DRAGIN(I)) - &
+                  CPHCHG(I) * RHOAIR(I) * (DQ0DT * RAGINV(I) &
+                  + (QZERO(I) - QAC(I)) * DRAGIN(I))
+          TSTEP(I) = - RESID(I) / DRDT0
+          if (ABS(TSTEP(I)) > 20.0) TSTEP(I) = SIGN(10.0,TSTEP(I))
           TZERO(I) = TZERO(I) + TSTEP(I)
+          NITER(I) = NITER(I) + 1
+          NUMIT = NUMIT + 1
         end if
-        NITER(I) = NITER(I) + 1
-        NUMIT = NUMIT + 1
-      end if
-    end do ! loop 150
+      end do ! loop 175
+      !
+    end if
     !
-  else
-    !
-    !     * OPTION #2: NEWTON-RAPHSON ITERATION METHOD.
-    !
-    do I = IL1,IL2 ! loop 175
-      if (FI(I) > 0. .and. ITER(I) == 1) then
-        ! These are used below so determine their values now.
-        if (TZERO(I) >= TFREZ) then
-          A(I) = 17.269
-          B(I) = 35.86
-        else
-          A(I) = 21.874
-          B(I) = 7.66
-        end if
-        DQ0DT = - WZERO(I) * A(I) * (B(I) - TFREZ) / ((TZERO(I) - B(I)) * &
-                (1.0 + WZERO(I))) ** 2 * EVBETA(I)
-        DRDT0 = - 4.0 * SBC * TZERO(I) ** 3 &
-                - GCOEFF(I) - RHOAIR(I) * SPHAIR * &
-                (RAGINV(I) + (TPOTG(I) - TAC(I)) * DRAGIN(I)) - &
-                CPHCHG(I) * RHOAIR(I) * (DQ0DT * RAGINV(I) &
-                + (QZERO(I) - QAC(I)) * DRAGIN(I))
-        TSTEP(I) = - RESID(I) / DRDT0
-        if (ABS(TSTEP(I)) > 20.0) TSTEP(I) = SIGN(10.0,TSTEP(I))
-        TZERO(I) = TZERO(I) + TSTEP(I)
-        NITER(I) = NITER(I) + 1
-        NUMIT = NUMIT + 1
-      end if
-    end do ! loop 175
-    !
-  end if
-  !
-  if (NUMIT > 0) GO TO 100
+  end do iter_loop1
   !
   !     * IF CONVERGENCE HAS NOT BEEN REACHED FOR ITERATION METHOD #2,
   !     * CALCULATE TEMPERATURE AND FLUXES ASSUMING NEUTRAL STABILITY
@@ -982,10 +982,9 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   !
   !     * ITERATION FOR CANOPY TEMPERATURE.
   !     * LOOP IS REPEATED UNTIL SOLUTIONS HAVE BEEN FOUND FOR ALL POINTS
-  !     * ON THE CURRENT LATITUDE CIRCLE(S).
   !
   !>
-  !! The 400 continuation line marks the beginning of the canopy temperature iteration sequence. First the
+  !! The do while loop line marks the beginning of the canopy temperature iteration sequence. First the
   !! flags NIT (indicating whether there are still locations at the beginning of the current iteration step for
   !! which the surface temperature has not yet been found) and NUMIT (indicating whether there are still
   !! locations at the end of the current iteration step for which the surface temperature has not yet been
@@ -1042,11 +1041,11 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   !! area and \f$r_b + r_c\f$ over the rest:
   !! \f$X_E = F_l /r_b + [1 - F_l ]/[r_b + r_c ]\f$
   !!
-  !ignoreLint(1)
-400 continue ! anchor for a GO TO statement that needs to be removed
+  numit = 1
+  iter_loop2: do while (numit > 0)
 
-  NUMIT = 0
-  NIT = 0
+    NUMIT = 0
+    NIT = 0
   !>
   !! In the 450 loop, XEVAP is first set as a trial value to RBINV (neglecting stomatal resistance), and QAC is
   !! calculated using this value. If \f$q_{a, c} < q_c\f$ , indicating that the vapour flux is away from the canopy leaves,
@@ -1065,332 +1064,332 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   !!
   !! \f$Q_{E, c} = L_v \rho_a [q_{, c} - q_{a, } ]/(r_a + r_b + r_c)\f$
   !!
-  do I = IL1,IL2
-    if (FI(I) > 0. .and. ITER(I) == 1) then
-      NIT = NIT + 1
-      if (ITC == 1) then
-        WCAN = 0.622 * calcEsat(TCAN(I)) / PADRY(I)
-        QCAN(I) = WCAN / (1.0 + WCAN)
-        TVIRTC(I) = TCAN(I) * (1.0 + 0.61 * QCAN(I))
-      end if
-    end if
-  end do ! loop 450
-  !
-  if (NIT > 0) then
-    !
-    !     * CALCULATE SURFACE DRAG COEFFICIENTS (STABILITY-DEPENDENT)
-    !     * AND OTHER RELATED QUANTITIES BETWEEN CANOPY AIR SPACE AND
-    !     * ATMOSPHERE.
-    !
-    if (ISLFD < 2) then
-      call DRCOEF2(CDM, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
-                   CRIB, TVRTAC, TVIRTA, VA, FI, ITER, &
-                   ILG, IL1, IL2)
-    else
-      call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
-                     UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
-                     TAC, QAC, H, ZOM, ZOH, &
-                     LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
-    end if
-    !
-    !     * CALCULATE CANOPY AIR TEMPERATURE AND SPECIFIC HUMIDITY OF
-    !     * CANOPY AIR (FIRST WITHOUT RC TO CHECK FOR CONDENSATION
-    !     * IF NO CONDENSATION EXISTS, RECALCULATE).
-    !
-    if (ITC == 1) then
-      !
-      do I = IL1,IL2
-        if (FI(I) > 0. .and. ITER(I) == 1) then
-          XEVAP(I) = RBINV(I)
-          QAC(I) = (QCAN(I) * XEVAP(I) + QZERO(I) * RAGINV(I) + &
-                   QA(I) * CFLUX(I)) / (XEVAP(I) + RAGINV(I) + CFLUX(I))
-          if (QAC(I) < QCAN(I)) then
-            if (FSNOWC(I) > 0.0) then
-              XEVAP(I) = (FRAINC(I) + FSNOWC(I)) / RB(I)
-            else
-              XEVAP(I) = FRAINC(I) / RB(I) + (1.0 - FRAINC(I)) / &
-                         (RB(I) + RC(I))
-              QAC(I) = (QCAN(I) * XEVAP(I) + QZERO(I) * RAGINV(I) + &
-                       QA(I) * CFLUX(I)) / (XEVAP(I) + RAGINV(I) + &
-                       CFLUX(I))
-            end if
-          else
-            if (FSNOWC(I) > 1.0E-5) then
-              XEVAP(I) = FSNOWC(I) / RB(I)
-            else
-              XEVAP(I) = 1.0 / RB(I)
-            end if
-          end if
-          TAC(I) = (TCAN(I) * RBINV(I) + TPOTG(I) * RAGINV(I) + &
-                   TPOTA(I) * CFLUX(I)) / (RBINV(I) + RAGINV(I) + CFLUX(I))
-          TVRTAC(I) = TAC(I) * (1.0 + 0.61 * QAC(I))
-          CFSENS(I) = RBINV(I)
-          CFEVAP(I) = XEVAP(I)
-        end if
-      end do ! loop 475
-      !
-    else
-      !
-      !>
-      !! In loop 500 the term \f$1/(r_a + r_b)\f$ is calculated from the variables CFLUX (the inverse of \f$r_a\f$ ) and RBINV
-      !! (the inverse of \f$r_b\f$ ), and assigned to the temporary variable CFLX. If the incoming visible shortwave
-      !! radiation QSWINV is greater than or equal to \f$25 W m^{-2}\f$ , the calculated value of CFLX is retained; if
-      !! QSWINV is zero, it is reset to CFLUX; and between these two limits it varies linearly between the two.
-      !!
-      !! Thus the effect of the calculated leaf boundary resistance is suppressed during conditions of zero or low
-      !! solar heating. (This is done to avoid unrealistically low calculated turbulent fluxes at night, which can lead
-      !! to anomalously low canopy temperatures.) The overall aerodynamic resistance \f$r_A = r_a + r_b\f$ is obtained as
-      !! 1/CFLX and assigned to the variable RA. As with ITC = 1, if \f$q_a < q_c\f$ , XEVAP is recalculated as above
-      !! (except that \f$r_A\f$ is substituted for \f$r_b\f$ ). If \f$F_s > 0\f$, XEVAP is again scaled by \f$F_s\f$ .
-      !!
-      !! In the approach used here, the specific humidity of the aggregated canopy \f$q_{0, c}\f$ is not assumed to be equal
-      !! to the saturated specific humidity at the canopy temperature, but is rather determined using \f$X_E\f$ . If the
-      !! two methods of calculating \f$Q_{E, c}\f$ are assumed to be analogous:
-      !!
-      !! \f$Q_{E, c} = L_v \rho_a X_E [q_{, c} - q_{a, } ]\f$
-      !!
-      !! \f$Q_{E, c} = L_v \rho_a [q_{, 0, c} - q_{a, } ]/r_A\f$
-      !!
-      !! then solving for \f$q_{0, c}\f$ leads to the expression
-      !!
-      !! \f$q_{0, c} = r_A X_E q_c + [1 - r_A X_E ]q_a\f$
-      !!
-      !! In the second part of the 500 loop the saturated specific humidity of the canopy is calculated as before
-      !! and adjusted using the above equation to obtain the specific humidity of the aggregated canopy. This is
-      !! then used to calculate \f$T_{c, v}\f$ . The canopy-air turbulent transfer coefficients for sensible and latent heat flux,
-      !! CFSENS and CFEVAP, are both set to CFLX, and for calculation purposes in the following loop \f$T_{a, c}\f$ is
-      !! set to the potential temperature of the air above the canopy, and \f$q_{a, c}\f$ to the specific humidity of the air
-      !! above the canopy.
-      !!
-      do I = IL1,IL2
-        if (FI(I) > 0. .and. ITER(I) == 1) then
-          CFLX(I) = RBINV(I) * CFLUX(I) / (RBINV(I) + CFLUX(I))
-          CFLX(I) = CFLUX(I) + (CFLX(I) - CFLUX(I)) * &
-                    MIN(1.0,QSWINV(I) * 0.04)
-          RA(I) = 1.0 / CFLX(I)
-          if (QA(I) < QCAN(I)) then
-            if (FSNOWC(I) > 0.0) then
-              XEVAP(I) = (FRAINC(I) + FSNOWC(I)) / RA(I)
-            else
-              XEVAP(I) = FRAINC(I) / RA(I) + (1.0 - FRAINC(I)) / &
-                         (RA(I) + RC(I))
-            end if
-          else
-            if (FSNOWC(I) > 1.0E-5) then
-              XEVAP(I) = FSNOWC(I) / RA(I)
-            else
-              XEVAP(I) = 1.0 / RA(I)
-            end if
-          end if
-          WCAN = 0.622 * calcEsat(TCAN(I)) / PADRY(I)
-          WC(I) = WCAN
-          QCAN(I) = WCAN / (1.0 + WCAN)
-          QCAN(I) = RA(I) * XEVAP(I) * QCAN(I) + (1.0 - RA(I) * XEVAP(I)) * &
-                    QA(I)
-          TVIRTC(I) = TCAN(I) * (1.0 + 0.61 * QCAN(I))
-          CFSENS(I) = CFLX(I)
-          CFEVAP(I) = CFLX(I)
-          TAC(I) = TPOTA(I)
-          QAC(I) = QA(I)
-        end if
-      end do ! loop 500
-      !
-    end if
-    !
-    !     * CALCULATE THE TERMS IN THE ENERGY BALANCE AND SOLVE.
-    !
-    !>
-    !! In the 525 loop, the terms of the canopy energy balance are evaluated. The energy balance is expressed
-    !! as:
-    !!
-    !! \f$K_{*c} + L_{*c} - Q_{H, c} + Q_{H, g+} - Q_{E, c} - \Delta Q_{S, c} = 0\f$
-    !!
-    !! (The term \f$Q_{H, g+}\f$ corresponds to the variable QSGADD discussed above; the term \f$\Delta Q_{S, c}\f$ represents the
-    !! change of energy storage in the canopy.) The net shortwave radiation \f$K_{*c}\f$ was evaluated earlier in the 50
-    !! loop. The net longwave radiation is obtained as:
-    !!
-    !! \f$L_{*c} = (1 - \chi) [L \downarrow + L \uparrow_g - 2 L \downarrow_c ]\f$
-    !!
-    !! \f$Q_{H, c}\f$ is calculated as above. If there is intercepted liquid or frozen water on the canopy, or if the vapour
-    !! flux is downward, or if the stomatal resistance is less than a limiting high value of \f$5000 s m^{-1}\f$ , the canopy
-    !! vapour flux \f$E_c\f$ (that is, \f$Q_{E, c} /L_v\f$ ) is calculated as above and the flag IEVAPC is set to 1; otherwise \f$E_c\f$ and
-    !! IEVAPC are both set to zero and \f$q_c\f$ is set to \f$q_a\f$ . If the water vapour flux is towards the canopy and the
-    !! canopy temperature is greater than the air dew point temperature, the flux is set to zero. In the following IF block,
-    !! checks are done to ensure that the calculated canopy evapotranspiration flux will not exceed the available water.
-    !! If intercepted snow is present on the canopy, the maximum evapotranspiration is set to this amount.  Otherwise,
-    !! if the calculated evapotranspiration rate exceeds the liquid water stored on the canopy, the rate is tested to
-    !! ensure that the additional transpiration does not exhaust the available soil water weighted according to the root
-    !! distribution. \f$Q_{E, c}\f$ is calculated from \f$E_c\f$ and \f$\Delta Q_{S, c}\f$ is
-    !! obtained as
-    !!
-    !! \f$\Delta Q_{S, c} = C_c [T_c - T_{c, o} ]/ \Delta t\f$
-    !!
-    !! where \f$C_c\f$ is the canopy heat capacity, \f$T_{c, o}\f$ is the canopy temperature from the previous time step and \f$\Delta t\f$ is
-    !! the length of the time step. The residual RESID of the energy balance is evaluated on the basis of the
-    !! current estimation for the canopy temperature TCAN. If the absolute value of RESID is less than \f$5.0 W
-    !! m^{-2}\f$ , or if the absolute value of the iteration step TSTEP most recently used is less than 0.01 K, the surface
-    !! temperature is deemed to have been found and ITER is set to 0. If the iteration counter NITER is equal
-    !! to the maximum number and ITER is still 1, ITER is set to -1.
-    !!
-    !! In the following section, the iteration sequence is moved ahead a step. If ITC = 1, the calculations for the
-    !! bisection method of solution in loop 550 are performed, over each of the modelled areas for which ITER
-    !! = 1. If NITER = 1 (indicating that this is the first step in the iteration), then if RESID > 0 (indicating
-    !! that the current value for TCAN had undershot the correct value), TCAN is incremented by 1 K
-    !! otherwise it is decremented by 1 K. If this is not the first step in the iteration, then if RESID >0 and
-    !! TSTEP < 0 (indicating that TCAN has undershot the correct value and the last temperature increment
-    !! had been a negative one) or if RESID < 0 and TSTEP > 0 (indicating that TCAN has overshot the
-    !! correct value and the last temperature increment had been a positive one), TSTEP is divided in half and
-    !! its sign changed. TSTEP is then added to TCAN. If TCAN is vanishingly close to 0 C, it is reset to that
-    !! value. The iteration counter NITER and the flag NUMIT are each incremented by one. Finally, if
-    !! NUMIT > 0, the iteration cycle is repeated from line 400 on.
-    !!
-    !! If ITC = 2, the calculations for the Newton-Raphson method of iteration in loop 575 are performed, over
-    !! each of the modelled areas for which ITER = 1. As outlined above, in this approach the value \f$x_{n+1}\f$ used
-    !! at each iteration step is obtained from the value \f$x_n\f$ at the previous step as follows:
-    !!
-    !! \f$x_{n+1} = x_n - f(x_n)/f'(x_n)\f$
-    !!
-    !! Identifying \f$x_n\f$ with TCAN and \f$f(x_n)\f$ with the surface energy balance equation, it can be seen that the
-    !! second term on the right-hand side corresponds to TSTEP; the numerator is equal to RESID and the
-    !! denominator to the first derivative of the energy balance equation evaluated at TCAN, which in turn is
-    !! equal to the sum of the derivatives of the individual terms:
-    !!
-    !! \f$d(L_{*c} )/dT = -8 \sigma T_c^3 (1 - \chi)\f$
-    !!
-    !! \f$d(Q_{H, c} )/dT = \rho_a c_p {1/r_A + [T_c - T_{a, pot} ] d(1/r_A)/dT}\f$
-    !!
-    !! \f$d(Q_{E, c} )/dT = L_v \rho_a {X_E dq_c /dT + [q_c - q_a ] dX_E /dT}\f$
-    !!
-    !! \f$d \Delta Q_{S, c} /dT = C_c / \Delta t\f$
-    !!
-    !! The term \f$d(1/r_A)/dT\f$ is represented by the variable DCFLXM, which is approximated as the difference
-    !! between CFLX and its value for the previous iteration, CFLUXM, divided by TSTEP. The term \f$dX_E /dT\f$
-    !! is represented by the variable DXEVAP, which is approximated as the difference between XEVAP and
-    !! its value for the previous iteration, XEVAPM, divided by TSTEP. The calculated value of TSTEP
-    !! obtained from the above calculations is constrained to be between -10 and 5 K to dampen any spurious
-    !! oscillations, and is then added to TCAN. If the resulting value of TCAN is vanishingly close to 0 C, it is
-    !! reset to that value. At the end of the calculations the iteration counter NITER and the flag NUMIT are
-    !! each incremented by one. The values of \f$T_{a, c}\f$ , \f$q_{a, c}\f$ and \f$T_{ac, v}\f$ are reset to \f$T_c\f$ , \f$q_c\f$ and \f$T_{c, v}\f$ respectively. Upon
-    !! exiting the loop, if NUMIT > 0, the iteration cycle is repeated from line 400 on.
-    !!
     do I = IL1,IL2
       if (FI(I) > 0. .and. ITER(I) == 1) then
-        QLWOC(I) = SBC * TCAN(I) * TCAN(I) * TCAN(I) * TCAN(I)
-        QSENSC(I) = RHOAIR(I) * SPHAIR * CFSENS(I) * (TCAN(I) - TAC(I))
-        if (FRAINC(I) > 0. .or. FSNOWC(I) > 0. .or. &
-            RC(I) <= 5000. .or. QAC(I) > QCAN(I)) then
-          EVAPC(I) = RHOAIR(I) * CFEVAP(I) * (QCAN(I) - QAC(I))
-          IEVAPC(I) = 1
-        else
-          EVAPC(I) = 0.0
-          IEVAPC(I) = 0
-          QCAN(I) = QA(I)
+        NIT = NIT + 1
+        if (ITC == 1) then
+          WCAN = 0.622 * calcEsat(TCAN(I)) / PADRY(I)
+          QCAN(I) = WCAN / (1.0 + WCAN)
+          TVIRTC(I) = TCAN(I) * (1.0 + 0.61 * QCAN(I))
         end if
-        if (EVAPC(I) < 0. .and. TCAN(I) > TADP(I)) EVAPC(I) = 0.0
-        if (SNOCAN(I) > 0.) then
-          EVPWET(I) = SNOCAN(I) / DELT
-          if (EVAPC(I) > EVPWET(I)) EVAPC(I) = EVPWET(I)
-        else
-          EVPWET(I) = RAICAN(I) / DELT
-          if (EVAPC(I) > EVPWET(I)) then
-            WTRANSP = (EVAPC(I) - EVPWET(I)) * DELT
-            EVPMAX(I) = EVPWET(I)
-            WTRTOT(I) = 0.0
-            do J = 1,IG
-              WTEST = WTRANSP * FROOT(I,J)
-              WROOT(I,J) = MIN(WTEST,WAVAIL(I,J))
-              WTRTOT(I) = WTRTOT(I) + WROOT(I,J)
-              EVPMAX(I) = EVPMAX(I) + WROOT(I,J) / DELT
-            end do
-            if (EVAPC(I) > EVPMAX(I)) EVAPC(I) = EVPMAX(I)
-          end if
-        end if
-        QEVAPC(I) = CPHCHC(I) * EVAPC(I)
-        QSTOR (I) = CHCAP(I) * (TCAN(I) - TCANO(I)) / DELT
-        RESID(I) = QSWNC(I) + (QLWIN(I) + QLWOG(I) - 2.0 * QLWOC(I)) * &
-                   (1.0 - FSVF(I)) + QSGADD(I) - QSENSC(I) - QEVAPC(I) - &
-                   QSTOR(I) - QMELTC(I)
-        if (ABS(RESID(I)) < 5.0)                       ITER(I) = 0
-        if (ABS(TSTEP(I)) < 1.0E-2)                   ITER(I) = 0
-        if (NITER(I) == ITERMX .and. ITER(I) == 1)      ITER(I) = - 1
       end if
-    end do ! loop 525
+    end do ! loop 450
     !
-    if (ITC < 2) then
+    if (NIT > 0) then
       !
-      !     * OPTION #1: SECANT/BISECTION ITERATION METHOD.
+      !     * CALCULATE SURFACE DRAG COEFFICIENTS (STABILITY-DEPENDENT)
+      !     * AND OTHER RELATED QUANTITIES BETWEEN CANOPY AIR SPACE AND
+      !     * ATMOSPHERE.
       !
-      do I = IL1,IL2
-        if (FI(I) > 0. .and. ITER(I) == 1) then
-          if (NITER(I) == 1) then
-            if (RESID(I) > 0.0) then
-              TCAN(I) = TCAN(I) + TSTEP(I)
+      if (ISLFD < 2) then
+        call DRCOEF2(CDM, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
+                     CRIB, TVRTAC, TVIRTA, VA, FI, ITER, &
+                     ILG, IL1, IL2)
+      else
+        call FLXSURFZ2(CDM, CDH, CFLUX, RIB, FTEMP, FVAP, ILMO, &
+                       UE, FCOR, TPOTA, QA, ZRSLFM, ZRSLFH, VA, &
+                       TAC, QAC, H, ZOM, ZOH, &
+                       LZZ0, LZZ0T, FM, FH, ILG, IL1, IL2, FI, ITER, JL)
+      end if
+      !
+      !     * CALCULATE CANOPY AIR TEMPERATURE AND SPECIFIC HUMIDITY OF
+      !     * CANOPY AIR (FIRST WITHOUT RC TO CHECK FOR CONDENSATION
+      !     * IF NO CONDENSATION EXISTS, RECALCULATE).
+      !
+      if (ITC == 1) then
+        !
+        do I = IL1,IL2
+          if (FI(I) > 0. .and. ITER(I) == 1) then
+            XEVAP(I) = RBINV(I)
+            QAC(I) = (QCAN(I) * XEVAP(I) + QZERO(I) * RAGINV(I) + &
+                     QA(I) * CFLUX(I)) / (XEVAP(I) + RAGINV(I) + CFLUX(I))
+            if (QAC(I) < QCAN(I)) then
+              if (FSNOWC(I) > 0.0) then
+                XEVAP(I) = (FRAINC(I) + FSNOWC(I)) / RB(I)
+              else
+                XEVAP(I) = FRAINC(I) / RB(I) + (1.0 - FRAINC(I)) / &
+                           (RB(I) + RC(I))
+                QAC(I) = (QCAN(I) * XEVAP(I) + QZERO(I) * RAGINV(I) + &
+                         QA(I) * CFLUX(I)) / (XEVAP(I) + RAGINV(I) + &
+                         CFLUX(I))
+              end if
             else
-              TCAN(I) = TCAN(I) - TSTEP(I)
+              if (FSNOWC(I) > 1.0E-5) then
+                XEVAP(I) = FSNOWC(I) / RB(I)
+              else
+                XEVAP(I) = 1.0 / RB(I)
+              end if
             end if
-          else
-            if ((RESID(I) > 0. .and. TSTEP(I) < 0.) .or. &
-                (RESID(I) < 0. .and. TSTEP(I) > 0.)) then
-              TSTEP(I) = - TSTEP(I) / 2.0
-            end if
-            TCAN(I) = TCAN(I) + TSTEP(I)
+            TAC(I) = (TCAN(I) * RBINV(I) + TPOTG(I) * RAGINV(I) + &
+                     TPOTA(I) * CFLUX(I)) / (RBINV(I) + RAGINV(I) + CFLUX(I))
+            TVRTAC(I) = TAC(I) * (1.0 + 0.61 * QAC(I))
+            CFSENS(I) = RBINV(I)
+            CFEVAP(I) = XEVAP(I)
           end if
-          if (ABS(TCAN(I) - TFREZ) < 1.0E-6)             TCAN(I) = TFREZ
-          NITER(I) = NITER(I) + 1
-          NUMIT = NUMIT + 1
-        end if
-      end do ! loop 550
+        end do ! loop 475
+        !
+      else
+        !
+        !>
+        !! In loop 500 the term \f$1/(r_a + r_b)\f$ is calculated from the variables CFLUX (the inverse of \f$r_a\f$ ) and RBINV
+        !! (the inverse of \f$r_b\f$ ), and assigned to the temporary variable CFLX. If the incoming visible shortwave
+        !! radiation QSWINV is greater than or equal to \f$25 W m^{-2}\f$ , the calculated value of CFLX is retained; if
+        !! QSWINV is zero, it is reset to CFLUX; and between these two limits it varies linearly between the two.
+        !!
+        !! Thus the effect of the calculated leaf boundary resistance is suppressed during conditions of zero or low
+        !! solar heating. (This is done to avoid unrealistically low calculated turbulent fluxes at night, which can lead
+        !! to anomalously low canopy temperatures.) The overall aerodynamic resistance \f$r_A = r_a + r_b\f$ is obtained as
+        !! 1/CFLX and assigned to the variable RA. As with ITC = 1, if \f$q_a < q_c\f$ , XEVAP is recalculated as above
+        !! (except that \f$r_A\f$ is substituted for \f$r_b\f$ ). If \f$F_s > 0\f$, XEVAP is again scaled by \f$F_s\f$ .
+        !!
+        !! In the approach used here, the specific humidity of the aggregated canopy \f$q_{0, c}\f$ is not assumed to be equal
+        !! to the saturated specific humidity at the canopy temperature, but is rather determined using \f$X_E\f$ . If the
+        !! two methods of calculating \f$Q_{E, c}\f$ are assumed to be analogous:
+        !!
+        !! \f$Q_{E, c} = L_v \rho_a X_E [q_{, c} - q_{a, } ]\f$
+        !!
+        !! \f$Q_{E, c} = L_v \rho_a [q_{, 0, c} - q_{a, } ]/r_A\f$
+        !!
+        !! then solving for \f$q_{0, c}\f$ leads to the expression
+        !!
+        !! \f$q_{0, c} = r_A X_E q_c + [1 - r_A X_E ]q_a\f$
+        !!
+        !! In the second part of the 500 loop the saturated specific humidity of the canopy is calculated as before
+        !! and adjusted using the above equation to obtain the specific humidity of the aggregated canopy. This is
+        !! then used to calculate \f$T_{c, v}\f$ . The canopy-air turbulent transfer coefficients for sensible and latent heat flux,
+        !! CFSENS and CFEVAP, are both set to CFLX, and for calculation purposes in the following loop \f$T_{a, c}\f$ is
+        !! set to the potential temperature of the air above the canopy, and \f$q_{a, c}\f$ to the specific humidity of the air
+        !! above the canopy.
+        !!
+        do I = IL1,IL2
+          if (FI(I) > 0. .and. ITER(I) == 1) then
+            CFLX(I) = RBINV(I) * CFLUX(I) / (RBINV(I) + CFLUX(I))
+            CFLX(I) = CFLUX(I) + (CFLX(I) - CFLUX(I)) * &
+                      MIN(1.0,QSWINV(I) * 0.04)
+            RA(I) = 1.0 / CFLX(I)
+            if (QA(I) < QCAN(I)) then
+              if (FSNOWC(I) > 0.0) then
+                XEVAP(I) = (FRAINC(I) + FSNOWC(I)) / RA(I)
+              else
+                XEVAP(I) = FRAINC(I) / RA(I) + (1.0 - FRAINC(I)) / &
+                           (RA(I) + RC(I))
+              end if
+            else
+              if (FSNOWC(I) > 1.0E-5) then
+                XEVAP(I) = FSNOWC(I) / RA(I)
+              else
+                XEVAP(I) = 1.0 / RA(I)
+              end if
+            end if
+            WCAN = 0.622 * calcEsat(TCAN(I)) / PADRY(I)
+            WC(I) = WCAN
+            QCAN(I) = WCAN / (1.0 + WCAN)
+            QCAN(I) = RA(I) * XEVAP(I) * QCAN(I) + (1.0 - RA(I) * XEVAP(I)) * &
+                      QA(I)
+            TVIRTC(I) = TCAN(I) * (1.0 + 0.61 * QCAN(I))
+            CFSENS(I) = CFLX(I)
+            CFEVAP(I) = CFLX(I)
+            TAC(I) = TPOTA(I)
+            QAC(I) = QA(I)
+          end if
+        end do ! loop 500
+        !
+      end if
       !
-    else
+      !     * CALCULATE THE TERMS IN THE ENERGY BALANCE AND SOLVE.
       !
-      !     * OPTION #2: NEWTON-RAPHSON ITERATION METHOD.
-      !
+      !>
+      !! In the 525 loop, the terms of the canopy energy balance are evaluated. The energy balance is expressed
+      !! as:
+      !!
+      !! \f$K_{*c} + L_{*c} - Q_{H, c} + Q_{H, g+} - Q_{E, c} - \Delta Q_{S, c} = 0\f$
+      !!
+      !! (The term \f$Q_{H, g+}\f$ corresponds to the variable QSGADD discussed above; the term \f$\Delta Q_{S, c}\f$ represents the
+      !! change of energy storage in the canopy.) The net shortwave radiation \f$K_{*c}\f$ was evaluated earlier in the 50
+      !! loop. The net longwave radiation is obtained as:
+      !!
+      !! \f$L_{*c} = (1 - \chi) [L \downarrow + L \uparrow_g - 2 L \downarrow_c ]\f$
+      !!
+      !! \f$Q_{H, c}\f$ is calculated as above. If there is intercepted liquid or frozen water on the canopy, or if the vapour
+      !! flux is downward, or if the stomatal resistance is less than a limiting high value of \f$5000 s m^{-1}\f$ , the canopy
+      !! vapour flux \f$E_c\f$ (that is, \f$Q_{E, c} /L_v\f$ ) is calculated as above and the flag IEVAPC is set to 1; otherwise \f$E_c\f$ and
+      !! IEVAPC are both set to zero and \f$q_c\f$ is set to \f$q_a\f$ . If the water vapour flux is towards the canopy and the
+      !! canopy temperature is greater than the air dew point temperature, the flux is set to zero. In the following IF block,
+      !! checks are done to ensure that the calculated canopy evapotranspiration flux will not exceed the available water.
+      !! If intercepted snow is present on the canopy, the maximum evapotranspiration is set to this amount.  Otherwise,
+      !! if the calculated evapotranspiration rate exceeds the liquid water stored on the canopy, the rate is tested to
+      !! ensure that the additional transpiration does not exhaust the available soil water weighted according to the root
+      !! distribution. \f$Q_{E, c}\f$ is calculated from \f$E_c\f$ and \f$\Delta Q_{S, c}\f$ is
+      !! obtained as
+      !!
+      !! \f$\Delta Q_{S, c} = C_c [T_c - T_{c, o} ]/ \Delta t\f$
+      !!
+      !! where \f$C_c\f$ is the canopy heat capacity, \f$T_{c, o}\f$ is the canopy temperature from the previous time step and \f$\Delta t\f$ is
+      !! the length of the time step. The residual RESID of the energy balance is evaluated on the basis of the
+      !! current estimation for the canopy temperature TCAN. If the absolute value of RESID is less than \f$5.0 W
+      !! m^{-2}\f$ , or if the absolute value of the iteration step TSTEP most recently used is less than 0.01 K, the surface
+      !! temperature is deemed to have been found and ITER is set to 0. If the iteration counter NITER is equal
+      !! to the maximum number and ITER is still 1, ITER is set to -1.
+      !!
+      !! In the following section, the iteration sequence is moved ahead a step. If ITC = 1, the calculations for the
+      !! bisection method of solution in loop 550 are performed, over each of the modelled areas for which ITER
+      !! = 1. If NITER = 1 (indicating that this is the first step in the iteration), then if RESID > 0 (indicating
+      !! that the current value for TCAN had undershot the correct value), TCAN is incremented by 1 K
+      !! otherwise it is decremented by 1 K. If this is not the first step in the iteration, then if RESID >0 and
+      !! TSTEP < 0 (indicating that TCAN has undershot the correct value and the last temperature increment
+      !! had been a negative one) or if RESID < 0 and TSTEP > 0 (indicating that TCAN has overshot the
+      !! correct value and the last temperature increment had been a positive one), TSTEP is divided in half and
+      !! its sign changed. TSTEP is then added to TCAN. If TCAN is vanishingly close to 0 C, it is reset to that
+      !! value. The iteration counter NITER and the flag NUMIT are each incremented by one. Finally, if
+      !! NUMIT > 0, the iteration cycle is repeated from line 400 on.
+      !!
+      !! If ITC = 2, the calculations for the Newton-Raphson method of iteration in loop 575 are performed, over
+      !! each of the modelled areas for which ITER = 1. As outlined above, in this approach the value \f$x_{n+1}\f$ used
+      !! at each iteration step is obtained from the value \f$x_n\f$ at the previous step as follows:
+      !!
+      !! \f$x_{n+1} = x_n - f(x_n)/f'(x_n)\f$
+      !!
+      !! Identifying \f$x_n\f$ with TCAN and \f$f(x_n)\f$ with the surface energy balance equation, it can be seen that the
+      !! second term on the right-hand side corresponds to TSTEP; the numerator is equal to RESID and the
+      !! denominator to the first derivative of the energy balance equation evaluated at TCAN, which in turn is
+      !! equal to the sum of the derivatives of the individual terms:
+      !!
+      !! \f$d(L_{*c} )/dT = -8 \sigma T_c^3 (1 - \chi)\f$
+      !!
+      !! \f$d(Q_{H, c} )/dT = \rho_a c_p {1/r_A + [T_c - T_{a, pot} ] d(1/r_A)/dT}\f$
+      !!
+      !! \f$d(Q_{E, c} )/dT = L_v \rho_a {X_E dq_c /dT + [q_c - q_a ] dX_E /dT}\f$
+      !!
+      !! \f$d \Delta Q_{S, c} /dT = C_c / \Delta t\f$
+      !!
+      !! The term \f$d(1/r_A)/dT\f$ is represented by the variable DCFLXM, which is approximated as the difference
+      !! between CFLX and its value for the previous iteration, CFLUXM, divided by TSTEP. The term \f$dX_E /dT\f$
+      !! is represented by the variable DXEVAP, which is approximated as the difference between XEVAP and
+      !! its value for the previous iteration, XEVAPM, divided by TSTEP. The calculated value of TSTEP
+      !! obtained from the above calculations is constrained to be between -10 and 5 K to dampen any spurious
+      !! oscillations, and is then added to TCAN. If the resulting value of TCAN is vanishingly close to 0 C, it is
+      !! reset to that value. At the end of the calculations the iteration counter NITER and the flag NUMIT are
+      !! each incremented by one. The values of \f$T_{a, c}\f$ , \f$q_{a, c}\f$ and \f$T_{ac, v}\f$ are reset to \f$T_c\f$ , \f$q_c\f$ and \f$T_{c, v}\f$ respectively. Upon
+      !! exiting the loop, if NUMIT > 0, the iteration cycle is repeated from line 400 on.
+      !!
       do I = IL1,IL2
         if (FI(I) > 0. .and. ITER(I) == 1) then
-          if (NITER(I) > 1) then
-            DCFLUX = (CFLX(I) - CFLUXM(I)) / &
-                     SIGN(MAX(.001,ABS(TSTEP(I))),TSTEP(I))
-            if (ABS(TVIRTA(I) - TVIRTC(I)) < 0.4) &
-                DCFLUX = MAX(DCFLUX,0.8 * DCFLXM(I))
-            DXEVAP = (XEVAP(I) - XEVAPM(I)) / &
-                     SIGN(MAX(.001,ABS(TSTEP(I))),TSTEP(I))
+          QLWOC(I) = SBC * TCAN(I) * TCAN(I) * TCAN(I) * TCAN(I)
+          QSENSC(I) = RHOAIR(I) * SPHAIR * CFSENS(I) * (TCAN(I) - TAC(I))
+          if (FRAINC(I) > 0. .or. FSNOWC(I) > 0. .or. &
+              RC(I) <= 5000. .or. QAC(I) > QCAN(I)) then
+            EVAPC(I) = RHOAIR(I) * CFEVAP(I) * (QCAN(I) - QAC(I))
+            IEVAPC(I) = 1
           else
-            DCFLUX = 0.
-            DXEVAP = 0.
+            EVAPC(I) = 0.0
+            IEVAPC(I) = 0
+            QCAN(I) = QA(I)
           end if
-          XEVAPM(I) = XEVAP(I)
-          CFLUXM(I) = CFLX(I)
-          DCFLXM(I) = DCFLUX
-          ! These are used below so determine their values now.
-          if (TZERO(I) >= TFREZ) then
-            A(I) = 17.269
-            B(I) = 35.86
+          if (EVAPC(I) < 0. .and. TCAN(I) > TADP(I)) EVAPC(I) = 0.0
+          if (SNOCAN(I) > 0.) then
+            EVPWET(I) = SNOCAN(I) / DELT
+            if (EVAPC(I) > EVPWET(I)) EVAPC(I) = EVPWET(I)
           else
-            A(I) = 21.874
-            B(I) = 7.66
+            EVPWET(I) = RAICAN(I) / DELT
+            if (EVAPC(I) > EVPWET(I)) then
+              WTRANSP = (EVAPC(I) - EVPWET(I)) * DELT
+              EVPMAX(I) = EVPWET(I)
+              WTRTOT(I) = 0.0
+              do J = 1,IG
+                WTEST = WTRANSP * FROOT(I,J)
+                WROOT(I,J) = MIN(WTEST,WAVAIL(I,J))
+                WTRTOT(I) = WTRTOT(I) + WROOT(I,J)
+                EVPMAX(I) = EVPMAX(I) + WROOT(I,J) / DELT
+              end do
+              if (EVAPC(I) > EVPMAX(I)) EVAPC(I) = EVPMAX(I)
+            end if
           end if
-          DRDT0 = - 4.0 * SBC * TCAN(I) * TCAN(I) * TCAN(I) * &
-                  (1.0 - FSVF(I)) * 2.0 - RHOAIR(I) * SPHAIR * (CFLX(I) + MAX(0., &
-                  TCAN(I) - TPOTA(I)) * DCFLUX) + real(IEVAPC(I)) * CPHCHC(I) * &
-                  RHOAIR(I) * (XEVAP(I) * WC(I) * A(I) * (B(I) - TFREZ) / &
-                  ((TCAN(I) - B(I)) * (1.0 + WC(I))) ** 2 - (QCAN(I) - QA(I)) * &
-                  DXEVAP) - CHCAP(I) / DELT
-          TSTEP(I) = - RESID(I) / DRDT0
-          TSTEP(I) = MAX( - 10.,MIN(5.,TSTEP(I)))
-          TCAN(I) = TCAN(I) + TSTEP(I)
-          if (ABS(TCAN(I) - TFREZ) < 1.0E-3)             TCAN(I) = TFREZ
-          NITER(I) = NITER(I) + 1
-          NUMIT = NUMIT + 1
-          TAC(I) = TCAN(I)
-          QAC(I) = QCAN(I)
-          TVRTAC(I) = TVIRTC(I)
+          QEVAPC(I) = CPHCHC(I) * EVAPC(I)
+          QSTOR (I) = CHCAP(I) * (TCAN(I) - TCANO(I)) / DELT
+          RESID(I) = QSWNC(I) + (QLWIN(I) + QLWOG(I) - 2.0 * QLWOC(I)) * &
+                     (1.0 - FSVF(I)) + QSGADD(I) - QSENSC(I) - QEVAPC(I) - &
+                     QSTOR(I) - QMELTC(I)
+          if (ABS(RESID(I)) < 5.0)                       ITER(I) = 0
+          if (ABS(TSTEP(I)) < 1.0E-2)                   ITER(I) = 0
+          if (NITER(I) == ITERMX .and. ITER(I) == 1)      ITER(I) = - 1
         end if
-      end do ! loop 575
+      end do ! loop 525
+      !
+      if (ITC < 2) then
+        !
+        !     * OPTION #1: SECANT/BISECTION ITERATION METHOD.
+        !
+        do I = IL1,IL2
+          if (FI(I) > 0. .and. ITER(I) == 1) then
+            if (NITER(I) == 1) then
+              if (RESID(I) > 0.0) then
+                TCAN(I) = TCAN(I) + TSTEP(I)
+              else
+                TCAN(I) = TCAN(I) - TSTEP(I)
+              end if
+            else
+              if ((RESID(I) > 0. .and. TSTEP(I) < 0.) .or. &
+                  (RESID(I) < 0. .and. TSTEP(I) > 0.)) then
+                TSTEP(I) = - TSTEP(I) / 2.0
+              end if
+              TCAN(I) = TCAN(I) + TSTEP(I)
+            end if
+            if (ABS(TCAN(I) - TFREZ) < 1.0E-6)             TCAN(I) = TFREZ
+            NITER(I) = NITER(I) + 1
+            NUMIT = NUMIT + 1
+          end if
+        end do ! loop 550
+        !
+      else
+        !
+        !     * OPTION #2: NEWTON-RAPHSON ITERATION METHOD.
+        !
+        do I = IL1,IL2
+          if (FI(I) > 0. .and. ITER(I) == 1) then
+            if (NITER(I) > 1) then
+              DCFLUX = (CFLX(I) - CFLUXM(I)) / &
+                       SIGN(MAX(.001,ABS(TSTEP(I))),TSTEP(I))
+              if (ABS(TVIRTA(I) - TVIRTC(I)) < 0.4) &
+                  DCFLUX = MAX(DCFLUX,0.8 * DCFLXM(I))
+              DXEVAP = (XEVAP(I) - XEVAPM(I)) / &
+                       SIGN(MAX(.001,ABS(TSTEP(I))),TSTEP(I))
+            else
+              DCFLUX = 0.
+              DXEVAP = 0.
+            end if
+            XEVAPM(I) = XEVAP(I)
+            CFLUXM(I) = CFLX(I)
+            DCFLXM(I) = DCFLUX
+            ! These are used below so determine their values now.
+            if (TZERO(I) >= TFREZ) then
+              A(I) = 17.269
+              B(I) = 35.86
+            else
+              A(I) = 21.874
+              B(I) = 7.66
+            end if
+            DRDT0 = - 4.0 * SBC * TCAN(I) * TCAN(I) * TCAN(I) * &
+                    (1.0 - FSVF(I)) * 2.0 - RHOAIR(I) * SPHAIR * (CFLX(I) + MAX(0., &
+                    TCAN(I) - TPOTA(I)) * DCFLUX) + real(IEVAPC(I)) * CPHCHC(I) * &
+                    RHOAIR(I) * (XEVAP(I) * WC(I) * A(I) * (B(I) - TFREZ) / &
+                    ((TCAN(I) - B(I)) * (1.0 + WC(I))) ** 2 - (QCAN(I) - QA(I)) * &
+                    DXEVAP) - CHCAP(I) / DELT
+            TSTEP(I) = - RESID(I) / DRDT0
+            TSTEP(I) = MAX( - 10.,MIN(5.,TSTEP(I)))
+            TCAN(I) = TCAN(I) + TSTEP(I)
+            if (ABS(TCAN(I) - TFREZ) < 1.0E-3)             TCAN(I) = TFREZ
+            NITER(I) = NITER(I) + 1
+            NUMIT = NUMIT + 1
+            TAC(I) = TCAN(I)
+            QAC(I) = QCAN(I)
+            TVRTAC(I) = TVIRTC(I)
+          end if
+        end do ! loop 575
+        !
+      end if
       !
     end if
-    !
-  end if
-  if (NUMIT > 0)                                    GO TO 400
+  end do iter_loop2
   !
   !     * IF CONVERGENCE HAS NOT BEEN REACHED FOR ITERATION METHOD #2,
   !     * CALCULATE TEMPERATURE AND FLUXES ASSUMING NEUTRAL STABILITY.
