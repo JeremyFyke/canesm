@@ -1,6 +1,8 @@
 post-processing:
   postproc_cmam:
     inherits_from: postproc_common
+    netcdf_conversion:
+      with_netcdf_conv: '0'
     runtime_diagnostics:
       with_rtd: 1        # do AGCM rtds
       rtd_xtrachem: 'on' # =on to save some extra chemistry rtds

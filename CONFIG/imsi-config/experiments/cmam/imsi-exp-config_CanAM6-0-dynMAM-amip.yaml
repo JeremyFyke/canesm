@@ -3,7 +3,7 @@ experiments:
     description: 'Basic transient amip-like experiment for dynamical Middle Atmosphere Model (MAM; L80, medium-resolution CanESM6, 5.3 atmospheric physics)'
     experiment_id: amip
     subexperiment_id: none
-    activity_id: none
+    activity_id: CMIP
     mip_era: CMIP6
     model_type: AMIP
     inherits_from: ''
