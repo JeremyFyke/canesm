@@ -12,5 +12,7 @@ post-processing:
         - ''
     netcdf_conversion:
       ncconv_exptab_src:  # list of alternative for experiment.txt, get the first valid table
-        - mc_\${parent_runid}_\${parent_branch_time}_nemors # parent restarts
-        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case nemors does not exist
+        - mc_\${parent_runid}_\${parent_branch_time}_cplrs # parent restarts from database
+        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case cplrs does not exist
+        - cfg_\${parent_runid} # parent configuration from archive
+        - https://gitlab.science.gc.ca/CanESM/cmip6_experiments/-/raw/master/cmip6_experiment.txt?ref_type=heads  # cmip6 production experiements lists
