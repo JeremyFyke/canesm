@@ -24,10 +24,10 @@ source ${WRK_DIR}/config/shell_parameters
 _status="RS"
 if [[ -n "${model_internal_chunk_days}" ]] ; then
    nbclone=$(printf "%d" $((10#${model_run})))
-   days_completed0=$((${nbclone}*${model_internal_chunk_days}))
+   days_completed0=$(( nbclone * model_internal_chunk_days ))
    start_date_yyyymmdd=$(echo $job_start_date | cut -c1-10 | sed "s/-//g" )
    segment_start_date=$(r.date ${start_date_yyyymmdd} +${days_completed0}D)
-   days_completed1=$(( ${days_completed0} + ${model_internal_chunk_days} - 1 ))
+   days_completed1=$(( days_completed0 + model_internal_chunk_days ))
    segment_stop_date=$(r.date ${start_date_yyyymmdd} +${days_completed1}D)
    stop_date_yyyymmdd=$(echo $job_stop_date | cut -c1-10 | sed "s/-//g" )
    date_check=$(r.date ${segment_stop_date} ${stop_date_yyyymmdd})
@@ -44,7 +44,7 @@ if [[ -n "${model_internal_chunk_days}" ]] ; then
 # NOTE: that this logic is limited to run start at the beginning (first day) of the month
 elif [[ -n "${MODEL_INTERNAL_CHUNK_SIZE_MONTHS}" ]] ; then
    nbclone=$(printf "%d" $((10#${model_run})))
-   months_completed=$((${nbclone}*${MODEL_INTERNAL_CHUNK_SIZE_MONTHS}))
+   months_completed=$(( nbclone * MODEL_INTERNAL_CHUNK_SIZE_MONTHS ))
    start_date_yyyymmdd=$(echo $job_start_date | cut -c1-10)
    if (( nbclone > 0 )) ; then
       job_segment_start_date=$(calc_chunk_stop_date ${start_date_yyyymmdd} ${months_completed})
