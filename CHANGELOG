@@ -1,3 +1,5 @@
+- 2026-04-13: CanAM modifications to get COSP and cf_sites diagnostics to work.
+
 - 2026-02-06: change imsi-config files to work with imsi v0.8.
 
 - 2026-01-19: add config files to support DRAC Rorqual and Nibi with imsi v0.7. Also added a 
