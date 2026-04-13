@@ -1,0 +1,30 @@
+components:
+  CanAM:
+    resources:
+      mpiprocs: 988
+    env_params:
+      GEM_NPEX: 38
+      GEM_NPEY: 13
+sequencing:
+  run_dates:
+    model_chunk_size: P3MS
+    model_internal_chunk_size: P3MS
+  sequencing_flow:
+    jobs:
+      model_run:
+        resources:
+          memory: 1024GB
+          wallclock: '180'
+          processors: '1024'
+      regrid_fst2nc:
+        resources:
+          memory: 8GB
+          processors: '24'
+          wallclock: '120'
+      amip_plotmix:
+        resources:
+          wallclock: '60'
+      amip_pooling:
+        resources:
+          wallclock: '60'
+

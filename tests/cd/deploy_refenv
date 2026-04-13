@@ -15,7 +15,7 @@ if [[ -n "$REFENV_NAME" ]]; then
 else
   ENV_NAME="$CHECKOUT_REF"
 fi
-DEPLOY_BASE="/home/ords/crd/ccrn/scrd105/CanESM_reference_envs"
+DEPLOY_BASE="/home/ords/crd/cccma/$_USER/CanESM_reference_envs"
 DEPLOY_DIR="${DEPLOY_BASE}/${ENV_NAME}"
 STAGE_DIR="${DEPLOY_DIR}_stage"
 echo DEPLOY_DIR: ${DEPLOY_BASE}, ${DEPLOY_DIR}
