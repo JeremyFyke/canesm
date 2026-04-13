@@ -1,7 +1,7 @@
 experiments:
   cmip6-esm-ssp126:
     experiment_id: esm-ssp126
-    parent_runid: mm-esm-hist
+    parent_runid: tri-esm-hist-2
     activity_id: C4MIP
     inherits_from: cmip6-ssp126
     runmode_status: functional
