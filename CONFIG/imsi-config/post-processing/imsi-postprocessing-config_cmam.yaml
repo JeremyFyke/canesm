@@ -20,9 +20,10 @@ post-processing:
       diag_uxxx: dc
       AWK: awk
       # canam_diag_decks = List of AGCM diagnostic decks to run.  They will be merged by the script make_merged_diag_deck
-      canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh
-        xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh
-        daily_cmam.dk epflux_cmip6.sh gwdiag_cmip6.sh cleanall.sh
+      canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh 
+        tmstats.sh xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh 
+        sfctile.sh xtradust_bulk.sh daily_cmam.sh epflux_cmip6.sh 
+        gwdiag_cmip6.sh cleanall.sh
       allow_candiag_deck_failures: 'yes'
       year_offset: 0 
       nsavesgw_per_day: '   4'
