@@ -17,7 +17,7 @@ components:
       ${runid}_1m_*[0-9]_*[0-9]*_grid_V_ar6.nc: ${model}1m_grid_v_ar6.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_W_ar6.nc: ${model}1m_grid_w_ar6.nc
       ${runid}_1m_*[0-9]_*[0-9]*_scalar_ar6.nc: ${model}1m_scalar_ar6.nc
-      ${runid}_1d_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}1d_grid_t_ar6.nc
+      ${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc: ${model}1d_grid_t.nc
       ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: ${model}1d_icemod.nc
       ${runid}_1y_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}1y_grid_t_ar6.nc
       ${runid}_1d_*[0-9]_*[0-9]*_grid_U.nc: ${model}1d_grid_u.nc
@@ -52,7 +52,7 @@ postproc:
         - 1m_scalar_ar6.nc+months_gs
         - 1d_grid_u.nc+months_gs
         - 1d_grid_v.nc+months_gs
-        - 1d_grid_t_ar6.nc+months_gs
+        - 1d_grid_t.nc+months_gs
         - 1d_icemod.nc+months_gs
         - 1y_grid_t_ar6.nc+months_gs
         - 3h_grid_t_ar6.nc+months_gs
@@ -71,7 +71,7 @@ postproc:
         - 1m_grid_u_ar6
         - 1m_grid_v_ar6
         - 1m_grid_w_ar6
-        - 1d_grid_t_ar6
+        - 1d_grid_t
         - 1d_grid_u
         - 1d_grid_v
         - 1d_icemod
@@ -100,7 +100,7 @@ postproc:
         - 1m_grid_v_ar6.nc
         - 1m_grid_w_ar6.nc
         - 1m_scalar_ar6.nc
-        - 1d_grid_t_ar6.nc
+        - 1d_grid_t.nc
         - 1d_grid_u.nc
         - 1d_grid_v.nc
         - 1d_icemod.nc
