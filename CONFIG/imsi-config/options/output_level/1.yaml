@@ -13,8 +13,6 @@ components:
       tiled_nemors: ${model_rs}tiled_nemors
       domain_cfg.nc: ${model}domain_cfg.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}1m_grid_t_ar6.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_U_ar6.nc: ${model}1m_grid_u_ar6.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_V_ar6.nc: ${model}1m_grid_v_ar6.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_W_ar6.nc: ${model}1m_grid_w_ar6.nc
       ${runid}_1m_*[0-9]_*[0-9]*_scalar_ar6.nc: ${model}1m_scalar_ar6.nc
       ${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc: ${model}1d_grid_t.nc
@@ -46,8 +44,6 @@ postproc:
         - 1y_heat_budget.nc+months_gs
         - 1y_mass_budget.nc+months_gs
         - 1m_grid_t_ar6.nc+months_gs
-        - 1m_grid_u_ar6.nc+months_gs
-        - 1m_grid_v_ar6.nc+months_gs
         - 1m_grid_w_ar6.nc+months_gs
         - 1m_scalar_ar6.nc+months_gs
         - 1d_grid_u.nc+months_gs
@@ -68,8 +64,6 @@ postproc:
         - 1ts_cfg
         - 1m_diaptr
         - 1m_grid_t_ar6
-        - 1m_grid_u_ar6
-        - 1m_grid_v_ar6
         - 1m_grid_w_ar6
         - 1d_grid_t
         - 1d_grid_u
@@ -96,8 +90,6 @@ postproc:
         - 1m_diaptr.nc
         - mesh_mask.nc
         - 1m_grid_t_ar6.nc
-        - 1m_grid_u_ar6.nc
-        - 1m_grid_v_ar6.nc
         - 1m_grid_w_ar6.nc
         - 1m_scalar_ar6.nc
         - 1d_grid_t.nc
