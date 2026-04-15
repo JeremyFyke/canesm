@@ -26,6 +26,7 @@ post-processing:
         - 1m_grid_v.nc+months_gs
         - 1m_grid_w.nc+months_gs
         - 1m_icemod.nc+months_gs
+        - 1d_icemod.nc+months_gs
         - 1m_ptrc_t.nc+months_gs
         - 1m_diad_t.nc+months_gs
         - mesh_mask.nc+months_gs
@@ -43,6 +44,7 @@ post-processing:
         - 1m_grid_V
         - 1m_grid_W
         - 1m_icemod
+        - 1d_icemod
         - 1m_ptrc_T
         - 1m_diad_T
         nemo_diag_file_suffix_list:
@@ -51,6 +53,7 @@ post-processing:
         - 1m_grid_v
         - 1m_grid_w
         - 1m_icemod
+        - 1d_icemod
         - 1m_ptrc_t
         - 1m_diad_t
         nemo_diag_file_1y_suffix_list:
@@ -61,6 +64,7 @@ post-processing:
         - 1m_grid_v.nc
         - 1m_grid_w.nc
         - 1m_icemod.nc
+        - 1d_icemod.nc
         - 1m_ptrc_t.nc
         - 1m_diad_t.nc
         - mesh_mask.nc

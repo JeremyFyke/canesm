@@ -1,9 +1,3 @@
-components:
-  CanNEMO:
-    directory_packing:
-      1d_icemod: ${runid}_1d_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc
-    output_files:
-      1d_icemod: ${model}1d_icemod
 postproc:
   nemo_diagnostics:
     output_level: 0
