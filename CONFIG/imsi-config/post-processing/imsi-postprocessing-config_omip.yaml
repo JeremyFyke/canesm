@@ -20,7 +20,6 @@ post-processing:
           - mesh_mask.nc+months_gs
           - 1m_scalar.nc+months_gs
           - 1ts_cfg.nc+months_gs
-          - 1m_diaptr.nc+months_gs
         # Nemo hist file suffixes and freqs for rebuilding from tiles (none, rebuilt in NEMO)
         nemo_rbld_hist_file_suffix_list:
           - ''
@@ -33,7 +32,6 @@ post-processing:
           - 1m_icemod
           - 1m_scalar
           - 1ts_cfg
-          - 1m_diaptr
         nemo_diag_file_1y_suffix_list:
           - ''
         # indicates history file suffixes to remove after diagnostics are done
@@ -48,4 +46,3 @@ post-processing:
           - 1m_scalar.nc
           - 1ts_cfg.nc
           - domain_cfg.nc
-          - 1m_diaptr.nc

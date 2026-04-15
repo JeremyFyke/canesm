@@ -39,7 +39,6 @@ post-processing:
           - 1m_btrc_t.nc+months_gs
           - 1m_diad_t.nc+months_gs
           - 1ts_cfg.nc+months_gs
-          - 1m_diaptr.nc+months_gs
         # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_diag_suffix_list_ocean:
           - ''
@@ -57,7 +56,6 @@ post-processing:
           - 1m_btrc_t
           - 1m_diad_t
           - 1ts_cfg
-          - 1m_diaptr
         nemo_diag_file_1y_suffix_list:
           - ''
         # indicates history file suffixes to remove after diagnostics are done
@@ -74,7 +72,6 @@ post-processing:
           - 1m_diad_t.nc
           - 1ts_cfg.nc
           - domain_cfg.nc
-          - 1m_diaptr.nc
         # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_ocean:
           - nemors
