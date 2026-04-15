@@ -9,8 +9,6 @@ experiments:
     inherits_from: ''
     start_time: '1979'
     end_time: '2014'
-    chunk_size: P12MS
-    internal_chunk_size: P12MS
     parent_runid: c6a1-amip-dyn-init
     parent_branch_time: 2002_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)

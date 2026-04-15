@@ -9,8 +9,6 @@ experiments:
     inherits_from: ''
     start_time: '2650'
     end_time: '2659'
-    chunk_size: P12MS
-    internal_chunk_size: P12MS
     parent_runid: t30-esm60-wrcp-004c
     parent_branch_time: 2649_m12
     parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
