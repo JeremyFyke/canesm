@@ -53,9 +53,12 @@ echo ""
 echo "Configuring test run..."
 echo ""
 
+imsi -f override -o ci/save_output_off
+imsi -f config
+
 # below, hack to ignore errors from imsi_save_output_files because some files only get created at the end of a month or year
-sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh  
-echo -e "\nset -e" >> config/imsi_save_output_files.sh 
+# sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh  
+# echo -e "\nset -e" >> config/imsi_save_output_files.sh 
 
 #~~~~~~~~~~~~~~~~~~
 # save the restarts
