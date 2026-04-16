@@ -24,6 +24,8 @@ post-processing:
         - 1m_grid_t.nc+months_gs
         - 1m_grid_u.nc+months_gs
         - 1m_grid_v.nc+months_gs
+        - 1m_grid_u_ar6.nc+months_gs
+        - 1m_grid_v_ar6.nc+months_gs
         - 1m_grid_w.nc+months_gs
         - 1m_icemod.nc+months_gs
         - 1d_icemod.nc+months_gs
@@ -42,6 +44,8 @@ post-processing:
         - 1m_grid_T
         - 1m_grid_U
         - 1m_grid_V
+        - 1m_grid_U_ar6
+        - 1m_grid_V_ar6
         - 1m_grid_W
         - 1m_icemod
         - 1d_icemod
@@ -51,6 +55,8 @@ post-processing:
         - 1m_grid_t
         - 1m_grid_u
         - 1m_grid_v
+        - 1m_grid_u_ar6
+        - 1m_grid_v_ar6
         - 1m_grid_w
         - 1m_icemod
         - 1d_icemod
@@ -62,6 +68,8 @@ post-processing:
         - 1m_grid_t.nc
         - 1m_grid_u.nc
         - 1m_grid_v.nc
+        - 1m_grid_u_ar6.nc
+        - 1m_grid_v_ar6.nc
         - 1m_grid_w.nc
         - 1m_icemod.nc
         - 1d_icemod.nc

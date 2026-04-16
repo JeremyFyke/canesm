@@ -66,6 +66,8 @@ models:
           1m_grid_T: \${runid}_1m_*[0-9]_*[0-9]*_grid_T_[0-9][0-9][0-9][0-9].nc
           1m_grid_U: \${runid}_1m_*[0-9]_*[0-9]*_grid_U_[0-9][0-9][0-9][0-9].nc
           1m_grid_V: \${runid}_1m_*[0-9]_*[0-9]*_grid_V_[0-9][0-9][0-9][0-9].nc
+          1m_grid_U_ar6: \${runid}_1m_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc
+          1m_grid_V_ar6: \${runid}_1m_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc
           1m_grid_W: \${runid}_1m_*[0-9]_*[0-9]*_grid_W_[0-9][0-9][0-9][0-9].nc
           1m_ptrc_T: \${runid}_1m_*[0-9]_*[0-9]*_ptrc_T_[0-9][0-9][0-9][0-9].nc
           1m_diad_T: \${runid}_1m_*[0-9]_*[0-9]*_diad_T_[0-9][0-9][0-9][0-9].nc
@@ -80,6 +82,8 @@ models:
           1m_grid_T: \${model}1m_grid_t
           1m_grid_U: \${model}1m_grid_u
           1m_grid_V: \${model}1m_grid_v
+          1m_grid_U_ar6: \${model}1m_grid_u_ar6
+          1m_grid_V_ar6: \${model}1m_grid_v_ar6
           1m_grid_W: \${model}1m_grid_w
           1m_ptrc_T: \${model}1m_ptrc_t
           1m_diad_T: \${model}1m_diad_t

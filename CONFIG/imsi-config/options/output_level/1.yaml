@@ -6,8 +6,6 @@ components:
           ln_diaptr: .true.
     directory_packing:
       1m_grid_T_ar6: ${runid}_1m_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc
-      1m_grid_U_ar6: ${runid}_1m_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc
-      1m_grid_V_ar6: ${runid}_1m_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc
       1m_grid_W_ar6: ${runid}_1m_*[0-9]_*[0-9]_grid_W_ar6_[0-9][0-9][0-9][0-9].nc
       1d_grid_T_ar6: ${runid}_1d_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc
       1d_grid_U_ar6: ${runid}_1d_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc
@@ -17,8 +15,6 @@ components:
       1d_diaptr: ${runid}_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc
     output_files:
       1m_grid_T_ar6: ${model}1m_grid_t_ar6
-      1m_grid_U_ar6: ${model}1m_grid_u_ar6
-      1m_grid_V_ar6: ${model}1m_grid_v_ar6
       1m_grid_W_ar6: ${model}1m_grid_w_ar6
       ${runid}_1m_*[0-9]_*[0-9]_scalar_ar6.nc: ${model}1m_scalar_ar6.nc
       ${runid}_1d_*[0-9]_*[0-9]_scalar_ar6.nc: ${model}1d_scalar_ar6.nc
