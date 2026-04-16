@@ -4,3 +4,4 @@ experiments:
     start_time: '1700-01-01'
     end_time: '1700-01-07'
     flow: ci
+    save_output_files: 0

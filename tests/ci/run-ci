@@ -124,8 +124,7 @@ echo ""
 
 source ${RUN_DIRECTORY}/config/shell_parameters
 START_YEAR=$(printf "%04d" $run_start_year)  #make sure this is zero padded
-#under IMSI, the final.state files will have gotten moved already, so we need to fetch them from RUNPATH
-state_files=$(find ${RUNPATH}/${START_YEAR} -name *final.state)
+state_files=$(find -L ${RUN_DIRECTORY}/sequencer/hub/${RUN_MACH} -name *final.state)
 for state_file in $state_files; do
     # mv 
     scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
