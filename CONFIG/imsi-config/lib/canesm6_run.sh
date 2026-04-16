@@ -27,7 +27,7 @@ if [[ -n "${model_internal_chunk_days}" ]] ; then
    days_completed0=$(( nbclone * model_internal_chunk_days ))
    start_date_yyyymmdd=$(echo $job_start_date | cut -c1-10 | sed "s/-//g" )
    segment_start_date=$(r.date ${start_date_yyyymmdd} +${days_completed0}D)
-   days_completed1=$(( days_completed0 + model_internal_chunk_days ))
+   days_completed1=$(( days_completed0 + model_internal_chunk_days - 1 ))
    segment_stop_date=$(r.date ${start_date_yyyymmdd} +${days_completed1}D)
    stop_date_yyyymmdd=$(echo $job_stop_date | cut -c1-10 | sed "s/-//g" )
    date_check=$(r.date ${segment_stop_date} ${stop_date_yyyymmdd})
@@ -38,7 +38,8 @@ if [[ -n "${model_internal_chunk_days}" ]] ; then
 
    job_segment_start_date=${segment_start_date:0:4}"-"${segment_start_date:4:2}"-"${segment_start_date:6:2}
    job_segment_stop_date=${segment_stop_date:0:4}"-"${segment_stop_date:4:2}"-"${segment_stop_date:6:2}
-   fcst_days="$(r.date ${segment_stop_date} ${start_date_yyyymmdd})H"
+   gem_stop_date=$(r.date ${segment_stop_date} +24H)
+   fcst_days="$(r.date ${gem_stop_date} ${start_date_yyyymmdd})H"
 
 ### Or, use logic for internal chunking in months, if present in the configuration system
 # NOTE: that this logic is limited to run start at the beginning (first day) of the month

@@ -72,14 +72,14 @@ for current_year_file in $current_year_list; do
 done
 
 # rename input files with "NextYear" token
-next_year_YYYY=`echo $(( inner_loop_start_YYYY + 1 )) | awk '{printf "%04d",$1}'`
+next_year_YYYY=`echo $(( job_start_YYYY + 1 )) | awk '{printf "%04d",$1}'`
 next_year_list=$(find . -name "*NextYear*")
 for next_year_file in $next_year_list; do
     mv $next_year_file ${next_year_file/NextYear/${next_year_YYYY}}
 done
 
 # rename input files with "PrevYear" token
-prev_year_YYYY=`echo $(( inner_loop_start_YYYY - 1 )) | awk '{printf "%04d",$1}'`
+prev_year_YYYY=`echo $(( job_start_YYYY - 1 )) | awk '{printf "%04d",$1}'`
 prev_year_list=$(find . -name "*PrevYear*")
 for prev_year_file in $prev_year_list; do
     mv $prev_year_file ${prev_year_file/PrevYear/${prev_year_YYYY}}
@@ -103,3 +103,6 @@ mkdir -p ${prep_config_dir}
 
 # Move nemo input files to the task's output directory
 mv *.xml *.nc namelist_* ${prep_config_dir}/
+if [ -e cfc.dat ] ; then
+  mv cfc.dat ${prep_config_dir}/
+fi

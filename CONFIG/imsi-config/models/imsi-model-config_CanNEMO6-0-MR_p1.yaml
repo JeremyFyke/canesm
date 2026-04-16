@@ -76,6 +76,14 @@ models:
           tiled_nemors: \${runid}_*\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc
             \${runid}_*\${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc \${runid}_*\${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc
             ocean.output namelist* timing.output \${CanNEMO_EXEC} time.step final.state
+          NEMO_OUTPUT: \${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_icemod.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_scalar.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_diaptr.nc
+             \${runid}_1ts_*[0-9]_*[0-9]*_cfg.nc
         output_files:
           NEMO_OUTPUT: \${model}nemo_hist
           mesh_mask: \${model}mesh_mask

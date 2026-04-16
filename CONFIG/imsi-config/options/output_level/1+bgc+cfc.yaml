@@ -1,28 +1,31 @@
 components:
   CanNEMO:
+    directory_packing:
+      NEMO_OUTPUT: ${runid}_1m_*[0-9]_*[0-9]*_cfc_T.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc
+         ${runid}_1m_*[0-9]_*[0-9]_icemod.nc
+         ${runid}_1m_*[0-9]_*[0-9]_scalar.nc
+         ${runid}_1m_*[0-9]_*[0-9]_diaptr.nc
+         ${runid}_1ts_*[0-9]_*[0-9]_cfg.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_T_ar6.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_U_ar6.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_V_ar6.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_W_ar6.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_scalar_ar6.nc
+         ${runid}_1d_*[0-9]_*[0-9]*_grid_T_ar6.nc
+         ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc
+         ${runid}_1y_*[0-9]_*[0-9]*_grid_T_ar6.nc
+         ${runid}_3h_*[0-9]_*[0-9]*_grid_T_ar6.nc
     output_files:
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc: ${model}1m_grid_t.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc: ${model}1m_grid_u.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc: ${model}1m_grid_v.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc: ${model}1m_grid_w.nc
-      ${runid}_1m_*[0-9]_*[0-9]_icemod.nc: ${model}1m_icemod.nc
-      ${runid}_1m_*[0-9]_*[0-9]_scalar.nc: ${model}1m_scalar.nc
-      ${runid}_1m_*[0-9]_*[0-9]_diaptr.nc: ${model}1m_diaptr.nc
-      ${runid}_1ts_*[0-9]_*[0-9]_cfg.nc: ${model}1ts_cfg.nc
+      NEMO_OUTPUT: ${model}nemo_hist
       mesh_mask: ${model}mesh_mask
-      tiled_nemors: ${model_rs}tiled_nemors
+      tiled_nemors: ${model_rs_ocn}tiled_nemors
       domain_cfg.nc: ${model}domain_cfg.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: ${model}1m_btrc_t.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: ${model}1m_diad_t.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}1m_grid_t_ar6.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_U_ar6.nc: ${model}1m_grid_u_ar6.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_V_ar6.nc: ${model}1m_grid_v_ar6.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_W_ar6.nc: ${model}1m_grid_w_ar6.nc
-      ${runid}_1m_*[0-9]_*[0-9]*_scalar_ar6.nc: ${model}1m_scalar_ar6.nc
-      ${runid}_1d_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}1d_grid_t_ar6.nc
-      ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: ${model}1d_icemod.nc
-      ${runid}_1y_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}1y_grid_t_ar6.nc
-      ${runid}_3h_*[0-9]_*[0-9]*_grid_T_ar6.nc: ${model}3h_grid_t_ar6.nc
 postproc:
   nemo_diagnostics:
     output_level: 1 #NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
