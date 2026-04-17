@@ -16,32 +16,32 @@ sequencing:
       baseflows:
         ESM:
           canesm_split_job_flow:
-            maestro_defaults_src: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi'
+            maestro_defaults_src: '{{source_path}}/CCCma_tools/maestro-suite/default-gem'
             flow_definitions:
-              canesm: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/canesm_flow.xml'
-              model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/model_flow.xml'
-              postproc: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/esm_postproc_flow.xml'
+              canesm: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/canesm_flow.xml'
+              model: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/model_flow.xml'
+              postproc: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/esm_postproc_flow.xml'
         AMIP:
           canam_split_job_flow:
-            maestro_defaults_src: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi'
+            maestro_defaults_src: '{{source_path}}/CCCma_tools/maestro-suite/default-gem'
             flow_definitions:
-              canesm: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/canesm_flow.xml'
-              model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/model_flow.xml'
-              postproc: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/amip_postproc_flow.xml'
+              canesm: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/canesm_flow.xml'
+              model: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/model_flow.xml'
+              postproc: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/amip_postproc_flow.xml'
         OMIP:
           cannemo_split_job_flow:
-            maestro_defaults_src: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi'
+            maestro_defaults_src: '{{source_path}}/CCCma_tools/maestro-suite/default-gem'
             flow_definitions:
-              canesm: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/canesm_flow.xml'
-              model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/model_flow.xml'
-              postproc: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/omip_postproc_flow.xml'
+              canesm: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/canesm_flow.xml'
+              model: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/model_flow.xml'
+              postproc: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/omip_postproc_flow.xml'
         OMIP-DADA:
           cannemo_dada_split_job_flow:
-            maestro_defaults_src: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi'
+            maestro_defaults_src: '{{source_path}}/CCCma_tools/maestro-suite/default-gem'
             flow_definitions:
-              canesm: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/canesm_flow.xml'
-              model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/dada_model_flow.xml'
-              postproc: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/flow_definitions/omip_postproc_flow.xml'
+              canesm: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/canesm_flow.xml'
+              model: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/dada_model_flow.xml'
+              postproc: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/flow_definitions/omip_postproc_flow.xml'
       experiment.cfg: 
         MAESTRO_CLEAN_TMPDIRS: 1
         MAESTRO_TMPDIRS_CLEANUP_LAG: 0
