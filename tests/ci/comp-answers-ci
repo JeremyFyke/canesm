@@ -95,7 +95,7 @@ if (( comp_ocean == 1 )); then
 fi
 if (( comp_agcm == 1 )); then
     agcm_files_present=1
-    file_prefix="gem_final"
+    file_prefix="gem.final.state"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
     if ! [[ -e $dev_file ]]; then
