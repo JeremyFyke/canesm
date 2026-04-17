@@ -6,7 +6,8 @@ machines:
       - intel-u3
     default_compiler: intel-u3
     sequencers:
-      - maestro
+      - maestro-gem
+      - maestro-spectral
       - iss
     default_sequencing_suffix: hall7
     batch_commands:
