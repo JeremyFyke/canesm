@@ -179,6 +179,8 @@ function determine_required_compilation(){
         export canesm_src=${CANESM_SRC_ROOT}
     fi
 
+    # The check on "CanAM6" may need to change, depending on naming convention 
+    # for spectral and GEM versions, once settled
     if [[ "$CanAM_CONFIG" == "CanAM6"* ]]; then
         canam_use_gem=1
     else
