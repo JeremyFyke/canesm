@@ -1,7 +1,7 @@
 components:
   CanNEMO:
     resources:
-      mpiprocs: 768
+      mpiprocs: 760
 sequencing:
   run_dates:
     model_chunk_size: P2MS
