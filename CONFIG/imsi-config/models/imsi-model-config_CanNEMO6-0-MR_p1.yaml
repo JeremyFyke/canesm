@@ -80,7 +80,7 @@ models:
           ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc: \${model}1m_grid_u.nc
           ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc: \${model}1m_grid_v.nc
           ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc: \${model}1m_grid_w.nc
-          ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: ${model}1d_icemod.nc
+          ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: \${model}1d_icemod.nc
           ${runid}_1m_*[0-9]_*[0-9]_icemod.nc: \${model}1m_icemod.nc
           ${runid}_1m_*[0-9]_*[0-9]_scalar.nc: \${model}1m_scalar.nc
           ${runid}_1ts_*[0-9]_*[0-9]_cfg.nc: \${model}1ts_cfg.nc
