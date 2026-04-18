@@ -5,12 +5,10 @@ postproc:
   file_handling:
     lists:
       canesm_dump_hist_suffix_list_ocean:
-        - 1d_grid_t.nc+months_gs
         - 1m_grid_t.nc+months_gs
         - 1m_grid_u.nc+months_gs
         - 1m_grid_v.nc+months_gs
         - 1m_grid_w.nc+months_gs
-        - 1d_icemod.nc+months_gs
         - 1m_icemod.nc+months_gs
         - 1m_btrc_t.nc+months_gs
         - 1m_diad_t.nc+months_gs
@@ -18,12 +16,10 @@ postproc:
         - 1m_scalar.nc+months_gs
         - 1ts_cfg.nc+months_gs
       nemo_diag_file_suffix_list:
-        - 1d_grid_t
         - 1m_grid_t
         - 1m_grid_u
         - 1m_grid_v
         - 1m_grid_w
-        - 1d_icemod
         - 1m_icemod
         - 1m_scalar
         - 1ts_cfg
@@ -32,12 +28,10 @@ postproc:
       nemo_diag_file_1y_suffix_list:
         - ''
       mdeleteHIST_suffix_list_ocean:
-        - 1d_grid_t.nc
         - 1m_grid_t.nc
         - 1m_grid_u.nc
         - 1m_grid_v.nc
         - 1m_grid_w.nc
-        - 1d_icemod.nc
         - 1m_icemod.nc
         - 1m_btrc_t.nc
         - 1m_diad_t.nc
