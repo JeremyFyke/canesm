@@ -17,6 +17,21 @@ postproc:
         - mesh_mask.nc+months_gs
         - 1m_scalar.nc+months_gs
         - 1ts_cfg.nc+months_gs
+<<<<<<< HEAD
+||||||| 3b4e4d03d
+        - 1m_diaptr.nc+months_gs
+      nemo_rbld_hist_file_suffix_list:
+        - 1m_grid_T
+        - 1m_grid_U
+        - 1m_grid_V
+        - 1m_grid_W
+        - 1m_icemod
+        - 1ts_cfg
+        - 1m_btrc_T
+        - 1m_diad_T
+=======
+        - 1m_diaptr.nc+months_gs
+>>>>>>> nil001/CanESM6-nogap-coor
       nemo_diag_file_suffix_list:
         - 1d_grid_t
         - 1m_grid_t
