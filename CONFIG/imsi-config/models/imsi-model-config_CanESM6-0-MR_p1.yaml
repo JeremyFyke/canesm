@@ -66,5 +66,7 @@ models:
               nn_co2int: '3'
               nn_patmint: '3'
         input_files:
+          data_1m_temperature.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
+          data_1m_salinity.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           runoffs.nc: friver_omon_canesm5-nemo4-picontrol_120101-125012_clim.nc
           tsrefdata.nc: t30-esm60-w05p-004_thetao_so_2628_ymean.nc

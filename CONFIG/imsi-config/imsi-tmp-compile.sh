@@ -566,11 +566,11 @@ function compile_CanNEMO(){
     cd ${canesm_src}/CanNEMO/nemo/
     ARGS=( -j 12 -m nemo-imsi -n $CanNEMO_CONFIG -r $CanNEMO_CONFIG )
     if (( full_compile == 1 )); then
-        ./makenemo "${ARGS[@]}" clean
+        ./makenemo -r $CanNEMO_CONFIG clean
         ./makenemo "${ARGS[@]}"
         store_exec $EXEC_STORAGE_DIR ${canesm_src}/CanNEMO/nemo/cfgs/$CanNEMO_CONFIG/BLD/bin/$CanNEMO_EXEC
     elif (( clean_compile == 1 )); then
-        ./makenemo "${ARGS[@]}" clean
+        ./makenemo -r $CanNEMO_CONFIG clean
     else
         ./makenemo "${ARGS[@]}"
         store_exec $EXEC_STORAGE_DIR ${canesm_src}/CanNEMO/nemo/cfgs/$CanNEMO_CONFIG/BLD/bin/$CanNEMO_EXEC
