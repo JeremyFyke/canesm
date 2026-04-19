@@ -425,6 +425,9 @@ AEXT%TP(4)%STICK=0.1
     !--- Switches to turn on diagnostics within CanAM
     switch_cosp_diag  = .false.       ! Switch to turn on COSP diagnostics
     switch_pbl_diag   = .false.       ! Switch to turn on planetary boundary layer diagnostics
+    switch_human_surface_index_cmip = .false. ! Switch to turn on surface index calculations for human comfort (CMIP7)
+    switch_human_surface_index_eccc = .false. ! Swithc to turn on surface index calculations for human comfort (ECCC)
+    switch_vert_int_transports = .false. ! Switch to turn on vertical integrals of transport terms
     xtraconv          = .true.        ! Switch to turn on convective diagnostics
     xtrachem          = .true.        ! Switch to turn on chemistry diagnostics
     xtrals            = .false.       ! Switch to turn on cloud microphysics diagnostics
