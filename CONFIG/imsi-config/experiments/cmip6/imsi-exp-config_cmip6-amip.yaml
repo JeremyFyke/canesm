@@ -12,7 +12,7 @@ experiments:
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     coupler_from_initialization: 'off'
     agcm_from_initialization: 'off'
-    model_type: AMIP
+    model_type: AMIP-spectral
     supported_models:
       - canam53_phy53_p1
       - canam53_phy51c_p1

@@ -4,7 +4,7 @@ experiments:
     subexperiment_id: none
     activity_id: CMIP
     mip_era: CMIP6
-    model_type: ESM
+    model_type: ESM-spectral
     inherits_from: ''
     start_time: '1073'
     end_time: '1080'
