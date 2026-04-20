@@ -64,7 +64,6 @@ postproc:
         - 3h_grid_t
         - 3h_grid_u
         - 3h_grid_v
-        - 1m_scalar
       nemo_diag_file_1y_suffix_list:
         - 1y_grid_t
       # indicates history file suffixes to remove after diagnostics are done
