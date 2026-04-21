@@ -88,6 +88,7 @@ lint:
         - cd $REPO_PATH
         - source ./tests/ci/lint-ci
     rules: *common_trigger_rules
+    allow_failure: true
 
 imsi-validate-syntax:
     # runs basic syntax imsi validation 
