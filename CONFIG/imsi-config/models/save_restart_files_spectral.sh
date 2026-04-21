@@ -91,9 +91,9 @@ date_in_c=${override_restart_time:-$parent_branch_time} # Restart date in the pa
 DATAPATH_DB_OPT=$RUNPATH_ROOT/users/$USER/$runid_in_a/datapath_local.db
 # check what restarts are needed and throw errors if user provided erroneous options for namelists
 case $config in
-    ESM) save_agcm_files=1; save_coupler_files=1; save_nemo_files=1;
+    ESM-spectral) save_agcm_files=1; save_coupler_files=1; save_nemo_files=1;
          required_restarts="CanAM: mc_${runid_in_a}_${date_in_a} CanCPL: mc_${runid_in_c}_${date_in_c} CanNEMO: mc_${runid_in_c}_${date_in_c}";;
-    AMIP) save_agcm_files=1; save_coupler_files=1; save_nemo_files=0;
+    AMIP-spectral) save_agcm_files=1; save_coupler_files=1; save_nemo_files=0;
           required_restarts="CanAM: mc_${runid_in_a}_${date_in_a} CanCPL: mc_${runid_in_c}_${date_in_c}";
           (( ${#nemo_restart_namelists_to_use[@]} )) && bail "The use of nemo namelists isn't valid for an AMIP run!" ;;
     OMIP) save_agcm_files=0; save_coupler_files=0; save_nemo_files=1;
