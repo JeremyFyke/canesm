@@ -63,15 +63,12 @@ common_model_run_commands:
     mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
            -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
            -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC}
-  omip_model_run_command: &omip_model_run_command |
-    mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-            -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
 
 # main sequencing configuration
 sequencing:
   sequencing_flow:
-    canesm_split_job_flow-spectral-hall7:
-      inherits_from: canesm_split_job_flow-spectral
+    canesm_split_job_flow_spectral-hall7:
+      inherits_from: canesm_split_job_flow_spectral
       jobs:
         model_run:
           resources:
@@ -122,8 +119,8 @@ sequencing:
           resources:
             <<: *ppp7_resources
 
-    canesm_two_job_flow-spectral-hall7:
-      inherits_from: canesm_two_job_flow-spectral
+    canesm_two_job_flow_spectral-hall7:
+      inherits_from: canesm_two_job_flow_spectral
       jobs:
         model:
           resources:
@@ -142,9 +139,9 @@ sequencing:
             queue: development
             directives: *postproc_directives
 
-    canam_split_job_flow-spectral-hall7:
-      inherits_from: canam_split_job_flow-spectral
-      base_flow: canam_split_job_flow-spectral
+    canam_split_job_flow_spectral-hall7:
+      inherits_from: canam_split_job_flow_spectral
+      base_flow: canam_split_job_flow_spectral
       jobs:
         model_run:
           resources:
@@ -188,8 +185,8 @@ sequencing:
           resources:
             <<: *ppp7_resources
 
-    canam_two_job_flow-spectral-hall7:
-      inherits_from: canam_two_job_flow-spectral
+    canam_two_job_flow_spectral-hall7:
+      inherits_from: canam_two_job_flow_spectral
       jobs:
         model:
           resources:
@@ -209,48 +206,8 @@ sequencing:
             queue: development
             directives: *postproc_directives
 
-    cannemo_split_job_flow-spectral-hall7:
-      inherits_from: cannemo_split_job_flow-spectral
-      base_flow: cannemo_split_job_flow-spectral
-      jobs:
-        model_run:
-          resources:
-            model_run_commands: *omip_model_run_command
-            machine: moira
-            queue: development
-        rebuild_ocean_tiles:
-          resources:
-            <<: *ppp7_resources
-        ocean_runtime_diag:
-          resources:
-            <<: *ppp7_resources
-        ocean_diag:
-          resources:
-            <<: *ppp7_resources
-        split_ocean_files:
-          resources:
-            <<: *ppp7_resources
-        netcdf_conv:
-          resources:
-            <<: *ppp7_resources
-        archive_data:
-          resources:
-            <<: *ppp7_resources
-        clean_run_files:
-          resources:
-            <<: *ppp7_resources
-        netcdf_concat:
-          resources:
-            <<: *ppp7_resources
-        clean_exp_workspace:
-          resources:
-            <<: *ppp7_resources
-        clean_loop_files:
-          resources:
-            <<: *ppp7_resources
-
-    canesm_split_job_flow-spectral-hall8:
-      inherits_from: canesm_split_job_flow-spectral
+    canesm_split_job_flow_spectral-hall8:
+      inherits_from: canesm_split_job_flow_spectral
       jobs:
         model_run:
           resources:
@@ -301,8 +258,8 @@ sequencing:
           resources:
             <<: *ppp8_resources
 
-    canesm_two_job_flow-spectral-hall8:
-      inherits_from: canesm_two_job_flow-spectral
+    canesm_two_job_flow_spectral-hall8:
+      inherits_from: canesm_two_job_flow_spectral
       jobs:
         model:
           resources:
@@ -321,9 +278,9 @@ sequencing:
             queue: development
             directives: *postproc_directives
 
-    canam_split_job_flow-spectral-hall8:
-      inherits_from: canam_split_job_flow-spectral
-      base_flow: canam_split_job_flow-spectral
+    canam_split_job_flow_spectral-hall8:
+      inherits_from: canam_split_job_flow_spectral
+      base_flow: canam_split_job_flow_spectral
       jobs:
         model_run:
           resources:
@@ -367,8 +324,8 @@ sequencing:
           resources:
             <<: *ppp8_resources
 
-    canam_two_job_flow-spectral-hall8:
-      inherits_from: canam_two_job_flow-spectral
+    canam_two_job_flow_spectral-hall8:
+      inherits_from: canam_two_job_flow_spectral
       jobs:
         model:
           resources:
@@ -385,43 +342,3 @@ sequencing:
             memory: 72GB
             wallclock: '180'
             directives: *postproc_directives
-
-    cannemo_split_job_flow-spectral-hall8:
-      inherits_from: cannemo_split_job_flow-spectral
-      base_flow: cannemo_split_job_flow-spectral
-      jobs:
-        model_run:
-          resources:
-            model_run_commands: *omip_model_run_command
-            machine: conrad
-            queue: development
-        rebuild_ocean_tiles:
-          resources:
-            <<: *ppp8_resources
-        ocean_runtime_diag:
-          resources:
-            <<: *ppp8_resources
-        ocean_diag:
-          resources:
-            <<: *ppp8_resources
-        split_ocean_files:
-          resources:
-            <<: *ppp8_resources
-        netcdf_conv:
-          resources:
-            <<: *ppp8_resources
-        archive_data:
-          resources:
-            <<: *ppp8_resources
-        clean_run_files:
-          resources:
-            <<: *ppp8_resources
-        netcdf_concat:
-          resources:
-            <<: *ppp8_resources
-        clean_exp_workspace:
-          resources:
-            <<: *ppp8_resources
-        clean_loop_files:
-          resources:
-            <<: *ppp8_resources
