@@ -7,6 +7,7 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 set -ex
 
+exit 1
 source ./tests/ci/ci.conf
 export PATH=${PATH}:${CONDA_PATH}/bin
 source activate $LINTER_ENV 2> /dev/null # avoid overly verbose conda output
