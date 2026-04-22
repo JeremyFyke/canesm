@@ -5,6 +5,10 @@ post-processing:
       nemo_carbon: 'off'  # switch to turn off/on CMOC or CanOE (depends on the nemo_config)
     netcdf_conversion:
       ncconv_tabs2conv: 3hr SIday SImon | Ofx Oclim Oday Omon Oyr
+      ncconv_exptab_src:  # list of alternative for experiment.txt, get the first valid table
+        - mc_\${parent_runid}_\${parent_branch_time}_nemors # parent restarts
+        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case nemors does not exist
+        - cfg_\${parent_runid} # parent configuration in the archive
     file_handling:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
         # list of restart files before the very 1st year.

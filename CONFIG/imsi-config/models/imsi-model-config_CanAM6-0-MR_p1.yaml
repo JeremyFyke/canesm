@@ -93,7 +93,7 @@ models:
           srf_aux_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/classic_wetf_lightning_soilph.fst
           srf_analysis_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/classic_ctem_init.fst
         directory_packing:
-          AGCMRS: \${CanAM_EXEC} gem.final.state
+          AGCMRS: \${CanAM_EXEC} gem.final.state experiments_agcm.txt
         output_files:
           AGCMRS: \${model_rs}agcmrs
           TRACERS_INFO: \${model_rs}tracers_info
