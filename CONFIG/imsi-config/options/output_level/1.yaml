@@ -14,6 +14,8 @@ components:
       1d_grid_V_ar6: ${runid}_1d_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc
       1y_grid_T_ar6: ${runid}_1y_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc
       3h_grid_T_ar6: ${runid}_3h_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc
+      3h_grid_U_ar6: ${runid}_3h_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc
+      3h_grid_V_ar6: ${runid}_3h_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc
       1d_icemod: ${runid}_1d_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc
       1d_diaptr: ${runid}_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc
     output_files:
@@ -28,6 +30,8 @@ components:
       1d_grid_V_ar6: ${model}1d_grid_v_ar6
       1y_grid_T_ar6: ${model}1y_grid_t_ar6
       3h_grid_T_ar6: ${model}3h_grid_t_ar6
+      3h_grid_U_ar6: ${model}3h_grid_u_ar6
+      3h_grid_V_ar6: ${model}3h_grid_v_ar6
       1d_icemod: ${model}1d_icemod
       1d_diaptr: ${model}1d_diaptr
 postproc:
@@ -58,6 +62,8 @@ postproc:
         - 1d_diaptr.nc+months_gs
         - 1y_grid_t_ar6.nc+months_gs
         - 3h_grid_t_ar6.nc+months_gs
+        - 3h_grid_u_ar6.nc+months_gs
+        - 3h_grid_v_ar6.nc+months_gs
       nemo_rbld_hist_file_suffix_list:
         - 1m_grid_T
         - 1m_grid_U
@@ -77,6 +83,8 @@ postproc:
         - 1d_diaptr
         - 1y_grid_T_ar6
         - 3h_grid_T_ar6
+        - 3h_grid_U_ar6
+        - 3h_grid_V_ar6
       nemo_diag_file_suffix_list:
         - 1m_grid_t
         - 1m_grid_u
@@ -95,6 +103,8 @@ postproc:
         - 1d_icemod
         - 1d_diaptr
         - 3h_grid_t_ar6
+        - 3h_grid_u_ar6
+        - 3h_grid_v_ar6
         - 1d_scalar_ar6
         - 1m_scalar_ar6
       nemo_diag_file_1y_suffix_list:
@@ -122,3 +132,5 @@ postproc:
         - 1d_diaptr.nc
         - 1y_grid_t_ar6.nc
         - 3h_grid_t_ar6.nc
+        - 3h_grid_u_ar6.nc
+        - 3h_grid_v_ar6.nc
