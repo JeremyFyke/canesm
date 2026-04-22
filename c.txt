@@ -1,0 +1,974 @@
+./CanAM/gem/GEM_cfgs/cfg_GCM_1x1_CLASSv3/outcfg.out: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/gem/GEM_cfgs/cfg_GCM_1x1_PAM/outcfg.out: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/gem/GEM_cfgs/cfg_GCM_2.5deg/outcfg.out:           CVEG,CDEB,CHUM,CLAI,CVGL,CVGS,CVGR,CURF,FARE,VGHG,NPRD]                     , grid, 1, levels, 1, steps, 2)
+./CanAM/gem/GEM_cfgs/cfg_nam22/outcfg.out:           CVEG,CDEB,CHUM,CLAI,CVGL,CVGS,CVGR,CURF,FARE,VGHG,NPRD]                     , grid, 1, levels, 1, steps, 2)
+./CanAM/gem/GEM_cfgs/cfg_GCM_1x1/outcfg.out: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/gem/GEM_cfgs/default/outcfg.out: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/gem/GEM_cfgs/cfg_GCM_1x1_COUPLED/outcfg.out: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/outcfg.out: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/physics/land/ctem/ctems.F90:                        cvegrot,cdebrot,chumrot,fcolrot, &
+./CanAM/physics/land/ctem/ctems.F90:                        cveggat,cdebgat,chumgat,fcolgat, &
+./CanAM/physics/land/ctem/ctems.F90:  real, intent(inout) :: cvegrot(nl,nm) !<
+./CanAM/physics/land/ctem/ctems.F90:  real, intent(in) :: cveggat(ilg) !<
+./CanAM/physics/land/ctem/ctems.F90:    cvegrot   (ilmos(k),jlmos(k))=cveggat   (k)
+./CanAM/physics/land/class_ctem.F90:                       cvegrot,  cdebrot,  chumrot, &
+./CanAM/physics/land/class_ctem.F90:                       cvegrow,  cdebrow,  chumrow, &
+./CanAM/physics/land/class_ctem.F90:                       cvegtreerow, cveggrassrow, vghtreerow, veghrow, thfccmiprow)
+./CanAM/physics/land/class_ctem.F90:  real, intent(inout), dimension(ilg,ntld) :: cvegrot !< Variable description\f$[units]\f$
+./CanAM/physics/land/class_ctem.F90:  real, intent(inout), dimension(ilg) :: cvegrow !< Variable description\f$[units]\f$
+./CanAM/physics/land/class_ctem.F90:  real, intent(inout), dimension(ilg) :: cvegtreerow !< Variable description\f$[units]\f$
+./CanAM/physics/land/class_ctem.F90:  real, intent(inout), dimension(ilg) :: cveggrassrow !< Variable description\f$[units]\f$
+./CanAM/physics/land/class_ctem.F90:  real :: cveggat(ilgm) !<
+./CanAM/physics/land/class_ctem.F90:      cveggat=0. ! vegetation biomass
+./CanAM/physics/land/class_ctem.F90:          cveggat(k) = cveggat(k) + &
+./CanAM/physics/land/class_ctem.F90:        cveggat   (k)=cvegrot   (ilk,jlk)
+./CanAM/physics/land/class_ctem.F90:      cvegtreerow = 0.0 ; cveggrassrow = 0.0 ; vghtreerow = 0.0 ; veghrow = 0.0
+./CanAM/physics/land/class_ctem.F90:                 lastsgat,  lastrgat, thisylgat,   cveggat, &
+./CanAM/physics/land/class_ctem.F90:      cvegrow=0.  ; cdebrow=0.  ; chumrow=0.
+./CanAM/physics/land/class_ctem.F90:        cvegrow(ilk)=cvegrow(ilk)+cveggat(k) * facgk(k)
+./CanAM/physics/land/class_ctem.F90:                         +(cveggat(k)+cdebgat(k)+chumgat(k)) * facgk(k)
+./CanAM/physics/land/class_ctem.F90:          cvegtreerow(ilmos(k)) = cvegtreerow(ilmos(k)) + &
+./CanAM/physics/land/class_ctem.F90:                            (fcancgat(k,1)+fcancgat(k,2)+fcancgat(k,3)+fcancgat(k,4)+fcancgat(k,5)))* farea                ! cveg tree
+./CanAM/physics/land/class_ctem.F90:          cveggrassrow(ilmos(k)) = cveggrassrow(ilmos(k)) +  &
+./CanAM/physics/land/class_ctem.F90:                            (fcancgat(k,8)+fcancgat(k,9)))* farea                                                          ! cveg grass
+./CanAM/physics/land/class_ctem.F90:                cvegrot,cdebrot,chumrot,fcolrot, &
+./CanAM/physics/land/class_ctem.F90:                cveggat,cdebgat,chumgat,fcolgat, &
+./CanAM/physics/land/sfcproc_land.F90:                    pa%cvegrot, pa%cdebrot, pa%chumrot, pa%prefrot, pa%newfrot, &
+./CanAM/physics/land/sfcproc_land.F90:                    pa%fcolrot, pa%cvegrow, pa%cdebrow, pa%chumrow, pa%clairow, &
+./CanAM/physics/land/sfcproc_land.F90:                    pa%cvegtreerow, pa%cveggrassrow, pa%vghtreerow, pa%veghrow, pa%thfccmiprow)
+./CanAM/physics/land/classic_interface.F90:       vrot%vgbiomas = pa%cvegrot                        !< real, dimension(:,:) :
+./CanAM/physics/land/classic_interface.F90:    pa%cvegrot    = vrot%vgbiomas 
+./CanAM/physics/land/classic_interface.F90:      pa%cvegrow=0.  ; pa%cdebrow=0.  ; pa%chumrow=0.
+./CanAM/physics/land/classic_interface.F90:      pa%cvegtreerow = 0.0 ; pa%cveggrassrow = 0.0 ; pa%vghtreerow = 0.0 ; pa%vghtgrassrow = 0.0 ; pa%veghrow = 0.0
+./CanAM/physics/land/classic_interface.F90:        pa%cvegrow(ilk)=pa%cvegrow(ilk)+vgat%vgbiomas(k)*fracland(k)
+./CanAM/physics/land/classic_interface.F90:            pa%cvegtreerow(ilk) = pa%cvegtreerow(ilk) + &
+./CanAM/physics/land/classic_interface.F90:                (vgat%fcancmx(k,1)+vgat%fcancmx(k,2)+vgat%fcancmx(k,3)+vgat%fcancmx(k,4)+vgat%fcancmx(k,5)))*fracland(k)*savectm                ! cveg tree
+./CanAM/physics/land/classic_interface.F90:            pa%cvegtreerow(ilk) = 0.0
+./CanAM/physics/land/classic_interface.F90:            pa%cveggrassrow(ilk) = pa%cveggrassrow(ilk) +  &
+./CanAM/physics/land/classic_interface.F90:                (vgat%fcancmx(k,8)+vgat%fcancmx(k,9)))*fracland(k)*savectm            ! cveg grass
+./CanAM/physics/land/classic_interface.F90:            pa%cveggrassrow(ilk) = 0.0
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat,nmos,icc) :: smfuncveg_mo !<
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat) :: smfuncveg_mo_g !<
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat,nmos) :: smfuncveg_mo_t !<
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat,nmos,icc) :: smfuncveg_yr !<
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat) :: smfuncveg_yr_g !<
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat) :: bnf_s_Cveg_yr_g  !<
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat,nmos) :: smfuncveg_yr_t !<
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:      ctem_grd_mo%smfuncveg_mo_g(i) = 0.0
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:        ctem_tile_mo%smfuncveg_mo_t(i,m) = 0.0
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:          ctem_mo%smfuncveg_mo(i,m,j) = 0.0
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:      ctem_grd_yr%smfuncveg_yr_g(i) = 0.0
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:        ctem_tile_yr%smfuncveg_yr_t(i,m) = 0.0
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:          ctem_yr%smfuncveg_yr(i,m,j) = 0.0
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    print *, 'smfuncveg_mo ', ctem_mo%smfuncveg_mo
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    print *, 'smfuncveg_mo_g ', ctem_grd_mo%smfuncveg_mo_g
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    print *, 'smfuncveg_mo_t ', ctem_tile_mo%smfuncveg_mo_t
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    print *, 'smfuncveg_yr ', ctem_yr%smfuncveg_yr
+./CanAM/external/CLASSIC/src/driver/ctemOutputVars.f90:    print *, 'smfuncveg_yr_t ', ctem_tile_yr%smfuncveg_yr_t
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    real, dimension(nltest) :: smfuncveg_g     !<
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    real, dimension(nltest,nmtest) :: smfuncveg_t !<
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    smfuncvegrow      => vrot%smfuncveg,                      & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_lrow       => vrot%nallocveg_l,                 & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_srow       => vrot%nallocveg_s,                 & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_rrow       => vrot%nallocveg_r,                 & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_s2lrow  => vrot%nre_allocveg_s2l,            & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_r2lrow  => vrot%nre_allocveg_r2l,            & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    ailcb_g(:) = 0.0 ; tcanoacc_out_g(:) = 0.0 ; burnfrac_g(:) = 0.0 ; smfuncveg_g(:) = 0.0
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_t(:,:) = 0.0
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          smfuncveg_t(i,m) = smfuncveg_t(i,m) + smfuncvegrow(i,m,j) * fcancmxrow(i,m,j)
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:             nalloc_l_t(i,m) = nalloc_l_t(i,m) + nallocveg_lrow(i,m,j) * fcancmxrow(i,m,j) * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:             nalloc_s_t(i,m) = nalloc_s_t(i,m) + nallocveg_srow(i,m,j) * fcancmxrow(i,m,j) * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:             nalloc_r_t(i,m) = nalloc_r_t(i,m) + nallocveg_rrow(i,m,j) * fcancmxrow(i,m,j) * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:             nre_alloc_s2l_t(i,m) = nre_alloc_s2l_t(i,m) + nre_allocveg_s2lrow(i,m,j) * fcancmxrow(i,m,j) * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:             nre_alloc_r2l_t(i,m) = nre_alloc_r2l_t(i,m) + nre_allocveg_r2lrow(i,m,j) * fcancmxrow(i,m,j) * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:        smfuncveg_g(i) = smfuncveg_g(i) + smfuncveg_t(i,m) * FAREROT(i,m)
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_mo          =>ctem_mo%smfuncveg_mo,                  & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_mo_t        =>ctem_tile_mo%smfuncveg_mo_t,           & !< real, dimension(:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_lrow           => vrot%nallocveg_l,                  & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_srow           => vrot%nallocveg_s,                  & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_rrow           => vrot%nallocveg_r,                  & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_s2lrow      => vrot%nre_allocveg_s2l,             & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_r2lrow      => vrot%nre_allocveg_r2l,             & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_mo_g      =>ctem_grd_mo%smfuncveg_mo_g,              & !< real, dimension(:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:        smfuncveg_mo(i,m,j) = smfuncveg_mo(i,m,j) + smfuncvegrow(i,m,j) * oneOverDPM
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:           nalloc_l_mo(i,m,j) = nalloc_l_mo(i,m,j) + nallocveg_lrow(i,m,j) * oneOverDPM * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:           nalloc_s_mo(i,m,j) = nalloc_s_mo(i,m,j) + nallocveg_srow(i,m,j) * oneOverDPM * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:           nalloc_r_mo(i,m,j) = nalloc_r_mo(i,m,j) + nallocveg_rrow(i,m,j) * oneOverDPM * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:           nre_alloc_s2l_mo(i,m,j) = nre_alloc_s2l_mo(i,m,j) + nre_allocveg_s2lrow(i,m,j) * oneOverDPM * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:           nre_alloc_r2l_mo(i,m,j) = nre_alloc_r2l_mo(i,m,j) + nre_allocveg_r2lrow(i,m,j) * oneOverDPM * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:            smfuncveg_mo_t(i,m) = smfuncveg_mo_t(i,m) + smfuncveg_mo(i,m,j) * fcancmxrow(i,m,j)
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          smfuncveg_mo_g(i) = smfuncveg_mo_g(i) + smfuncveg_mo_t(i,m) * FAREROT(i,m)
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:        call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_mo_g',timeStamp,'cVeg',[vgbiomas_mo_g(i)])
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          call writeOutput1D(lonLocalIndex,latLocalIndex,'smfuncveg_mo_g' ,timeStamp,'smfuncveg',[smfuncveg_mo_g(i)])
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:            call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_mo',timeStamp,'cVeg',[vgbiomas_mo(i,m,:)])
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:            call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_mo_t',timeStamp,'cVeg',[vgbiomas_mo_t(i,:)])
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_yr        =>ctem_yr%smfuncveg_yr,                    & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_yr_t        =>ctem_tile_yr%smfuncveg_yr_t,           & !< real, dimension(:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_lrow    => vrot%nallocveg_l,                         & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_srow    => vrot%nallocveg_s,                         & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_rrow    => vrot%nallocveg_r,                         & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_s2lrow=> vrot%nre_allocveg_s2l,                   & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_r2lrow=> vrot%nre_allocveg_r2l,                   & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_yr_g        =>ctem_grd_yr%smfuncveg_yr_g,            & !< real, dimension(:) :
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:        smfuncveg_yr(i,m,j) = smfuncveg_yr(i,m,j) + smfuncvegrow(i,m,j) * oneOverDPY
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          nalloc_l_yr(i,m,j) = nalloc_l_yr(i,m,j) + nallocveg_lrow(i,m,j) * oneOverDPY * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          nalloc_s_yr(i,m,j) = nalloc_s_yr(i,m,j) + nallocveg_srow(i,m,j) * oneOverDPY * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          nalloc_r_yr(i,m,j) = nalloc_r_yr(i,m,j) + nallocveg_rrow(i,m,j) * oneOverDPY * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          nre_alloc_s2l_yr(i,m,j) = nre_alloc_s2l_yr(i,m,j) + nre_allocveg_s2lrow(i,m,j) * oneOverDPY * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          nre_alloc_r2l_yr(i,m,j) = nre_alloc_r2l_yr(i,m,j) + nre_allocveg_r2lrow(i,m,j) * oneOverDPY * convertkgN
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          smfuncveg_yr_t(i,m) = smfuncveg_yr_t(i,m) + smfuncveg_yr(i,m,j) * fcancmxrow(i,m,j)
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:        smfuncveg_yr_g(i) = smfuncveg_yr_g(i) + smfuncveg_yr_t(i,m) * FAREROT(i,m)
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:      call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr_g',timeStamp,'cVeg',[vgbiomas_yr_g(i)])
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:        call writeOutput1D(lonLocalIndex,latLocalIndex,'smfuncveg_yr_g' ,timeStamp,'smfuncveg',[smfuncveg_yr_g(i)])
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr',timeStamp,'cVeg',[vgbiomas_yr(i,m,:)])
+./CanAM/external/CLASSIC/src/driver/prepareOutputs.f90:          call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr_t',timeStamp,'cVeg',[vgbiomas_yr_t(i,:)])
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                     nntchveg_l, nntchveg_s, nntchveg_r, nallocveg_l, nallocveg_s, & ! Out
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                     nallocveg_r, nresorpedveg_s, nresorpedveg_r, nre_allocveg_s2l, & ! Out
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                     nre_allocveg_r2l, bnf_nat, bnf_ant, nstress) ! Out
+./CanAM/external/CLASSIC/src/base/nallocate.f90:  real,intent(out),dimension(ilg,icc) :: nallocveg_l         !< nitrogen allocation to leaf for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/nallocate.f90:  real,intent(out),dimension(ilg,icc) :: nallocveg_s         !< nitrogen allocation to stem for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/nallocate.f90:  real,intent(out),dimension(ilg,icc) :: nallocveg_r         !< nitrogen allocation to root for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/nallocate.f90:  real,intent(out),dimension(ilg,icc) :: nre_allocveg_s2l    !< nitrogen from stem allocated to leaf during leaf onset for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/nallocate.f90:  real,intent(out),dimension(ilg,icc) :: nre_allocveg_r2l    !< nitrogen from root allocated to leaf during leaf onset for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/nallocate.f90:  real,dimension(ilg,icc) :: nre_allocveg_sr2l !< total nitrogen from stem and root allocated to leaf during leaf onset for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/nallocate.f90:        nallocveg_l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:        nallocveg_s(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:        nallocveg_r(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:        nre_allocveg_sr2l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:        nre_allocveg_s2l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:        nre_allocveg_r2l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                  nallocveg_l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                     nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                     nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                       nallocveg_s(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                       nallocveg_r(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                  nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                  nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                  nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                nallocveg_s(i,j) = 0.
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nallocveg_l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nallocveg_l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) 
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CanAM/external/CLASSIC/src/base/nallocate.f90:            nre_allocveg_sr2l(i,j) = re_alloc_sr2l(i,j) / c2n_lmin(sort(j))
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          .and. nre_allocveg_sr2l(i,j) * ns_s2sr <= nstemmass_ns(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          .and. nre_allocveg_sr2l(i,j) * ns_r2sr <= nrootmass_ns(i,j)) then
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j) * ns_s2sr
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j) * ns_r2sr
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          .and. nre_allocveg_sr2l(i,j) <= nstemmass_ns(i,j)) then
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          nre_allocveg_r2l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          .and. nre_allocveg_sr2l(i,j) <= nrootmass_ns(i,j)) then
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          nre_allocveg_s2l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          nre_allocveg_s2l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          nre_allocveg_r2l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                      nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                         nre_allocveg_sr2l(i,j) < nrootmass_ns(i,j)) then
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                         nre_allocveg_s2l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                         nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                         nre_allocveg_s2l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                         nre_allocveg_r2l(i,j) = 0.0
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                     nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+./CanAM/external/CLASSIC/src/base/nallocate.f90:        nntchveg_l(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          + nre_allocveg_r2l(i,j) - nresorpedveg_s(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:        nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:        nntchveg_r(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nntchveg_l(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          + nre_allocveg_r2l(i,j) - nresorpedveg_s(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nntchveg_r(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:       if ((ngleafmas_in(i,j) - ngleafmas(i,j) + nallocveg_l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:            + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nre_allocveg_s2l(i,j) = nstemmass(i,j)
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nntchveg_l(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          + nre_allocveg_r2l(i,j) - nresorpedveg_s(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nntchveg_r(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j)
+./CanAM/external/CLASSIC/src/base/nallocate.f90:       if ((nstemmass_in(i,j) - nstemmass(i,j) + nallocveg_s(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:            - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nre_allocveg_r2l(i,j) = nrootmass(i,j)
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nntchveg_l(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:                          + nre_allocveg_r2l(i,j) - nresorpedveg_s(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:              nntchveg_r(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:     if ((nrootmass_in(i,j) - nrootmass(i,j) + nallocveg_r(i,j) &
+./CanAM/external/CLASSIC/src/base/nallocate.f90:         - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) &
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: smfuncveg    !<
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: nallocveg_l            !< nitrogen allocation to leaves for individual PFTs(\f$g N/m^2 day\f$)
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: nallocveg_s            !< nitrogen allocation to stem for individual PFTs(\f$g N/m^2 day\f$)
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: nallocveg_r            !< nitrogen allocation to root for individual PFTs(\f$g N/m^2 day\f$)
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: nre_allocveg_s2l       !< reallocated N from S to L during leaf out period(\f$g N/m^2 day\f$)
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: nre_allocveg_r2l       !< reallocated N from R to L during leaf out period(\f$g N/m^2 day\f$)
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: smfuncveg  !<
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: nallocveg_l           !< nitrogen allocation to leaves for individual PFTs (\f$g N/m^2 day\f$)
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: nallocveg_s           !< nitrogen allocation to stem for individual PFTs (\f$g N/m^2 day\f$)
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: nallocveg_r           !< nitrogen allocation to root for individual PFTs (\f$g N/m^2 day\f$)
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: nre_allocveg_s2l      !< reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: nre_allocveg_r2l      !< reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    vrot%smfuncveg = 0.0
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    vrot%nallocveg_l = 0.0
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    vrot%nallocveg_s = 0.0
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    vrot%nallocveg_r = 0.0
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    vrot%nre_allocveg_s2l = 0.0
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    vrot%nre_allocveg_r2l = 0.0
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'smfuncveg ', vrot%smfuncveg
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_l ', vrot%nallocveg_l
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_s ', vrot%nallocveg_s
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_r ', vrot%nallocveg_r
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'nre_allocveg_s2l ', vrot%nre_allocveg_s2l
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'nre_allocveg_r2l ', vrot%nre_allocveg_r2l
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'smfuncveg ', vgat%smfuncveg
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_l ', vgat%nallocveg_l
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_s ', vgat%nallocveg_s
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_r ', vgat%nallocveg_r
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'nre_allocveg_s2l ', vgat%nre_allocveg_s2l
+./CanAM/external/CLASSIC/src/base/ctemStateVars.f90:    print *, 'nre_allocveg_r2l ', vgat%nre_allocveg_r2l
+./CanAM/external/CLASSIC/src/base/n_processes.f90:                       nallocveg_l, nallocveg_s, & ! Out
+./CanAM/external/CLASSIC/src/base/n_processes.f90:                       nallocveg_r, nresorpedveg_s, & ! Out
+./CanAM/external/CLASSIC/src/base/n_processes.f90:                       nresorpedveg_r, nre_allocveg_s2l, & ! Out
+./CanAM/external/CLASSIC/src/base/n_processes.f90:                       nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
+./CanAM/external/CLASSIC/src/base/n_processes.f90:  real,intent(out), dimension(ilg,icc) :: nallocveg_l      !< nitrogen allocation to leaf for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/n_processes.f90:  real,intent(out), dimension(ilg,icc) :: nallocveg_s      !< nitrogen allocation to stem for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/n_processes.f90:  real,intent(out), dimension(ilg,icc) :: nallocveg_r      !< nitrogen allocation to root for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/n_processes.f90:  real,intent(out), dimension(ilg,icc) :: nre_allocveg_s2l !< non-structural nitrogen reallocation from stem to leaf during leaf out, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/n_processes.f90:  real,intent(out), dimension(ilg,icc) :: nre_allocveg_r2l !< non-structural nitrogen reallocation from root to leaf during leaf out, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/n_processes.f90:                 nntchveg_l, nntchveg_s, nntchveg_r, nallocveg_l, nallocveg_s, & ! Out
+./CanAM/external/CLASSIC/src/base/n_processes.f90:                 nallocveg_r, nresorpedveg_s, nresorpedveg_r, nre_allocveg_s2l, & ! Out
+./CanAM/external/CLASSIC/src/base/n_processes.f90:                 nre_allocveg_r2l, bnf_nat, bnf_ant, nstress) ! Out
+./CanAM/external/CLASSIC/src/base/n_processes.f90:        nre_alloc_s2l(i) = nre_alloc_s2l(i) + nre_allocveg_s2l(i,j) * fcancmx(i,j)
+./CanAM/external/CLASSIC/src/base/n_processes.f90:        nre_alloc_r2l(i) = nre_alloc_r2l(i) + nre_allocveg_r2l(i,j) * fcancmx(i,j)
+./CanAM/external/CLASSIC/src/base/n_processes.f90:        nalloc_l(i) = nalloc_l(i) + nallocveg_l(i,j) * fcancmx(i,j)
+./CanAM/external/CLASSIC/src/base/n_processes.f90:        nalloc_s(i) = nalloc_s(i) + nallocveg_s(i,j) * fcancmx(i,j)
+./CanAM/external/CLASSIC/src/base/n_processes.f90:        nalloc_r(i) = nalloc_r(i) + nallocveg_r(i,j) * fcancmx(i,j)
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      smfuncvegrow      => vrot%smfuncveg,                & !< real, dimension(:,:,:) : 
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      nallocveg_lrow      => vrot%nallocveg_l,            & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      nallocveg_srow      => vrot%nallocveg_s,            & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      nallocveg_rrow      => vrot%nallocveg_r,            & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      nre_allocveg_s2lrow => vrot%nre_allocveg_s2l,       & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      nre_allocveg_r2lrow => vrot%nre_allocveg_r2l,       & !< real, dimension(:,:,:) :
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      smfuncveggat      => vgat%smfuncveg,                & !< real, dimension(:,:) : 
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      nallocveg_lgat      => vgat%nallocveg_l,            & !< real, dimension(:,:) : 
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      nallocveg_sgat      => vgat%nallocveg_s,            & !< real, dimension(:,:) : 
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      nallocveg_rgat      => vgat%nallocveg_r,            & !< real, dimension(:,:) : 
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      nre_allocveg_s2lgat => vgat%nre_allocveg_s2l,       & !< real, dimension(:,:) : 
+./CanAM/external/CLASSIC/src/base/mainCore.F90:      nre_allocveg_r2lgat => vgat%nre_allocveg_r2l,       & !< real, dimension(:,:) : 
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  burnfracgat, smfuncveggat, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nallocveg_lgat, nallocveg_sgat, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nallocveg_rgat, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nre_allocveg_s2lgat, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nre_allocveg_r2lgat, nleafns2sveggat, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  burnfracrow, smfuncvegrow, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nuptakevegrow, nallocveg_lrow, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nallocveg_srow, nallocveg_rrow, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nresorpedveg_rrow, nre_allocveg_s2lrow, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nre_allocveg_r2lrow, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  emit_cogat, emit_nmhcgat, smfuncveggat, &! Out (Secondary)
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nallocveg_lgat, &! Out
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nallocveg_sgat, nallocveg_rgat, &! Out
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nresorpedveg_rgat, nre_allocveg_s2lgat, &! Out
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                  nre_allocveg_r2lgat, &! Out
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                nallocveg_lrow, nallocveg_srow, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                nallocveg_rrow, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                nre_allocveg_s2lrow, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                nre_allocveg_r2lrow, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                nallocveg_lgat, nallocveg_sgat, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                nallocveg_rgat, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                nre_allocveg_s2lgat, &
+./CanAM/external/CLASSIC/src/base/mainCore.F90:                nre_allocveg_r2lgat, nleafns2sveggat, &
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:                   nuptakeveg_a_actl_no3, nuptakeveg, nallocveg_l, nallocveg_s, & ! Out
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:                   nallocveg_r, nresorpedveg_s, & ! Out
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:                   nresorpedveg_r, nre_allocveg_s2l, & ! Out
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:                   nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:    real,intent(out), dimension(ilg,icc) :: nallocveg_l      !< nitrogen allocation to leaf for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:    real,intent(out), dimension(ilg,icc) :: nallocveg_s      !< nitrogen allocation to stem for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:    real,intent(out), dimension(ilg,icc) :: nallocveg_r      !< nitrogen allocation to root for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:    real,intent(out), dimension(ilg,icc) :: nre_allocveg_s2l !< non-structural nitrogen reallocation from stem to leaf during leaf out, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:    real,intent(out), dimension(ilg,icc) :: nre_allocveg_r2l !< non-structural nitrogen reallocation from root to leaf during leaf out, \f$g N m^{-2} day^{-1}\f$
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:                       nuptakeveg_a_actl_no3, nuptakeveg, nallocveg_l, nallocveg_s, & ! Out
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:                       nallocveg_r, nresorpedveg_s, & ! Out
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:                       nresorpedveg_r, nre_allocveg_s2l, & ! Out
+./CanAM/external/CLASSIC/src/base/ctemDriver.F90:                       nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_lrow, nallocveg_srow, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_rrow, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_s2lrow, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_r2lrow, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_lgat, nallocveg_sgat, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_rgat, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_s2lgat, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_r2lgat, nleafns2sveggat, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                        burnfracgat(ilg), smfuncveggat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                        nallocveg_lgat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                        nallocveg_sgat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                        nallocveg_rgat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                        nre_allocveg_s2lgat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                        nre_allocveg_r2lgat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_lrow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_srow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_rrow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_s2lrow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_r2lrow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        smfuncvegrow(ilmos(k),jlmos(k),l) = smfuncveggat(k,l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_lrow(ilmos(k),jlmos(k),l) = nallocveg_lgat(k,l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_srow(ilmos(k),jlmos(k),l) = nallocveg_sgat(k,l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_rrow(ilmos(k),jlmos(k),l) = nallocveg_rgat(k,l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        nre_allocveg_s2lrow(ilmos(k),jlmos(k),l) = nre_allocveg_s2lgat(k,l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        nre_allocveg_r2lrow(ilmos(k),jlmos(k),l) = nre_allocveg_r2lgat(k,l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     burnfracgat, smfuncveggat, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_lgat, nallocveg_sgat, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_rgat, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_s2lgat, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_r2lgat, nleafns2sveggat, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     burnfracrow, smfuncvegrow, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nuptakevegrow, nallocveg_lrow, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_srow, nallocveg_rrow, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nresorpedveg_rrow, nre_allocveg_s2lrow, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_r2lrow, &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         burnfracgat(ilg), smfuncveggat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                        burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_lgat(ilg,icc), nallocveg_sgat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_rgat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_s2lgat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_r2lgat(ilg,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_lrow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_srow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_rrow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_s2lrow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_r2lrow(nlat,nmos,icc), &
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        smfuncveggat(k,l) = smfuncvegrow(ilmos(k),jlmos(k),l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_lgat(k,l) = nallocveg_lrow(ilmos(k),jlmos(k),l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_sgat(k,l) = nallocveg_srow(ilmos(k),jlmos(k),l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_rgat(k,l) = nallocveg_rrow(ilmos(k),jlmos(k),l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        nre_allocveg_s2lgat(k,l) = nre_allocveg_s2lrow(ilmos(k),jlmos(k),l)
+./CanAM/external/CLASSIC/src/base/ctemGatherScatter.f90:        nre_allocveg_r2lgat(k,l) = nre_allocveg_r2lrow(ilmos(k),jlmos(k),l)
+./CanAM/glue/phys_arrays.inc:  MKARR2DN(cvegrot,          cvegpat,              ILG,NTLD              , VEGT, Grid-averaged vegetation biomass [KgC/m2]                                              ,  p, 0, 0, )
+./CanAM/glue/phys_arrays.inc:  MKARR1DN(cvegrow,          cvegpak,              ILG                   , CVEG, Grid-averaged vegetation biomass [KgC/m2]                                              ,  p, 0, 0, )
+./CanAM/glue/phys_arrays.inc:  MKARR1DN(cvegtreerow,     cvegtreepak,           ILG                   , CVTR, Grid-averaged tree vegetation biomass for CMIP 7 [KgC/m2]                              ,  p, 0, 0, )
+./CanAM/glue/phys_arrays.inc:  MKARR1DN(cveggrassrow,    cveggrasspak,          ILG                   , CVGA, Grid-averaged grass vegetation biomass for CMIP 7 [KgC/m2]                             ,  p, 0, 0, )
+./CanAM/configs/CanAM6_YY050_AMIP/output_settings_full_cmorize: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/configs/CanAM6_YY050_AMIP/output_settings_monthly: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/configs/CanAM6_YY1_AMIP/output_settings_full_cmorize: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/configs/CanAM6_YY1_AMIP/output_settings_monthly: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/configs/CanAM6_YY1_dynMAM/output_settings_full_cmorize: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CanAM/configs/CanAM6_YY1_dynMAM/output_settings_monthly: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CLASSIC/configurationFiles/outputVariableDescriptors_peat.xml:            <shortName>cVeg</shortName>
+./CLASSIC/configurationFiles/outputVariableDescriptors.xml:            <shortName>cVeg</shortName>
+./CLASSIC/configurationFiles/outputVariableDescriptors.xml:            <standardName>smfuncveg</standardName>
+./CLASSIC/configurationFiles/outputVariableDescriptors.xml:            <shortName>smfuncveg</shortName>
+./CLASSIC/configurationFiles/outputVariableDescriptors.xml:                <nameInCode>smfuncveg_yr_g</nameInCode>
+./CLASSIC/configurationFiles/outputVariableDescriptors.xml:                <nameInCode>smfuncveg_mo_g</nameInCode>
+./CLASSIC/configurationFiles/outputVariableDescriptors_canada.xml:            <shortName>cVeg</shortName>
+./CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat,nmos,icc) :: smfuncveg_mo !<
+./CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat) :: smfuncveg_mo_g !<
+./CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat,nmos) :: smfuncveg_mo_t !<
+./CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat,nmos,icc) :: smfuncveg_yr !<
+./CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat) :: smfuncveg_yr_g !<
+./CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat) :: bnf_s_Cveg_yr_g  !<
+./CLASSIC/src/driver/ctemOutputVars.f90:    real, dimension(nlat,nmos) :: smfuncveg_yr_t !<
+./CLASSIC/src/driver/ctemOutputVars.f90:      ctem_grd_mo%smfuncveg_mo_g(i) = 0.0
+./CLASSIC/src/driver/ctemOutputVars.f90:        ctem_tile_mo%smfuncveg_mo_t(i,m) = 0.0
+./CLASSIC/src/driver/ctemOutputVars.f90:          ctem_mo%smfuncveg_mo(i,m,j) = 0.0
+./CLASSIC/src/driver/ctemOutputVars.f90:      ctem_grd_yr%smfuncveg_yr_g(i) = 0.0
+./CLASSIC/src/driver/ctemOutputVars.f90:        ctem_tile_yr%smfuncveg_yr_t(i,m) = 0.0
+./CLASSIC/src/driver/ctemOutputVars.f90:          ctem_yr%smfuncveg_yr(i,m,j) = 0.0
+./CLASSIC/src/driver/ctemOutputVars.f90:    print *, 'smfuncveg_mo ', ctem_mo%smfuncveg_mo
+./CLASSIC/src/driver/ctemOutputVars.f90:    print *, 'smfuncveg_mo_g ', ctem_grd_mo%smfuncveg_mo_g
+./CLASSIC/src/driver/ctemOutputVars.f90:    print *, 'smfuncveg_mo_t ', ctem_tile_mo%smfuncveg_mo_t
+./CLASSIC/src/driver/ctemOutputVars.f90:    print *, 'smfuncveg_yr ', ctem_yr%smfuncveg_yr
+./CLASSIC/src/driver/ctemOutputVars.f90:    print *, 'smfuncveg_yr_t ', ctem_tile_yr%smfuncveg_yr_t
+./CLASSIC/src/driver/prepareOutputs.f90:    real, dimension(nltest) :: smfuncveg_g     !<
+./CLASSIC/src/driver/prepareOutputs.f90:    real, dimension(nltest,nmtest) :: smfuncveg_t !<
+./CLASSIC/src/driver/prepareOutputs.f90:    smfuncvegrow      => vrot%smfuncveg,                      & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_lrow       => vrot%nallocveg_l,                 & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_srow       => vrot%nallocveg_s,                 & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_rrow       => vrot%nallocveg_r,                 & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_s2lrow  => vrot%nre_allocveg_s2l,            & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_r2lrow  => vrot%nre_allocveg_r2l,            & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    ailcb_g(:) = 0.0 ; tcanoacc_out_g(:) = 0.0 ; burnfrac_g(:) = 0.0 ; smfuncveg_g(:) = 0.0
+./CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_t(:,:) = 0.0
+./CLASSIC/src/driver/prepareOutputs.f90:          smfuncveg_t(i,m) = smfuncveg_t(i,m) + smfuncvegrow(i,m,j) * fcancmxrow(i,m,j)
+./CLASSIC/src/driver/prepareOutputs.f90:             nalloc_l_t(i,m) = nalloc_l_t(i,m) + nallocveg_lrow(i,m,j) * fcancmxrow(i,m,j) * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:             nalloc_s_t(i,m) = nalloc_s_t(i,m) + nallocveg_srow(i,m,j) * fcancmxrow(i,m,j) * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:             nalloc_r_t(i,m) = nalloc_r_t(i,m) + nallocveg_rrow(i,m,j) * fcancmxrow(i,m,j) * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:             nre_alloc_s2l_t(i,m) = nre_alloc_s2l_t(i,m) + nre_allocveg_s2lrow(i,m,j) * fcancmxrow(i,m,j) * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:             nre_alloc_r2l_t(i,m) = nre_alloc_r2l_t(i,m) + nre_allocveg_r2lrow(i,m,j) * fcancmxrow(i,m,j) * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:        smfuncveg_g(i) = smfuncveg_g(i) + smfuncveg_t(i,m) * FAREROT(i,m)
+./CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_mo          =>ctem_mo%smfuncveg_mo,                  & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_mo_t        =>ctem_tile_mo%smfuncveg_mo_t,           & !< real, dimension(:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_lrow           => vrot%nallocveg_l,                  & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_srow           => vrot%nallocveg_s,                  & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_rrow           => vrot%nallocveg_r,                  & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_s2lrow      => vrot%nre_allocveg_s2l,             & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_r2lrow      => vrot%nre_allocveg_r2l,             & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_mo_g      =>ctem_grd_mo%smfuncveg_mo_g,              & !< real, dimension(:) :
+./CLASSIC/src/driver/prepareOutputs.f90:        smfuncveg_mo(i,m,j) = smfuncveg_mo(i,m,j) + smfuncvegrow(i,m,j) * oneOverDPM
+./CLASSIC/src/driver/prepareOutputs.f90:           nalloc_l_mo(i,m,j) = nalloc_l_mo(i,m,j) + nallocveg_lrow(i,m,j) * oneOverDPM * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:           nalloc_s_mo(i,m,j) = nalloc_s_mo(i,m,j) + nallocveg_srow(i,m,j) * oneOverDPM * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:           nalloc_r_mo(i,m,j) = nalloc_r_mo(i,m,j) + nallocveg_rrow(i,m,j) * oneOverDPM * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:           nre_alloc_s2l_mo(i,m,j) = nre_alloc_s2l_mo(i,m,j) + nre_allocveg_s2lrow(i,m,j) * oneOverDPM * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:           nre_alloc_r2l_mo(i,m,j) = nre_alloc_r2l_mo(i,m,j) + nre_allocveg_r2lrow(i,m,j) * oneOverDPM * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:            smfuncveg_mo_t(i,m) = smfuncveg_mo_t(i,m) + smfuncveg_mo(i,m,j) * fcancmxrow(i,m,j)
+./CLASSIC/src/driver/prepareOutputs.f90:          smfuncveg_mo_g(i) = smfuncveg_mo_g(i) + smfuncveg_mo_t(i,m) * FAREROT(i,m)
+./CLASSIC/src/driver/prepareOutputs.f90:        call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_mo_g',timeStamp,'cVeg',[vgbiomas_mo_g(i)])
+./CLASSIC/src/driver/prepareOutputs.f90:          call writeOutput1D(lonLocalIndex,latLocalIndex,'smfuncveg_mo_g' ,timeStamp,'smfuncveg',[smfuncveg_mo_g(i)])
+./CLASSIC/src/driver/prepareOutputs.f90:            call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_mo',timeStamp,'cVeg',[vgbiomas_mo(i,m,:)])
+./CLASSIC/src/driver/prepareOutputs.f90:            call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_mo_t',timeStamp,'cVeg',[vgbiomas_mo_t(i,:)])
+./CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_yr        =>ctem_yr%smfuncveg_yr,                    & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_yr_t        =>ctem_tile_yr%smfuncveg_yr_t,           & !< real, dimension(:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    smfuncvegrow      => vrot%smfuncveg,                           & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_lrow    => vrot%nallocveg_l,                         & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_srow    => vrot%nallocveg_s,                         & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nallocveg_rrow    => vrot%nallocveg_r,                         & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_s2lrow=> vrot%nre_allocveg_s2l,                   & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    nre_allocveg_r2lrow=> vrot%nre_allocveg_r2l,                   & !< real, dimension(:,:,:) :
+./CLASSIC/src/driver/prepareOutputs.f90:    smfuncveg_yr_g        =>ctem_grd_yr%smfuncveg_yr_g,            & !< real, dimension(:) :
+./CLASSIC/src/driver/prepareOutputs.f90:        smfuncveg_yr(i,m,j) = smfuncveg_yr(i,m,j) + smfuncvegrow(i,m,j) * oneOverDPY
+./CLASSIC/src/driver/prepareOutputs.f90:          nalloc_l_yr(i,m,j) = nalloc_l_yr(i,m,j) + nallocveg_lrow(i,m,j) * oneOverDPY * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:          nalloc_s_yr(i,m,j) = nalloc_s_yr(i,m,j) + nallocveg_srow(i,m,j) * oneOverDPY * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:          nalloc_r_yr(i,m,j) = nalloc_r_yr(i,m,j) + nallocveg_rrow(i,m,j) * oneOverDPY * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:          nre_alloc_s2l_yr(i,m,j) = nre_alloc_s2l_yr(i,m,j) + nre_allocveg_s2lrow(i,m,j) * oneOverDPY * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:          nre_alloc_r2l_yr(i,m,j) = nre_alloc_r2l_yr(i,m,j) + nre_allocveg_r2lrow(i,m,j) * oneOverDPY * convertkgN
+./CLASSIC/src/driver/prepareOutputs.f90:          smfuncveg_yr_t(i,m) = smfuncveg_yr_t(i,m) + smfuncveg_yr(i,m,j) * fcancmxrow(i,m,j)
+./CLASSIC/src/driver/prepareOutputs.f90:        smfuncveg_yr_g(i) = smfuncveg_yr_g(i) + smfuncveg_yr_t(i,m) * FAREROT(i,m)
+./CLASSIC/src/driver/prepareOutputs.f90:      call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr_g',timeStamp,'cVeg',[vgbiomas_yr_g(i)])
+./CLASSIC/src/driver/prepareOutputs.f90:        call writeOutput1D(lonLocalIndex,latLocalIndex,'smfuncveg_yr_g' ,timeStamp,'smfuncveg',[smfuncveg_yr_g(i)])
+./CLASSIC/src/driver/prepareOutputs.f90:          call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr',timeStamp,'cVeg',[vgbiomas_yr(i,m,:)])
+./CLASSIC/src/driver/prepareOutputs.f90:          call writeOutput1D(lonLocalIndex,latLocalIndex,'vgbiomas_yr_t',timeStamp,'cVeg',[vgbiomas_yr_t(i,:)])
+./CLASSIC/src/base/nallocate.f90:                     nntchveg_l, nntchveg_s, nntchveg_r, nallocveg_l, nallocveg_s, & ! Out
+./CLASSIC/src/base/nallocate.f90:                     nallocveg_r, nresorpedveg_s, nresorpedveg_r, nre_allocveg_s2l, & ! Out
+./CLASSIC/src/base/nallocate.f90:                     nre_allocveg_r2l, bnf_nat, bnf_ant, nstress) ! Out
+./CLASSIC/src/base/nallocate.f90:  real,intent(out),dimension(ilg,icc) :: nallocveg_l         !< nitrogen allocation to leaf for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/nallocate.f90:  real,intent(out),dimension(ilg,icc) :: nallocveg_s         !< nitrogen allocation to stem for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/nallocate.f90:  real,intent(out),dimension(ilg,icc) :: nallocveg_r         !< nitrogen allocation to root for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/nallocate.f90:  real,intent(out),dimension(ilg,icc) :: nre_allocveg_s2l    !< nitrogen from stem allocated to leaf during leaf onset for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/nallocate.f90:  real,intent(out),dimension(ilg,icc) :: nre_allocveg_r2l    !< nitrogen from root allocated to leaf during leaf onset for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/nallocate.f90:  real,dimension(ilg,icc) :: nre_allocveg_sr2l !< total nitrogen from stem and root allocated to leaf during leaf onset for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/nallocate.f90:        nallocveg_l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:        nallocveg_s(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:        nallocveg_r(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:        nre_allocveg_sr2l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:        nre_allocveg_s2l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:        nre_allocveg_r2l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                  nallocveg_l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                     nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CLASSIC/src/base/nallocate.f90:                     nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CLASSIC/src/base/nallocate.f90:                       nallocveg_s(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                       nallocveg_r(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                  nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CLASSIC/src/base/nallocate.f90:                  nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CLASSIC/src/base/nallocate.f90:                  nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CLASSIC/src/base/nallocate.f90:                nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CLASSIC/src/base/nallocate.f90:                nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CLASSIC/src/base/nallocate.f90:                nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CLASSIC/src/base/nallocate.f90:                nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CLASSIC/src/base/nallocate.f90:                nallocveg_s(i,j) = 0.
+./CLASSIC/src/base/nallocate.f90:                nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) &
+./CLASSIC/src/base/nallocate.f90:                      nallocveg_l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                      nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CLASSIC/src/base/nallocate.f90:                      nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CLASSIC/src/base/nallocate.f90:                      nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CLASSIC/src/base/nallocate.f90:                      nallocveg_s(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CLASSIC/src/base/nallocate.f90:                      nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CLASSIC/src/base/nallocate.f90:                      nallocveg_l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                      nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) 
+./CLASSIC/src/base/nallocate.f90:                      nallocveg_l(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CLASSIC/src/base/nallocate.f90:                      nallocveg_r(i,j) = (nuptakeveg_nh4(i,j) + nuptakeveg_no3(i,j) + bnf_nat(i,j) + bnf_ant(i,j)) & 
+./CLASSIC/src/base/nallocate.f90:            nre_allocveg_sr2l(i,j) = re_alloc_sr2l(i,j) / c2n_lmin(sort(j))
+./CLASSIC/src/base/nallocate.f90:                          .and. nre_allocveg_sr2l(i,j) * ns_s2sr <= nstemmass_ns(i,j) &
+./CLASSIC/src/base/nallocate.f90:                          .and. nre_allocveg_sr2l(i,j) * ns_r2sr <= nrootmass_ns(i,j)) then
+./CLASSIC/src/base/nallocate.f90:                          nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j) * ns_s2sr
+./CLASSIC/src/base/nallocate.f90:                          nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j) * ns_r2sr
+./CLASSIC/src/base/nallocate.f90:                          .and. nre_allocveg_sr2l(i,j) <= nstemmass_ns(i,j)) then
+./CLASSIC/src/base/nallocate.f90:                          nre_allocveg_s2l(i,j) = nre_allocveg_sr2l(i,j)
+./CLASSIC/src/base/nallocate.f90:                          nre_allocveg_r2l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                          .and. nre_allocveg_sr2l(i,j) <= nrootmass_ns(i,j)) then
+./CLASSIC/src/base/nallocate.f90:                          nre_allocveg_s2l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                          nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
+./CLASSIC/src/base/nallocate.f90:                          nre_allocveg_s2l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                          nre_allocveg_r2l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                      nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+./CLASSIC/src/base/nallocate.f90:                         nre_allocveg_sr2l(i,j) < nrootmass_ns(i,j)) then
+./CLASSIC/src/base/nallocate.f90:                         nre_allocveg_s2l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                         nre_allocveg_r2l(i,j) = nre_allocveg_sr2l(i,j)
+./CLASSIC/src/base/nallocate.f90:                         nre_allocveg_s2l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                         nre_allocveg_r2l(i,j) = 0.0
+./CLASSIC/src/base/nallocate.f90:                     nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+./CLASSIC/src/base/nallocate.f90:        nntchveg_l(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:                          + nre_allocveg_r2l(i,j) - nresorpedveg_s(i,j) &
+./CLASSIC/src/base/nallocate.f90:        nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:        nntchveg_r(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:              nntchveg_l(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:                          + nre_allocveg_r2l(i,j) - nresorpedveg_s(i,j) &
+./CLASSIC/src/base/nallocate.f90:              nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:              nntchveg_r(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:       if ((ngleafmas_in(i,j) - ngleafmas(i,j) + nallocveg_l(i,j) &
+./CLASSIC/src/base/nallocate.f90:            + nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:              nre_allocveg_s2l(i,j) = nstemmass(i,j)
+./CLASSIC/src/base/nallocate.f90:              nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+./CLASSIC/src/base/nallocate.f90:              nntchveg_l(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:                          + nre_allocveg_r2l(i,j) - nresorpedveg_s(i,j) &
+./CLASSIC/src/base/nallocate.f90:              nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:              nntchveg_r(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:              nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j)
+./CLASSIC/src/base/nallocate.f90:       if ((nstemmass_in(i,j) - nstemmass(i,j) + nallocveg_s(i,j) &
+./CLASSIC/src/base/nallocate.f90:            - nre_allocveg_s2l(i,j) + nresorpedveg_s(i,j) &
+./CLASSIC/src/base/nallocate.f90:              nre_allocveg_r2l(i,j) = nrootmass(i,j)
+./CLASSIC/src/base/nallocate.f90:              nre_allocveg_sr2l(i,j) = nre_allocveg_s2l(i,j) + nre_allocveg_r2l(i,j)
+./CLASSIC/src/base/nallocate.f90:              nntchveg_l(i,j) = nallocveg_l(i,j) + nre_allocveg_s2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:                          + nre_allocveg_r2l(i,j) - nresorpedveg_s(i,j) &
+./CLASSIC/src/base/nallocate.f90:              nntchveg_s(i,j) = nallocveg_s(i,j) - nre_allocveg_s2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:              nntchveg_r(i,j) = nallocveg_r(i,j) - nre_allocveg_r2l(i,j) &
+./CLASSIC/src/base/nallocate.f90:     if ((nrootmass_in(i,j) - nrootmass(i,j) + nallocveg_r(i,j) &
+./CLASSIC/src/base/nallocate.f90:         - nre_allocveg_r2l(i,j) + nresorpedveg_r(i,j) &
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: smfuncveg    !<
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: nallocveg_l            !< nitrogen allocation to leaves for individual PFTs(\f$g N/m^2 day\f$)
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: nallocveg_s            !< nitrogen allocation to stem for individual PFTs(\f$g N/m^2 day\f$)
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: nallocveg_r            !< nitrogen allocation to root for individual PFTs(\f$g N/m^2 day\f$)
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: nre_allocveg_s2l       !< reallocated N from S to L during leaf out period(\f$g N/m^2 day\f$)
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(nlat,nmos,icc) :: nre_allocveg_r2l       !< reallocated N from R to L during leaf out period(\f$g N/m^2 day\f$)
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: smfuncveg  !<
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: nallocveg_l           !< nitrogen allocation to leaves for individual PFTs (\f$g N/m^2 day\f$)
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: nallocveg_s           !< nitrogen allocation to stem for individual PFTs (\f$g N/m^2 day\f$)
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: nallocveg_r           !< nitrogen allocation to root for individual PFTs (\f$g N/m^2 day\f$)
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: nre_allocveg_s2l      !< reallocated N from S to L during leaf out period (\f$g N/m^2 day\f$)
+./CLASSIC/src/base/ctemStateVars.f90:    real, dimension(ilg,icc) :: nre_allocveg_r2l      !< reallocated N from R to L during leaf out period (\f$g N/m^2 day\f$)
+./CLASSIC/src/base/ctemStateVars.f90:    vrot%smfuncveg = 0.0
+./CLASSIC/src/base/ctemStateVars.f90:    vrot%nallocveg_l = 0.0
+./CLASSIC/src/base/ctemStateVars.f90:    vrot%nallocveg_s = 0.0
+./CLASSIC/src/base/ctemStateVars.f90:    vrot%nallocveg_r = 0.0
+./CLASSIC/src/base/ctemStateVars.f90:    vrot%nre_allocveg_s2l = 0.0
+./CLASSIC/src/base/ctemStateVars.f90:    vrot%nre_allocveg_r2l = 0.0
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'smfuncveg ', vrot%smfuncveg
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_l ', vrot%nallocveg_l
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_s ', vrot%nallocveg_s
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_r ', vrot%nallocveg_r
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'nre_allocveg_s2l ', vrot%nre_allocveg_s2l
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'nre_allocveg_r2l ', vrot%nre_allocveg_r2l
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'smfuncveg ', vgat%smfuncveg
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_l ', vgat%nallocveg_l
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_s ', vgat%nallocveg_s
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'nallocveg_r ', vgat%nallocveg_r
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'nre_allocveg_s2l ', vgat%nre_allocveg_s2l
+./CLASSIC/src/base/ctemStateVars.f90:    print *, 'nre_allocveg_r2l ', vgat%nre_allocveg_r2l
+./CLASSIC/src/base/n_processes.f90:                       nallocveg_l, nallocveg_s, & ! Out
+./CLASSIC/src/base/n_processes.f90:                       nallocveg_r, nresorpedveg_s, & ! Out
+./CLASSIC/src/base/n_processes.f90:                       nresorpedveg_r, nre_allocveg_s2l, & ! Out
+./CLASSIC/src/base/n_processes.f90:                       nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
+./CLASSIC/src/base/n_processes.f90:  real,intent(out), dimension(ilg,icc) :: nallocveg_l      !< nitrogen allocation to leaf for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/n_processes.f90:  real,intent(out), dimension(ilg,icc) :: nallocveg_s      !< nitrogen allocation to stem for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/n_processes.f90:  real,intent(out), dimension(ilg,icc) :: nallocveg_r      !< nitrogen allocation to root for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/n_processes.f90:  real,intent(out), dimension(ilg,icc) :: nre_allocveg_s2l !< non-structural nitrogen reallocation from stem to leaf during leaf out, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/n_processes.f90:  real,intent(out), dimension(ilg,icc) :: nre_allocveg_r2l !< non-structural nitrogen reallocation from root to leaf during leaf out, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/n_processes.f90:                 nntchveg_l, nntchveg_s, nntchveg_r, nallocveg_l, nallocveg_s, & ! Out
+./CLASSIC/src/base/n_processes.f90:                 nallocveg_r, nresorpedveg_s, nresorpedveg_r, nre_allocveg_s2l, & ! Out
+./CLASSIC/src/base/n_processes.f90:                 nre_allocveg_r2l, bnf_nat, bnf_ant, nstress) ! Out
+./CLASSIC/src/base/n_processes.f90:        nre_alloc_s2l(i) = nre_alloc_s2l(i) + nre_allocveg_s2l(i,j) * fcancmx(i,j)
+./CLASSIC/src/base/n_processes.f90:        nre_alloc_r2l(i) = nre_alloc_r2l(i) + nre_allocveg_r2l(i,j) * fcancmx(i,j)
+./CLASSIC/src/base/n_processes.f90:        nalloc_l(i) = nalloc_l(i) + nallocveg_l(i,j) * fcancmx(i,j)
+./CLASSIC/src/base/n_processes.f90:        nalloc_s(i) = nalloc_s(i) + nallocveg_s(i,j) * fcancmx(i,j)
+./CLASSIC/src/base/n_processes.f90:        nalloc_r(i) = nalloc_r(i) + nallocveg_r(i,j) * fcancmx(i,j)
+./CLASSIC/src/base/mainCore.F90:      smfuncvegrow      => vrot%smfuncveg,                & !< real, dimension(:,:,:) : 
+./CLASSIC/src/base/mainCore.F90:      nallocveg_lrow      => vrot%nallocveg_l,            & !< real, dimension(:,:,:) :
+./CLASSIC/src/base/mainCore.F90:      nallocveg_srow      => vrot%nallocveg_s,            & !< real, dimension(:,:,:) :
+./CLASSIC/src/base/mainCore.F90:      nallocveg_rrow      => vrot%nallocveg_r,            & !< real, dimension(:,:,:) :
+./CLASSIC/src/base/mainCore.F90:      nre_allocveg_s2lrow => vrot%nre_allocveg_s2l,       & !< real, dimension(:,:,:) :
+./CLASSIC/src/base/mainCore.F90:      nre_allocveg_r2lrow => vrot%nre_allocveg_r2l,       & !< real, dimension(:,:,:) :
+./CLASSIC/src/base/mainCore.F90:      smfuncveggat      => vgat%smfuncveg,                & !< real, dimension(:,:) : 
+./CLASSIC/src/base/mainCore.F90:      nallocveg_lgat      => vgat%nallocveg_l,            & !< real, dimension(:,:) : 
+./CLASSIC/src/base/mainCore.F90:      nallocveg_sgat      => vgat%nallocveg_s,            & !< real, dimension(:,:) : 
+./CLASSIC/src/base/mainCore.F90:      nallocveg_rgat      => vgat%nallocveg_r,            & !< real, dimension(:,:) : 
+./CLASSIC/src/base/mainCore.F90:      nre_allocveg_s2lgat => vgat%nre_allocveg_s2l,       & !< real, dimension(:,:) : 
+./CLASSIC/src/base/mainCore.F90:      nre_allocveg_r2lgat => vgat%nre_allocveg_r2l,       & !< real, dimension(:,:) : 
+./CLASSIC/src/base/mainCore.F90:                  burnfracgat, smfuncveggat, &
+./CLASSIC/src/base/mainCore.F90:                  nallocveg_lgat, nallocveg_sgat, &
+./CLASSIC/src/base/mainCore.F90:                  nallocveg_rgat, &
+./CLASSIC/src/base/mainCore.F90:                  nre_allocveg_s2lgat, &
+./CLASSIC/src/base/mainCore.F90:                  nre_allocveg_r2lgat, nleafns2sveggat, &
+./CLASSIC/src/base/mainCore.F90:                  burnfracrow, smfuncvegrow, &
+./CLASSIC/src/base/mainCore.F90:                  nuptakevegrow, nallocveg_lrow, &
+./CLASSIC/src/base/mainCore.F90:                  nallocveg_srow, nallocveg_rrow, &
+./CLASSIC/src/base/mainCore.F90:                  nresorpedveg_rrow, nre_allocveg_s2lrow, &
+./CLASSIC/src/base/mainCore.F90:                  nre_allocveg_r2lrow, &
+./CLASSIC/src/base/mainCore.F90:                  emit_cogat, emit_nmhcgat, smfuncveggat, &! Out (Secondary)
+./CLASSIC/src/base/mainCore.F90:                  nallocveg_lgat, &! Out
+./CLASSIC/src/base/mainCore.F90:                  nallocveg_sgat, nallocveg_rgat, &! Out
+./CLASSIC/src/base/mainCore.F90:                  nresorpedveg_rgat, nre_allocveg_s2lgat, &! Out
+./CLASSIC/src/base/mainCore.F90:                  nre_allocveg_r2lgat, &! Out
+./CLASSIC/src/base/mainCore.F90:                burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+./CLASSIC/src/base/mainCore.F90:                nallocveg_lrow, nallocveg_srow, &
+./CLASSIC/src/base/mainCore.F90:                nallocveg_rrow, &
+./CLASSIC/src/base/mainCore.F90:                nre_allocveg_s2lrow, &
+./CLASSIC/src/base/mainCore.F90:                nre_allocveg_r2lrow, &
+./CLASSIC/src/base/mainCore.F90:                burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+./CLASSIC/src/base/mainCore.F90:                nallocveg_lgat, nallocveg_sgat, &
+./CLASSIC/src/base/mainCore.F90:                nallocveg_rgat, &
+./CLASSIC/src/base/mainCore.F90:                nre_allocveg_s2lgat, &
+./CLASSIC/src/base/mainCore.F90:                nre_allocveg_r2lgat, nleafns2sveggat, &
+./CLASSIC/src/base/ctemDriver.F90:                   nuptakeveg_a_actl_no3, nuptakeveg, nallocveg_l, nallocveg_s, & ! Out
+./CLASSIC/src/base/ctemDriver.F90:                   nallocveg_r, nresorpedveg_s, & ! Out
+./CLASSIC/src/base/ctemDriver.F90:                   nresorpedveg_r, nre_allocveg_s2l, & ! Out
+./CLASSIC/src/base/ctemDriver.F90:                   nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
+./CLASSIC/src/base/ctemDriver.F90:    real,intent(out), dimension(ilg,icc) :: nallocveg_l      !< nitrogen allocation to leaf for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/ctemDriver.F90:    real,intent(out), dimension(ilg,icc) :: nallocveg_s      !< nitrogen allocation to stem for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/ctemDriver.F90:    real,intent(out), dimension(ilg,icc) :: nallocveg_r      !< nitrogen allocation to root for each PFT, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/ctemDriver.F90:    real,intent(out), dimension(ilg,icc) :: nre_allocveg_s2l !< non-structural nitrogen reallocation from stem to leaf during leaf out, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/ctemDriver.F90:    real,intent(out), dimension(ilg,icc) :: nre_allocveg_r2l !< non-structural nitrogen reallocation from root to leaf during leaf out, \f$g N m^{-2} day^{-1}\f$
+./CLASSIC/src/base/ctemDriver.F90:                       nuptakeveg_a_actl_no3, nuptakeveg, nallocveg_l, nallocveg_s, & ! Out
+./CLASSIC/src/base/ctemDriver.F90:                       nallocveg_r, nresorpedveg_s, & ! Out
+./CLASSIC/src/base/ctemDriver.F90:                       nresorpedveg_r, nre_allocveg_s2l, & ! Out
+./CLASSIC/src/base/ctemDriver.F90:                       nre_allocveg_r2l, nleafns2sveg, nstemns2sveg, & ! Out
+./CLASSIC/src/base/ctemGatherScatter.f90:                     burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_lrow, nallocveg_srow, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_rrow, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_s2lrow, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_r2lrow, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_lgat, nallocveg_sgat, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_rgat, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_s2lgat, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_r2lgat, nleafns2sveggat, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                        burnfracgat(ilg), smfuncveggat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                        nallocveg_lgat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                        nallocveg_sgat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                        nallocveg_rgat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                        nre_allocveg_s2lgat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                        nre_allocveg_r2lgat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_lrow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_srow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_rrow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_s2lrow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_r2lrow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:        smfuncvegrow(ilmos(k),jlmos(k),l) = smfuncveggat(k,l)
+./CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_lrow(ilmos(k),jlmos(k),l) = nallocveg_lgat(k,l)
+./CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_srow(ilmos(k),jlmos(k),l) = nallocveg_sgat(k,l)
+./CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_rrow(ilmos(k),jlmos(k),l) = nallocveg_rgat(k,l)
+./CLASSIC/src/base/ctemGatherScatter.f90:        nre_allocveg_s2lrow(ilmos(k),jlmos(k),l) = nre_allocveg_s2lgat(k,l)
+./CLASSIC/src/base/ctemGatherScatter.f90:        nre_allocveg_r2lrow(ilmos(k),jlmos(k),l) = nre_allocveg_r2lgat(k,l)
+./CLASSIC/src/base/ctemGatherScatter.f90:                     burnfracgat, smfuncveggat, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_lgat, nallocveg_sgat, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_rgat, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_s2lgat, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_r2lgat, nleafns2sveggat, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     burnfracrow, smfuncvegrow, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nuptakevegrow, nallocveg_lrow, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nallocveg_srow, nallocveg_rrow, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nresorpedveg_rrow, nre_allocveg_s2lrow, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                     nre_allocveg_r2lrow, &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         burnfracgat(ilg), smfuncveggat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                        burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_lgat(ilg,icc), nallocveg_sgat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_rgat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_s2lgat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_r2lgat(ilg,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_lrow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_srow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nallocveg_rrow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_s2lrow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:                         nre_allocveg_r2lrow(nlat,nmos,icc), &
+./CLASSIC/src/base/ctemGatherScatter.f90:        smfuncveggat(k,l) = smfuncvegrow(ilmos(k),jlmos(k),l)
+./CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_lgat(k,l) = nallocveg_lrow(ilmos(k),jlmos(k),l)
+./CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_sgat(k,l) = nallocveg_srow(ilmos(k),jlmos(k),l)
+./CLASSIC/src/base/ctemGatherScatter.f90:        nallocveg_rgat(k,l) = nallocveg_rrow(ilmos(k),jlmos(k),l)
+./CLASSIC/src/base/ctemGatherScatter.f90:        nre_allocveg_s2lgat(k,l) = nre_allocveg_s2lrow(ilmos(k),jlmos(k),l)
+./CLASSIC/src/base/ctemGatherScatter.f90:        nre_allocveg_r2lgat(k,l) = nre_allocveg_r2lrow(ilmos(k),jlmos(k),l)
+./CanDIAG/canproc/config/cmip/cmip6/Lmon.yaml:  - CVEG:
+./CanDIAG/canproc/config/cmip/cmip6/Lmon.yaml:      rename: cVeg
+./CanDIAG/canproc/config/cmip/cmip7/Lmon.yaml:  - CVEG:
+./CanDIAG/canproc/config/cmip/cmip7/Lmon.yaml:      rename: cVeg
+./CanDIAG/classic_rtd/rtd.json:    "CVEG" : 
+./CanDIAG/classic_rtd/rtd.json:            "CVEG_global_sum":{
+./CanDIAG/classic_rtd/rtd.json:            "CVEG_global_sum_last_day":{
+./CanDIAG/classic_rtd/rtd.json:    "CHUM,CVEG,CDEB,CPRD" : 
+./CanDIAG/classic_rtd/rtd.json:            "CVEG_CHUM_CDEB_CPRD_global_sum_of_first_day_of_year":{
+./CanDIAG/classic_rtd/rtd.json:    "CVEG,CHUM,CDEB,CPRD" : 
+./CanDIAG/classic_rtd/rtd.json:            "CVEG_CHUM_CDEB_CPRD_global_sum_of_last_day_of_year":{
+./CanDIAG/classic_rtd/rtd_categories.json:        "pools":["CBRN","CLND","CVEG","CDEB","CHUM","CLAI","CPRD","CHUM,CVEG,CDEB,CPRD","CVEG,CHUM,CDEB,CPRD"],
+./CanDIAG/classic_rtd/rtd_post_processing.json:        "variables": ["annual_CVEG_CHUM_CDEB_CPRD_global_sum_of_last_day_of_year","annual_CVEG_CHUM_CDEB_CPRD_global_sum_of_first_day_of_year","annual_CFNB_global_sum"], 
+./CanDIAG/classic_rtd/rtd_post_processing.json:        "variables": ["annual_CVEG_CHUM_CDEB_CPRD_global_sum_of_last_day_of_year","annual_CVEG_CHUM_CDEB_CPRD_global_sum_of_first_day_of_year"], 
+./CanDIAG/classic_rtd/rtd_post_processing.json:    "annual_CVEG_NVEG_ratio_of_global_sums" :
+./CanDIAG/classic_rtd/rtd_post_processing.json:        "variables": ["annual_CVEG_global_sum","annual_NVEG_global_sum"],
+./CanDIAG/classic_rtd/rtd_post_processing.json:        "description":"C:N ratio of vegetation pool (CVEG/NVEG)",
+./CanDIAG/classic_rtd/rtd_post_processing.json:        "comment":"C:N ratio of vegetation calculated using CVEG and NVEG.",
+./CanDIAG/diag4/tmstats.sh:      varinst="CVEG CDEB CHUM CLAI CVGL CVGS CVGR WFRA CURF BRFR C3CR C4CR \
+./CanDIAG/diag4/tmstats.sh:      vars="CVEG CDEB CHUM"
+./CanDIAG/diag4/rtdiag74.sh:      echo "C*SELECT   STEP         0 999999999    1     -900199999 NAME CVEG" | ccc select tm$mon1 cveg_tm || true
+./CanDIAG/diag4/rtdiag74.sh:      # CVEG must exist for CarbL=on
+./CanDIAG/diag4/rtdiag74.sh:      if [ -s cveg_tm ] ; then
+./CanDIAG/diag4/rtdiag74.sh:        release cveg_tm
+./CanDIAG/diag4/rtdiag74.sh:      tmvars="$tmvars CVEG CDEB CHUM CFNP CFNE CFRV CFGP CFNB CFLV CFLD CFLH CFRH CFHT CFLF CFRD CFFD CFFV CBRN WFRA CH4H CH4N CW1D CW2D CLAI"
+./CanDIAG/diag4/rtdiag74.sh:# ------------------------------------ CVEG year end vegetation
+./CanDIAG/diag4/rtdiag74.sh:        x="CVEG"
+./CanDIAG/diag4/rtdiag74.sh:NEWNAM     CVEG" >> ic.xsave_ann
+./CanDIAG/diag4/rtdiag_nc.sh:      ctm_vars="CVEG CDEB CHUM CFNP CFNE CFRV CFGP CFNB CFLV CFLD CFLH CFRH CFHT CFLF CFRD CFFD CFFV CBRN WFRA CH4H CH4N CW1D CW2D CLAI"
+./CanDIAG/diag4/rtdiag_nc.sh:      echo "C*SELECT   STEP         0 999999999    1     -900199999 NAME CVEG" | ccc select tm$mon1 cveg_tm || true
+./CanDIAG/diag4/rtdiag_nc.sh:      # CVEG must exist for CarbL=on
+./CanDIAG/diag4/rtdiag_nc.sh:      if [ -s cveg_tm ] ; then
+./CanDIAG/diag4/rtdiag_nc.sh:        release cveg_tm
+./CanDIAG/diag4/rtdiag_nc.sh:      tmvars="$tmvars CVEG CDEB CHUM CFNP CFNE CFRV CFGP CFNB CFLV CFLD CFLH CFRH CFHT CFLF CFRD CFFD CFFV CBRN WFRA CH4H CH4N CW1D CW2D CLAI"
+./CanDIAG/diag4/rtdiag_nc.sh:# ------------------------------------ CVEG year end vegetation
+./CanDIAG/diag4/rtdiag_nc.sh:        x="CVEG"
+./CanDIAG/diag4/rtdiag_nc.sh:NEWNAM     CVEG" >> ic.xsave_ann
+./CanDIAG/diag4/plot_rtdiag62.dk:      CarbL_fields="CVEG CDEB CHUM CFNP CFNE CFRV CFGP CFNB CFLV CFLD CFLH CFRH CFHT CFLF CFRD CFFD CFFV CBRN";
+./CanDIAG/diag4/plot_rtdiag62.dk:if [ -s ts1_CVEG ] ; then
+./CanDIAG/diag4/plot_rtdiag62.dk:  rmerge tsall ts[1-9]_CVEG
+./CONFIG/imsi-config/models/atm/CanAM6_YY050_AMIP/output_settings_full_cmorize: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CONFIG/imsi-config/models/atm/CanAM6_YY050_AMIP/output_settings_monthly: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CONFIG/imsi-config/models/atm/CanAM6_YY1_AMIP/output_settings_full_cmorize: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CONFIG/imsi-config/models/atm/CanAM6_YY1_AMIP/output_settings_monthly: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CONFIG/imsi-config/models/atm/CanAM6_YY1_dynMAM/output_settings_full_cmorize: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CONFIG/imsi-config/models/atm/CanAM6_YY1_dynMAM/output_settings_monthly: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CONFIG/COMMON/namelists/AGCM/output_settings_full_cmorize: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CONFIG/COMMON/namelists/AGCM/output_settings_monthly: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./imsi-config/models/atm/CanAM6_YY050_AMIP/output_settings_full_cmorize: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./imsi-config/models/atm/CanAM6_YY050_AMIP/output_settings_monthly: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./imsi-config/models/atm/CanAM6_YY1_AMIP/output_settings_full_cmorize: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./imsi-config/models/atm/CanAM6_YY1_AMIP/output_settings_monthly: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./imsi-config/models/atm/CanAM6_YY1_dynMAM/output_settings_full_cmorize: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./imsi-config/models/atm/CanAM6_YY1_dynMAM/output_settings_monthly: sortie_p([CVEG,CDEB,CHUM,CLAI,CFNP,CFNE,CFRV,CFGP,CFNB,CFFV,CFFD,
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Emon.json:    "CCCma TS var name": "cVegGrass",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Emon.json:    "CCCma TS var name": "cVegShrub",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Emon.json:    "CCCma TS var name": "cVegTree",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanPROC/CanESM5/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "cVegLut",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Emon.json:        "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Emon.json:            "out_name": "cVegGrass", 
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Emon.json:        "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Emon.json:            "out_name": "cVegShrub", 
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Emon.json:        "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Emon.json:            "out_name": "cVegTree", 
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Emon.json:            "comment": "Flux of carbon 31as carbon dioxide into the land. This flux should be reproducible by differencing the sum of all carbon pools (cVeg, cLitter, cSoil, and cProducts or equivalently cLand) from one time step to the next, except in the case of lateral transfer of carbon due to harvest, riverine transport of dissolved organic and/or inorganic carbon, or any other process (in which case the lateral_carbon_transfer_over_land term, see below, will be zero data).-", 
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Emon.json:            "comment": "Flux of carbon-14 as carbon dioxide into the land. This flux should be reproducible by differencing the sum of all carbon pools (cVeg, cLitter, cSoil, and cProducts or equivalently cLand) from one time step to the next, except in the case of lateral transfer of carbon due to harvest, riverine transport of dissolved organic and/or inorganic carbon, or any other process (in which case the lateral_carbon_transfer_over_land term, see below, will be zero data).", 
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Emon.json:            "comment": "Flux of carbon as carbon dioxide into the land. This flux should be reproducible by differencing the sum of all carbon pools (cVeg, cLitter, cSoil, and cProducts or equivalently cLand) from one time step to the next, except in the case of lateral transfer of carbon due to harvest, riverine transport of dissolved organic and/or inorganic carbon, or any other process (in which case the lateral_carbon_transfer_over_land term, see below, will be zero data).", 
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Eyr.json:        "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Eyr.json:            "out_name": "cVeg", 
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Eyr.json:        "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Eyr.json:            "out_name": "cVegLut", 
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Lmon.json:        "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cmor-tables/CMIP6_Lmon.json:            "out_name": "cVeg", 
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4-CanOE/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4-CanOE/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4-CanOE/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4-CanOE/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4-CanOE/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4-CanOE/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4-CanOE/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4-CanOE/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-HR/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-HR/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-HR/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-HR/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-HR/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-HR/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-HR/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-HR/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-PAM/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-PAM/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-PAM/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-PAM/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-PAM/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-PAM/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-PAM/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-PAM/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-GEM/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-GEM/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-GEM/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-GEM/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-GEM/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-GEM/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-GEM/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-GEM/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanTODS025/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanTODS025/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanTODS025/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanTODS025/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanTODS025/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanTODS025/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanTODS025/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanTODS025/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-2/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-2/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-2/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-2/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-2/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-2/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-2/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-2/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR-C/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR-C/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR-C/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR-C/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR-C/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR-C/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR-C/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM6-0-rc1-MR-C/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-CanOE/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-CanOE/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-CanOE/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-CanOE/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-CanOE/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-CanOE/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-CanOE/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-CanOE/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-1/CMIP6-CCCma_Lmon.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-1/CMIP6-CCCma_Lmon.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-1/CMIP6-CCCma_Emon.json:  "cVegGrass": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-1/CMIP6-CCCma_Emon.json:  "cVegShrub": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-1/CMIP6-CCCma_Emon.json:  "cVegTree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-1/CMIP6-CCCma_Eyr.json:  "cVeg": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-1/CMIP6-CCCma_Eyr.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP6/cccma-tables-CanDIAG/CanESM5-1/CMIP6-CCCma_Eyr.json:  "cVegLut": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-lnd": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CCCma TS var name": "cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-lnd.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Lmon.cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-ng": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CCCma TS var name": "cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-ng.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegGrass",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-shb": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CCCma TS var name": "cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-shb.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegShrub",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-tree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CCCma TS var name": "cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-tree.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegTree",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_yr_glb.json:  "cVegLut_tpt-u-hxy-multi": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_yr_glb.json:    "CCCma TS var name": "cVegLut",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_yr_glb.json:    "CMIP7 Compound Name": "land.cVegLut.tpt-u-hxy-multi.yr.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanPROC/CanESM5/CMIP7-CCCma_land_yr_glb.json:    "CMIP6 Compound Name": "Eyr.cVegLut",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_land.json:        "cVegLut_tpt-u-hxy-multi": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_land.json:            "out_name": "cVegLut",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_land.json:        "cVeg_tavg-u-hxy-lnd": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_land.json:            "out_name": "cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_land.json:        "cVeg_tavg-u-hxy-ng": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_land.json:            "out_name": "cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_land.json:        "cVeg_tavg-u-hxy-shb": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_land.json:            "out_name": "cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_land.json:        "cVeg_tavg-u-hxy-tree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_land.json:            "out_name": "cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_cell_measures.json:    "land.cVeg.tavg-u-hxy-lnd.mon.GLB": "area: areacella",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_cell_measures.json:    "land.cVeg.tavg-u-hxy-ng.mon.GLB": "area: areacella",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_cell_measures.json:    "land.cVeg.tavg-u-hxy-shb.mon.GLB": "area: areacella",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_cell_measures.json:    "land.cVeg.tavg-u-hxy-tree.mon.GLB": "area: areacella",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cmor-tables/CMIP7_cell_measures.json:    "land.cVegLut.tpt-u-hxy-multi.yr.GLB": "area: areacella",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-lnd": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-lnd.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Lmon.cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-ng": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-ng.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegGrass",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-shb": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-shb.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegShrub",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-tree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-tree.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegTree",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_yr_glb.json:  "cVegLut_tpt-u-hxy-multi": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_yr_glb.json:    "CMIP7 Compound Name": "land.cVegLut.tpt-u-hxy-multi.yr.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5/CMIP7-CCCma_land_yr_glb.json:    "CMIP6 Compound Name": "Eyr.cVegLut",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-lnd": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-lnd.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Lmon.cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-ng": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-ng.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegGrass",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-shb": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-shb.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegShrub",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-tree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-tree.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegTree",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_yr_glb.json:  "cVegLut_tpt-u-hxy-multi": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_yr_glb.json:    "CMIP7 Compound Name": "land.cVegLut.tpt-u-hxy-multi.yr.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM6-0-rc1-MR/CMIP7-CCCma_land_yr_glb.json:    "CMIP6 Compound Name": "Eyr.cVegLut",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-lnd": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-lnd.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Lmon.cVeg",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:    "CCCma TS var name": "CVEG",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-ng": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-ng.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegGrass",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-shb": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-shb.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegShrub",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:  "cVeg_tavg-u-hxy-tree": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-tree.mon.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_mon_glb.json:    "CMIP6 Compound Name": "Emon.cVegTree",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_yr_glb.json:  "cVegLut_tpt-u-hxy-multi": {
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_yr_glb.json:    "CMIP7 Compound Name": "land.cVegLut.tpt-u-hxy-multi.yr.GLB",
+./CCCma_tools/data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_land_yr_glb.json:    "CMIP6 Compound Name": "Eyr.cVegLut",
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-CanOE-cVeg-Eyr-c2-his01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-CanOE-cVeg-Lmon-c2-his01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-CanOE-cVegGrass-Emon-c2-his01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-CanOE-cVegLut-Eyr-c2-his01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-CanOE-cVegShrub-Emon-c2-his01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-CanOE-cVegTree-Emon-c2-his01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVeg-Eyr-p2-amip01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVeg-Eyr-p2-his01-2005_2005": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVeg-Lmon-p2-amip01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVeg-Lmon-p2-his01-2005_2005": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVegGrass-Emon-p2-amip01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVegGrass-Emon-p2-his01-2005_2005": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVegLut-Eyr-p2-amip01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVegLut-Eyr-p2-his01-2005_2005": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVegShrub-Emon-p2-amip01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVegShrub-Emon-p2-his01-2005_2005": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVegTree-Emon-p2-amip01-200501_200512": {
+./CCCma_tools/data_conv/ncconv/CI/nightly_builds/var_hashes.json:    "CanESM5-cVegTree-Emon-p2-his01-2005_2005": {
