@@ -1,0 +1,27 @@
+experiments:
+  scen7-vl:
+    experiment_id: scen7-vl
+    inherits_from: cmip7-historical
+    start_time: '2022'
+    end_time: '2100'
+    parent_runid: v5.1-histens-01
+    parent_branch_time: 2014_m12
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+            em_scenario_cfgs:
+              em_co2_scn_mode: -1
+        input_files:
+          EMCO2S: co2_cmip7_hist_001-spec-z0-20251204-184912_202401
+          EM_CO2: co2_cmip7_hist_001-spec-z0-20251204-184912_202401
+          GHG_SCENARIO: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-SCENVL-001/GM/GHG_CMIP7_SCENVL_001-ATM-GM-Z0-20260409-2021_2101
+          HISTOZ_RAD: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-SCENVL-001/SPEC/OZONE_CMIP7_SCENVL_001-SPEC-Z49-20260416-202112_210101
+          LNDCVR18502100: uva_cmip6_luh_v2f_land_cover_2015_2100_linear_128_64_ssp2-4.5_sep_2018_\${year}
+          SOLVAR: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-51-CMIP7-SCEN-001/GM/SOLAR_TRANS_ANOM_51_CMIP7_SCEN_001-ATM-GM-Z0-20260320-202112_230001
+          TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-SCENVL-001/SPEC/AER_EMIS_CMIP7_SCENVL_001-ATM-SPEC-Z0-20260410-2022_2100
+          VTAU: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-SCEN-001/SPEC/STRAT_AER_CMIP7_SCEN_001-SPEC-Z70-20260407-202112_210101          
+      CanCPL: {}
+      CanNEMO: {}
