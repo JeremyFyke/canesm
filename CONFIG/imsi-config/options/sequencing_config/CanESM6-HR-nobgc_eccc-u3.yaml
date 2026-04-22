@@ -14,7 +14,7 @@ sequencing:
           processors: '1024'
       rebuild_ocean_tiles:
         resources:
-          memory: 16G
+          memory: 8G
           wallclock: '180'
       ocean_diag:
         resources:
