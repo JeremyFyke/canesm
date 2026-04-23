@@ -83,7 +83,7 @@ cd $tmp_workspace
 
 # run the model script!
 if [[ $WITH_IMSI == '1' ]]; then
-    source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk
+    source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-gem/modules/model/model_loop/model_run.tsk
 else
     source ${CANESM_SRC_ROOT}/CCCma_tools/maestro-suite/default-config-canesm/modules/model/model_loop/model_run.tsk
 fi
