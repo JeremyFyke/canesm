@@ -11,34 +11,26 @@ set -ex
 source ./tests/ci/ci.conf
 
 # check for necessary config vars and set downstream ones
+[[ -z $REPO_PATH ]]         && { echo "REPO_PATH must be defined"; exit 1; }
 [[ -z $IDENTIFIER ]]        && { echo "IDENTIFIER must be defined"; exit 1; }
-[[ -z $RUN_CONFIG ]]        && { echo "RUN_CONFIG must be defined"; exit 1; }
+[[ -z $IMSI_MODEL ]]        && { echo "IMSI_MODEL must be defined"; exit 1; }
 [[ -z $TEST_RUN_DIR ]]      && { echo "TEST_RUN_DIR must be defined"; exit 1; }
-[[ -z $DAYS_TO_RUN ]]       && { echo "DAYS_TO_RUN must be defined"; exit 1; }
+[[ -z $IMSI_CI_DURATION ]]  && { echo "IMSI_CI_DURATION must be defined"; exit 1; }
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 
 # set ids to easily differentiate between development and control files
-DEV_ID=${RUNID}.${DAYS_TO_RUN}days
-CONTROL_ID=${IDENTIFIER}.${DAYS_TO_RUN}days
+DEV_ID=${RUNID}.${IMSI_CI_DURATION}
+CONTROL_ID=${IDENTIFIER}.${IMSI_CI_DURATION}
 DEV_ANSWER_LOCATION=${RUN_DIRECTORY}/answers
-# we need to set the name of the repo with a setup run
-# it is always "src" under IMSI; varies with model version under setup-canesm
-if [[ $WITH_IMSI == '1' ]]; then
-    SRC_DIR="src"
-else
-    SRC_DIR="CanESM"
-fi
-CONTROL_ANSWER_LOCATION=${RUN_DIRECTORY}/${SRC_DIR}/tests/ci/answers
+CONTROL_ANSWER_LOCATION=${REPO_PATH}/tests/ci/answers
 
 # Depending on the config, we only compare certain files - set switches
-case $RUN_CONFIG in
-    *ESM*) comp_agcm=1; comp_ocean=1; ;;
-    *AMIP*) comp_agcm=1; comp_ocean=0; ;;
+case $IMSI_MODEL in
+    *CanESM*) comp_agcm=1; comp_ocean=1; ;;
     *CanAM*) comp_agcm=1; comp_ocean=0; ;;
-    *OMIP*) comp_agcm=0; comp_ocean=1; ;;
     *CanNEMO*) comp_agcm=0; comp_ocean=1; ;; 
-    *) echo "Invalid RUN_CONFIG = ${RUN_CONFIG}"; exit 1; ;; 
+    *) echo "Invalid IMSI_MODEL = ${IMSI_MODEL}"; exit 1; ;; 
 esac
 
 #~~~~~~~~~~~~
@@ -59,12 +51,10 @@ echo ""
 echo "Comparing answers..."
 echo ""
 answer_diffs=0
-
-#The block below is currently unused because we don't have an easy BI check in 
-#the ocean in v6. This will need to be updated and tested once the BI check is
-#in place. Also, set the flag comp_ocean = 1 for ESM and OMIP above.
-if (( comp_ocean == 1 )); then  
-    ocean_files_missing=0
+agcm_files_present=0
+ocean_files_present=0
+if (( comp_ocean == 1 )); then
+    ocean_files_present=1
     file_prefix="final.state"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
@@ -74,7 +64,7 @@ if (( comp_ocean == 1 )); then
         echo "$dev_file doesn't exist!"
         echo "-----------------------------------"
         echo ""
-        ocean_files_missing=1
+        ocean_files_present=0
     fi
     if ! [[ -e $control_file ]]; then
         echo ""
@@ -82,9 +72,9 @@ if (( comp_ocean == 1 )); then
         echo "$control_file doesn't exist!"
         echo "-----------------------------------"
         echo ""
-        ocean_files_missing=1
+        ocean_files_present=0
     fi
-    if (( ocean_files_missing == 0 )); then
+    if (( ocean_files_present == 1 )); then
         if are_identical $dev_file $control_file; then
             echo ""
             echo "OCEAN STATE IDENTICAL"
@@ -103,9 +93,9 @@ if (( comp_ocean == 1 )); then
         fi
     fi
 fi
-if (( comp_agcm == 1 )); then  
-    agcm_files_missing=0
-    file_prefix="gem_final"
+if (( comp_agcm == 1 )); then
+    agcm_files_present=1
+    file_prefix="gem.final.state"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
     if ! [[ -e $dev_file ]]; then
@@ -114,7 +104,7 @@ if (( comp_agcm == 1 )); then
         echo "$dev_file doesn't exist!"
         echo "-----------------------------------"
         echo ""
-        agcm_files_missing=1
+        agcm_files_present=0
     fi
     if ! [[ -e $control_file ]]; then
         echo ""
@@ -122,10 +112,10 @@ if (( comp_agcm == 1 )); then
         echo "$control_file doesn't exist!"
         echo "-----------------------------------"
         echo ""
-        agcm_files_missing=1
+        agcm_files_present=0
     fi
-    if (( agcm_files_missing == 0 )); then
-        if are_identical ${dev_file} ${control_file}; then
+    if (( agcm_files_present == 1 )); then
+        if are_identical $dev_file $control_file; then
             echo ""
             echo "AGCM STATE IDENTICAL"
             echo ""
@@ -149,8 +139,15 @@ fi
 rm -rf ${CI_PROJECT_DIR}/ci_logs_run_answers_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
 cp -r ${DEV_ANSWER_LOCATION} ${CI_PROJECT_DIR}/ci_logs_run_answers_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
 
-if (( answer_diffs == 1 )) || (( ocean_files_missing == 1 )) || (( agcm_files_missing == 1 )); then
-    # exit with non zero exit status if any problems detected
+# exit with non-zero status if no comparison was done or diffs were noted
+if (( ocean_files_present == 0 )) && (( agcm_files_present == 0 )); then
+    echo ""
+    echo "      STATE FILES DONT EXIST!"
+    echo "          Unable to compare...."
+    echo ""
+    exit 1
+fi
+if (( answer_diffs == 1 )); then
     exit 1
 fi
 

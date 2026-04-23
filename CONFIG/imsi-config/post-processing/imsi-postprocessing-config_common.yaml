@@ -13,10 +13,12 @@ post-processing:
       variant_label: r1\${variant_id}   # increment the (r)ealization, (i)nitialization, or (f)orcing index if needed
       add_cccma_vars: '1'               # add cccma specific variables from CanESM5/CONFIG/COMMON/ncconv_cccma_json_files/cccma_vars.json 
                                         # to the cmor/cccma variable tables, allowing them to be netcdf_conv
+      add_cccma_json: '1' # add other cccma specific json from src/CONFIG/COMMON/ncconv_cccma_json_files/
       ncconv_commit: ''
       ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
       ncconv_exptab_commit: ''
       ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt
+      ncconv_exptab_strict_parent: 0  # requires that the parent exist in the exptab
       ncconv_user_table: cccma_user_input_CMIP6.json
       # ncconv_override_license: ^.*$   # remove?
       ncconv_conv_project: CMIP6
@@ -44,11 +46,12 @@ post-processing:
       with_dump_nc: 0          # 0/1 -> dump output data to tape in yearly chunks
       with_dump_config: 1      # 0/1 -> dump the config dir (which is a git repo) to tape
       keep_old_rtdiag: 'off'   # =on to keep rtds for all years on disk
-      canesm_dump_nc_short_term: 'on'     # =on to dump nc files in short-term archive, =off to dump in long-term archive
-      canesm_dump_hist_short_term: 'on'   # =on to dump history files in short-term archive, =off to dump in long-term archive
-      canesm_dump_histRS_short_term: 'on' # =on to dump restart files in short-term archive, =off to dump in long-term archive
-      canesm_dump_diag_short_term: 'on'   # =on to dump diagnostics files in short-term archive, =off to dump in long-term archive
-      canesm_dump_tser_short_term: 'on'   # =on to dump time series files in short-term archive, =off to dump in long-term archive
+      canesm_dump_nc_project: 'crd_short_term'
+      canesm_dump_hist_project: 'crd_short_term'
+      canesm_dump_rs_project: 'crd_short_term'
+      canesm_dump_cfg_project: 'crd_short_term'
+      canesm_dump_diag_project: 'crd_short_term'
+      canesm_dump_tser_project: 'crd_short_term'
       hpcarchive_checksum: 'off'          # Archive checksum switch (=off means no checksum, =on compute checksums)
       mdeleteHIST_leave_last_mon: 'off'   # when with_delhistFE=1, don't delete last month
       mdeleteRS_leave_last_mon: 'on'      # when with_delrsFE=1, don't delete last month
