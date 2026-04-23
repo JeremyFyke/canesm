@@ -1,0 +1,6 @@
+experiments:
+  CanAM6-0-MR_ci-amip:
+    inherits_from: CanAM6-0-MR_cmip6-amip
+    start_time: '2003-01-01'
+    end_time: '2003-01-07'
+    flow: ci
