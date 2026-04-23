@@ -77,7 +77,7 @@
            C3CR,C4CR,CRPF,C3GR,C4GR,GRSF,BDTF,BETF,NDTF,NETF,TREE,
            VEGF,C3PF,C4PF,CLND,CPRD,CFPD,NH4M,NO3M,NVEG,NDEB,NHUM,
            NVLE,NVRO,NVST,NFBN,NFDE,NFFE,NFGN,NFGF,NFGA,NFNM,NFOX,
-           NFUP,NFVS,NF2O,NFVO,NFLH,MALD,VMAX,SMFC,CH4N,CW2D]   , grid, 1, levels, 1, steps, 3)
+           NFUP,NFVS,NF2O,NFVO,NFLH,MALD,VMAX,SMFC,CH4N,CW2D,VGHG,NPRD]   , grid, 1, levels, 1, steps, 3)
 
  sortie_p([PWM,QHM,QFM,QTM,VMXX]                                , grid, 1, levels, 1, steps, 4, accum)
 
