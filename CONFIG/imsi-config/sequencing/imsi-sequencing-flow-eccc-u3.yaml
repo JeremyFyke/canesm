@@ -27,7 +27,7 @@ sequencing:
       jobs:
         model_run:
           resources:
-            memory: 1200GB
+            memory: 1024GB
             wallclock: '180'
             processors: '512'
             machine: conrad
@@ -41,7 +41,7 @@ sequencing:
         rebuild_ocean_tiles:
           resources:
             <<: *ppp8_defaults
-            wallclock: '240'
+            wallclock: '60'
         convert_agcm_data_format: *ppp8_resources
         regrid_fst2nc: *ppp8_resources
         agcm_runtime_diag: *ppp8_resources
@@ -70,15 +70,15 @@ sequencing:
               mpirun -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
                      -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS} ./\${CanCPL_EXEC} : \
                      -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
-            memory: 1200GB
+            memory: 1024GB
             wallclock: '180'
-            processors: '240'
+            processors: '512'
             directives:
               - -S /bin/bash
               - -q development
               - -j oe
               - -l walltime=03:00:00
-              - -lplace=scatter -lselect=2:ncpus=256:mpiprocs=256:ompthreads=1:mem=432gb
+              - -lplace=scatter -lselect=2:ncpus=256:mpiprocs=256:ompthreads=1:mem=690gb
         postproc:
           resources:
             <<: *ppp8_defaults
@@ -94,9 +94,9 @@ sequencing:
       jobs:
         model_run:
           resources:
-            memory: 1200GB
-            wallclock: '180'
-            processors: '512'
+            memory: 512GB
+            wallclock: '150'
+            processors: '256'
             model_run_commands: &canam_split_job_flow >
               mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
                      -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
@@ -129,15 +129,15 @@ sequencing:
             model_run_commands: &canam_two_job_flow >
               mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
                      -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
-            memory: 1200GB
+            memory: 512GB
             wallclock: '180'
-            processors: '512'
+            processors: '256'
             directives:
               - -S /bin/bash
               - -q development
               - -j oe
-              - -l walltime=03:00:00
-              - -lplace=scatter -lselect=2:ncpus=256:mpiprocs=256:ompthreads=1:mem=433gb
+              - -l walltime=02:30:00
+              - -lplace=scatter -lselect=1:ncpus=256:mpiprocs=256:ompthreads=1:mem=512gb
         postproc:
           resources:
             <<: *ppp8_defaults
@@ -206,7 +206,7 @@ sequencing:
       jobs:
         model_run:
           resources:
-            memory: 1200GB
+            memory: 1024GB
             wallclock: '180'
             processors: '512'
             machine: moira
@@ -216,7 +216,7 @@ sequencing:
         rebuild_ocean_tiles:
           resources:
             <<: *ppp7_defaults
-            wallclock: '240'
+            wallclock: '60'
         convert_agcm_data_format: *ppp7_resources
         regrid_fst2nc: *ppp7_resources
         agcm_runtime_diag: *ppp7_resources
@@ -242,15 +242,15 @@ sequencing:
           resources:
             <<: *ppp7_defaults
             model_run_commands: *canesm_two_job_flow
-            memory: 1200GB
+            memory: 1024GB
             wallclock: '180'
-            processors: '240'
+            processors: '512'
             directives:
               - -S /bin/bash
               - -q development
               - -j oe
               - -l walltime=03:00:00
-              - -lplace=scatter -lselect=2:ncpus=256:mpiprocs=256:ompthreads=1:mem=432gb
+              - -lplace=scatter -lselect=2:ncpus=256:mpiprocs=256:ompthreads=1:mem=690gb
         postproc:
           resources:
             <<: *ppp7_defaults
@@ -265,9 +265,9 @@ sequencing:
       jobs:
         model_run:
           resources:
-            memory: 1200GB
-            wallclock: '180'
-            processors: '512'
+            memory: 512GB
+            wallclock: '150'
+            processors: '256'
             model_run_commands: *canam_split_job_flow
             machine: moira
             queue: development
@@ -296,15 +296,15 @@ sequencing:
           resources:
             <<: *ppp7_defaults
             model_run_commands: *canam_two_job_flow
-            memory: 433GB
-            wallclock: '180'
-            processors: '80'
+            memory: 512GB
+            wallclock: '150'
+            processors: '256'
             directives:
               - -S /bin/bash
               - -q development
               - -j oe
-              - -l walltime=03:00:00
-              - -lplace=scatter -lselect=2:ncpus=256:mpiprocs=256:ompthreads=1:mem=433gb
+              - -l walltime=02:30:00
+              - -lplace=scatter -lselect=1:ncpus=256:mpiprocs=256:ompthreads=1:mem=512gb
         postproc:
           resources:
             <<: *ppp7_defaults

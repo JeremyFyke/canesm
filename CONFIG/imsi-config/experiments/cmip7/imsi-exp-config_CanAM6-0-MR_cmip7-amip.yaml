@@ -9,6 +9,7 @@ experiments:
     inherits_from: ''
     start_time: '1979'
     end_time: '2014'
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
     parent_runid: c6a1-amip-dyn-init
     parent_branch_time: 2002_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
@@ -34,10 +35,13 @@ experiments:
               ghg_f11_scn_mode: -1
               ghg_f12_scn_mode: -1
               vtau_scn_mode: -1
+              vtaufile_type: 3
             CTEM_PARAMS:
               lndcvrmod: '12345'
             phys_options:
               with_solvar: .true.
+            phys_parm:
+              pp_solar_const: 1361.617
             freq_cfgs:
               isbeg: 86400
           classic_settings:
@@ -51,17 +55,23 @@ experiments:
               Out3_close_interval_S: 6h
             canam_gem_cfgs:
               cplocn_l: .false.
+        resources:
+          mpiprocs: 240
         env_params:
+          GEM_NPEX: 15
+          GEM_NPEY: 8
           cpl_bc_to_gem: .false.
           amip_bc_mode: -1
         input_files:
-          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_rc1/aerosols/aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
-          amip_bc_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/amipdata/amipbc_\${job_start_YYYY}.rpn
-          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/../../CanRCM/era5data/era5_6hr_\${job_start_YYYY}0101.rpn
-          landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_\${job_start_YYYY}.fst
-          landcover_inputs_next_year: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_$(( job_start_YYYY + 1 )).fst
-          n_deposition_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
-          n_fertilizer_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
-          ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_rc1/ozone/ozone_cmip6_hist_002-atm-yy100-z49-20260203_\${job_start_YYYY}.fst
-          population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_\${job_start_YYYY}.fst
-          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
+          albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
+          amip_bc_inputs: gt_sic_sicn_cmip7_hist_001-ll100-z0-20260316_\${job_start_YYYY}.fst
+          gemdyn_init_file: era5_6hr_\${job_start_YYYY}0101.rpn
+          landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_\${job_start_YYYY}.fst
+          landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_$(( job_start_YYYY + 1 )).fst
+          n_deposition_inputs: ulg-cmip7-deposition-hist_land_yg100_20260217_\${job_start_YYYY}.fst 
+          n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_\${job_start_YYYY}.fst
+          ozone_inputs: ozone_cmip7_hist_001-yy100-z49-20260213_\${job_start_YYYY}.fst 
+          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260212_\${job_start_YYYY}.fst
+          solvar_inputs: solar_trans_anom_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000.fst
+          vtau_inputs: strat_aer_cmip7_hist_001-yy100-z70-20260218-\${job_start_YYYY}.fst
