@@ -392,6 +392,7 @@ contains
     THFCGAT => class_gat%THFCGAT,                       & !< real, dimension(:,:) : Field capacity \f$[m^3 m^{-3} ]\f$ 
     THMGAT  => class_gat%THMGAT,                        & !< real, dimension(:,:) : Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$ 
     THPGAT  => class_gat%THPGAT,                        & !< real, dimension(:,:) : Pore volume in soil layer \f$[m^3 m^{-3} ]\f$ 
+    THPORFGAT  => class_gat%THPORFGAT,                        & !< real, dimension(:,:) : Pore volume in soil layer \f$[m^3 m^{-3} ]\f$ 
     THRGAT  => class_gat%THRGAT,                        & !< real, dimension(:,:) : Liquid water retention capacity for organic soil \f$[m^3 m^{-3} ]\f$ 
     THRAGAT => class_gat%THRAGAT,                       & !< real, dimension(:,:) : Fractional saturation of soil behind the wetting front [ ] 
     ZBTWGAT => class_gat%ZBTWGAT,                       & !< real, dimension(:,:) : Depth to permeable bottom of soil layer [m] 
@@ -634,6 +635,7 @@ contains
     THFCROT => class_rot%THFCROT,                       & !< real, dimension(:,:,:) : 
     THMROT  => class_rot%THMROT,                        & !< real, dimension(:,:,:) : Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$ 
     THPROT  => class_rot%THPROT,                        & !< real, dimension(:,:,:) : 
+    THPORFROT  => class_rot%THPORFROT,                        & !< real, dimension(:,:,:) : 
     THRROT  => class_rot%THRROT,                        & !< real, dimension(:,:,:) : 
     THRAROT => class_rot%THRAROT,                       & !< real, dimension(:,:,:) : 
     ZBTWROT => class_rot%ZBTWROT,                       & !< real, dimension(:,:,:) : 
@@ -923,7 +925,7 @@ contains
                           SANDROT, CLAYROT, ORGMROT, SOCIROT, DELZ, ZBOT, &
                           SDEPROT, ISNDROT, IGDRROT, &
                           NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow, &
-                          KsatScalaron)
+                          KsatScalaron, THPORFROT)
 #endif
 
       ! Determine the active layer depth and depth to the frozen water table.
@@ -1008,7 +1010,7 @@ contains
                      PAMNGAT, CMASGAT, ROOTGAT, RSMNGAT, QA50GAT, &
                      VPDAGAT, VPDBGAT, PSGAGAT, PSGBGAT, PAIDGAT, &
                      HGTDGAT, ACVDGAT, ACIDGAT, TSFSGAT, WSNOGAT, &
-                     THPGAT, THRGAT, THMGAT, BIGAT, PSISGAT, &
+                     THPGAT, THPORFGAT, THRGAT, THMGAT, BIGAT, PSISGAT, &
                      GRKSGAT, THRAGAT, HCPSGAT, TCSGAT, IGDRGAT, &
                      THFCGAT, THLWGAT, PSIWGAT, DLZWGAT, &
                      VMODGAT, ZSNLGAT, ZPLGGAT, ZPLSGAT, TACGAT, &
@@ -1033,7 +1035,7 @@ contains
                      PAMNROT, CMASROT, ROOTROT, RSMNROT, QA50ROT, &
                      VPDAROT, VPDBROT, PSGAROT, PSGBROT, PAIDROT, &
                      HGTDROT, ACVDROT, ACIDROT, TSFSROT, WSNOROT, &
-                     THPROT, THRROT, THMROT, BIROT, PSISROT, &
+                     THPROT, THPORFROT, THRROT, THMROT, BIROT, PSISROT, &
                      GRKSROT, THRAROT, HCPSROT, TCSROT, IGDRROT, &
                      THFCROT, THLWROT, PSIWROT, DLZWROT, &
                      VMODROW, ZSNLROT, ZPLGROT, ZPLSROT, TACROT, &
