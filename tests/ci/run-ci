@@ -124,6 +124,11 @@ echo ""
 
 source ${RUN_DIRECTORY}/config/shell_parameters
 START_YEAR=$(printf "%04d" $run_start_year)  #make sure this is zero padded
+
+#TODO: refactor how we fetch the answer files once we have submonthly model configs
+# The method below is fragile because it relies on assumptions for the name of the 
+# nemo restart directory. But if we can re-enable `imsi_save_output_files`, we can
+# filter using the year in $RUNPATH, as was done on v5.1_maint.
 state_files=$(find -L ${RUN_DIRECTORY}/sequencer/hub/${RUN_MACH} -name *final.state)
 for state_file in $state_files; do
     if [[ $state_file == *"NEMORS_IN"* ]]; then  
