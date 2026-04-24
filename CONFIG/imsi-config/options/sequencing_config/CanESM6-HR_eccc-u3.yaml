@@ -4,7 +4,7 @@ components:
       mpiprocs: 927
 sequencing:
   run_dates:
-    model_chunk_size: P3MS
+    model_chunk_size: P12MS
     model_internal_chunk_size: P3MS
   sequencing_flow:
     jobs:

@@ -19,54 +19,23 @@ mkdir -p $RUNPATH
 # Notably $model and $model_rs
 source ${WRK_DIR}/config/shell_parameters
 
-# set time params needed for updating the component model namelist settings;
-### Use logic for internal chunking in days, if present in the configuration system
-_status="RS"
-if [[ -n "${model_internal_chunk_days}" ]] ; then
-   nbclone=$(printf "%d" $((10#${model_run})))
-   days_completed0=$(( nbclone * model_internal_chunk_days ))
-   start_date_yyyymmdd=$(echo $job_start_date | cut -c1-10 | sed "s/-//g" )
-   segment_start_date=$(r.date ${start_date_yyyymmdd} +${days_completed0}D)
-   days_completed1=$(( days_completed0 + model_internal_chunk_days - 1 ))
-   segment_stop_date=$(r.date ${start_date_yyyymmdd} +${days_completed1}D)
-   stop_date_yyyymmdd=$(echo $job_stop_date | cut -c1-10 | sed "s/-//g" )
-   date_check=$(r.date ${segment_stop_date} ${stop_date_yyyymmdd})
-   if (( date_check >= 0 )) ; then
-      segment_stop_date=${stop_date_yyyymmdd}
-      _status="ED"
-   fi
-
-   job_segment_start_date=${segment_start_date:0:4}"-"${segment_start_date:4:2}"-"${segment_start_date:6:2}
-   job_segment_stop_date=${segment_stop_date:0:4}"-"${segment_stop_date:4:2}"-"${segment_stop_date:6:2}
-   gem_stop_date=$(r.date ${segment_stop_date} +24H)
-   fcst_days="$(r.date ${gem_stop_date} ${start_date_yyyymmdd})H"
-
-### Or, use logic for internal chunking in months, if present in the configuration system
-# NOTE: that this logic is limited to run start at the beginning (first day) of the month
-elif [[ -n "${MODEL_INTERNAL_CHUNK_SIZE_MONTHS}" ]] ; then
-   nbclone=$(printf "%d" $((10#${model_run})))
-   months_completed=$(( nbclone * MODEL_INTERNAL_CHUNK_SIZE_MONTHS ))
-   start_date_yyyymmdd=$(echo $job_start_date | cut -c1-10)
-   if (( nbclone > 0 )) ; then
-      job_segment_start_date=$(calc_chunk_stop_date ${start_date_yyyymmdd} ${months_completed})
-      job_segment_start_date=$(increment_day ${job_segment_start_date} 1)
-   else
-      job_segment_start_date=${start_date_yyyymmdd}
-   fi
-   job_segment_stop_date=$(calc_chunk_stop_date ${job_segment_start_date} ${MODEL_INTERNAL_CHUNK_SIZE_MONTHS})
-   stop_date_yyyymmdd=$(echo $job_stop_date | cut -c1-10)
-   date_check=$(date_precedes ${job_segment_stop_date} ${stop_date_yyyymmdd})
-   if [ "${date_check}" != true ] ; then
-      job_segment_stop_date=${stop_date_yyyymmdd}
-      _status="ED"
-   fi
-   fcst_days=$(days_between $start_date_yyyymmdd $job_segment_stop_date)"D"
-else
-   echo "Exiting!!! No internal chunking mechanism specified"
-   exit 1
-fi
-
 with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_segment_start_date} stop=${job_segment_stop_date}" -p ${WRK_DIR}
+
+# set time params needed for updating the component model namelist settings in the model_internal_chunk;
+nbclone=$(printf "%d" $((10#${model_run})))
+index=$(( nbclone + 1 ))
+with_venv "$IMSI_VENV" imsi chunk-manager create-time-env-file from-index --start-time=$job_start_date --stop-time=$job_stop_date \
+                      --chunk-size=$model_internal_chunk_size --loop-index=$index --prefix="inner_loop" --output-file="inner_loop_time_params"
+source inner_loop_time_params
+
+start_date_yyyymmdd=$(echo $job_start_date | cut -c1-10)
+job_segment_start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD}
+job_segment_stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD}
+fcst_days=$(days_between $start_date_yyyymmdd $job_segment_stop_date)"D"
+_status="RS"
+if [ "${job_stop_date}" == "${inner_loop_stop_date}" ] ; then
+   _status="ED"
+fi
 
 # remove execution specific files (for internal chunking)
 rm -f ocean.output* rank.* canam_stdout_stderr
