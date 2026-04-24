@@ -25,6 +25,7 @@ post-processing:
         - 1m_grid_u.nc+months_gs
         - 1m_grid_v.nc+months_gs
         - 1m_grid_w.nc+months_gs
+        - 1m_scalar.nc+months_gs
         - 1m_icemod.nc+months_gs
         - 1m_ptrc_t.nc+months_gs
         - 1m_diad_t.nc+months_gs
@@ -52,6 +53,7 @@ post-processing:
         - 1m_grid_u
         - 1m_grid_v
         - 1m_grid_w
+        - 1m_scalar
         - 1m_icemod
         - 1m_ptrc_t
         - 1m_diad_t
@@ -63,6 +65,7 @@ post-processing:
         - 1m_grid_u.nc
         - 1m_grid_v.nc
         - 1m_grid_w.nc
+        - 1m_scalar.nc
         - 1m_icemod.nc
         - 1m_ptrc_t.nc
         - 1m_diad_t.nc
