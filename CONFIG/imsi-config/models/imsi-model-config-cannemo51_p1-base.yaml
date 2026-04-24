@@ -31,7 +31,7 @@ models:
             namptr:
               ln_diaznl: .false.
               nn_fwri: '24'
-              ln_diaptr: .true.
+              ln_diaptr: .false.
           EXP00/namelist_ice:
             namicerun:
               cn_icerst_out: restart_ice
