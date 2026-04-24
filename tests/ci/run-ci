@@ -126,8 +126,14 @@ source ${RUN_DIRECTORY}/config/shell_parameters
 START_YEAR=$(printf "%04d" $run_start_year)  #make sure this is zero padded
 state_files=$(find -L ${RUN_DIRECTORY}/sequencer/hub/${RUN_MACH} -name *final.state)
 for state_file in $state_files; do
-    # mv 
-    scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
+    if [[ $state_file == "*NEMORS_IN*" ]] || [[ $state_file == "*AGCMRS*" ]]; then
+        echo "Skipping answer file ${state_file}"
+        continue
+    else
+        # mv 
+        echo "Moving answer file ${state_file}"
+        scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
+    fi
 done
 
 # rename them with the run duration for clarity
