@@ -129,7 +129,6 @@ post-processing:
         - ss
         - 3h
         - tm
-        - cplhist.nc+months_gs
         canesm_dump_diag_suffix_list_agcm:
         - gp
         - xp
@@ -151,7 +150,6 @@ post-processing:
         - ss
         - 3h
         - tm
-        - cplhist.nc
         mdeleteTILEDHIST_suffix_list_agcm:
         - gcm
         - inv
