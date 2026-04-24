@@ -34,6 +34,7 @@ postproc:
         - 1ts_cfg
         - 1m_ptrc_t
         - 1m_diad_t
+        - 1y_grid_t
       nemo_diag_file_1y_suffix_list:
         - ''
       mdeleteHIST_suffix_list_ocean:

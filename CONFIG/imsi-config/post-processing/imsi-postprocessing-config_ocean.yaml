@@ -55,8 +55,9 @@ post-processing:
         - 1m_icemod
         - 1m_ptrc_t
         - 1m_diad_t
-        nemo_diag_file_1y_suffix_list:
         - 1y_grid_t
+        nemo_diag_file_1y_suffix_list:
+        - ''
         mdeleteHIST_suffix_list_ocean:
         - 1m_grid_t.nc
         - 1m_grid_u.nc
