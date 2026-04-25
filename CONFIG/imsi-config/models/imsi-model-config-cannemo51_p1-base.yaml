@@ -63,6 +63,7 @@ models:
           presatm.nc: uncs_orca1_presatm.nc
           data_1m_salinity_nomask.nc: omip6_orca1_data_salt_nomask.nc
         directory_packing:
+          1d_grid_T: \${runid}_1d_*[0-9]_*[0-9]*_grid_T_[0-9][0-9][0-9][0-9].nc
           1m_grid_T: \${runid}_1m_*[0-9]_*[0-9]*_grid_T_[0-9][0-9][0-9][0-9].nc
           1m_grid_U: \${runid}_1m_*[0-9]_*[0-9]*_grid_U_[0-9][0-9][0-9][0-9].nc
           1m_grid_V: \${runid}_1m_*[0-9]_*[0-9]*_grid_V_[0-9][0-9][0-9][0-9].nc
@@ -77,6 +78,7 @@ models:
             ocean.output namelist* timing.output final.state \${CanNEMO_EXEC}
             time.step experiments_nemo.txt
         output_files:
+          1d_grid_T: \${model}1d_grid_t
           1m_grid_T: \${model}1m_grid_t
           1m_grid_U: \${model}1m_grid_u
           1m_grid_V: \${model}1m_grid_v

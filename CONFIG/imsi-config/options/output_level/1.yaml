@@ -1,6 +1,7 @@
 components:
   CanNEMO:
     directory_packing:
+      1d_grid_T: ${runid}_1d_*[0-9]_*[0-9]_grid_T_[0-9][0-9][0-9][0-9].nc
       1m_grid_T: ${runid}_1m_*[0-9]_*[0-9]_grid_T_[0-9][0-9][0-9][0-9].nc
       1m_grid_U: ${runid}_1m_*[0-9]_*[0-9]_grid_U_[0-9][0-9][0-9][0-9].nc
       1m_grid_V: ${runid}_1m_*[0-9]_*[0-9]_grid_V_[0-9][0-9][0-9][0-9].nc
@@ -11,7 +12,6 @@ components:
       1m_grid_U_ar6: ${runid}_1m_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc
       1m_grid_V_ar6: ${runid}_1m_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc
       1m_grid_W_ar6: ${runid}_1m_*[0-9]_*[0-9]_grid_W_ar6_[0-9][0-9][0-9][0-9].nc
-      1d_grid_T_ar6: ${runid}_1d_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc
       1d_grid_U_ar6: ${runid}_1d_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc
       1d_grid_V_ar6: ${runid}_1d_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc
       3h_grid_T_ar6: ${runid}_3h_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc
@@ -19,6 +19,7 @@ components:
       3h_grid_V_ar6: ${runid}_3h_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc
       1d_icemod: ${runid}_1d_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc
     output_files:
+      1d_grid_T: ${model}1d_grid_t
       1m_grid_T: ${model}1m_grid_t
       1m_grid_U: ${model}1m_grid_u
       1m_grid_V: ${model}1m_grid_v
@@ -31,7 +32,6 @@ components:
       1m_grid_W_ar6: ${model}1m_grid_w_ar6
       ${runid}_1m_*[0-9]_*[0-9]_scalar.nc: ${model}1m_scalar.nc
       ${runid}_1d_*[0-9]_*[0-9]_scalar_ar6.nc: ${model}1d_scalar_ar6.nc
-      1d_grid_T_ar6: ${model}1d_grid_t_ar6
       1d_grid_U_ar6: ${model}1d_grid_u_ar6
       1d_grid_V_ar6: ${model}1d_grid_v_ar6
       3h_grid_T_ar6: ${model}3h_grid_t_ar6
@@ -45,6 +45,7 @@ postproc:
   file_handling:
     lists:
       canesm_dump_hist_suffix_list_ocean:
+        - 1d_grid_t.nc+months_gs
         - 1m_grid_t.nc+months_gs
         - 1m_grid_u.nc+months_gs
         - 1m_grid_v.nc+months_gs
@@ -56,7 +57,6 @@ postproc:
         - 1m_grid_u_ar6.nc+months_gs
         - 1m_grid_v_ar6.nc+months_gs
         - 1m_grid_w_ar6.nc+months_gs
-        - 1d_grid_t_ar6.nc+months_gs
         - 1d_grid_u_ar6.nc+months_gs
         - 1d_grid_v_ar6.nc+months_gs
         - 1d_scalar_ar6.nc+months_gs
@@ -66,6 +66,7 @@ postproc:
         - 3h_grid_u_ar6.nc+months_gs
         - 3h_grid_v_ar6.nc+months_gs
       nemo_rbld_hist_file_suffix_list:
+        - 1d_grid_T
         - 1m_grid_T
         - 1m_grid_U
         - 1m_grid_V
@@ -75,7 +76,6 @@ postproc:
         - 1m_grid_U_ar6
         - 1m_grid_V_ar6
         - 1m_grid_W_ar6
-        - 1d_grid_T_ar6
         - 1d_grid_U_ar6
         - 1d_grid_V_ar6
         - 1d_icemod
@@ -84,6 +84,7 @@ postproc:
         - 3h_grid_U_ar6
         - 3h_grid_V_ar6
       nemo_diag_file_suffix_list:
+        - 1d_grid_t
         - 1m_grid_t
         - 1m_grid_u
         - 1m_grid_v
@@ -94,7 +95,6 @@ postproc:
         - 1m_grid_u_ar6
         - 1m_grid_v_ar6
         - 1m_grid_w_ar6
-        - 1d_grid_t_ar6
         - 1d_grid_u_ar6
         - 1d_grid_v_ar6
         - 1d_icemod
@@ -106,6 +106,7 @@ postproc:
       nemo_diag_file_1y_suffix_list:
         - ''
       mdeleteHIST_suffix_list_ocean:
+        - 1d_grid_t.nc
         - 1m_grid_t.nc
         - 1m_grid_u.nc
         - 1m_grid_v.nc
@@ -118,7 +119,6 @@ postproc:
         - 1m_grid_u_ar6.nc
         - 1m_grid_v_ar6.nc
         - 1m_grid_w_ar6.nc
-        - 1d_grid_t_ar6.nc
         - 1d_grid_u_ar6.nc
         - 1d_grid_v_ar6.nc
         - 1d_scalar_ar6.nc
