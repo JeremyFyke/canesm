@@ -5,7 +5,7 @@
 Overview and resources
 ######################
 
-This document provides instructions for running the CanESM5 model on the
+This document provides instructions for running the CanESM model on the
 Compute Canada machine *Niagara*, using bare metal (no container). This
 guide is relying on a model configuration system in development called
 *imsi*. 

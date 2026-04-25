@@ -11,7 +11,7 @@ To do so, follow the steps below.
 
 .. note:: You only need to fork the repositories once! Thereafter you can interact with you forks as needed. 
 
-1. Navigate to the `CanESM Repository <https://gitlab.science.gc.ca/CanESM/CanESM5>`_ 
+1. Navigate to the `CanESM Repository <https://gitlab.science.gc.ca/CCCma/CanESM>`_ 
    and fork the repository into your namespace by clicking the "Fork" button on the project dashboard
 
    .. image:: /images/ForkButton.png
@@ -37,18 +37,18 @@ To do so, follow the steps below.
 
    .. code-block:: shell
 
-        git@gitlab.science.gc.ca:user123/CanESM5.git
+        git@gitlab.science.gc.ca:user123/CanESM.git
 
    where ``user123`` is replaced with your account ID.
 
 2. Fork the submodules by navigating to the project pages:
 
-   - `CCCma_tools <https://gitlab.science.gc.ca/CanESM/CCCma_tools>`_
-   - `CanAM <https://gitlab.science.gc.ca/CanESM/CanAM>`_
-   - `CanCPL <https://gitlab.science.gc.ca/CanESM/CanCPL>`_
-   - `CanDIAG <https://gitlab.science.gc.ca/CanESM/CanDIAG>`_
-   - `CanNEMO <https://gitlab.science.gc.ca/CanESM/CanNEMO>`_
-   - `PAM <https://gitlab.science.gc.ca/CanESM/PAM>`_
+   - `CCCma_tools <https://gitlab.science.gc.ca/CCCma/CCCma_tools>`_
+   - `CanAM <https://gitlab.science.gc.ca/CCCma/CanAM>`_
+   - `CanCPL <https://gitlab.science.gc.ca/CCCma/CanCPL>`_
+   - `CanDIAG <https://gitlab.science.gc.ca/CCCma/CanDIAG>`_
+   - `CanNEMO <https://gitlab.science.gc.ca/CCCma/CanNEMO>`_
+   - `PAM <https://gitlab.science.gc.ca/CCCma/PAM>`_
 
 .. WARNING::
 
@@ -109,13 +109,13 @@ server, i.e.
 
 .. code-block:: text
 
-    git@gitlab.science.gc.ca:user123/CanESM5.git
+    git@gitlab.science.gc.ca:user123/CanESM.git
 
 and that the "other" remote we use as an example is the central repository at
 
 .. code-block:: text
 
-    git@gitlab.science.gc.ca:CanESM/CanESM5.git
+    git@gitlab.science.gc.ca:CCCma/CanESM.git
 
 these directions can easily be applied to other, more generic remotes
 
@@ -134,15 +134,15 @@ via
 
 .. code-block:: text
 
-    >> git clone --recursive git@gitlab.science.gc.ca:user123/CanESM5.git
+    >> git clone --recursive git@gitlab.science.gc.ca:user123/CanESM.git
 
 then the default remote setup will be
 
 .. code-block:: text
 
     >> git remote -v
-    origin git@gitlab.science.gc.ca:user123/CanESM5.git (fetch)
-    origin git@gitlab.science.gc.ca:user123/CanESM5.git (push)
+    origin git@gitlab.science.gc.ca:user123/CanESM.git (fetch)
+    origin git@gitlab.science.gc.ca:user123/CanESM.git (push)
 
 Now this setup is all great and good if you only care about the versions
 contained in *your fork*. However, you will likely want to be able to do
@@ -157,16 +157,16 @@ To do this, you will need to add new remotes!
 manually navigate to each directory and run the raw ``git remote add <name>
 <url>``, or to make things easier, they can utilize ``git sremote``. Specifically, **if
 we want to add the central (internal) repository as a remote**, noting that it 
-belongs to the ``CanESM`` group, all the you need to run is:
+belongs to the ``CCCma`` group, all the you need to run is:
 
 .. code-block:: text
 
     >> # at the super-repo level
-    >> git sremote CanESM
+    >> git sremote CCCma
 
 .. note::
     
-    replace ``CanESM`` with another git user/group name if you want to add a differnent
+    replace ``CCCma`` with another git user/group name if you want to add a differnent
     remote.
 
 After that, in the super-repo (and each submodule), you should now see
@@ -174,14 +174,14 @@ After that, in the super-repo (and each submodule), you should now see
 .. code-block:: text
 
     >> git remote -v
-    origin git@gitlab.science.gc.ca:user123/CanESM5.git (fetch)
-    origin git@gitlab.science.gc.ca:user123/CanESM5.git (push)
-    CanESM git@gitlab.science.gc.ca:CanESM/CanESM5.git (fetch)
-    CanESM git@gitlab.science.gc.ca:CanESM/CanESM5.git (push)
+    origin git@gitlab.science.gc.ca:user123/CanESM.git (fetch)
+    origin git@gitlab.science.gc.ca:user123/CanESM.git (push)
+    CCCma git@gitlab.science.gc.ca:CCCma/CanESM.git (fetch)
+    CCCma git@gitlab.science.gc.ca:CCCma/CanESM.git (push)
 
 .. note::
 
-    if you would prefer to reference this new remote with a different name (as opposed to ``CanESM``), 
+    if you would prefer to reference this new remote with a different name (as opposed to ``CCCma``), 
     add the desired name as the second argument to ``git sremote``.
 
 Fetching changes from another remote
@@ -193,14 +193,14 @@ remote we added :ref:`above<Adding a new remote to your on-disk repo>`, we would
 
 .. code-block:: 
 
-    git sfetch CanESM
+    git sfetch CCCma
 
 if we want to update the remote references for *all* branches that live on the main repo. **If we
 only care about one branch**, we can add a second argument, i.e.
 
 .. code-block::
 
-    git sfetch CanESM develop_canesm
+    git sfetch CCCma develop_canesm
 
 will only fetch updates to ``develop_canesm``.
 
@@ -218,21 +218,21 @@ central repo, we would execute
 
 .. code-block:: 
     
-    git sfetch CanESM develop_canesm # if not already done
-    git diff CanESM/develop_canesm
+    git sfetch CCCma develop_canesm # if not already done
+    git diff CCCma/develop_canesm
 
 Merging in updates from other remotes
 """""""""""""""""""""""""""""""""""""
 To illustrate how to merge in changes from another remote, lets consider
 the case where we want to update our local version of ``develop_canesm``, with that from the 
-central repository, which has been added as a remote with the name ``CanESM`` (see 
+central repository, which has been added as a remote with the name ``CCCma`` (see 
 :ref:`here<Adding a new remote to your on-disk repo>`). All that needs to be done is
 
 .. code-block::
 
     git scheckout develop_canesm     # checkout your local version
-    git sfetch CanESM develop_canesm # update what your repo knows about the central develop_canesm
-    git smerge CanESM/develop_canesm develop_canesm # merge!
+    git sfetch CCCma develop_canesm # update what your repo knows about the central develop_canesm
+    git smerge CCCma/develop_canesm develop_canesm # merge!
 
 The ``push`` the updated branch to your fork via
 
@@ -307,11 +307,11 @@ argument, for example:
 
 .. code-block:: text
 
-    setup-canesm runid=myrun config=ESM ver=mybranch repo=git@gitlab.science.gc.ca:sci123/CanESM5.git
+    setup-canesm runid=myrun config=ESM ver=mybranch repo=git@gitlab.science.gc.ca:sci123/CanESM.git
 
 After this one difference, the rest of the instructions remaing the same. 
 
 .. note::
 
     If the ``repo=`` flag is not given to ``setup-canesm``, it defaults to using
-    ``repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git``.
+    ``repo=git@gitlab.science.gc.ca:CCCma/CanESM.git``.
