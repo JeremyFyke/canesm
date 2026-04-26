@@ -435,6 +435,7 @@ AEXT%TP(4)%STICK=0.1
     aodpth            = .true.        ! Switch to turn on aerosol optical depth diagnostics
     aodpth_masked     = .false.       ! Switch to turn on cleak-sky and daytime masked dust and total aerosol optical depth diagnostics
     canam_mach        = .false.       ! Switch to turn on diagnostics for MACH code
+    wmo_tropopause    = .false.       ! Switch to turn on WMO lapse rate tropopause calculation
     extra_diag_1h     = .false.       ! Switch to save extra 1-hour diagnostic output
     extra_diag_3h     = .false.       ! Switch to save extra 3-hour diagnostic output
     extra_diag_6h     = .false.       ! Switch to save extra 6-hour diagnostic output
