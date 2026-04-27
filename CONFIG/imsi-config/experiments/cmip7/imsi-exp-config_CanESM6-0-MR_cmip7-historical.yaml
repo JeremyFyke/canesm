@@ -4,7 +4,7 @@ experiments:
     experiment_id: historical
     inherits_from: CanESM6-0-MR_cmip7-piControl
     start_time: '1850'
-    end_time: '2014'
+    end_time: '2021'
     parent_runid: t30-esm60-wrcp-004c
     parent_branch_time: 2649_m12
     parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
@@ -47,10 +47,10 @@ experiments:
           aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-\${job_start_YYYY}.fst 
           landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_\${job_start_YYYY}.fst
           landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_$(( job_start_YYYY + 1 )).fst
-          n_deposition_inputs: ulg-cmip7-deposition-hist_land_yg100_20260217_\${job_start_YYYY}.fst
+          n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip7-nitrogen-2-0_land_yg100_20260320_\${job_start_YYYY}.fst
           n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_\${job_start_YYYY}.fst
           ozone_inputs: ozone_cmip7_hist_001-yy100-z49-20260213_\${job_start_YYYY}.fst
-          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260212_\${job_start_YYYY}.fst
+          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260316_\${job_start_YYYY}.fst
           vtau_inputs: strat_aer_cmip7_hist_001-yy100-z70-20260218-\${job_start_YYYY}.fst
       CanNEMO:
         namelists:
@@ -63,5 +63,3 @@ experiments:
               ln_sf6: .true.   
         input_files:
           cfc.dat: krr000_nemo_cfc_atmhist.dat
-        output_files:
-          ${runid}_1m_*[0-9]_*[0-9]*_cfc_T.nc: \${model}1m_cfc_t.nc

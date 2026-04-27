@@ -29,10 +29,12 @@ post-processing:
           - $canesm_dump_histRS_suffix_list_ocean
         # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_ocean:
+          - 1d_grid_t.nc+months_gs
           - 1m_grid_t.nc+months_gs
           - 1m_grid_u.nc+months_gs
           - 1m_grid_v.nc+months_gs
           - 1m_grid_w.nc+months_gs
+          - 1d_icemod.nc+months_gs
           - 1m_icemod.nc+months_gs
           - mesh_mask.nc+months_gs
           - domain_cfg.nc+months_gs
@@ -40,40 +42,35 @@ post-processing:
           - 1m_btrc_t.nc+months_gs
           - 1m_diad_t.nc+months_gs
           - 1ts_cfg.nc+months_gs
-          - 1m_diaptr.nc+months_gs
         # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_diag_suffix_list_ocean:
           - ''
-        # Nemo hist file suffixes and freqs for rebuilding from tiles
+        # Nemo hist file suffixes and freqs for rebuilding from tiles (none, rebuilt in XIOS)
         nemo_rbld_hist_file_suffix_list:
-          - 1m_grid_T
-          - 1m_grid_U
-          - 1m_grid_V
-          - 1m_grid_W
-          - 1m_icemod
-          - 1m_btrc_T
-          - 1m_diad_T
-          - 1ts_cfg
+          - ''
         # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
+          - 1d_grid_t
           - 1m_grid_t
           - 1m_grid_u
           - 1m_grid_v
           - 1m_grid_w
+          - 1d_icemod
           - 1m_icemod
           - 1m_scalar
           - 1m_btrc_t
           - 1m_diad_t
           - 1ts_cfg
-          - 1m_diaptr
         nemo_diag_file_1y_suffix_list:
           - ''
         # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_ocean:
+          - 1d_grid_t.nc
           - 1m_grid_t.nc
           - 1m_grid_u.nc
           - 1m_grid_v.nc
           - 1m_grid_w.nc
+          - 1d_icemod.nc
           - 1m_icemod.nc
           - mesh_mask
           - mesh_mask.nc
@@ -82,7 +79,6 @@ post-processing:
           - 1m_diad_t.nc
           - 1ts_cfg.nc
           - domain_cfg.nc
-          - 1m_diaptr.nc
         # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_ocean:
           - nemors

@@ -59,7 +59,7 @@ sequencing:
         rebuild_ocean_tiles:
           resources:
             <<: *ppp6_resources
-            wallclock: '240'
+            wallclock: '60'
         convert_agcm_data_format:
           resources:
             <<: *ppp6_resources
@@ -319,7 +319,7 @@ sequencing:
         rebuild_ocean_tiles:
           resources:
             <<: *ppp5_resources
-            wallclock: '240'
+            wallclock: '60'
         convert_agcm_data_format:
           resources:
             <<: *ppp5_resources
