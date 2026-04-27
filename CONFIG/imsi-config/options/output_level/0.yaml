@@ -15,6 +15,7 @@ postproc:
         - 1m_diad_t.nc+months_gs
         - mesh_mask.nc+months_gs
         - 1d_scalar.nc+months_gs
+        - 1d_icemod.nc+months_gs
         - 1m_scalar.nc+months_gs
         - 1ts_cfg.nc+months_gs
       nemo_rbld_hist_file_suffix_list:
@@ -24,6 +25,7 @@ postproc:
         - 1m_grid_V
         - 1m_grid_W
         - 1m_icemod
+        - 1d_icemod
         - 1ts_cfg
         - 1m_ptrc_T
         - 1m_diad_T
@@ -35,6 +37,7 @@ postproc:
         - 1m_grid_w
         - 1m_icemod
         - 1d_scalar
+        - 1d_icemod
         - 1m_scalar
         - 1ts_cfg
         - 1m_ptrc_t
@@ -51,6 +54,7 @@ postproc:
         - 1m_icemod.nc
         - 1m_ptrc_t.nc
         - 1m_diad_t.nc
+        - 1d_icemod.nc
         - 1d_scalar.nc
         - 1m_scalar.nc
         - 1ts_cfg.nc
