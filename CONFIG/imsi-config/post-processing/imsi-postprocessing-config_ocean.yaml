@@ -22,6 +22,7 @@ post-processing:
         - $canesm_dump_histRS_suffix_list_ocean
         canesm_dump_hist_suffix_list_ocean:
         - 1d_grid_t.nc+months_gs
+        - 1d_scalar.nc+months_gs
         - 1m_grid_t.nc+months_gs
         - 1m_grid_u.nc+months_gs
         - 1m_grid_v.nc+months_gs
@@ -52,6 +53,7 @@ post-processing:
         - 1y_grid_T
         nemo_diag_file_suffix_list:
         - 1d_grid_t
+        - 1d_scalar
         - 1m_grid_t
         - 1m_grid_u
         - 1m_grid_v
@@ -65,6 +67,7 @@ post-processing:
         - ''
         mdeleteHIST_suffix_list_ocean:
         - 1d_grid_t.nc
+        - 1d_scalar.nc
         - 1m_grid_t.nc
         - 1m_grid_u.nc
         - 1m_grid_v.nc
