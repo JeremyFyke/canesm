@@ -222,7 +222,7 @@
       cffeps_plume = .false.                   ! Use CFFEPS fire plume height calculation (.true.) instead of the default vertical distribution (.false.)
       agcm_classic = .true.                    ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
 
-       ! Lake model options
+      ! Lake model options
       cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
       relax_lake = 0
       cslm_mod = .true.
@@ -266,8 +266,9 @@
       ! Affects mainly aerosols and chemistry
       transient_aerosol_emissions = .true.     ! Use transient aerosol emissions (.true.)
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
-      emists = .true.                          ! Use prescibed transient anthro + biomass burning aerosol emissions?
+      emists = .true.                          ! Use prescibed transient anthro + biomass burning aerosol emissions (.true.)
       fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.) 
+      switch_2nd_indir = .true.                ! Include 2nd indirect effect (aerosol impact on autoconversion) (.true.)
 
       ! Affects vertical diffusion
       scheme_min_background_vrtdf = "equal"    ! Sets whether the minimal background diffusivties of momentum, heat, moisture, and tracers
@@ -379,7 +380,7 @@
       ap_seaice_coni = 2.25       ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
 
       ! Dust emission
-      ap_dust_cuscale = 1.6    ! scale factor for wind stress threshold in dust emission \f$[]\f$
+      ap_dust_cuscale = 1.4    ! scale factor for wind stress threshold in dust emission \f$[]\f$
       ap_dust_soil_moisture_threshold = 0.25  ! soil moisture threshold for dust emissions \f$[]\f$
 
 /

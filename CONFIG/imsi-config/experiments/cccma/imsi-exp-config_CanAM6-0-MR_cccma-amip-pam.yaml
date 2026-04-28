@@ -1,0 +1,29 @@
+experiments:
+  CanAM6-0-MR_cccma-amip-pam:
+    description: 'CCCma amip experiment (6 year only) for CanESM6, medium resolution, with 5.3 atmospheric physics and PAM.'
+    inherits_from: 'CanAM6-0-MR_cmip6-amip'
+    start_time: '2003'
+    end_time: '2008'
+    supported_models:
+      - CanAM6-0-MR_p1
+    postproc_profile: postproc_amip-pam
+    components:
+      CanAM:
+        config: CanAM6_YY100_AMIP_PAM
+        config_dir: models/atm/CanAM6_YY100_AMIP_PAM
+        env_params:
+          pam_opt: .true.
+        namelists:
+          canam_settings:
+            phys_options:
+                pla: .true.
+                pam: .true.
+            diag_switches:
+              xtrapla1: .true.
+              xtrapla2: .true.
+              aodpth_masked: .true.
+        input_files:
+          ACTDAT1: actdat1
+          COAGDAT: coagdat
+          SSDAT: ssdat
+

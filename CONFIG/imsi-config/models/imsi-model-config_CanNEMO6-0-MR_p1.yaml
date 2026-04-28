@@ -33,6 +33,7 @@ models:
               jpnj: -1    
             namrun:
               cn_exp: '{{runid}}'
+              nn_istate: 0
             namsbc:
               nn_fsbc: '1' 
               ln_rnf: .true.
@@ -70,17 +71,18 @@ models:
           tsrefdata.nc: imsi-omip2-esm6tst_thetao_so_2067_ymean.nc
         directory_packing:
           mesh_mask: mesh_mask_[0-9][0-9][0-9][0-9].nc
-          tiled_nemors: \${runid}_*[0]\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc
-            \${runid}_*[0]\${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc \${runid}_*[0]\${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc
-            ocean.output namelist* timing.output \${CanNEMO_EXEC} time.step final.state
+          tiled_nemors: \${runid}_*\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc
+            \${runid}_*\${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc \${runid}_*\${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc
+            ocean.output namelist* timing.output \${CanNEMO_EXEC} time.step final.state experiments_nemo.txt
         output_files:
+          ${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc: \${model}1d_grid_t.nc
           ${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc: \${model}1m_grid_t.nc
           ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc: \${model}1m_grid_u.nc
           ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc: \${model}1m_grid_v.nc
           ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc: \${model}1m_grid_w.nc
+          ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: \${model}1d_icemod.nc
           ${runid}_1m_*[0-9]_*[0-9]_icemod.nc: \${model}1m_icemod.nc
           ${runid}_1m_*[0-9]_*[0-9]_scalar.nc: \${model}1m_scalar.nc
-          ${runid}_1m_*[0-9]_*[0-9]_diaptr.nc: \${model}1m_diaptr.nc
           ${runid}_1ts_*[0-9]_*[0-9]_cfg.nc: \${model}1ts_cfg.nc
           mesh_mask: \${model}mesh_mask
           tiled_nemors: \${model_rs}tiled_nemors

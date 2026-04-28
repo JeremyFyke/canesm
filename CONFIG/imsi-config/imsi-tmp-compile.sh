@@ -149,7 +149,8 @@ function determine_required_compilation(){
         'repro')
             MAKE_CMD="make REPRO=1"
             nemo_opt_suffix="-repro"
-            gem_cmake_command="cmake-all-repro"
+         #   gem_cmake_command="cmake-all-repro"
+            gem_cmake_command="cmake-all-debug-lite"
             xios_mode="--dev"
             nemo_mode="--repro"
             ;;
@@ -346,17 +347,18 @@ function compile_CanAM(){
 
 function compile_CanCPL(){
     set -e  # required so any failure in the function will return 1
-    local files2combine_into_template
     local full_template
     local cpl_build_dir
 
     # set local vars
-    files2combine_into_template="$WRK_DIR/config/compilation_template $WRK_DIR/config/CanCPL/compilation/mkmf.template"
-    full_template="$WRK_DIR/config/CanCPL/compilation/mkmf.template.with_flags"
+    full_template="$WRK_DIR/config/CanCPL/compilation/mkmf.template"
     cpl_build_dir="$canesm_src/CanCPL/build"
 
-    # generate full template file (overwriting if already present)
-    cat $files2combine_into_template > $full_template
+	# Source the compilation_template. 
+    # The compilation template variables need to be quoted to use in shell
+	sed 's/=/="/ ; /^#/! s/.$/&"/' ${WRK_DIR}/config/compilation_template > .tmp_compilation_template_bash
+	source .tmp_compilation_template_bash
+	rm .tmp_compilation_template_bash
 
     # build!
     cd $cpl_build_dir
@@ -540,14 +542,11 @@ function compile_CanNEMO(){
     fi
 
     # generate fcm template file and place in appropriate location
-    _create_nemo_fcm_template ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm
-    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
+    _create_nemo_fcm_template ${canesm_src}/CanNEMO/nemo/arch/CCCMA/arch-nemo-imsi.fcm
 
-    _create_xios_fcm_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm
-    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+    _create_xios_fcm_template ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.fcm
 
-    _create_xios_path_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path
-    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+    _create_xios_path_template ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.path
 
     # built XIOS (only if requested)
     if (( compile_xios == 1 )); then
