@@ -51,3 +51,8 @@ sequencing:
         resources:
           memory: 100GB
           processors: '4'
+      cmorization:
+        resources:
+          memory: 60GB
+          processors: '4'
+          wallclock: '90'

@@ -1,0 +1,16 @@
+sequencing:
+  sequencing_flow:
+    jobs:
+      regrid_fst2nc:
+        resources:
+          catchup: '4'
+      canproc_runtime_diag:
+        resources:
+          catchup: '4'
+      canproc_diag:
+        resources:
+          catchup: '4'
+      cmorization:
+        resources:
+          catchup: '4'
+
