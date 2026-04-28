@@ -30,5 +30,5 @@ experiments:
           HISTOZ_RAD: ozone_cmip7_hist_001-spec-z49-20260218-184901_202212
           TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-1850
           VTAU: strat_aer_cmip7_pi_001-spec-z70-20260309-1850
-          LNDCVR18502100: ulg-cmip7-landcover-hist-monthly-9pft-esacci-luh311_land_spec_20260107_1700_2024.ccc
+          LNDCVR18502100: ulg-cmip7-landcover-hist-monthly-9pft-glc2000-luh311_land_spec_20260423_1850_2021.ccc
 
