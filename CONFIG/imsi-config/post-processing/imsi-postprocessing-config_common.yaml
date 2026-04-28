@@ -23,6 +23,7 @@ post-processing:
       # ncconv_override_license: ^.*$   # remove?
       ncconv_conv_project: CMIP6
       ncconv_diagnostics_pipeline: CanDIAG   #diag pipeline that ncconv should pull from: CanDIAG | CanPROC
+      ncconv_prod_checks: 0
       # ncconv_tabs2conv -> space delimited list of tables to convert. If left empty, the conv code will attempt to convert all CMOR tables.
       # To have the conversion job be parrallized across table groups simply put a "|" between the desired groupings. i.e. "table1 table2 | table3 table4" would result in two parallel table groups
       ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFmon CFsubhr day | Eday

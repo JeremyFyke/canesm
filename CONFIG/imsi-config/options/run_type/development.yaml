@@ -9,6 +9,7 @@ postproc:
     add_cccma_vars: '1'
     add_cccma_json: '1'
     ncconv_exptab_strict_parent: 0
+    ncconv_prod_checks: 0
   file_handling:
     with_dump_diag: 0
     canesm_dump_nc_project: 'crd_short_term'
