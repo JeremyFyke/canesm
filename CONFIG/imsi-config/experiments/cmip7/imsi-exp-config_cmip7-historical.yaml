@@ -3,7 +3,7 @@ experiments:
     experiment_id: historical
     inherits_from: cmip7-piControl
     start_time: '1850'
-    end_time: '2014'
+    end_time: '2021'
     components:
       CanAM:
         namelists:
