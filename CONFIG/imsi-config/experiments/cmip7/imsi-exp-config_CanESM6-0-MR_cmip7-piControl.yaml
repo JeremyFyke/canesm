@@ -38,7 +38,7 @@ experiments:
           albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
           gemdyn_init_file: canam_init1850010100.rpn
           landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_1850.fst 
-          n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip7-nitrogen-2-0_land_yg100_20260320_1850.fst
+          n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip-nitrogen-2-0_land_yg100_20260320_1850.fst
           n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_1850.fst
           ozone_inputs: ozone_cmip7_pi_001-yy100-z49-20260218_1850.fst
           population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260316_1850.fst

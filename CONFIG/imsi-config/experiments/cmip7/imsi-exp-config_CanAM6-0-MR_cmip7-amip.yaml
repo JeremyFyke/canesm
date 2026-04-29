@@ -69,7 +69,7 @@ experiments:
           gemdyn_init_file: era5_6hr_\${job_start_YYYY}0101.rpn
           landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_\${job_start_YYYY}.fst
           landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_$(( job_start_YYYY + 1 )).fst
-          n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip7-nitrogen-2-0_land_yg100_20260320_\${job_start_YYYY}.fst
+          n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip-nitrogen-2-0_land_yg100_20260320_\${job_start_YYYY}.fst
           n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_\${job_start_YYYY}.fst
           ozone_inputs: ozone_cmip7_hist_001-yy100-z49-20260213_\${job_start_YYYY}.fst 
           population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260316_\${job_start_YYYY}.fst
