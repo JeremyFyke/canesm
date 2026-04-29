@@ -295,19 +295,19 @@ comp-ans-CanAM-cmip6-amip:
         IMSI_CI_DURATION: 7days
 
 setup-CanNEMO-cmip6-omip1:
-    <<: *CanNEMO-omip1_config
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *setup_definition
 
 build-CanNEMO-cmip6-omip1:
-    <<: *CanNEMO-omip1_config
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *build_definition
 
 run-CanNEMO-cmip6-omip1:
-    <<: *CanNEMO-omip1_config
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *run_definition
 
 comp-ans-CanNEMO-cmip6-omip1:
-    <<: *CanNEMO-omip1_config
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~~
