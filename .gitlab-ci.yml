@@ -285,28 +285,28 @@ comp-ans-CanAM-cmip6-amip:
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~
-# CanNEMO-omip1 TEST
+# CanNEMO-cmip6-omip1 TEST
 #~~~~~~~~~~~~~~~~~~~~
-.CanNEMO-omip1_config_template: &CanNEMO-omip1_config
+.CanNEMO-cmip6-omip1_config_template: &CanNEMO-cmip6-omip1_config
     variables:
         IDENTIFIER: cm6-omip1
         IMSI_MODEL: CanNEMO6-0-MR_p1
         IMSI_EXP: CanNEMO6-0-MR_ci-cmip6-omip1
         IMSI_CI_DURATION: 7days
 
-setup-CanNEMO-omip1:
+setup-CanNEMO-cmip6-omip1:
     <<: *CanNEMO-omip1_config
     <<: *setup_definition
 
-build-CanNEMO-omip1:
+build-CanNEMO-cmip6-omip1:
     <<: *CanNEMO-omip1_config
     <<: *build_definition
 
-run-CanNEMO-omip1:
+run-CanNEMO-cmip6-omip1:
     <<: *CanNEMO-omip1_config
     <<: *run_definition
 
-comp-ans-CanNEMO-omip1:
+comp-ans-CanNEMO-cmip6-omip1:
     <<: *CanNEMO-omip1_config
     <<: *compare_answers_definition
 
