@@ -20,7 +20,7 @@
  sortie([TT,GZ,HU,HR,UU,VV,WW]                                  , grid, 1, levels, 3, steps, 8)
 
  sortie([ME]                                                    , grid, 1, levels, 1, steps, 1)
- sortie_p([LA,LO,DX,GMSK,FLND,FLKU,FLKR,DZG,PORG,DPTH]          , grid, 1, levels, 1, steps, 1)
+ sortie_p([LA,LO,DX,GMSK,FLND,FLKU,FLKR,DZG,PORG,PORF,DPTH]          , grid, 1, levels, 1, steps, 1)
 
  sortie_p([SRHN,SRHX,STMX,STMN,SWX,SWXU,SWXV,HBL,ILMO,
            WTAB,LUIN,LUIM,LRIM,TSLK,T0LK,LZIC]                  , grid, 1, levels, 1, steps, 2)
@@ -76,7 +76,7 @@
            CFLV,CFLD,CFLH,CBRN,CFRH,CFHT,CFLF,CFRD,CFRG,CFRM,CVGL,
            CVGS,CVGR,CFNL,CFNS,CFNR,CH4H,WFRA,CW1D,FCOL,CURF,BRFR,
            C3CR,C4CR,CRPF,C3GR,C4GR,GRSF,BDTF,BETF,NDTF,NETF,TREE,
-           VEGF,C3PF,C4PF,CLND,CPRD,CFPD,NH4M,NO3M,NVEG,NDEB,NHUM,
+           VEGF,C3PF,C4PF,CLND,CVTR,CVGA,VHTR,VGHT,CPRD,CFPD,NH4M,NO3M,NVEG,NDEB,NHUM,
            NVLE,NVRO,NVST,NFBN,NFDE,NFFE,NFGN,NFGF,NFGA,NFNM,NFOX,
            NFUP,NFVS,NF2O,NFVO,NFLH,MALD,VMAX,SMFC,CH4N,CW2D,VGHG,NPRD]   , grid, 1, levels, 1, steps, 3)
 
