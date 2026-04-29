@@ -289,7 +289,7 @@ comp-ans-CanAM-cmip6-amip:
 #~~~~~~~~~~~~~~~~~~~~
 .CanNEMO-cmip6-omip1_config_template: &CanNEMO-cmip6-omip1_config
     variables:
-        IDENTIFIER: cm6-omip1
+        IDENTIFIER: c6-omip1
         IMSI_MODEL: CanNEMO6-0-MR_p1
         IMSI_EXP: CanNEMO6-0-MR_ci-cmip6-omip1
         IMSI_CI_DURATION: 7days
