@@ -7,13 +7,13 @@ experiments:
     mip_era: CMIP7
     model_type: ESM
     inherits_from: ''
-    start_time: '2650'
-    end_time: '2659'
+    start_time: '4487'
+    end_time: '4487'
     production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
-    parent_runid: t30-esm60-wrcp-004c
-    parent_branch_time: 2649_m12
+    parent_runid: v60-rc4-c7-pic-6
+    parent_branch_time: 4486_m12
     parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
-    parent_archive_class: crd_short_term  # crd_cccma = long term archive; crd_short_term = short term archive
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     ocean_from_initialization: 'off'
     coupler_from_initialization: 'off'
     agcm_from_initialization: 'off'
