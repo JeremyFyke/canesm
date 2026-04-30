@@ -298,7 +298,7 @@ contains
                      tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                      afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                      burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
-                     cproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
+                     cproductrow, nproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
                      fBNFrow, fNdeprow, fNfertrow, fNgasNonFirerow, fNgasFirerow, fNgasrow, fNnetminrow, fNOxrow, fNuprow, fNvegSoilrow, fN2orow, &
                      cleafrow, cstemrow, crootrow, nppleafrow, nppstemrow, npprootrow, &
                      lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, nppvegrow, dstcemls3row, &
@@ -395,7 +395,7 @@ contains
                      tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                      afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                      burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
-                     cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat,  &
+                     cproductgat, nproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat,  &
                      fBNFgat, fNdepgat, fNfertgat, fNgasNonFiregat, fNgasFiregat, fNgasgat, fNnetmingat, fNOxgat, fNupgat, fNvegSoilgat, fN2ogat, &
                      cleafgat, cstemgat, crootgat, nppleafgat, nppstemgat, npprootgat, &
                      lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, nppveggat, dstcemls3gat, &
@@ -538,7 +538,7 @@ contains
                          wtstatusrow(nlat,nmos,icc), ltstatusrow(nlat,nmos,icc), &
                          burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
                          lucemcomrow(nlat,nmos), lucltrinrow(nlat,nmos), &
-                         cproductrow(nlat,nmos), fproductdecomprow(nlat,nmos), &
+                         cproductrow(nlat,nmos), nproductrow(nlat,nmos), fproductdecomprow(nlat,nmos), &
                          nMineralNH4row(nlat,nmos), nMineralNO3row(nlat,nmos), nVegrow(nlat,nmos), nLitterrow(nlat,nmos), nSoilrow(nlat,nmos),  nLeafrow(nlat,nmos), nStemrow(nlat,nmos), nRootrow(nlat,nmos),  &
                          fBNFrow(nlat,nmos), fNdeprow(nlat,nmos), fNfertrow(nlat,nmos), fNgasNonFirerow(nlat,nmos), fNgasFirerow(nlat,nmos), &
                          fNgasrow(nlat,nmos), fNnetminrow(nlat,nmos), fNOxrow(nlat,nmos), fNuprow(nlat,nmos), fNvegSoilrow(nlat,nmos), fN2orow(nlat,nmos), &
@@ -642,7 +642,7 @@ contains
                         wtstatusgat(ilg,icc), ltstatusgat(ilg,icc), &
                         burnfracgat(ilg), smfuncveggat(ilg,icc), &
                         lucemcomgat(ilg), lucltringat(ilg), &
-                        cproductgat(ilg), fproductdecompgat(ilg), &
+                        cproductgat(ilg), nproductgat(ilg), fproductdecompgat(ilg), &
                         nMineralNH4gat(ilg), nMineralNO3gat(ilg), nVeggat(ilg), nLittergat(ilg), nSoilgat(ilg), nLeafgat(ilg), nStemgat(ilg), nRootgat(ilg),  &
                         fBNFgat(ilg), fNdepgat(ilg), fNfertgat(ilg), fNgasNonFiregat(ilg), fNgasFiregat(ilg), &
                         fNgasgat(ilg), fNnetmingat(ilg), fNOxgat(ilg), fNupgat(ilg), fNvegSoilgat(ilg), fN2ogat(ilg), &
@@ -880,6 +880,7 @@ contains
       lucltrinrow(ilmos(k),jlmos(k))    = lucltringat(k)
       lucsocinrow(ilmos(k),jlmos(k))    = lucsocingat(k)
       cproductrow(ilmos(k),jlmos(k))    = cproductgat(k)
+      nproductrow(ilmos(k),jlmos(k))    = nproductgat(k)
       fproductdecomprow(ilmos(k),jlmos(k))  = fproductdecompgat(k)
 
       cleafrow(ilmos(k),jlmos(k))  = cleafgat(k)
@@ -1223,7 +1224,7 @@ contains
                      tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                      afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                      burnfracgat, smfuncveggat, &
-                     cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, &
+                     cproductgat, nproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, &
                      fBNFgat, fNdepgat, fNfertgat, fNgasNonFiregat, fNgasFiregat, fNgasgat, fNnetmingat, fNOxgat, fNupgat, fNvegSoilgat, fN2ogat, &
                      cleafgat, cstemgat, crootgat, nppleafgat, nppstemgat, npprootgat, &
                      dstcemls3gat, popdingat, &
@@ -1301,7 +1302,7 @@ contains
                      tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                      afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                      burnfracrow, smfuncvegrow, &
-                     cproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
+                     cproductrow, nproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
                      fBNFrow, fNdeprow, fNfertrow, fNgasNonFirerow, fNgasFirerow, fNgasrow, fNnetminrow, fNOxrow, fNuprow, fNvegSoilrow, fN2orow, &
                      cleafrow, cstemrow, crootrow, nppleafrow, nppstemrow, npprootrow, &
                      dstcemls3row, popdinrow, &
@@ -1431,7 +1432,7 @@ contains
                          afrstemgat(ilg,icc), afrrootgat(ilg,icc), &
                          wtstatusgat(ilg,icc), ltstatusgat(ilg,icc), &
                          burnfracgat(ilg), smfuncveggat(ilg,icc), &
-                         cproductgat(ilg), fproductdecompgat(ilg), &
+                         cproductgat(ilg), nproductgat(ilg), fproductdecompgat(ilg), &
                          nMineralNH4gat(ilg), nMineralNO3gat(ilg), nVeggat(ilg), nLittergat(ilg), nSoilgat(ilg), nLeafgat(ilg), nStemgat(ilg), nRootgat(ilg), &
                          fBNFgat(ilg), fNdepgat(ilg), fNfertgat(ilg), fNgasNonFiregat(ilg), fNgasFiregat(ilg), &
                          fNgasgat(ilg), fNnetmingat(ilg), fNOxgat(ilg), fNupgat(ilg), fNvegSoilgat(ilg), fN2ogat(ilg), &
@@ -1524,7 +1525,7 @@ contains
                         afrstemrow(nlat,nmos,icc), afrrootrow(nlat,nmos,icc), &
                         wtstatusrow(nlat,nmos,icc), ltstatusrow(nlat,nmos,icc), &
                         burnfracrow(nlat,nmos), smfuncvegrow(nlat,nmos,icc), &
-                        cproductrow(nlat,nmos), fproductdecomprow(nlat,nmos), &
+                        cproductrow(nlat,nmos), nproductrow(nlat,nmos), fproductdecomprow(nlat,nmos), &
                         nMineralNH4row(nlat,nmos), nMineralNO3row(nlat,nmos), nVegrow(nlat,nmos), nLitterrow(nlat,nmos), nSoilrow(nlat,nmos), nLeafrow(nlat,nmos), nStemrow(nlat,nmos), nRootrow(nlat,nmos), &
                         fBNFrow(nlat,nmos), fNdeprow(nlat,nmos), fNfertrow(nlat,nmos), fNgasNonFirerow(nlat,nmos), fNgasFirerow(nlat,nmos), &
                         fNgasrow(nlat,nmos), fNnetminrow(nlat,nmos), fNOxrow(nlat,nmos), fNuprow(nlat,nmos), fNvegSoilrow(nlat,nmos), fN2orow(nlat,nmos), &
@@ -1711,6 +1712,7 @@ contains
       rmrgat(k)       = rmrrow(ilmos(k),jlmos(k))
       burnfracgat(k)  = burnfracrow(ilmos(k),jlmos(k))
       cproductgat(k)  = cproductrow(ilmos(k),jlmos(k))
+      nproductgat(k)  = nproductrow(ilmos(k),jlmos(k))
       fproductdecompgat(k) = fproductdecomprow(ilmos(k),jlmos(k))
 
       cleafgat(k) = cleafrow(ilmos(k),jlmos(k)) 

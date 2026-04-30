@@ -69,7 +69,7 @@ contains
                    rml, rms, rmr, tltrleaf, & ! Out (Primary)
                    tltrstem, tltrroot, leaflitr, roottemp, & ! Out (Primary)
                    burnfrac, lucemcom, lucltrin, & ! Out (Primary)
-                   cproduct, fproductdecomp, nMineralNH4, nMineralNO3, nVeg, nLitter, nSoil, nLeaf, nStem, nRoot, & ! Out (Primary)
+                   cproduct, nproduct, fproductdecomp, nMineralNH4, nMineralNO3, nVeg, nLitter, nSoil, nLeaf, nStem, nRoot, & ! Out (Primary)
                    fBNF, fNdep, fNfert, fNgasNonFire, fNgasFire, fNgas, fNnetmin, fNOx, fNup, fNvegSoil, fN2o, &  ! Out (Primary)
                    cleaf, cstem, croot, nppleaf, nppstem, npproot, & ! Out (Secondary)
                    lucsocin, lucemcomn, lucltrinn, lucsocinn, dstcemls3, & ! Out (Primary)
@@ -348,6 +348,7 @@ contains
     real, dimension(ilg), intent(out) :: lucltrin           !< luc related inputs to litter pool, u-mol co2/m2.sec
     real, dimension(ilg), intent(out) :: lucsocin           !< luc related inputs to soil c pool, u-mol co2/m2.sec
     real, dimension(ilg), intent(out) :: cproduct           !< LUC products in paper and furniture pools, Kg C/m2
+    real, dimension(ilg), intent(out) :: nproduct           !< LUC N products in paper and furniture pools, Kg N/m2
     real, dimension(ilg), intent(out) :: fproductdecomp     !< Decomposition of LUC product pools, u-mol CO2-C/m2.s
     real, dimension(ilg), intent(out) :: cleaf              !< Grid averaged leaf biomass kg C/m2
     real, dimension(ilg), intent(out) :: cstem              !< Grid averaged stem biomass kg C/m2
@@ -830,6 +831,7 @@ contains
       vgbiomas(i) = 0.0
 
       cproduct(i) = 0.0                  !< initialize to zero, update later in loop 198
+      nproduct(i) = 0.0
       fproductdecomp(i) = 0.0            !< initialize to zero, update later in loop 198
       cleaf(i) = 0.0            !< initialize to zero, update later in loop 199
       cstem(i) = 0.0            !< initialize to zero, update later in loop 199
@@ -1188,6 +1190,7 @@ contains
     !! Prepare additional CMIP6 output variables related to land use change
     do i = il1,il2 ! loop 198
        cproduct(i) = litrmass(i,iccp2,1) + soilcmas(i,iccp2,1) !< LUC products in paper and furniture pools
+       nproduct(i) = nlitrmass(i,iccp2) + soilnmas(i,iccp2) !< N in LUC products in paper and furniture pools
        fproductdecomp(i) = ltresveg(i,iccp2,1) + scresveg(i,iccp2,1) !< Decomposition of LUC product pools
     enddo ! loop 198
 

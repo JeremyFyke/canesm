@@ -8,12 +8,10 @@ gem_input_dir=${tmp_rundir}/input
 gem_output_dir=${tmp_rundir}/output
 gem_config_dir=${tmp_workspace}/cfg_0000
 phys_forcing_dir=$gem_input_dir/cfg_0000/MODEL_INPUT
-phys_sst_input_dir=$gem_input_dir/cfg_0000/MODEL_INREP
 mkdir -p ${gem_output_dir}/cfg_0000
 mkdir -p ${gem_input_dir}/cfg_0000
 mkdir -p ${gem_config_dir}
 mkdir -p ${phys_forcing_dir}
-mkdir -p ${phys_sst_input_dir}
 CANAM_SRC_ROOT=${CANESM_SRC_ROOT}/CanAM
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
