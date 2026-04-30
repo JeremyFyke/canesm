@@ -13,5 +13,5 @@ experiments:
             phys_options:
               specified_co2: .false.
         input_files:
-          EMCO2S: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-HIST-001/SPEC/CO2_CMIP7_HIST_001-SPEC-Z0-20251204-184912_202401
-          EM_CO2: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-HIST-001/SPEC/CO2_CMIP7_HIST_001-SPEC-Z0-20251204-184912_202401
+          EMCO2S: co2_cmip7_hist_001-spec-z0-20251204-184912_202401
+          EM_CO2: co2_cmip7_hist_001-spec-z0-20251204-184912_202401

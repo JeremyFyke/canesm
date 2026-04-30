@@ -50,10 +50,10 @@ experiments:
               transientFER: .true.
         input_files:
           SOLVAR: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-CMIP7-HIST-001/GM/SOLAR_TRANS_ANOM_CMIP7_HIST_001-ATM-GM-Z0-20260116-18491215120000_20240115120000
-          GHG_SCENARIO: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-HIST-001/GM/GHG_CMIP7_HIST_001-ATM-GM-Z0-20251217-00000702120000_20230702120000
-          HISTOZ_RAD: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-HIST-001/SPEC/OZONE_CMIP7_HIST_001-SPEC-Z49-20260218-184901_202212
+          GHG_SCENARIO: ghg_cmip7_hist_001-atm-gm-z0-20251217-00000702120000_20230702120000
+          HISTOZ_RAD: ozone_cmip7_hist_001-spec-z49-20260218-184901_202212
           TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-HIST-001/SPEC/AER-EMIS-CMIP7-HIST-001_ATM_SPEC_Z0_20251117_1850_2023
-          VTAU: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-HIST-001/SPEC/STRAT_AER_CMIP7_HIST_001-SPEC-Z70-20260309-184912_202401
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401
           SOCI_IN: mksrf_soilcolor_histclm52deg025_earthstatmirca_2005.c210808_CCCma.ccc
       CanCPL:
         namelists:
@@ -62,6 +62,6 @@ experiments:
               specified_bc_type: '3'
               use_nemo: .false.
         input_files:
-          coupler_specified_bc_file_gt.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT-SIC-SICN-CMIP7-HIST-001/SPEC/SICN_CMIP7_HIST_001-SPEC-Z0-20260305-186912_202301.nc.999
-          coupler_specified_bc_file_sic.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT-SIC-SICN-CMIP7-HIST-001/SPEC/SIC_CMIP7_HIST_001-SPEC-Z0-20260305-186912_202301.nc.999
-          coupler_specified_bc_file_sicn.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT-SIC-SICN-CMIP7-HIST-001/SPEC/GT_CMIP7_HIST_001-SPEC-Z0-20260305-186912_202301.nc.999
+          coupler_specified_bc_file_gt.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT-SIC-SICN-CMIP7-HIST-001/SPEC/GT_CMIP7_HIST_001-SPEC-Z0-20260429-186912_202301.nc
+          coupler_specified_bc_file_sic.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT-SIC-SICN-CMIP7-HIST-001/SPEC/SIC_CMIP7_HIST_001-SPEC-Z0-20260429-186912_202301.nc
+          coupler_specified_bc_file_sicn.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT-SIC-SICN-CMIP7-HIST-001/SPEC/SICN_CMIP7_HIST_001-SPEC-Z0-20260429-186912_202301.nc

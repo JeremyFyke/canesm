@@ -28,7 +28,7 @@ experiments:
               transientFER: .true.
               transientDEP: .true.
         input_files:
-          VTAU: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-HIST-001/SPEC/STRAT_AER_CMIP7_HIST_001-SPEC-Z70-20260309-184912_202401
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401
       CanCPL: {}
       CanNEMO:
         namelists:
