@@ -22,6 +22,7 @@ post-processing:
       ncconv_user_table: cccma_user_input_CMIP6.json
       ncconv_conv_project: CMIP6
       ncconv_diagnostics_pipeline: CanDIAG   #diag pipeline that ncconv should pull from: CanDIAG | CanPROC
+      ncconv_prod_checks: 0
       ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday
         AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day | E1hr E3hr E3hrPt
         Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday
