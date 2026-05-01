@@ -35,6 +35,7 @@ postproc:
         - 1m_grid_w.nc+months_gs
         - 1m_icemod.nc+months_gs
         - mesh_mask.nc+months_gs
+        - domain_cfg.nc+months_gs
         - 1m_scalar.nc+months_gs
         - 1ts_cfg.nc+months_gs
         - 1m_diaptr.nc+months_gs
