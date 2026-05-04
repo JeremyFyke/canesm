@@ -21,20 +21,17 @@ modex="$(echo "$info" | tail -n +2)"
 checked=""
 error_detected=0
 configs_with_errors=()
-for pair in $modex; do
-  model=${pair%%|*}
-  experiment=${pair#*|}
-  if [[ "$checked" != *"$model"* ]]; then
-    # validate the model (if not done yet)
-    imsi validate --imsi-config-path=$REPO_PATH/imsi-config model $model || { error_detected=1; configs_with_errors+=("$model"); }
-    checked+="$model"
-  fi
-  # validate experiment
-  imsi validate --imsi-config-path=$REPO_PATH/imsi-config experiment $experiment $model || { error_detected=1; configs_with_errors+=("$experiment"); }
-done
 
-if (( error_detected == 1 )); then
-  echo "" 
+while IFS='|' read -r model experiments; do
+  model=$(echo "$model" | xargs)
+  experiments=$(echo "$experiments" | xargs)
+
+  imsi validate --imsi-config-path=$REPO_PATH/imsi-config model $model >/dev/null 2>&1 || { configs_with_errors+=("model : $model"); }
+
+  for exp in $experiments; do
+    imsi validate --imsi-config-path=$REPO_PATH/imsi-config experiment $exp $model >/dev/null 2>&1 || { configs_with_errors+=("experiment : $exp $model"); }
+  done
+done < <(echo "$modex")
   echo "-------------------------------------------------------------------------------------"
   echo "Validation errors detected in "
   printf "%s\n" "${configs_with_errors[@]}"
