@@ -32,9 +32,12 @@ while IFS='|' read -r model experiments; do
     imsi validate --imsi-config-path=$REPO_PATH/imsi-config components $exp $model >/dev/null 2>&1 || { configs_with_errors+=("components : $exp $model"); }
   done
 done < <(echo "$modex")
+
+if [ ${#configs_with_errors[@]} -gt 0 ]; then
+  echo ""
   echo "-------------------------------------------------------------------------------------"
-  echo "Validation errors detected in "
-  printf "%s\n" "${configs_with_errors[@]}"
+  echo "ERROR schema validation errors detected: "
+  printf "  %s\n" "${configs_with_errors[@]}"
   echo "-------------------------------------------------------------------------------------"
   exit 1
 fi
