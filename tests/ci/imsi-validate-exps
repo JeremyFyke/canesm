@@ -17,9 +17,8 @@ info=$( imsi list models --with-supports --plain --repo-path=$REPO_PATH)
 modex="$(echo "$info" | tail -n +2)"
 
 # Validate for each model-experiment pair
-#   - model validation must be called separately
-checked=""
-error_detected=0
+#   - validations for model, experiment, and components must be done
+#     separately, as these are three separate schemas.
 configs_with_errors=()
 
 while IFS='|' read -r model experiments; do
@@ -30,6 +29,7 @@ while IFS='|' read -r model experiments; do
 
   for exp in $experiments; do
     imsi validate --imsi-config-path=$REPO_PATH/imsi-config experiment $exp $model >/dev/null 2>&1 || { configs_with_errors+=("experiment : $exp $model"); }
+    imsi validate --imsi-config-path=$REPO_PATH/imsi-config components $exp $model >/dev/null 2>&1 || { configs_with_errors+=("components : $exp $model"); }
   done
 done < <(echo "$modex")
   echo "-------------------------------------------------------------------------------------"
