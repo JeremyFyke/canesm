@@ -17,4 +17,6 @@ source ${WRK_DIR}/config/imsi_directory_packing.sh
 year=${job_start_year}
 export RUNPATH=${RUNPATH}/${year}
 mkdir -p ${RUNPATH}
-source ${WRK_DIR}/config/imsi_save_output_files.sh
+if (( save_output_files == 1 )); then
+  source ${WRK_DIR}/config/imsi_save_output_files.sh
+fi

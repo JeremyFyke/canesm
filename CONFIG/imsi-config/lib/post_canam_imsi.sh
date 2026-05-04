@@ -31,6 +31,13 @@ delt=$(get_namelist_var Step_dt ${namelist_file}); export delt
 source $CANESM_SRC_ROOT/CanAM/scripts/gem_bundle_restart.sh
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Process answers for bit comparison
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# In lieu of checksum output, we can scrape the FGMRES fields from the end of the rank.0.file
+# TODO: see if this can and should be replaced with a broader checksum feature
+grep -a "FGMRES" rank.0.oe | tail -n 3 > gem.final.state
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Bundle the AGCM restart and save it
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 agcm_restart_files="${gemphys_rstrt_bundle} ${gemdyn_rstrt_bundle}"
@@ -60,3 +67,7 @@ cp ${prep_config_dir}/output_settings ./
 mkdir GEM_OUTPUT
 mv ${gem_output_dir}/cfg_0000/laststep_* GEM_OUTPUT
 
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Additional files to be picked up by imsi_directory_packing
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cp ${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt experiments_agcm.txt

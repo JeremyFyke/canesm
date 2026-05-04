@@ -42,7 +42,7 @@ sequencing:
         rebuild_ocean_tiles:
           resources:
             <<: *ppp8_defaults
-            wallclock: '240'
+            wallclock: '60'
         convert_agcm_data_format: *ppp8_resources
         regrid_fst2nc: *ppp8_resources
         agcm_runtime_diag: *ppp8_resources
@@ -220,7 +220,7 @@ sequencing:
         rebuild_ocean_tiles:
           resources:
             <<: *ppp7_defaults
-            wallclock: '240'
+            wallclock: '60'
         convert_agcm_data_format: *ppp7_resources
         regrid_fst2nc: *ppp7_resources
         agcm_runtime_diag: *ppp7_resources

@@ -6,9 +6,7 @@
 # Setup File Structure
 mkdir -p ${prep_config_dir}
 phys_forcing_dir=${prep_config_dir}/MODEL_INPUT
-phys_sst_input_dir=${prep_config_dir}/MODEL_INREP
 mkdir -p ${phys_forcing_dir}
-mkdir -p ${phys_sst_input_dir}
 CANAM_SRC_ROOT=${CANESM_SRC_ROOT}/CanAM
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

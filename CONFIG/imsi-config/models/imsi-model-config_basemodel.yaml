@@ -8,3 +8,4 @@ models:
     USE_CANAM: 0      # should compiler build canam?
     USE_CANCPL: 0     # should compiler build cancpl?
     USE_CANNEMO: 0    # should compiler build cannemo?
+    save_output_files: 1  # after the model runs, should the output_files be saved or not?
