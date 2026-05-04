@@ -26,7 +26,6 @@ models:
           USE_SAS: 0
           AGCM_HXY_RES: 1.0
           grid_label_atm: 'YY100'
-          transient_forcings_range: 1850 2014
         namelists:
           canam_settings:
             tracer_config:
