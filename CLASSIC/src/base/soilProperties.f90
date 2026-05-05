@@ -8,7 +8,7 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
                            DELZW, ZBOTW, ALGWV, ALGWN, ALGDV, ALGDN, &
                            SAND, CLAY, ORGM, SOCI, DELZ, ZBOT, SDEPTH, &
                            ISAND, IGDR, NL, NM, IL1, IL2, IM, IG, ipeatland, &
-                           KsatScalaron)
+                           KsatScalaron,THFC_CMIP)
   !
   !     * JULY 07/23 - G.MEYER.   Include a switch (KsatScalaron) for an exponential function scalar  
   !     *                         reducing saturated soil hydraulic conductivity with depth that
@@ -62,6 +62,7 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
   real, intent(in) :: SDEPTH(NL,NM)    !< Permeable depth of soil column (depth to bedrock) [m] \f$(z_b)\f$
   real, intent(in) :: SOCI  (NL,NM)    !< Soil colour index
   logical, intent(in) :: KsatScalaron   !< If true, include exponential distribution scalar for saturated hydraulic conductivity (GRKSAT)
+  real, intent(out), dimension(NL,NM,ig) :: THFC_CMIP !new CMIP7 field capacity output
   !
   !     * TEMPORARY VARIABLES.
   !
@@ -223,6 +224,7 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
   GRKSAT = 0.0
   THLRAT = 0.0
   THFC  = 0.0
+  THFC_CMIP = 0.0
   THLW  = 0.0
   PSIWLT = 0.0
 
@@ -303,6 +305,7 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
             thlrat(i,m,j) = 0.5 ** (1.0 / (2.0 * bi(i,m,j) + 3.0))
           end if
           THFC(I,M,J) = THLRET(I,M,J)
+          THFC_CMIP(I,M,J) = THLMIN(I,M,J)
           THLW(I,M,J) = THLMIN(I,M,J)
           PSIWLT(I,M,J) = PSISAT(I,M,J) * (THLMIN(I,M,J) / &
                           THPOR(I,M,J)) ** ( - BI(I,M,J))
@@ -349,6 +352,9 @@ subroutine soilProperties (THPOR, THLRET, THLMIN, BI, PSISAT, GRKSAT, & ! Former
           PSIWLT(I,M,J) = 150.0
           THLW(I,M,J) = THPOR(I,M,J) * (PSIWLT(I,M,J) / PSISAT(I,M,J)) ** &
                         ( - 1.0 / BI(I,M,J))
+          THFC_CMIP(I,M,J) = THPOR(I,M,J) * (3.36 / PSISAT(I,M,J)) ** &
+                       ( - 1.0 / BI(I,M,J))
+
         end if
       end do
     end do
