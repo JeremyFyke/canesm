@@ -335,6 +335,7 @@ module classStateVars
     real, dimension(ilg,ignd) :: THFCGAT !< Field capacity \f$[m^3 m^{-3} ]\f$
     real, dimension(ilg,ignd) :: THMGAT  !< Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$
     real, dimension(ilg,ignd) :: THPGAT  !< Pore volume in soil layer \f$[m^3 m^{-3} ]\f$
+    real, dimension(ilg,ignd) :: THPORFGAT  !< CMIP Pore volume in soil layer \f$[m^3 m^{-3} ]\f$
     real, dimension(ilg,ignd) :: THRGAT  !< Liquid water retention capacity for organic soil \f$[m^3 m^{-3} ]\f$
     real, dimension(ilg,ignd) :: THRAGAT !< Fractional saturation of soil behind the wetting front [ ]
     real, dimension(ilg,ignd) :: ZBTWGAT !< Depth to permeable bottom of soil layer [m]
@@ -666,6 +667,7 @@ module classStateVars
     real, dimension(nlat,nmos,ignd) :: THFCROT !<
     real, dimension(nlat,nmos,ignd) :: THMROT  !< Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$
     real, dimension(nlat,nmos,ignd) :: THPROT  !<
+    real, dimension(nlat,nmos,ignd) :: THPORFROT  !<
     real, dimension(nlat,nmos,ignd) :: THRROT  !<
     real, dimension(nlat,nmos,ignd) :: THRAROT !<
     real, dimension(nlat,nmos,ignd) :: ZBTWROT !<
