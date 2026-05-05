@@ -4,3 +4,9 @@ experiments:
     start_time: '1850-01-01'
     end_time: '1850-01-07' 
     flow: ci
+    components:
+      CanNEMO:
+        directory_packing:
+          NEMO_OUTPUT: \${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc
+             \${runid}_1ts_*[0-9]_*[0-9]_cfg.nc
+             \${runid}_1d_*[0-9]_*[0-9]*_icemod.nc
