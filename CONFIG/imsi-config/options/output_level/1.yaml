@@ -50,24 +50,24 @@ postproc:
         - 3h_grid_t.nc+months_gs
         - 3h_grid_u.nc+months_gs
         - 3h_grid_v.nc+months_gs
-      nemo_diag_file_suffix_list:
-        - 1m_grid_t
-        - 1m_grid_u
-        - 1m_grid_v
-        - 1m_grid_w
+      nemo_hist_file_suffix_list:
+        - 1m_grid_T
+        - 1m_grid_U
+        - 1m_grid_V
+        - 1m_grid_W
         - 1m_icemod
         - 1m_scalar
         - 1ts_cfg
         - 1m_diaptr
-        - 1d_grid_t
-        - 1d_grid_u
-        - 1d_grid_v
+        - 1d_grid_T
+        - 1d_grid_U
+        - 1d_grid_V
         - 1d_icemod
-        - 3h_grid_t
-        - 3h_grid_u
-        - 3h_grid_v
-      nemo_diag_file_1y_suffix_list:
-        - 1y_grid_t
+        - 3h_grid_T
+        - 3h_grid_U
+        - 3h_grid_V
+      nemo_hist_file_1y_suffix_list:
+        - 1y_grid_T
       # indicates history file suffixes to remove after diagnostics are done
       mdeleteHIST_suffix_list_ocean:
         - 1m_grid_t.nc

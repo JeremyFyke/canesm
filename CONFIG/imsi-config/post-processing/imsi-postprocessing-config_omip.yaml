@@ -30,12 +30,12 @@ post-processing:
         nemo_rbld_hist_file_suffix_list:
           - ''
         # Nemo offline diag & hist suffixes for timeseries splitting
-        nemo_diag_file_suffix_list:
-          - 1d_grid_t
-          - 1m_grid_t
-          - 1m_grid_u
-          - 1m_grid_v
-          - 1m_grid_w
+        nemo_hist_file_suffix_list:
+          - 1d_grid_T
+          - 1m_grid_T
+          - 1m_grid_U
+          - 1m_grid_V
+          - 1m_grid_W
           - 1d_icemod
           - 1m_icemod
           - 1m_scalar
