@@ -25,7 +25,7 @@ variables:
     SOURCE_REPO_STORAGE_DIR: /home/$_USER/CanESM-CI-Repos
     BRANCH_DEFAULT: 'v6.0_release'
     IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
-    PROJECT_SPACE: "CanESM/CanESM5"
+    PROJECT_SPACE: "CCCma/CanESM"
 
 .common_trigger_rules: &common_trigger_rules
     # run if pushing directly to the central repo, this branch
