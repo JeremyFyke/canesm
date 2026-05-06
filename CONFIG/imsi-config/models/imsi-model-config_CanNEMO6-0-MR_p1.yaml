@@ -67,7 +67,7 @@ models:
           geothermal_heating.nc: gh_flux_lucazeau-eorca1.nc
           NEMORS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_nemors na nocp=off
           NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors na nocp=off
-          subbasins.nc: urgs_eorca1_subbasins.nc
+          subbasins.nc: urgs_eorca1_subbasins_v2.nc
           zdfiwm_forcing.nc: urdy_eorca1_zdfiwm.nc
           tsrefdata.nc: imsi-omip2-esm6tst_thetao_so_2067_ymean.nc
         directory_packing:
