@@ -9,11 +9,11 @@ experiments:
     components:
       CanAM:
         input_files:
-          EMCO2S: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENH-001/SPEC/CO2_CMIP7_SCENH_001-SPEC-Z0-20260430-202112_210101
-          EM_CO2: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENH-001/SPEC/CO2_CMIP7_SCENH_001-SPEC-Z0-20260430-202112_210101
+          EMCO2S: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENH-001/SPEC/CO2_CMIP7_SCENH_001-SPEC-Z0-20260507-202112_210101
+          EM_CO2: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENH-001/SPEC/CO2_CMIP7_SCENH_001-SPEC-Z0-20260507-202112_210101
           GHG_SCENARIO: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-SCENH-001/GM/GHG_CMIP7_SCENH_001-ATM-GM-Z0-20260409-2021_2101
           HISTOZ_RAD: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-SCENH-001/SPEC/OZONE_CMIP7_SCENH_001-SPEC-Z49-20260416-202112_210101
           LNDCVR18502100: uva_cmip6_luh_v2f_land_cover_2015_2100_linear_128_64_ssp2-4.5_sep_2018_\${year} 
-          TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-SCENH-001/SPEC/AER_EMIS_CMIP7_SCENH_001-ATM-SPEC-Z0-20260410-2022_2100
+          TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-SCENH-001/SPEC/AER_EMIS_51_CMIP7_SCENH_001-ATM-SPEC-Z0-20260428-2022_2100
       CanCPL: {}
       CanNEMO: {}
