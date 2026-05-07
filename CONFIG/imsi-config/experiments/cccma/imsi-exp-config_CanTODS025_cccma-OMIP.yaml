@@ -32,4 +32,4 @@ experiments:
             dada_parent_experiment: cccma-dev-exp
             dada_parent_ensemble: r1i1p1f1
             dada_parent_grid: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
-            DADA_VENV: /home/scrd118/envs/pyenv_3.12_remap_canesm_20260114
+            DADA_VENV: /home/scrd118/envs/pyenv_3.12_remap_canesm_20260507

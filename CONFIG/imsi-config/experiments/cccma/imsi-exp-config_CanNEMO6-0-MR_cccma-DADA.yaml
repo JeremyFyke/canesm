@@ -105,7 +105,7 @@ experiments:
             dada_parent_ensemble: r1i1p1f1
             dada_parent_grid: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
             dada_forcing_freq: Amon
-            DADA_VENV: /home/scrd118/envs/pyenv_3.12_remap_canesm_20260114
+            DADA_VENV: /home/scrd118/envs/pyenv_3.12_remap_canesm_20260507
             dada_ic_year: 1001
             dada_ic_month: 1
             iaf_year_offset: '2381'
