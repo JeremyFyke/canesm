@@ -1,8 +1,8 @@
 experiments:
-  CanESM6-0-MR_ci-historical:
-    inherits_from: CanESM6-0-MR_cmip6-historical
-    start_time: '1850-01-01'
-    end_time: '1850-01-07' 
+  CanNEMO6-0-MR_ci-cmip6-omip1:
+    inherits_from: CanNEMO6-0-MR_cmip6-omip1
+    start_time: '1700-01-01'
+    end_time: '1700-01-07'
     flow: ci
     components:
       CanNEMO:

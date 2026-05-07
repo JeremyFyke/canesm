@@ -14,6 +14,7 @@ post-processing:
           - 1d_icemod.nc+months_gs
           - 1m_icemod.nc+months_gs
           - mesh_mask.nc+months_gs
+          - domain_cfg.nc+months_gs
           - 1m_scalar.nc+months_gs
           - 1m_btrc_t.nc+months_gs
           - 1m_diad_t.nc+months_gs
