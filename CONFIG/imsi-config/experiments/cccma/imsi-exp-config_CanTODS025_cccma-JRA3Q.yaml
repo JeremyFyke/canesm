@@ -43,20 +43,20 @@ experiments:
           apr_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
           apr_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
           apr_yPrevYear.nc: jra3q-P_y\${forcing_year_minus1}.nc
-          data_1m_temperature.nc: unar_cantods025_a26np32n_temperature_ic_glorys12_y1993m01.nc
-          data_1m_salinity.nc: unar_cantods025_a26np32n_salinity_ic_glorys12_y1993m01.nc
+          data_1m_temperature.nc: joi_glorys12_teos10_ic_cantods025_a26np32n_y1993m01.nc
+          data_1m_salinity.nc: joi_glorys12_teos10_ic_cantods025_a26np32n_y1993m01.nc
           humi_yCurrentYear.nc: jra3q-Q2m_y\${forcing_year}.nc
           humi_yNextYear.nc: jra3q-Q2m_y\${forcing_year_plus1}.nc
           humi_yPrevYear.nc: jra3q-Q2m_y\${forcing_year_minus1}.nc
           # NOTE: THE BOUNDARIES ARE CURRENTLY SET UP TO USE EOS80 T & S, not TEOS10
           # SINCE THE NAMELIST USES THE SAME VARIABLE NAME, THIS CANNOT BE CHANGED EASILY
           # ENSURE CORRECT VARIABLES ARE USED IN NAMELIST_CFG
-          obc_atl_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_A26N_cantods025_y\${forcing_year}.nc
-          obc_atl_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_A26N_cantods025_y\${forcing_year_plus1}.nc
-          obc_atl_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_A26N_cantods025_y\${forcing_year_minus1}.nc
-          obc_pac_cantods025_yCurrentYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year}.nc
-          obc_pac_cantods025_yNextYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_plus1}.nc
-          obc_pac_cantods025_yPrevYear.nc: obc_domain_cfg_eORCA025_gbl_bdy_P32N_cantods025_y\${forcing_year_minus1}.nc
+          obc_atl_cantods025_yCurrentYear.nc: joi_glorys12_teos10_obc_cantods025_a26n_y\${forcing_year}.nc
+          obc_atl_cantods025_yNextYear.nc: joi_glorys12_teos10_obc_cantods025_a26n_y\${forcing_year_plus1}.nc
+          obc_atl_cantods025_yPrevYear.nc: joi_glorys12_teos10_obc_cantods025_a26n_y\${forcing_year_minus1}.nc
+          obc_pac_cantods025_yCurrentYear.nc: joi_glorys12_teos10_obc_cantods025_p32n_y\${forcing_year}.nc
+          obc_pac_cantods025_yNextYear.nc: joi_glorys12_teos10_obc_cantods025_p32n_y\${forcing_year_plus1}.nc
+          obc_pac_cantods025_yPrevYear.nc: joi_glorys12_teos10_obc_cantods025_p32n_y\${forcing_year_minus1}.nc
           precip_yCurrentYear.nc: jra3q-total_precip_y\${forcing_year}.nc
           precip_yNextYear.nc: jra3q-total_precip_y\${forcing_year_plus1}.nc
           precip_yPrevYear.nc: jra3q-total_precip_y\${forcing_year_minus1}.nc
