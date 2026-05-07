@@ -28,7 +28,12 @@ echo ""
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 export PATH=${REPO_PATH}/CCCma_tools/tools:${PATH}
 git sremote $CENTRAL_NAMESPACE central
-git sfetch central $UPSTREAM_BRANCH
+git sfetch central $UPSTREAM_BRANCH || sfetch_upstream_fail=1
+if (( sfetch_upstream_fail == 1 )); then
+  # if sfetch fails once, retry it
+  # "not our ref" failures often happen with submodules and a simple retry will work
+  git sfetch central $UPSTREAM_BRANCH
+fi
 central_repo=$(git remote -v | grep central | grep push | awk '{print $2}')
 
 #~~~~~~~~~~~~~~~~~~
