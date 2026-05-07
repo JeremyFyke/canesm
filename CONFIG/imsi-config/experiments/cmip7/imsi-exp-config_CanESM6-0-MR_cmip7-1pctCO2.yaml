@@ -3,8 +3,8 @@ experiments:
     description: 'DRAFT PLACEHOLDER: CMIP7 1pctCO2 experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
     experiment_id: 1pctCO2
     inherits_from: CanESM6-0-MR_cmip7-piControl
-    start_time: '1850'
-    end_time: '2000'
+    start_time: '0001'
+    end_time: '0150'
     components:
       CanAM:
         namelists:
