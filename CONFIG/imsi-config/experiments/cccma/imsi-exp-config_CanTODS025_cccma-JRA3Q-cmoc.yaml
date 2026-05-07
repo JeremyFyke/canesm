@@ -42,6 +42,22 @@ experiments:
           bdy_dta_trc_atl_yCurrentYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year}.nc
           bdy_dta_trc_atl_yNextYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year_plus1}.nc
           bdy_dta_trc_atl_yPrevYear.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year_minus1}.nc
+          data_DIC_init_yCurrentYearm01.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_DIC_CanESM5_dcppAassim_IC_CMOC_1m_y\${run_start_year}m01.nc 
+          data_DIC_init_yPrevYearm12.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_DIC_CanESM5_dcppAassim_IC_CMOC_1m_y$((run_start_year-1))m12.nc 
+          data_Alkalini_init_yCurrentYearm01.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_Alkalini_CanESM5_dcppAassim_IC_CMOC_1m_y\${run_start_year}m01.nc 
+          data_Alkalini_init_yPrevYearm12.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_Alkalini_CanESM5_dcppAassim_IC_CMOC_1m_y$((run_start_year-1))m12.nc 
+          data_NO3_init_yCurrentYearm01.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_NO3_CanESM5_dcppAassim_IC_CMOC_1m_y\${run_start_year}m01.nc 
+          data_NO3_init_yPrevYearm12.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_NO3_CanESM5_dcppAassim_IC_CMOC_1m_y$((run_start_year-1))m12.nc 
+          data_O2_init_yCurrentYearm01.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_O2_CanESM5_dcppAassim_IC_CMOC_1m_y\${run_start_year}m01.nc 
+          data_O2_init_yPrevYearm12.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_O2_CanESM5_dcppAassim_IC_CMOC_1m_y$((run_start_year-1))m12.nc 
+          data_POC_init_yCurrentYearm01.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_POC_CanESM5_dcppAassim_IC_CMOC_1m_y\${run_start_year}m01.nc 
+          data_POC_init_yPrevYearm12.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_POC_CanESM5_dcppAassim_IC_CMOC_1m_y$((run_start_year-1))m12.nc 
+          data_PHY_init_yCurrentYearm01.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_PHY_CanESM5_dcppAassim_IC_CMOC_1m_y\${run_start_year}m01.nc 
+          data_PHY_init_yPrevYearm12.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_PHY_CanESM5_dcppAassim_IC_CMOC_1m_y$((run_start_year-1))m12.nc 
+          data_ZOO_init_yCurrentYearm01.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_ZOO_CanESM5_dcppAassim_IC_CMOC_1m_y\${run_start_year}m01.nc 
+          data_ZOO_init_yPrevYearm12.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_ZOO_CanESM5_dcppAassim_IC_CMOC_1m_y$((run_start_year-1))m12.nc 
+          data_NCHL_init_yCurrentYearm01.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_NCHL_CanESM5_dcppAassim_IC_CMOC_1m_y\${run_start_year}m01.nc 
+          data_NCHL_init_yPrevYearm12.nc: /fs/site8/eccc/crd/cccma/users/reo000/modelinput/bdy_bio/ic_NCHL_CanESM5_dcppAassim_IC_CMOC_1m_y$((run_start_year-1))m12.nc 
     #      apr_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
     #      apr_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
     #      apr_yPrevYear.nc: jra3q-P_y\${forcing_year_minus1}.nc
