@@ -7,7 +7,7 @@ post-processing:
       with_netcdf_conv: '1'
       variant_label: r1\${variant_id}
       override_source_id: '\${source_id}-\${runid}'
-      override_activity_id: ''
+      override_activity_id: 'CCCma'          # override the "activity_id" determined from the runmode if a string is given
       override_experiment_id: 'cccma-dev-exp'
       override_subexperiment_id: ''
       add_cccma_vars: '1' # add cccma specific variables from src/CONFIG/COMMON/ncconv_cccma_json_files/cccma_vars.json
