@@ -41,10 +41,10 @@ Making Changes
     where ``git@GIT_ADDRESS.git`` is to be replaced with the desired remote
     address - for example:
     
-    - ``git@gitlab.science.gc.ca:CanESM/CanESM5.git``: central, internal ECCC repository
-    - ``git@gitlab.com:cccma/canesm.git``: central, public repository
-    - ``git@gitlab.science.gc.ca:user123/CanESM5.git``: ``user123``'s fork, internal ECCC repository
-    - ``git@gitlab.com:user123/canesm.git``: ``user123``'s fork, public repository
+    - ``git@gitlab.science.gc.ca:CCCma/CanESM.git``: central, internal ECCC repository
+    - ``git@gitlab.com:cccma/CCCma.git``: central, public repository
+    - ``git@gitlab.science.gc.ca:user123/CanESM.git``: ``user123``'s fork, internal ECCC repository
+    - ``git@gitlab.com:user123/CCCma.git``: ``user123``'s fork, public repository
 
     .. note:: The :ref:`CanESM development workflow <CanESM development workflow>`
               operates as a "forked workflow", meaning that developers

@@ -47,7 +47,7 @@ Navigate to your scratch space (ords or sitestore is good since all code is kept
 
 .. code-block:: bash
 
-    imsi setup --repo=git@gitlab.science.gc.ca:CanESM/CanESM5.git --ver=<branch-name> --exp=<experiment-name> --model=<model-name> --runid=<unique-runid>
+    imsi setup --repo=git@gitlab.science.gc.ca:CCCma/CanESM.git --ver=<branch-name> --exp=<experiment-name> --model=<model-name> --runid=<unique-runid>
 
 where you should set the desired branch and appropriate model and experiment
 names. Use `imsi list` or see :ref:`here <Supported Models/Experiments>` for details on how
@@ -343,15 +343,15 @@ to access them:
 
 * ``v5.1``:
 
-   * via the ``v5.1.8`` `tag <https://gitlab.science.gc.ca/CanESM/CanESM5/-/tags/v5.1.8>`_
+   * via the ``v5.1.8`` `tag <https://gitlab.science.gc.ca/CCCma/CanESM/-/tags/v5.1.8>`_
 
 * ``v5.3``:
 
-   * via ``develop_canesm`` on the `central repository <https://gitlab.science.gc.ca/CanESM/CanESM5>`_
+   * via ``develop_canesm`` on the `central repository <https://gitlab.science.gc.ca/CCCma/CanESM>`_
 
 * ``v6.0``:
 
-   * via ``v6.0_release`` on the `central repository <https://gitlab.science.gc.ca/CanESM/CanESM5>`_
+   * via ``v6.0_release`` on the `central repository <https://gitlab.science.gc.ca/CCCma/CanESM>`_
 
     .. note::
 

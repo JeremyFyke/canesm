@@ -44,7 +44,7 @@ init:
             echo "  $CI_MERGE_REQUEST_SOURCE_PROJECT_URL"
             git clone $CI_MERGE_REQUEST_SOURCE_PROJECT_URL $REPO_PATH
         else
-            echo "Pipeline is running inside CanESM/CanESM5. Cloning main repo."
+            echo "Pipeline is running inside CCCma/CanESM. Cloning main repo."
             git clone $CI_REPOSITORY_URL $REPO_PATH
         fi
         cd $REPO_PATH
