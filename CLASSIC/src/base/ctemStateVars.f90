@@ -226,6 +226,7 @@ module ctemStateVars
     real, dimension(nlat,nmos) :: lucltrin              !< luc related inputs to litter pool(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(nlat,nmos) :: lucsocin              !< luc related inputs to soil c pool(\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(nlat,nmos) :: cproduct              !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
+    real, dimension(nlat,nmos) :: nproduct              !< luc related N product pool, sum of paper and furniture, (\f$\ Kg N m^{-2} \f$)
     real, dimension(nlat,nmos) :: fproductdecomp        !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
     real, dimension(nlat,nmos) :: cleaf               !< Grid averaged leaf C pool , \f$kg C/m^2\f$
     real, dimension(nlat,nmos) :: cstem               !< Grid averaged stem C pool , \f$kg C/m^2\f$
@@ -528,6 +529,7 @@ module ctemStateVars
     real, dimension(ilg)   :: lucltrin   !< luc related inputs to litter pool, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg)   :: lucsocin   !< luc related inputs to soil c pool, (\f$\mu mol CO2 m^{-2} s^{-1}\f$)
     real, dimension(ilg)   :: cproduct   !< luc related product pool, sum of paper and furniture, (\f$\ Kg C m^{-2} \f$)
+    real, dimension(ilg)   :: nproduct   !< luc related N product pool, sum of paper and furniture, (\f$\ Kg N m^{-2} \f$)
     real, dimension(ilg)   :: fproductdecomp  !< luc related decompsition from its product pools, sum of paper and furniture decomposition, (\f$\ mu mol CO2 m^{-2} s^{-1} \f$)
     real, dimension(ilg)   :: cleaf               !< Grid averaged leaf C pool , \f$kg C/m^2\f$
     real, dimension(ilg)   :: cstem               !< Grid averaged stem C pool , \f$kg C/m^2\f$
@@ -862,6 +864,7 @@ contains
     vrot%lucltrin = 0.0
     vrot%lucsocin = 0.0
     vrot%cproduct = 0.0
+    vrot%nproduct = 0.0
     vrot%fproductdecomp = 0.0
     vrot%cleaf = 0.0
     vrot%cstem = 0.0
