@@ -1,1 +1,5 @@
-agcm.final.state.adev.7days
+chksum=00100243 P (vorticity) at model finalization
+chksum=00099248 C (divergence) at model finalization
+chksum=00108250 T (temperature) at model finalization
+chksum=00103330 ES (specific humidity) at model finalization
+chksum=00002200 PS (surface pressure) at model finalization
