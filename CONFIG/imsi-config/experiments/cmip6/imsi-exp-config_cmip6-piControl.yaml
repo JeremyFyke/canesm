@@ -21,4 +21,7 @@ experiments:
       - canesm53_phy53_p2
       - canesm53_phy51c_p2
       - canesm53-HR_phy53_p1
-    components: {}
+    components:
+      CanAM:
+        input_files:
+          TRANS: aer-emis-cmip6hist-newsectors-001_atm_spec_z0_20250819_184912-201501
