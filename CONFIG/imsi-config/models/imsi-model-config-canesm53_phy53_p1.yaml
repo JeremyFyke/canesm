@@ -92,7 +92,7 @@ models:
           bathy.orca.nc: uror_nemo4_eorca1_bathy_nomask.nc
           data_1m_temperature.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           data_1m_salinity.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
-          chlorophyll.nc: uror_nemo4_eorca1_surf_chla_nomask.nc
+          chlorophyll.nc: ukrr_nemo4_eorca1_surf_chla.nc
           data_Alkalini_nomask.nc: ukrr_nemo4_eorca1_alkalini_nomask.nc
           data_DIC_nomask.nc: ukrr_nemo4_eorca1_dic_nomask.nc
           data_DOC_nomask.nc: uror_nemo4_eorca1_doc_nomask.nc
