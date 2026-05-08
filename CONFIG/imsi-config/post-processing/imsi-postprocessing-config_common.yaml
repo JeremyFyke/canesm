@@ -7,7 +7,7 @@ post-processing:
     netcdf_conversion:
       with_netcdf_conv: '1'             # whether or not to run cmorization
       override_source_id: '\${source_id}-\${runid}'            # override source_id for development runs
-      override_activity_id: ''          # override the "activity_id" determined from the runmode if a string is given
+      override_activity_id: CCCma       # override the "activity_id" determined from the experient if a string is given
       override_experiment_id: cccma-dev-exp  # override the "experiment_id" determined from the runmode if a string is given
       override_subexperiment_id: ''     # override the "subexperiment_id" determined from the runmode if a string is given
       variant_label: r1\${variant_id}   # increment the (r)ealization, (i)nitialization, or (f)orcing index if needed

@@ -5,6 +5,7 @@ postproc:
   netcdf_conversion:
     with_dump_nc: 0
     override_source_id: '${source_id}-${runid}'
+    override_activity_id: 'CCCma'
     override_experiment_id: 'cccma-dev-exp'
     add_cccma_vars: '1'
     add_cccma_json: '1'
