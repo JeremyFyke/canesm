@@ -1,5 +1,5 @@
 experiments:
-  cmip6-1pctCO2:
+  cmip7-1pctCO2:
     experiment_id: 1pctCO2
     inherits_from: cmip7-piControl
     start_time: '0001'
