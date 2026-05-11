@@ -34,12 +34,12 @@ experiments:
           snow_yNextYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year_plus1}.nc
           snow_yPrevYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year_minus1}.nc
           sss_data.nc: urgs_eorca025_omip1_sss_woav2013v2.nc
-          tair10m_yCurrentYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year}.nc
-          tair10m_yNextYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year_plus1}.nc
-          tair10m_yPrevYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year_minus1}.nc
-          uwnd10m_yCurrentYear.nc: urdy_eorca025_corev2_u_10_nomask_y\${forcing_year}.nc
-          uwnd10m_yNextYear.nc: urdy_eorca025_corev2_u_10_nomask_y\${forcing_year_plus1}.nc
-          uwnd10m_yPrevYear.nc: urdy_eorca025_corev2_u_10_nomask_y\${forcing_year_minus1}.nc
-          vwnd10m_yCurrentYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year}.nc
-          vwnd10m_yNextYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year_plus1}.nc
-          vwnd10m_yPrevYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year_minus1}.nc
+          tair_yCurrentYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year}.nc
+          tair_yNextYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year_plus1}.nc
+          tair_yPrevYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year_minus1}.nc
+          uwnd_yCurrentYear.nc: urdy_eorca025_corev2_u_10_nomask_y\${forcing_year}.nc
+          uwnd_yNextYear.nc: urdy_eorca025_corev2_u_10_nomask_y\${forcing_year_plus1}.nc
+          uwnd_yPrevYear.nc: urdy_eorca025_corev2_u_10_nomask_y\${forcing_year_minus1}.nc
+          vwnd_yCurrentYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year}.nc
+          vwnd_yNextYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year_plus1}.nc
+          vwnd_yPrevYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year_minus1}.nc

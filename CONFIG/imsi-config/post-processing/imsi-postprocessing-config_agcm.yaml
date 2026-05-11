@@ -47,8 +47,6 @@ post-processing:
       lrt: '   63'
       lmt: '   63'
       typ: '    2'
-      canam_diag_lon: '360'
-      canam_diag_lat: '180'
       npg: '    2'
       t1: '        1'
       t2: '999999999'
@@ -127,15 +125,12 @@ post-processing:
         # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_histRS_suffix_list_agcm:
           - agcmrs+months_rs
-          - cplrs+months_rs
         # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_agcm:
           - $canesm_dump_histRS_suffix_list_agcm
         # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_agcm:
           - gs
-          - cplhist.nc+months_gs
-          - cplhist_riv.nc+months_gs
         # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_diag_suffix_list_agcm:
           - gp
@@ -145,13 +140,10 @@ post-processing:
         # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_agcm:
           - gs
-          - cplhist.nc
-          - cplhist_riv.nc
           - gem
         # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_agcm:
           - agcmrs
-          - cplrs
           - tracers_info
         # indicates diagnostic file suffixes to remove after diagnostics are done
         mdeleteDIAG_suffix_list_agcm:

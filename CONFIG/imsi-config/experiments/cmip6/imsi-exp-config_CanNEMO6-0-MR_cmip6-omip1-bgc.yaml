@@ -9,34 +9,6 @@ experiments:
     components:
       CanNEMO:
         namelists:
-          namelist_cfg:
-            namsbc_blk:
-              sn_qsr: '''qsr''         ,        24         , ''SWDN_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_tair: '''tair10m''     ,         6         , ''T_10_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_humi: '''humi10m''     ,         6         , ''Q_10_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_prec: '''precip''      ,        -1         , ''TPRECIP'' ,   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_wndi: '''uwnd10m''     ,         6         , ''U_10_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , ''Uwnd'', '''''
-              sn_wndj: '''vwnd10m''     ,         6         , ''V_10_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , ''Vwnd'', '''''
-              sn_qlw: '''qlw''         ,        24         , ''LWDN_MOD'',   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_snow: '''snow''        ,        -1         , ''SNOW''    ,   .true.    ,
-                .false. , ''yearly''  , '''' , '''', '''''
-              sn_slp: '''slp''          ,          6        , ''SLP''     ,    .true.    ,
-                .false. , ''yearly''  , ''''        , ''''           , '''' '
-            namsbc_apr:
-              sn_apr: ' ''apr''          ,          6        , ''SLP''     ,    .true.    ,
-                .false. , ''yearly''  , ''''        , ''''           , '''' '
-            namsbc_rnf:
-              sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .false.   ,
-                .false. , ''yearly''  , '''', '''', '''''
-              sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
-                .true. , ''yearly''  , '''', '''', '''''
           namelist_trc_cfg: {}
           namelist_trc_ref: {}
           namelist_top_cfg:
@@ -46,5 +18,3 @@ experiments:
               ln_sf6: .true.      
         input_files:
           cfc.dat: krr000_nemo_cfc_atmhist.dat
-        output_files:
-          ${runid}_1m_*[0-9]_*[0-9]*_cfc_T.nc: \${model}1m_cfc_t.nc

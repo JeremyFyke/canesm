@@ -39,12 +39,12 @@ sequencing:
           depends_on: rebuild_agcm_tiles
           resources:
             catchup: '9'
-            memory: 72GB
+            memory: 96GB
             wallclock: '60'
             processors: '12'
         agcm_runtime_diag:
           resources:
-            memory: 16GB
+            memory: 20GB
             wallclock: '90'
             nodes: ''
             processors: '1'
@@ -61,7 +61,7 @@ sequencing:
             ompthreads: ''
         ocean_runtime_diag:
           resources:
-            memory: 12GB
+            memory: 16GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -101,7 +101,7 @@ sequencing:
             ompthreads: ''
         split_ocean_files:
           resources:
-            memory: 12GB
+            memory: 16GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -110,7 +110,7 @@ sequencing:
         canproc_diag:
           resources:
             catchup: '9'
-            memory: 30GB
+            memory: 80GB
             wallclock: '120'
             nodes: ''
             processors: '10'
@@ -127,18 +127,18 @@ sequencing:
         cmorization:
           resources:
             catchup: '9'
-            memory: 6GB
-            wallclock: '30'
+            memory: 12GB
+            wallclock: '60'
             nodes: ''
-            processors: '2'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -152,7 +152,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''
@@ -197,12 +197,12 @@ sequencing:
           depends_on: rebuild_agcm_tiles
           resources:
             catchup: '9'
-            memory: 72GB
+            memory: 96GB
             wallclock: '60'
             processors: '12'
         agcm_runtime_diag:
           resources:
-            memory: 16GB
+            memory: 20GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -236,7 +236,7 @@ sequencing:
         canproc_diag:
           resources:
             catchup: '9'
-            memory: 30GB
+            memory: 80GB
             wallclock: '120'
             nodes: ''
             processors: '10'
@@ -253,18 +253,18 @@ sequencing:
         cmorization:
           resources:
             catchup: '9'
-            memory: 6GB
-            wallclock: '30'
+            memory: 12GB
+            wallclock: '60'
             nodes: ''
-            processors: '2'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -278,7 +278,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''
@@ -328,7 +328,7 @@ sequencing:
             ompthreads: ''
         ocean_runtime_diag:
           resources:
-            memory: 12GB
+            memory: 16GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -344,7 +344,7 @@ sequencing:
             ompthreads: ''
         split_ocean_files:
           resources:
-            memory: 12GB
+            memory: 16GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -360,10 +360,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -377,7 +377,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''
@@ -468,10 +468,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 2GB
+            memory: 8GB
             wallclock: '180'
             nodes: ''
-            processors: '1'
+            processors: '4'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -485,7 +485,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''

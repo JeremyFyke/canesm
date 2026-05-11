@@ -5,3 +5,6 @@ post-processing:
       - postproc_omip
     netcdf_conversion:
       override_activity_id: 'CCCma'          # override the "activity_id" determined from the runmode if a string is given
+      ncconv_tabs2conv: ocean_3hr_glb ocean_day_glb ocean_dec_glb ocean_fx_glb ocean_mon_30S-90S ocean_mon_glb ocean_yr_glb
+                        ocnBgchem_day_glb ocnBgchem_mon_30S-90S ocnBgchem_mon_glb
+                        seaIce_day_glb seaIce_day_nh seaIce_day_sh seaIce_mon_30S-90S seaIce_mon_glb seaIce_mon_nh seaIce_mon_sh

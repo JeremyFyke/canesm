@@ -42,12 +42,12 @@ experiments:
             gem_cfgs:
               phy_rstr_anydate_l: .true.
         input_files:
-          aerosol_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/aerosols/slcf_full_CMIP6hist-newregrid_yinyang_\${job_start_YYYY}.fst
+          aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
           landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_\${job_start_YYYY}.fst
           landcover_inputs_next_year: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_$(( job_start_YYYY + 1 )).fst
           n_deposition_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
           n_fertilizer_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
-          ozone_inputs: \${CANAMG_FORCINGS_DIR}/v6_b1/ozone/cmip6_oz_yinyang_\${job_start_YYYY}.fst
+          ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_\${job_start_YYYY}.fst
           population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_\${job_start_YYYY}.fst
           vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
       CanNEMO:
@@ -61,5 +61,3 @@ experiments:
               ln_sf6: .true.   
         input_files:
           cfc.dat: krr000_nemo_cfc_atmhist.dat
-        output_files:
-          ${runid}_1m_*[0-9]_*[0-9]*_cfc_T.nc: \${model}1m_cfc_t.nc

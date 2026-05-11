@@ -26,7 +26,7 @@ contains
                           PAMNGAT, CMASGAT, ROOTGAT, RSMNGAT, QA50GAT, &
                           VPDAGAT, VPDBGAT, PSGAGAT, PSGBGAT, PAIDGAT, &
                           HGTDGAT, ACVDGAT, ACIDGAT, TSFSGAT, WSNOGAT, &
-                          THPGAT, THRGAT, THMGAT, BIGAT, PSISGAT, &
+                          THPGAT, THPORFGAT, THRGAT, THMGAT, BIGAT, PSISGAT, &
                           GRKSGAT, THRAGAT, HCPSGAT, TCSGAT, IGDRGAT, &
                           THFCGAT, THLWGAT, PSIWGAT, DLZWGAT, &
                           VMODGAT, ZSNLGAT, ZPLGGAT, ZPLSGAT, TACGAT, &
@@ -51,7 +51,7 @@ contains
                           PAMNROT, CMASROT, ROOTROT, RSMNROT, QA50ROT, &
                           VPDAROT, VPDBROT, PSGAROT, PSGBROT, PAIDROT, &
                           HGTDROT, ACVDROT, ACIDROT, TSFSROT, WSNOROT, &
-                          THPROT, THRROT, THMROT, BIROT, PSISROT, &
+                          THPROT, THPORFROT, THRROT, THMROT, BIROT, PSISROT, &
                           GRKSROT, THRAROT, HCPSROT, TCSROT, IGDRROT, &
                           THFCROT, THLWROT, PSIWROT, DLZWROT, &
                           VMODL, ZSNLROT, ZPLGROT, ZPLSROT, TACROT, &
@@ -237,6 +237,7 @@ contains
                          ACVDGAT(ILG,IC), ACIDGAT(ILG,IC)
     !
     real, intent(in) :: THPROT (NL,NT,IG)    !< Pore volume in soil layer \f$[m^3 m^{-3}]\f$
+    real, intent(in) :: THPORFROT (NL,NT,IG)    !< Pore volume in soil layer \f$[m^3 m^{-3}]\f$
     real, intent(in) :: THRROT (NL,NT,IG)    !< Liquid water retention capacity for
     !! organic soil \f$[m^3 m^{-3}]\f$
     real, intent(in) :: THMROT (NL,NT,IG)    !< Residual soil liquid water content
@@ -289,7 +290,7 @@ contains
     !! running MESH code) [m]
     !
 
-    real, intent(out) :: THPGAT (ILG,IG), THRGAT (ILG,IG), THMGAT (ILG,IG), &
+    real, intent(out) :: THPGAT (ILG,IG), THPORFGAT (ILG,IG), THRGAT (ILG,IG), THMGAT (ILG,IG), &
                          BIGAT  (ILG,IG), PSISGAT(ILG,IG), GRKSGAT(ILG,IG), &
                          THRAGAT(ILG,IG), HCPSGAT(ILG,IG), &
                          TCSGAT (ILG,IG), THFCGAT(ILG,IG), THLWGAT(ILG,IG), &
@@ -463,6 +464,7 @@ contains
         THLQGAT(K,L) = THLQROT(ILMOS(K),JLMOS(K),L)
         THICGAT(K,L) = THICROT(ILMOS(K),JLMOS(K),L)
         THPGAT (K,L) = THPROT (ILMOS(K),JLMOS(K),L)
+        THPORFGAT (K,L) = THPORFROT (ILMOS(K),JLMOS(K),L)
         THRGAT (K,L) = THRROT (ILMOS(K),JLMOS(K),L)
         THMGAT (K,L) = THMROT (ILMOS(K),JLMOS(K),L)
         BIGAT  (K,L) = BIROT  (ILMOS(K),JLMOS(K),L)
