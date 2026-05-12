@@ -1,0 +1,171 @@
+post-processing:
+  postproc_cmam:
+    inherits_from: postproc_common
+    netcdf_conversion:
+      with_netcdf_conv: '0'
+    runtime_diagnostics:
+      with_rtd: 1        # do AGCM rtds
+      rtd_xtrachem: 'on' # =on to save some extra chemistry rtds
+      rtd_ssvars: 'off'  # =on to save rtd stats from ss files.
+      rtd_sstrac: 'off'  # =on to save rtd tracers from ss files.
+    canam_diagnostics:
+      with_diag: 1           # include creation of AGCM diagnostic
+      with_gcmpak: 1         # repack AGCM history files
+      with_fst2cccma: 1 
+      with_time_series: 1    # include creation of AGCM time series files
+      diag2ts_prefix_list: dc          # for time-series creation
+      diag2ts_suffix_list: gp zp tp dp    # for time-series creation
+      nprocs_rebuild_agcm_tiles: '80'  # number of parallel processes in rebuild task
+      agcm_diag_parallel: 1            # run AGCM diagnostic for all months in parallel
+      diag_uxxx: dc
+      AWK: awk
+      # canam_diag_decks = List of AGCM diagnostic decks to run.  They will be merged by the script make_merged_diag_deck
+      canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh 
+        tmstats.sh xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh 
+        sfctile.sh xtradust_bulk.sh daily_cmam.sh epflux_cmip6.sh 
+        gwdiag_cmip6.sh cleanall.sh
+      allow_candiag_deck_failures: 'yes'
+      year_offset: 0 
+      nsavesgw_per_day: '   4'
+      nbands: '1'  # to process all zonal wavenumbers (k) within epflux_cmip6.dk
+      # daily data tiers (default tier is "1")
+      # 0: exit, i.e., not output daily files
+      # 1: all 2-D variables requested for CMIP6, saved in _dd file
+      # 2: all 3-D and zonal mean variables on pressure levels, saved in _dp and _dx files
+      daily_cmam_tiers: 1 2
+      canam_diag_trac: ' BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4 '
+      stat2nd: 'off'
+      canam_diag_datatype: gridsig
+      classic_rtd_env_command: source activate \${CCCMA_CONDA_ENV_PATH}/py3-classic-rtd_v2
+      gcmtsav: 'on'
+      gcm2plus: 'on'
+      wxstats: 'on'      # =on to perform diagnostics on omega (dp/dt)
+      splitfiles: 'off'  # set it to off if model history files are already split
+      vorstat: 'on'      # =on to compute VORT/DIV on pressure levels
+      gssave: 'on'       # =on to save subdaily main prognostic gridded variables on eta levels (in gpintstats2.sh)
+      spsave: 'off'      # =on to save subdaily main prognostic spectral variables on pressure levels (in gpintstats2.sh)
+      gpxsave: 'on'      # =on to save subdaily traces on pressure levels (in xstats5.sh)
+      dxsave: 'on'      # =on to save daily zonal (mean) data (in epflux_cmip6.sh and gwdiag_cmip6.sh)
+      nocleanup: 'off'   # =on to deactivate cleanall.sh and leave all subdaily files saved as ${flabel}_* on disk
+      lrt: '   63'
+      lmt: '   63'
+      typ: '    2'
+      npg: '    2'
+      t1: '000000000'
+      t2: '999999999'
+      t3: '   1'
+      s3: '   1'
+      r1: '        0'
+      r2: '999999999'
+      r3: '   1'
+     #g1: '0.001080000'
+     #g2: '0.001440000'
+      g1: '        0'
+      g2: '999999999'
+      g3: '   1'
+      a1: '        1'
+      a2: '999999999'
+      a3: '   1'
+      lml: '  995'
+      d: B
+      lay: '    2'
+      coord: ' ET15'
+      topsig: '-1.00'
+      plid: '    0.0575'
+      m01: '  012'
+      plv: '   63'
+      p01: '-4700'
+      p02: '-3100'
+      p03: '-3150'
+      p04: '-3200'
+      p05: '-3300'
+      p06: '-3400'
+      p07: '-3500'
+      p08: '-3700'
+      p09: '-2100'
+      p10: '-2150'
+      p11: '-2200'
+      p12: '-2300'
+      p13: '-2400'
+      p14: '-2500'
+      p15: '-2700'
+      p16: '-1100'
+      p17: '-1150'
+      p18: '-1200'
+      p19: '-1300'
+      p20: '-1400'
+      p21: '-1500'
+      p22: '-1700'
+      p23: '-0100'
+      p24: '-0150'
+      p25: '-0200'
+      p26: '-0300'
+      p27: '-0400'
+      p28: '-0500'
+      p29: '-0700'
+      p30: '   10'
+      p31: '   15'
+      p32: '   20'
+      p33: '   25'
+      p34: '   30'
+      p35: '   35'
+      p36: '   40'
+      p37: '   50'
+      p38: '   60'
+      p39: '   70'
+      p40: '   80'
+      p41: '   90'
+      p42: '  100'
+      p43: '  115'
+      p44: '  130'
+      p45: '  150'
+      p46: '  170'
+      p47: '  200'
+      p48: '  250'
+      p49: '  285'
+      p50: '  300'
+      p51: '  350'
+      p52: '  400'
+      p53: '  450'
+      p54: '  500'
+      p55: '  600'
+      p56: '  650'
+      p57: '  700'
+      p58: '  750'
+      p59: '  780'
+      p60: '  800'
+      p61: '  850'
+      p62: '  925'
+      p63: ' 1000'
+      full_cmorization: 'off' #this will control which output_settings file that GEM gets at runtime
+    file_handling:
+      lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+        # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_histRS_suffix_list_agcm:
+          - agcmrs+months_rs
+        # list of restart files before the very 1st year.
+        canesm_dump_histRS0_suffix_list_agcm:
+          - $canesm_dump_histRS_suffix_list_agcm
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_hist_suffix_list_agcm:
+          - gs
+        # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_diag_suffix_list_agcm:
+          - gp
+          - xp
+          - zp
+          - tp
+        # indicates history file suffixes to remove after diagnostics are done
+        mdeleteHIST_suffix_list_agcm:
+          - gs
+          - gem
+        # indicates restart file suffixes to remove after diagnostics are done
+        mdeleteRS_suffix_list_agcm:
+          - agcmrs
+          - tracers_info
+        # indicates diagnostic file suffixes to remove after diagnostics are done
+        mdeleteDIAG_suffix_list_agcm:
+          - gp
+          - xp
+          - zp
+          - tp

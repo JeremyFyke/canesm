@@ -272,7 +272,7 @@
         "ok_min_mean_abs": "", 
         "ok_max_mean_abs": ""
     },
-        "mldr10m1": {
+    "mldr10m1": {
         "CMOR table" : "Omon",
         "CCCma diag file" : "1m_grid_t",
         "CCCma TS var name" : "mldr10_1",
