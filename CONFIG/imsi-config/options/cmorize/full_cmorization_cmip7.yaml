@@ -65,5 +65,5 @@ sequencing:
           processors: '24'
       netcdf_conv:
         resources:
-          memory: 100GB
-          processors: '4'
+          memory: 200GB
+          processors: '10'
