@@ -13,6 +13,7 @@ models:
         exec: nemo.exe
         config: CCC_eORCA1_ICE                             # ocean only setting 
         config_dir: models/ocn/CCC_eORCA1_ICE/EXPREF       # ocean only setting
+        with_nemo_compress: 1                              # level 2 compression of NEMO
         resources:
           mpiprocs: 317                                    # ocean only setting
           ompthreads: 1
