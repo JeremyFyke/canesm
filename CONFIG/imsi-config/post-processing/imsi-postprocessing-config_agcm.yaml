@@ -139,6 +139,7 @@ post-processing:
         - ds
         - dp
         - 6h
+        - 1h
         - dx
         canesm_load_histRS_suffix_list_agcm:
         - $canesm_dump_histRS_suffix_list_agcm
@@ -176,5 +177,6 @@ post-processing:
         - ds
         - dp
         - 6h
+        - 1h
         - dx
         - xp
