@@ -135,6 +135,8 @@ post-processing:
         - zp
         - tp
         - dd
+        - dsd
+        - ds
         - dp
         - 6h
         - dx
@@ -170,6 +172,8 @@ post-processing:
         - zp
         - tp
         - dd
+        - dsd
+        - ds
         - dp
         - 6h
         - dx
