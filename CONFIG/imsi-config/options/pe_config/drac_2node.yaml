@@ -1,0 +1,44 @@
+components:
+  CanAM:
+    resources:
+      mpiprocs: 32
+      ompthreads: 2
+    namelists:
+      modl.dat:
+        agcm_sizes:
+          nnodex: 32
+  CanNEMO:
+    resources:
+      mpiprocs: 160
+      ompthreads: 1
+    namelists:
+      EXP00/namelist:
+        nammpp:
+          jpni: '16'
+          jpnj: '10'
+          jpnij: '160'
+sequencing:
+  sequencing_flow:
+    jobs:
+      model:
+        resources:
+          model_run_commands: |
+            export OMP_NUM_THREADS=2
+            
+            hostfile_canam=$(mktemp)
+            hostfile_cannemo=$(mktemp)
+            hosts=( $(scontrol show hostnames $SLURM_NODELIST) )
+
+            echo "${hosts[0]} slots=65" >> ${hostfile_canam}
+            echo "${hosts[1]} slots=${CanNEMO_MPIPROCS}" >> ${hostfile_cannemo}
+
+            mpirun --hostfile ${hostfile_canam} --map-by slot -x OMP_NUM_THREADS=${CanAM_OMPTHREADS} -n ${CanAM_MPIPROCS} ./${CanAM_EXEC} : \
+                   --hostfile ${hostfile_canam} --map-by slot -x OMP_NUM_THREADS=${CanCPL_OMPTHREADS} -n ${CanCPL_MPIPROCS} ./${CanCPL_EXEC} : \
+                   --hostfile ${hostfile_cannemo} --map-by slot -x OMP_NUM_THREADS=${CanNEMO_OMPTHREADS} -n ${CanNEMO_MPIPROCS} ./${CanNEMO_EXEC}
+            
+            rm ${hostfile_canam}
+            rm ${hostfile_cannemo}
+          directives:
+          - --time=2:00:00
+          - --nodes=2
+          - --ntasks-per-node=192
