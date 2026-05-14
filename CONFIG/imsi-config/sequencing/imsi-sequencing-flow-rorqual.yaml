@@ -1,0 +1,49 @@
+sequencing:
+  sequencing_flow:
+    canesm_two_job_flow-rorqual:
+      inherits_from: canesm_two_job_flow-drac-base
+      jobs:
+        model:
+          resources:
+            machine: rorqual
+            directives:
+            - --time=24:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+            - --mem-per-cpu=0
+        postproc:
+          resources:
+            machine: rorqual
+            processors: '12'
+            directives:
+            - --time=24:00:00
+            - --nodes=1
+            - --ntasks-per-node=1
+            - --cpus-per-task=12
+            - --mem-per-cpu=3900M
+
+    canam_two_job_flow-rorqual:
+      inherits_from: canam_two_job_flow-drac-base
+      jobs:
+        model:
+          resources:
+            machine: rorqual
+            directives:
+            - --time=24:00:00
+            - --nodes=1
+            - --mem-per-cpu=0
+            - --ntasks-per-node=192
+        postproc:
+          resources:
+            machine: rorqual
+            processors: '12'
+            directives:
+            - --time=24:00:00
+            - --nodes=1
+            - --ntasks-per-node=1
+            - --cpus-per-task=12
+            - --mem-per-cpu=3900M
+    
+    canam_two_job_flow-pam-rorqual:
+      inherits_from: canam_two_job_flow-rorqual
+      comment: on other machines this one asks for more walltime. only needed here to avoid errors.

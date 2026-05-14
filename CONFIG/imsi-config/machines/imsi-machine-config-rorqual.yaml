@@ -1,0 +1,17 @@
+machines:
+  rorqual:
+    inherits_from: trillium
+    nodename_regex: rorqual[1-8]|rc[0-9]*
+    login_nodes:
+    - rorqual1
+    - rorqual2
+    - rorqual3
+    - rorqual4
+    - rorqual5
+    - rorqual7
+    - rorqual8
+    default_sequencing_suffix: rorqual
+    scratch_dir: \${SLURM_TMPDIR}
+    batch_commands:
+      submit_prefix: 'ssh rorqual1 '
+

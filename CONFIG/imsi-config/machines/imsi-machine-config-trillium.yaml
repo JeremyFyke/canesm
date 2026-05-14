@@ -1,0 +1,70 @@
+machines:
+  trillium:
+    inherits_from: ''
+    nodename_regex: tri[0-9]*|tri-login0[1-6]
+    login_nodes:
+    - tri-login01
+    - tri-login02
+    - tri-login06
+    supported_compilers:
+    - intel-drac-stdenv2023
+    default_compiler: intel-drac-stdenv2023
+    computational_environment:
+      modules:
+        all:
+          load:
+          - StdEnv/2023
+          - arch/avx512
+          - intel/2023.2.1
+          - imkl/2023.2.0
+          - openmpi/4.1.5
+          - netcdf-fortran-mpi/4.6.1
+          - esmf/8.7.0
+          - cdo/2.2.2
+          - python/3.11.5
+          - rust/1.85.0
+          - arrow/21.0.0
+          - nco/5.1.7
+          unload: []
+        intel:
+          load: []
+      environment_variables:
+        all:
+          ATP_ENABLED: '1'
+          FOR_IGNORE_EXCEPTIONS: 'true'
+          F_UFMTENDIAN: big
+          OMP_STACKSIZE: 1G
+          FORT_BUFFERED: 'TRUE'
+          BUFFERED: 'yes'
+          KMP_AFFINITY: disabled
+          PMI_NO_FORK: '1'
+          CANESM_UDUNITS_INSTALL_DIR: /project/rpp-cp4c/cp4c/reference_libs/udunits-1.12.11
+          PYCMOR_DEPS: /project/rpp-cp4c/cp4c/canesm_deps/pycmor/pycmor_deps
+          DIAG_NOCP: "on"
+      environment_commands:
+        all:
+          ulimit: '-all -s unlimited || :'
+    sequencers:
+    - iss
+    default_sequencing_suffix: trillium
+    input_file_database: /project/rpp-cp4c/cp4c/forcing_data/databases/datapath.db
+    canam_rtd_staging_dir: /scratch/cp4c/rtdfiles/canam
+    cannemo_rtd_staging_dir: /scratch/cp4c/rtdfiles/cannemo
+    ncconv_env_setup_command: module load arch/avx512 StdEnv/2020 gcc/9.3.0 intel/2020.1.217 netcdf/4.7.4 hdf5/1.10.6 ucx/1.8.0
+       openmpi/4.0.3 cmake/3.27.7 cdo/2.0.5 udunits/2.2.28 python/2.7.18 ; source /project/rpp-cp4c/cp4c/pyenvs/pyenv-ncconv-0.1/bin/activate
+    scratch_dir: \${SCRATCH}
+    storage_dir: \${SCRATCH}
+    resources:
+      cores_per_node: 192
+      mem_per_node: 755GB
+      max_mem_per_node: 755GB
+    batch_commands:
+      scheduler: slurm
+      mpi_exec: mpirun
+      pes_per_node: 192
+      submit_prefix: 'ssh tri-login01 '
+    post-processing:
+      netcdf_conversion:
+        ncconv_user_table: cp4c_user_input.json
+        ncconv_override_license: "^.*$"
+

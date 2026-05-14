@@ -7,9 +7,12 @@ sequencing:
       - ppp5
       - ppp6
       - hpcr-vis
-      - niagara
       - sc7
       - ppp7
+      - trillium
+      - fir
+      - nibi
+      - rorqual
       sequencer_dir: '{{work_dir}}/sequencer'
       baseflows:
         ESM:

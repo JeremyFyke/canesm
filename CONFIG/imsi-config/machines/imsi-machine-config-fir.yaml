@@ -1,0 +1,11 @@
+machines:
+  fir:
+    inherits_from: trillium
+    nodename_regex: login[1-3]|fc[0-9]*
+    login_nodes:
+    - login1
+    - login2
+    - login3
+    default_sequencing_suffix: fir
+    batch_commands:
+      submit_prefix: ''

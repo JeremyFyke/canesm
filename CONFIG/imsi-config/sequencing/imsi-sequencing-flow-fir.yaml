@@ -1,0 +1,56 @@
+sequencing:
+  sequencing_flow:
+    canesm_two_job_flow-fir:
+      inherits_from: canesm_two_job_flow-drac-base
+      jobs:
+        model:
+          resources:
+            machine: fir
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+            - --mem-per-cpu=0
+        postproc:
+          resources:
+            machine: fir
+            processors: '12'
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=1
+            - --cpus-per-task=12
+            - --mem-per-cpu=3500M
+
+    canam_two_job_flow-fir:
+      inherits_from: canam_two_job_flow-drac-base
+      jobs:
+        model:
+          resources:
+            machine: fir
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+            - --mem-per-cpu=0
+        postproc:
+          resources:
+            machine: fir
+            processors: '12'
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=1
+            - --cpus-per-task=12
+            - --mem-per-cpu=3500M
+    
+    canam_two_job_flow-pam-fir:
+      inherits_from: canam_two_job_flow-fir
+      jobs:
+        model:
+          resources:
+            directives:
+            - --time=06:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+            - --mem-per-cpu=0

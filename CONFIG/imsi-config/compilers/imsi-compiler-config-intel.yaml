@@ -152,11 +152,11 @@ compilers:
       CC: cc
       CFLAGS:
       - -O0
-
-  intel-drac-niagara:
+ 
+  intel-drac-stdenv2023:
     implementation: intel
     inherits_from: intel-base
-    description: Compiler options on DRAC Niagara
+    description: Compiler options on DRAC with StdEnv/2023 stack
     fortran:
       FC: mpif90
       LD: mpif90
@@ -170,16 +170,24 @@ compilers:
         - -convert big_endian
         - -threads
         - -DIntelFTN
-        - -mkl
+        - -qmkl
         INCLUDE_ESMF:
-        - -I/cvmfs/soft.computecanada.ca/easybuild/software/2020/avx512/MPI/intel2020/openmpi4/esmf/8.0.1/mod/
-          -I/cvmfs/soft.computecanada.ca/easybuild/software/2020/avx512/MPI/intel2020/openmpi4/esmf/8.0.1/include
+        - -I/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/MPI/intel2023/openmpi4/esmf/8.7.0/mod/
+          -I/cvmfs/soft.computecanada.ca/easybuild/software/2023/x86-64-v4/MPI/intel2023/openmpi4/esmf/8.7.0/include
       LDFLAGS:
         DEFAULT:
-        - -mkl
+        - -qmkl
         ESMF:
-        - -lesmf
+        - -lesmf -lpioc
         NETCDF:
-        - -lnetcdff
+        - -lnetcdf -lnetcdff
     c:
       CC: cc
+  intel-nibi-opt:
+    implementation: intel
+    inherits_from: intel-drac-stdenv2023
+    description: Compiler options for optimal performance on DRAC Nibi
+    fortran:
+       FFLAGS:
+         OPT: 
+         - -O2 -mp1 -xCORE-AVX512 -align array64byte

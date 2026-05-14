@@ -11,5 +11,11 @@ sites:
   eccc-u3-hall8:
     - conrad
     - ppp8   
-  drac-niagara:
-    - niagara
+  drac-trillium:
+  - trillium
+  drac-rorqual:
+  - rorqual
+  drac-fir:
+  - fir
+  drac-nibi:
+  - nibi

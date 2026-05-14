@@ -1,0 +1,51 @@
+sequencing:
+  sequencing_flow:
+    canesm_two_job_flow-trillium:
+      inherits_from: canesm_two_job_flow-drac-base
+      jobs:
+        model:
+          resources:
+            machine: trillium
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+        postproc:
+          resources:
+            machine: trillium
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+
+    canam_two_job_flow-trillium:
+      inherits_from: canam_two_job_flow-drac-base
+      jobs:
+        model:
+          resources:
+            machine: trillium
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+        postproc:
+          resources:
+            machine: trillium
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+    
+    canam_two_job_flow-pam-trillium:
+      inherits_from: canam_two_job_flow-trillium
+      jobs:
+        model:
+          resources:
+            directives:
+            - --time=06:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+        postproc:
+          resources:
+            machine: trillium
+            directives:
+            - --time=03:00:00
+            - --nodes=1

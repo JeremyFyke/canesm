@@ -1,0 +1,24 @@
+machines:
+  nibi:
+    inherits_from: trillium
+    nodename_regex: l[1-5]\.nibi\.sharcnet|c*\.nibi\.sharcnet|m*\.nibi\.sharcnet
+    login_nodes:
+    - l1.nibi.sharcnet
+    - l2.nibi.sharcnet
+    - l3.nibi.sharcnet
+    - l4.nibi.sharcnet
+    - l5.nibi.sharcnet
+    supported_compilers:
+    - intel-drac-stdenv2023
+    - intel-nibi-opt
+    default_compiler: intel-nibi-opt
+    computational_environment:
+      environment_variables:
+        all:
+          DIAG_NOCP: 'off'
+    default_sequencing_suffix: nibi
+    canam_rtd_staging_dir: /project/rpp-cp4c/cp4c/rtdfiles/canam
+    cannemo_rtd_staging_dir: /project/rpp-cp4c/cp4c/rtdfiles/cannemo
+    scratch_dir: \${SLURM_TMPDIR}
+    batch_commands:
+      submit_prefix: ''

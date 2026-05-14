@@ -1,0 +1,66 @@
+sequencing:
+  sequencing_flow:
+    canesm_two_job_flow-nibi:
+      inherits_from: canesm_two_job_flow-drac-base
+      jobs:
+        model:
+          resources:
+            machine: nibi
+            directives:
+            - --time=03:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+            - --mem-per-cpu=0
+        postproc:
+          resources:
+            machine: nibi
+            processors: '12'
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=1
+            - --cpus-per-task=12
+            - --mem-per-cpu=3900M
+
+    canam_two_job_flow-nibi:
+      inherits_from: canam_two_job_flow-drac-base
+      jobs:
+        model:
+          resources:
+            machine: nibi
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+            - --mem-per-cpu=0
+        postproc:
+          resources:
+            machine: nibi
+            processors: '12'
+            directives:
+            - --time=02:00:00
+            - --nodes=1
+            - --ntasks-per-node=1
+            - --cpus-per-task=12
+            - --mem-per-cpu=3900M
+    
+    canam_two_job_flow-pam-nibi:
+      inherits_from: canam_two_job_flow-nibi
+      jobs:
+        model:
+          resources:
+            directives:
+            - --time=06:00:00
+            - --nodes=1
+            - --ntasks-per-node=192
+            - --mem-per-cpu=0
+        postproc:
+          resources:
+            machine: nibi
+            processors: '12'
+            directives:
+            - --time=03:00:00
+            - --nodes=1
+            - --ntasks-per-node=1
+            - --cpus-per-task=12
+            - --mem-per-cpu=3900M
