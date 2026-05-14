@@ -7,7 +7,7 @@ post-processing:
       with_netcdf_conv: '1'
       variant_label: r1\${variant_id}
       override_source_id: '\${source_id}-\${runid}'
-      override_activity_id: ''
+      override_activity_id: 'CCCma'          # override the "activity_id" determined from the runmode if a string is given
       override_experiment_id: 'cccma-dev-exp'
       override_subexperiment_id: ''
       add_cccma_vars: '1' # add cccma specific variables from src/CONFIG/COMMON/ncconv_cccma_json_files/cccma_vars.json
@@ -22,6 +22,7 @@ post-processing:
       ncconv_user_table: cccma_user_input_CMIP6.json
       ncconv_conv_project: CMIP6
       ncconv_diagnostics_pipeline: CanDIAG   #diag pipeline that ncconv should pull from: CanDIAG | CanPROC
+      ncconv_prod_checks: 0
       ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday
         AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day | E1hr E3hr E3hrPt
         Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday
