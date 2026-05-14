@@ -1,6 +1,4 @@
 postproc:
-  file_handling:
-    with_del_tser: 0
   netcdf_conversion:
     with_netcdf_conv: 0
   canam_diagnostics:

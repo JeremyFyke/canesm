@@ -79,7 +79,7 @@
       tracers_inp_list = ' ',
 
       ! Variables related to hybrid transfer for moisture
-      sref=   7.27E-3,
+      sref=   1.0e-12,
       spow=        1.,
       itrvarc="QHYB",
       moistc="QHYB",
@@ -224,24 +224,22 @@
       ctem_fire = .false.                      ! Use CTEM fire emissions for atmospheric aerosols (.true.) instead of the input fire emissions
       cffeps_plume = .false.                   ! Use CFFEPS fire plume height calculation (.true.) instead of the default vertical distribution (.false.)
       agcm_classic = .true.                    ! Use CLASSIC (.true.) or CLASS-CTEM (.false.)
-      cpl_gtio_l = .false.                     ! Use GTI from SI3 (.true.) or use internal GTI calculation (.false.)
 
-       ! Lake model options
+      ! Lake model options
       cslm = .true.                            ! Use inland lake model (.true.) or not (.false.).  Should be .false. if there is a lake tile.
       relax_lake = 0
       cslm_mod = .true.
-      reduced_lake_levels = .false.
+      reduced_lake_levels = .true.
 
      ! Affects physics connecting to dynamic core and other physics
-      use_gem = .false.                        ! Is physics in GEM dynamical model (.true.)
+      use_gem = .true.                         ! Is physics in GEM dynamical model (.true.)
 
       ! Affects GWD
       ilaun = 0                                ! non-orography scheme launching height (for 'MAM').
       envelop = .true.                         ! envelop indicates whether envelope orography field is to be used
                                                ! (should always be true, since old gravity wave drag scheme has been removed !).
       scheme_nogwd="SCINOCCA"                  ! Select non-oro GWD scheme. Other options are HINES and MEDKLA (for Medvedev-Klaassen)
-      switch_gwd_sponge = .true.               ! Switch to turn on (true) or off (false) the zonal momentum sponge for gravity wave drag parameterization
-
+      switch_gwd_sponge = .false.              ! Switch to turn on (true) or off (false) the zonal momentum sponge for gravity wave drag parameterization
 
       ! Affects mainly radiative transfer
       scheme_rad="RADDRIV11"                   ! Select the radiative transfer scheme. Other options is "RADDRIV11"
@@ -271,10 +269,9 @@
       ! Affects mainly aerosols and chemistry
       transient_aerosol_emissions = .true.     ! Use transient aerosol emissions (.true.)
       transient_ozone_concentrations = .true.  ! Use transient ozone emissions (.true.)
-      emists = .true.                          ! Use prescibed transient anthro + biomass burning aerosol emissions?
-      with_2022_emissions = .true.             ! Use 2022 updated non-transient aerosol emission file
-      switch_new_lltrans = .false.             ! Use new transient aerosol emission sectors (.true.) or old sectors (.false.) 
+      emists = .true.                          ! Use prescibed transient anthro + biomass burning aerosol emissions (.true.)
       fine_dust_sed = .false.                  ! Include sedimentation for fine dust (.true.) or only for coarse dust (.false.) 
+      switch_2nd_indir = .true.                ! Include 2nd indirect effect (aerosol impact on autoconversion) (.true.)
 
       ! Affects vertical diffusion
       scheme_min_background_vrtdf = "equal"    ! Sets whether the minimal background diffusivties of momentum, heat, moisture, and tracers
@@ -282,13 +279,17 @@
                                                ! are set to ap_rkmn (value for momentum). Default is "equal" as of CanAM-5.2
       
       ! Affects deep convection scheme
-      scheme_deep_conv = "AED"                  ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
-                                                ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
-      ! Affecrs shallow convection scheme 
-      scheme_shallow_conv = "AM"                ! Character string indicating the choice of the shallow convection scheme.
-                                                ! Options are VSM (von Salzen & McFarlane scheme), 
-                                                ! AM (Abraham & McFarlane scheme), or
-                                                ! NIL (for no shallow convection scheme)
+      scheme_deep_conv = ZM                 ! Sets the type of deep convection scheme. The default is "ZM" (Zhang McFarlane scheme)
+                                               ! Other options are "AED" -> adaptive entrainment and detrainment scheme (McFarlan, Scinocca, Abraham)
+      ! Affecrs shallow convection scheme
+      scheme_shallow_conv = VSM               ! Character string indicating the choice of the shallow convection scheme.
+                                               ! Options are VSM (von Salzen & McFarlane scheme),
+                                               ! AM (Abraham & McFarlane scheme), or
+                                               ! NIL (for no shallow convection scheme)
+
+      phys_init_mode = .false.                 ! If true, the Physics runs in initialization mode (no restart)
+      cpl_gtio_l = .false.                     ! Use GT over the sea ice from the coupler (i.e. from SI3)
+
 /
 
 ! Set configurations used to debug CanAM
@@ -299,7 +300,7 @@
 ! Physical parameters used in the model.  Needs to start with "pp_"
 &phys_parm
       pp_solar_const = 1360.747                ! solar constant, W/m2
-      pp_rdm_num_pert = 0                      ! random number perturbation, unitless
+      pp_rdm_num_pert = 20                      ! random number perturbation, unitless
       pp_mam_damp_gw_time = 1209600.0          ! for MAM simulation, use enhanced damping of gravity waves, seconds (from year 1)
       pp_vtau_background = 1.0E-4              ! Target background stratospheric optical depth at 550 nm, unitless
       pp_ext_sa_background = 14.0E-5           ! Target background stratospheric extinction at 550 nm, m^-1
@@ -316,22 +317,22 @@
 ! Adjustable parameters in the parameterizations.  Needs to start with a "ap_"
 &adjustable_parm
       ! Convection, precipitation, cloud paramters
-      ap_uicefac = 4200.0           ! Ice fall speed in cond11.f
-      ap_facaut = 0.1203704         ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
-      ap_facacc = 15.0              ! Accretion rate factor for ipam .eq.0 in cond11.f
-      ap_cdnc_fac = 60              ! Scaling factor for cloud droplet number concentration in cond11.f
+      ap_uicefac = 4775.85415183    ! Ice fall speed in cond11.f
+      ap_facaut = 0.67531275        ! Autoconversion rate factor for ipam.eq.0 (1.3E+09/1.08E+10) in cond11.f
+      ap_facacc = 12.82787948       ! Accretion rate factor for ipam .eq.0 in cond11.f
+      ap_cdnc_fac = 100.4445824     ! Scaling factor for cloud droplet number concentration in cond11.f
       ap_cdnc_exp = 0.2             ! Exponent for cloud droplet number concentration in cond11.f
-      ap_scale_scmbf = 0.03         ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
-      ap_weight = 0.75              ! downdraft evaporation efficiency in clfdprpc.f
-      ap_fmax = 0.0002              ! maximum updraft fractional entrainment rate in cldprpc.f
-      ap_alf = 5.0E8                ! Prognostic closure limiting value of convective mass flux in closur10.f
-      ap_taus1 = 21600.0            ! dissipation timescale in closur10.f
-      ap_c0fac = 0.02               ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
+      ap_scale_scmbf = 0.0465139    ! Shallow convection cloud base mass flux (CBMF) in evalsc3.f
+      ap_weight = 0.87199259        ! downdraft evaporation efficiency in cldprpc.f
+      ap_fmax = 0.00033725          ! maximum updraft fractional entrainment rate in cldprpc.f
+      ap_alf = 766800678.090935     ! Prognostic closure limiting value of convective mass flux in closur10.f
+      ap_taus1 = 2871.78874751      ! dissipation timescale in closur10.f
+      ap_c0fac = 0.01005482         ! Sets the magnitude of the updraft precipitation conversion rate in conv17.f
       ap_csigma = 0.2               ! Large-scale variance in statistical cloud scheme in statcld5.f
-      ap_scale_cvsg = 3.0E-3        ! Convective variance in statistical cloud scheme in statcld5.f
-      ap_gamma = 5.0                ! (scprp8, transc10)
+      ap_scale_cvsg = 0.00016458    ! Convective variance in statistical cloud scheme in statcld5.f
+      ap_gamma = 10.25922115        ! (scprp8, transc10)
       ap_amu = 4.5                  ! lateral cloud mixing of shallow convection (scprp8) \f$[]\f$
-      ap_aphi = 4.E-04              ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
+      ap_aphi = 0.00240669          ! cloud-top mixing of shallow convection (scprp8) \f$[]\f$
       ap_deep_conv_vmasfc = 1.0     ! virtual mass parameter (cldprpcaed.F90)
       ap_deep_conv_dragfac = 1e-4   ! momentum drag factor caused by the vertical motions of the deep convection cells (cldprpcaed.F90)
       ap_deep_conv_c0sund = 2e-2    ! inverse length scale to obtain conversion rates of water vapour to liquid (cldprpcaed.F90)
@@ -343,36 +344,36 @@
       ap_deep_conv_tscalfac = 1.0   ! Sacling factor in dynamical depletion timescale of deep convection (closur10aed.F90)
       ap_deep_conv_mfref = 0.005    ! Reference mass flux through a deep convective cell (closur10aed.F90)
       ap_deep_conv_depmin = 0       ! Minimal deep convective cloud height in order to initiate the deep convection code (closur10aed.F90)
-      ap_deep_conv_scale_cvmc = 0.0 ! Scaling factor to scale the contribution of deep convection to the variance of statistical cloud scheme (conv17.F90)
+      ap_deep_conv_scale_cvmc = 1.0 ! Scaling factor to scale the contribution of deep convection to the variance of statistical cloud scheme (conv17.F90)
       ap_deep_conv_mudyn = 0.33333  ! dynamical entrainment scaling in updraft (cldprpcaed.F90)
-      ap_deep_conv_lambw = 2.5      ! Minimum is 4/pi, Maximum 12/pi
-      ap_deep_conv_wmin = 0.5       ! Minimum vertical wind speed
+      ap_deep_conv_lambw = 3.84      ! Minimum is 4/pi, Maximum 12/pi
+      ap_deep_conv_wmin = 0.25       ! Minimum vertical wind speed
 
       ap_shallow_conv_vmasfc = 1.5
     
       
       ! Gravity Wave
-      ap_gwd_fcrit = 0.35     ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
-      ap_gwd_gphil = 2.0      ! topographic sharpness parameter (gwdfl17) \f$[]\f$
+      ap_gwd_fcrit = 0.64775472  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
+      ap_gwd_gphil = 0.5457795   ! topographic sharpness parameter (gwdfl17) \f$[]\f$
       ap_gwd_cdblk2d = 1.0    ! bulk drag coefficients for the 2D components of the sub-grid orography (gwdfl17) \f$[]\f$
       ap_gwd_cdblk3d = 0.5    ! bulk drag coefficients for the 3D components of the sub-grid orography (gwdfl17) \f$[]\f$
-      ap_gwd_qvcrit = 90.     ! critical wind speed that the excess velocity drag does not allow to surpass
+      ap_gwd_qvcrit = 90.     ! critical wind speed that the excess velocity drag does not allow to surpass 
       ap_gwd_mam_qvcrit = 50. ! critical wind speed that the excess velocity drag does not allow to surpass in MAM mode/spin-up
-
       ! Land module
-      ap_ct = 1.00E-3           ! Heat Ventilation Rate over water in hydcon5.f
+      ap_ct = 0.00093683        ! Heat Ventilation Rate over water in hydcon5.f
       ap_drngat = 1.0           ! soil drainage parameter in sfcproc2.f
       
       ! Vertical diffusion
-      ap_vrtdf_rkmin = 0.1             ! background vertical diffusivity of momentum in 
-      ap_vrtdf_background_Prandtl = 1.0 ! Prandtl number of the vertical background diffusivity
-      ap_vrtdf_background_Schmidt = 1.0 ! Schmidt number of the vertical background diffusivity
+      ap_vrtdf_rkxmin = 0.1           ! background vertical diffusivity of tracers in vrtdf22.f
+      ap_vrtdf_rkmn = 0.19985062      ! background vertical diffusivity of momentum in vrtdf22.f
+      ap_vrtdf_rkhmin = 0.1           ! background vertical diffusivity of temperature in vrtdf22.f
+      ap_vrtdf_rkqmin = 0.1           ! background vertical diffusivity of moisture in vrtdf22.f
       ap_vrtdf_xlmin = 10.0           ! finite stability cutoff in vrtdf22.f
       ap_vrtdf_almc_min_land = 600.0  ! Asymptotic cloudy mixing length over land in vrtdf22.f
       ap_vrtdf_almc_min_ocean = 600.0 ! Asymptotic cloudy mixing length over ocean in vrtdf22.f
       ap_vrtdf_riinf = 0.25           ! Asymptotic flux Richardson number for stability cut-off (vrtdf22) \f$[]\f$
       ap_vrtdf_prandtl_max = 3.0      ! Maximum Prandtl number (vrtdf22) \f$[]\f$
-      ap_vrtdftke_c0 = 5.88           ! Proportionality factor to relate surface Reynolds stresses to surface-layer TKE (vrtdftke) \f$[]\f$
+      ap_vrtdftke_c0 = 2.1788551      ! Proportionality factor to relate surface Reynolds stresses to surface-layer TKE (vrtdftke) \f$[]\f$
       ap_vrtdftke_an2min = 5e-6       ! (vrtdftke) \f$[]\f$
       ap_vrtdftke_tkefmin = 10        ! Minimal TKE-value (vrtdftke) \f$[m^{2} s^{-2}]\f$
 
@@ -381,9 +382,10 @@
       ap_seaice_cons = 0.3054645  ! Thermal conductivity of snow in oifpst10 \f$[W m^{-1} K^{-1}]\f$
       ap_seaice_coni = 2.25       ! Thermal conductivity of sea-ice in oifpst10 \f$[W m^{-1} K^{-1}]\f$
 
-      ! Dust Emission
-      ap_dust_cuscale = 1.3    ! scale factor for wind stress threshold in dust emission \f$[]\f$
+      ! Dust emission
+      ap_dust_cuscale = 1.4    ! scale factor for wind stress threshold in dust emission \f$[]\f$
       ap_dust_soil_moisture_threshold = 0.25  ! soil moisture threshold for dust emissions \f$[]\f$
+
 /
 
 ! Parameters for CTEM
@@ -586,7 +588,7 @@
   Lclcalipso=.true.      ! Cloud amount profile from lidar
   Lclcalipsoliq=.true.   ! Cloud phase profiles from lidar
   Lclcalipsoice=.true.
-  Lclcalipsoun=.true.
+  Lclcalipsoun=.false.
   Lclcalipsotmp=.false.
   Lclcalipsotmpliq=.false.
   Lclcalipsotmpice=.false.
@@ -604,12 +606,12 @@
   Lclmcalipsoice=.true.
   Lclhcalipsoice=.true.
   Lcltcalipsoice=.true.
-  Lclhcalipsoun=.true.
-  Lcllcalipsoun=.true.
-  Lclmcalipsoun=.true.
-  Lclhcalipsoun=.true.
-  Lcltcalipsoun=.true.
-  LparasolRefl=.true.    ! Parasol reflectances at 5 angles
+  Lclhcalipsoun=.false.
+  Lcllcalipsoun=.false.
+  Lclmcalipsoun=.false.
+  Lclhcalipsoun=.false.
+  Lcltcalipsoun=.false.
+  LparasolRefl=.false.    ! Parasol reflectances at 5 angles
   LcfadLidarsr532=.false. ! Backscatter-height histogram
 
 ! CloudSat
@@ -645,9 +647,9 @@
   Lpctmodis=.true.        ! Cloud top pressure
   Llwpmodis=.true.        ! Liquid water path
   Liwpmodis=.true.        ! Ice water path
-  Lclmodis=.true.         ! Pressure-tau histogram
-  Lcrimodis=.true.        ! Tau-ice particle radius histogram
-  Lcrlmodis=.true.        ! Tau-liquid particle radius histogram
+  Lclmodis=.false.         ! Pressure-tau histogram
+  Lcrimodis=.false.        ! Tau-ice particle radius histogram
+  Lcrlmodis=.false.        ! Tau-liquid particle radius histogram
 
   Llcdncmodis=.true.      ! Liquid cloud droplet number concentration
   Lsimplereffmodis=.false. ! How to compute effective radii in the MODIS simulator

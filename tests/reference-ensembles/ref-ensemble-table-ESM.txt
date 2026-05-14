@@ -1,6 +1,0 @@
-runid           restart_files   restart_dates   tapeload    canesm_cfg:run_start_time   canesm_cfg:run_stop_time    start_time      stop_time   canesm_cfg:runmode
-pict-REF        esm53-p53-b2       1000_m12        False       1001                        1001                        1001_m01        1001_m12    NEMO-AGCM-pi
-hist-REF        esm53-p53-b2       1000_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-hist
-fco2-REF        esm53-p53-b2       1000_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-hist-free-co2
-4xco2-REF       esm53-p53-b2       1000_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-4xCO2
-1ppy-REF        esm53-p53-b2       1000_m12        False       1850                        1850                        1850_m01        1850_m12    NEMO-AGCM-1ppy

@@ -37,12 +37,12 @@
                         ! Balcar checks for conservation of carbon.
     
     ! Model tracer 
-        useTracer = 0 ,     ! **NOT OPERATIONAL -> keep useTracer = 0.
-                            ! useTracer = 0, the tracer code is not used. 
-                            ! useTracer = 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the 
+        useTracer = 0 ,     ! **NOT OPERATIONAL -> keep useTracer -> 0.
+                            ! useTracer -> 0, the tracer code is not used. 
+                            ! useTracer -> 1 turns on a simple tracer that tracks pools and fluxes. The simple tracer then requires that the 
                             !               tracer values in the init_file and the tracerCO2file are set to meaningful values for the experiment being run.                         
-                            ! useTracer = 2 [Not implemented yet] means the tracer is 14C and will then call a 14C decay scheme. 
-                            ! useTracer = 3 [Not implemented yet] means the tracer is 13C and will then call a 13C fractionation scheme. 
+                            ! useTracer -> 2 [Not implemented yet] means the tracer is 14C and will then call a 14C decay scheme. 
+                            ! useTracer -> 3 [Not implemented yet] means the tracer is 13C and will then call a 13C fractionation scheme. 
 
     !CH4 switches:
     
@@ -52,7 +52,7 @@
         dofire = .true. ,               ! If true the fire disturbance parameterization is turned on.
 
             transientPOPD = .true. ,   ! Read in time varying population density or if set to false then use only the year of fixedYearPOPD.
-            fixedYearPOPD = 1850 ,      ! If transientPOPD = .true., this is ignored.
+            fixedYearPOPD = 1850 ,      ! If transientPOPD -> .true., this is ignored.
 
     ! Competition switches:
         PFTCompetition = .false. ,      ! If true, competition between PFTs for space on a grid cell is implimented
@@ -80,15 +80,15 @@
         perlayerfireON = .false. , ! This switch makes it so fire only burns the top layer (note the model parameters may need to be changed after you turn on this switch)
   
       ! Switch for partitioning into canopy evaporation (Ec) and transpiration (T)
-        EcTResistancePart = .true. ,  ! Switch determining whether to use the leaf boundary layer and stomatal resistances to determine the partitioning 
+      EcTResistancePart = .true.
                                        ! into canopy evaporation and transpiration or the previous standard approach, where transpiration only occurs, when
                                        ! there is no intercepted water on the canopy; set to false for original calculation in canopyWaterUpdate.f90
 
 ! Physics switches:
 
     IDISP = 0 ,   !  This switch controls the calculation of the vegetation displacement height. In most
-                  !atmospheric models a “terrain-following” coordinate system is used, in which the vegetation
-                  !displacement height is considered to be part of the “terrain”, and is therefore neglected. 
+                  !atmospheric models a "terrain-following" coordinate system is used, in which the vegetation
+                  !displacement height is considered to be part of the "terrain", and is therefore neglected. 
                   ! For such applications IDISP is set to 0. For studies making use of field data, it should be set to 1.
     IZREF = 2 ,   !This switch indicates where the bottom of the atmosphere is conceptually located. In
                   !most atmospheric models the bottom is assumed to lie at the local surface roughness length, 
@@ -101,21 +101,21 @@
                   ! patches of roughness elements on the land surface, but this is difficult to ascertain.  Usually it is assigned a value of 50 m.
     ISLFD = 0 ,   ! This switch indicates which surface layer flux stability
                   ! correction and screen-level diagnostic subroutines are to be
-                  ! used. If ISLFD=0, the CCCma stability correction subroutine
+                  ! used. If ISLFD->0, the CCCma stability correction subroutine
                   ! DRCOEF is used with simple similarity-based screen-level
-                  ! diagnostic calculations. If ISLFD=1, DRCOEF is used for the
+                  ! diagnostic calculations. If ISLFD->1, DRCOEF is used for the
                   ! stability corrections and the RPN subroutine SLDIAG is used
-                  ! for the screen level diagnostic calculations. If ISLFD=2, the
+                  ! for the screen level diagnostic calculations. If ISLFD->2, the
                   ! RPN stability correction subroutine FLXSURFZ is used with the
                   ! companion RPN subroutine DIASURFZ for the screen level
                   ! diagnostics. (When running CLASS coupled to an atmospheric 
                   ! model with staggered vertical thermodynamic and momentum
                   ! levels, ISLFD must be set to 2, since FLXSURFZ allows inputs
                   ! on staggered levels and DRCOEF does not.)
-   !IPCP = 4 ,    ! if ipcp=1, the rainfall-snowfall cutoff is taken to lie at 0 C. if ipcp=2, a linear partitioning of precipitation between
-                  ! rainfall and snowfall is done between 0 C and 2 C. if ipcp=3, rainfall and snowfall are partitioned according to
+   !IPCP = 4 ,    ! if ipcp->1, the rainfall-snowfall cutoff is taken to lie at 0 C. if ipcp->2, a linear partitioning of precipitation between
+                  ! rainfall and snowfall is done between 0 C and 2 C. if ipcp->3, rainfall and snowfall are partitioned according to
                   ! a polynomial curve between 0 C and 6 C.
-    IWF = 0 ,     ! if iwf=0, only overland flow and baseflow are modelled, and the ground surface slope is not modelled. if iwf=n (0<n<4),
+    IWF = 0 ,     ! if iwf->0, only overland flow and baseflow are modelled, and the ground surface slope is not modelled. if iwf->n (0<n<4),
                   ! the watflood calculations of overland flow and interflow are performed; interflow is drawn from the top n soil layers.
 ! Fractional snow cover switches:
     fracSnowParam = 'SL12' , !Default', ! Two options: 'Default' uses the original default CLASS scheme, SCF=SD/0.1.
@@ -531,7 +531,7 @@ DELT = 1800.0,
   grassPondLim = 0.003
   
   ! Interception capacity of canopy over bare ground for liquid water (unitless)
-  ICAPCWL = 0.70
+  ICAPCWL = 0.20223605
 
 ! Four-band albedo parameters:
 
@@ -1386,7 +1386,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
         hj=220300.0,      !! Based upon: 220300 Macadamia integrifolia and Litchi chinesis Lloyd et al. (1995) 206083 Pinus radiata (Wilson et al. 2000)
 
         !< Efficiency of conversion of incident photons into electrons(mol electron/mol photon)
-        alpha_moss=0.21,    !! not sensitive, alpha = 0.21 Flanagan's value for sphagnum and pleurozium alpha = 0.3 (Seel et al.,1992) for
+        alpha_moss=0.21,    !! not sensitive, alpha -> 0.21 Flanagan's value for sphagnum and pleurozium alpha -> 0.3 (Seel et al.,1992) for
                             !! T. ruraliformis and d. palustris
 
     ! decp subroutine parameters:
@@ -1680,10 +1680,18 @@ kn(10:12) = 0.46, 0.44, 0.00,
      omega_phtsyn(10:12) = 0.15, 0.17, 0.00,
 
     ! parameter m used in photosynthesis-stomatal conductance coupling.
-     mm(1:3)   = 10.5, 10.5, 0.0,
-     mm(4:6)   = 14.0, 14.0, 14.0,
-     mm(7:9)   = 14.0, 7.0, 0.0,
-     mm(10:12) = 14.0, 7.0, 0.0,
+    mm(1) = 10.28348561
+    mm(2) = 10.28348561
+    mm(3) = 0.0
+    mm(4) = 13.71131415
+    mm(5) = 13.71131415
+    mm(6) = 13.71131415
+    mm(7) = 13.71131415
+    mm(8) = 6.85565707
+    mm(9) = 0.0
+    mm(10) = 13.71131415
+    mm(11) = 6.85565707
+    mm(12) = 0.0
 
     ! parameter b used in photosynthesis-stomatal conductance coupling.
      bb(1:3)   = 0.01, 0.01, 0.00,

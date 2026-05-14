@@ -2,16 +2,20 @@
     "cccma-dev-exp":{
         "activity_id":[
             "CMIP",
-            "CCCma"
+            "CCCma",
+            "OMIP"
         ],
         "experiment":"Development experiments at the CCCma",
         "experiment_id": "cccma-dev-exp",
         "parent_activity_id":[
+            "no parent",
             "CMIP"
         ],
         "parent_experiment_id":[
+            "no parent",
             "historical",
             "piControl",
+            "cccma-dev-exp",
             "piControl-spinup"
         ],
         "sub_experiment_id":[
@@ -1377,56 +1381,61 @@
              "none"
         ]
     },
-    "cantods":{
+    "omip1":{
         "activity_id":[
             "OMIP",
             "CCCma"
         ],
-        "additional_allowed_model_components":[],
-        "experiment":"OCN experiment in CanTODS domain forced by JRA55 for year 2017.",
-        "experiment_id":"cantods",
-        "parent_activity_id":[
-            "no parent"
-        ],
-        "parent_experiment_id":[
-            "no parent"
-        ],
-        "required_model_components":[
-             "OGCM",
-             "BGC"
-        ],
-        "sub_experiment_id":[
-             "none"
-        ]
-    },
-    "racControl":{
-        "activity_id":[
-            "CMIP"
-        ],
-        "additional_allowed_model_components":[
-            "AER",
-            "CHEM",
-            "BGC"
-        ],
-        "description":"Repeated annual cycle with external forcings at year and CO2 forcing at year",
-        "end_year":"",
-        "experiment":"repeated annual cycle",
-        "experiment_id":"racControl",
-        "min_number_yrs_per_sim":"500",
+        "experiment":"OMIP experiment forced by Large and Yeager (CORE-2, NCEP) atmospheric data set and initialized with observed physical and biogeochemical ocean data",
+        "experiment_id": "omip1",
         "parent_activity_id":[
             "CMIP"
         ],
         "parent_experiment_id":[
-            "historical"
+            "historical",
+            "piControl",
+            "piControl-spinup"
         ],
-        "required_model_components":[
-            "AOGCM"
-        ],
-        "start_year":"",
         "sub_experiment_id":[
             "none"
+        ]
+    },
+    "cccma-jra3q":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
         ],
-        "tier":"3"
+        "experiment":"Ocean-only simulation forced with JRA-3Q atmosphere.",
+        "experiment_id": "cccma-jra3q",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical",
+            "piControl",
+            "piControl-spinup"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+    "cccma-dada":{
+        "activity_id":[
+            "OMIP",
+            "CCCma"
+        ],
+        "experiment":"Ocean-only simulation forced with ESM atmosphere.",
+        "experiment_id": "cccma-dada",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical",
+            "piControl",
+            "piControl-spinup"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
     }
-
 }

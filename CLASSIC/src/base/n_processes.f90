@@ -311,6 +311,7 @@ subroutine n_processes(il1, il2, spinfast, thliq, thice, thpor, zbotw, tbar, isa
  
 !***************************************************************************************************************
 
+  ! Convert litrmass and soilcmas from layered to bulk for use in N cycling:
   soilcmas_bulk(:,:) = 0.0
   litrmass_bulk(:,:) = 0.0
   humtrsvg_bulk(:,:) = 0.0

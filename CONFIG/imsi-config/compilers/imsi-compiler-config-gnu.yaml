@@ -8,16 +8,8 @@ compilers:
       LD: mpifort
       FFLAGS:
         DEFAULT:
-          - -fbacktrace -cpp -fPIC
-          - -fconvert=big-endian
-          - -D_IMPI_=4
-          - -static-libgfortran
-          - -mcmodel=medium
-          - -fautomatic
-          - -pthread
-          - -w
-          - -std=legacy
-          - -finit-real=zero
+          - -fbacktrace -cpp -fPIC -fconvert=big-endian -D_IMPI_=4 -static-libgfortran
+            -mcmodel=medium -fautomatic -pthread -w -std=legacy -finit-real=zero
         64BIT:
           - -fdefault-real-8 -fdefault-integer-8
         OPENMP:

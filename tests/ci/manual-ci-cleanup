@@ -1,0 +1,12 @@
+# Script for manually cleaning up CI output associated with a Git commit
+# execute with /path/to/repo/tests/ci/manual-ci-cleanup <git hash with >= 7 characters>
+
+[[ -z $1 ]] && { echo "Error: must provide a git commit hash"; exit 1; }
+
+export CI_COMMIT_SHA=$1
+echo "Removing CI data associated with commit ${CI_COMMIT_SHA:0:7}"
+
+export SOURCE_REPO_STORAGE_DIR=/home/$(whoami)/CanESM-CI-Repos
+repo_path=$SOURCE_REPO_STORAGE_DIR/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+
+source $repo_path/tests/ci/cleanup-ci

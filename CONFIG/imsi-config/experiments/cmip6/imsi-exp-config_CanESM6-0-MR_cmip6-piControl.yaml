@@ -1,0 +1,40 @@
+experiments:
+  CanESM6-0-MR_cmip6-piControl: 
+    description: 'CMIP6 piControl experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics.'
+    experiment_id: piControl
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    model_type: ESM
+    inherits_from: ''
+    start_time: '2650'
+    end_time: '2659'
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
+    parent_runid: t30-esm60-wrcp-004c
+    parent_branch_time: 2649_m12
+    parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_short_term  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'off'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
+    supported_models:
+      - CanESM6-0-MR_p1
+      - CanESM6-0-MR-phy51c_p1
+      - CanESM6-0-MR-C_p1
+    components:
+      CanAM:
+        namelists:
+          gem_settings.nml:
+            gem_cfgs:
+              phy_rstr_anydate_l: .true.
+        input_files:
+          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/v6_a3/canam_init1850010100.rpn
+          aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-1850.fst
+          albedo_table: \${CANAMG_FORCINGS_DIR}/v6_a3/albtable_snow_ghg
+          landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_1850.fst
+          n_deposition_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
+          n_fertilizer_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
+          ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_1850.fst
+          population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_1850.fst
+          solvar_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/varsolar
+          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst

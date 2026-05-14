@@ -12,8 +12,20 @@ machines:
     batch_commands:
       scheduler: pbs
       mpi_exec: mpirun
+      directives:
+        - -S /bin/bash
+        - -q development
+        - -j oe
+        - -l walltime=03:00:00
+        - -lplace=free -lselect=2:ncpus=256:mpiprocs=256:ompthreads=1:mem=700gb
+      diag_directives:
+        - -l walltime=02:00:00
+        - -l select=1:mem=100GB
+        - -j oe
     canam_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/canam
     cannemo_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/cannemo
+    classic_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/classic
+    ncconv_env_setup_command: source activate /home/scrd108/canesm_libs/pycmor/pyenv_3.14_cmor_3.14.0_2026-03-03
     input_file_database: /home/scrd106/forcing_site7/databases/datapath.db
     scratch_dir: /space/hall7/sitestore/eccc/crd/cccma/scratch/\${USER}
     storage_dir: /space/hall7/sitestore/eccc/crd/cccma/users/\${USER}
@@ -31,26 +43,28 @@ machines:
         all:
           F_UFMTENDIAN: big
           OMP_STACKSIZE: 4G
-          CANESM_ESMF_REF_PATH: /home/scrd102/cccma_libs/esmf/ESMF_8_8_0
-          LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:\${CANESM_ESMF_REF_PATH}/lib
+          CANESM_ESMF_INSTALL_DIR: /home/scrd102/cccma_libs/esmf/ESMF_8_8_0
+          LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:\${CANESM_ESMF_INSTALL_DIR}/lib
           FORT_BUFFERED: 'TRUE'
           CCC_TMPFSDIR: \${PBSTMPFSDIR}
           CANESM_UDUNITS_INSTALL_DIR: /home/scrd102/cccma_libs/udunits-1.12.11
+          CANESM_XIOS_REF_PATH: /home/scrd102/cccma_libs/CanXIOS/
           PYCMOR_DEPS: /home/scrd102/canesm_libs/pycmor_deps
-          CANDIAG_REF_PATH: /home/ords/crd/ccrn/scrd102/canesm_runs/v5.3.0-42b264cd/CanESM/CanDIAG
+          CANDIAG_REF_PATH: /home/ords/crd/cccma/scrd102/canesm_runs/v6.0.0-2d9dcd/CanESM/CanDIAG
           CCCMA_CONDA_PATH: /home/scrd102/cccma_conda/4.12.0/bin
           CCCMA_CONDA_ENV_PATH: /home/scrd102/cccma_conda/envs/
-          ORDENV_SITE_PROFILE: '20250917'
-          ORDENV_COMM_PROFILE: eccc/20250924
+          ORDENV_SITE_PROFILE: '20251217'
+          ORDENV_COMM_PROFILE: eccc/20251126
           ORDENV_GROUP_PROFILE: eccc/cmc/1.16.0
+          CANAMG_FORCINGS_DIR: /space/hall7/sitestore/eccc/crd/cccma/forcing/data/canesm_input_data/CanAMg
       environment_commands:
         all:
           ulimit: '-all -s unlimited || :'
-          . /fs/ssm/main/env/ordenv-boot-20250226.sh > /dev/null 2>&1: ''
-          . r.load.dot rpn/code-tools/20250925/env/inteloneapi-2025.1.0: ' > /dev/null 2>&1'
-          . r.load.dot rpn/utils/20250804: ' > /dev/null 2>&1'
+          . /fs/ssm/main/env/ordenv-boot-20250226.sh: ' > /dev/null 2>&1'
+          . r.load.dot rpn/code-tools/20260219/env/inteloneapi-2025.1.0: ' > /dev/null 2>&1'
+          . r.load.dot rpn/utils/20260224: ' > /dev/null 2>&1'
           . r.load.dot /fs/ssm/eccc/cmd/cmds/ext/20250808: ' > /dev/null 2>&1'
-          . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2025.1.0/alllib/inteloneapi-2025.1.0/01: '> /dev/null 2>&1'
-          . ssmuse-sh -x hpci/opt/hpcarchive-latest: '> /dev/null 2>&1'
-          . ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20250808: '> /dev/null 2>&1'
+          . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2025.1.0/alllib/inteloneapi-2025.1.0/01: ' > /dev/null 2>&1'
+          . ssmuse-sh -x hpci/opt/hpcarchive-latest: ' > /dev/null 2>&1'
+          . ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20250808: ' > /dev/null 2>&1'
           export PATH=${PATH}:${CCCMA_CONDA_PATH}: ''

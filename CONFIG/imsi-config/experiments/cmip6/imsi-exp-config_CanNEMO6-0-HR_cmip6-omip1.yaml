@@ -1,0 +1,45 @@
+experiments:
+  CanNEMO6-0-HR_cmip6-omip1:
+    description: 'CCCma omip1 experiment for CanESM6, high resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
+    inherits_from: 'CanNEMO6-0-MR_cmip6-omip1'
+    ocean_from_initialization: 'on'
+    supported_models:
+      - CanNEMO6-0-HR_p1
+    components:
+      CanNEMO:
+        input_files:
+          apr_yCurrentYear.nc: urdy_eorca025_corev2_slp_nomask_y\${forcing_year}.nc
+          apr_yNextYear.nc: urdy_eorca025_corev2_slp_nomask_y\${forcing_year_plus1}.nc
+          apr_yPrevYear.nc: urdy_eorca025_corev2_slp_nomask_y\${forcing_year_minus1}.nc
+          humi_yCurrentYear.nc: urdy_eorca025_corev2_q_10_nomask_y\${forcing_year}.nc
+          humi_yNextYear.nc: urdy_eorca025_corev2_q_10_nomask_y\${forcing_year_plus1}.nc
+          humi_yPrevYear.nc: urdy_eorca025_corev2_q_10_nomask_y\${forcing_year_minus1}.nc
+          precip_yCurrentYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year}.nc
+          precip_yNextYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year_plus1}.nc
+          precip_yPrevYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year_minus1}.nc
+          qlw_yCurrentYear.nc: urdy_eorca025_corev2_ncar_rad_nomask_y\${forcing_year}.nc
+          qlw_yNextYear.nc: urdy_eorca025_corev2_ncar_rad_nomask_y\${forcing_year_plus1}.nc
+          qlw_yPrevYear.nc: urdy_eorca025_corev2_ncar_rad_nomask_y\${forcing_year_minus1}.nc
+          qsr_yCurrentYear.nc: urdy_eorca025_corev2_ncar_rad_nomask_y\${forcing_year}.nc
+          qsr_yNextYear.nc: urdy_eorca025_corev2_ncar_rad_nomask_y\${forcing_year_plus1}.nc
+          qsr_yPrevYear.nc: urdy_eorca025_corev2_ncar_rad_nomask_y\${forcing_year_minus1}.nc
+          runoffs.nc: runoff_riv_mask_0.5_corev2_eorca025_rodepth_clim_1948-2009.nc
+          runoffs_yCurrentYear.nc: eorca025_corev2_runoff_nomask_js_y\${forcing_year}.nc
+          runoffs_yNextYear.nc: eorca025_corev2_runoff_nomask_js_y\${forcing_year_plus1}.nc
+          runoffs_yPrevYear.nc: eorca025_corev2_runoff_nomask_js_y\${forcing_year_minus1}.nc
+          slp_yCurrentYear.nc: urdy_eorca025_corev2_slp_nomask_y\${forcing_year}.nc
+          slp_yNextYear.nc: urdy_eorca025_corev2_slp_nomask_y\${forcing_year_plus1}.nc
+          slp_yPrevYear.nc: urdy_eorca025_corev2_slp_nomask_y\${forcing_year_minus1}.nc
+          snow_yCurrentYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year}.nc
+          snow_yNextYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year_plus1}.nc
+          snow_yPrevYear.nc: urdy_eorca025_corev2_ncar_precip_mod_nomask_y\${forcing_year_minus1}.nc
+          sss_data.nc: urgs_eorca025_omip1_sss_woav2013v2.nc
+          tair_yCurrentYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year}.nc
+          tair_yNextYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year_plus1}.nc
+          tair_yPrevYear.nc: urdy_eorca025_corev2_t_10_nomask_y\${forcing_year_minus1}.nc
+          uwnd_yCurrentYear.nc: urdy_eorca025_corev2_u_10_nomask_y\${forcing_year}.nc
+          uwnd_yNextYear.nc: urdy_eorca025_corev2_u_10_nomask_y\${forcing_year_plus1}.nc
+          uwnd_yPrevYear.nc: urdy_eorca025_corev2_u_10_nomask_y\${forcing_year_minus1}.nc
+          vwnd_yCurrentYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year}.nc
+          vwnd_yNextYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year_plus1}.nc
+          vwnd_yPrevYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year_minus1}.nc

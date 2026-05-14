@@ -1,0 +1,78 @@
+experiments:
+  CanNEMO6-0-MR_OCN-CanESM5-piControl:
+    description: 'CCCma CanESM5-piControl forcing experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
+    experiment_id: ocn-canesm5-picontol
+    subexperiment_id: none
+    activity_id: OMIP
+    mip_era: CMIP6
+    inherits_from: ''
+    start_time: '1700'
+    end_time: '1799'
+    model_type: OMIP
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
+    parent_runid: omip1-nemo4.2
+    parent_branch_time: 1700_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'on'
+    supported_models:
+      - CanNEMO6-0-MR_p1
+    postproc_profile: postproc_omip
+    components:
+      CanNEMO:
+        namelists:
+          namelist_cfg:
+            namsbc_blk:
+              sn_wndi: '''uwnd''      ,   24  ,  ''uas''       ,   .true.  , .false. , ''yearly''  , '''' , ''Uwnd'', '''''
+              sn_wndj: '''vwnd''      ,   24  ,  ''vas''       ,   .true.  , .false. , ''yearly''  , '''' , ''Vwnd'', '''''
+              sn_qsr:  '''qsr''       ,   24  ,  ''rsds''      ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
+              sn_qlw:  '''qlw''       ,   24  ,  ''rlds''      ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
+              sn_tair: '''tair''      ,   24  ,  ''tas''       ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
+              sn_humi: '''humi''      ,   24  ,  ''huss''      ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
+              sn_prec: '''precip''    ,   24  ,  ''pr''        ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
+              sn_snow: '''snow''      ,   24  ,  ''prsn''      ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
+              sn_slp:  '''slp''       ,   24  ,  ''psl''       ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
+            namsbc_apr:
+              sn_apr:  '''apr''       ,   24  ,  ''psl''       ,   .true.  , .false. , ''yearly''  , '''' , ''''    , '''''
+            namsbc_rnf:
+              sn_rnf:  '''runoffs''   ,   -1  ,  ''friver''    ,   .false. , .true.  , ''yearly''  , '''' , ''''    , '''''
+              sn_cnf:  '''runoffs''   ,    0  ,  ''riv_mask''  ,   .false. , .true.  , ''yearly''  , '''' , ''''    , '''''
+            namsbc_ssr:
+              sn_sss:  '''sss_data''  ,   -1  ,  ''salinity''  ,   .true.  , .true.  , ''yearly''  , '''' , ''''    , '''''
+        input_files:
+          uwnd_yCurrentYear.nc: urdy_eorca1_uas_canesm5_pi_ofjs_y\${forcing_year}.nc
+          uwnd_yNextYear.nc: urdy_eorca1_uas_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
+          uwnd_yPrevYear.nc: urdy_eorca1_uas_canesm5_pi_ofjs_y\${forcing_year_minus1}.nc
+          vwnd_yCurrentYear.nc: urdy_eorca1_vas_canesm5_pi_ofjs_y\${forcing_year}.nc
+          vwnd_yNextYear.nc: urdy_eorca1_vas_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
+          vwnd_yPrevYear.nc: urdy_eorca1_vas_canesm5_pi_ofjs_y\${forcing_year_minus1}.nc
+          qsr_yCurrentYear.nc: urdy_eorca1_rsds_canesm5_pi_ofjs_y\${forcing_year}.nc
+          qsr_yNextYear.nc: urdy_eorca1_rsds_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
+          qsr_yPrevYear.nc: urdy_eorca1_rsds_canesm5_pi_ofjs_y\${forcing_year_minus1}.nc
+          qlw_yCurrentYear.nc: urdy_eorca1_rlds_canesm5_pi_ofjs_y\${forcing_year}.nc
+          qlw_yNextYear.nc: urdy_eorca1_rlds_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
+          qlw_yPrevYear.nc: urdy_eorca1_rlds_canesm5_pi_ofjs_y\${forcing_year_minus1}.nc
+          tair_yCurrentYear.nc: urdy_eorca1_tas_canesm5_pi_ofjs_y\${forcing_year}.nc
+          tair_yNextYear.nc: urdy_eorca1_tas_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
+          tair_yPrevYear.nc: urdy_eorca1_tas_canesm5_pi_ofjs_y\${forcing_year_minus1}.nc
+          humi_yCurrentYear.nc: urdy_eorca1_huss_canesm5_pi_ofjs_y\${forcing_year}.nc
+          humi_yNextYear.nc: urdy_eorca1_huss_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
+          humi_yPrevYear.nc: urdy_eorca1_huss_canesm5_pi_ofjs_y\${forcing_year_minus1}.nc
+          precip_yCurrentYear.nc: urdy_eorca1_pr_canesm5_pi_ofjs_y\${forcing_year}.nc
+          precip_yNextYear.nc: urdy_eorca1_pr_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
+          precip_yPrevYear.nc: urdy_eorca1_pr_canesm5_pi_ofjs_y\${forcing_year_minus1}.nc
+          snow_yCurrentYear.nc: urdy_eorca1_prsn_canesm5_pi_ofjs_y\${forcing_year}.nc
+          snow_yNextYear.nc: urdy_eorca1_prsn_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
+          snow_yPrevYear.nc: urdy_eorca1_prsn_canesm5_pi_ofjs_y\${forcing_year_minus1}.nc
+          apr_yCurrentYear.nc: urdy_eorca1_psl_canesm5_pi_ofjs_y\${forcing_year}.nc
+          apr_yNextYear.nc: urdy_eorca1_psl_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
+          apr_yPrevYear.nc: urdy_eorca1_psl_canesm5_pi_ofjs_y\${forcing_year_minus1}.nc
+          slp_yCurrentYear.nc: urdy_eorca1_psl_canesm5_pi_ofjs_y\${forcing_year}.nc
+          slp_yNextYear.nc: urdy_eorca1_psl_canesm5_pi_ofjs_y\${forcing_year_plus1}.nc
+          slp_yPrevYear.nc: urdy_eorca1_psl_canesm5_pi_ofjs_y\${forcing_year_minus1}.nc
+          runoffs.nc: friver_1m_rodepth_canesm5-eorca1_pi_r1i1p2f1_gn_clim_6501-6600.nc
+          sss_data.nc: urgs_eorca1_sss_1m_canesm5_pi_nomask_js_blacksea_mod.nc
+        forcing:
+          atmos_forcing:
+            iaf_year_offset: '2199'
+            iaf_loop_year: '2299'

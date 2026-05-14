@@ -1,4 +1,5 @@
 #!/bin/bash
+
 # start by assuming no compilation (see parse_args)
 compile_agcm=0
 compile_nemo=0
@@ -101,7 +102,7 @@ function parse_args(){
         esac
     fi
     if (( clean_compile == 1 && full_compile == 1 )); then
-        echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\""
+        echo "Warning: \"-f\" and \"-r\" options incompatible. Remove \"-r\", full compilation proceed."
         clean_compile=0
     fi
 
@@ -148,7 +149,8 @@ function determine_required_compilation(){
         'repro')
             MAKE_CMD="make REPRO=1"
             nemo_opt_suffix="-repro"
-            gem_cmake_command="cmake-all-repro"
+         #   gem_cmake_command="cmake-all-repro"
+            gem_cmake_command="cmake-all-debug-lite"
             xios_mode="--dev"
             nemo_mode="--repro"
             ;;
@@ -177,6 +179,8 @@ function determine_required_compilation(){
         export canesm_src=${CANESM_SRC_ROOT}
     fi
 
+    # The check on "CanAM6" may need to change, depending on naming convention 
+    # for spectral and GEM versions, once settled
     if [[ "$CanAM_CONFIG" == "CanAM6"* ]]; then
         canam_use_gem=1
     else
@@ -288,7 +292,7 @@ function compile_CanDIAG(){
     return 0
 }
 
-function compile_CanAM(){
+function compile_CanAM-spectral(){
     set -e  # required so any failure in the function will return 1
     # TODO
     #   - integrate compilation flag/environment configuration with imsi system
@@ -313,19 +317,75 @@ function compile_CanAM(){
     return 0
 }
 
+function compile_CanAM-gem(){
+    set -e  # required so any failure in the function will return 1
+    # TODO
+    #   - integrate compilation flag/environment configuration with imsi system
+    local build_dir work_dir gem_dir
+    gem_dir=${canesm_src}/CanAM/gem/RPN_GEM
+    cd ${gem_dir}
+
+    # The compilation template variables need to be quoted to use in shell
+    sed 's/=/="/ ; /^#/! s/.$/&"/' $WRK_DIR/config/compilation_template > .tmp_compilation_template_bash
+    source .tmp_compilation_template_bash
+    rm .tmp_compilation_template_bash
+    source ${GEM_setup}
+
+    # GEM_ARCH and GEM_WORK are defined by .eccc_setup_intel above
+    GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin
+    echo "GEM_WRK_BINDIR=${gem_dir}/${GEM_WORK}/bin"
+    
+    # check for existing build directories
+    build_dir=build-${GEM_ARCH}
+    if (( clean_compile == 1 )); then
+       make distclean
+       return 0
+    fi
+    if (( full_compile == 1 )); then
+       make distclean
+    fi
+    if [[ ! -d $build_dir ]] || [[ ! -d ${GEM_WORK} ]]; then
+        # need to initiate the build directories
+        source .initial_setup
+    fi
+
+    # check if the cmake files have been generated and make them if needed
+    if [[ ! -d ${build_dir}/CMakeFiles ]]; then
+        $gem_cmake_command
+    fi
+
+    make -j 16
+    make -j work
+
+    # Copy executable
+    store_exec $EXEC_STORAGE_DIR ${GEM_WRK_BINDIR}/${CanAM_EXEC}
+    fst_tools="editfst pgsm r.fstinfo canam_fst2nc"
+    for fst_tool in ${fst_tools} ; do
+        exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
+        exec_path=$(readlink -f $exec_path)
+          if [ "${fst_tool}" == "canam_fst2nc" ]; then
+             store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
+          else
+             store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
+          fi
+    done
+    return 0
+}
+
 function compile_CanCPL(){
     set -e  # required so any failure in the function will return 1
-    local files2combine_into_template
     local full_template
     local cpl_build_dir
 
     # set local vars
-    files2combine_into_template="$WRK_DIR/config/compilation_template $WRK_DIR/config/CanCPL/compilation/mkmf.template"
-    full_template="$WRK_DIR/config/CanCPL/compilation/mkmf.template.with_flags"
+    full_template="$WRK_DIR/config/CanCPL/compilation/mkmf.template"
     cpl_build_dir="$canesm_src/CanCPL/build"
 
-    # generate full template file (overwriting if already present)
-    cat $files2combine_into_template > $full_template
+	# Source the compilation_template. 
+    # The compilation template variables need to be quoted to use in shell
+	sed 's/=/="/ ; /^#/! s/.$/&"/' ${WRK_DIR}/config/compilation_template > .tmp_compilation_template_bash
+	source .tmp_compilation_template_bash
+	rm .tmp_compilation_template_bash
 
     # build!
     cd $cpl_build_dir
@@ -509,14 +569,11 @@ function compile_CanNEMO(){
     fi
 
     # generate fcm template file and place in appropriate location
-    _create_nemo_fcm_template ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm
-    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-nemo-imsi.fcm ${canesm_src}/CanNEMO/nemo/arch/CCCMA/
+    _create_nemo_fcm_template ${canesm_src}/CanNEMO/nemo/arch/CCCMA/arch-nemo-imsi.fcm
 
-    _create_xios_fcm_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm
-    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.fcm ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+    _create_xios_fcm_template ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.fcm
 
-    _create_xios_path_template ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path
-    cp ${WRK_DIR}/config/CanNEMO/compilation/arch-xios-imsi.path ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/
+    _create_xios_path_template ${canesm_src}/CanNEMO/nemo/xios-2.6/arch/arch-xios-imsi.path
 
     # built XIOS (only if requested)
     if (( compile_xios == 1 )); then
@@ -629,8 +686,13 @@ echo "Compiling!"
 
 # Launch all the compilation, keep the pids for later
 if (( compile_agcm == 1)); then
-    echo "  compiling AGCM ..."
-    ( compile_CanAM   > $canam_bld_log 2>&1)   & pid_agcm=($!)
+    if (( canam_use_gem == 1 )); then
+        echo "  compiling AGCM (GEM) ..."
+        ( compile_CanAM-gem   > $canam_bld_log 2>&1)   & pid_agcm=($!)
+    else
+        echo "  compiling AGCM (spectral) ..."
+        ( compile_CanAM-spectral   > $canam_bld_log 2>&1)   & pid_agcm=($!)
+    fi
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_coupler == 1)); then
@@ -655,7 +717,7 @@ fi
 
 # wait that the background compilation on after the other 
 # (will work even in disorder)
-echo Waiting for builds
+echo Waiting for the builds
 echo ...
 if (( compile_candiag == 1 )); then
     wait $pid_diag 

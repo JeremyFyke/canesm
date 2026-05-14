@@ -1,0 +1,7 @@
+# CanAM/CanCPL/CanDIAG compilation environment
+#   NOTE: the way we have this right now doesn't support gnu
+. r.load.dot /fs/ssm/eccc/mrd/rpn/code-tools/20250804/env/inteloneapi-2025.1.0 >> /dev/null 2>&1 || echo "IntelOneApi already loaded" # intel compiler
+. r.load.dot /fs/ssm/main/opt/hdf5-netcdf4/parallel/intelmpi-2025.1.0/alllib/inteloneapi-2025.1.0/01 # netcdf libraries
+
+# Cmake
+. ssmuse-sh -d main/opt/cmake/cmake-3.30.0

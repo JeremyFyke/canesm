@@ -1,0 +1,63 @@
+experiments:
+  CanESM6-0-MR_cmip6-historical:
+    description: 'CMIP6 historical experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
+    experiment_id: historical
+    inherits_from: CanESM6-0-MR_cmip6-piControl
+    start_time: '1850'
+    end_time: '2014'
+    parent_runid: t30-esm60-wrcp-004c
+    parent_branch_time: 2649_m12
+    parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_short_term  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'off'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
+    postproc_profile: postproc_esm-cfc
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              em_co2_scn_mode: 0
+              conc_ozone_scn_mode: -1
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              vtau_scn_mode: -1
+              vtaufile_type: 2
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+            phys_options:
+              with_solvar: .true.
+              phys_init_mode: .false.
+          classic_settings:
+            job_options:
+              transientPOPD: .true.
+              transientDEP: .true.
+              transientFER: .true.
+          gem_settings.nml:
+            gem_cfgs:
+              phy_rstr_anydate_l: .true.
+        input_files:
+          aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
+          landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_\${job_start_YYYY}.fst
+          landcover_inputs_next_year: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_$(( job_start_YYYY + 1 )).fst
+          n_deposition_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
+          n_fertilizer_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
+          ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_\${job_start_YYYY}.fst
+          population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_\${job_start_YYYY}.fst
+          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
+      CanNEMO:
+        namelists:
+          namelist_trc_cfg: {}
+          namelist_trc_ref: {}
+          namelist_top_cfg:
+            namtrc:
+              ln_cfc11: .true.
+              ln_cfc12: .true.
+              ln_sf6: .true.   
+        input_files:
+          cfc.dat: krr000_nemo_cfc_atmhist.dat

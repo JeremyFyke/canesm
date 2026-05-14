@@ -24,7 +24,6 @@ models:
               lndcvrmod: '12345'
             phys_options:
               reduced_lake_levels: .true.
-              switch_new_lltrans: .true.
               scheme_deep_conv: "ZM"
               scheme_shallow_conv: "VSM"
             adjustable_parm:

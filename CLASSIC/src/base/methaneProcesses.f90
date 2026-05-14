@@ -15,7 +15,7 @@ contains
   !! @{
   !> Calculates the uptake of atmospheric methane by oxic soils.
   !> @author J. Melton
-  subroutine soil_ch4uptake (il1, il2, ilmos, ilg, tbar, & ! In
+  subroutine soil_ch4uptake (il1, il2, ilg, tbar, & ! In
                              bi, thlq, thic, psis, & ! In
                              fcan, wetfdyn, wetfrac, & ! In
                              isand, atm_CH4, thp, & ! In
@@ -47,7 +47,6 @@ contains
     real, dimension(ilg), intent(in) :: wetfdyn       !< Dynamic gridcell wetland fraction determined using slope and soil moisture
     real, dimension(ilg), intent(in) :: atm_CH4       !< Atmospheric \f$CH_4\f$ concentration at the soil surface (ppmv)
     integer, dimension(ilg,ignd), intent(in) :: isand !< flag for soil/bedrock/ice/glacier
-    integer, intent(in), dimension(:) :: ilmos        !< Index of gridcell corresponding to current element of gathered vector of land surface variables [ ]
     integer, intent(in) :: il1
     integer, intent(in) :: il2
     integer, intent(in) :: ilg
@@ -74,6 +73,7 @@ contains
     !! The soil oxidation methane sink is assumed to only operate in the first model
     !! soil layer, thus we only consider that layer here.
     layer = 1
+
     CH4_soills = 0.0
     do i = IL1,IL2
 
@@ -144,10 +144,10 @@ contains
       !> Find the flux correction due to wetlands
       ! Presently we assume the wetland fraction is split across 
 
-      if (wetfrac(ilmos(i)) > 0.) then  !> Use the prescribed wetland fractions
-        r_W = 1.0 - wetfrac(ilmos(i))
+      if (wetfrac(i) > 0.) then  !> Use the prescribed wetland fractions
+        r_W = 1.0 - wetfrac(i)
       else !> use the dynamically determined wetland area
-        r_W = 1.0 - wetfdyn(ilmos(i))
+        r_W = 1.0 - wetfdyn(i)
       end if
 
       !> Find the surface flux (CH4_soills) for each tile, then for each gridcell

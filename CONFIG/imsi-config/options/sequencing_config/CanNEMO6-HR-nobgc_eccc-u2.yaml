@@ -1,0 +1,26 @@
+sequencing:
+  run_dates:
+    model_chunk_size: P3MS
+    model_internal_chunk_size: P3MS
+  sequencing_flow:
+    jobs:
+      model_run:
+        resources:
+          memory: 1800GB
+          processors: '800'
+      rebuild_ocean_tiles:
+        resources:
+          memory: 8G
+          wallclock: '180'
+      ocean_diag:
+        resources:
+          memory: 48G
+      split_ocean_files:
+        resources:
+          memory: 24G
+      netcdf_conv:
+        resources:
+          memory: 48GB
+      archive_data:
+        resources:
+          memory: 60GB
