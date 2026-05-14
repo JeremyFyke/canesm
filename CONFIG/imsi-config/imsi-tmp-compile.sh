@@ -719,6 +719,7 @@ fi
 # (will work even in disorder)
 echo Waiting for the builds
 echo ...
+fail_count=0
 if (( compile_candiag == 1 )); then
     wait $pid_diag 
     status=$?
@@ -726,6 +727,7 @@ if (( compile_candiag == 1 )); then
         echo "  Built CanDIAG successful"
     else
         echo "  Failed to build CanDIAG"
+        ((fail_count++))
     fi
 fi
 if (( compile_coupler == 1 )); then
@@ -735,6 +737,7 @@ if (( compile_coupler == 1 )); then
         echo "  Built CanCPL successful"
     else
         echo "  Failed to build CanCPL"
+        ((fail_count++))
     fi
 fi
 if (( compile_nemo == 1 )); then
@@ -744,6 +747,7 @@ if (( compile_nemo == 1 )); then
         echo "  Built CanNEMO & tools successful"
     else
         echo "  Failed to build CanNEMO & tools"
+        ((fail_count++))
     fi
 fi
 if (( compile_agcm == 1 )); then
@@ -753,6 +757,7 @@ if (( compile_agcm == 1 )); then
         echo "  Built CanAM & tools successful"
     else
         echo "  Failed to build CanAM & tools"
+        ((fail_count++))
     fi
 fi
 
@@ -767,4 +772,11 @@ if (( clean_compile == 1 )); then
     exit 0
 fi
 
-echo "Compilation complete! See .compile*_$$.log files for errors"
+if (( fail_count == 0 )); then
+    echo "Compilation complete! See .compile*_$$.log files for logs"
+    exit 0
+else
+    echo "Compilation FAILED! See .compile*_$$.log files for errors"
+    exit 1
+fi
+
