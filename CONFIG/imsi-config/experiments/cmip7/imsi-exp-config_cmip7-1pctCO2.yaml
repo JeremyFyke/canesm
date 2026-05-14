@@ -1,0 +1,12 @@
+experiments:
+  cmip7-1pctCO2:
+    experiment_id: 1pctCO2
+    inherits_from: cmip7-piControl
+    start_time: '0001'
+    end_time: '0150'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              co2_1ppy: .true.

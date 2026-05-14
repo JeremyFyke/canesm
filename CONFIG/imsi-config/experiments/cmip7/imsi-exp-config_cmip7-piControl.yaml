@@ -10,6 +10,7 @@ experiments:
     end_time: '6010'
     parent_runid: v510-pict
     parent_branch_time: 5999_m12
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
     supported_models:
     - canesm51_p1
     - canesm51_p2
@@ -24,10 +25,10 @@ experiments:
               conc_ozone_scn_mode: -184901
               vtaufile_type: 3
         input_files:
-          SOLVAR: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-51-CMIP7-HIST-001/GM/SOLAR_TRANS_ANOM_51_CMIP7_HIST_001-ATM-GM-Z0-20260116-18491215120000_20240115120000
-          GHG_SCENARIO: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-HIST-001/GM/GHG_CMIP7_HIST_001-ATM-GM-Z0-20251217-00000702120000_20230702120000
-          HISTOZ_RAD: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-HIST-001/SPEC/OZONE_CMIP7_HIST_001-SPEC-Z49-20260218-184901_202212
-          TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-51-CMIP7-HIST-001/SPEC/AER_EMIS_51_CMIP7_HIST_001-ATM-SPEC-Z0-20251211-184912_202401/AER_EMIS_51_CMIP7_HIST_001-ATM-SPEC-Z0-20251211-1850
-          VTAU: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-PI-001/SPEC/STRAT_AER_CMIP7_PI_001-SPEC-Z70-20260205-1850
-          LNDCVR18502100: /fs/site7/eccc/crd/cccma/users/rlg001/data/CMIP7_forcings/landcover/model_input/t63_grid/hist/ccc/ulg-cmip7-landcover-hist-monthly-9pft-ESACCI-LUH311_LAND_SPEC_20260107_1700_2024.ccc
+          SOLVAR: solar_trans_anom_51_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000
+          GHG_SCENARIO: ghg_cmip7_hist_001-atm-gm-z0-20251217-00000702120000_20230702120000
+          HISTOZ_RAD: ozone_cmip7_hist_001-spec-z49-20260218-184901_202212
+          TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-1850
+          VTAU: strat_aer_cmip7_pi_001-spec-z70-20260309-1850
+          LNDCVR18502100: ulg-cmip7-landcover-hist-monthly-9pft-glc2000-luh311_land_spec_20260423_1850_2021.ccc
 

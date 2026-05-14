@@ -31,7 +31,7 @@ models:
             namptr:
               ln_diaznl: .false.
               nn_fwri: '24'
-              ln_diaptr: .true.
+              ln_diaptr: .false.
           EXP00/namelist_ice:
             namicerun:
               cn_icerst_out: restart_ice
@@ -63,6 +63,7 @@ models:
           presatm.nc: uncs_orca1_presatm.nc
           data_1m_salinity_nomask.nc: omip6_orca1_data_salt_nomask.nc
         directory_packing:
+          1d_grid_T: \${runid}_1d_*[0-9]_*[0-9]*_grid_T_[0-9][0-9][0-9][0-9].nc
           1m_grid_T: \${runid}_1m_*[0-9]_*[0-9]*_grid_T_[0-9][0-9][0-9][0-9].nc
           1m_grid_U: \${runid}_1m_*[0-9]_*[0-9]*_grid_U_[0-9][0-9][0-9][0-9].nc
           1m_grid_V: \${runid}_1m_*[0-9]_*[0-9]*_grid_V_[0-9][0-9][0-9][0-9].nc
@@ -70,18 +71,25 @@ models:
           1m_ptrc_T: \${runid}_1m_*[0-9]_*[0-9]*_ptrc_T_[0-9][0-9][0-9][0-9].nc
           1m_diad_T: \${runid}_1m_*[0-9]_*[0-9]*_diad_T_[0-9][0-9][0-9][0-9].nc
           1m_icemod: \${runid}_1m_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc
+          1d_icemod: \${runid}_1d_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc
+          1y_grid_T: \${runid}_1y_*[0-9]_*[0-9]*_grid_T_[0-9][0-9][0-9][0-9].nc
           mesh_mask: mesh_mask_[0-9][0-9][0-9][0-9].nc
-          tiled_nemors: \${runid}_*[0]\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc
-            \${runid}_*[0]\${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc \${runid}_*[0]\${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc
-            rs_ocean.output rs_namelist* rs_timing.output rs_final.state rs_\${CanNEMO_EXEC}
-            rs_time.step
+          tiled_nemors: \${runid}_*\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc
+            \${runid}_*\${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc \${runid}_*\${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc
+            ocean.output namelist* timing.output final.state \${CanNEMO_EXEC}
+            time.step experiments_nemo.txt
         output_files:
+          1d_grid_T: \${model}1d_grid_t
           1m_grid_T: \${model}1m_grid_t
           1m_grid_U: \${model}1m_grid_u
           1m_grid_V: \${model}1m_grid_v
           1m_grid_W: \${model}1m_grid_w
+          ${runid}_1d_*[0-9]_*[0-9]_scalar.nc: \${model}1d_scalar.nc
+          ${runid}_1m_*[0-9]_*[0-9]_scalar.nc: \${model}1m_scalar.nc
           1m_ptrc_T: \${model}1m_ptrc_t
           1m_diad_T: \${model}1m_diad_t
           1m_icemod: \${model}1m_icemod
+          1d_icemod: \${model}1d_icemod
+          1y_grid_T: \${model}1y_grid_t
           mesh_mask: \${model}mesh_mask
           tiled_nemors: \${model_rs}tiled_nemors

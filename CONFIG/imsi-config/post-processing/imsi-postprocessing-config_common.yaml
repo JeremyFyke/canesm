@@ -6,20 +6,23 @@ post-processing:
     netcdf_conversion:
       with_netcdf_conv: '1'
       variant_label: r1\${variant_id}
-      override_source_id: ''
-      override_activity_id: ''
+      override_source_id: '\${source_id}-\${runid}'
+      override_activity_id: 'CCCma'          # override the "activity_id" determined from the runmode if a string is given
       override_experiment_id: 'cccma-dev-exp'
       override_subexperiment_id: ''
-      add_cccma_vars: '0'
+      add_cccma_vars: '1' # add cccma specific variables from src/CONFIG/COMMON/ncconv_cccma_json_files/cccma_vars.json
+      add_cccma_json: '1' # add other cccma specific json from src/CONFIG/COMMON/ncconv_cccma_json_files/
       with_dump_nc: 0
       with_del_nc: 0
-      ncconv_commit: ''
-      ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
-      ncconv_exptab_commit: ''
-      ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt
+      ncconv_commit: ''                                                                                  # rename to ncconv_cmmt        in imsi:config_hooks_collection.py
+      ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt  # rename to ncconv_exptab_repo in imsi:config_hooks_collection.py
+      ncconv_exptab_commit: ''                                                                           # rename to ncconv_exptab_cmmt in imsi:config_hooks_collection.py
+      ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt 
+      ncconv_exptab_strict_parent: 0  # requires that the parent exist in the exptab
       ncconv_user_table: cccma_user_input_CMIP6.json
       ncconv_conv_project: CMIP6
       ncconv_diagnostics_pipeline: CanDIAG   #diag pipeline that ncconv should pull from: CanDIAG | CanPROC
+      ncconv_prod_checks: 0
       ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday
         AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day | E1hr E3hr E3hrPt
         Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday
@@ -48,14 +51,16 @@ post-processing:
       with_del_tser: 1
       with_load_tser: 0
       with_dump_diag: 0
+      with_dump_config: 1
       tser_load_vars: ''
       keep_old_rtdiag: 'off'
-      canesm_dump_nc_short_term: 'on'
-      canesm_dump_hist_short_term: 'on'
-      canesm_dump_histRS_short_term: 'on'
+      canesm_dump_nc_project: 'crd_short_term'
+      canesm_dump_hist_project: 'crd_short_term'
+      canesm_dump_rs_project: 'crd_short_term'
+      canesm_dump_cfg_project: 'crd_short_term'
       hpcarc_user: unknown
-      canesm_dump_diag_short_term: 'on'
-      canesm_dump_tser_short_term: 'on'
+      canesm_dump_diag_project: 'crd_short_term'
+      canesm_dump_tser_project: 'crd_short_term'
       hpcarchive_checksum: 'off'
       mdeleteHIST_leave_last_mon: 'off'
       mdeleteRS_leave_last_mon: 'on'
@@ -88,6 +93,12 @@ post-processing:
         - $canesm_dump_hist_prefix
         canesm_load_hist_suffix_list_common:
         - $canesm_dump_hist_suffix_list_common
+        canesm_dump_cfg_files:
+        - \${WRK_DIR}/config
+        - \${WRK_DIR}/.imsi
+        - \${WRK_DIR}/.imsi-cli.log
+        - \${WRK_DIR}/.imsi-setup.log
+        - \${WRK_DIR}/imsi_configuration_\${runid}.yaml
         mdeleteHIST_suffix_list_common:
         - ''
         mdeleteTILEDHIST_suffix_list_common:
