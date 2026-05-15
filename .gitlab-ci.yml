@@ -25,7 +25,7 @@ variables:
     SOURCE_REPO_STORAGE_DIR: /home/$_USER/CanESM-CI-Repos
     BRANCH_DEFAULT: 'v6.0_release'
     IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
-    PROJECT_SPACE: "CanESM/CanESM5"
+    PROJECT_SPACE: "CCCma/CanESM"
 
 .common_trigger_rules: &common_trigger_rules
     # run if pushing directly to the central repo, this branch
@@ -188,124 +188,180 @@ imsi-validate-exps:
 
 clean_up_on_success:
     <<: *clean_up_template
-    rules:
-        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-          when: on_success
-        - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
-          when: on_success
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-          when: on_success
-    
+    rules: 
+      - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
+        when: on_success
+      - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        when: on_success
+      - if: $CI_PIPELINE_SOURCE == 'web'
+        when: on_success
+      - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+        when: on_success
+
 clean_up_on_failure:
     <<: *clean_up_template
-    rules:
-        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-          when: on_failure
-        - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
-          when: on_failure
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-          when: on_failure
+    rules: 
+      - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
+        when: on_failure
+      - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        when: on_failure
+      - if: $CI_PIPELINE_SOURCE == 'web'
+        when: on_failure
+      - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+        when: on_failure
 
 #~~~~~~~~~~~~~~~~~~~~~~
-# CanESM-PICONTROL TEST
+# CanESM-cmip6-PICONTROL TEST
 #~~~~~~~~~~~~~~~~~~~~~~
-.CanESM-piControl_config_template: &CanESM-piControl_config
+.CanESM-cmip6-piControl_config_template: &CanESM-cmip6-piControl_config
     variables:
-        IDENTIFIER: pict
+        IDENTIFIER: cm6-pict
         IMSI_MODEL: CanESM6-0-MR_p1
-        IMSI_EXP: CanESM6-0-MR_ci-piControl
+        IMSI_EXP: CanESM6-0-MR_ci-cmip6-piControl
         IMSI_CI_DURATION: 7days
 
-setup-CanESM-piControl:
-    <<: *CanESM-piControl_config
+setup-CanESM-cmip6-piControl:
+    <<: *CanESM-cmip6-piControl_config
     <<: *setup_definition
 
-build-CanESM-piControl:
-    <<: *CanESM-piControl_config
+build-CanESM-cmip6-piControl:
+    <<: *CanESM-cmip6-piControl_config
     <<: *build_definition
 
-run-CanESM-piControl:
-    <<: *CanESM-piControl_config
+run-CanESM-cmip6-piControl:
+    <<: *CanESM-cmip6-piControl_config
     <<: *run_definition
 
-comp-ans-CanESM-piControl:
-    <<: *CanESM-piControl_config
+comp-ans-CanESM-cmip6-piControl:
+    <<: *CanESM-cmip6-piControl_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~~~
-# CanESM-HISTORICAL TEST
+# CanESM-cmip6-HISTORICAL TEST
 #~~~~~~~~~~~~~~~~~~~~~~~
-.CanESM-historical_config_template: &CanESM-historical_config
+.CanESM-cmip6-historical_config_template: &CanESM-cmip6-historical_config
     variables:
-        IDENTIFIER: hist
+        IDENTIFIER: cm6-hist
         IMSI_MODEL: CanESM6-0-MR_p1
-        IMSI_EXP: CanESM6-0-MR_ci-historical
+        IMSI_EXP: CanESM6-0-MR_ci-cmip6-historical
         IMSI_CI_DURATION: 7days
 
-setup-CanESM-historical:
-    <<: *CanESM-historical_config
+setup-CanESM-cmip6-historical:
+    <<: *CanESM-cmip6-historical_config
     <<: *setup_definition
 
-build-CanESM-historical:
-    <<: *CanESM-historical_config
+build-CanESM-cmip6-historical:
+    <<: *CanESM-cmip6-historical_config
     <<: *build_definition
 
-run-CanESM-historical:
-    <<: *CanESM-historical_config
+run-CanESM-cmip6-historical:
+    <<: *CanESM-cmip6-historical_config
     <<: *run_definition
 
-comp-ans-CanESM-historical:
-    <<: *CanESM-historical_config
+comp-ans-CanESM-cmip6-historical:
+    <<: *CanESM-cmip6-historical_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~
-# CanAM-amip TEST
+# CanAM-cmip6-amip TEST
 #~~~~~~~~~~~~~~~~
-.CanAM-amip_config_template: &CanAM-amip_config
+.CanAM-cmip6-amip_config_template: &CanAM-cmip6-amip_config
     variables:
-        IDENTIFIER: amip
+        IDENTIFIER: cm6-amip
         IMSI_MODEL: CanAM6-0-MR_p1
-        IMSI_EXP: CanAM6-0-MR_ci-amip
+        IMSI_EXP: CanAM6-0-MR_ci-cmip6-amip
         IMSI_CI_DURATION: 7days
 
-setup-CanAM-amip:
-    <<: *CanAM-amip_config
+setup-CanAM-cmip6-amip:
+    <<: *CanAM-cmip6-amip_config
     <<: *setup_definition
 
-build-CanAM-amip:
-    <<: *CanAM-amip_config
+build-CanAM-cmip6-amip:
+    <<: *CanAM-cmip6-amip_config
     <<: *build_definition
 
-run-CanAM-amip:
-    <<: *CanAM-amip_config
+run-CanAM-cmip6-amip:
+    <<: *CanAM-cmip6-amip_config
     <<: *run_definition
 
-comp-ans-CanAM-amip:
-    <<: *CanAM-amip_config
+comp-ans-CanAM-cmip6-amip:
+    <<: *CanAM-cmip6-amip_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~
-# CanNEMO-omip1 TEST
+# CanNEMO-cmip6-omip1 TEST
 #~~~~~~~~~~~~~~~~~~~~
-.CanNEMO-omip1_config_template: &CanNEMO-omip1_config
+.CanNEMO-cmip6-omip1_config_template: &CanNEMO-cmip6-omip1_config
     variables:
-        IDENTIFIER: omip1
+        IDENTIFIER: c6-omip1
         IMSI_MODEL: CanNEMO6-0-MR_p1
-        IMSI_EXP: CanNEMO6-0-MR_ci-omip1
+        IMSI_EXP: CanNEMO6-0-MR_ci-cmip6-omip1
         IMSI_CI_DURATION: 7days
 
-setup-CanNEMO-omip1:
-    <<: *CanNEMO-omip1_config
+setup-CanNEMO-cmip6-omip1:
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *setup_definition
 
-build-CanNEMO-omip1:
-    <<: *CanNEMO-omip1_config
+build-CanNEMO-cmip6-omip1:
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *build_definition
 
-run-CanNEMO-omip1:
-    <<: *CanNEMO-omip1_config
+run-CanNEMO-cmip6-omip1:
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *run_definition
 
-comp-ans-CanNEMO-omip1:
-    <<: *CanNEMO-omip1_config
+comp-ans-CanNEMO-cmip6-omip1:
+    <<: *CanNEMO-cmip6-omip1_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-cmip7-PICONTROL TEST
+#~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-cmip7-piControl_config_template: &CanESM-cmip7-piControl_config
+    variables:
+        IDENTIFIER: cm7-pict
+        IMSI_MODEL: CanESM6-0-MR_p1
+        IMSI_EXP: CanESM6-0-MR_ci-cmip7-piControl
+        IMSI_CI_DURATION: 7days
+
+setup-CanESM-cmip7-piControl:
+    <<: *CanESM-cmip7-piControl_config
+    <<: *setup_definition
+
+build-CanESM-cmip7-piControl:
+    <<: *CanESM-cmip7-piControl_config
+    <<: *build_definition
+
+run-CanESM-cmip7-piControl:
+    <<: *CanESM-cmip7-piControl_config
+    <<: *run_definition
+
+comp-ans-CanESM-cmip7-piControl:
+    <<: *CanESM-cmip7-piControl_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-cmip7-HISTORICAL TEST
+#~~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-cmip7-historical_config_template: &CanESM-cmip7-historical_config
+    variables:
+        IDENTIFIER: cm7-hist
+        IMSI_MODEL: CanESM6-0-MR_p1
+        IMSI_EXP: CanESM6-0-MR_ci-cmip7-historical
+        IMSI_CI_DURATION: 7days
+
+setup-CanESM-cmip7-historical:
+    <<: *CanESM-cmip7-historical_config
+    <<: *setup_definition
+
+build-CanESM-cmip7-historical:
+    <<: *CanESM-cmip7-historical_config
+    <<: *build_definition
+
+run-CanESM-cmip7-historical:
+    <<: *CanESM-cmip7-historical_config
+    <<: *run_definition
+
+comp-ans-CanESM-cmip7-historical:
+    <<: *CanESM-cmip7-historical_config
     <<: *compare_answers_definition

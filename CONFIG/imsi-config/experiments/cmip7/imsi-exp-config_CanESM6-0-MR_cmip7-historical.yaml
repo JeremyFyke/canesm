@@ -51,7 +51,7 @@ experiments:
           n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_\${job_start_YYYY}.fst
           ozone_inputs: ozone_cmip7_hist_001-yy100-z49-20260213_\${job_start_YYYY}.fst
           population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260316_\${job_start_YYYY}.fst
-          vtau_inputs: strat_aer_cmip7_hist_001-yy100-z70-20260218-\${job_start_YYYY}.fst
+          vtau_inputs: strat_aer_cmip7_hist_001-yy100-z70-20260427-\${job_start_YYYY}.fst
       CanNEMO:
         namelists:
           namelist_trc_cfg: {}

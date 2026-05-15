@@ -15,7 +15,6 @@ postproc:
     lists:
       canesm_dump_hist_suffix_list_agcm:
         - gs
-        - 3h
       canesm_dump_diag_suffix_list_agcm:
         - gp
         - xp
