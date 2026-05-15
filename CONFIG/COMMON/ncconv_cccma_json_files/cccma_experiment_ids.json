@@ -9,7 +9,8 @@
         "experiment_id": "cccma-dev-exp",
         "parent_activity_id":[
             "no parent",
-            "CMIP"
+            "CMIP",
+            "CCCma"
         ],
         "parent_experiment_id":[
             "no parent",
