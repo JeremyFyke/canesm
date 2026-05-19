@@ -1,3 +1,13 @@
+postproc:
+  file_handling:
+    lists:
+      mdeleteHIST_suffix_list_agcm:
+        - gs
+        - gem
+        - nc
+      mdeleteDIAG_prefix_list:
+        - dc
+        - canproc_diag
 sequencing:
   sequencing_flow:
     jobs:
