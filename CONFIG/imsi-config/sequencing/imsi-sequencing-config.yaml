@@ -5,6 +5,8 @@ sequencing:
     run_stop_time: '{{end_time}}'
     run_segment_start_time: '{{start_time}}'
     run_segment_stop_time: '{{end_time}}'
+    # Default chunk sizes. For non-default models (HR, PAM, CMAM), use imsi override to assign more suitable chunking at setup
     model_chunk_size: P12MS
     model_internal_chunk_size: P12MS
+    # Post-processing is always in yearly chunks.
     postproc_chunk_size: P12MS

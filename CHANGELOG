@@ -1,3 +1,5 @@
+- 2026-04-21
+   - Implement majority of ocean + sea ice + BGC data request for CMIP7
 - 2025-12-10
    - Set default to use parameters from tuning run `t30-esm60-wrcp-004c`
    - Will serve as the basis for the v6.0-rc2 tag

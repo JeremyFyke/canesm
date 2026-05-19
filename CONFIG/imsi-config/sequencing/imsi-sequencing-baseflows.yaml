@@ -101,7 +101,7 @@ sequencing:
             ompthreads: ''
         split_ocean_files:
           resources:
-            memory: 12GB
+            memory: 16GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -152,7 +152,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''
@@ -278,7 +278,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''
@@ -344,7 +344,7 @@ sequencing:
             ompthreads: ''
         split_ocean_files:
           resources:
-            memory: 12GB
+            memory: 16GB
             wallclock: '60'
             nodes: ''
             processors: '1'
@@ -377,7 +377,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''
@@ -485,7 +485,7 @@ sequencing:
         netcdf_concat:
           resources:
             memory: 50GB
-            wallclock: '240'
+            wallclock: '180'
             nodes: ''
             processors: '40'
             mpiprocs: ''

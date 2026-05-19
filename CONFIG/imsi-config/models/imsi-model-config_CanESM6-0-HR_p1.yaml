@@ -46,7 +46,7 @@ models:
           CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na nocp=off
           cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
         directory_packing:
-          CPLRS: cpl_restart.nc nl_coupler_par
+          CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt
             \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc *.RH
         output_files:
           CPLRS: \${model_rs}cplrs

@@ -1,13 +1,9 @@
 #!/bin/bash
 #
-#   IMSI VALIDATE EXPS CI
+#   IMSI VALIDATE MODELS AND EXPERIMENTS CI
 #
 #   This script runs imsi validate on each experiment and supported model.
-#   Presently the lists have to be updated manually but we should
-#   replace with dynamic population or a 'validate all' type of functionality
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-set -e
 
 # source global ci config vars
 source ./tests/ci/ci.conf
@@ -15,39 +11,33 @@ source ./tests/ci/ci.conf
 #activate imsi env
 source ${IMSI_VENV}/bin/activate
 
-#temporarily hardcoding the list of exps and models 
-#need to replace with automatic list generation when the right tools are in place
-#or an imsi validate experiment all functionality
-exps=( 
-    "CanAM6-0-MR_cccma-amip"
-    "CanAM6-0-MR_cmip6-amip"
-    "CanESM6-0-MR_cmip6-1pctCO2"
-    "CanESM6-0-MR_cmip6-abrupt-4xCO2"
-    "CanESM6-0-MR_cmip6-esm-piControl"
-    "CanESM6-0-MR_cmip6-historical"
-    "CanESM6-0-MR_cmip6-piControl"
-    "CanNEMO6-0-MR_cmip6-omip1-bgc"
-    "CanNEMO6-0-MR_cmip6-omip1-bgc"
-    "CanNEMO6-0-MR_cmip6-omip1"
-    "CanESM6-0-MR_cmip7-piControl"
- )
+# list of model|experiment pairs
+#   - discard the first line (contains repo src information)
+info=$( imsi list models --with-supports --plain --repo-path=$REPO_PATH)
+modex="$(echo "$info" | tail -n +2)"
 
-models=( 
-    "CanAM6-0-MR_p1"
-    "CanAM6-0-MR_p1"
-    "CanESM6-0-MR_p1"
-    "CanESM6-0-MR_p1"
-    "CanESM6-0-MR_p1"
-    "CanESM6-0-MR_p1"
-    "CanESM6-0-MR_p1"
-    "CanNEMO6-0-MR_p1-CMOC"
-    "CanNEMO6-0-MR_p1-CANOE"
-    "CanNEMO6-0-MR_p1"
-    "CanESM6-0-MR_p1"
-)
+# Validate for each model-experiment pair
+#   - validations for model, experiment, and components must be done
+#     separately, as these are three separate schemas.
+configs_with_errors=()
 
-len_exps=${#exps[@]}
-for i in $(seq 0 $(( len_exps -1 ))); do
-    echo "Running imsi validate on ${exps[$i]} with supported model ${models[$i]}..."
-    imsi validate --imsi-config-path $REPO_PATH/imsi-config experiment ${exps[$i]} ${models[$i]}
-done
+while IFS='|' read -r model experiments; do
+  model=$(echo "$model" | xargs)
+  experiments=$(echo "$experiments" | xargs)
+
+  imsi validate --imsi-config-path=$REPO_PATH/imsi-config model $model >/dev/null 2>&1 || { configs_with_errors+=("model : $model"); }
+
+  for exp in $experiments; do
+    imsi validate --imsi-config-path=$REPO_PATH/imsi-config experiment $exp $model >/dev/null 2>&1 || { configs_with_errors+=("experiment : $exp $model"); }
+    imsi validate --imsi-config-path=$REPO_PATH/imsi-config components $exp $model >/dev/null 2>&1 || { configs_with_errors+=("components : $exp $model"); }
+  done
+done < <(echo "$modex")
+
+if [ ${#configs_with_errors[@]} -gt 0 ]; then
+  echo ""
+  echo "-------------------------------------------------------------------------------------"
+  echo "ERROR schema validation errors detected: "
+  printf "  %s\n" "${configs_with_errors[@]}"
+  echo "-------------------------------------------------------------------------------------"
+  exit 1
+fi

@@ -7,12 +7,13 @@ experiments:
     mip_era: CMIP7
     model_type: ESM
     inherits_from: ''
-    start_time: '2650'
-    end_time: '2659'
-    parent_runid: t30-esm60-wrcp-004c
-    parent_branch_time: 2649_m12
+    start_time: '4487'
+    end_time: '4487'
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
+    parent_runid: v60-rc4-c7-pic-6
+    parent_branch_time: 4486_m12
     parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
-    parent_archive_class: crd_short_term  # crd_cccma = long term archive; crd_short_term = short term archive
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     ocean_from_initialization: 'off'
     coupler_from_initialization: 'off'
     agcm_from_initialization: 'off'
@@ -37,12 +38,12 @@ experiments:
           albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
           gemdyn_init_file: canam_init1850010100.rpn
           landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_1850.fst 
-          n_deposition_inputs: ulg-cmip7-deposition-hist_land_yg100_20260217_1850.fst
+          n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip-nitrogen-2-0_land_yg100_20260320_1850.fst
           n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_1850.fst
           ozone_inputs: ozone_cmip7_pi_001-yy100-z49-20260218_1850.fst
-          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260212_1850.fst
+          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260316_1850.fst
           solvar_inputs: solar_trans_anom_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000.fst
-          vtau_inputs: strat_aer_cmip7_pi_001-yy100-z70-20260225-1850.fst
+          vtau_inputs: strat_aer_cmip7_pi_001-yy100-z70-20260427-1850.fst
       CanNEMO:
         namelists:
           namelist_cfg:
