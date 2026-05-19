@@ -430,7 +430,7 @@ contains
   !!
   subroutine findPermafrostVars (nmtest, nltest, iday, class_rot, class_gat)
 
-    use classicParams,  only : nlat, nmos, ilg, ignd, nbs, tfrez, eftime, efoldfact
+    use classicParams,  only : nlat, nmos, ilg, ignd, nbs, tfrez, eftime, efoldfact, zero
     use classStateVars, only : class_rowtile, class_gather
 
     implicit none
@@ -469,7 +469,7 @@ contains
               actlyr(i,m) = actlyr(i,m) + (thlqrot(i,m,j) / (thlqrot(i,m,j) &
                             + thicrot(i,m,j))) * dlzwrot(i,m,j)
               ftable(i,m) = ftable(i,m) + (thicrot(i,m,j) / (thlqrot(i,m,j) &
-                            + thicrot(i,m,j) - thmrot(i,m,j))) * dlzwrot(i,m,j)
+                            + thicrot(i,m,j) - thmrot(i,m,j) + zero)) * dlzwrot(i,m,j)
               ! else if (isndgat(1,j)==-3) then
               !    actlyr=actlyr+delz(j)
               !    ftable=ftable+delz(j)

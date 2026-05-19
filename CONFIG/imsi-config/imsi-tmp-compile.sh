@@ -149,7 +149,8 @@ function determine_required_compilation(){
         'repro')
             MAKE_CMD="make REPRO=1"
             nemo_opt_suffix="-repro"
-            gem_cmake_command="cmake-all-repro"
+         #   gem_cmake_command="cmake-all-repro"
+            gem_cmake_command="cmake-all-debug-lite"
             xios_mode="--dev"
             nemo_mode="--repro"
             ;;

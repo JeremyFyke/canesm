@@ -13,8 +13,8 @@ models:
     USE_CANCPL: 1      # should compiler build cancpl?
     components:
       CanAM:
-        config: CanAM6_YY1_AMIP
-        config_dir: models/atm/CanAM6_YY1_AMIP
+        config: CanAM6_YY100_AMIP
+        config_dir: models/atm/CanAM6_YY100_AMIP
         namelists:
           canam_settings:
             adjustable_parm:
@@ -46,8 +46,8 @@ models:
           CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na nocp=off
           cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
         directory_packing:
-          CPLRS: cplrs_cpl_restart.nc cplrs_nl_coupler_par
-            cplrs_\${CanCPL_EXEC} cplrs_river_restart.nc cplrs_river_parameters.nc *.RH
+          CPLRS: cpl_restart.nc nl_coupler_par
+            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc *.RH
         output_files:
           CPLRS: \${model_rs}cplrs
           cpl_history.nc: \${model}cplhist.nc
