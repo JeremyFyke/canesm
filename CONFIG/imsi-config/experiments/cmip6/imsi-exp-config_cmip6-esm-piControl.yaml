@@ -1,0 +1,12 @@
+experiments:
+  cmip6-esm-piControl:
+    experiment_id: esm-piControl
+    inherits_from: cmip6-piControl
+    start_time: '1850'
+    end_time: '1900'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.

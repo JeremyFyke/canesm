@@ -658,6 +658,7 @@ module classicParams
                                                   !! is about half way between wilting point and field capacity.
   real, dimension(kk) :: smscale      !< additional constrain of soil moisture stress on photosynthesis. this can be used
                                                   !! to simulate the effect of irrigation for crops.
+  real, dimension(kk) :: sm_shift     !< per-pft bias correction shift for soil moisture in the coupled model
   real, dimension(kk) :: vmax         !< max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$) values are mainly derived from
                                                   !! \cite kattge20090c0 which doesn't include c4. also see \cite alton2017-pd
   real, dimension(kk) :: vmax_peat    !< Peatland values for max. photosynthetic rate, (\f$(mol CO_2 m^{-2} s^{-1}\f$)
@@ -1290,6 +1291,7 @@ contains
         vpd0, &
         sn, &
         smscale, &
+        sm_shift, &
         vmax, &
         vmax_peat, &
         reqiter, &

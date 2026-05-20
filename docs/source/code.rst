@@ -23,7 +23,7 @@ Therefore, the most effective way to get the CanESM source code is to recursivel
 .. code-block:: shell
 
     git clone --recursive git@gitlab.com:cccma/canesm.git               # to clone from the public facing repository
-    git clone --recursive git@gitlab.science.gc.ca:CanESM/CanESM5.git   # to clone from the ECCC gitlab server
+    git clone --recursive git@gitlab.science.gc.ca:CCCma/CanESM.git   # to clone from the ECCC gitlab server
 
 For users who wish to contribute to the development of CanESM are directed to the 
 :ref:`contributing guide<Contributing to CanESM (Developers guide)>`.
@@ -52,7 +52,7 @@ together to form a functional version of CanESM. A commit of the CanESM
 super-repo., which is representable by an eight-character truncated SHA1 checksum,
 hence uniquely defines a version of the full CanESM source code.
 
-This CanESM5 repository is referred to as the super-repo. There are six directories
+This CanESM repository is referred to as the super-repo. There are six directories
 at the top level of the super-repo:
 
 ============= ============================================================================================================

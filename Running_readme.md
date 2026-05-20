@@ -18,6 +18,11 @@ information on the system and its rationale see [README.md](README.md) and
 
 ## Setting up a run 
 
+0. **Log into `sc[5/6]` or `ppp[5/6]`**
+
+    You need to be on the login node of the main cluster `sc[5/6]` or postprocessing cluster `ppp[5/6]` to compile CanESM. 
+    You should not compile on other machines, and will _likely_ run into problems if you try.
+
 1. **Call ``setup-canesm``**:
 
     **In the directory you want the "run directory" created and setup**, call `setup-canesm`
@@ -190,7 +195,7 @@ When important changes occur, a tagged release is issued. Tagged releases are th
 of the model (although old taggaed releases might not function as HPC changes). The latest tagged release should
 always be functional and stable, and represents a reliable starting point for work.
     
-To find the latest tagged release, visit [CanESM5 repository on gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5). 
+To find the latest tagged release, visit [CanESM repository on gitlab](https://gitlab.science.gc.ca/CCCma/CanESM). 
 From the top horizontal menu bar, select 'repository'. Then from the secondary menu bar, select 'Tags'. The latest tagged
 release is listed at the top, with its commit number underneath. Use that for 'ver=' in the call to setup-canesm."
 

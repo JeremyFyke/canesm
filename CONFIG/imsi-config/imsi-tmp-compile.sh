@@ -179,6 +179,8 @@ function determine_required_compilation(){
         export canesm_src=${CANESM_SRC_ROOT}
     fi
 
+    # The check on "CanAM6" may need to change, depending on naming convention 
+    # for spectral and GEM versions, once settled
     if [[ "$CanAM_CONFIG" == "CanAM6"* ]]; then
         canam_use_gem=1
     else
@@ -290,7 +292,32 @@ function compile_CanDIAG(){
     return 0
 }
 
-function compile_CanAM(){
+function compile_CanAM-spectral(){
+    set -e  # required so any failure in the function will return 1
+    # TODO
+    #   - integrate compilation flag/environment configuration with imsi system
+    local AGCM_build_dir
+    AGCM_build_dir=${canesm_src}/CanAM/build
+    files2combine_into_template="$WRK_DIR/config/compilation_template ${WRK_DIR}/config/CanAM/compilation/mkmf.template"
+    full_template="$WRK_DIR/config/CanAM/compilation/mkmf.template.with_flags"
+    cat $files2combine_into_template > $full_template
+
+    cd $AGCM_build_dir
+    if (( clean_compile == 1 )); then
+        make clean
+        return 0 # retunr when only for clean
+    fi
+    if (( full_compile == 1 )); then
+        make clean
+    fi
+
+    # compile and place into background
+    $MAKE_CMD AGCM_32BIT=1 MKMF_TEMPLATE=${full_template}
+    store_exec $EXEC_STORAGE_DIR ${AGCM_build_dir}/bin/${CanAM_EXEC}
+    return 0
+}
+
+function compile_CanAM-gem(){
     set -e  # required so any failure in the function will return 1
     # TODO
     #   - integrate compilation flag/environment configuration with imsi system
@@ -659,8 +686,13 @@ echo "Compiling!"
 
 # Launch all the compilation, keep the pids for later
 if (( compile_agcm == 1)); then
-    echo "  compiling AGCM ..."
-    ( compile_CanAM   > $canam_bld_log 2>&1)   & pid_agcm=($!)
+    if (( canam_use_gem == 1 )); then
+        echo "  compiling AGCM (GEM) ..."
+        ( compile_CanAM-gem   > $canam_bld_log 2>&1)   & pid_agcm=($!)
+    else
+        echo "  compiling AGCM (spectral) ..."
+        ( compile_CanAM-spectral   > $canam_bld_log 2>&1)   & pid_agcm=($!)
+    fi
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_coupler == 1)); then

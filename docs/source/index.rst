@@ -25,6 +25,7 @@ in the overview section.
    contributing/contributing
    advanced
    component_documentation
+   platform_porting/porting
 
 
 
