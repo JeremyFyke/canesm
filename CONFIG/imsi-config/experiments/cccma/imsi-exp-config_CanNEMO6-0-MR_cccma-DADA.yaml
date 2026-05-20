@@ -50,9 +50,9 @@ experiments:
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''''
             namtsd:
-              sn_tem: '''data_1m_temperature'',     -12.     ,''thetao'',   .false.    ,
+              sn_tem: '''data_1m_temperature'',     -12.     ,''temperature'',   .false.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
-              sn_sal: '''data_1m_salinity''             ,     -12.     ,''so''   ,   .false.    ,
+              sn_sal: '''data_1m_salinity''             ,     -12.     ,''salinity''   ,   .false.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
         input_files:
           apr_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
