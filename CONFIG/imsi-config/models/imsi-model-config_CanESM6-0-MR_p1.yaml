@@ -43,7 +43,6 @@ models:
       CanNEMO:
         config: CCC_CanCPL_eORCA1_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF
-        with_nc_compress: 1 # Compress NEMO outputs (level 2 compression)
         resources: 
           mpiprocs: 109
         namelists:
