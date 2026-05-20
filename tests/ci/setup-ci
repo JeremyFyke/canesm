@@ -61,6 +61,10 @@ case $IMSI_MODEL in
     *) echo "Unrecognized IMSI_MODEL = ${IMSI_MODEL}"; exit 1; ;; 
 esac
 
+# disable runlogs sent to tracking system
+imsi -f override -o run_type/ci
+imsi -f config
+
 # imsi -f override -o ci-sequencing/${short_model_name}-${IMSI_CI_DURATION}.yaml
 # below, hack to ignore errors from imsi_save_output_files because some files only get created at the end of a month or year
 sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh  
