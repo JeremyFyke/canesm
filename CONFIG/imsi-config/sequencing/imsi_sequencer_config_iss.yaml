@@ -14,7 +14,7 @@ sequencing:
       - conrad
       sequencer_dir: '{{work_dir}}/sequencer'
       baseflows:
-        ESM:
+        ESM-spectral:
           canesm_two_job_flow:
             flow_definitions:
               model: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/modules/model/model_loop/model_run.tsk'
@@ -26,7 +26,7 @@ sequencing:
                 submit_next: 1
                 depends_on:
                   model: END
-        AMIP:
+        AMIP-spectral:
           canam_two_job_flow:
             flow_definitions:
               model: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/modules/model/model_loop/model_run.tsk'
