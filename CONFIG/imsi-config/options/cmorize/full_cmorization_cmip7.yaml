@@ -13,8 +13,6 @@ postproc:
     full_cmorization: 'on'
   file_handling:
     lists:
-      canesm_dump_hist_suffix_list_agcm:
-        - gs
       canesm_dump_diag_suffix_list_agcm:
         - gp
         - xp
@@ -46,11 +44,11 @@ postproc:
       aerosol_1hr_glb aerosol_mon_nh aerosol_3hr_glb aerosol_mon_30S-90S aerosol_6hr_glb atmosChem_day_glb atmosChem_fx_glb atmosChem_mon_30S-90S 
       | atmos_day_glb atmos_fx_glb 
       atmos_1hr_30S-90S atmos_1hr_glb atmos_mon_grl atmos_mon_30S-90S atmos_subhr_glb atmos_mon_ata  
-      | atmos_6hr_glb/hus_tpt-al-hxy-u / 
-      | atmos_6hr_glb/ta_tpt-al-hxy-u /
-      | atmos_6hr_glb/ua_tpt-al-hxy-u /
-      | atmos_6hr_glb/va_tpt-al-hxy-u /
-      | atmos_6hr_glb/hus_tpt-p7h-hxy-air ps_tpt-u-hxy-u psl_tpt-u-hxy-u rv850_tpt-850hPa-hxy-air ta_tpt-p7h-hxy-air ua_tpt-p7h-hxy-air va_tpt-p7h-hxy-air zg_tpt-500hPa-hxy-air zg_tpt-p7h-hxy-air /
+      | atmos_6hr_glb/hus_tpt-al-hxy-u hus_tpt-p7h-hxy-air huss_tavg-h2m-hxy-u  hurs_tavg-h2m-hxy-u hur_tpt-100hPa-hxy-u hur_tpt-500hPa-hxy-air hur_tpt-850hPa-hxy-air intuaw_tpt-u-hxy-u intvaw_tpt-u-hxy-u pr_tavg-u-hxy-u pr_tmax-u-hxy-u pr_tpt-u-hxy-u prra_tavg-u-hxy-u prsn_tavg-u-hxy-u prw_tpt-u-hxy-u ps_tavg-u-hxy-u ps_tpt-u-hxy-u psl_tavg-u-hxy-u psl_tpt-u-hxy-u rlds_tavg-u-hxy-u rsds_tavg-u-hxy-u /
+      | atmos_6hr_glb/ta_tpt-al-hxy-u ta_tpt-p7h-hxy-air ta_tpt-p5u-hxy-u ta_tpt-p3-hxy-air tas_tavg-h2m-hxy-u  ts_tavg-u-hxy-u ts_tpt-u-hxy-u /
+      | atmos_6hr_glb/ua_tpt-al-hxy-u ua_tpt-p7h-hxy-air ua_tpt-p5u-hxy-air ua_tpt-p3-hxy-air ua_tpt-200hPa-hxy-u uas_tavg-h10m-hxy-u uas_tpt-h10m-hxy-u /
+      | atmos_6hr_glb/va_tpt-al-hxy-u va_tpt-p7h-hxy-air va_tpt-p5u-hxy-air va_tpt-p3-hxy-air va_tpt-200hPa-hxy-u vas_tavg-h10m-hxy-u vas_tpt-h10m-hxy-u /
+      | atmos_6hr_glb/zg_tpt-al-hxy-u zg_tpt-p7h-hxy-air zg_tpt-p3-hxy-air zg_tavg-1000hPa-hxy-air zg_tpt-500hPa-hxy-air zg_tpt-700hPa-hxy-u zg_tpt-925hPa-hxy-u rv850_tavg-850hPa-hxy-air rv850_tpt-850hPa-hxy-air sfcWind_tavg-h10m-hxy-u /
       | land_day_glb land_mon_glb land_fx_glb land_yr_glb land_3hr_glb landIce_day_glb landIce_mon_glb
       land_1hr_30S-90S land_fx_30S-90S land_mon_ata land_mon_grl land_1hr_glb land_fx_ata land_fx_grl land_yr_ata land_yr_grl landIce_fx_glb landIce_mon_ata landIce_mon_grl landIce_yr_ata landIce_fx_ata landIce_fx_grl landIce_subhr_glb landIce_yr_grl 
       | ocean_mon_glb ocean_3hr_glb ocean_day_glb ocean_fx_glb ocean_yr_glb ocnBgchem_mon_30S-90S ocnBgchem_mon_glb seaIce_mon_glb seaIce_day_glb 
@@ -66,3 +64,8 @@ sequencing:
         resources:
           memory: 200GB
           processors: '10'
+      cmorization:
+        resources:
+          memory: 200GB
+          processors: '10'
+          wallclock: '90'

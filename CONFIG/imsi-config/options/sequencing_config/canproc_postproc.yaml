@@ -1,0 +1,26 @@
+postproc:
+  file_handling:
+    lists:
+      mdeleteHIST_suffix_list_agcm:
+        - gs
+        - gem
+        - nc
+      mdeleteDIAG_prefix_list:
+        - dc
+        - canproc_diag
+sequencing:
+  sequencing_flow:
+    jobs:
+      regrid_fst2nc:
+        resources:
+          catchup: '4'
+      canproc_runtime_diag:
+        resources:
+          catchup: '4'
+      canproc_diag:
+        resources:
+          catchup: '4'
+      cmorization:
+        resources:
+          catchup: '4'
+
