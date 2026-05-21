@@ -93,7 +93,7 @@ models:
         directory_packing:
           AGCMRS: \${CanAM_EXEC}
         output_files:
-          AGCMRS: \${model_rs}agcmrs
+          AGCMRS: \${CanAM_EXEC} gem.final.state experiments_agcm.txt
           TRACERS_INFO: \${model_rs}tracers_info
           GEM_OUTPUT: \${model}tiled_gem
           output_settings: \${model_rs}canamg_outcfg
