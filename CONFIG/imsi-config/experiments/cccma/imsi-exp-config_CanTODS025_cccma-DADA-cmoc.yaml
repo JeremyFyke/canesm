@@ -29,12 +29,12 @@ experiments:
           # obc_pac_cantods025_yPrevYear.nc: dada_obc_pac_y\${forcing_year_minus1}.nc
           # dada_bdy_pac.nc: joi_cantods025_bdy_P32N.nc
           # dada_bdy_atl.nc: joi_cantods025_bdy_A26N.nc
-          bdy_dta_trc_pac_yCurrentYear.nc: dada_obc_trc_pac_y${forcing_year}.nc
-          bdy_dta_trc_pac_yNextYear.nc: dada_obc_trc_pac_y${forcing_year_plus1}.nc
-          bdy_dta_trc_pac_yPrevYear.nc: dada_obc_trc_pac_y${forcing_year_minus1}.nc
-          bdy_dta_trc_atl_yCurrentYear.nc: dada_obc_trc_atl_y${forcing_year}.nc
-          bdy_dta_trc_atl_yNextYear.nc: dada_obc_trc_atl_y${forcing_year_plus1}.nc
-          bdy_dta_trc_atl_yPrevYear.nc: dada_obc_trc_atl_y${forcing_year_minus1}.nc
+          bdy_dta_trc_pac_yCurrentYear.nc: dada_obc_trc_pac_y\${forcing_year}.nc
+          bdy_dta_trc_pac_yNextYear.nc: dada_obc_trc_pac_y\${forcing_year_plus1}.nc
+          bdy_dta_trc_pac_yPrevYear.nc: dada_obc_trc_pac_y\${forcing_year_minus1}.nc
+          bdy_dta_trc_atl_yCurrentYear.nc: dada_obc_trc_atl_y\${forcing_year}.nc
+          bdy_dta_trc_atl_yNextYear.nc: dada_obc_trc_atl_y\${forcing_year_plus1}.nc
+          bdy_dta_trc_atl_yPrevYear.nc: dada_obc_trc_atl_y\${forcing_year_minus1}.nc
           #bdy_dta_trc_pac_yCurrentYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year}.nc
           #bdy_dta_trc_pac_yNextYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year_plus1}.nc
           #bdy_dta_trc_pac_yPrevYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year_minus1}.nc
