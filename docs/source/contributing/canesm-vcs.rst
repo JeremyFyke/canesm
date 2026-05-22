@@ -187,7 +187,7 @@ utilize the following helper scripts.
     used to add a new remote for all repos, where it assumes that the new
     remote url follows the same structure as that of the *existing* remote 
     urls in the project (i.e. ``git@gitlab.com:user123/canesm.git`` 
-    or ``git@gitlab.science.gc.ca:user123/CanESM5.git``), but switches 
+    or ``git@gitlab.science.gc.ca:user123/CanESM.git``), but switches 
     out the existing user/group-name with ``username``. If the optional
     argument ``remote-name`` is given, ``git sremote`` sets it to be the new
     remote's name, else it makes the name ``username``.
@@ -207,7 +207,7 @@ utilize the following helper scripts.
 
        .. code-block:: text
 
-            git@gitlab.science.gc.ca:user123/CanESM5.git
+            git@gitlab.science.gc.ca:user123/CanESM.git
 
     Then, by executing:
 
@@ -244,7 +244,7 @@ utilize the following helper scripts.
 
         .. code-block:: text
 
-            git@gitlab.science.gc.ca:nswart/CanESM5.git
+            git@gitlab.science.gc.ca:nswart/CanESM.git
 
 
 CanESM VCS Tutorials and Screencasts

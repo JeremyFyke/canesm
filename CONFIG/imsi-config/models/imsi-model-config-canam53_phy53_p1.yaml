@@ -1,0 +1,99 @@
+models:
+  canam53_phy53_p1:
+    source_id: CanESM5-3
+    variant_id: i1p1f1
+    short_name: canam53_phy53_p1
+    inherits_from: basemodel
+    description: Canadian Atmospheric Model version 5-3 release candidate 1, with 5.3 physics
+    Scientifically_validated: 'False'
+    repository_tag: v5.3-rc1
+    USE_CANAM: 1      # should compiler build canam?
+    USE_CANCPL: 1     # should compiler build cancpl?
+    components:
+      CanAM:
+        exec: canam.exe
+        config: CanAM53_T63L48
+        config_dir: models/atm/CanAM53_T63L48
+        resources:
+          mpiprocs: 32
+          ompthreads: 2
+        namelists:
+          modl.dat: {}
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+            phys_options:
+              reduced_lake_levels: .true.
+              scheme_deep_conv: "ZM"
+              scheme_shallow_conv: "VSM"
+            adjustable_parm:
+              ap_deep_conv_scale_cvmc: 1.0
+              ap_deep_conv_lambw: 3.84
+              ap_deep_conv_wmin: 0.25
+              ap_gwd_fcrit: 0.22
+              ap_gwd_gphil: 1.0
+          #classic_settings:
+            #joboptions: #add classic job options below this
+            #classicparams: #add classic params below this
+        compilation:
+          mkmf.template: {}
+        input_files:
+          AGCMRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_agcmrs
+          ALBTABLE: nasa_albedo_lookup_table_v3
+          CHEM: ipemi_clim_002-atm-spec-z06-z25-20251217
+          CTEM_AN_FILE: ctem_an_file_cmip6_for_n_cycle_jul_2024.cccma
+          EMCO2S: zero_emissions
+          EM_CO2: zero_emissions
+          LAKES: gcm3.5_128x64_v5_lake_parameters_v2
+          LNDCVR18502100: uva_cmip6_luh_v2h_esa_cci_land_cover_annual_1850_2014_linear_128_64_oct_2023
+          N_DEPOSITION: uva_cmip6_input4mips_n_deposition_t63_hist_1850_2014_oct_2023
+          N_FERTILIZER: uva_cmip6_input4mips_n_fertilizer_t63_hist_1850_2014_oct_2023
+          OXI: iphoxlp_cmam-961v_128x64_19plev
+          POPULATION_DENSITY: uva_population_density_histsoc_t63_annual_1850_2014.cccma
+          SNOWRTLUT: snow_rt_lut2
+          SPFILT: hoskfilt_r_12_n61_t63_tst
+          TARGET: uva_river_parameters_128_64_canesm5_eorca1
+          TRANS: aer-emis-cmip6hist-newsectors-001_atm_spec_z0_20250819_184912-201501
+          TROPC: trop_clim_ms_z_t63_monthly
+        directory_packing:
+          OUTGCM: OUTGCM[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]
+          OUTINV: OUTINV[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]
+          OUT3HR: OUT3HR[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]
+          OUTEND: OUTEND[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]
+          OUTCTM: OUTCTM[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]
+          AGCMRS: OLDRS OLDTS \${CanAM_EXEC} agcm.final.state
+            modl.dat canam_settings classic_settings
+        output_files:
+          OUTGCM: \${model}gcm
+          OUTINV: \${model}inv
+          OUT3HR: \${model}3hr
+          OUTCTM: \${model}ctm
+          AGCMRS: \${model_rs}agcmrs
+          TRACERS_INFO: \${model_rs}tracers_info
+      CanCPL:
+        exec: cancpl.exe
+        config: CanCPL53_T63_BC
+        config_dir: models/cpl/CanCPL53_T63_BC
+        resources:
+          mpiprocs: 1
+          ompthreads: 1
+        namelists:
+          nl_coupler_par:
+            main_coupler_par:
+              balance_hc_watermass: .false.
+              windstress_remap: bilinear
+            comm_coupler_par:
+              couple_serial: .true.
+              atm_forcing_from_file: .true.
+              use_nemo: .false.
+              cpl_verbosity: 0 # Verbosity of CanCPL rank file output. 0 is mainly initialization information, 1 adds component model data transfer inforation, 2 adds all regrid information
+        compilation:
+          mkmf.template: {}
+        input_files:
+          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs
+        directory_packing:
+          CPLRS: cpl_restart.nc nl_coupler_par cpl_atm_grid.nc cpl_ocn_grid.nc
+            \${CanCPL_EXEC}
+        output_files:
+          CPLRS: \${model_rs}cplrs
+          cpl_history.nc: \${model}cplhist.nc

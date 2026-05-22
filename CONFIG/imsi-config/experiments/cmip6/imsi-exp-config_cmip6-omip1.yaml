@@ -1,0 +1,81 @@
+experiments:
+  cmip6-omip1:
+    description: 'CCCma omip1 experiment for CanESM5.3, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
+    experiment_id: omip1
+    subexperiment_id: none
+    activity_id: OMIP
+    mip_era: CMIP6
+    inherits_from: ''
+    start_time: '1700'
+    end_time: '2009'
+    model_type: OMIP
+    parent_runid: omip1-nemo4.2
+    parent_branch_time: 1700_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'on'
+    supported_models:
+      - cannemo53_p1
+    postproc_profile: postproc_omip
+    components:
+      CanNEMO:
+        namelists:
+          namelist_cfg:
+            namsbc_blk:
+              sn_qsr:  ' ''qsr''       ,   24  ,  ''SWDN_MOD''  ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_tair: ' ''tair10m''   ,    6  ,  ''T_10_MOD''  ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_humi: ' ''humi10m''   ,    6  ,  ''Q_10_MOD''  ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_prec: ' ''precip''    ,   -1  ,  ''TPRECIP''   ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_wndi: ' ''uwnd10m''   ,    6  ,  ''U_10_MOD''  ,   .true.   , .false. , ''yearly''  , '''' , ''Uwnd'', '''' '
+              sn_wndj: ' ''vwnd10m''   ,    6  ,  ''V_10_MOD''  ,   .true.   , .false. , ''yearly''  , '''' , ''Vwnd'', '''' '
+              sn_qlw:  ' ''qlw''       ,   24  ,  ''LWDN_MOD''  ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_snow: ' ''snow''      ,   -1  ,  ''SNOW''      ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_slp:  ' ''slp''       ,    6  ,  ''SLP''       ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+            namsbc_apr:
+              sn_apr:  ' ''apr''       ,    6  ,  ''SLP''       ,   .true.   , .false. , ''yearly''  , '''' , ''''    , '''' '
+            namsbc_rnf:
+              sn_rnf:  ' ''runoffs''   ,   -1  ,  ''runoff''    ,   .false.  , .false. , ''yearly''  , '''' , ''''    , '''' '
+              sn_cnf:  ' ''runoffs''   ,    0  ,  ''riv_mask''  ,   .false.  , .true.  , ''yearly''  , '''' , ''''    , '''' '
+              sn_dep_rnf: ' ''runoffs'',    0  ,  ''rodepth''   ,   .false.  , .true.  , ''yearly''  , '''' , ''''    , '''' '
+            namsbc_ssr:
+              sn_sss:  ' ''sss_data''  ,   -1  ,  ''salinity''  ,   .true.   , .true.  , ''yearly''  , '''' , ''''    , '''' '
+        input_files:
+          apr_yCurrentYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year}.nc
+          apr_yNextYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_plus1}.nc
+          apr_yPrevYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_minus1}.nc
+          humi10m_yCurrentYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year}.nc
+          humi10m_yNextYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year_plus1}.nc
+          humi10m_yPrevYear.nc: urdy_eorca1_corev2_q_10_nomask_js_y\${forcing_year_minus1}.nc
+          precip_yCurrentYear.nc: urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y\${forcing_year}.nc
+          precip_yNextYear.nc: urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y\${forcing_year_plus1}.nc
+          precip_yPrevYear.nc: urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y\${forcing_year_minus1}.nc
+          qlw_yCurrentYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year}.nc
+          qlw_yNextYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year_plus1}.nc
+          qlw_yPrevYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year_minus1}.nc
+          qsr_yCurrentYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year}.nc
+          qsr_yNextYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year_plus1}.nc
+          qsr_yPrevYear.nc: urdy_eorca1_corev2_ncar_rad_nomask_js_y\${forcing_year_minus1}.nc
+          runoffs.nc: runoff_riv_mask_0.5_corev2_eorca1_rodepth_clim_1948-2009.nc
+          runoffs_yCurrentYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year}.nc
+          runoffs_yNextYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year_plus1}.nc
+          runoffs_yPrevYear.nc: eorca1_corev2_runoff_nomask_js_y\${forcing_year_minus1}.nc
+          slp_yCurrentYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year}.nc
+          slp_yNextYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_plus1}.nc
+          slp_yPrevYear.nc: urdy_eorca1_corev2_slp_nomask_js_y\${forcing_year_minus1}.nc
+          snow_yCurrentYear.nc: urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y\${forcing_year}.nc
+          snow_yNextYear.nc: urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y\${forcing_year_plus1}.nc
+          snow_yPrevYear.nc: urdy_eorca1_corev2_ncar_precip_mod_nomask_js_y\${forcing_year_minus1}.nc
+          sss_data.nc: urgs_eorca1_omip1_sss_woav2013v2.nc
+          tair10m_yCurrentYear.nc: urdy_eorca1_corev2_t_10_nomask_js_y\${forcing_year}.nc
+          tair10m_yNextYear.nc: urdy_eorca1_corev2_t_10_nomask_js_y\${forcing_year_plus1}.nc
+          tair10m_yPrevYear.nc: urdy_eorca1_corev2_t_10_nomask_js_y\${forcing_year_minus1}.nc
+          uwnd10m_yCurrentYear.nc: urdy_eorca1_corev2_u_10_nomask_js_y\${forcing_year}.nc
+          uwnd10m_yNextYear.nc: urdy_eorca1_corev2_u_10_nomask_js_y\${forcing_year_plus1}.nc
+          uwnd10m_yPrevYear.nc: urdy_eorca1_corev2_u_10_nomask_js_y\${forcing_year_minus1}.nc
+          vwnd10m_yCurrentYear.nc: urdy_eorca1_corev2_v_10_nomask_js_y\${forcing_year}.nc
+          vwnd10m_yNextYear.nc: urdy_eorca1_corev2_v_10_nomask_js_y\${forcing_year_plus1}.nc
+          vwnd10m_yPrevYear.nc: urdy_eorca1_corev2_v_10_nomask_js_y\${forcing_year_minus1}.nc
+        forcing:
+          atmos_forcing:
+            iaf_year_offset: '1947'
+            iaf_loop_year: '2009'

@@ -12,6 +12,7 @@ if [[ "$ocean_from_initialization" == "on" ]] && [[ "$inner_loop_start_date" == 
     nemo_from_rest="on"
 else
     ln_rstart=.true.
+    ln_tsd_init=.false.
     ln_rsttr=.true.
     nn_istate=0
     nemo_from_rest="off"
