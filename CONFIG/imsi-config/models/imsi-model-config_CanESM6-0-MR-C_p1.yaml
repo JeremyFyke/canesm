@@ -13,7 +13,7 @@ models:
     repository_tag: v6.0-rc1.0
     components:
       CanAM:
-        config: CanAM6_YY1_AMIP
+        config: CanAM6_YY100_AMIP
         config_dir: models/atm/CanAM6_YY100_AMIP
         namelists:
           canam_settings:

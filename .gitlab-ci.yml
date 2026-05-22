@@ -188,23 +188,27 @@ imsi-validate-exps:
 
 clean_up_on_success:
     <<: *clean_up_template
-    rules:
-        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-          when: on_success
-        - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
-          when: on_success
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-          when: on_success
-    
+    rules: 
+      - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
+        when: on_success
+      - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        when: on_success
+      - if: $CI_PIPELINE_SOURCE == 'web'
+        when: on_success
+      - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+        when: on_success
+
 clean_up_on_failure:
     <<: *clean_up_template
-    rules:
-        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
-          when: on_failure
-        - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
-          when: on_failure
-        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-          when: on_failure
+    rules: 
+      - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
+        when: on_failure
+      - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        when: on_failure
+      - if: $CI_PIPELINE_SOURCE == 'web'
+        when: on_failure
+      - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+        when: on_failure
 
 #~~~~~~~~~~~~~~~~~~~~~~
 # CanESM-cmip6-PICONTROL TEST

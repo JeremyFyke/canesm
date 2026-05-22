@@ -70,4 +70,4 @@ mv ${gem_output_dir}/cfg_0000/laststep_* GEM_OUTPUT
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Additional files to be picked up by imsi_directory_packing
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-cp ${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt experiments_agcm.txt
+cp ${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt experiments_agcm.txt || touch experiments_agcm.txt

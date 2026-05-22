@@ -2,6 +2,10 @@ components:
   CanNEMO:
     resources:
       mpiprocs: 512
+post-processing:
+  postproc_ocean:
+    nemo_diagnostics:
+      nemo_basin_cmip6: urgs_eorca025_basin_cmip6.nc
 sequencing:
   run_dates:
     model_chunk_size: P12MS
