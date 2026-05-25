@@ -25,11 +25,11 @@ experiments:
           dada_bdy_atl.nc: joi_cantods025_bdy_A26N.nc
         forcing:
           atmos_forcing:
-            dada_parent_run: ocn-v6-0-60m-drgice
-            dada_parent_path: /fs/site6/eccc/crd/ccrn/users/scrd111/canesm_runs/ocn-v6-0-60m-drgice/data/nc_output/CMIP6/CCCma/CCCma/CanESM6/
-            dada_loop_year: '2000'
-            dada_year_offset: '1001'
-            dada_parent_experiment: omip1
+            dada_parent_run: omip-nm42-r1-ns1
+            dada_parent_path: /fs/site8/eccc/crd/cccma/users/scrd111/canesm_runs/omip-nm42-r1-ns1/data/nc_output/CMIP6/CCCma/CCCma/CanESM5-3/
+            dada_loop_year: '2009'
+            dada_year_offset: '1699'
+            dada_parent_experiment: cccma-dev-exp
             dada_parent_ensemble: r1i1p1f1
             dada_parent_grid: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
-            DADA_VENV: /home/scrd118/envs/pyenv_3.12_remap_canesm_20260114
+            DADA_VENV: /home/scrd118/envs/pyenv_3.12_remap_canesm_20260525
