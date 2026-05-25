@@ -15,7 +15,7 @@ sequencing:
         ESM:
           canesm_two_job_flow:
             flow_definitions:
-              model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk'
+              model: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/modules/model/model_loop/model_run.tsk'
               postproc: '{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh'
             flow:
               model:
@@ -27,7 +27,7 @@ sequencing:
         AMIP:
           canam_two_job_flow:
             flow_definitions:
-              model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk'
+              model: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/modules/model/model_loop/model_run.tsk'
               postproc: '{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh'
             flow:
               model:

@@ -5,7 +5,7 @@ module allocateCarbon
 
   implicit none
 
-  public :: allocate
+  public :: allocateC
   public :: updatePoolsAllocateRepro
 
 contains
@@ -14,7 +14,7 @@ contains
   !! @{
   !! Performs allocation of carbon gained by photosynthesis into plant structural pools
   !! @author Vivek Arora and Joe Melton
-subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
+subroutine allocateC (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
                      rmatctem, gleafmas, gleafmas_ns, gleafmas_s, & ! In
                      stemmass, stemmass_ns, stemmass_s, rootmass, & ! In
                      rootmass_ns, rootmass_s, radl, sort, fcancmx, & ! In
@@ -481,7 +481,7 @@ subroutine allocate (lfstatus, thliq, ailcg, il1, il2, ilg, iday, & ! In
     end do ! loop 580
     !
     return
-  end subroutine allocate
+  end subroutine allocateC
   !! @}
   ! ---------------------------------------------------------------------------------------------------
 

@@ -321,7 +321,7 @@ contains
                      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                      armossrow, &
                      nppmossrow, peatdeprow, litrmsmossrow, Cmossmasrow, &
-                     dmossrow, peatSoilCrow, pddrow, wetfrac_presrow, & 
+                     dmossrow, peatSoilCrow, pddrow, &
                      tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
                      tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &
                      tracerMossCMassrot, tracerMossLitrMassrot, &
@@ -418,7 +418,7 @@ contains
                      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
                      armossgat, &
                      nppmossgat, peatdepgat, litrmsmossgat, Cmossmasgat, &
-                     dmossgat, peatSoilCgat, pddgat, wetfrac_presgat, &
+                     dmossgat, peatSoilCgat, pddgat, &
                      tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
                      tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, &
                      tracerMossCMassgat, tracerMossLitrMassgat, &
@@ -481,7 +481,7 @@ contains
                          slairow(nlat,nmos,icc), cfluxcgrow(nlat,nmos), &
                          cfluxcsrow(nlat,nmos), canresrow(nlat,nmos), &
                          sdeprow(nlat,nmos), fcanrow(nlat,nmos,icp1), &
-                         ch4concrow(nlat,nmos), wetfrac_presrow(nlat,nmos)
+                         ch4concrow(nlat,nmos)
     !
     real, intent(out) :: anvegrow(nlat,nmos,icc), rmlvegrow(nlat,nmos,icc)
     !
@@ -589,7 +589,7 @@ contains
                         slaigat(ilg,icc), cfluxcggat(ilg), &
                         cfluxcsgat(ilg), canresgat(ilg), &
                         sdepgat(ilg), fcangat(ilg,icp1), &
-                        ch4concgat(ilg), wetfrac_presgat(ilg)
+                        ch4concgat(ilg)
     !
     real, intent(in) :: anveggat(ilg,icc), rmlveggat(ilg,icc)
     !
@@ -918,7 +918,6 @@ contains
       wetfdynrow(ilmos(k),jlmos(k))     = wetfdyngat(k)
       ch4WetDynrow(ilmos(k),jlmos(k))   = ch4WetDyngat(k)
       ch4soillsrow(ilmos(k),jlmos(k))   = ch4soillsgat(k)
-      wetfrac_presrow(ilmos(k),jlmos(k)) = wetfrac_presgat(k)
 
       twarmmrow(ilmos(k)) = twarmmgat(k)
       tcoldmrow(ilmos(k)) = tcoldmgat(k)
@@ -1239,7 +1238,7 @@ contains
                      nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                      soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
                      ch4WetSpecgat, slopefracgat, &
-                     wetfdyngat, ch4WetDyngat, ch4soillsgat, &
+                     wetfrac_presgat, ch4WetDyngat, ch4soillsgat, &
                      leafns2sgat, stemns2sgat, rootns2sgat, &
                      re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
                      litrmsmossgat, peatdepgat, peatSoilCgat, tracerCO2gat, &
@@ -1317,7 +1316,7 @@ contains
                      nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                      soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
                      ch4WetSpecrow, slopefracrow, &
-                     wetfdynrow, ch4WetDynrow, ch4soillsrow, &
+                     wetfrac_presrow, ch4WetDynrow, ch4soillsrow, &
                      leafns2srow, stemns2srow,  rootns2srow, &
                      re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                      litrmsmossrow, peatdeprow, peatSoilCrow, tracerCO2rot, &
@@ -1562,9 +1561,9 @@ contains
                         rootns2srow(nlat,nmos,icc), re_alloc_s2lrow(nlat,nmos,icc), &
                         re_alloc_r2lrow(nlat,nmos,icc), re_alloc_sr2lrow(nlat,nmos,icc)
     !   Methane related variables
-    real, intent(in)  :: slopefracrow(nlat,nmos,8), ch4WetSpecrow(nlat,nmos), wetfdynrow(nlat,nmos), &
+    real, intent(in)  :: slopefracrow(nlat,nmos,8), ch4WetSpecrow(nlat,nmos), wetfrac_presrow(nlat,nmos), &
                          ch4WetDynrow(nlat,nmos), ch4soillsrow(nlat,nmos)
-    real, intent(out) :: slopefracgat(ilg,8), ch4WetSpecgat(ilg), wetfdyngat(ilg), &
+    real, intent(out) :: slopefracgat(ilg,8), ch4WetSpecgat(ilg), wetfrac_presgat(ilg), &
                          ch4WetDyngat(ilg), ch4soillsgat(ilg)
     !    --peatland variables
     real, intent(in)  :: peatdeprow(nlat,nmos), &
@@ -1755,7 +1754,7 @@ contains
         slopefracgat(k,n) = slopefracrow(ilmos(k),jlmos(k),n)
       end do
       ch4WetSpecgat(k)   = ch4WetSpecrow(ilmos(k),jlmos(k))
-      wetfdyngat(k)   = wetfdynrow(ilmos(k),jlmos(k))
+      wetfrac_presgat(k) = wetfrac_presrow(ilmos(k),jlmos(k))
       ch4WetDyngat(k)   = ch4WetDynrow(ilmos(k),jlmos(k))
       ch4soillsgat(k) = ch4soillsrow(ilmos(k),jlmos(k))
       popdingat(k)    = popdinrow(ilmos(k),jlmos(k))
