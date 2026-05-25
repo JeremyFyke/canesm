@@ -7,8 +7,9 @@ experiments:
     components:
       CanAM:
         input_files:
+          co2_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENH-001/YY100/CO2_CMIP7_SCENH_001-YY100-Z0-20260525_\${job_start_YYYY}.fst
           albedo_table: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-SCENH-001/GM/GHG_CMIP7_SCENH_001-ATM-GM-Z0-20260409-2021_2101.fst
-          ozone_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-SCENH-001/YY100/OZONE_CMIP7_SCENH_001-YY100-Z49-20260416-\${job_start_YYYY}.fst
+          ozone_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-SCENH-001/YY100/OZONE_CMIP7_SCENH_001-YY100-Z49-20260416_\${job_start_YYYY}.fst
           landcover_inputs: /home/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_grid/h/fst/ulg-cmip7-landcover-h-9pft-ESACCI-LUH311-LAND_YG100_20260304_\${job_start_YYYY}.fst
           landcover_inputs_next_year: /home/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_grid/h/fst/ulg-cmip7-landcover-h-9pft-ESACCI-LUH311-LAND_YG100_20260304_$(( job_start_YYYY + 1 )).fst
           aerosol_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-SCENH-001/YY100/AER_EMIS_CMIP7_SCENH_001-ATM-YY100-Z0-20260506-\${job_start_YYYY}.fst
