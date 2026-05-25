@@ -58,8 +58,8 @@ experiments:
           apr_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
           apr_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc
           apr_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc
-          data_1m_temperature.nc: dada_ic_temperature.nc
-          data_1m_salinity.nc: dada_ic_salinity.nc
+          data_1m_temperature.nc: dada_ic_ts.nc
+          data_1m_salinity.nc: dada_ic_ts.nc
           dada_ic_template.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           humi_yCurrentYear.nc: humi_dada_y\${forcing_year}.nc
           humi_yNextYear.nc: humi_dada_y\${forcing_year_plus1}.nc
