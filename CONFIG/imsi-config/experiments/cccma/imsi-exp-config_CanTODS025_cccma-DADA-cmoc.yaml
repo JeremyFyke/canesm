@@ -57,3 +57,6 @@ experiments:
           data_ZOO_init_yPrevYearm12.nc: dada_ic_ZOO_y$((run_start_year-1))m12.nc
           data_NCHL_init_yCurrentYearm01.nc: dada_ic_NCHL_y\${run_start_year}m01.nc
           data_NCHL_init_yPrevYearm12.nc: dada_ic_NCHL_y$((run_start_year-1))m12.nc
+        forcing:
+          atmos_forcing:
+            dada_bgc_json: remap_canesm_cmocfromcmor.json
