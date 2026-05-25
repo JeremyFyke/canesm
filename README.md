@@ -1,14 +1,14 @@
-[![build status](https://gitlab.science.gc.ca/CanESM/CanESM5/badges/develop_canesm/build.svg)](https://gitlab.science.gc.ca/CanESM/CanESM5/commits/develop_canesm)
+[![build status](https://gitlab.science.gc.ca/CCCma/CanESM/badges/develop_canesm/build.svg)](https://gitlab.science.gc.ca/CCCma/CanESM/commits/develop_canesm)
 
 # CanESM: The Canadian Earth System Model
 
 CanESM is a fully coupled Earth System Model, developed at the *[Canadian Centre for Climate Modelling and Analysis](https://ec.gc.ca/ccmac-cccma/)*, 
-Climate Research Division, [Environment and Climate Change Canada](https://www.canada.ca/en/environment-climate-change.html) (ECCC). This respository includes all the source code, utilities and scripts used to compile and run CanESM5 and to do diagnostics on ECCC's High Performance Computers
+Climate Research Division, [Environment and Climate Change Canada](https://www.canada.ca/en/environment-climate-change.html) (ECCC). This respository includes all the source code, utilities and scripts used to compile and run CanESM and to do diagnostics on ECCC's High Performance Computers
 (see disclaimer regarding usage below; excludes 3rd party dependencies such as NetCDF).
 
 
-The CanESM code is made openly available at [gitlab.com/cccma/canesm](https://gitlab.com/cccma/canesm). An internal version of the code is also maintained on the [ECCC gitlab server](https://gitlab.science.gc.ca/CanESM/CanESM5), and includes 
-[issue tracking](https://gitlab.science.gc.ca/CanESM/CanESM5/issues) and a [wiki](https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/home). This is only available from within 
+The CanESM code is made openly available at [gitlab.com/cccma/canesm](https://gitlab.com/cccma/canesm). An internal version of the code is also maintained on the [ECCC gitlab server](https://gitlab.science.gc.ca/CCCma/CanESM), and includes 
+[issue tracking](https://gitlab.science.gc.ca/CCCma/CanESM/issues) and a [wiki](https://gitlab.science.gc.ca/CCCma/CanESM/wikis/home). This is only available from within 
 the ECCC/Science networks, and requires a science.gc.ca login (same as for science.gc.ca machines).
 
 
@@ -16,7 +16,7 @@ A detailed description and evaluation of CanESM version 5 maybe found in the ope
 
 ## Layout
 
-This CanESM5 repository is referred to as the *super-repo*. There are six directories at the top level of the super-repo:
+This CanESM repository is referred to as the *super-repo*. There are six directories at the top level of the super-repo:
 
  - CanAM       : The Canadian Atmosphere Model source code (also see CanDIAG). This is code strictly used by the model alone.
 

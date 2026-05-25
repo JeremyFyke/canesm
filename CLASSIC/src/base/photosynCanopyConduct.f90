@@ -13,7 +13,7 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
                                   RC, AN_VEG, RML_VEG, AVE_SM_FUNC) ! Out
 
   use classicParams, only : KN, TUP, TLOW, alpha_phtsyn, omega_phtsyn, &
-                            ISC4, MM, BB, VPD0, SN, SMSCALE, VMAX, VMAX_peat, &
+                            ISC4, MM, BB, VPD0, SN, SM_SHIFT, SMSCALE, VMAX, VMAX_peat, &
                             CO2IMAX, BETA1, BETA2, INICO2I, CHI, RMLCOEFF, &
                             GAMMA_W, GAMMA_M, TFREZ, ZERO, STD_PRESS, &
                             ALPHA_VCMAX, BETA_VCMAX, REQITER, ctempfts
@@ -623,7 +623,8 @@ subroutine photosynCanopyConduct (AILCG, FCANC, TCAN, CO2CONC, PRESSG, FC, & !In
       do I = IL1,IL2
         do N = 1,IG
           !if (ISAND(I,N) /= - 3) then ! ONLY FOR NON-BEDROCK LAYERS
-            SM_FUNC2(I,N) = (1.0 - (1.0 - SM_FUNC(I,N)) ** SN(SORT(M)))
+            !SM_FUNC2(I,N) = (1.0 - (1.0 - SM_FUNC(I,N)) ** SN(SORT(M))) !this is the original SM_FUNC2
+            SM_FUNC2(I,N) = (1.0 - (1.0 - MIN(1.0,MAX(0.0,SM_FUNC(I,N)+SM_SHIFT(SORT(M))))) ** SN(SORT(M))) !this is modified with SM_SHIFT included
             SM_FUNC2(I,N) = SM_FUNC2(I,N) + (1.0 - SM_FUNC2(I,N)) &
                             * SMSCALE(SORT(M))
             AVE_SM_FUNC(I,M) = AVE_SM_FUNC(I,M) + SM_FUNC2(I,N) * RMAT(I,M,N)
