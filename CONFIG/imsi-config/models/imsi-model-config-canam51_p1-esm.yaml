@@ -1,0 +1,10 @@
+models:
+  canam51_p1-esm:
+    short_name: canam51_p1-esm
+    inherits_from: canam51_p1
+    description: Canadian Atmospheric Model version 5-1
+    components:
+      CanAM:
+        resources:
+          mpiprocs: 32
+          ompthreads: 1
