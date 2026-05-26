@@ -12,6 +12,7 @@ postproc:
     ncconv_exptab_strict_parent: 1
     ncconv_prod_checks: 1
   file_handling:
+    send_state_to_tracking: 1
     with_dump_hist: 0
     with_dump_diag: 0
     with_dump_tser: 1
@@ -21,3 +22,8 @@ postproc:
     canesm_dump_cfg_project: 'crd_cccma'
     canesm_dump_diag_project: 'crd_cccma'
     canesm_dump_tser_project: 'crd_cccma'
+utilities:
+  switches:
+    log_state_model_run: 1
+    control_check_config: clean
+    control_check_src: frozen
