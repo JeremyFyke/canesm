@@ -58,16 +58,16 @@ experiments:
           cpl_bc_to_gem: .false.
           amip_bc_mode: -1
         input_files:
-          aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-\${job_start_yyyy}.fst
+          aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
           albedo_table: albtable_snow_ghg
-          amip_bc_inputs: amipbc_\${job_start_yyyy}.rpn
-            #gemdyn_init_file: era5_6hr_\${job_start_yyyy}0101.rpn
-          gemdyn_init_file: mam_961w_init_dyn.\${job_start_yyyy}0101.fst
-          landcover_inputs: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_\${job_start_yyyy}.fst
-          landcover_inputs_next_year: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_$(( job_start_yyyy + 1 )).fst
-          n_deposition_inputs: rlg_n_deposition_input4mips_cmip6_hist_1850_2014_yinyang_nov_2024_\${job_start_yyyy}.fst
-          n_fertilizer_inputs: rlg_n_fertilizer_luh2_v2h_cmip6_hist_1850_2014_yinyang_nov_2024_\${job_start_yyyy}.fst
-          ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_\${job_start_yyyy}.fst
-          population_density_inputs: population_histsoc_annual_\${job_start_yyyy}.fst
+          amip_bc_inputs: amipbc_\${job_start_YYYY}.rpn
+            #gemdyn_init_file: era5_6hr_\${job_start_YYYY}0101.rpn
+          gemdyn_init_file: mam_961w_init_dyn.\${job_start_YYYY}0101.fst
+          landcover_inputs: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_\${job_start_YYYY}.fst
+          landcover_inputs_next_year: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_$(( job_start_YYYY + 1 )).fst
+          n_deposition_inputs: rlg_n_deposition_input4mips_cmip6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
+          n_fertilizer_inputs: rlg_n_fertilizer_luh2_v2h_cmip6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
+          ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_\${job_start_YYYY}.fst
+          population_density_inputs: population_histsoc_annual_\${job_start_YYYY}.fst
           solvar_inputs: varsolar
-          vtau_inputs: canesm52_radiation_v1_yinyang_\${job_start_yyyy}.fst
+          vtau_inputs: canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
