@@ -1,19 +1,17 @@
 experiments:
   scen7-h:
     experiment_id: scen7-h
-    inherits_from: scen7-vl
+    inherits_from: cmip7-historical
     start_time: '2022'
     end_time: '2100'
-    parent_runid: v5.1-histens-01
-    parent_branch_time: 2014_m12
     components:
       CanAM:
         input_files:
-          EMCO2S: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENH-001/SPEC/CO2_CMIP7_SCENH_001-SPEC-Z0-20260507-202112_210101
-          EM_CO2: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENH-001/SPEC/CO2_CMIP7_SCENH_001-SPEC-Z0-20260507-202112_210101
           GHG_SCENARIO: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-SCENH-001/GM/GHG_CMIP7_SCENH_001-ATM-GM-Z0-20260409-2021_2101
           HISTOZ_RAD: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-SCENH-001/SPEC/OZONE_CMIP7_SCENH_001-SPEC-Z49-20260416-202112_210101
           LNDCVR18502100: /home/rlg001/repos/CMIP7_forcings/landcover/future_5.1/ulg-cmip7-landcover-h-monthly-9pft-GLC2000-LUH311_LAND_SPEC_20260424_2022_2100.ccc
+          SOLVAR: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-51-CMIP7-SCEN-001/GM/SOLAR_TRANS_ANOM_51_CMIP7_SCEN_001-ATM-GM-Z0-20260320-202112_230001
           TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-SCENH-001/SPEC/AER_EMIS_51_CMIP7_SCENH_001-ATM-SPEC-Z0-20260428-2022_2100
+          VTAU: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-SCEN-001/SPEC/STRAT_AER_CMIP7_SCEN_001-SPEC-Z70-20260407-202112_210101
       CanCPL: {}
       CanNEMO: {}
