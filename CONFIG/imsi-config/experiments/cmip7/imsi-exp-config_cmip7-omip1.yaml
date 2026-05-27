@@ -10,6 +10,8 @@ experiments:
     model_type: OMIP
     parent_runid: omip-cmoc08
     parent_branch_time: 1699_m12
+    parent_archive_user: scrd103
+    parent_archive_class: crd_cccma
     supported_models:
     - cannemo51_p1
     postproc_profile: postproc_omip-cmip7

@@ -10,6 +10,8 @@ experiments:
     end_time: '6010'
     parent_runid: v510-pict
     parent_branch_time: 5999_m12
+    parent_archive_user: scrd103
+    parent_archive_class: crd_cccma
     production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
     supported_models:
     - canesm51_p1
