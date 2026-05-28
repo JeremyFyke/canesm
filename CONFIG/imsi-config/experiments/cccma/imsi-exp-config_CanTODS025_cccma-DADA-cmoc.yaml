@@ -41,22 +41,24 @@ experiments:
           #bdy_dta_trc_atl_yCurrentYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year}.nc
           #bdy_dta_trc_atl_yNextYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year_plus1}.nc
           #bdy_dta_trc_atl_yPrevYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year_minus1}.nc
-          data_DIC_init_yCurrentYearm01.nc: dada_ic_DIC_y\${run_start_year}m01.nc
-          data_DIC_init_yPrevYearm12.nc: dada_ic_DIC_y$((run_start_year-1))m12.nc
-          data_Alkalini_init_yCurrentYearm01.nc: dada_ic_Alkalini_y\${run_start_year}m01.nc
-          data_Alkalini_init_yPrevYearm12.nc: dada_ic_Alkalini_y$((run_start_year-1))m12.nc
-          data_NO3_init_yCurrentYearm01.nc: dada_ic_NO3_y\${run_start_year}m01.nc
-          data_NO3_init_yPrevYearm12.nc: dada_ic_NO3_y$((run_start_year-1))m12.nc
-          data_O2_init_yCurrentYearm01.nc: dada_ic_O2_y\${run_start_year}m01.nc
-          data_O2_init_yPrevYearm12.nc: dada_ic_O2_y$((run_start_year-1))m12.nc
-          data_POC_init_yCurrentYearm01.nc: dada_ic_POC_y\${run_start_year}m01.nc
-          data_POC_init_yPrevYearm12.nc: dada_ic_POC_y$((run_start_year-1))m12.nc
-          data_PHY_init_yCurrentYearm01.nc: dada_ic_PHY_y\${run_start_year}m01.nc
-          data_PHY_init_yPrevYearm12.nc: dada_ic_PHY_y$((run_start_year-1))m12.nc
-          data_ZOO_init_yCurrentYearm01.nc: dada_ic_ZOO_y\${run_start_year}m01.nc
-          data_ZOO_init_yPrevYearm12.nc: dada_ic_ZOO_y$((run_start_year-1))m12.nc
-          data_NCHL_init_yCurrentYearm01.nc: dada_ic_NCHL_y\${run_start_year}m01.nc
-          data_NCHL_init_yPrevYearm12.nc: dada_ic_NCHL_y$((run_start_year-1))m12.nc
+          data_trc_init_yCurrentYearm01.nc: dada_ic_trc_y\${run_start_year}m01.nc
+          data_trc_init_yPrevYearm12.nc: dada_ic_trc_y$((run_start_year-1))m12.nc
+          # data_DIC_init_yCurrentYearm01.nc: dada_ic_DIC_y\${run_start_year}m01.nc
+          # data_DIC_init_yPrevYearm12.nc: dada_ic_DIC_y$((run_start_year-1))m12.nc
+          # data_Alkalini_init_yCurrentYearm01.nc: dada_ic_Alkalini_y\${run_start_year}m01.nc
+          # data_Alkalini_init_yPrevYearm12.nc: dada_ic_Alkalini_y$((run_start_year-1))m12.nc
+          # data_NO3_init_yCurrentYearm01.nc: dada_ic_NO3_y\${run_start_year}m01.nc
+          # data_NO3_init_yPrevYearm12.nc: dada_ic_NO3_y$((run_start_year-1))m12.nc
+          # data_O2_init_yCurrentYearm01.nc: dada_ic_O2_y\${run_start_year}m01.nc
+          # data_O2_init_yPrevYearm12.nc: dada_ic_O2_y$((run_start_year-1))m12.nc
+          # data_POC_init_yCurrentYearm01.nc: dada_ic_POC_y\${run_start_year}m01.nc
+          # data_POC_init_yPrevYearm12.nc: dada_ic_POC_y$((run_start_year-1))m12.nc
+          # data_PHY_init_yCurrentYearm01.nc: dada_ic_PHY_y\${run_start_year}m01.nc
+          # data_PHY_init_yPrevYearm12.nc: dada_ic_PHY_y$((run_start_year-1))m12.nc
+          # data_ZOO_init_yCurrentYearm01.nc: dada_ic_ZOO_y\${run_start_year}m01.nc
+          # data_ZOO_init_yPrevYearm12.nc: dada_ic_ZOO_y$((run_start_year-1))m12.nc
+          # data_NCHL_init_yCurrentYearm01.nc: dada_ic_NCHL_y\${run_start_year}m01.nc
+          # data_NCHL_init_yPrevYearm12.nc: dada_ic_NCHL_y$((run_start_year-1))m12.nc
         forcing:
           atmos_forcing:
             dada_bgc_json: remap_canesm_cmocfromcmor.json
