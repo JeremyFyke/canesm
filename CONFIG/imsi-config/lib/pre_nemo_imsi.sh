@@ -5,7 +5,9 @@
 echo "#################### Start NEMO pre-processing #################"
 
 # Toggle initial conditions
-if [[ "$ocean_from_initialization" == "on" ]] && [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
+job_start_yyyymmdd=$(echo ${job_start_date} | cut -c1-10)
+run_start_yyyymmdd=$(echo ${run_start_date} | cut -c1-10)
+if [[ "$ocean_from_initialization" == "on" ]] && [[ "$job_start_yyyymmdd" == "$run_start_yyyymmdd" ]]; then
     ln_rstart=.false.
     ln_rsttr=.false.
     nn_istate=1
@@ -64,38 +66,30 @@ if [[ "$nemo_from_rest" == "off" ]]; then
     fi
 fi
 
-#~~~~~~~~~~~~~~~~~
-# Update counters
-#~~~~~~~~~~~~~~~~~
-# get nemo timestep info
-#	NOTE: we strip the trailing decimal place as its assumed this is
-#		in integer seconds. If this is not true, this will need to be revisited
-nemo_timestep=$( get_namelist_var rn_Dt namelist_cfg | sed 's/\.$//' )
-
-# counters
-update_nemo_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} \
-					 stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} \
-					 nemo_timestep=$nemo_timestep \
-					 namelist_file=namelist_cfg \
-					 ref_date=${run_start_date%%T*}
-
 # rename input files with "CurrentYear" token
 current_year_list=$(find . -name "*CurrentYear*")
 for current_year_file in $current_year_list; do
-    mv $current_year_file ${current_year_file/CurrentYear/${inner_loop_start_YYYY}}
+    mv $current_year_file ${current_year_file/CurrentYear/${job_start_YYYY}}
 done
 
 # rename input files with "NextYear" token
-next_year_YYYY=`echo $(( inner_loop_start_YYYY + 1 )) | awk '{printf "%04d",$1}'`
+next_year_YYYY=`echo $(( job_start_YYYY + 1 )) | awk '{printf "%04d",$1}'`
 next_year_list=$(find . -name "*NextYear*")
 for next_year_file in $next_year_list; do
     mv $next_year_file ${next_year_file/NextYear/${next_year_YYYY}}
 done
 
 # rename input files with "PrevYear" token
-prev_year_YYYY=`echo $(( inner_loop_start_YYYY - 1 )) | awk '{printf "%04d",$1}'`
+prev_year_YYYY=`echo $(( job_start_YYYY - 1 )) | awk '{printf "%04d",$1}'`
 prev_year_list=$(find . -name "*PrevYear*")
 for prev_year_file in $prev_year_list; do
     mv $prev_year_file ${prev_year_file/PrevYear/${prev_year_YYYY}}
 done
 
+mkdir -p ${prep_config_dir}
+
+# Move nemo input files to the task's output directory
+mv *.xml *.nc namelist_* ${prep_config_dir}/
+if [ -e cfc.dat ] ; then
+  mv cfc.dat ${prep_config_dir}/
+fi

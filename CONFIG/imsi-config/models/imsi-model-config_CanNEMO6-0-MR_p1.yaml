@@ -16,6 +16,8 @@ models:
         resources:
           mpiprocs: 317                                    # ocean only setting
           ompthreads: 1
+        env_params:
+          grid_label_ocn: 'eORCA1'
         namelists:
           namelist_cfg:
             namtsd:
@@ -65,8 +67,8 @@ models:
           data_1m_salinity.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           chlorophyll.nc: ukrr_nemo4_eorca1_surf_chla.nc
           geothermal_heating.nc: gh_flux_lucazeau-eorca1.nc
-          NEMORS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_nemors na nocp=off
-          NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors na nocp=off
+          NEMORS_IN: \${prefix}_\${grid_label_ocn}_\${job_restart_YYYY}\${job_restart_MM}\${job_restart_DD}_nemors na nocp=off
+          NEMORS_IN_tiled: \${prefix}_\${grid_label_ocn}_\${job_restart_YYYY}\${job_restart_MM}\${job_restart_DD}_tiled_nemors na nocp=off
           subbasins.nc: urgs_eorca1_subbasins_v2.nc
           zdfiwm_forcing.nc: urdy_eorca1_zdfiwm.nc
           tsrefdata.nc: imsi-omip2-esm6tst_thetao_so_2067_ymean.nc
@@ -75,16 +77,17 @@ models:
           tiled_nemors: \${runid}_*\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc
             \${runid}_*\${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc \${runid}_*\${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc
             ocean.output namelist* timing.output \${CanNEMO_EXEC} time.step final.state experiments_nemo.txt
+          NEMO_OUTPUT: \${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc
+             \${runid}_1d_*[0-9]_*[0-9]*_icemod.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_icemod.nc
+             \${runid}_1m_*[0-9]_*[0-9]*_scalar.nc
+             \${runid}_1ts_*[0-9]_*[0-9]*_cfg.nc
         output_files:
-          ${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc: \${model}1d_grid_t.nc
-          ${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc: \${model}1m_grid_t.nc
-          ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc: \${model}1m_grid_u.nc
-          ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc: \${model}1m_grid_v.nc
-          ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc: \${model}1m_grid_w.nc
-          ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: \${model}1d_icemod.nc
-          ${runid}_1m_*[0-9]_*[0-9]_icemod.nc: \${model}1m_icemod.nc
-          ${runid}_1m_*[0-9]_*[0-9]_scalar.nc: \${model}1m_scalar.nc
-          ${runid}_1ts_*[0-9]_*[0-9]_cfg.nc: \${model}1ts_cfg.nc
+          NEMO_OUTPUT: \${model}nemo_hist
           mesh_mask: \${model}mesh_mask
-          tiled_nemors: \${model_rs}tiled_nemors
+          tiled_nemors: \${model_rs_ocn}tiled_nemors
           domain_cfg.nc: \${model}domain_cfg.nc

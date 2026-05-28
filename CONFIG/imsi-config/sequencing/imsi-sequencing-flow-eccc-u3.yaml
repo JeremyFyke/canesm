@@ -25,6 +25,7 @@ sequencing:
     canesm_split_job_flow-hall8:
       inherits_from: canesm_split_job_flow
       jobs:
+        pre_model_run: *ppp8_resources
         model_run:
           resources:
             memory: 1024GB
@@ -92,6 +93,7 @@ sequencing:
       inherits_from: canam_split_job_flow
       base_flow: canam_split_job_flow
       jobs:
+        pre_model_run: *ppp8_resources
         model_run:
           resources:
             memory: 512GB
@@ -151,6 +153,7 @@ sequencing:
       inherits_from: cannemo_split_job_flow
       base_flow: cannemo_split_job_flow
       jobs:
+        pre_model_run: *ppp8_resources
         model_run:
           resources:
             memory: 1200GB
@@ -204,6 +207,7 @@ sequencing:
     canesm_split_job_flow-hall7:
       inherits_from: canesm_split_job_flow
       jobs:
+        pre_model_run: *ppp7_resources
         model_run:
           resources:
             memory: 1024GB
@@ -263,6 +267,7 @@ sequencing:
       inherits_from: canam_split_job_flow
       base_flow: canam_split_job_flow
       jobs:
+        pre_model_run: *ppp7_resources
         model_run:
           resources:
             memory: 512GB
@@ -318,6 +323,7 @@ sequencing:
       inherits_from: cannemo_split_job_flow
       base_flow: cannemo_split_job_flow
       jobs:
+        pre_model_run: *ppp7_resources
         model_run:
           resources:
             memory: 1200GB

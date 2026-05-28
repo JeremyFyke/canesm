@@ -57,7 +57,7 @@ source ${config_file}
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
 # we need some stuff for fst functionality
-. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20251231
+. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20260202
 
 # make sure the RUNPATH is created
 mkdir -p $RUNPATH
@@ -72,8 +72,17 @@ gemphys_rstrt_inp_prefix=rs
 # Set inherited variables
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # parent information is taken from canesm.cfg file but can be overwritten below
-runid_in=${override_restart_runid:-$parent_runid}       # Parent runid to be used as restart
-date_in=${override_restart_time:-$parent_branch_time}   # Restart date in the parent run as YYYY_m12
+runid_in=${override_restart_runid:-$parent_runid}     # Parent runid to be used as restart
+date_in=${override_restart_time:-$parent_branch_time} # Restart date in the parent run as YYYY_m12
+#Update for new restart name convention if necessary
+if [[ ${parent_branch_time} =~ "_m" ]] ; then
+  runid_in_a=${runid_in}                              # Parent runid to be used as AGCM restart
+  runid_in_o=${runid_in}                              # Parent runid to be used as NEMO restart
+else #new restart name
+  runid_in_a=${runid_in}"_"${grid_label_atm}          # Parent runid to be used as AGCM restart
+  runid_in_o=${runid_in}"_"${grid_label_ocn}          # Parent runid to be used as NEMO restart
+fi
+runid_in_c=${runid_in}                                # Parent runid to be used as Coupler restart
 
 # use parent archive settings from canesm.cfg
 archive_user=${parent_archive_user}     # username of the RS archive, if you know (e.g cpd103)
@@ -91,11 +100,11 @@ fi
 # check what restarts are needed and throw errors if user provided erroneous options for namelists
 case $config in
      ESM) save_agcm_files=1; save_coupler_files=1; save_nemo_files=1;
-          required_restarts="CanAM: mc_${runid_in}_${date_in} CanCPL: mc_${runid_in}_${date_in} CanNEMO: mc_${runid_in}_${date_in}";;
+          required_restarts="CanAM: mc_${runid_in_a}_${date_in} CanCPL: mc_${runid_in_c}_${date_in} CanNEMO: mc_${runid_in_o}_${date_in}";;
     AMIP) save_agcm_files=1; save_coupler_files=1; save_nemo_files=0;
-          required_restarts="CanAM: mc_${runid_in}_${date_in} CanCPL: mc_${runid_in}_${date_in}";;
+          required_restarts="CanAM: mc_${runid_in_a}_${date_in}";;
     OMIP) save_agcm_files=0; save_coupler_files=0; save_nemo_files=1;
-          required_restarts="CanNEMO: mc_${runid_in}_${date_in}";;
+          required_restarts="CanNEMO: mc_${runid_in_o}_${date_in}";;
     *) >&2 echo "Unsupported config!"; exit 1 ;;
 esac
 
@@ -122,44 +131,13 @@ if (( save_agcm_files + save_nemo_files + save_coupler_files == 0 )); then
     exit 0
 fi
 
-# get start_year and start_month
-start_year=${run_start_year}
-start_month=${run_start_month}
-
-# derive date_out from start_year/start_month
-if (( $start_month == 1 )) ; then
-  year_out=$(( start_year - 1 ))
-  year_out=$(pad_integer $year_out 4 )
-  month_out=12
-else
-  year_out=$start_year
-  month_out=$(( start_month - 1 ))
-  month_out=$(pad_integer $month_out 2 )
-fi
-
 runid_out=${runid}                 # runid of your run
-date_out=${year_out}_m${month_out} # restart date of your run YYYY_m12
-echo runid_in=${runid_in} date_in=${date_in}
+date_out=$(increment_day $(echo ${run_start_date} | cut -c1-10) -1) # restart date of your run
+date_out=$(echo ${date_out} | sed "s/-//g")
+echo runid_in_a=${runid_in_a} date_in_a=${date_in_a}
+echo runid_in_c=${runid_in_c} date_in_c=${date_in_c}
+echo runid_in_o=${runid_in_o} date_in_o=${date_in_o}
 echo runid_out=${runid_out} date_out=${date_out}
-
-# extract year from date_out
-year_out=$(echo $date_out | cut -f1 -d'_')
-month_out=$(echo $date_out | cut -f2 -d'_' | cut -c2-3)
-# initial year
-if (( month_out == 12 )) ; then
-  iyear=$(( year_out + 1 ))
-else
-  iyear=$year_out
-fi
-echo year_out=$year_out month_out=$month_out iyear=$iyear
-
-# compare restart months
-month_in=$(echo $date_in | cut -f2 -d'_' | cut -c2-3)
-if (( month_in != month_out )) ; then
-  echo "month_in=$month_in month_out=$month_out"
-  echo "ERROR in tapeload_rs: Input and output restart months must be the same."
-  exit 1
-fi
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Retrieve, Process, and Save restart files
@@ -218,15 +196,15 @@ fi
 if (( save_agcm_files == 1 )); then
 
     # rename restart
-    agcm_restart_in=${uxxx}_${runid_in}_${date_in}_${agcm_restart_identifier}
-    agcm_restart=${uxxx}_${runid_out}_${date_out}_${agcm_restart_identifier}
+    agcm_restart_in=${uxxx}_${runid_in_a}_${date_in}_${agcm_restart_identifier}
+    agcm_restart=${uxxx}_${runid_out}_${grid_label_atm}_${date_out}_${agcm_restart_identifier}
     
     # we just need to rename the restart if the restart is from a different run/date
     if ! [[ $agcm_restart_in == $agcm_restart ]]; then
         mv $agcm_restart_in $agcm_restart
     fi
 
-    gem_date_string=$(printf "%04d%02d%02d.000000" $start_year $start_month 1)
+    gem_date_string=$(printf "%04d%02d%02d.000000" $run_start_year $run_start_month $run_start_day)
 
     # Process the Physics Restart (Physics Bus)
     #------------------------------------------
@@ -283,14 +261,6 @@ if (( save_agcm_files == 1 )); then
     # NOTES:
     #   - this currently requires r.date, which isn't in the source tree
     #       We will either need to bring in, or think of some other way to handle this
-    #   - FST files rely on "date of origin" and "hour of forecast" (ip2) to determine the actual
-    #       date stamp - "date of validity". When modifying the files, we are able to modify
-    #       the date of origin. Currently, we don't know of a way to consistently reset the hour
-    #       of forecast back to 0, so we need to set the date of origin N hours back, where N is
-    #       the hour of forecast in the parent's file. It IS possible modify ip2 explicitly, but
-    #       when looking at fst2nc or when the model loads the file, it doesn't seem to respect it.
-    #       This is likely cuz there is another combination of vars tha get used (deet and npas
-    #       which represent timestep, and num of time steps, repsectively in the parent run)
     gemdyn_file=$(find -name "${gemdyn_rstrt_bundle}")
 
     # extract the hour of sim, for the last datestamp, using 'P0' as a representative dyanmics variable
@@ -329,7 +299,7 @@ if (( save_agcm_files == 1 )); then
 fi
 
 if (( save_coupler_files == 1 )); then
-    coupler_restart_in="${uxxx}_${runid_in}_${date_in}_cplrs"
+    coupler_restart_in="${uxxx}_${runid_in_c}_${date_in}_cplrs"
     coupler_restart="${uxxx}_${runid_out}_${date_out}_cplrs"
 
     # rename if necesary
@@ -364,17 +334,17 @@ fi
 
 if (( save_nemo_files == 1 )) ; then
     # get NEMO restart bundle
-    nemo_restart_in="${uxxx}_${runid_in}_${date_in}_nemors"
-    nemo_restart="${uxxx}_${runid_out}_${date_out}_nemors"
+    nemo_restart_in="${uxxx}_${runid_in_o}_${date_in}_nemors"
+    nemo_restart="${uxxx}_${runid_out}_${grid_label_ocn}_${date_out}_nemors"
    
     # Try tiled restart if the rebuilt one doesn't exist
     if [[ ! -d ${nemo_restart_in} ]]; then
-        nemo_restart_in="${uxxx}_${runid_in}_${date_in}_tiled_nemors"
+        nemo_restart_in="${uxxx}_${runid_in_o}_${date_in}_tiled_nemors"
     fi
 
     # Lastly try to look for a tar file
     if [[ ! -d ${nemo_restart_in} ]]; then
-        tmp_nemo_restart_in="${uxxx}_${runid_in}_${date_in}_nemors.tar"
+        tmp_nemo_restart_in="${uxxx}_${runid_in_o}_${date_in}_nemors.tar"
         mkdir $nemo_restart_in
         cd $nemo_restart_in
         tar -xvf ../${tmp_nemo_restart_in} >> /dev/null 2>&1

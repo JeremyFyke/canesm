@@ -7,10 +7,10 @@ models:
       - basemodel
       - CanAM6-0-MR_p1
       - CanNEMO6-0-HR_p1-CMOC
+      - CanCPL6-0
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
-    USE_CANCPL: 1      # should compiler build cancpl?
     components:
       CanAM:
         config: CanAM6_YY100_AMIP
@@ -24,12 +24,6 @@ models:
         input_files:
           geophy_inputs: \${CANAMG_FORCINGS_DIR}/v6_rc1/Gem_geophy_eorca025_yy1.fst
       CanCPL:
-        exec: cancpl_gem
-        config: CanCPL6_YY1_ORCA1
-        config_dir: models/cpl/CanCPL6_YY1_ORCA1
-        resources:
-          mpiprocs: 1
-          ompthreads: 1
         namelists:
           nl_coupler_par:
             main_coupler_par:
@@ -40,18 +34,8 @@ models:
               nlat_o: 1206
               nlon_i: 1440
               nlat_i: 1206
-        compilation:
-          mkmf.template: {}
-        input_files:
-          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na nocp=off
-          cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
         directory_packing:
-          CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt
-            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc *.RH
-        output_files:
-          CPLRS: \${model_rs}cplrs
-          cpl_history.nc: \${model}cplhist.nc
-          cpl_history_riv.nc: \${model}cplhist_riv.nc
+          CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt \${CanCPL_EXEC} cpl_river_restart.nc *.RH
       CanNEMO:
         config: CCC_CanCPL_eORCA025_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE_CMOC/EXPREF

@@ -40,4 +40,3 @@ shell_config:
   USE_CANAM: '{{USE_CANAM}}'
   USE_CANCPL: '{{USE_CANCPL}}'
   USE_CANNEMO: '{{USE_CANNEMO}}'
-  save_output_files: '{{save_output_files}}'

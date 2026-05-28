@@ -1,8 +1,8 @@
 models:
-  CanAM6-0-HR_p1:
+  CanAM6-0-HR025_p1:
     source_id: CanESM6-0-rc1-HR
     variant_id: i1p1f1
-    short_name: canam6-0-HR_p1
+    short_name: canam6-0-HR025_p1
     inherits_from:
       - basemodel
       - CanAM6-0-MR_p1
@@ -20,6 +20,7 @@ models:
           GEM_NPEX: 33
           GEM_NPEY: 12
           AGCM_HXY_RES: 0.25
+          grid_label_atm: 'YY025'
         namelists:
           gem_settings.nml:
             step:

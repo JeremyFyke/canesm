@@ -16,7 +16,7 @@ post-processing:
       nemo_basin_cmip6: urgs_eorca025_basin_cmip6.nc
 sequencing:
   run_dates:
-    model_chunk_size: P6MS
+    model_chunk_size: P12MS
     model_internal_chunk_size: P6MS
   sequencing_flow:
     jobs:
