@@ -1,7 +1,7 @@
 experiments:
   CanAM6-0-MR_cccma-amip-pam:
     description: 'CCCma amip experiment (6 year only) for CanESM6, medium resolution, with 5.3 atmospheric physics and PAM.'
-    inherits_from: 'CanAM6-0-MR_cmip6-amip'
+    inherits_from: 'CanAM6-0-MR_cccma-amip'
     start_time: '2003'
     end_time: '2008'
     supported_models:
