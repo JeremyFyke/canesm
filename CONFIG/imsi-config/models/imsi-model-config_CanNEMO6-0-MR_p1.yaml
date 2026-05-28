@@ -14,7 +14,7 @@ models:
         config: CCC_eORCA1_ICE                             # ocean only setting 
         config_dir: models/ocn/CCC_eORCA1_ICE/EXPREF       # ocean only setting
         resources:
-          mpiprocs: 317                                    # ocean only setting
+          mpiprocs: 256                                    # ocean only setting
           ompthreads: 1
         namelists:
           namelist_cfg:
