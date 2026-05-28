@@ -20,6 +20,7 @@ shell_config:
   MPI_EXEC: '{{mpi_exec}}'
   canam_rtd_staging_dir: '{{canam_rtd_staging_dir}}'
   cannemo_rtd_staging_dir: '{{cannemo_rtd_staging_dir}}'
+  tracking_staging_dir: '{{tracking_staging_dir}}'
   ncconv_env_setup_command: '{{ncconv_env_setup_command}}'
   source_id: '{{source_id}}'
   variant_id: '{{variant_id}}'

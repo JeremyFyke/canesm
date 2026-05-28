@@ -17,7 +17,7 @@ post-processing:
       ncconv_commit: ''                                                                                  # rename to ncconv_cmmt        in imsi:config_hooks_collection.py
       ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt  # rename to ncconv_exptab_repo in imsi:config_hooks_collection.py
       ncconv_exptab_commit: ''                                                                           # rename to ncconv_exptab_cmmt in imsi:config_hooks_collection.py
-      ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt 
+      ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt
       ncconv_exptab_strict_parent: 0  # requires that the parent exist in the exptab
       ncconv_user_table: cccma_user_input_CMIP6.json
       ncconv_conv_project: CMIP6
@@ -38,6 +38,7 @@ post-processing:
       year_rtdiag_start: \${run_start_year}
       month_rtdiag_start: \${run_start_month}
     file_handling:
+      send_state_to_tracking: 1
       with_delhist: 1
       with_del_tiled_hist: 1
       with_dump_hist: 0
