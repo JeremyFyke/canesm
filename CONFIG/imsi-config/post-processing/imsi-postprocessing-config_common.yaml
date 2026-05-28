@@ -32,6 +32,7 @@ post-processing:
                             #   space delimited list with the format of variable_name:table_name. If this list is empty and
                             #   with_del_nc=1, ALL FILES WILL BE DELETED.
       netcdf_concat_interval: 10 # The interval in years of how often you concatenate netcdf data
+      ncconv_error_handling: True
     runtime_diagnostics:
       year_rtdiag_start: \${run_start_year}   # set this to the first year of the simulation
       month_rtdiag_start: \${run_start_month} # set this to the first month of the simulation
