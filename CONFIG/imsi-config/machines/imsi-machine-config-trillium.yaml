@@ -68,7 +68,7 @@ machines:
         ncconv_override_license: "^.*$"
         override_experiment_id: ""
         ncconv_exptab_src:
-        - mc_${parent_runid}_${parent_branch_time}_cplrs
-        - ${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
-        - cfg_${parent_runid}
+        - mc_\${parent_runid}_\${parent_branch_time}_cplrs
+        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
+        - cfg_\${parent_runid}
 
