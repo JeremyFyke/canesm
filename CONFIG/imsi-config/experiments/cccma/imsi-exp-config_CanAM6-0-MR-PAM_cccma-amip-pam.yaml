@@ -1,0 +1,10 @@
+experiments:
+  CanAM6-0-MR-PAM_cccma-amip-pam:
+    description: 'CCCma amip experiment with PAM aerosols'
+    inherits_from: 'CanAM6-0-MR_cccma-amip'
+    start_time: '2003'
+    end_time: '2008'
+    supported_models:
+      - CanAM6-0-MR-PAM_p1
+
+
