@@ -48,7 +48,7 @@ experiments:
               transientFER: .true.
           gem_settings.nml:
             out:
-              Out3_postproc_fact: 120
+              Out3_postproc_fact: 360
               Out3_close_interval_S: 6h
             canam_gem_cfgs:
               cplocn_l: .false.
