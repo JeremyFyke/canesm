@@ -47,6 +47,7 @@ post-processing:
       with_del_nc: 0           # 0/1 -> delete yearly chunked nc data
       with_dump_nc: 0          # 0/1 -> dump output data to tape in yearly chunks
       with_dump_config: 1      # 0/1 -> dump the config dir (which is a git repo) to tape
+      with_nc_compress: 2      # integer file compression (netCDF Deflate Level - not recommended to go further than 2)
       keep_old_rtdiag: 'off'   # =on to keep rtds for all years on disk
       canesm_dump_nc_project: 'crd_short_term'
       canesm_dump_hist_project: 'crd_short_term'
