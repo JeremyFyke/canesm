@@ -425,6 +425,9 @@ AEXT%TP(4)%STICK=0.1
     !--- Switches to turn on diagnostics within CanAM
     switch_cosp_diag  = .false.       ! Switch to turn on COSP diagnostics
     switch_pbl_diag   = .false.       ! Switch to turn on planetary boundary layer diagnostics
+    switch_human_surface_index_cmip = .false. ! Switch to turn on surface index calculations for human comfort (CMIP7)
+    switch_human_surface_index_eccc = .false. ! Swithc to turn on surface index calculations for human comfort (ECCC)
+    switch_vert_int_transports = .false. ! Switch to turn on vertical integrals of transport terms
     xtraconv          = .true.        ! Switch to turn on convective diagnostics
     xtrachem          = .true.        ! Switch to turn on chemistry diagnostics
     xtrals            = .false.       ! Switch to turn on cloud microphysics diagnostics
@@ -432,7 +435,11 @@ AEXT%TP(4)%STICK=0.1
     aodpth            = .true.        ! Switch to turn on aerosol optical depth diagnostics
     aodpth_masked     = .false.       ! Switch to turn on cleak-sky and daytime masked dust and total aerosol optical depth diagnostics
     canam_mach        = .false.       ! Switch to turn on diagnostics for MACH code
-
+    wmo_tropopause    = .false.       ! Switch to turn on WMO lapse rate tropopause calculation
+    extra_diag_1h     = .false.       ! Switch to save extra 1-hour diagnostic output
+    extra_diag_3h     = .false.       ! Switch to save extra 3-hour diagnostic output
+    extra_diag_6h     = .false.       ! Switch to save extra 6-hour diagnostic output
+    
     !--- Switches to control diagnostics from radiative transfer routine
     radforce = .false.                       ! Perform diagnostic instantaneous radiative transfer calculations (.true.)
     radforce_scenario = ' '                  ! character variable for radiative forcing scenario

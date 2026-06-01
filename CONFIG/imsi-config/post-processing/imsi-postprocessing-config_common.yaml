@@ -7,7 +7,7 @@ post-processing:
       with_netcdf_conv: '1'
       variant_label: r1\${variant_id}
       override_source_id: '\${source_id}-\${runid}'
-      override_activity_id: ''
+      override_activity_id: 'CCCma'          # override the "activity_id" determined from the runmode if a string is given
       override_experiment_id: 'cccma-dev-exp'
       override_subexperiment_id: ''
       add_cccma_vars: '1' # add cccma specific variables from src/CONFIG/COMMON/ncconv_cccma_json_files/cccma_vars.json
@@ -17,11 +17,12 @@ post-processing:
       ncconv_commit: ''                                                                                  # rename to ncconv_cmmt        in imsi:config_hooks_collection.py
       ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt  # rename to ncconv_exptab_repo in imsi:config_hooks_collection.py
       ncconv_exptab_commit: ''                                                                           # rename to ncconv_exptab_cmmt in imsi:config_hooks_collection.py
-      ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt 
+      ncconv_exptab: \${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt
       ncconv_exptab_strict_parent: 0  # requires that the parent exist in the exptab
       ncconv_user_table: cccma_user_input_CMIP6.json
       ncconv_conv_project: CMIP6
       ncconv_diagnostics_pipeline: CanDIAG   #diag pipeline that ncconv should pull from: CanDIAG | CanPROC
+      ncconv_prod_checks: 0
       ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday
         AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day | E1hr E3hr E3hrPt
         Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday
@@ -37,6 +38,7 @@ post-processing:
       year_rtdiag_start: \${run_start_year}
       month_rtdiag_start: \${run_start_month}
     file_handling:
+      send_state_to_tracking: 1
       with_delhist: 1
       with_del_tiled_hist: 1
       with_dump_hist: 0

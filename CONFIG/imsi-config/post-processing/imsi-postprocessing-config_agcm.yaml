@@ -7,7 +7,7 @@ post-processing:
       with_gcmpak: 1
       with_time_series: 1
       diag2ts_prefix_list: dc:mc
-      diag2ts_suffix_list: gp zp tp dd dp 6h 1h dx:3h
+      diag2ts_suffix_list: gp zp tp dd dp 6h dx:3h
       agcm_diag_parallel: 1
       parallel_io: 'on'
       diag_basefile: canesm_diag_parallel
@@ -135,6 +135,8 @@ post-processing:
         - zp
         - tp
         - dd
+        - dsd
+        - ds
         - dp
         - 6h
         - 1h
@@ -171,6 +173,8 @@ post-processing:
         - zp
         - tp
         - dd
+        - dsd
+        - ds
         - dp
         - 6h
         - 1h
