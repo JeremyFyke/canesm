@@ -1,0 +1,50 @@
+
+components:
+  CanAM:
+    namelists:
+      canam_settings:
+        diag_switches:
+          switch_cosp_diag: .true.       # Switch to turn on COSP diagnostics
+          switch_pbl_diag: .true.        # Switch to turn on planetary boundary layer diagnostics
+          switch_human_surface_index_cmip: .true. # Switch to turn on surface index calculations for human comfort (CMIP7)
+          switch_human_surface_index_eccc: .true. # Swithc to turn on surface index calculations for human comfort (ECCC)
+          switch_vert_int_transports: .true. # Switch to turn on vertical integrals of transport terms
+          xtrals: .true.            # Switch to turn on cloud microphysics diagnostics
+          wmo_tropopause: .true.    # Switch to turn on WMO lapse rate tropopause calculation
+          extra_diag_1h: .true.     # Switch to save extra 1-hour diagnostic output
+          extra_diag_3h: .true.     # Switch to save extra 3-hour diagnostic output
+          extra_diag_6h: .true.     # Switch to save extra 6-hour diagnostic output
+          radforce: .true.                     # Perform diagnostic instantaneous radiative transfer calculations (.true.)
+          radforce_scenario: '4XCO2_GHAN'      # character variable for radiative forcing scenario
+          radforce_trop_idx: 0                 # Tropopause height index for radiative forcing
+          rad_flux_profs: .true.               # Save diagnostic radiative flux profiles (.true.) or not (.false.)
+        pbl_diag_options:
+          switch_pbl_state_heights: .true.       # Switch to calculate state variables on predefined heights (z_pbl_state)
+          switch_pbl_wind_gust: .true.
+        cosp_diag_param:
+          Lisccp_sim: .true.
+          Llidar_sim: .true.
+          Lmisr_sim: .true.
+          Lmodis_sim: .true.
+
+postproc:
+  canam_diagnostics:
+    canesm_diag_decks: delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk
+      xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk
+      tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cldmic2.dk     
+      radprof_radforce_cmip6.sh cosp4_monthly.dk cleanall.dk
+    rad_flux_profs: .true.
+    radforce: .true.
+    radforce_scenario: "4XCO2_GHAN"
+    gssave: 'on'
+    gpxsave: 'on'
+    diag2ts_suffix_list: gp zp xp tp dd dsd ds dp 6h 1h dx:3h
+
+sequencing:
+  sequencing_flow:
+    jobs:
+      model_run:
+        resources:
+          wallclock: '180'
+
+
