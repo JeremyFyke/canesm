@@ -22,6 +22,33 @@
             "none"
         ]
     },
+    "cp4c-dev-exp":{
+        "activity_id":[
+            "CMIP",
+            "CCCma",
+            "CP4C"
+        ],
+        "experiment":"Development experiments under CP4C",
+        "experiment_id": "cp4c-dev-exp",
+        "parent_activity_id":[
+            "no parent",
+            "CMIP",
+            "CCCma",
+            "CP4C"
+        ],
+        "parent_experiment_id":[
+            "no parent",
+            "historical",
+            "piControl",
+            "cccma-dev-exp",
+            "cp4c-dev-exp",
+            "amip",
+            "piControl-spinup"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
     "hist-noCFC":{
         "activity_id":[
             "CMIP",
