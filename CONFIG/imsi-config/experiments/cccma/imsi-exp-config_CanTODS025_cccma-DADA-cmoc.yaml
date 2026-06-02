@@ -61,4 +61,4 @@ experiments:
           # data_NCHL_init_yPrevYearm12.nc: dada_ic_NCHL_y$((run_start_year-1))m12.nc
         forcing:
           atmos_forcing:
-            dada_bgc_json: remap_canesm_cmocfromcmor.json
+            dada_bgc_json: remap_canesm_cmocfromcmor_compensate.json
