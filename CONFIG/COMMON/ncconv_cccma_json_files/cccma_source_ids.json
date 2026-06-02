@@ -436,7 +436,7 @@
                 "native_nominal_resolution":"100 km"
             },
             "atmos":{
-                "description":"CanAM6",
+                "description":"CanAM6 (1 deg Yin-Yang grid with displaced pole and 49 model levels)",
                 "native_nominal_resolution":"100 km"
             },
             "atmosChem":{
@@ -505,7 +505,7 @@
                 "native_nominal_resolution":"100 km"
             },
             "atmos":{
-                "description":"CanAM6 with complex physics",
+                "description":"CanAM6 with complex physics  (1 deg Yin-Yang grid with displaced pole and 49 model levels)",
                 "native_nominal_resolution":"100 km"
             },
             "atmosChem":{
@@ -557,7 +557,7 @@
                 "native_nominal_resolution":"100 km"
             },
             "atmos":{
-                "description":"CanAM6",
+                "description":"CanAM6  (1 deg Yin-Yang grid with displaced pole and 49 model levels)",
                 "native_nominal_resolution":"100 km"
             },
             "atmosChem":{
@@ -626,7 +626,7 @@
                 "native_nominal_resolution":"100 km"
             },
             "atmos":{
-                "description":"CanAM6",
+                "description":"CanAM6  (0.5 deg Yin-Yang grid with displaced pole and 49 model levels)",
                 "native_nominal_resolution":"100 km"
             },
             "atmosChem":{
@@ -695,7 +695,7 @@
                 "native_nominal_resolution":"50 km"
             },
             "atmos":{
-                "description":"CanAM6",
+                "description":"CanAM6 (0.5 deg Yin-Yang grid with displaced pole and 49 model levels)",
                 "native_nominal_resolution":"50 km"
             },
             "atmosChem":{
@@ -764,7 +764,7 @@
                 "native_nominal_resolution":"100 km"
             },
             "atmos":{
-                "description":"CanAMg",
+                "description":"CanAMg (1 deg Yin-Yang grid with displaced pole and 49 model levels)",
                 "native_nominal_resolution":"100 km"
             },
             "atmosChem":{
