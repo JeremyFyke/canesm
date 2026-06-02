@@ -1,0 +1,17 @@
+experiments:
+  CanAM6-0-MR-PAM_cccma-amip-pam-fire:
+    description: 'CCCma amip experiment with PAM aerosols'
+    inherits_from: 'CanAM6-0-MR_cccma-amip'
+    postproc_profile: postproc_amip-pam
+    start_time: '2003'
+    end_time: '2008'
+    supported_models:
+      - CanAM6-0-MR-PAM_p1
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+                ctem_fire: .true.
+                cffeps_plume: .true.
+
