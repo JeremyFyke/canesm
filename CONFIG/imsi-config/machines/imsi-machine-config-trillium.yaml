@@ -50,7 +50,7 @@ machines:
     input_file_database: /project/rpp-cp4c/cp4c/forcing_data/databases/datapath.db
     canam_rtd_staging_dir: /scratch/cp4c/rtdfiles/canam
     cannemo_rtd_staging_dir: /scratch/cp4c/rtdfiles/cannemo
-    ncconv_env_setup_command: source /project/rpp-cp4c/cp4c/pyenvs/pyenv-ncconv-py311/bin/activate
+    ncconv_env_setup_command: source /project/rpp-cp4c/cp4c/pyenvs/pyenv-ncconv-py311-cmor3.14.0/bin/activate
     scratch_dir: \${SCRATCH}
     storage_dir: \${SCRATCH}
     resources:
