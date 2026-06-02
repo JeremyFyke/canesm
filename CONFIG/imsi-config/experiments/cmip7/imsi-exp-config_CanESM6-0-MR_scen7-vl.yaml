@@ -1,7 +1,7 @@
 experiments:
   CanESM6-0-MR_scen7-vl:
     experiment_id: scen7-vl
-    inherits_from: CanESM6-0-MR_cmip7-scen7-h
+    inherits_from: CanESM6-0-MR_scen7-h
     start_time: '2022'
     end_time: '2100'
     components:
@@ -12,7 +12,6 @@ experiments:
           ozone_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-SCENVL-001/YY100/OZONE_CMIP7_SCENVL_001-YY100-Z49-20260416_\${job_start_YYYY}.fst
           landcover_inputs: /home/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_grid/vl/fst/ulg-cmip7-landcover-vl-9pft-ESACCI-LUH311-LAND_YG100_20260319_\${job_start_YYYY}.fst
           landcover_inputs_next_year: /home/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_grid/vl/fst/ulg-cmip7-landcover-vl-9pft-ESACCI-LUH311-LAND_YG100_20260319_$(( job_start_YYYY + 1 )).fst
-          #n_deposition_inputs:
-          #n_fertilizer_inputs:
-          #population_density_inputs: 
-          ozone_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-SCENVL-001/YY100/OZONE_CMIP7_SCENVL_001-YY100-Z49-20260416_\${job_start_YYYY}.fst
+          n_deposition_inputs: /home/rlg001/data/CMIP7_forcings/nitrogen/deposition/model_input/yinyang_grid/vl/fst/ulg-cmip7-deposition-vl-FZJ-CMIP-nitrogen-vl-1-0_LAND_YG100_20260420_\${job_start_YYYY}.fst
+          n_fertilizer_inputs: /home/rlg001/data/CMIP7_forcings/nitrogen/fertilizer/model_input/yinyang_grid/vl/fst/ulg-cmip7-fertilizer-vl_LAND_YG100_20260324_\${job_start_YYYY}.fst
+          population_density_inputs: /home/rlg001/data/CMIP7_forcings/population/model_input/yinyang_grid/vl/fst/ulg-cmip7-popd-vl_LAND_YG100_20260529_\${job_start_YYYY}.fst
