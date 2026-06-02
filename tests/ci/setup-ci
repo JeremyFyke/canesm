@@ -48,17 +48,19 @@ cd $RUNID
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #   set the run duration using override
 #   imsi_save_output_files will fail because some files are only output monthly -- for now I'm turning off set -e
-#   todo: find a cleaner way to handle this issue -- perhaps overwrite imsi_save_output_files with only answer files? 
+#   todo: find a cleaner way to handle this issue -- perhaps overwrite imsi_save_output_files with only answer files?
 echo ""
 echo "Configuring test run..."
 echo ""
 
-imsi -f override -o ci/save_output_off
+# disable runlogs sent to tracking system and other settings
+imsi -f override -o run_type/ci
 imsi -f config
 
+# imsi -f override -o ci-sequencing/${short_model_name}-${IMSI_CI_DURATION}.yaml
 # below, hack to ignore errors from imsi_save_output_files because some files only get created at the end of a month or year
-# sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh  
-# echo -e "\nset -e" >> config/imsi_save_output_files.sh 
+# sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh
+# echo -e "\nset -e" >> config/imsi_save_output_files.sh
 
 #~~~~~~~~~~~~~~~~~~
 # save the restarts
