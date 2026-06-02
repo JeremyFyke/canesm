@@ -1,0 +1,7 @@
+# Set of options for CI pipelines
+model:
+  save_output_files: 0
+postproc:
+  file_handling:
+    send_state_to_tracking: 0
+
