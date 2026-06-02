@@ -6,7 +6,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
                              QSWNET, QSWNC, QSWNG, QLWOUT, QLWOC, QLWOG, QTRANS, &
                              QSENS, QSENSC, QSENSG, QEVAP, QEVAPC, QEVAPG, EVAPC, &
                              EVAPG, EVAP, TCAN, QCAN, TZERO, QZERO, GZERO, QMELTC, &
-                             QMELTG, RAICAN, SNOCAN, CDH, CDM, RIB, TAC, QAC, &
+                             QMELTG, RAICAN, SNOCAN, CDH, CDM, z0_momentum, z0_heat, RIB, TAC, QAC, &
                              CFLUX, FTEMP, FVAP, ILMO, UE, H, QFCF, QFCL, HTCC, &
                              QSWINV, QSWINI, QLWIN, TPOTA, TA, QA, VA, VAC, PADRY, &
                              RHOAIR, ALVISC, ALNIRC, ALVISG, ALNIRG, TRVISC, TRNIRC, &
@@ -197,6 +197,8 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real, intent(inout) :: SNOCAN(ILG) !< Intercepted frozen water stored on vegetation canopy \f$[kg m^{-2} ]\f$
   real, intent(inout) :: CDH   (ILG) !< Surface drag coefficient for heat [ ]
   real, intent(inout) :: CDM   (ILG) !< Surface drag coefficient for momentum [ ]
+  real, intent(inout) :: z0_momentum(ILG)  !< surface roughness length for momentum \f$[m]\f$ 
+  real, intent(inout) :: z0_heat(ILG)  !< surface roughness length for heat \f$[m]\f$
   real, intent(inout) :: RIB   (ILG) !< Bulk Richardson number at surface [ ]
   real, intent(inout) :: TAC   (ILG) !< Temperature of air within vegetation canopy \f$[K] (T_{ac} )\f$
   real, intent(inout) :: QAC   (ILG) !< Specific humidity of air within vegetation canopy space \f$[kg kg^{-1} ] (q_{ac} )\f$
@@ -1082,7 +1084,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
       !     * ATMOSPHERE.
       !
       if (ISLFD < 2) then
-        call DRCOEF2(CDM, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
+        call DRCOEF2(CDM, z0_momentum, z0_heat, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
                      CRIB, TVRTAC, TVIRTA, VA, FI, ITER, &
                      ILG, IL1, IL2)
       else
@@ -1469,7 +1471,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
     !
     if (NUMIT > 0) then
       if (ISLFD < 2) then
-        call DRCOEF2(CDM, CDH, RIB, CFLUX, QA, QA, ZOSCLM, ZOSCLH, &
+        call DRCOEF2(CDM, z0_momentum, z0_heat, CDH, RIB, CFLUX, QA, QA, ZOSCLM, ZOSCLH, &
                      CRIB, TVIRTC, TVIRTA, VA, FI, IEVAPC, &
                      ILG, IL1, IL2)
       else
@@ -1621,7 +1623,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
     !     * ATMOSPHERE.
     !
     if (ISLFD < 2) then
-      call DRCOEF2(CDM, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
+      call DRCOEF2(CDM, z0_momentum, z0_heat, CDH, RIB, CFLUX, QAC, QA, ZOSCLM, ZOSCLH, &
                    CRIB, TVRTAC, TVIRTA, VA, FI, ITER, &
                    ILG, IL1, IL2)
     else
