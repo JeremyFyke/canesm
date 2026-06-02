@@ -66,9 +66,6 @@ machines:
       netcdf_conversion:
         ncconv_user_table: cp4c_user_input.json
         ncconv_override_license: "^.*$"
-        override_experiment_id: "cccma-dev-exp"
-        ncconv_exptab_src:
-        - mc_\${parent_runid}_\${parent_branch_time}_cplrs
-        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
-        - cfg_\${parent_runid}
+        override_experiment_id: "cp4c-dev-exp"
+        ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
 
