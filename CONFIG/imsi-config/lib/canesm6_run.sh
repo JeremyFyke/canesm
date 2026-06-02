@@ -19,8 +19,6 @@ mkdir -p $RUNPATH
 # Notably $model and $model_rs
 source ${WRK_DIR}/config/shell_parameters
 
-with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_segment_start_date} stop=${job_segment_stop_date}" -p ${WRK_DIR}
-
 # set time params needed for updating the component model namelist settings in the model_internal_chunk;
 nbclone=$(printf "%d" $((10#${model_run})))
 index=$(( nbclone + 1 ))

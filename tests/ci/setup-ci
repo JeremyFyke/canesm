@@ -43,6 +43,17 @@ imsi setup --fetch_method=copy --repo=${REPO_PATH} --exp=${IMSI_EXP} --model=${I
 
 cd $RUNID
 
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# set necessary configuration settings and then config the test run
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+echo ""
+echo "Configuring test run..."
+echo ""
+
+# disable runlogs sent to tracking system and other settings
+imsi -f override -o run_type/ci
+imsi -f config
+
 #~~~~~~~~~~~~~~~~~~
 # save the restarts
 #~~~~~~~~~~~~~~~~~~
