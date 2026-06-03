@@ -9,7 +9,7 @@ postproc:
     diag2ts_suffix_list: gp zp tp dx dsd ds dp dd 6h 3h
     canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh daily_cmip6.sh 
       xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh 
-      gwdiag_cmip6.sh cosp4_monthly.sh cleanall.sh
+      gwdiag_cmip7.sh cosp4_monthly.sh cleanall.sh
     full_cmorization: 'on'
   file_handling:
     lists:
