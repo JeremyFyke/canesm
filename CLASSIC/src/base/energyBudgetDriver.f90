@@ -228,8 +228,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(out) :: ACOND (ILG) !< Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$
   real, intent(out) :: CDH   (ILG) !< Surface drag coefficient for heat \f$[ ] (C_{DH} )\f$
   real, intent(out) :: CDM   (ILG) !< Surface drag coefficient for momentum \f$[ ] (C_{DM} )\f$
-  real, intent(out) :: z0_momentum(ILG)  !< surface roughness for momentum \f$[m]\f$
-  real, intent(out) :: z0_heat(ILG)      !< surface roughness for heat \f$[m]\f$
+  real, intent(inout) :: z0_momentum(ILG)  !< surface roughness for momentum \f$[m]\f$
+  real, intent(inout) :: z0_heat(ILG)      !< surface roughness for heat \f$[m]\f$
   real, intent(out) :: CHCAP (ILG) !< Surface drag coefficient for momentum \f$[ ] (C_{DM} )\f$
   real, intent(out) :: CHCAPS(ILG) !< Heat capacity of canopy over bare ground \f$[J m^{-2} K^{-1} ]\f$
   real, intent(out) :: DRAG  (ILG) !< Surface drag coefficient under neutral stability [ ]

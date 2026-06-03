@@ -84,8 +84,6 @@ contains
     FAREROT=> class_rot%FAREROT,                        & !< real, dimension(:,:) : Fractional coverage of mosaic tile on modelled area 
     CDHROT => class_rot%CDHROT,                         & !< real, dimension(:,:) : Surface drag coefficient for heat [ ] 
     CDMROT => class_rot%CDMROT,                         & !< real, dimension(:,:) : Surface drag coefficient for momentum [ ] 
-    z0_momentum_rot => class_rot%z0_momentum_rot,       & !< real, dimension(:,:) : surface roughness for momentum \f$[m]\f$
-    z0_heat_rot => class_rot%z0_heat_rot,               & !< real, dimension(:,:) : surface roughness for heat \f$[m]\f$
     HFSROT => class_rot%HFSROT,                         & !< real, dimension(:,:) : Diagnosed total surface sensible heat flux over modelled area \f$[W m^{-2} ]\f$ 
     TFXROT => class_rot%TFXROT,                         & !< real, dimension(:,:) : Product of surface drag coefficient, wind speed and surface-air temperature difference \f$[K m s^{-1} ]\f$ 
     QEVPROT => class_rot%QEVPROT,                       & !< real, dimension(:,:) : Diagnosed total surface latent heat flux over modelled area \f$[W m^{-2} ]\f$ 

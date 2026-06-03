@@ -197,7 +197,7 @@ subroutine energBalVegSolve (ISNOW, FI, & ! Formerly TSOLVC
   real, intent(inout) :: SNOCAN(ILG) !< Intercepted frozen water stored on vegetation canopy \f$[kg m^{-2} ]\f$
   real, intent(inout) :: CDH   (ILG) !< Surface drag coefficient for heat [ ]
   real, intent(inout) :: CDM   (ILG) !< Surface drag coefficient for momentum [ ]
-  real, intent(inout) :: z0_momentum(ILG)  !< surface roughness length for momentum \f$[m]\f$ 
+  real, intent(inout) :: z0_momentum(ILG)  !< surface roughness length for momentum \f$[m]\f$
   real, intent(inout) :: z0_heat(ILG)  !< surface roughness length for heat \f$[m]\f$
   real, intent(inout) :: RIB   (ILG) !< Bulk Richardson number at surface [ ]
   real, intent(inout) :: TAC   (ILG) !< Temperature of air within vegetation canopy \f$[K] (T_{ac} )\f$
