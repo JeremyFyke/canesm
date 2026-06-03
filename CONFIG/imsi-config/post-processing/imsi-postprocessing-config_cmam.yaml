@@ -2,7 +2,7 @@ post-processing:
   postproc_cmam:
     inherits_from: postproc_common
     netcdf_conversion:
-      with_netcdf_conv: '0'
+      with_netcdf_conv: '1'
     runtime_diagnostics:
       with_rtd: 1        # do AGCM rtds
       rtd_xtrachem: 'on' # =on to save some extra chemistry rtds
@@ -27,7 +27,7 @@ post-processing:
       allow_candiag_deck_failures: 'yes'
       year_offset: 0 
       nsavesgw_per_day: '   4'
-      nbands: '1'  # to process all zonal wavenumbers (k) within epflux_cmip6.dk
+      nbands: '0'  # to process all zonal wavenumbers (k) within epflux_cmip6.sh
       # daily data tiers (default tier is "1")
       # 0: exit, i.e., not output daily files
       # 1: all 2-D variables requested for CMIP6, saved in _dd file
@@ -45,23 +45,21 @@ post-processing:
       gssave: 'on'       # =on to save subdaily main prognostic gridded variables on eta levels (in gpintstats2.sh)
       spsave: 'off'      # =on to save subdaily main prognostic spectral variables on pressure levels (in gpintstats2.sh)
       gpxsave: 'on'      # =on to save subdaily traces on pressure levels (in xstats5.sh)
-      dxsave: 'on'      # =on to save daily zonal (mean) data (in epflux_cmip6.sh and gwdiag_cmip6.sh)
+      dxsave: 'off'      # =on to save daily zonal (mean) data (in epflux_cmip6.sh and gwdiag_cmip6.sh)
       nocleanup: 'off'   # =on to deactivate cleanall.sh and leave all subdaily files saved as ${flabel}_* on disk
       lrt: '   63'
       lmt: '   63'
       typ: '    2'
       npg: '    2'
-      t1: '000000000'
+      t1: '        1'
       t2: '999999999'
       t3: '   1'
       s3: '   1'
-      r1: '        0'
+      r1: '        1'
       r2: '999999999'
       r3: '   1'
-     #g1: '0.001080000'
-     #g2: '0.001440000'
-      g1: '        0'
-      g2: '999999999'
+      g1: '0.001080000'
+      g2: '0.001440000'
       g3: '   1'
       a1: '        1'
       a2: '999999999'
