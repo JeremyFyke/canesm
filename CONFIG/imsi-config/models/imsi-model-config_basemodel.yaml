@@ -5,3 +5,7 @@ models:
     prefix: mc_\${runid}
     model_filename_prefix: \${prefix}_\${inner_loop_start_YYYY}_m\${inner_loop_start_MM}_
     model_rs_filename_prefix: \${prefix}_\${inner_loop_stop_YYYY}_m\${inner_loop_stop_MM}_
+    USE_CANAM: 0      # should compiler build canam?
+    USE_CANCPL: 0     # should compiler build cancpl?
+    USE_CANNEMO: 0    # should compiler build cannemo?
+    save_output_files: 1  # after the model runs, should the output_files be saved or not?

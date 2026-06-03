@@ -1,2 +1,0 @@
-runid           restart_files            restart_dates   tapeload    canesm_cfg:run_start_time   canesm_cfg:run_stop_time    start_time      stop_time   canesm_cfg:runmode          canesm_cfg:months
-adev-REF        esm53-p53-b2              1000_m12        False       2003                        2003                      2003_m01        2003_m12    CanAM-Dev-2003-2008         12

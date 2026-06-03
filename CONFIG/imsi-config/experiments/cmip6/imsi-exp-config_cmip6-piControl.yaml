@@ -4,14 +4,24 @@ experiments:
     subexperiment_id: none
     activity_id: CMIP
     mip_era: CMIP6
-    model_type: ESM
+    model_type: ESM-spectral
     inherits_from: ''
-    start_time: '1001'
-    end_time: '1300'
-    parent_runid: esm53-p53-b2
-    parent_branch_time: 1000_m12
+    start_time: '1073'
+    end_time: '1080'
+    parent_runid: sc-landrev-par-rs1
+    parent_branch_time: 1072_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'off'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
     supported_models:
-      - canesm53_b1_p1
-    components: {}
+      - canesm53_phy53_p1
+      - canesm53_phy51c_p1
+      - canesm53_phy53_p2
+      - canesm53_phy51c_p2
+      - canesm53-HR_phy53_p1
+    components:
+      CanAM:
+        input_files:
+          TRANS: aer-emis-cmip6hist-newsectors-001_atm_spec_z0_20250819_184912-201501

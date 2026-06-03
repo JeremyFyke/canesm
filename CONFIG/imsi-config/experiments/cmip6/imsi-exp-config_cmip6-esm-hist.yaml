@@ -2,10 +2,6 @@ experiments:
   cmip6-esm-hist:
     experiment_id: esm-hist
     inherits_from: cmip6-historical
-    parent_runid: esm53-p53-b2
-    parent_branch_time: 1000_m12
-    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
-    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     runmode_status: functional
     contact: CanESM group
     components:
@@ -30,7 +26,7 @@ experiments:
               specified_co2: .false.
         input_files:
           HISTOZ_RAD: cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\${year}
-          TRANS: slcf_full_CMIP6hist-newsec_spectral_185001_201412
+          TRANS: aer-emis-cmip6hist-newsectors-001_atm_spec_z0_20250819_184912-201501
           VTAU: cmip_canesm_strat_aerosol_radiation_185001-201412_v3_v4_\${year}
           LNDCVR18502100: uva_cmip6_luh_v2h_esa_cci_land_cover_annual_1850_2014_linear_128_64_oct_2023
           EMCO2S: historical_co2_em_input4mips_1850-2014_v3_\${year}

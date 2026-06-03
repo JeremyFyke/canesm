@@ -6,13 +6,18 @@ experiments:
     mip_era: CMIP6
     start_time: '2003'
     end_time: '2008'
-    parent_runid: esm53-p53-b2
-    parent_branch_time: 1000_m12
+    parent_runid: sc-landrev-par-rs1
+    parent_branch_time: 1072_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
-    model_type: AMIP
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
+    model_type: AMIP-spectral
     supported_models:
-      - canam53_b1_p1
+      - canam53_phy53_p1
+      - canam53_phy51c_p1
+      - canam53_phy53_p2
+      - canam53_phy51c_p2
     postproc_profile: postproc_amip
     components:
       CanAM:
@@ -46,6 +51,7 @@ experiments:
         input_files:
           GHG_SCENARIO: mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1
           HISTOZ_RAD: cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\${year}
+          TRANS: aer-emis-cmip6hist-newsectors-001_atm_spec_z0_20250819_184912-201501
           SOCI_IN: mksrf_soilcolor_histclm52deg025_earthstatmirca_2005.c210808_CCCma.ccc
           SOLVAR: solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1_v2
           VTAU: cmip_canesm_strat_aerosol_radiation_185001-201412_v3_v4_\${year}

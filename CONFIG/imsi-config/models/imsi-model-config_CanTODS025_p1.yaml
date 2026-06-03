@@ -1,0 +1,44 @@
+# NOTES FOR RUNNING CANTODS
+# Following imsi setup [...], you will need to ensure the appropriate resources are allocated.
+# To do this, simply run:
+#   imsi override -o sequencing_config/CanNEMO6-HR_eccc-u2.yaml
+#
+models:
+  CanTODS025_p1:
+    source_id: CanTODS025
+    short_name: cantods025_p1
+    inherits_from: CanNEMO6-0-HR_p1 # we want to inherit most of the configuration from the "high resolution" (1/4-degree) global model
+    Scientifically_validated: 'False'
+    components:
+      CanNEMO:
+        config: CCC_CanTODS025_ICE                             # ocean only setting 
+        config_dir: models/ocn/CCC_CanTODS025_ICE/EXPREF       # ocean only setting
+        resources:
+          mpiprocs: 768                                        # ocean only setting
+        namelists:
+          namelist_cfg:
+            namcfg:
+              ln_closea: .false.
+              ln_diaptr: .false.
+            namsbc:
+              nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
+            namsbc_ssr:
+              ln_rnf_depth: .false.
+              ln_rnf_mouth: .true.
+          namelist_ice_ref: {}
+          namelist_ice_cfg: {}
+          namelist_ref: {}
+          namelist_top_cfg: {}
+          namelist_top_ref: {}
+          axis_def_nemo.xml: {}
+          context_nemo.xml: {}
+          domain_def_nemo.xml: {}
+          field_def_nemo-ice.xml: {}
+          field_def_nemo-oce.xml: {}
+          file_def_nemo-ice.xml: {}
+          file_def_nemo-oce.xml: {}
+          grid_def_nemo.xml: {}
+          iodef.xml: {}
+          field_def_nemo-innerttrc.xml: {}
+        input_files:
+          domain_msk.nc: joi_cantods025_msk_a26np32n.nc # mask for domain to indicate boundary positions

@@ -8,12 +8,16 @@ sequencing:
       - ppp6
       - hpcr-vis
       - niagara
+      - ppp8
+      - ppp7
+      - moira
+      - conrad
       sequencer_dir: '{{work_dir}}/sequencer'
       baseflows:
-        ESM:
+        ESM-spectral:
           canesm_two_job_flow:
             flow_definitions:
-              model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk'
+              model: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/modules/model/model_loop/model_run.tsk'
               postproc: '{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh'
             flow:
               model:
@@ -22,10 +26,10 @@ sequencing:
                 submit_next: 1
                 depends_on:
                   model: END
-        AMIP:
+        AMIP-spectral:
           canam_two_job_flow:
             flow_definitions:
-              model: '{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk'
+              model: '{{source_path}}/CCCma_tools/maestro-suite/default-gem/modules/model/model_loop/model_run.tsk'
               postproc: '{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh'
             flow:
               model:

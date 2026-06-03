@@ -1,7 +1,35 @@
 post-processing:
   postproc_amip:
     inherits_from: postproc_agcm
-    file_handling:
-      with_deldiag: 0
     netcdf_conversion:
-      ncconv_tabs2conv: ''
+      ncconv_tabs2conv: fx Efx IfxAnt IfxGre AERmon AERmonZ Amon | CFmon Emon EmonZ ImonAnt ImonGre LImon Lmon
+      ncconv_exptab_src: # list of alternative for experiment.txt, get the first valid table
+        - mc_\${runid}_*_agcmrs # this runid restarts from database
+        - mc_\${parent_runid}_\${parent_branch_time}_agcmrs # parent restarts
+        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case agcmrs does not exist
+        - cfg_\${parent_runid} # parent configuration in the archive
+    file_handling:
+      lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+        # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_histRS_suffix_list_agcm:
+          - agcmrs+months_rs
+        # list of restart files before the very 1st year.
+        canesm_dump_histRS0_suffix_list_agcm:
+          - $canesm_dump_histRS_suffix_list_agcm
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_hist_suffix_list_agcm:
+          - gs
+        # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_diag_suffix_list_agcm:
+          - gp
+          - xp
+          - zp
+          - tp
+        # indicates history file suffixes to remove after diagnostics are done
+        mdeleteHIST_suffix_list_agcm:
+          - gs
+          - gem
+        # indicates restart file suffixes to remove after diagnostics are done
+        mdeleteRS_suffix_list_agcm:
+          - agcmrs
+          - tracers_info

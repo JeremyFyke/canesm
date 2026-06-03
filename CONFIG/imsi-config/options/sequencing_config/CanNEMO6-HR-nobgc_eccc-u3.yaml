@@ -1,0 +1,34 @@
+components:
+  CanNEMO:
+    resources:
+      mpiprocs: 512
+post-processing:
+  postproc_ocean:
+    nemo_diagnostics:
+      nemo_basin_cmip6: urgs_eorca025_basin_cmip6.nc
+sequencing:
+  run_dates:
+    model_chunk_size: P3MS
+    model_internal_chunk_size: P3MS
+  sequencing_flow:
+    jobs:
+      model_run:
+        resources:
+          memory: 1024GB
+          processors: '512'
+      rebuild_ocean_tiles:
+        resources:
+          memory: 8G
+          wallclock: '180'
+      ocean_diag:
+        resources:
+          memory: 48G
+      split_ocean_files:
+        resources:
+          memory: 24G
+      netcdf_conv:
+        resources:
+          memory: 48GB
+      archive_data:
+        resources:
+          memory: 60GB

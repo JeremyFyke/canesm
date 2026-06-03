@@ -1,221 +1,189 @@
-## 2025 Work on CanESM5-3
+- 2026-04-21
+   - Implement majority of ocean + sea ice + BGC data request for CMIP7
 - 2025-12-10
-   - changed the nemo_chlorophyll file in develop_canesm (CanNEMO!236)
-   - affects both ocean-only and coupled simulations
-   - results in a bit-pattern change
-
+   - Set default to use parameters from tuning run `t30-esm60-wrcp-004c`
+   - Will serve as the basis for the v6.0-rc2 tag
+- 2025-08-15
+   - Sync IMSI configs for AMIP and coupled modes with 5.3 physics with recent updates (!953)
+   - NOTE that IMSI's OMIP configs and configs with 5.1c are not up to date with old config system configurations on v6.0_release
+- 2025-08-13
+   - Revert back to "ZM" convection scheme in CanAM and the GEMDYN default horizontal diffusion scheme (!948)
+   - Application of frictional heating correction to momentum horizontal diffusion in GEMDYN (!948)
+   - Back-port of fixes to CanAM and CLASSIC for compiling/running with the intel-2025 compiler (!949)
 - 2025-08-07
-   - a host of changes to synchronize CanCPL code base with v6.0_release branch (!931)
-
+   - a host of changes to synchronize CanCPL code base with develop_canesm branch (!930)
+- 2025-07-21:
+   - major reorganization and renaming of imsi configs (experiments and models)
+   - added 1pctCO2 and 4xCO2 experiments
+   - added AMIP experiments:
+      - cmip6 experiments have 1979-2014
+      - cccma experiments have 2003-2008
+   - added model configs for cannemo with BGC models CMOC and CANOE
+   - all imsi configs are still synced to commit: c738ea22. To be updated soon. 
 - 2025-07-11
-   - adjustment to the coupler to account for heat content of E-P-R, now applied over the ocean when sea ice is present.
-   
+   - adjustment to the coupler to account for heat content of E-P-R, now applied over the ocean when sea ice is present. 
+- 2025-07-10:
+   - New horizontal diffusion settings based on Smagorinsky scheme for the GEM dynamical core,
+      with equitorial sponge settings re-introduced, and horizontal diffusion disabled for humidity tracer
+   - Model stability fix in CanAM radiative transfer, by ensuring the gas optical thickness is positive definite (!923)
+   - Configurable moon layer gas concentration specifications, with new settings to reduce temperature at the top of the model (!912)
+   - Dust refactor updates and CanAM compiler warning fixes (!909)
+   - New the post-processing method of remapping and converting CanAMg output from FST to ccc-format with a Fortran program based on ESMF regriding library (!908)
 - 2025-06-25:
-   - patch bug in the agcm rtds that would cause classic rtds to fail to find nccrip
-        (see CCCma_tools commit: https://gitlab.science.gc.ca/CanESM/CCCma_tools/-/commit/ef859271e949205c44fd6f79639bebd6d478543e)
-   - integrate refactor of dust emissions scheme (!812) **BIT PATTERN CHANGING**
-
-- 2025-06-17:
-   - add CLASSIC rtds to CanESM5.3 (!860)
-   - correct unrealistic PAR values in CanNOE (!876)
-   - sync coupler changes from CanESM6 (!898)
-   - make it so nemo xml files are routed through the config directory (!878)
-   - alter the CLASSIC namelist to be easier manipulated by the ensemble tool (!887)
-
-- 2025-06-16:
-   - activate run-off spreading scheme for the southern latitudes to mimic icebergs (!857)
-   - add support for imsi 0.6 (!890)
-
+   - added historical runmodes to imsi-config, for 5.3 and 5.1c physics
+      - these are bit identical with v6.0_release runs at commit: c738ea22
+- 2025-06-19:
+   - add netcdf_concat task to default-imsi maestro suite (!900)
+      - also fix a few minor issues affecting execution of netcdf_concat
 - 2025-06-12:
-   - add custom fine and coarse dust vars to the cmorization for development runs (!884)
-   - fix subyear chunking (!895)
-
-- 2025-06-09:
-   - re-activate runoff at depth (!863)
-   - add debug lite compilation setting (!879)
-   - fix runoff mass-conservation of the runoff in CanCPL (!864)
-
+   - update IMSI configurations to match OOB runs in config-canesm via v6.0_release branch (!889)
+      - OOB runs are tested to be bit identical to runs on v6.0_release at git rev: 3b8e951e
+   - update IMSI agcm_runtime_diag task with classic RTDs (!896)
+   - add netcdf concatenation to maestro suite (!891) - bit pattern preserving
+- 2025-06-03:
+   - correct unrealistically high PAR values in CanOE (!872)
+   - NEMO BGC corrections and expanded suite of mortality coefficients (!849)
+- 2025-05-30:
+   - add classic rtds (!880)
+   - correct energy deposition in SI3 (!873)
+   - integrate !875 - see MR for extra details as its possible this list isn't exhaustive
+      - corrects TSOLVE crashes
+      - corrects crashes in CLASSIC caused in the water budget process
+      - adds support for free-CO2 piControl runs and prelim support for relaxed CO2 modes
+      - adds to tasks (that need to be activated) to convert FST -> NC and run development diag job
+      - adds extra RCM support for lake nudging and CABCOR
 - 2025-05-25:
-   - correct bug that was resulting in maestro listing files (!874)
-   - add additional `MAESTRO_*_CLEANUP*` settings to make it so listing/temp dirs can be 
-        cleaned according to different settings (!874)
-
+   - make coupler output levels nominally configurable (!877)
+   - add BGC checksumming to CanNEMO (!871)
+- 2025-05-24:
+   - fix bug that would lead to maestro listing files getting cleaned up prematurely and
+       add add feature that makes it possible to clean up temporary work directories and listings
+       at a different frequency (!869)
+- 2025-05-21:
+   - add the ability to modify the date stamp in physics fst files (!868)
+   - integrate dust scheme refactor (!829)
+   - integrate mass conservation fix for runoff (!859)
+   - re-activate runoff at depth (!862)
+- 2025-05-02:
+   - make it so the clean_exp_workspace task respects MAESTRO_CLEAN_TMPDIRS
+- 2025-04-25:
+   - removed 5.1 CTEM physics option (!840)
+   - apply experiment_id=cccma-dev-exp consistently across all configs (!840)
 - 2025-04-15:
-   - correct SIC units in the coupler for AMIP runs (d21fd573)
-   - fix problems in handling restarts with CTEM (2356e028)
-
-- 2025-04-11: 
-   - update settings to be more inline with v6.0 (!826)
-   - improve stability in tracer transport (!828)
-   - update pycmor to python3 (!803)
-
-- 2025-04-10: change solar radiation remapping to conservative (116c4f2f)
-
-- 2025-04-09: add model variant switch (069b31e8)
-
-- 2025-04-08: 
-    - manual cherry-picking of v6.0 release physics updates (181550b7)
-    - Turn on AED convection scheme and new lltrans emissions sectors
-
-- 2025-01-03: Ground temperature over the sea ice is now calculated within the sea ice module `SI3` during ESM and AMIP simulations.
-
-- 2024-12-24: Ocean changes for v6.0-a3.4:
-  - Internal Wave Mixing (IWM) and deactivate `ln_zdftmx` and `ln_zdflwm`
-  - Quadratic bottom drag `ln_non_lin = true`
-  - increase viscosity `rn_Uv` to 0.2
-  - 3D viscosity scheme `nn_ahm_ijk_t = 30`, with `rn_ahm_ratio = 0.5`
-
-- 2024-12-20: New river routing scheme (#390) that is implemented in the coupler and uses a higher resolution 0.5 degree grid.
-
-- 2024-11-14: The ocean model got updated to NEMO4.2 which include the changes below:
-              - New 1deg ocean grid, eORCA1, and new CPUs layouts that include the land processors elimination.
-              - New sea ice model, SI3, which uses sea ice categories
-              - Same CMOC & CanOE but adapted to the new code infrastructures. 
-              - New parametrization. 
-
-## RELEASE NOTES for CanESM5-2
-
-### Overview and appropriate use
-CanESM5-2 is an intermediate model version between CanESM5-1 and CanESM6-0. It largely comprises of new physical parameterizations in the atmosphere, CanAM, and an update to the land surface scheme, CLASSIC. CanESM5-2 has not participated in any major model intercomparisons, nor has it been thoroughly tuned or evaluated within CCCma. The CanESM development team view this model as a stepping stone to CanESM6-0 and as a basis for incremental physics development. For these reasons, we strongly recommend against using CanESM5-2 for any scientific applications.
-
-### Changes by component:
-
-   - CLASSIC land surface
-   
-      - The land component of CanESM has been updated from CLASS-CTEM to CLASSIC. 
-      - CLASSIC is still based on CLASS and CTEM models but has evolved over a decade due mostly to its offline evaluation. 
-      - Compared to CLASS-CTEM, which had only three soil layers of thicknesses 0.10, 0.25, and 3.75 m, CLASSIC includes 20 layers. 15 of these 20 layers are in the top 4 m permeable soil depth and the remaining 5 layers are in the bedrock from 4 to 62 m. This provides a high resolution in the top 4 m, and the thermal inertia from 58 m of bedrock, both of which are needed to model permafrost more realistically. 
-      - CLASSIC also includes wildfires and simulates area burned and fire CO2 emissions.
-   
-   - CanAM 5.2
-      - The radiative transfer has been updated to use 4-stream solvers for solar and thermal radiation.  The optics for gases use an improved correlated k-distribution model and optics for aerosols have been updated to improve mixing of multiple species and the refractive index for black carbon.
-      - A new deep convection parameterization -  Adaptive Entrainment and Detrainment (AED) parameterization is included in the code base but is not used nor stable. The Zhang-McFarlane (ZM-scheme) parameterization is still the defefault in this version.
-      - Vertical mixing in the atmospheric boundary layer has been updated from using a first-order closure to an approach based on equilibrated turbulence kinetic energy.
-      - Bulk aerosols have been updated with improved non-transient dust emissions.
-      - The Canadian Small Lakes Model improved its treatment of ice, snow fraction and fluxes over open water.
-   
-   - Ocean / CanNEMO:
-      - The background vertical diffusivity in the NEMO ocean (namelist rn_avt0) was increased from 0.5E-5 m^2/s to 1.0E-5 m^2/s, to help improve the deep ocean cold bias, and to better reflect realistic values.
-      - Turning off energy penetration below the mixed ocean layer (nn_etau=0) to reduce sea-ice bias over the Labrador Sea and increase Meridional Overturning Circulation (MOC).
-   
-   - Coupler:
-   
-      - New method in the coupler for remapping momentum flux (O_OTau*) at the North Pole and the non-solar sensitivity over ice (O_dQnsdT) for the entire globe. Both changes were mainly made to avoid numerical instability.
-   
-   - Technical infrastructure:
-      - The netcdf conversion pipeline has been updated to support project specific conversions. Notably a user can specify ncconv_conv_project in canesm.cfg and that will cause the ncconv 
-      configuration to extract the relevant "project specific conversion tables" from CanESM_source_link/CCCma_tools/data_conv/ncconv/projects and set them up for the conversion. This table structure 
-      within the the ncconv subtree is a significant alteration from the previous version. Internal users are encouraged to consult the updated pycmor documentation - specifically : 
-      https://goc-dx.science.gc.ca/~scrd104/documentation/pycmor/project_conversions.html
-
-
-- 2024-07-04: NEMO rebuild and history save lists were collapsed into single lists formatted like
-                "${freq}_${suffix}" to be consistent with other filelists.
-                
-- 2024-04-18: Runmodes were added to the OMIP configuration and the previous runmode OMIP was renamed
-                to OMIP1 to clarify that this is the official OMIP1 experiement and to remove the confusion
-                between the config=OMIP and the runmode=OMIP. 
-
-- 2024-04-05: The netcdf conversion pipeline has been updated to support project specific conversions. 
-                Notably a user can specify ncconv_conv_project in canesm.cfg and that will cause the
-                ncconv configuration to extract the relevant "project specific conversion tables" from
-                CanESM_source_link/CCCma_tools/data_conv/ncconv/projects and set them up for
-                the conversion. This table structure within the the ncconv subtree is a
-                significant alteration from the previous version. Internal users are
-                encouraged to consult the updated pycmor documentation - specifically :
-                https://goc-dx.science.gc.ca/~scrd104/documentation/pycmor/project_conversions.html
-
-- 2024-03-31: In the coupler, the field 'O_dQnsdT' is now remapped with the bilinear method (was 2nd 
-                conservative) and a 'dynamic mask' is set up to remove any open ocean cells from the 
-                remapping precess ('O_dQnsdT' is a field that is only used over the sea-ice). 
-
-- 2024-03-01: Default regridding for windstress now uses PoleMethod.NPNTAVG to remove artificial minimum at the 
-	        North Pole. This appears to reduce the observed crashes in the CanESM5.1p2 ssp245 ensemble.
-
-- 2023-05-02: CanESM runs now store run source directories (typically on homeords) under a canesm_runs
-                subdirectory. Additionally, the data directories are now also stored under a canesm_runs
-                directory.
-
-- 2023-05-02: When the model fails, the scripting no longer creates a 'model_failures' directory, and instead
-                just always saves the stdout/stderr files. This was done to allow developers to keep old
-                failure outputs.
-
-- 2023-01-31: Alter maestro temporary file cleanup so there is a task for each loop and reduced
-                the default lage time to 0, so loops are cleaned up after they complete successfully,
-                saving their necessary output files.
-
-- 2022-09-08: Static allocation of the physics arrays in CanAM is no longer supported. This is necessary
-                to move towards more runtime configuration of the model both within the spectral and future
-                GEM versions
-
-- 2022-08-30: To extend a run now, users just need to update 'start_time' and 'stop_time', and re-run
-                config-canesm. Once done, they then can submit a whole new experiment. As opposed to the
-                old maestro system behaviour, which required users to keep 'start_time' the same, and manually
-                submit the next members of each loop.
-
-- 2022-08-12: Model output is no longer streamed to stdout/stderr of the model run job. Instead
-                it goes into rank specific, stdout/stderr files in the run directory. Upon completion
-                of the model, these files are concatenated together by component and if the model fails,
-                linked back to the setup directory, or if the model succeeeds, saved.
-
-- 2022-08-10: User specific databases are no longer supported. If users wish to save and use
-                development files, they should be saved to the non-production, global database.
-                By using the latest reference environment/develop_canesm, this should be automatically
-                handled for users.
-
-- 2022-04-28: Default archiving behaviour updated such that only the restarts are
-                archived, and sent to short term. For production runs, archiving of
-                everything except the history files are archived on the long term archives
-
-- 2022-04-01: CanESM now uses the maestro sequencer system (exact date of this change is not April 1st)
-
-- 2021-09-01: *final.state files can now be found in their respective component restart bundles
-
-- 2021-09-01: Various scripting/configuration updates:
-                
-                - ESM/OMIP/AMIP configs now use the same compile-canesm.sh, save_restart_files, 
-                  and tapeload_rs scripts
-                - the compilation tool chain now gets the make/mkmf templates, along with
-                  compilation environment files from 'CONFIG/PLATFORM/' according to
-                  the new PLATFORM/COMPILER variables
-                - The AGCM now uses a bundled restart file
-                - namelists now get routed through a run specific config directory, config/namelists,
-                  and can be manually modified by users before launching their run
-                    - this means various namelists are no longer saved on $RUNPATH, as the
-                      running scripts now pull directly from config/namelists
-                - when calling save_restart_files/tapeload_rs, users no longer need to 
-                  specify that they would like to use their version of PHYS_PARM or
-                  INLINE_DIAG_NL - this happens automatically. 
-                    - if users wish to use namelists from the restarts, they can 
-                      call these updated scripts with additional scripts (see -h output)
-                - component executables now use generic names
-
-- 2021-08-24: PAM has officially been added as a submodule underneath CanAM/external. To keep
-              developing on personal forks, developers must fork the new submodule 
-              (https://gitlab.science.gc.ca/CanESM/PAM) into their personal namespace. Once 
-              this is done, users can update their fork's develop_canesm as normal. However,
-              they will need to navigate into 'CanAM' and run git submodule update --init to 
-              populate the new submodule and optionally check out the named branch. I.e.
-              
-                cd CanAM
-                git submodule update --init 
-                # optional
-                cd external/PAM
-                git checkout develop_canesm
-
-- 2020-10-21: CanDIAG build system has been significantly overhauled and the Compile_CanDIAG* 
-              scripts have all been deprecated and removed. As part of this, when running a 
-              simulation, CCRNSRC/executables no longer contains many candiag libraries and now has 
-              a bin_diag link that points to the CanDIAG/build directory.
-
-              As part of this change, since the whole library structure of CanDIAG has been changed, 
-              the one off compilation tool, 'nogo', has been deprecated and replaced with 'make-diag-pgm'
-
-- 2020-10-02: AGCM compilation is changed slightly, executable get puts in `build/bin`. Initial
-              alpha implementation for GNU compiler and containers is added.
-
-- 2020-09-28: AGCM and Coupler executables are no longer stored on $RUNPATH
-              and instead are stored in $CCRNSRC/executables.
-
-- 2020-09-25: Ability has been added to checksum AGCM arrays, for reproducibility
-              tests.
+   - correct sea ice units in AMIP forcing files (!833)
+- 2025-04-11:
+   - add ability to compile with debug settings via compile-canesm.sh
+   - correct bug in use of ocean mask when exchanging CO2_flx via the coupler (!813)
+   - adjust some AMIP settings/make corrections (!798)
+   - switch QsrIce and QsrMix to conservative regridding to avoid negative values (!830)
+   - update CLASSIC initialization file to reflect spun-up nitrogen pools (72dcc3ab)
+   - add model variant switch to switch between physics options (b06302ff)
+   - update pycmor to python3 version (!804)
+- 2025-04-08: Set defaults to gtio=false, nn_flxdist=2,Ncycle=on, scheme_deep_conv=ZM
+- 2025-04-07:
+   - backport changes that add automatic cleaning of maestro temporary files/spaces (i.e. listing files/experiment workspace) 
+     and updates to clean-run and arch-run
+      - Merges !767
+   - adds NEMO bottom remineralization codes
+      - Merges !780
+   - adds sub-annual chunking of model_run by removing extra field in NEMO's diat outputs
+      - Merges !800
+   - improve model run throughput by removing use of release on large directory containing many files
+      - Merges !809
+   - activate landmask check in the coupler and reduce tolerance to 10^-2
+      - Merges !814
+- 2025-04-03: Set GEM dynamical advection interpolation method to quintic (BICUBH_QV) method by default (Merges !795)
+- 2025-03-27: New CanAM6 geophysical (and other AGCM forcings) inputs built with updated e)RCA1-based land mask (Merges !806)
+- 2025-03-19: Set default BACK to ap_facacc=1.0 for v5.2 physics
+- 2025-03-19: Add land mask check in coupler and correct grid errors being used by the coupler for NEMO
+   - Merges !765
+- 2025-03-19: Change the ocean time step from 45 minutes to 60 minutes
+   - Merges !777
+- 2025-03-19: Further corrections to AGCM restart discontinuities
+   - Merges !793
+- 2025-02-20: Fix bug in CLASSIC forcing prep script
+   - See https://gitlab.science.gc.ca/CanESM/CanAM/-/commit/3ee50529322589bcdedd5620e1e5467a11d1bc93
+- 2025-02-18: Add CanESM6 CI
+   - Merges !744
+- 2025-02-11: Correct configuration miss in CONFIG/ESM/canesm.cfg that was resulting in incorrect ap_facacc settings:
+   - See https://gitlab.science.gc.ca/CanESM/CanESM5/-/commit/dbbac2d9f817f5905fcbdf45fce9556581f18043
+- 2025-02-07: Update ocean infrastructure to support quarter degree dev
+   - Merges !757 & !746
+- 2025-02-07: Update default AGCM restart method to fst
+   - Mergest !769
+- 2025-02-06: Revert AGCM adjustable params to 5.2 starting place to reflect improvements caused
+                by fixes to the AGCM restarting.
+   - Merges !768
+- 2025-02-06: Fixes the Physics binary restart and updates to the FST restart mechanism
+   - Merges !763
+- 2025-02-04: turns off ice category based flux distribution and nitrogen cycle by default:
+   - Merges !761
+- 2025-01-25: Update defaults to reflect knowledge from ESM dev run pre-v60a40-all-pi-7g, with the following extra changes:
+   - bilinear remapping of O_dQnsdT in the coupler, as opposed to conserve_2nd
+   - ap_uicefac = 6500.0 as opposed to 7000
+- 2025-01-25: Add ability to configure any job resources from canesm.cfg
+   - Merges !748
+- 2025-01-21: Set CanAM lake model to use reduced lake levels (10-levels), and enable Nitrogen cycle in CLASSIC by default.
+   - Merges !745
+- 2025-01-16: CLASSIC updates: Set fracSnowParam="\'SL12\'" by default
+   - Merges !743
+- 2025-01-08: CanAM Physics updates (RT scheme updates, new (AED) convective, and new aerosols emission sectors)
+   - Merge latest (as of 2025-01-07) v5.2_release branch into v6.0_release (via prep-v60a4_gem branch)
+   - Updated Physics model namelist settings; now features AED convective scheme and new aerosols emission sectors by default
+   - Add new forcing files for the new aerosols emission sectors (for use with "switch_new_lltrans=.true.")
+- 2024-12-23: Prep for v6.0-a4.0
+   - GEM merges !683, !686, !717 (below)
+   - !683 introduces climate changes due to fixing bus alignment issues in GEM
+   - !686 alters the setting of the random seed, and the ability to differentiate run_start from start
+   - NEMO merges: !707, !708, !709, !722, !671, !721 (see below)
+      - Important is that !671 changes flux distribution over sea-ice categories, which appears to lead to dramatic growth,
+        under current tuning, but is physically more correct (realistic GTIs). 
+- 2024-12-23: Ocean changes for v6.0-a3.4:
+   - runoff vertical distribution `ln_rn_depth = true`
+   - Heat correction of E-P-R now works by warming P and cooling E
+   - Atmospheric Pressure Loading `ln_apr_dyn = true`
+   - Antarctic freshwater spreading CanESM5#497
+   - Internal Wave Mixing (IWM) and deactivate `ln_zdftmx` and `ln_zdflwm`
+   - Quadratic bottom drag `ln_non_lin = true`
+   - increase viscosity `rn_Uv` to 0.2
+   - 3D viscosity scheme `nn_ahm_ijk_t = 30`, with `rn_ahm_ratio = 0.5`
+- 2024-12-18: Added CLASSIC Ncycle_on capability and some parameter changes 
+    - see CanESM5 #500  / !717
+- 2024-12-17: Various QOL updates:
+    - by default, ESM and AMIP runs now only execute a portion of the cmorization. The full conversion
+      can be executed by toggling the new full_cmorization switch in canesm.cfg
+    - add full option switching between CanAM 51/52 physics, to make it easier to switch back and forth (reducing user error)
+    - correct bug in coupler counter update function
+    - bump padding requirements of archive-files to robustly archive smaller archives
+- 2024-12-10: make it so data directories are no longer linked across halls and store execs on ords
+    - see MR !674
+- 2024-12-05:
+   - Makes AMIP mode funcitonal with 5.2 physics through updates to AMIP initialization file
+   - Maintains bit identity with v6.0-a3.3 for 51/52 coupled runs and 51 AMIP runs
+- 2024-11-25: Tag v6.0-a3.3:
+   - This version is bit identical to v6.0-a3.2, but includes important technical changes.
+   - Alter important ESM mode defaults in canesm.cfg (!667)
+      - **NB**: Set 5-1 physics as default under ESM mode (consistent with AMIP)
+      - Other default changes to restarts (!667) and initialization time (!670)
+   - Switches for excess velocity drag (!663)
+   - Improvement to AGCM (!669) and ocean (!672) diagnostics including RTD
+   - Move stored executables to sitestore (!668)
+- 2024-11-15: Prep for v6.0-a3.2:
+    - made it so the canam_v51_settings is used to set AGCM accretion param to 10 for canam5.1 physics
+      but left as 5 for canam5.2 physics
+    - updated save_restart_files to always set the datestamp in the GEM dynamics restart file
+    - set default restart settings according the canam5.1/canam5.2 physics option
+- 2024-11-14: Update default value for AGCM accretion rate factor for ipam to 10.0
+- 2024-11-14: Updates to enable running CanAM-5.2 Physics settings in ESM mode
+    - added a 'canam_v51_settings' switch that is used to toggle CanAM5.1 and CanAM5.2 physics
+    - Merge Request !658
+- 2024-11.07: Improved error handling with CanDIAG build is interrupted (!653)
+- 2024-10-31: Ocean merge to fix BGC output files in NEMO (!650)
+- 2024-10-30: TAG: v6.0-a3.1
+   - Ocean merge (!646) to:
+   - revert latent heat snow melt over sea-ice terms in sbccpl to NEMO defaults (DO count it)
+   - add an adjustment to the coupler to account for heat content of E-P-R, controlled by the switch `balance_hc_watermass` (on by default)
+- 2024-10-22:
+   - A major problem occurred in initial runs with the tag `v6.0-a3.0`. A land cover file was introduced
+    which was incorrect, and then deleted by mistake, preventing new runs. See #466 and #468. The land
+    fraction file was replaced with a newer, more correct one.

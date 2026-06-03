@@ -416,7 +416,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
   integer :: IGRN  (ILG), IGRD  (ILG), IZERO (ILG), &
              IFILL (ILG), LZF   (ILG), NINF  (ILG), &
              IFIND (ILG), ITER  (ILG), NEND  (ILG), &
-             ISIMP (ILG), ICONT (ILG)
+             ISIMP (ILG)
   !
   !     * INTERNAL WORK ARRAYS FOR canopyWaterUpdate AND snowAging.
   !
@@ -599,7 +599,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                            RUNFGS, TRNFGS, OVRFLW, TOVRFL, ZPLMGS, GGEO, &
                            FGS, EVAPGS, RPCGS, TRPCGS, GZROGS, G12GS, G23GS, &
                            HCPGS, QMELTG, WSNOGS, ZMAT, TMOVE, WMOVE, ZRMDR, &
-                           TADD, ZMOVE, TBOT, DELZ, ISAND, ICONT, &
+                           TADD, ZMOVE, TBOT, DELZ, ISAND, &
                            IWF, IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
     end if
     call waterFlowInfiltrate(2, THLQGS, THICGS, TBRWGS, BASFLW, TBASFL, RUNFGS, & ! Formerly GRINFL
@@ -728,7 +728,7 @@ subroutine waterBudgetDriver (THLIQ, THICE, TBAR, TCAN, RCAN, SNCAN, & ! Formerl
                            RUNFG, TRUNFG, OVRFLW, TOVRFL, ZPLIMG, GGEO, &
                            FG, EVAPG, RPCG, TRPCG, GZEROG, G12G, G23G, &
                            HCPGO, QFREZG, ZERO, ZMAT, TMOVE, WMOVE, ZRMDR, &
-                           TADD, ZMOVE, TBOT, DELZ, ISAND, ICONT, &
+                           TADD, ZMOVE, TBOT, DELZ, ISAND, &
                            IWF, IG, IGP1, IGP2, ILG, IL1, IL2, JL, N)
     end if
     call waterFlowInfiltrate(4, THLQGO, THICGO, TBARWG, BASFLW, TBASFL, RUNFG, & ! Formerly GRINFL

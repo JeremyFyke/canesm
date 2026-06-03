@@ -1,0 +1,7 @@
+#!/bin/bash
+set +x
+source /home/scrd102/cccma_libs/cccma/latest/CanESM_source_link/CCCma_tools/generic/u3_site_profile
+set -x
+export PATH=$PATH:${local_bin_dir}
+export OMP_STACKSIZE=4G
+export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${CANESM_ESMF_INSTALL_DIR}/lib/"

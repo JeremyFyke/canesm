@@ -8,26 +8,16 @@ compilers:
       LD: ''
       FFLAGS:
         DEFAULT:
-          - -traceback
-          - -fpp
-          - -D_IMPI_=4
-          - -Qoption,link,--noinhibit-exec
-          - -list
-          - -convert big_endian
-          - -threads
-          - -DIntelFTN
+          - -traceback -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -convert big_endian -threads -DIntelFTN
         DEFAULT_NEMO:
-          - -i4
-          - -r8
-          - -O3
-          - -xHost
-          - -fno-alias
-          - -qmkl
-          - -threads
+          - -i4 -r8 -O3 -xHost -fno-alias -qmkl -threads -fp-model precise
         REPRO_NEMO:
           - -i4 -r8 -O2 -fp-model strict -xHost -fno-alias
+        DEBUG_NEMO_LITE:
+          - -i4 -r8 -g -O3 -traceback -xHost -fno-alias -qmkl -threads
         DEBUG_NEMO:
-          - -i4 -r8 -O0 -g -traceback -debug all -check all,noarg_temp_created -xHost -fno-alias -qmkl -threads
+          - -i4 -r8 -O0 -g -traceback -debug all -check all,noarg_temp_created 
+          - -xHost -fno-alias -qmkl -threads
         64BIT_REAL:
           - -r8 -mcmodel=medium -shared-intel
         64BIT_INT:
@@ -37,7 +27,7 @@ compilers:
         OPENMP:
           - -qopenmp
         OPT:
-          - -O2 -mp1 -align array64byte
+          - -O3 -mp1 -align array64byte
         REPRO:
           - -O2 -fp-model precise
         DEBUG:
@@ -58,20 +48,12 @@ compilers:
           - -I.
         INCLUDE_ESMF: []
         INCLUDE_XIOS:
-          - /CanNEMO/nemo/xios-2.6/inc
+          - \${CANESM_XIOS_REF_PATH}/inc
         BASE_XIOS:
-          - -free 
-          - -fpp 
-          - -D_IMPI_=4
-          - -Qoption,link,--noinhibit-exec
-          - -list
-          - -traceback
-          - -assume buffered_stdout,protect_parens
-          - -convert big_endian
-          - -r8
-          - -align array64byte
+          - -free -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -traceback 
+          - -assume buffered_stdout,protect_parens -convert big_endian -r8 -align array64byte
         PROD_XIOS:
-          - -O2
+          - -O3
         DEV_XIOS:
           - -O2
         DEBUG_XIOS:
@@ -83,13 +65,12 @@ compilers:
         ESMF: []
         NETCDF: []
         XIOS:
-          - /CanNEMO/nemo/xios-2.6/lib
+          - \${CANESM_XIOS_REF_PATH}/lib
           - -lxios
         XIOS_C:
           - -lstdc++
     c:
       CC: ''
-      MPICC: ''
       CFLAGS: 
         BASE: []
   intel-u2:
@@ -97,56 +78,82 @@ compilers:
     inherits_from: intel-base
     description: Intel compiler settings on U2 platform
     fortran:
+      GEM_setup: .eccc_setup_intel_2022.1.2
       FC: mpif90
       LD: mpif90
       FFLAGS:
         DEFAULT:
-          - -traceback
-          - -fpp
-          - -D_IMPI_=4
-          - -Qoption,link,--noinhibit-exec
-          - -list
-          - -convert big_endian
-          - -threads
-          - -DIntelFTN
-          - -qmkl
-          - -static-intel
-          - -assume buffered_stdout,protect_parens
+          - -traceback -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -convert big_endian
+          - -threads -DIntelFTN -qmkl -static-intel -assume buffered_stdout,protect_parens
         OPT:
-          - -O2 -mp1 -align array64byte
           - -O2 -mp1 -xCORE-AVX512 -align array64byte
         NETCDF:
           - -I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/include
         INCLUDE_ESMF:
-          - -I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/include
+          - -I\${CANESM_ESMF_INSTALL_DIR}/mod -I\${CANESM_ESMF_INSTALL_DIR}/include
       LDFLAGS:
-        DEFAULT:
-          - -qmkl
+        DEFAULT: []
         ESMF:
-          - -L/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib -lesmf
+          - -L\${CANESM_ESMF_INSTALL_DIR}/lib -lesmf
         NETCDF:
           - -L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/lib
-          - -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm
+            -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm
     c:
       CC: icc
-      MPICC: mpicc  
       CFLAGS:
         BASE:
           - -O0
         PROD_XIOS:
-          - -O2
-          - -mp1
-          - -xCORE-AVX512
+          - -O2 -mp1 -xCORE-AVX512
         DEV_XIOS:
           - -O2
         DEBUG_XIOS:
+          - -O0 -g
+  intel-u3:
+    implementation: intel
+    inherits_from: intel-base
+    description: Intel compiler settings on U3 platform
+    fortran:
+      GEM_setup: .eccc_setup_intel_2025.1.0
+      FC: mpif90
+      LD: mpif90
+      FFLAGS:
+        DEFAULT:
+          - -traceback -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -convert big_endian
+          - -threads -DIntelFTN -qmkl -static-intel -assume buffered_stdout,protect_parens
+        OPT:
+          - -O2 -xgraniterapids -align array64byte
+        FLOAT_CONTROL:
+          - -fp-model strict
+        NETCDF:
+          - -I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.6.2-inteloneapi-2025.1.0_rhel-9-amd64-64/include
+        INCLUDE_ESMF:
+          - -I\${CANESM_ESMF_INSTALL_DIR}/mod -I\${CANESM_ESMF_INSTALL_DIR}/include
+      LDFLAGS:
+        DEFAULT:
+          - -qmkl
+        ESMF:
+          - -L\${CANESM_ESMF_INSTALL_DIR}/lib -lesmf
+        NETCDF:
+          - -L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.6.2-inteloneapi-2025.1.0_rhel-9-amd64-64/lib
+          - -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm
+    c:
+      CC: cc
+      CFLAGS:
+        BASE:
           - -O0
-          - -g
+        PROD_XIOS:
+          - -O2 -xgraniterapids
+        DEV_XIOS:
+          - -O2
+        DEBUG_XIOS:
+          - -O0 -g
   intel-drac-niagara:
     implementation: intel
     inherits_from: intel-base
     description: Compiler options on DRAC Niagara
     fortran:
+      GEM_setup: .eccc_setup_intel_2025.1.0
       FC: mpif90
       LD: mpif90
       FFLAGS:
@@ -161,26 +168,13 @@ compilers:
           - -DIntelFTN
           - -mkl
         INCLUDE_ESMF:
-        - -I/cvmfs/soft.computecanada.ca/easybuild/software/2020/avx512/MPI/intel2020/openmpi4/esmf/8.0.1/mod/
-        - -I/cvmfs/soft.computecanada.ca/easybuild/software/2020/avx512/MPI/intel2020/openmpi4/esmf/8.0.1/include
+          - -I/cvmfs/soft.computecanada.ca/easybuild/software/2020/avx512/MPI/intel2020/openmpi4/esmf/8.0.1/mod/
+            -I/cvmfs/soft.computecanada.ca/easybuild/software/2020/avx512/MPI/intel2020/openmpi4/esmf/8.0.1/include
       LDFLAGS:
         DEFAULT: []
         ESMF:
-        - -lesmf
+          - -lesmf
         NETCDF:
-        - -lnetcdff
+          - -lnetcdff
     c:
       CC: cc
-      MPICC: mpicc  
-      CFLAGS:
-        BASE:
-          - -O0
-        PROD_XIOS:
-          - -O2
-          - -mp1
-          - -xCORE-AVX512
-        DEV_XIOS:
-          - -O2
-        DEBUG_XIOS:
-          - -O0
-          - -g

@@ -11,24 +11,26 @@ set -ex
 source ./tests/ci/ci.conf
 
 # check for necessary config vars and set downstream ones
+[[ -z $REPO_PATH ]]         && { echo "REPO_PATH must be defined"; exit 1; }
 [[ -z $IDENTIFIER ]]        && { echo "IDENTIFIER must be defined"; exit 1; }
-[[ -z $RUN_CONFIG ]]        && { echo "RUN_CONFIG must be defined"; exit 1; }
+[[ -z $IMSI_MODEL ]]        && { echo "IMSI_MODEL must be defined"; exit 1; }
 [[ -z $TEST_RUN_DIR ]]      && { echo "TEST_RUN_DIR must be defined"; exit 1; }
-[[ -z $DAYS_TO_RUN ]]       && { echo "DAYS_TO_RUN must be defined"; exit 1; }
+[[ -z $IMSI_CI_DURATION ]]  && { echo "IMSI_CI_DURATION must be defined"; exit 1; }
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 RUN_DIRECTORY=${TEST_RUN_DIR}/${RUNID}
 
 # set ids to easily differentiate between development and control files
-DEV_ID=${RUNID}.${DAYS_TO_RUN}days
-CONTROL_ID=${IDENTIFIER}.${DAYS_TO_RUN}days
+DEV_ID=${RUNID}.${IMSI_CI_DURATION}
+CONTROL_ID=${IDENTIFIER}.${IMSI_CI_DURATION}
 DEV_ANSWER_LOCATION=${RUN_DIRECTORY}/answers
-CONTROL_ANSWER_LOCATION=${RUN_DIRECTORY}/CanESM_source_link/tests/ci/answers
+CONTROL_ANSWER_LOCATION=${REPO_PATH}/tests/ci/answers
 
 # Depending on the config, we only compare certain files - set switches
-case $RUN_CONFIG in
-     ESM) comp_agcm=1; comp_ocean=1; ;;
-    AMIP) comp_agcm=1; comp_ocean=0; ;;
-    OMIP) comp_agcm=0; comp_ocean=1; ;;
+case $IMSI_MODEL in
+    *CanESM*) comp_agcm=1; comp_ocean=1; ;;
+    *CanAM*) comp_agcm=1; comp_ocean=0; ;;
+    *CanNEMO*) comp_agcm=0; comp_ocean=1; ;; 
+    *) echo "Invalid IMSI_MODEL = ${IMSI_MODEL}"; exit 1; ;; 
 esac
 
 #~~~~~~~~~~~~
@@ -93,7 +95,7 @@ if (( comp_ocean == 1 )); then
 fi
 if (( comp_agcm == 1 )); then
     agcm_files_present=1
-    file_prefix="agcm.final.state"
+    file_prefix="gem.final.state"
     dev_file=${DEV_ANSWER_LOCATION}/${file_prefix}.${DEV_ID}
     control_file=${CONTROL_ANSWER_LOCATION}/${file_prefix}.${CONTROL_ID}
     if ! [[ -e $dev_file ]]; then

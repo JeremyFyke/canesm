@@ -1,6 +1,6 @@
 shell_config_description:
-- A list of key=value pairs, where key is a variable to be defined in shell parameters and
-- value is a unique variable (key) within the imsi config.
+  - A list of key=value pairs, where key is a variable to be defined in shell parameters and
+  - value is a unique variable (key) within the imsi config. So basically a mapping.
 shell_config:
   runid: '{{runid}}'
   RUNID: '{{runid}}'
@@ -9,8 +9,10 @@ shell_config:
   parent_archive_user: '{{parent_archive_user}}'
   parent_archive_class: '{{parent_archive_class}}'
   ocean_from_initialization: '{{ocean_from_initialization}}'
+  with_nc_compress: '{{with_nc_compress}}'
   agcm_from_initialization: '{{agcm_from_initialization}}'
   coupler_from_initialization: '{{coupler_from_initialization}}'
+  stop_when_postproc_fails: '{{stop_when_postproc_fails}}'
   model_config: '{{model_type}}'
   config: '{{model_type}}'
   WRK_DIR: '{{work_dir}}'
@@ -19,10 +21,12 @@ shell_config:
   RUNID_ROOT: '{{storage_dir}}/canesm_runs/{{runid}}'
   RUNPATH: \${RUNID_ROOT}/data
   DATAPATH_DB: \${RUNID_ROOT}/database_{{runid}}.db:{{input_file_database}}
-  PATH: \${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:\${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:\${EXEC_STORAGE_DIR}:$WRK_DIR/bin/bin_diag:\${CANESM_SRC_ROOT}/CanDIAG/diag4:\${PATH}
+  PATH: \${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:\${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:\${EXEC_STORAGE_DIR}:$WRK_DIR/bin/bin_diag:\${WRK_DIR}/bin:\${CANESM_SRC_ROOT}/CanDIAG/diag4:\${CANESM_SRC_ROOT}/CanAM/gem/RPN_GEM/scripts/rpy:\${PATH}
   MPI_EXEC: '{{mpi_exec}}'
   canam_rtd_staging_dir: '{{canam_rtd_staging_dir}}'
   cannemo_rtd_staging_dir: '{{cannemo_rtd_staging_dir}}'
+  classic_rtd_staging_dir: '{{classic_rtd_staging_dir}}'
+  tracking_staging_dir: '{{tracking_staging_dir}}'
   ncconv_env_setup_command: '{{ncconv_env_setup_command}}'
   source_id: '{{source_id}}'
   variant_id: '{{variant_id}}'
@@ -35,3 +39,7 @@ shell_config:
   model_rs: '{{model_rs_filename_prefix}}'
   IMSI_VENV: '{{imsi_venv}}'
   SEQ_EXP_HOME: '{{work_dir}}/sequencer'
+  USE_CANAM: '{{USE_CANAM}}'
+  USE_CANCPL: '{{USE_CANCPL}}'
+  USE_CANNEMO: '{{USE_CANNEMO}}'
+  save_output_files: '{{save_output_files}}'

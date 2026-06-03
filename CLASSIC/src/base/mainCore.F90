@@ -392,6 +392,7 @@ contains
     THFCGAT => class_gat%THFCGAT,                       & !< real, dimension(:,:) : Field capacity \f$[m^3 m^{-3} ]\f$ 
     THMGAT  => class_gat%THMGAT,                        & !< real, dimension(:,:) : Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$ 
     THPGAT  => class_gat%THPGAT,                        & !< real, dimension(:,:) : Pore volume in soil layer \f$[m^3 m^{-3} ]\f$ 
+    THPORFGAT  => class_gat%THPORFGAT,                        & !< real, dimension(:,:) : Pore volume in soil layer \f$[m^3 m^{-3} ]\f$ 
     THRGAT  => class_gat%THRGAT,                        & !< real, dimension(:,:) : Liquid water retention capacity for organic soil \f$[m^3 m^{-3} ]\f$ 
     THRAGAT => class_gat%THRAGAT,                       & !< real, dimension(:,:) : Fractional saturation of soil behind the wetting front [ ] 
     ZBTWGAT => class_gat%ZBTWGAT,                       & !< real, dimension(:,:) : Depth to permeable bottom of soil layer [m] 
@@ -634,6 +635,7 @@ contains
     THFCROT => class_rot%THFCROT,                       & !< real, dimension(:,:,:) : 
     THMROT  => class_rot%THMROT,                        & !< real, dimension(:,:,:) : Residual soil liquid water content remaining after freezing or evaporation \f$[m^3 m^{-3} ]\f$ 
     THPROT  => class_rot%THPROT,                        & !< real, dimension(:,:,:) : 
+    THPORFROT  => class_rot%THPORFROT,                        & !< real, dimension(:,:,:) : 
     THRROT  => class_rot%THRROT,                        & !< real, dimension(:,:,:) : 
     THRAROT => class_rot%THRAROT,                       & !< real, dimension(:,:,:) : 
     ZBTWROT => class_rot%ZBTWROT,                       & !< real, dimension(:,:,:) : 
@@ -923,7 +925,7 @@ contains
                           SANDROT, CLAYROT, ORGMROT, SOCIROT, DELZ, ZBOT, &
                           SDEPROT, ISNDROT, IGDRROT, &
                           NLAT, NMOS, 1, NLTEST, NMTEST, IGND, ipeatlandrow, &
-                          KsatScalaron)
+                          KsatScalaron, THPORFROT)
 #endif
 
       ! Determine the active layer depth and depth to the frozen water table.
@@ -1008,7 +1010,7 @@ contains
                      PAMNGAT, CMASGAT, ROOTGAT, RSMNGAT, QA50GAT, &
                      VPDAGAT, VPDBGAT, PSGAGAT, PSGBGAT, PAIDGAT, &
                      HGTDGAT, ACVDGAT, ACIDGAT, TSFSGAT, WSNOGAT, &
-                     THPGAT, THRGAT, THMGAT, BIGAT, PSISGAT, &
+                     THPGAT, THPORFGAT, THRGAT, THMGAT, BIGAT, PSISGAT, &
                      GRKSGAT, THRAGAT, HCPSGAT, TCSGAT, IGDRGAT, &
                      THFCGAT, THLWGAT, PSIWGAT, DLZWGAT, &
                      VMODGAT, ZSNLGAT, ZPLGGAT, ZPLSGAT, TACGAT, &
@@ -1033,7 +1035,7 @@ contains
                      PAMNROT, CMASROT, ROOTROT, RSMNROT, QA50ROT, &
                      VPDAROT, VPDBROT, PSGAROT, PSGBROT, PAIDROT, &
                      HGTDROT, ACVDROT, ACIDROT, TSFSROT, WSNOROT, &
-                     THPROT, THRROT, THMROT, BIROT, PSISROT, &
+                     THPROT, THPORFROT, THRROT, THMROT, BIROT, PSISROT, &
                      GRKSROT, THRAROT, HCPSROT, TCSROT, IGDRROT, &
                      THFCROT, THLWROT, PSIWROT, DLZWROT, &
                      VMODROW, ZSNLROT, ZPLGROT, ZPLSROT, TACROT, &
@@ -1346,6 +1348,7 @@ contains
       lucltrinrow       => vrot%lucltrin,                 & !< real, dimension(:,:) : 
       lucsocinrow       => vrot%lucsocin,                 & !< real, dimension(:,:) : 
       cproductrow       => vrot%cproduct,                 & !< real, dimension(:,:) : 
+      nproductrow       => vrot%nproduct,                 & !< real, dimension(:,:) : 
       fproductdecomprow => vrot%fproductdecomp,           & !< real, dimension(:,:) : 
       cleafrow          => vrot%cleaf,                    & !< real, dimension(:,:) :
       cstemrow          => vrot%cstem,                    & !< real, dimension(:,:) :
@@ -1608,6 +1611,7 @@ contains
       lucltringat       => vgat%lucltrin,                 & !< real, dimension(:) : 
       lucsocingat       => vgat%lucsocin,                 & !< real, dimension(:) : 
       cproductgat       => vgat%cproduct,                 & !< real, dimension(:,:) : 
+      nproductgat       => vgat%nproduct,                 & !< real, dimension(:,:) : 
       fproductdecompgat => vgat%fproductdecomp,           & !< real, dimension(:,:) : 
       cleafgat          => vgat%cleaf,                    & !< real, dimension(:,:) :
       cstemgat          => vgat%cstem,                    & !< real, dimension(:,:) :
@@ -1839,7 +1843,7 @@ contains
                   tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                   afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                   burnfracgat, smfuncveggat, &
-                  cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, &
+                  cproductgat, nproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, &
                   fBNFgat, fNdepgat, fNfertgat, fNgasNonFiregat, fNgasFiregat, fNgasgat, fNnetmingat, fNOxgat, fNupgat, fNvegSoilgat, fN2ogat, &
                   cleafgat, cstemgat, crootgat, nppleafgat, nppstemgat, npprootgat, &
                   dstcemls3gat, popdingat, &
@@ -1853,7 +1857,7 @@ contains
                   nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                   soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
                   ch4WetSpecgat, slopefracgat, &
-                  wetfdyngat, ch4WetDyngat, ch4soillsgat, &
+                  wetfrac_presgat, ch4WetDyngat, ch4soillsgat, &
                   leafns2sgat, stemns2sgat, rootns2sgat, &
                   re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
                   litrmsmossgat, peatdepgat, peatSoilCgat, tracerCO2gat, &
@@ -1917,7 +1921,7 @@ contains
                   tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                   afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                   burnfracrow, smfuncvegrow, &
-                  cproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
+                  cproductrow, nproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
                   fBNFrow, fNdeprow, fNfertrow, fNgasNonFirerow, fNgasFirerow, fNgasrow, fNnetminrow, fNOxrow, fNuprow, fNvegSoilrow, fN2orow, &
                   cleafrow, cstemrow, crootrow, nppleafrow, nppstemrow, npprootrow, &
                   dstcemls3row, popdinrow, &
@@ -1931,7 +1935,7 @@ contains
                   nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                   soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
                   ch4WetSpecrow, slopefracrow, &
-                  wetfdynrow, ch4WetDynrow, ch4soillsrow, &
+                  wetfrac_presrow, ch4WetDynrow, ch4soillsrow, &
                   leafns2srow, stemns2srow,  rootns2srow, &
                   re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                   litrmsmossrow, peatdeprow, peatSoilCrow, tracerCO2rot, &
@@ -1986,7 +1990,7 @@ contains
 
         ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
         ! and uses daily accumulated values of variables simulated by CLASS.
-        call ctem(fsnowacc_t, sandgat, ILMOS, & ! In
+        call ctem(fsnowacc_t, sandgat, & ! In
                   ilg, 1, nml, iday, radjgat, &! In
                   taaccgat_t, ancgvgac_t, rmlcgvga_t, & ! In
                   zbtwgat, doMethane, & ! In
@@ -2039,7 +2043,7 @@ contains
                   rmlgat, rmsgat, rmrgat, tltrleafgat, &! Out (Primary)
                   tltrstemgat, tltrrootgat, leaflitrgat, roottempgat, &! Out (Primary)
                   burnfracgat, lucemcomgat, lucltringat, &! Out (Primary)
-                  cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, & ! Out (Primary)
+                  cproductgat, nproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, & ! Out (Primary)
                   fBNFgat, fNdepgat, fNfertgat, fNgasNonFiregat, fNgasFiregat, fNgasgat, fNnetmingat, fNOxgat, fNupgat, fNvegSoilgat, fN2ogat, &  ! Out (Primary)
                   cleafgat, cstemgat, crootgat, nppleafgat, nppstemgat, npprootgat, & ! Out (Secondary)
                   lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, dstcemls3gat, &! Out (Primary)
@@ -2143,7 +2147,7 @@ contains
                 tltrrootrow, leaflitrrow, roottemprow, afrleafrow, &
                 afrstemrow, afrrootrow, wtstatusrow, ltstatusrow, &
                 burnfracrow, smfuncvegrow, lucemcomrow, lucltrinrow, &
-                cproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
+                cproductrow, nproductrow, fproductdecomprow, nMineralNH4row, nMineralNO3row, nVegrow, nLitterrow, nSoilrow, nLeafrow, nStemrow, nRootrow, &
                 fBNFrow, fNdeprow, fNfertrow, fNgasNonFirerow, fNgasFirerow, fNgasrow, fNnetminrow, fNOxrow, fNuprow, fNvegSoilrow, fN2orow, &
                 cleafrow, cstemrow, crootrow, nppleafrow, nppstemrow, npprootrow, &
                 lucsocinrow, lucemcomnrow, lucltrinnrow, lucsocinnrow, nppvegrow, dstcemls3row, &
@@ -2166,7 +2170,7 @@ contains
                 re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                 armossrow, nppmossrow, &
                 peatdeprow, litrmsmossrow, Cmossmasrow, dmossrow, &
-                peatSoilCrow, pddrow, wetfrac_presrow, &
+                peatSoilCrow, pddrow, &
                 tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
                 tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &
                 tracerMossCMassrot, tracerMossLitrMassrot, &
@@ -2241,7 +2245,7 @@ contains
                 tltrrootgat, leaflitrgat, roottempgat, afrleafgat, &
                 afrstemgat, afrrootgat, wtstatusgat, ltstatusgat, &
                 burnfracgat, smfuncveggat, lucemcomgat, lucltringat, &
-                cproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, &
+                cproductgat, nproductgat, fproductdecompgat, nMineralNH4gat, nMineralNO3gat, nVeggat, nLittergat, nSoilgat, nLeafgat, nStemgat, nRootgat, &
                 fBNFgat, fNdepgat, fNfertgat, fNgasNonFiregat, fNgasFiregat, fNgasgat, fNnetmingat, fNOxgat, fNupgat, fNvegSoilgat, fN2ogat, &  ! Out (Primary)
                 cleafgat, cstemgat, crootgat, nppleafgat, nppstemgat, npprootgat, &
                 lucsocingat, lucemcomngat, lucltrinngat, lucsocinngat, nppveggat, dstcemls3gat, &
@@ -2264,7 +2268,7 @@ contains
                 re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
                 armossgat, nppmossgat, &
                 peatdepgat, litrmsmossgat, Cmossmasgat, dmossgat, &
-                peatSoilCgat, pddgat, wetfrac_presgat, &
+                peatSoilCgat, pddgat, &
                 tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
                 tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, &
                 tracerMossCMassgat, tracerMossLitrMassgat, &

@@ -195,7 +195,7 @@ When important changes occur, a tagged release is issued. Tagged releases are th
 of the model (although old taggaed releases might not function as HPC changes). The latest tagged release should
 always be functional and stable, and represents a reliable starting point for work.
     
-To find the latest tagged release, visit [CanESM5 repository on gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5). 
+To find the latest tagged release, visit [CanESM repository on gitlab](https://gitlab.science.gc.ca/CCCma/CanESM). 
 From the top horizontal menu bar, select 'repository'. Then from the secondary menu bar, select 'Tags'. The latest tagged
 release is listed at the top, with its commit number underneath. Use that for 'ver=' in the call to setup-canesm."
 

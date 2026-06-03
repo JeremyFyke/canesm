@@ -2,11 +2,13 @@
 stages:
     - init
     - lint
+    - imsi-validate-syntax
+    - imsi-validate-exps
     - setup
     - build
     - run
     - compare_outputs
-    - deploy     
+    - deploy
     - cleanup
 
 include:
@@ -18,31 +20,67 @@ include:
 #   We manually handle the repo cloning like this, so we can keep a persistent over
 #   the course of the run, and test merging easily there. Additionally, it means
 #   we only do git operations in the init stage. After that, each stage procedes
-#   using the already cloned code
+#   using the already cloned code 
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
-    SOURCE_REPO_STORAGE_DIR: '/home/$_USER/CanESM-CI-Repos' # _USER has to be set in the repo CI/CD settings
+    SOURCE_REPO_STORAGE_DIR: /home/$_USER/CanESM-CI-Repos
+    BRANCH_DEFAULT: 'develop_canesm'
+    IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
+    PROJECT_SPACE: "CCCma/CanESM"
+
+.common_trigger_rules: &common_trigger_rules
+    # run if pushing directly to the central repo, this branch
+    - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+      when: on_success
+
+    # run when triggered via web browser
+    - if: $CI_PIPELINE_SOURCE == 'web'
+      when: on_success
+
+    # do not run if merge request is in draft state
+    # - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TITLE =~ /^Draft:/'
+    #   when: never
+
+    # run on merge request, as long as not in Draft
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+      when: on_success
+
 
 # Setup the source repository
 init:
     stage: init
-    script:
-        - rm -rf ci_log* # first clean old pipeline ci logs
-        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
-        - git clone $CI_REPOSITORY_URL $REPO_PATH
-        - cd $REPO_PATH
-        - git checkout $CI_COMMIT_SHA
-        - git submodule update --init --recursive
-        - source ./tests/ci/init-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+    script: |
+        # This cleanup doesn't work quite as intended, as it only cleans the builds/<tag>/0 directory... need to think on how to do this for all dirs and if we want it always done 
+        # This also removes answer files, so if we want to preserve the convenience of the copy+paste step in the CI logs (for updating answers), we need to not do this. 
+        # rm -rf ci_log* # first clean old pipeline ci logs 
+        REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        if [ -d "$REPO_PATH" ]; then
+            rm -rf "$REPO_PATH"
+        fi 
+        if [[ -n "$CI_MERGE_REQUEST_SOURCE_PROJECT_URL" ]]; then
+            echo "Pipeline is running for a fork. Cloning source project:"
+            echo "  $CI_MERGE_REQUEST_SOURCE_PROJECT_URL"
+            git clone $CI_MERGE_REQUEST_SOURCE_PROJECT_URL $REPO_PATH
+        else
+            echo "Pipeline is running inside CCCma/CanESM. Cloning main repo."
+            git clone $CI_REPOSITORY_URL $REPO_PATH
+        fi
+        cd $REPO_PATH
+        git checkout $CI_COMMIT_SHA
+        git submodule update --init --recursive
+        source ./tests/ci/init-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt 1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt 
     artifacts:
         when: always
         paths:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
     rules: 
-        - if: $CI_COMMIT_BRANCH == 'develop_canesm'
-        - if: $CI_COMMIT_TAG 
-
+        - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
+        - if: $CI_PIPELINE_SOURCE == 'web'
+        - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+    
 # Make sure CanAM passes linter standards
 lint:
     stage: lint
@@ -50,9 +88,27 @@ lint:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
         - source ./tests/ci/lint-ci
-    only:
-        - develop_canesm
-        - triggers
+    rules: *common_trigger_rules
+    allow_failure: true
+
+imsi-validate-syntax:
+    # runs basic syntax imsi validation 
+    stage: imsi-validate-syntax
+    script: |
+        # define repo path
+        REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        # use the latest imsi binary under scrd102
+        ${IMSI_BIN} validate --imsi-config-path=${REPO_PATH}/imsi-config syntax
+    rules: *common_trigger_rules
+
+imsi-validate-exps:
+    # runs experiment/model imsi validation 
+    stage: imsi-validate-exps
+    script:
+        - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
+        - cd $REPO_PATH
+        - source ./tests/ci/imsi-validate-exps
+    rules: *common_trigger_rules
 
 # template for setting up test runs
 .setup_template: &setup_definition
@@ -60,16 +116,14 @@ lint:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/setup-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+        - source ./tests/ci/setup-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt 1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt 
     artifacts:
         when: always
         paths:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
-    only:
-        - develop_canesm
-        - triggers
-
+    rules: *common_trigger_rules
 
 # template for building the executables
 .build_template: &build_definition
@@ -77,16 +131,15 @@ lint:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/build-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+        - source ./tests/ci/build-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt 1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
     artifacts:
         when: always
         paths:
             - ci_logs_compilation_logs_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
-    only:
-        - develop_canesm
-        - triggers
+    rules: *common_trigger_rules
 
 # template for running the model
 .run_template: &run_definition
@@ -94,16 +147,15 @@ lint:
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/run-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+        - source ./tests/ci/run-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt  1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
     artifacts:
         when: always
         paths:
             - ci_logs_run_output_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
-    only:
-        - develop_canesm
-        - triggers
+    rules: *common_trigger_rules
 
 # template for comparing answers
 .compare_answers_template: &compare_answers_definition
@@ -118,334 +170,199 @@ lint:
             - ci_logs_run_answers_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
         expire_in: 1 week
-    only:
-        - develop_canesm
-        - triggers
+    rules: *common_trigger_rules
     allow_failure: true
 
 # clean up job
-clean_up:
+.clean_up_template: &clean_up_template
     stage: cleanup
     script:
         - REPO_PATH=${SOURCE_REPO_STORAGE_DIR}/ci-${CI_COMMIT_SHA:0:7}-CanESM-Repo
         - cd $REPO_PATH
-        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+        - source ./tests/ci/cleanup-ci 2> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt 1> ${CI_PROJECT_DIR}/ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
     artifacts:
         when: always
         paths:
             - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stderr.txt
+            - ci_log_${CI_JOB_NAME}_${CI_COMMIT_SHA:0:7}_stdout.txt
         expire_in: 1 week
-    only:
-        - develop_canesm
-        - triggers
+
+clean_up_on_success:
+    <<: *clean_up_template
+    rules: 
+      - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
+        when: on_success
+      - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        when: on_success
+      - if: $CI_PIPELINE_SOURCE == 'web'
+        when: on_success
+      - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+        when: on_success
+
+clean_up_on_failure:
+    <<: *clean_up_template
+    rules: 
+      - if: $CI_COMMIT_TAG && $CI_PROJECT_PATH == $PROJECT_SPACE
+        when: on_failure
+      - if: $CI_COMMIT_BRANCH == $BRANCH_DEFAULT
+        when: on_failure
+      - if: $CI_PIPELINE_SOURCE == 'web'
+        when: on_failure
+      - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+        when: on_failure
+
+#~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-cmip6-PICONTROL TEST
+#~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-cmip6-piControl_config_template: &CanESM-cmip6-piControl_config
+    variables:
+        IDENTIFIER: cm6-pict
+        IMSI_MODEL: CanESM6-0-MR_p1
+        IMSI_EXP: CanESM6-0-MR_ci-cmip6-piControl
+        IMSI_CI_DURATION: 7days
+
+setup-CanESM-cmip6-piControl:
+    <<: *CanESM-cmip6-piControl_config
+    <<: *setup_definition
+
+build-CanESM-cmip6-piControl:
+    <<: *CanESM-cmip6-piControl_config
+    <<: *build_definition
+
+run-CanESM-cmip6-piControl:
+    <<: *CanESM-cmip6-piControl_config
+    <<: *run_definition
+
+comp-ans-CanESM-cmip6-piControl:
+    <<: *CanESM-cmip6-piControl_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-cmip6-HISTORICAL TEST
+#~~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-cmip6-historical_config_template: &CanESM-cmip6-historical_config
+    variables:
+        IDENTIFIER: cm6-hist
+        IMSI_MODEL: CanESM6-0-MR_p1
+        IMSI_EXP: CanESM6-0-MR_ci-cmip6-historical
+        IMSI_CI_DURATION: 7days
+
+setup-CanESM-cmip6-historical:
+    <<: *CanESM-cmip6-historical_config
+    <<: *setup_definition
+
+build-CanESM-cmip6-historical:
+    <<: *CanESM-cmip6-historical_config
+    <<: *build_definition
+
+run-CanESM-cmip6-historical:
+    <<: *CanESM-cmip6-historical_config
+    <<: *run_definition
+
+comp-ans-CanESM-cmip6-historical:
+    <<: *CanESM-cmip6-historical_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~
+# CanAM-cmip6-amip TEST
+#~~~~~~~~~~~~~~~~
+.CanAM-cmip6-amip_config_template: &CanAM-cmip6-amip_config
+    variables:
+        IDENTIFIER: cm6-amip
+        IMSI_MODEL: CanAM6-0-MR_p1
+        IMSI_EXP: CanAM6-0-MR_ci-cmip6-amip
+        IMSI_CI_DURATION: 7days
+
+setup-CanAM-cmip6-amip:
+    <<: *CanAM-cmip6-amip_config
+    <<: *setup_definition
+
+build-CanAM-cmip6-amip:
+    <<: *CanAM-cmip6-amip_config
+    <<: *build_definition
+
+run-CanAM-cmip6-amip:
+    <<: *CanAM-cmip6-amip_config
+    <<: *run_definition
+
+comp-ans-CanAM-cmip6-amip:
+    <<: *CanAM-cmip6-amip_config
+    <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~
-# ESM-PICONTROL TEST
+# CanNEMO-cmip6-omip1 TEST
 #~~~~~~~~~~~~~~~~~~~~
-.ESM-piControl_config_template: &ESM-piControl_config
+.CanNEMO-cmip6-omip1_config_template: &CanNEMO-cmip6-omip1_config
     variables:
-        IDENTIFIER: pict
-        RUN_CONFIG: ESM
-        RUNMODE: NEMO-AGCM-pi
-        START_YEAR: 6000
-        RESTART_RUNID: esm53-p53-b2
-        RESTART_BRANCH_TIME: 1000_m12
+        IDENTIFIER: c6-omip1
+        IMSI_MODEL: CanNEMO6-0-MR_p1
+        IMSI_EXP: CanNEMO6-0-MR_ci-cmip6-omip1
+        IMSI_CI_DURATION: 7days
 
-setup-ESM-piControl:
-    <<: *ESM-piControl_config
+setup-CanNEMO-cmip6-omip1:
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *setup_definition
 
-build-ESM-piControl:
-    <<: *ESM-piControl_config
+build-CanNEMO-cmip6-omip1:
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *build_definition
 
-run-ESM-piControl:
-    <<: *ESM-piControl_config
+run-CanNEMO-cmip6-omip1:
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *run_definition
 
-comp-ans-ESM-piControl:
-    <<: *ESM-piControl_config
+comp-ans-CanNEMO-cmip6-omip1:
+    <<: *CanNEMO-cmip6-omip1_config
     <<: *compare_answers_definition
 
-#~~~~~~~~~~~~~~~~~~~~~
-# ESM-HISTORICAL TEST
-#~~~~~~~~~~~~~~~~~~~~~
-.ESM-historical_config_template: &ESM-historical_config
-   variables:
-       IDENTIFIER: hist
-       RUN_CONFIG: ESM
-       RUNMODE: NEMO-AGCM-hist
-       START_YEAR: 1850
-       RESTART_RUNID: esm53-p53-b2
-       RESTART_BRANCH_TIME: 1000_m12
-
-setup-ESM-historical:
-   <<: *ESM-historical_config
-   <<: *setup_definition
-
-build-ESM-historical:
-   <<: *ESM-historical_config
-   <<: *build_definition
-
-run-ESM-historical:
-   <<: *ESM-historical_config
-   <<: *run_definition
-
-comp-ans-ESM-historical:
-   <<: *ESM-historical_config
-   <<: *compare_answers_definition
-
-
-#~~~~~~~~~~~~~~~~~~~~~
-# ESM-1ppy TEST
-#~~~~~~~~~~~~~~~~~~~~~
-.ESM-1ppy_config_template: &ESM-1ppy_config
-   variables:
-       IDENTIFIER: 1ppy
-       RUN_CONFIG: ESM
-       RUNMODE: NEMO-AGCM-1ppy
-       START_YEAR: 1850
-       RESTART_RUNID: esm53-p53-b2
-       RESTART_BRANCH_TIME: 1000_m12
-
-setup-ESM-1ppy:
-   <<: *ESM-1ppy_config
-   <<: *setup_definition
-
-build-ESM-1ppy:
-   <<: *ESM-1ppy_config
-   <<: *build_definition
-
-run-ESM-1ppy:
-   <<: *ESM-1ppy_config
-   <<: *run_definition
-
-comp-ans-ESM-1ppy:
-   <<: *ESM-1ppy_config
-   <<: *compare_answers_definition
-
-
-#~~~~~~~~~~~~~~~~~~~~~
-# ESM-4xCO2 TEST
-#~~~~~~~~~~~~~~~~~~~~~
-.ESM-4xCO2_config_template: &ESM-4xCO2_config
-   variables:
-       IDENTIFIER: 4xco2
-       RUN_CONFIG: ESM
-       RUNMODE: NEMO-AGCM-4xCO2
-       START_YEAR: 1850
-       RESTART_RUNID: esm53-p53-b2
-       RESTART_BRANCH_TIME: 1000_m12
-
-setup-ESM-4xCO2:
-   <<: *ESM-4xCO2_config
-   <<: *setup_definition
-
-build-ESM-4xCO2:
-   <<: *ESM-4xCO2_config
-   <<: *build_definition
-
-run-ESM-4xCO2:
-   <<: *ESM-4xCO2_config
-   <<: *run_definition
-
-comp-ans-ESM-4xCO2:
-   <<: *ESM-4xCO2_config
-   <<: *compare_answers_definition
-
-#~~~~~~~~~~~~~~~~~~~~~
-# ESM-HISTORICAL TEST
-#~~~~~~~~~~~~~~~~~~~~~
-#.ESM-historical_config_template: &ESM-historical_config
-#    variables:
-#        IDENTIFIER: hist
-#        RUN_CONFIG: ESM
-#        RUNMODE: NEMO-AGCM-hist
-#        START_YEAR: 1850
-#        RESTART_RUNID: v510-pict
-#        RESTART_BRANCH_TIME: 5999_m12
-#
-#setup-ESM-historical:
-#    <<: *ESM-historical_config
-#    <<: *setup_definition
-#
-#build-ESM-historical:
-#    <<: *ESM-historical_config
-#    <<: *build_definition
-#
-#run-ESM-historical:
-#    <<: *ESM-historical_config
-#    <<: *run_definition
-#
-#comp-ans-ESM-historical:
-#    <<: *ESM-historical_config
-#    <<: *compare_answers_definition
-
-#~~~~~~~~~~~~~~~~~
-# ESM-SSP585 TEST
-#~~~~~~~~~~~~~~~~~
-#.ESM-ssp585_config_template: &ESM-ssp585_config
-#    variables:
-#        IDENTIFIER: ssp585
-#        RUN_CONFIG: ESM
-#        RUNMODE: NEMO-AGCM-ssp585
-#        START_YEAR: 2015
-#        RESTART_RUNID: esm53-a1-pi
-#        RESTART_BRANCH_TIME: 1000_m12
-#
-#setup-ESM-ssp585:
-#    <<: *ESM-ssp585_config
-#    <<: *setup_definition
-#
-#build-ESM-ssp585:
-#    <<: *ESM-ssp585_config
-#    <<: *build_definition
-#
-#run-ESM-ssp585:
-#    <<: *ESM-ssp585_config
-#    <<: *run_definition
-#
-#comp-ans-ESM-ssp585:
-#    <<: *ESM-ssp585_config
-#    <<: *compare_answers_definition
-
-#~~~~~~~~~~~~~~~~~~~~~
-# ESM-FCO2-HIST TEST
-#~~~~~~~~~~~~~~~~~~~~
-.ESM-fco2-hist_config_template: &ESM-fco2-hist_config
+#~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-cmip7-PICONTROL TEST
+#~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-cmip7-piControl_config_template: &CanESM-cmip7-piControl_config
     variables:
-        IDENTIFIER: fco2-hist
-        RUN_CONFIG: ESM
-        RUNMODE: NEMO-AGCM-hist-free-co2
-        START_YEAR: 1850
-        RESTART_RUNID: esm53-p53-b2
-        RESTART_BRANCH_TIME: 1000_m12
+        IDENTIFIER: cm7-pict
+        IMSI_MODEL: CanESM6-0-MR_p1
+        IMSI_EXP: CanESM6-0-MR_ci-cmip7-piControl
+        IMSI_CI_DURATION: 7days
 
-setup-ESM-fco2-hist:
-    <<: *ESM-fco2-hist_config
+setup-CanESM-cmip7-piControl:
+    <<: *CanESM-cmip7-piControl_config
     <<: *setup_definition
 
-build-ESM-fco2-hist:
-    <<: *ESM-fco2-hist_config
+build-CanESM-cmip7-piControl:
+    <<: *CanESM-cmip7-piControl_config
     <<: *build_definition
 
-run-ESM-fco2-hist:
-    <<: *ESM-fco2-hist_config
+run-CanESM-cmip7-piControl:
+    <<: *CanESM-cmip7-piControl_config
     <<: *run_definition
 
-comp-ans-ESM-fco2-hist:
-    <<: *ESM-fco2-hist_config
+comp-ans-CanESM-cmip7-piControl:
+    <<: *CanESM-cmip7-piControl_config
     <<: *compare_answers_definition
 
-#~~~~~~~~~~~~~~~~~~~~~
-# ESM-DCPP-ASSIM TEST
-#~~~~~~~~~~~~~~~~~~~~~
-#.ESM-dcpp-asm_config_template: &ESM-dcpp-asm_config
-#    variables:
-#        IDENTIFIER: dcpp-asm
-#        RUN_CONFIG: ESM
-#        RUNMODE: NEMO-AGCM-dcpp-assim
-#        START_YEAR: 1958
-#        RESTART_RUNID: v510-pict
-#        RESTART_BRANCH_TIME: 5999_m12
-#
-#setup-ESM-dcpp-asm:
-#    <<: *ESM-dcpp-asm_config
-#    <<: *setup_definition
-#
-#build-ESM-dcpp-asm:
-#    <<: *ESM-dcpp-asm_config
-#    <<: *build_definition
-#
-#run-ESM-dcpp-asm:
-#    <<: *ESM-dcpp-asm_config
-#    <<: *run_definition
-#
-#comp-ans-ESM-dcpp-asm:
-#    <<: *ESM-dcpp-asm_config
-#    <<: *compare_answers_definition
-
-#~~~~~~~~~~~~~~~
-# AMIP-DEV TEST
-#~~~~~~~~~~~~~~~
-.AMIP-dev_config_template: &AMIP-dev_config
+#~~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-cmip7-HISTORICAL TEST
+#~~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-cmip7-historical_config_template: &CanESM-cmip7-historical_config
     variables:
-        IDENTIFIER: adev
-        RUN_CONFIG: AMIP
-        RUNMODE: CanAM-Dev-2003-2008
-        START_YEAR: 2003
-        RESTART_RUNID: esm53-p53-b2
-        RESTART_BRANCH_TIME: 1000_m12
+        IDENTIFIER: cm7-hist
+        IMSI_MODEL: CanESM6-0-MR_p1
+        IMSI_EXP: CanESM6-0-MR_ci-cmip7-historical
+        IMSI_CI_DURATION: 7days
 
-setup-AMIP-dev:
-    <<: *AMIP-dev_config
+setup-CanESM-cmip7-historical:
+    <<: *CanESM-cmip7-historical_config
     <<: *setup_definition
 
-build-AMIP-dev:
-    <<: *AMIP-dev_config
+build-CanESM-cmip7-historical:
+    <<: *CanESM-cmip7-historical_config
     <<: *build_definition
 
-run-AMIP-dev:
-    <<: *AMIP-dev_config
+run-CanESM-cmip7-historical:
+    <<: *CanESM-cmip7-historical_config
     <<: *run_definition
 
-comp-ans-AMIP-dev:
-    <<: *AMIP-dev_config
+comp-ans-CanESM-cmip7-historical:
+    <<: *CanESM-cmip7-historical_config
     <<: *compare_answers_definition
-
-#~~~~~~~~~~~~~~~~~~
-# AMIP-MAMDEV TEST
-#~~~~~~~~~~~~~~~~~~
-#.AMIP-mamdev_config_template: &AMIP-mamdev_config
-#    variables:
-#        IDENTIFIER: mamadev
-#        RUN_CONFIG: AMIP
-#        RUNMODE: CanAM-MAM-Dev-2003-2008
-#        START_YEAR: 2003
-#        RESTART_RUNID: maminit-v510-26d1
-#        RESTART_BRANCH_TIME: 0001_m12
-#
-#setup-AMIP-mamdev:
-#    <<: *AMIP-mamdev_config
-#    <<: *setup_definition
-#
-#build-AMIP-mamdev:
-#    <<: *AMIP-mamdev_config
-#    <<: *build_definition
-#
-#run-AMIP-mamdev:
-#    <<: *AMIP-mamdev_config
-#    <<: *run_definition
-#
-#comp-ans-AMIP-mamdev:
-#    <<: *AMIP-mamdev_config
-#    <<: *compare_answers_definition
-
-#~~~~~~~~~~~
-# OMIP TEST
-#~~~~~~~~~~~
-.OMIP_config_template: &OMIP_config
-    variables:
-        IDENTIFIER: omip
-        RUN_CONFIG: OMIP
-        RUNMODE: OMIP1
-        START_YEAR: 1700
-        RESTART_RUNID: omip1-nemo4.2
-        RESTART_BRANCH_TIME: 1700_m12
-
-setup-OMIP:
-    <<: *OMIP_config
-    <<: *setup_definition
-
-build-OMIP:
-    <<: *OMIP_config
-    <<: *build_definition
-
-run-OMIP:
-    <<: *OMIP_config
-    <<: *run_definition
-
-comp-ans-OMIP:
-    <<: *OMIP_config
-    <<: *compare_answers_definition
-

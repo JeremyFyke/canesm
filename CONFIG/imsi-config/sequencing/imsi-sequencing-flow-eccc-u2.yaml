@@ -15,14 +15,14 @@ common_directives:
     - -j oe
     - -W umask=022
     - -l walltime=03:00:00
-    - -lplace=scatter -lselect=1:ncpus=80:mpiprocs=80:ompthreads=1:mem=433gb
+    - -lplace=scatter -lselect=5:ncpus=80:mpiprocs=80:ompthreads=1:mem=433gb
   esm_directives: &esm_directives
     - -S /bin/bash
     - -q development
     - -j oe
     - -W umask=022
     - -l walltime=03:00:00
-    - -lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb
+    - -lplace=scatter -lselect=7:ncpus=80:mpiprocs=80:ompthreads=1:mem=432gb
   postproc_pbs_directives: &postproc_directives
     - -l walltime=03:00:00
     - -l select=1:mem=100GB
@@ -30,33 +30,6 @@ common_directives:
     - -W umask=022
 
 common_model_run_commands:
-  # the "split job" ESM flow include the "nodefile hack" in the model
-  # run command (a workaround for using maestro/ord_soumet to specify
-  # the number of omp threads/mpi procs)
-  esm_split_model_run_commands: &esm_split_model_run_commands |
-    # determine number of MPI processes for AGCM/coupler:
-    AGCM_COUPLER_MPI_PROCS=$((CanAM_MPIPROCS + CanCPL_MPIPROCS))
-    NUM_MPI_PROCS=$AGCM_COUPLER_MPI_PROCS
-
-    # remove entries from the PBS_NODEFILE (by producing a new one)
-    # that correspond to the first node such that we only have NUM_MPI_PROCS
-    # available on it
-    for node in $(sort -u $PBS_NODEFILE); do
-      for i in $(seq $NUM_MPI_PROCS); do
-        echo $node >> $PWD/pbs_nodefile.$PBS_JOBID
-      done
-      # after the first node, reset the number of mpi procs to the allowed number
-      if (( NUM_MPI_PROCS == AGCM_COUPLER_MPI_PROCS )); then
-        NUM_MPI_PROCS=80
-      fi
-    done
-    # ensure that the updated nodefile is used
-    export PBS_NODEFILE=$PWD/pbs_nodefile.$PBS_JOBID
-
-    mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-          -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
-          -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \
-          -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
   esm_model_run_command: &esm_model_run_command |
     mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
            -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
@@ -64,8 +37,7 @@ common_model_run_commands:
            -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
   amip_model_run_command: &amip_model_run_command |
     mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
-           -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
-           -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC}
+           -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
   omip_model_run_command: &omip_model_run_command |
     mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \
             -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
@@ -80,16 +52,25 @@ sequencing:
           resources:
             machine: robert
             queue: development
-            model_run_commands: *esm_split_model_run_commands
+            model_run_commands: *esm_model_run_command
         rebuild_agcm_tiles:
           resources:
             <<: *ppp6_resources
         rebuild_ocean_tiles:
           resources:
             <<: *ppp6_resources
-            wallclock: '240'
+            wallclock: '60'
+        convert_agcm_data_format:
+          resources:
+            <<: *ppp6_resources
+        regrid_fst2nc:
+          resources:
+            <<: *ppp6_resources
         agcm_runtime_diag:
-         resources:
+          resources:
+            <<: *ppp6_resources
+        canproc_runtime_diag:
+          resources:
             <<: *ppp6_resources
         ocean_runtime_diag:
           resources:
@@ -106,7 +87,13 @@ sequencing:
         split_ocean_files:
           resources:
             <<: *ppp6_resources
+        canproc_diag:
+          resources:
+            <<: *ppp6_resources
         netcdf_conv:
+          resources:
+            <<: *ppp6_resources
+        cmorization:
           resources:
             <<: *ppp6_resources
         archive_data:
@@ -156,7 +143,16 @@ sequencing:
         rebuild_agcm_tiles:
           resources:
             <<: *ppp6_resources
+        convert_agcm_data_format:
+          resources:
+            <<: *ppp6_resources
+        regrid_fst2nc:
+          resources:
+            <<: *ppp6_resources
         agcm_runtime_diag:
+          resources:
+            <<: *ppp6_resources
+        canproc_runtime_diag:
           resources:
             <<: *ppp6_resources
         agcm_diag:
@@ -165,7 +161,13 @@ sequencing:
         split_agcm_files:
           resources:
             <<: *ppp6_resources
+        canproc_diag:
+          resources:
+            <<: *ppp6_resources
         netcdf_conv:
+          resources:
+            <<: *ppp6_resources
+        cmorization:
           resources:
             <<: *ppp6_resources
         archive_data:
@@ -195,26 +197,78 @@ sequencing:
       jobs:
         model:
           resources:
+            <<: *ppp6_resources
             model_run_commands: *amip_model_run_command
-            machine: ppp6
-            memory: 130GB
+            memory: 433GB
             wallclock: '180'
             processors: '80'
-            queue: development
             directives: *amip_directives
         postproc:
           resources:
-            machine: ppp6
+            <<: *ppp6_resources
             processors: '12'
             memory: 72GB
             wallclock: '180'
-            queue: development
             directives: *postproc_directives
 
     cannemo_split_job_flow-hall6:
       inherits_from: cannemo_split_job_flow
       base_flow: cannemo_split_job_flow
       jobs:
+        model_run:
+          resources:
+            memory: 634GB
+            processors: '317'
+            model_run_commands: *omip_model_run_command
+            machine: robert
+            queue: development
+        rebuild_ocean_tiles:
+          resources:
+            <<: *ppp6_resources
+        canproc_runtime_diag:
+          resources:
+            <<: *ppp6_resources
+        ocean_runtime_diag:
+          resources:
+            <<: *ppp6_resources
+        ocean_diag:
+          resources:
+            <<: *ppp6_resources
+        split_ocean_files:
+          resources:
+            <<: *ppp6_resources
+        canproc_diag:
+          resources:
+            <<: *ppp6_resources
+        netcdf_conv:
+          resources:
+            <<: *ppp6_resources
+        archive_data:
+          resources:
+            <<: *ppp6_resources
+        clean_run_files:
+          resources:
+            <<: *ppp6_resources
+        netcdf_concat:
+          resources:
+            <<: *ppp6_resources
+        clean_exp_workspace:
+          resources:
+            <<: *ppp6_resources
+        clean_loop_files:
+          resources:
+            <<: *ppp6_resources
+
+    cannemo_dada_split_job_flow-hall6:
+      inherits_from: cannemo_split_job_flow-hall6
+      base_flow: cannemo_dada_split_job_flow
+      jobs:
+        dada_wait:
+          resources:
+            <<: *ppp6_resources
+        dada_run_prep:
+          resources:
+            <<: *ppp6_resources
         model_run:
           resources:
             model_run_commands: *omip_model_run_command
@@ -256,7 +310,7 @@ sequencing:
       jobs:
         model_run:
           resources:
-            model_run_commands: *esm_split_model_run_commands
+            model_run_commands: *esm_model_run_command
             machine: underhill
             queue: development
         rebuild_agcm_tiles:
@@ -265,8 +319,17 @@ sequencing:
         rebuild_ocean_tiles:
           resources:
             <<: *ppp5_resources
-            wallclock: '240'
+            wallclock: '60'
+        convert_agcm_data_format:
+          resources:
+            <<: *ppp5_resources
+        regrid_fst2nc:
+          resources:
+            <<: *ppp5_resources
         agcm_runtime_diag:
+          resources:
+            <<: *ppp5_resources
+        canproc_runtime_diag:
           resources:
             <<: *ppp5_resources
         ocean_runtime_diag:
@@ -284,7 +347,13 @@ sequencing:
         split_ocean_files:
           resources:
             <<: *ppp5_resources
+        canproc_diag:
+          resources:
+            <<: *ppp5_resources
         netcdf_conv:
+          resources:
+            <<: *ppp5_resources
+        cmorization:
           resources:
             <<: *ppp5_resources
         archive_data:
@@ -316,11 +385,10 @@ sequencing:
             directives: *esm_directives
         postproc:
           resources:
-            machine: ppp5
+            <<: *ppp5_resources
             processors: '12'
             memory: 72GB
             wallclock: '180'
-            queue: development
             directives: *postproc_directives
 
     canam_split_job_flow-hall5:
@@ -335,7 +403,16 @@ sequencing:
         rebuild_agcm_tiles:
           resources:
             <<: *ppp5_resources
+        convert_agcm_data_format:
+          resources:
+            <<: *ppp5_resources
+        regrid_fst2nc:
+          resources:
+            <<: *ppp5_resources
         agcm_runtime_diag:
+          resources:
+            <<: *ppp5_resources
+        canproc_runtime_diag:
           resources:
             <<: *ppp5_resources
         agcm_diag:
@@ -344,7 +421,13 @@ sequencing:
         split_agcm_files:
           resources:
             <<: *ppp5_resources
+        canproc_diag:
+          resources:
+            <<: *ppp5_resources
         netcdf_conv:
+          resources:
+            <<: *ppp5_resources
+        cmorization:
           resources:
             <<: *ppp5_resources
         archive_data:
@@ -376,7 +459,7 @@ sequencing:
           resources:
             model_run_commands: *amip_model_run_command
             <<: *ppp5_resources
-            memory: 130GB
+            memory: 433GB
             wallclock: '180'
             processors: '80'
             directives: *amip_directives
@@ -392,6 +475,60 @@ sequencing:
       inherits_from: cannemo_split_job_flow
       base_flow: cannemo_split_job_flow
       jobs:
+        model_run:
+          resources:
+            memory: 634GB
+            processors: '317'
+            model_run_commands: *omip_model_run_command
+            machine: underhill
+            queue: development
+        rebuild_ocean_tiles:
+          resources:
+            <<: *ppp5_resources
+        canproc_runtime_diag:
+          resources:
+            <<: *ppp5_resources
+        ocean_runtime_diag:
+          resources:
+            <<: *ppp5_resources
+        ocean_diag:
+          resources:
+            <<: *ppp5_resources
+        split_ocean_files:
+          resources:
+            <<: *ppp5_resources
+        canproc_diag:
+          resources:
+            <<: *ppp5_resources
+        netcdf_conv:
+          resources:
+            <<: *ppp5_resources
+        archive_data:
+          resources:
+            <<: *ppp5_resources
+        clean_run_files:
+          resources:
+            <<: *ppp5_resources
+        netcdf_concat:
+          resources:
+            <<: *ppp5_resources
+        clean_exp_workspace:
+          resources:
+            <<: *ppp5_resources
+        clean_loop_files:
+          resources:
+            <<: *ppp5_resources
+
+    cannemo_dada_split_job_flow-hall5:
+      inherits_from: cannemo_split_job_flow-hall5
+      base_flow: cannemo_dada_split_job_flow
+      jobs:
+        dada_wait:
+          resources:
+            <<: *ppp5_resources
+        dada_run_prep:
+          resources:
+            <<: *ppp5_resources
         model_run:
           resources:
             model_run_commands: *omip_model_run_command
@@ -427,3 +564,4 @@ sequencing:
         clean_loop_files:
           resources:
             <<: *ppp5_resources
+

@@ -1,0 +1,42 @@
+experiments:
+  CanNEMO6-0-HR_OCN-CanESM5-piControl:
+    description: 'CCCma CanESM5-piControl forcing experiment for CanESM6, high resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
+    experiment_id: ocn-canesm5-picontol
+    inherits_from: 'CanNEMO6-0-MR_OCN-CanESM5-piControl'
+    supported_models:
+      - CanNEMO6-0-HR_p1
+    components:
+      CanNEMO:
+        input_files:
+          uwnd_yCurrentYear.nc: urdy_eorca025_uas_canesm5_pi_of_y\${forcing_year}.nc
+          uwnd_yNextYear.nc: urdy_eorca025_uas_canesm5_pi_of_y\${forcing_year_plus1}.nc
+          uwnd_yPrevYear.nc: urdy_eorca025_uas_canesm5_pi_of_y\${forcing_year_minus1}.nc
+          vwnd_yCurrentYear.nc: urdy_eorca025_vas_canesm5_pi_of_y\${forcing_year}.nc
+          vwnd_yNextYear.nc: urdy_eorca025_vas_canesm5_pi_of_y\${forcing_year_plus1}.nc
+          vwnd_yPrevYear.nc: urdy_eorca025_vas_canesm5_pi_of_y\${forcing_year_minus1}.nc
+          qsr_yCurrentYear.nc: urdy_eorca025_rsds_canesm5_pi_of_y\${forcing_year}.nc
+          qsr_yNextYear.nc: urdy_eorca025_rsds_canesm5_pi_of_y\${forcing_year_plus1}.nc
+          qsr_yPrevYear.nc: urdy_eorca025_rsds_canesm5_pi_of_y\${forcing_year_minus1}.nc
+          qlw_yCurrentYear.nc: urdy_eorca025_rlds_canesm5_pi_of_y\${forcing_year}.nc
+          qlw_yNextYear.nc: urdy_eorca025_rlds_canesm5_pi_of_y\${forcing_year_plus1}.nc
+          qlw_yPrevYear.nc: urdy_eorca025_rlds_canesm5_pi_of_y\${forcing_year_minus1}.nc
+          tair_yCurrentYear.nc: urdy_eorca025_tas_canesm5_pi_of_y\${forcing_year}.nc
+          tair_yNextYear.nc: urdy_eorca025_tas_canesm5_pi_of_y\${forcing_year_plus1}.nc
+          tair_yPrevYear.nc: urdy_eorca025_tas_canesm5_pi_of_y\${forcing_year_minus1}.nc
+          humi_yCurrentYear.nc: urdy_eorca025_huss_canesm5_pi_of_y\${forcing_year}.nc
+          humi_yNextYear.nc: urdy_eorca025_huss_canesm5_pi_of_y\${forcing_year_plus1}.nc
+          humi_yPrevYear.nc: urdy_eorca025_huss_canesm5_pi_of_y\${forcing_year_minus1}.nc
+          precip_yCurrentYear.nc: urdy_eorca025_pr_canesm5_pi_of_y\${forcing_year}.nc
+          precip_yNextYear.nc: urdy_eorca025_pr_canesm5_pi_of_y\${forcing_year_plus1}.nc
+          precip_yPrevYear.nc: urdy_eorca025_pr_canesm5_pi_of_y\${forcing_year_minus1}.nc
+          snow_yCurrentYear.nc: urdy_eorca025_prsn_canesm5_pi_of_y\${forcing_year}.nc
+          snow_yNextYear.nc: urdy_eorca025_prsn_canesm5_pi_of_y\${forcing_year_plus1}.nc
+          snow_yPrevYear.nc: urdy_eorca025_prsn_canesm5_pi_of_y\${forcing_year_minus1}.nc
+          apr_yCurrentYear.nc: urdy_eorca025_psl_canesm5_pi_of_y\${forcing_year}.nc
+          apr_yNextYear.nc: urdy_eorca025_psl_canesm5_pi_of_y\${forcing_year_plus1}.nc
+          apr_yPrevYear.nc: urdy_eorca025_psl_canesm5_pi_of_y\${forcing_year_minus1}.nc
+          slp_yCurrentYear.nc: urdy_eorca025_psl_canesm5_pi_of_y\${forcing_year}.nc
+          slp_yNextYear.nc: urdy_eorca025_psl_canesm5_pi_of_y\${forcing_year_plus1}.nc
+          slp_yPrevYear.nc: urdy_eorca025_psl_canesm5_pi_of_y\${forcing_year_minus1}.nc
+          runoffs.nc: friver_1m_rodepth_canesm5-eorca025_pi_r1i1p2f1_gn_clim_6501-6600.nc
+          sss_data.nc: urgs_eorca025_sss_1m_canesm5_pi_nomask_blacksea_mod.nc

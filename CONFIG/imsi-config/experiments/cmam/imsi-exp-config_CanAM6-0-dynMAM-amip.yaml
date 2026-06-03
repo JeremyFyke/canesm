@@ -1,0 +1,73 @@
+experiments:
+  CanAM6-0-dynMAM-amip:
+    description: 'Basic transient amip-like experiment for dynamical Middle Atmosphere Model (MAM; L80, medium-resolution CanESM6, 5.3 atmospheric physics)'
+    experiment_id: amip
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    model_type: AMIP
+    inherits_from: ''
+    start_time: '2003'
+    end_time: '2008'
+    parent_runid: c6a1-amip-dyn-init
+    parent_branch_time: 2002_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
+    supported_models:
+      - CanAM6-0-CMAM_p1
+    postproc_profile: postproc_cmam_amip
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              conc_ozone_scn_mode: -1
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              vtau_scn_mode: -1
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+            phys_options:
+              with_solvar: .true.
+            phys_parm:
+              pp_rdm_num_pert: 6
+            freq_cfgs:
+              isbeg: 86400
+          classic_settings:
+            job_options:
+              transientPOPD: .true.
+              transientDEP: .true.
+              transientFER: .true.
+          gem_settings.nml:
+            out:
+              Out3_postproc_fact: 120
+            canam_gem_cfgs:
+              cplocn_l: .false.
+        resources:
+          mpiprocs: 240
+        env_params:
+          GEM_NPEX: 15
+          GEM_NPEY: 8
+          cpl_bc_to_gem: .false.
+          amip_bc_mode: -1
+        input_files:
+          aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
+          albedo_table: albtable_snow_ghg
+          amip_bc_inputs: amipbc_\${job_start_YYYY}.rpn
+            #gemdyn_init_file: era5_6hr_\${job_start_YYYY}0101.rpn
+          gemdyn_init_file: mam_961w_init_dyn.\${job_start_YYYY}0101.fst
+          landcover_inputs: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_\${job_start_YYYY}.fst
+          landcover_inputs_next_year: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_$(( job_start_YYYY + 1 )).fst
+          n_deposition_inputs: rlg_n_deposition_input4mips_cmip6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
+          n_fertilizer_inputs: rlg_n_fertilizer_luh2_v2h_cmip6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
+          ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_\${job_start_YYYY}.fst
+          population_density_inputs: population_histsoc_annual_\${job_start_YYYY}.fst
+          solvar_inputs: varsolar
+          vtau_inputs: canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst

@@ -1,0 +1,20 @@
+experiments:
+  CanNEMO6-0-HR_cccma-DADA:
+    description: 'CCCma ocean-only experiment, high resolution. Atmospheric forcing is derived at run time from an existing CanESM run.'
+    inherits_from: 'CanNEMO6-0-MR_cccma-DADA'
+    supported_models:
+      - CanNEMO6-0-HR_p1
+    components:
+      CanNEMO:
+        namelists:
+          namelist_cfg:
+            namsbc_rnf:
+              sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .true.    ,
+                .true. , ''yearly''  , '''', '''', '''''
+        input_files:
+            dada_ic_template.nc: urdy_eorca025_omip1_ic.nc
+            weights_bil.nc: joi_weights_bil_canam-2-eorca025.nc
+            weights_bic.nc: joi_weights_bic_canam-2-eorca025.nc
+        forcing:
+          atmos_forcing:
+            dada_river_remap: runoff_riv_mask_0.5_corev2_eorca025_rodepth_clim_1948-2009.nc

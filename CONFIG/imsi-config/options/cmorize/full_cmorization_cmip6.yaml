@@ -1,0 +1,52 @@
+components:
+  CanAM:
+    namelists:
+      gem_settings.nml:
+        out:
+          Out3_close_interval_S: '3h'
+postproc:
+  canam_diagnostics:
+    diag2ts_suffix_list: gp zp tp dx dsd ds dp dd 6h 3h
+    canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh daily_cmip6.sh 
+      xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh 
+      gwdiag_cmip6.sh cosp4_monthly.sh cleanall.sh
+    full_cmorization: 'on'
+  file_handling:
+    lists:
+      canesm_dump_diag_suffix_list_agcm:
+        - gp
+        - xp
+        - zp
+        - tp
+        - dx
+        - dsd
+        - ds
+        - dp 
+        - dd
+        - 6h 
+        - 3h
+      mdeleteDIAG_suffix_list_agcm:
+        - gp
+        - xp
+        - zp
+        - tp
+        - dx
+        - dsd
+        - ds
+        - dp 
+        - dd
+        - 6h 
+        - 3h
+  netcdf_conversion:
+    ncconv_tabs2conv: fx Ofx Efx IfxAnt IfxGre AERday AERmon AERmonZ Amon CFday CFmon day |
+      Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon
+sequencing:
+  sequencing_flow:
+    jobs:
+      regrid_fst2nc:
+        resources:
+          memory: 192GB
+          processors: '24'
+      netcdf_conv:
+        resources:
+          memory: 80GB

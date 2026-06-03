@@ -349,12 +349,12 @@ classic rtd environment
 Work was recently done to add a ``python`` based rtd program for ``CLASSIC`` variables specifically. Nic Annau worked with Vivek and Luke Grant
 in order to integrate this into internal ``CanESM5.3`` and ``CanESM6.0`` versions - as these versions require a classic rtd environment.
 
-On ``eccc-u2`` this enviornment is currently provided as part of our centralized ``python`` `environments <https://gitlab.science.gc.ca/CanESM/Python_Envs>`_.
+On ``eccc-u2`` this enviornment is currently provided as part of our centralized ``python`` `environments <https://gitlab.science.gc.ca/CCCma/Python_Envs>`_.
 
 .. note::
 
    Due to the higher memory load of ``CanESM6.0``, extra work was done to reduce the memory footprint of the ``classic-rtd``
-   job. This is documented `here <https://gitlab.science.gc.ca/CanESM/CanESM5/-/issues/549>`_. As a result of this, there
+   job. This is documented `here <https://gitlab.science.gc.ca/CCCma/CanESM/-/issues/549>`_. As a result of this, there
    are differences between the ``develop_canesm`` (``CanESM5.3``) and ``v6.0_release`` (``CanESM6.0``) versions.
 
 .. note::
@@ -372,7 +372,7 @@ agcm diagnostic environment
 
 For ``CanESM6.0``, as of July '25, work is being done to integrate a new ``AGCM`` diagnostic pipeline, which involves
 the use of the new ``canesm-processor`` package. As such, we have installed a centralized environment for it - see
-`here <https://gitlab.science.gc.ca/CanESM/Python_Envs>`_ for details.
+`here <https://gitlab.science.gc.ca/CCCma/Python_Envs>`_ for details.
 
 .. note::
 
