@@ -28,13 +28,13 @@ experiments:
             gem_cfgs:
               phy_rstr_anydate_l: .true.
         input_files:
-          gemdyn_init_file: \${CANAMG_FORCINGS_DIR}/v6_a3/canam_init1850010100.rpn
+          gemdyn_init_file: canam_init1850010100.rpn
           aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-1850.fst
-          albedo_table: \${CANAMG_FORCINGS_DIR}/v6_a3/albtable_snow_ghg
-          landcover_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/land_cover/CLASSIC/LUH_HYDE_based_crop_area_adjusted_land_cover_ESA_CCI_CTEM_fractions_hist_1850.fst
-          n_deposition_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_deposition/hist/rlg_N_deposition_input4MIPs_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
-          n_fertilizer_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/n_fertilizer/hist/rlg_N_fertilizer_LUH2_v2h_CMIP6_hist_1850_2014_yinyang_nov_2024_1850.fst
+          albedo_table: albtable_snow_ghg
+          landcover_inputs: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_1850.fst
+          n_deposition_inputs: rlg_n_deposition_input4mips_cmip6_hist_1850_2014_yinyang_nov_2024_1850.fst
+          n_fertilizer_inputs: rlg_n_fertilizer_luh2_v2h_cmip6_hist_1850_2014_yinyang_nov_2024_1850.fst
           ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_1850.fst
-          population_density_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/population/population_histsoc_annual_1850.fst
-          solvar_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/varsolar
-          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_1850.fst
+          population_density_inputs: population_histsoc_annual_1850.fst
+          solvar_inputs: varsolar
+          vtau_inputs: canesm52_radiation_v1_yinyang_1850.fst
