@@ -67,6 +67,5 @@ machines:
         ncconv_user_table: cp4c_user_input.json
         ncconv_override_license: "^.*$"
         override_experiment_id: "cp4c-dev-exp"
-        override_activity_id: 'CP4C'
         ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
 
