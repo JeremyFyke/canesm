@@ -48,9 +48,21 @@ if [[ "$inner_loop_start_date" != "$run_start_date" ]]; then
     mod_nl namelist_top ln_rsttr 
 fi 
 
-# update counters
-run_start_date_with_space="${run_start_date//T/ }"  
-update_nemo_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} nemo_timestep=3600 ref_date=${run_start_date_with_space% *} namelist_file=namelist
+
+#~~~~~~~~~~~~~~~~~
+# Update counters
+#~~~~~~~~~~~~~~~~~
+# get nemo timestep info
+#	NOTE: we strip the trailing decimal place as its assumed this is
+#		in integer seconds. If this is not true, this will need to be revisited
+nemo_timestep=$( get_namelist_var rn_Dt namelist_cfg | sed 's/\.$//' )
+
+# counters
+update_nemo_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} \
+					 stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} \
+					 nemo_timestep=$nemo_timestep \
+					 namelist_file=namelist_cfg \
+					 ref_date=${run_start_date%%T*}
 
 # rename input files with "CurrentYear" token
 current_year_list=$(find . -name "*CurrentYear*")
