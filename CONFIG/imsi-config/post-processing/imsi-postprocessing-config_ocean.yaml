@@ -13,7 +13,7 @@ post-processing:
       nemo_basin_cmip6: urgs_eorca1_basin_cmip6.nc  # required in canesm_nemo_split.sh
       with_nemo_bgc_diag: 1     # offline biogeochemical diagnostics will be calculated
       with_nemo_time_series: 1  # include creation of Ocean time series files
-      with_merge_1y_nemo: 1     # with_merge_1y_nemo = 1 means to merge the sub-yearly outputs into a 1y file, 0 means do not merge the sub-yearly outputs
+      with_merge_chunk_nemo: 1     # with_merge_chunk_nemo = 1 means to Merge chunk files in a full file, 0 means do not merge the chunk outputs
     runtime_diagnostics: 
       with_rtd_nemo: 1    # include creation of NEMO RTD
       nemo_physical_rtd_exe: nemo_physical_rtd.exe
