@@ -160,6 +160,7 @@
   em_aerosol_bc_scn_mode = 99999
   em_aerosol_oc_scn_mode = 99999
   em_aerosol_sulf_scn_mode = 99999
+  em_ch4_scn_mode = 99999
 
   conc_ozone_scn_mode = 0
   em_co2_scn_mode = 0
@@ -212,6 +213,8 @@
 &phys_options
       ! Controls physics "packages" to use
       gas_chem = .false.                       ! Use gas phase chemistry (.true.) or not (.false.)
+      prognostic_ch4 = 0                       ! 0 is default prescribed CH4 concentrations. 1 is to use prognostic methane. 2 is to use 
+                                               ! default CH4, but to output its diagnostics and use a prog CH4 restart file (control exp).
       use_tke = .true.                         ! Use TKE boundary layer scheme (.true.) or standard boundary layer scheme (.false.)
       pla = .false.                            ! Use Piecewise Lognormal Approximation (PLA) for aerosols (.true.) or bulk scheme (.false.)
       pam = .false.                            ! Use PLA Aerosol Model (PAM) for aerosols (.true.) or bulk scheme (.false.)

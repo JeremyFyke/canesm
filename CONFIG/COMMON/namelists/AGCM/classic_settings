@@ -406,20 +406,96 @@ DELT = 1800.0,
   !ALWV(1:10)  = 0.25,0.23,0.21,0.20,0.19,0.18,0.17,0.16,0.15,0.14,
   !ALWV(11:20) = 0.13,0.12,0.11,0.10,0.09,0.08,0.07,0.06,0.05,0.04,
 
-  ALWV(1:10)  = 0.24,0.22,0.20,0.19,0.18,0.17,0.16,0.15,0.14,0.13,
-  ALWV(11:20) = 0.12,0.11,0.10,0.09,0.08,0.07,0.06,0.05,0.04,0.03,
+  ! Albedos for the visible wavelength of wet soil based on soil colour index
+  ALWV(1)  = 0.24
+  ALWV(2)  = .22
+  ALWV(3)  = 0.20
+  ALWV(4)  = 0.19
+  ALWV(5)  = 0.18
+  ALWV(6)  = 0.17
+  ALWV(7)  = 0.16
+  ALWV(8)  = 0.15
+  ALWV(9)  = 0.14
+  ALWV(10)  = 0.13
+  ALWV(11) = 0.12
+  ALWV(12) = 0.11
+  ALWV(13) = 0.10
+  ALWV(14) = 0.09
+  ALWV(15) = 0.08
+  ALWV(16) = 0.07
+  ALWV(17) = 0.06
+  ALWV(18) = 0.05
+  ALWV(19) = 0.04
+  ALWV(20) = 0.03
 
-  ALWN(1:10)  = 0.50,0.46,0.42,0.40,0.38,0.36,0.34,0.32,0.30,0.28,
-  ALWN(11:20) = 0.26,0.24,0.22,0.20,0.18,0.16,0.14,0.12,0.10,0.08,
+  ! Albedos for the near-infrared wavelength of wet soil based on soil colour index
+  ALWN(1)  = 0.50
+  ALWN(2)  = 0.46
+  ALWN(3)  = 0.42
+  ALWN(4)  = 0.40
+  ALWN(5)  = 0.38
+  ALWN(6)  = 0.36
+  ALWN(7)  = 0.34
+  ALWN(8)  = 0.32
+  ALWN(9)  = 0.30
+  ALWN(10)  = 0.28
+  ALWN(11) = 0.26
+  ALWN(12) = 0.24
+  ALWN(13) = 0.22
+  ALWN(14) = 0.20
+  ALWN(15) = 0.18
+  ALWN(16) = 0.16
+  ALWN(17) = 0.14
+  ALWN(18) = 0.12
+  ALWN(19) = 0.10
+  ALWN(20) = 0.08
 
   !ALDV(1:10)  = 0.36,0.34,0.32,0.31,0.30,0.29,0.28,0.27,0.26,0.25,
   !ALDV(11:20) = 0.24,0.23,0.22,0.20,0.18,0.16,0.14,0.12,0.10,0.08,
 
-  ALDV(1:10)  = 0.31,0.29,0.27,0.26,0.25,0.24,0.23,0.22,0.21,0.20,
-  ALDV(11:20) = 0.19,0.18,0.17,0.15,0.13,0.11,0.09,0.07,0.05,0.03,
+  ! Albedos for the visible wavelength of wet soil based on soil colour index
+  ALDV(1)  = 0.31
+  ALDV(2)  = 0.29
+  ALDV(3)  = 0.27
+  ALDV(4)  = 0.26
+  ALDV(5)  = 0.25
+  ALDV(6)  = 0.24
+  ALDV(7)  = 0.23
+  ALDV(8)  = 0.22
+  ALDV(9)  = 0.21
+  ALDV(10)  = 0.20
+  ALDV(11) = 0.19
+  ALDV(12) = 0.18
+  ALDV(13) = 0.17
+  ALDV(14) = 0.15
+  ALDV(15) = 0.13
+  ALDV(16) = 0.11
+  ALDV(17) = 0.09
+  ALDV(18) = 0.07
+  ALDV(19) = 0.05
+  ALDV(20) = 0.03
 
-  ALDN(1:10)  = 0.61,0.57,0.53,0.51,0.49,0.48,0.45,0.43,0.41,0.39,
-  ALDN(11:20) = 0.37,0.35,0.33,0.31,0.29,0.27,0.25,0.23,0.21,0.16,
+  ! Albedos for the near-infrared wavelength of wet soil based on soil colour index
+  ALDN(1)  = 0.61
+  ALDN(2)  = 0.57
+  ALDN(3)  = 0.53
+  ALDN(4)  = 0.51
+  ALDN(5)  = 0.49
+  ALDN(6)  = 0.48
+  ALDN(7)  = 0.45
+  ALDN(8)  = 0.43
+  ALDN(9)  = 0.41
+  ALDN(10)  = 0.39
+  ALDN(11) = 0.37
+  ALDN(12) = 0.35
+  ALDN(13) = 0.33
+  ALDN(14) = 0.31
+  ALDN(15) = 0.29
+  ALDN(16) = 0.27
+  ALDN(17) = 0.25
+  ALDN(18) = 0.23
+  ALDN(19) = 0.21
+  ALDN(20) = 0.16
 
   ! Parameters for computing the exponential distribution scalar for saturated hydraulic conductivity (GRKSAT).
   ! Note: Only used when the switch KsatScalaron switch is set to .true. in the job options.
@@ -583,17 +659,33 @@ kn(10:12) = 0.46, 0.44, 0.00,
     mxrtdpth(7:9)   =  2.00, 2.00, 0.00,
     mxrtdpth(10:12)   =  1.00, 1.00, 0.00,
 
-    !> visible albedos of the 9 ctem pfts
-    albvis(1:3)     =  3.00, 3.00, 0.00,
-    albvis(4:6)    =  3.00, 5.00, 5.00,
-    albvis(7:9)   =  5.50, 5.50, 0.00,
-    albvis(10:12)   =  5.00, 6.00, 0.00,
+    !> visible albedos of the 9 ctem pfts (as a percentage)
+    albvis(1)     =  3.00  ! needle leaf evergreen trees
+    albvis(2)     =  3.00  ! needle leaf deciduous trees
+    albvis(3)     =  0.00  ! ---
+    albvis(4)    =  3.00   ! broadleaf evergreen trees
+    albvis(5)    =  5.00   ! broadleaf cold deciduous trees
+    albvis(6)    =  5.00   ! broadleaf drought deciduous trees
+    albvis(7)   =  5.50    ! C3 crop
+    albvis(8)   =  5.50    ! C4 crop
+    albvis(9)   =  0.00    ! ---
+    albvis(10)   =  5.00   ! C3 grass
+    albvis(11)   =  6.00   ! C4 grass
+    albvis(12)   =  0.00   ! ---
 
     !> near IR albedos of the 9 ctem pfts
-    albnir(1:3)     =  19.0, 19.0, 0.00,
-    albnir(4:6)    =  23.0, 29.0, 29.0,
-    albnir(7:9)   =  34.0, 34.0, 0.00,
-    albnir(10:12)   =  30.0, 34.0, 0.00,
+    albnir(1)     =  19.0  ! needle leaf evergreen trees
+    albnir(2)     =  19.0  ! needle leaf deciduous trees
+    albnir(3)     =  0.00  ! ---
+    albnir(4)    =  23.0   ! broadleaf evergreen trees
+    albnir(5)    =  29.0   ! broadleaf cold deciduous trees
+    albnir(6)    =  29.0   ! broadleaf drought deciduous trees
+    albnir(7)   =  34.0    ! C3 crop
+    albnir(8)   =  34.0    ! C4 crop
+    albnir(9)   =  0.00    ! ---
+    albnir(10)   =  30.0   ! C3 grass
+    albnir(11)   =  34.0   ! C4 grass
+    albnir(12)   =  0.00   ! ---
 
 !! competition_mod.f90 parameters: ------
 
@@ -848,7 +940,7 @@ kn(10:12) = 0.46, 0.44, 0.00,
     alpha_vcmax(10:12)    = 28.2E-6, 14.1E-6, 0.00,
     
     beta_vcmax(1:3)       = 34.1E-6, 34.1E-6, 0.00,
-    beta_vcmax(4:6)       = 6.4E-6,  30.0E-6, 20.0E-6,
+    beta_vcmax(4:6)       = 20.0E-6,  30.0E-6, 20.0E-6,
     beta_vcmax(7:9)       = 22.2E-6, 16.1E-6, 0.00,
     beta_vcmax(10:12)     = 23.7E-6, 11.9E-6, 0.00,
 
@@ -870,15 +962,11 @@ kn(10:12) = 0.46, 0.44, 0.00,
     max_frac_bnf(10:12)            = 0.1,  0.1,  0.,
 
   !< coeff. for active nitrogen uptake, (\f$g N/g rootC day\f$)
-    !coeff_a(1:3)              = 0.25,  0.25,  0.,
-    !coeff_a(4:6)              = 0.25,  0.25,  0.25,
-    !coeff_a(7:9)              = 0.05,  0.05,  0.,
-    !coeff_a(10:12)            = 0.05,  0.05,  0.,
+    coeff_a(1:3)              = 0.3375,  0.3375,  0.,
+    coeff_a(4:6)              = 0.3375,  0.3375,  0.3375,
+    coeff_a(7:9)              = 0.06875, 0.06875, 0.,
+    coeff_a(10:12)            = 0.06875, 0.06875, 0.,
 
-    coeff_a(1:3)              = 0.425,  0.425,  0.,
-    coeff_a(4:6)              = 0.425,  0.425,  0.425,
-    coeff_a(7:9)              = 0.0875,  0.0875,  0.,
-    coeff_a(10:12)            = 0.0875,  0.0875,  0.,
 
     ! nitrogen cycle parameters: -------------------------------------------------
     fertstd  = 80,             !< start day of applying fertilizer (or end day if Southern Hemisphere)
@@ -902,10 +990,8 @@ kn(10:12) = 0.46, 0.44, 0.00,
     ntolerance  = 1.E-2,       !< our tolerance for balancing N budget in g N/m2 used to be 10^-4. Only for runs with luc, balnitro.f90 fails.
                               !! of nlitrmass and soilnmas. So we change ntolerance to 10^-2. This might need to be revisited.
     nleach_coeff= 1.15E-3,     !< coeff. for nitrogen leaching
-    !coeff_p_nh4 = 0.1,         !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
-    !coeff_p_no3 = 0.1,         !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
-    coeff_p_nh4 = 0.188,         !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
-    coeff_p_no3 = 0.188,         !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
+    coeff_p_nh4 = 0.144,         !< coeff. to control how much of the NH4+ is accessible for passive nitrogen uptake
+    coeff_p_no3 = 0.144,         !< coeff. to control how much of the NO3- is accessible for passive nitrogen uptake
     b_nh4       = 1.0,         !< sorption/desorption buffer factor for NH4+, following Wania et al. (2012)
     b_no3       = 1.0,         !< sorption/desorption buffer factor for NO3-, following Wania et al. (2012)
     kphalf      = 10.0,        !< half-saturation constant for nitrogen uptake, following Wania et al. (2012)
@@ -1524,26 +1610,16 @@ kn(10:12) = 0.46, 0.44, 0.00,
 ! turnover.f parameters: ---------------------------------
 
     !> Stemlife, turnover time scale for stem for different pfts
-    !stemlife(1:3)     = 86.3, 86.3, 0.00,
-    !stemlife(4:6)    = 80.5, 80.5, 75.8,
-    !stemlife(7:9)   = 20.0, 20.0, 0.00,
-    !stemlife(10:12)   = 0.00, 0.00, 0.00,
-
-    stemlife(1:3)     = 114.0, 114.0, 0.00,
-    stemlife(4:6)    = 107.0, 107.5, 101.0,
-    stemlife(7:9)   = 26.0, 26.0, 0.00,
+    stemlife(1:3)     = 86.3, 86.3, 0.00,
+    stemlife(4:6)    = 80.5, 80.5, 75.8,
+    stemlife(7:9)   = 20.0, 20.0, 0.00,
     stemlife(10:12)   = 0.00, 0.00, 0.00,
 
     !> Rootlife, turnover time scale for root for different pfts
-    !rootlife(1:3)     = 13.8,13.2, 0.0,
-    !rootlife(4:6)    = 12.7,10.9, 9.8,
-    !rootlife(7:9)   = 3.0, 3.0, 0.0,
-    !rootlife(10:12)   = 3.0, 3.0, 0.0,
-
-    rootlife(1:3)     = 18.0,17.6, 0.0,
-    rootlife(4:6)    = 17.0,14.5, 13.0,
-    rootlife(7:9)   = 4.0, 4.0, 0.0,
-    rootlife(10:12)   = 4.0, 4.0, 0.0,
+    rootlife(1:3)     = 13.8,13.2, 0.0,
+    rootlife(4:6)    = 12.7,10.9, 9.8,
+    rootlife(7:9)   = 3.0, 3.0, 0.0,
+    rootlife(10:12)   = 3.0, 3.0, 0.0,
 
     !< Stem harvest span. same as crop harvest span. period in days over which crops are harvested.
     stmhrspn = 17.0,
@@ -1643,6 +1719,12 @@ kn(10:12) = 0.46, 0.44, 0.00,
       smscale(4:6)   = 0.0, 0.0, 0.0,
       smscale(7:9)   = 0.1, 0.1, 0.0,
       smscale(10:12) = 0.0, 0.0, 0.0,
+
+    ! per-pft bias correction shift for soil moisture in the coupled model  
+      sm_shift(1:3)   = 0.0, 0.0, 0.0,
+      sm_shift(4:6)   = 0.5, 0.0, 0.2,
+      sm_shift(7:9)   = 0.0, 0.0, 0.0,
+      sm_shift(10:12) = 0.0, 0.0, 0.0,
 
     ! max. photosynthetic rate, mol co2 m^-2 s^-1 values are mainly derived
     ! from \cite alton2017-pd which doesn't include c4.  

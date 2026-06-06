@@ -11,7 +11,7 @@
 #
 # Arguments:
 #   <ref>       Branch, tag, or commit hash to check out (required)
-#   [repo-url]  Optional: git repo URL (default: git@gitlab.science.gc.ca:CanESM/CanESM5.git)
+#   [repo-url]  Optional: git repo URL (default: git@gitlab.science.gc.ca:CCCma/CanESM.git)
 #   [target-dir] Optional: Dir to clone into (default: uses <ref> as directory)
 #
 # Example:
@@ -22,7 +22,7 @@
 
 set -e
 
-DEFAULT_REPO_URL="git@gitlab.science.gc.ca:CanESM/CanESM5.git"
+DEFAULT_REPO_URL="git@gitlab.science.gc.ca:CCCma/CanESM.git"
 
 # --- Usage/help ---
 usage() {

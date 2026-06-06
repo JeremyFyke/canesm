@@ -1,0 +1,67 @@
+experiments:
+  cmip7-amip:
+    experiment_id: amip
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP7
+    start_time: '2003'
+    end_time: '2008'
+    parent_runid: sc-landrev-par-rs1
+    parent_branch_time: 1072_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
+    model_type: AMIP
+    supported_models:
+      - canam53_phy53_p1
+      - canam53_phy51c_p1
+    postproc_profile: postproc_amip
+    components:
+      CanAM:
+        namelists:
+          modl.dat:
+            INGCM:
+              ksteps: '96'
+            agcm_options:
+              biogeochem: .false.
+          canam_settings:
+            freq_cfgs:
+              isbeg: '96'
+            phys_options:
+              with_solvar: .true.
+            phys_parm:
+              pp_solar_const: 1361.617
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              conc_ozone_scn_mode: -1
+              em_co2_scn_mode: -185001
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              vtau_scn_mode: -1
+              vtaufile_type: 3
+          classic_settings:
+            joboptions:
+              transientPOPD: .true.
+              transientDEP: .true.
+              transientFER: .true.
+        input_files:
+          SOLVAR: solar_trans_anom_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000
+          GHG_SCENARIO: ghg_cmip7_hist_001-atm-gm-z0-20251217-00000702120000_20230702120000
+          HISTOZ_RAD: ozone_cmip7_hist_001-spec-z49-20260218-184901_202212
+          TRANS: aer-emis-cmip7-hist-001_atm_spec_z0_20251117_1850_2023
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401
+          SOCI_IN: mksrf_soilcolor_histclm52deg025_earthstatmirca_2005.c210808_CCCma.ccc
+      CanCPL:
+        namelists:
+          nl_coupler_par:
+            comm_coupler_par:
+              specified_bc_type: '3'
+              use_nemo: .false.
+        input_files:
+          coupler_specified_bc_file_gt.nc: gt-sic-sicn-cmip7-hist-001/spec/gt_cmip7_hist_001-spec-z0-20260429-186912_202301.nc
+          coupler_specified_bc_file_sic.nc: sic_cmip7_hist_001-spec-z0-20260429-186912_202301.nc
+          coupler_specified_bc_file_sicn.nc: sicn_cmip7_hist_001-spec-z0-20260429-186912_202301.nc

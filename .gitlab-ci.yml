@@ -1,3 +1,4 @@
+
 stages:
     - init
     - lint
@@ -19,11 +20,11 @@ include:
 #   We manually handle the repo cloning like this, so we can keep a persistent over
 #   the course of the run, and test merging easily there. Additionally, it means
 #   we only do git operations in the init stage. After that, each stage procedes
-#   using the already cloned code
+#   using the already cloned code 
 variables:
     GIT_STRATEGY: none # we manually handle the source repo in a persistent location
     SOURCE_REPO_STORAGE_DIR: /home/$_USER/CanESM-CI-Repos
-    BRANCH_DEFAULT: 'v6.0_release'
+    BRANCH_DEFAULT: 'develop_canesm'
     IMSI_BIN: /home/scrd102/canesm_libs/imsi/latest/bin/imsi
     PROJECT_SPACE: "CCCma/CanESM"
 
@@ -61,7 +62,7 @@ init:
             echo "  $CI_MERGE_REQUEST_SOURCE_PROJECT_URL"
             git clone $CI_MERGE_REQUEST_SOURCE_PROJECT_URL $REPO_PATH
         else
-            echo "Pipeline is running inside CanESM/CanESM5. Cloning main repo."
+            echo "Pipeline is running inside CCCma/CanESM. Cloning main repo."
             git clone $CI_REPOSITORY_URL $REPO_PATH
         fi
         cd $REPO_PATH

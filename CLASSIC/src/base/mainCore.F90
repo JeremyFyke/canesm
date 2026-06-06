@@ -1857,7 +1857,7 @@ contains
                   nbpveggat, hetroresveggat, autoresveggat, litresveggat, &
                   soilcresveggat, burnvegfgat, pstemmassgat, pgleafmassgat, &
                   ch4WetSpecgat, slopefracgat, &
-                  wetfdyngat, ch4WetDyngat, ch4soillsgat, &
+                  wetfrac_presgat, ch4WetDyngat, ch4soillsgat, &
                   leafns2sgat, stemns2sgat, rootns2sgat, &
                   re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
                   litrmsmossgat, peatdepgat, peatSoilCgat, tracerCO2gat, &
@@ -1935,7 +1935,7 @@ contains
                   nbpvegrow, hetroresvegrow, autoresvegrow, litresvegrow, &
                   soilcresvegrow, burnvegfrow, pstemmassrow, pgleafmassrow, &
                   ch4WetSpecrow, slopefracrow, &
-                  wetfdynrow, ch4WetDynrow, ch4soillsrow, &
+                  wetfrac_presrow, ch4WetDynrow, ch4soillsrow, &
                   leafns2srow, stemns2srow,  rootns2srow, &
                   re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                   litrmsmossrow, peatdeprow, peatSoilCrow, tracerCO2rot, &
@@ -1990,7 +1990,7 @@ contains
 
         ! Call Canadian Terrestrial Ecosystem Model which operates at a daily time step,
         ! and uses daily accumulated values of variables simulated by CLASS.
-        call ctem(fsnowacc_t, sandgat, ILMOS, & ! In
+        call ctem(fsnowacc_t, sandgat, & ! In
                   ilg, 1, nml, iday, radjgat, &! In
                   taaccgat_t, ancgvgac_t, rmlcgvga_t, & ! In
                   zbtwgat, doMethane, & ! In
@@ -2170,7 +2170,7 @@ contains
                 re_alloc_s2lrow, re_alloc_r2lrow, re_alloc_sr2lrow, &
                 armossrow, nppmossrow, &
                 peatdeprow, litrmsmossrow, Cmossmasrow, dmossrow, &
-                peatSoilCrow, pddrow, wetfrac_presrow, &
+                peatSoilCrow, pddrow, &
                 tracergLeafMassrot, tracerBLeafMassrot, tracerStemMassrot, &
                 tracerRootMassrot, tracerLitrMassrot, tracerSoilCMassrot, &
                 tracerMossCMassrot, tracerMossLitrMassrot, &
@@ -2268,7 +2268,7 @@ contains
                 re_alloc_s2lgat, re_alloc_r2lgat, re_alloc_sr2lgat, &
                 armossgat, nppmossgat, &
                 peatdepgat, litrmsmossgat, Cmossmasgat, dmossgat, &
-                peatSoilCgat, pddgat, wetfrac_presgat, &
+                peatSoilCgat, pddgat, &
                 tracergLeafMassgat, tracerBLeafMassgat, tracerStemMassgat, &
                 tracerRootMassgat, tracerLitrMassgat, tracerSoilCMassgat, &
                 tracerMossCMassgat, tracerMossLitrMassgat, &

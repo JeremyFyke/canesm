@@ -7,7 +7,7 @@ Last updated: CSS, 22/06/2022
 
 
 ## Introduction
-This document describes the basic steps required to modify CanESM5/CanAM source code using the git Version Control System. 
+This document describes the basic steps required to modify CanESM/CanAM source code using the git Version Control System. 
 The git `s` commands referred to below are special scripts available in `CCCma_tools/tools`. Readers can find more
 information on the system [here](https://canesm.readthedocs.io/en/latest/contributing/contributing.html)
 
@@ -17,10 +17,10 @@ information on the system [here](https://canesm.readthedocs.io/en/latest/contrib
 1. **Create an issue**
 
     Before beggining work, an issue (under a milestone) should be created on the CCCma internal gitlab  
-    [CanESM5 issue tracker](https://gitlab.science.gc.ca/CanESM/CanESM5/issues). This allows us to keep track of what was done 
+    [CanESM issue tracker](https://gitlab.science.gc.ca/CCCma/CanESM/issues). This allows us to keep track of what was done 
     when and why. When setting up the issue, you should have a clear starting point (i.e. super-repo SHA1).<br><br>
 
-2. **Clone the CanESM5 super-repo.**
+2. **Clone the CanESM super-repo.**
 
     If you have setup a run on the interal ECCC systems, `setup-canesm` will have made a clone of the code
     and provided a link to it (`CanESM_source_link`), and you could modify the code directly there - the easiest approach. However, you may want to work 
@@ -68,7 +68,7 @@ information on the system [here](https://canesm.readthedocs.io/en/latest/contrib
 
 6. **Launch a test run from gitlab**
 
-    Lauch a test run from scratch using the modified code. To do this use your CanESM5 super repo commit obtained at the end of step 4 
+    Lauch a test run from scratch using the modified code. To do this use your CanESM super repo commit obtained at the end of step 4 
     (you can use `git log` to look though recent commits, or look in the gitlab history to determine which commit you want to test).
     Follow the instructions in [Running_readme.md](Running_readme.md) or [here](https://canesm.readthedocs.io/en/latest/quickstart/running_canesm_eccc_hpc.html). 
 
@@ -85,7 +85,7 @@ information on the system [here](https://canesm.readthedocs.io/en/latest/contrib
 8. **Create a merge request upon completion** 
 
     Once you have determined that your updates work with the `HEAD` of `develop_canesm` merged into your branch, you should then
-    make a merge request (MR) on [gitlab](https://gitlab.science.gc.ca/CanESM/CanESM5), between your branch and `develop_canesm`. 
+    make a merge request (MR) on [gitlab](https://gitlab.science.gc.ca/CCCma/CanESM), between your branch and `develop_canesm`. 
     As part of this MR, **you must select at least one** person to review your changes, and:
       1. explain what this MR is designed to fix/update
       2. provide the reviewer with a description of how you tested your changes
@@ -99,7 +99,7 @@ As an effort to keep our main repository clean and reduce the chance of users in
 we have moved to a Forked workflow model for the majority of development. The forking workflow model is quite common in large collaborative
 projects and there are many [resources](https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow)
 available online. However, in addition to these, we have also created a document 
-[here](https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/forking-workflow) to help our users through the transition
+[here](https://gitlab.science.gc.ca/CCCma/CanESM/wikis/forking-workflow) to help our users through the transition
 to this workflow in the CanESM framework. 
 
 ## Deleting old branches
@@ -114,7 +114,7 @@ be sure that no-one else is using it though.
 **Note**: after May 29th, 2019, the main branch of the repository `develop_canesm` has been restructured. If you have a local
 copy of the repository that was pulled down before this date, and you would like to update your branch with changes from `develop_canesm`, 
 you will first need to follow the intructions laid out 
-[here](https://gitlab.science.gc.ca/CanESM/CanESM5/wikis/restructuring-your-local-repo-to-match-the-develop-canesm-restructuring-(made-may-29th,-2019)).
+[here](https://gitlab.science.gc.ca/CCCma/CanESM/wikis/restructuring-your-local-repo-to-match-the-develop-canesm-restructuring-(made-may-29th,-2019)).
 After doing this, follow the directions below to update your branch.
 
 Merging can be complex, and should not be taken lightly. If you need to merge in upstream changes to your branch, 
@@ -128,10 +128,10 @@ and push the updated branch back to gitlab, and test the final result straight o
 
 ## Cloning the repository
 
-To clone the CanESM5 code to you laptop or another location of your choice, use:
+To clone the CanESM code to you laptop or another location of your choice, use:
 
-    git clone --recursive git@gitlab.science.gc.ca:CanESM/CanESM5.git 
-    cd CanESM5 
+    git clone --recursive git@gitlab.science.gc.ca:CCCma/CanESM.git 
+    cd CanESM 
 
 CAUTION: This might fail if you have not setup your ssh keys on gitlab. Follow [these](https://wiki.cmc.ec.gc.ca/wiki/Subscribing_To_Gitlab) instructions.
 At this stage you should checkout the starting point, e.g.:
@@ -148,7 +148,7 @@ Now you are ready to modify the code and proceed. If you already have an establi
 
 ## About git and version control
 
-The CanESM5 version control system is based on git. If you know nothing about git these resources may help:
+The CanESM version control system is based on git. If you know nothing about git these resources may help:
 
 - [official git documentation](https://git-scm.com/doc)
 - [Atlassian git tutorials](https://www.atlassian.com/git/tutorials)
@@ -156,7 +156,7 @@ The CanESM5 version control system is based on git. If you know nothing about gi
 - [CCCma NEMO version control help page](http://wiki.cccma.ec.gc.ca/twiki/bin/view/Main/NemoVersionControl)
 
 You should be comfortable with the git definitions of: "commit", "SHA1", "branch", "checked out", "staging", "commiting",
-and "submodules" to work effectively with the CanESM5 code.
+and "submodules" to work effectively with the CanESM code.
 
 
 
