@@ -23,7 +23,8 @@ sequencing:
           wallclock: '60'
       ocean_diag:
         resources:
-          memory: 24GB
+          memory: 48GB
+          wallclock: '180'
       split_ocean_files:
         resources:
           memory: 16GB
