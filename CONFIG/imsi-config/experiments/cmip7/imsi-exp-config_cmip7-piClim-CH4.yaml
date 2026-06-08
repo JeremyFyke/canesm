@@ -1,0 +1,21 @@
+experiments:
+  cmip7-piClim-CH4:
+    experiment_id: piClim-CH4
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP7
+    inherits_from: 'cmip7-piClim-control'
+    start_time: '1850'
+    end_time: '1899'
+    model_type: AMIP
+    supported_models:
+    - canam51_p1
+    postproc_profile: postproc_piclim
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              ghg_ch4_scn_mode: -202101
+            diag_switches:
+              radforce_scenario: "GHAN"

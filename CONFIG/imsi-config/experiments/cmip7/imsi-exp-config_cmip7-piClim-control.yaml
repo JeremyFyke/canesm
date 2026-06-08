@@ -1,0 +1,48 @@
+experiments:
+  cmip7-piClim-control:
+    experiment_id: piClim-control
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP7
+    inherits_from: 'cmip7-amip'
+    start_time: '1850'
+    end_time: '1899'
+    model_type: AMIP
+    supported_models:
+    - canam51_p1
+    postproc_profile: postproc_piclim
+    components:
+      CanAM:
+        namelists:
+          modl.dat:
+            agcm_options:
+              vtaufile_type: 3
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '01850'
+            phys_options:
+              with_solvar: .false.
+            diag_switches:
+              rad_flux_profs: .true.
+              radforce: .true.
+              radforce_scenario: "4XCO2_GHAN"
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -185001
+              conc_ozone_scn_mode: -185001
+              ghg_co2_scn_mode: 18500702
+              ghg_ch4_scn_mode: 18500702
+              ghg_n2o_scn_mode: 18500702
+              ghg_f11_scn_mode: 18500702
+              ghg_f12_scn_mode: 18500702
+              vtau_scn_mode: -185001
+        input_files:
+          TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-1850
+          VTAU: strat_aer_cmip7_pi_001-spec-z70-20260309-1850
+      CanCPL:
+        namelists:
+          nl_coupler_par:
+            comm_coupler_par:
+              specified_bc_file: coupler_specified_bc_file_clim
+              specified_bc_type: '1'
+        input_files:
+          coupler_specified_bc_file_clim.nc: td_p2-pictrl_555001-569912_monthly_clim_bc_v1.nc  # to be updated with a climatology derived from the CMIP7 piControl simulation

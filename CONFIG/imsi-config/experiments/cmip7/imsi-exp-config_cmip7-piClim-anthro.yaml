@@ -1,0 +1,32 @@
+experiments:
+  cmip7-piClim-anthro:
+    experiment_id: piClim-anthro
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP7
+    inherits_from: 'cmip7-piClim-control'
+    start_time: '1850'
+    end_time: '1899'
+    model_type: AMIP
+    supported_models:
+    - canam51_p1
+    postproc_profile: postproc_piclim
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '02021'
+            diag_switches:
+              radforce_scenario: "GHAN"
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -202101
+              conc_ozone_scn_mode: -202101
+              ghg_co2_scn_mode: -202101
+              ghg_ch4_scn_mode: -202101
+              ghg_n2o_scn_mode: -202101
+              ghg_f11_scn_mode: -202101
+              ghg_f12_scn_mode: -202101
+        input_files:
+          TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-184912_202401
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401
