@@ -5,6 +5,8 @@ experiments:
     inherits_from: CanESM6-0-MR_cmip7-historical
     components:
       CanAM:
+        config: CanAM6_YY100_AMIP_CO2
+        config_dir: models/atm/CanAM6_YY100_AMIP_CO2
         namelists:
           canam_settings:
             phys_options:
@@ -12,4 +14,4 @@ experiments:
             em_scenario_cfgs:
               em_co2_scn_mode: -1
         input_files:
-          co2_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-HIST-001/YY100/CO2_CMIP7_HIST_001-YY100-Z0-20260305_\${job_start_YYYY}.fst
+          co2_inputs: co2_cmip7_hist_001-yy100-z0-20260305_\${job_start_YYYY}.fst
