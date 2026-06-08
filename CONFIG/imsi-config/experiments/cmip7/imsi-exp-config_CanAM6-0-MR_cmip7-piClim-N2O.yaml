@@ -1,0 +1,16 @@
+experiments:
+  CanAM6-0-MR_cmip7-piClim-N2O:
+    description: 'CMIP7 piClim N2O experiment for CanESM6, medium resolution.'
+    experiment_id: piClim-N2O
+    subexperiment_id: none
+    inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
+    start_time: '1850'
+    end_time: '1899'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              ghg_n2o_scn_mode: -202101
+            diag_switches:
+              radforce_scenario: "GHAN"

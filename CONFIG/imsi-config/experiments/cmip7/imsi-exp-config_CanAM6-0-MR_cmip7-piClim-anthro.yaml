@@ -1,0 +1,37 @@
+experiments:
+  CanAM6-0-MR_cmip7-piClim-anthro:
+    description: 'CMIP7 piClim anthro experiment for CanESM6, medium resolution.'
+    experiment_id: piClim-anthro
+    subexperiment_id: none
+    inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
+    start_time: '1850'
+    end_time: '1899'
+    components:
+      CanAM:
+        namelists:
+          classic_settings:
+            job_options:
+              transientPOPD: .true.
+              transientDEP: .true.
+              transientFER: .true.
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '02021'
+            diag_switches:
+              radforce_scenario: "GHAN"
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -202101
+              conc_ozone_scn_mode: -202101
+              ghg_co2_scn_mode: -202101
+              ghg_ch4_scn_mode: -202101
+              ghg_n2o_scn_mode: -202101
+              ghg_f11_scn_mode: -202101
+              ghg_f12_scn_mode: -202101
+        input_files:
+          ozone_inputs: ozone_cmip7_hist_001-yy100-z49-20260213_2021.fst
+          landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_2021.fst
+          landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_2021.fst
+          n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip-nitrogen-2-0_land_yg100_20260320_2021.fst
+          n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_2021.fst
+          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260316_2021.fst
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-2021.fst
