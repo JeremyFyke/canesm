@@ -3,6 +3,7 @@ experiments:
     description: 'CCCma CanTODS experiment with 1/4-degree ocean on modified eORCA025 grid (boundaries at 32N in the Pacific and 26N in the Atlantic). Ocean-only simulation with atmospheric forcing boundary conditions from an existing CanESM run. CMOC is activated.'
     experiment_id: 'cccma-dada-cmoc'
     inherits_from: 'CanTODS025_cccma-DADA'
+    start_time: '1501'
     supported_models:
       - CanTODS025_p1-CMOC
     postproc_profile: postproc_omip
@@ -62,3 +63,6 @@ experiments:
         forcing:
           atmos_forcing:
             dada_bgc_json: remap_canesm_cmocfromcmor_compensate.json
+            dada_ic_year: 1501
+            dada_year_offset: '1500'
+            iaf_year_offset: '1500'
