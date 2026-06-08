@@ -3,13 +3,29 @@ components:
     namelists:
       gem_settings.nml:
         out:
-          Out3_close_interval_S: '3h'
+          Out3_close_interval_S: '1h'
+          Out3_postproc_fact: 360
+      canam_settings:
+        diag_switches:
+          switch_pbl_diag: .true.
+          switch_human_surface_index_cmip: .true.
+          switch_vert_int_transports: .true.
+          wmo_tropopause: .true.
+          extra_diag_1h: .true.
+          extra_diag_3h: .true.
+          extra_diag_6h: .true.
+        pbl_diag_options:
+          switch_pbl_state_heights: .true.
+          switch_pbl_wind_gust: .true.
+          z_pbl_thermo_state: 100
+          z_pbl_momentum_state: 100
 postproc:
   canam_diagnostics:
-    diag2ts_suffix_list: gp zp tp dx dsd ds dp dd 6h 3h
+    diag2ts_suffix_list: gp zp tp dx dsd ds dp dd 6h 3h 1h
     canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh daily_cmip6.sh 
       xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh 
       gwdiag_cmip7.sh cosp4_monthly.sh cleanall.sh
+    dxsave: 'on'
     full_cmorization: 'on'
   file_handling:
     lists:
@@ -25,6 +41,7 @@ postproc:
         - dd
         - 6h 
         - 3h
+        - 1h
       mdeleteDIAG_suffix_list_agcm:
         - gp
         - xp
@@ -37,6 +54,7 @@ postproc:
         - dd
         - 6h 
         - 3h
+        - 1h
   netcdf_conversion:
     # The section below will need to be updated as more vars are added to tables, especially atmos_6hr_glb.
     # Consider removing tables that don't have anything getting converted, e.g., 30S-90S tables
@@ -58,7 +76,7 @@ sequencing:
     jobs:
       regrid_fst2nc:
         resources:
-          memory: 192GB
+          memory: 240GB
           processors: '24'
       netcdf_conv:
         resources:
