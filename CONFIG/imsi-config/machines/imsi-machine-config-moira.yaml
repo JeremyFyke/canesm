@@ -51,7 +51,7 @@ machines:
           CANESM_UDUNITS_INSTALL_DIR: /home/scrd102/cccma_libs/udunits-1.12.11
           CANESM_XIOS_REF_PATH: /home/scrd102/cccma_libs/CanXIOS/
           PYCMOR_DEPS: /home/scrd102/canesm_libs/pycmor_deps
-          CANDIAG_REF_PATH: /home/ords/crd/cccma/scrd102/canesm_runs/v6.0.0-2d9dcd/CanESM/CanDIAG
+          CANDIAG_REF_PATH: /home/ords/crd/cccma/scrd102/canesm_runs/refenv-769bf334/CanESM/CanDIAG
           CCCMA_CONDA_PATH: /home/scrd102/cccma_conda/4.12.0/bin
           CCCMA_CONDA_ENV_PATH: /home/scrd102/cccma_conda/envs/
           ORDENV_SITE_PROFILE: '20251217'
