@@ -9,6 +9,8 @@ experiments:
     end_time: '2008'
     parent_runid: restart-canesm5d1rc1-01
     parent_branch_time: 0001_m12
+    parent_archive_user: scrd103
+    parent_archive_class: crd_cccma
     model_type: AMIP
     supported_models:
     - canam51_p1
