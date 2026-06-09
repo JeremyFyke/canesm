@@ -7,11 +7,15 @@
         "experiment":"Development experiments at the CCCma",
         "experiment_id": "cccma-dev-exp",
         "parent_activity_id":[
-            "CMIP"
+            "no parent",
+            "CMIP",
+            "CCCma"
         ],
         "parent_experiment_id":[
+            "no parent",
             "historical",
             "piControl",
+            "cccma-dev-exp",
             "piControl-spinup"
         ],
         "sub_experiment_id":[

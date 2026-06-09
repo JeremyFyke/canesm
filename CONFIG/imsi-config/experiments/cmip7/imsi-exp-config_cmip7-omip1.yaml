@@ -10,6 +10,8 @@ experiments:
     model_type: OMIP
     parent_runid: omip-cmoc08
     parent_branch_time: 1699_m12
+    parent_archive_user: scrd103
+    parent_archive_class: crd_cccma
     supported_models:
     - cannemo51_p1
     postproc_profile: postproc_omip-cmip7
@@ -76,7 +78,3 @@ experiments:
           atmos_forcing:
             iaf_year_offset: '1947'
             iaf_loop_year: '2009'
-        directory_packing:
-          1d_diaptr: \${runid}_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc
-        output_files:
-          1d_diaptr: \${model}1d_diaptr
