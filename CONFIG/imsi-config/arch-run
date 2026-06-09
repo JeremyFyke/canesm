@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env -S python -u
 """
     This is a tool for archiving the setup and source code directories for a given run. 
     It also includes the bin and bin_diag directories if they exist, and will create a second
