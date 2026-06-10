@@ -49,7 +49,7 @@ experiments:
           n_fertilizer_inputs: rlg_n_fertilizer_luh2_v2h_cmip6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
           ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_\${job_start_YYYY}.fst
           population_density_inputs: population_histsoc_annual_\${job_start_YYYY}.fst
-          vtau_inputs: canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
+          vtau_inputs: strat_aer_cmip6_hist_001-yy100-z70-20260521-\${job_start_YYYY}.fst
       CanNEMO:
         namelists:
           namelist_trc_cfg: {}
