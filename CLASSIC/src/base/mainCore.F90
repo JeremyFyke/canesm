@@ -198,6 +198,8 @@ contains
     ALVSGAT => class_gat%ALVSGAT,                       & !< real, dimension(:) : Diagnosed total visible albedo of land surface [ ] 
     CDHGAT  => class_gat%CDHGAT,                        & !< real, dimension(:) : Surface drag coefficient for heat [ ] 
     CDMGAT  => class_gat%CDMGAT,                        & !< real, dimension(:) : Surface drag coefficient for momentum [ ] 
+    z0_momentum_gat => class_gat%z0_momentum_gat,       & !< real, dimension(:) : surfaec roughness height for momentum \f$[m]\f$
+    z0_heat_gat => class_gat%z0_heat_gat,               & !< real, dimension(:) : surfaec roughness height for momentum \f$[m]\f$
     DRGAT   => class_gat%DRGAT,                         & !< real, dimension(:) : Surface drag coefficient under neutral stability [ ] 
     EFGAT   => class_gat%EFGAT,                         & !< real, dimension(:) : Evaporation efficiency at ground surface [ ] 
     FLGGGAT => class_gat%FLGGGAT,                       & !< real, dimension(:) : Diagnosed net longwave radiation at soil surface \f$[W m^{-2} ]\f$ 
@@ -549,6 +551,8 @@ contains
     ALVSROT => class_rot%ALVSROT,                       & !< real, dimension(:,:) : 
     CDHROT  => class_rot%CDHROT,                        & !< real, dimension(:,:) : 
     CDMROT  => class_rot%CDMROT,                        & !< real, dimension(:,:) : 
+    z0_heat_rot => class_rot%z0_heat_rot,               & !< real, dimension(:,:) :
+    z0_momentum_rot => class_rot%z0_momentum_rot,       & !< real, dimension(:,:) :
     DRROT   => class_rot%DRROT,                         & !< real, dimension(:,:) : 
     EFROT   => class_rot%EFROT,                         & !< real, dimension(:,:) : 
     FLGGROT => class_rot%FLGGROT,                       & !< real, dimension(:,:) : 
@@ -1143,7 +1147,7 @@ contains
                             EVAPC, EVAPCG, EVAPG, EVAPCS, EVPCSG, EVAPGS, TCANO, TCANS, &
                             RAICAN, SNOCAN, RAICNS, SNOCNS, CHCAP, CHCAPS, TPONDC, TPONDG, &
                             TPNDCS, TPNDGS, TSNOCS, TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS, &
-                            ITCTGAT, CDHGAT, CDMGAT, HFSGAT, TFXGAT, QEVPGAT, QFSGAT, &
+                            ITCTGAT, CDHGAT, CDMGAT, z0_momentum_gat, z0_heat_gat, HFSGAT, TFXGAT, QEVPGAT, QFSGAT, &
                             PETGAT, GAGAT, EFGAT, GTGAT, QGGAT, &
                             SFCTGAT, sfctdgat, SFCUGAT, SFCVGAT, SFCQGAT, SFRHGAT, &
                             GTBS, SFCUBS, SFCVBS, USTARBS, USTARBS_GA, &
@@ -2354,6 +2358,8 @@ contains
     do K = 1,NML
       CDHROT (ILMOS(K),JLMOS(K)) = CDHGAT (K)
       CDMROT (ILMOS(K),JLMOS(K)) = CDMGAT (K)
+      z0_momentum_rot(ILMOS(K),JLMOS(K)) = z0_momentum_gat(K)
+      z0_heat_rot(ILMOS(K),JLMOS(K)) = z0_heat_gat(K)
       HFSROT (ILMOS(K),JLMOS(K)) = HFSGAT (K)
       TFXROT (ILMOS(K),JLMOS(K)) = TFXGAT (K)
       QEVPROT(ILMOS(K),JLMOS(K)) = QEVPGAT(K)
