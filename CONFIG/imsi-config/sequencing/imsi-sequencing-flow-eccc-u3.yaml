@@ -153,9 +153,9 @@ sequencing:
       jobs:
         model_run:
           resources:
-            memory: 1200GB
+            memory: 512GB
             wallclock: '180'
-            processors: '512'
+            processors: '256'
             model_run_commands: &cannemo_split_job_flow >
               mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe -n \${CanNEMO_MPIPROCS} \
                      -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
@@ -182,9 +182,9 @@ sequencing:
         dada_run_prep: *ppp8_resources
         model_run:
           resources:
-            memory: 1200GB
+            memory: 512GB
             wallclock: '180'
-            processors: '512'
+            processors: '256'
             model_run_commands: *cannemo_split_job_flow
             machine: conrad
             queue: development
@@ -320,9 +320,9 @@ sequencing:
       jobs:
         model_run:
           resources:
-            memory: 1200GB
+            memory: 512GB
             wallclock: '180'
-            processors: '512'
+            processors: '256'
             model_run_commands: *cannemo_split_job_flow
             machine: moira
             queue: development
@@ -347,9 +347,9 @@ sequencing:
         dada_run_prep: *ppp7_resources
         model_run:
           resources:
-            memory: 1200GB
+            memory: 512GB
             wallclock: '180'
-            processors: '512'
+            processors: '256'
             model_run_commands: *cannemo_split_job_flow
             machine: moira
             queue: development

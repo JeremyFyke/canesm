@@ -14,10 +14,10 @@ sequencing:
         rebuild_agcm_tiles:
           depends_on: model_run
           resources:
-            memory: 183GB
-            wallclock: '120'
+            memory: 80GB
+            wallclock: '60'
             nodes: ''
-            processors: '80'
+            processors: '40'
             mpiprocs: ''
             ompthreads: ''
         rebuild_ocean_tiles:
