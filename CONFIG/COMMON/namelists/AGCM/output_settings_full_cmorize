@@ -87,3 +87,5 @@
  sortie_p([3H01,3H02,3H03,3H04,3H05,3H06,3H07,3H08,3H09,3H10,3H11,
            3H12,3H13,3H14,3H15,3H16,3H17,3H18,3H19,3H20,3H21,3H22,
            3H23,3H24,3H25,3H26,3H27,3H28,3H29,3H30,3H31,3H32,3H33] , grid, 1, levels, 1, steps, 7, accum)
+
+ sortie_p([6H01, 6H02, 6H03]                                       , grid, 1, levels, 1, steps, 8, accum)

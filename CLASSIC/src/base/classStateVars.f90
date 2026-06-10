@@ -134,6 +134,8 @@ module classStateVars
     real, dimension(ilg) :: ALVSGAT !< Diagnosed total visible albedo of land surface [ ]
     real, dimension(ilg) :: CDHGAT  !< Surface drag coefficient for heat [ ]
     real, dimension(ilg) :: CDMGAT  !< Surface drag coefficient for momentum [ ]
+    real, dimension(ilg) :: z0_momentum_gat !< surface roughness length for momentum \f$[m]\f$
+    real, dimension(ilg) :: z0_heat_gat !< surface roughness length for heat \f$[m]\f$
     real, dimension(ilg) :: DRGAT   !< Surface drag coefficient under neutral stability [ ]
     real, dimension(ilg) :: EFGAT   !< Evaporation efficiency at ground surface [ ]
     real, dimension(ilg) :: FLGGGAT !< Diagnosed net longwave radiation at soil surface \f$[W m^{-2} ]\f$
@@ -577,6 +579,8 @@ module classStateVars
     real, dimension(nlat,nmos) :: ALVSROT !<
     real, dimension(nlat,nmos) :: CDHROT  !<
     real, dimension(nlat,nmos) :: CDMROT  !<
+    real, dimension(nlat,nmos) :: z0_momentum_rot !<
+    real, dimension(nlat,nmos) :: z0_heat_rot !<
     real, dimension(nlat,nmos) :: DRROT   !<
     real, dimension(nlat,nmos) :: EFROT   !<
     real, dimension(nlat,nmos) :: FLGGROT !<
@@ -1059,6 +1063,8 @@ contains
     do K = 1,nml ! loop 330
       class_gat%CDHGAT (K) = 0.0
       class_gat%CDMGAT (K) = 0.0
+      class_gat%z0_momentum_gat(K) = 0.0
+      class_gat%z0_heat_gat(K) = 0.0
       class_gat%HFSGAT (K) = 0.0
       class_gat%TFXGAT (K) = 0.0
       class_gat%QEVPGAT(K) = 0.0

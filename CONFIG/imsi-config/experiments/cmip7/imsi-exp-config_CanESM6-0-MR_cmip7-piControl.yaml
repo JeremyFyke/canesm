@@ -44,13 +44,3 @@ experiments:
           population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260316_1850.fst
           solvar_inputs: solar_trans_anom_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000.fst
           vtau_inputs: strat_aer_cmip7_pi_001-yy100-z70-20260427-1850.fst
-      CanNEMO:
-        namelists:
-          namelist_cfg:
-            namsbc_rnf:
-              sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
-                .true. , ''yearly''  , '''', '''', '''' '
-              sn_dep_rnf: '''runoffs''   ,         0.        , ''rodepth'' ,   .false.    ,
-                .true. , ''yearly'' , ''''       , ''''       , '''' '
-        input_files:
-          runoffs.nc: friver_omon_canesm5-nemo4-picontrol_120101-125012_clim.nc
