@@ -6,7 +6,7 @@ models:
     inherits_from:
     - basemodel
     - canam53_phy53_p1
-    - cannemo53_p1
+    - CanNEMO6-0-MR_p1
     description: Canadian Earth System Model version 5-3 release candidate 1, with 5.3 physics
     Scientifically_validated: 'False'
     repository_tag: v5.3-rc1
