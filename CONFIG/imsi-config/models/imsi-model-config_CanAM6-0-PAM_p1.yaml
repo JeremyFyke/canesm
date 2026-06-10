@@ -1,12 +1,12 @@
-experiments:
-  CanAM6-0-MR_cccma-amip-pam:
-    description: 'CCCma amip experiment (6 year only) for CanESM6, medium resolution, with 5.3 atmospheric physics and PAM.'
-    inherits_from: 'CanAM6-0-MR_cmip6-amip'
-    start_time: '2003'
-    end_time: '2008'
-    supported_models:
-      - CanAM6-0-MR_p1
-    postproc_profile: postproc_amip-pam
+models:
+  CanAM6-0-MR-PAM_p1:
+    source_id: CanESM6-0-rc1-PAM
+    variant_id: i1p1f1
+    short_name: canam6-0-MR-PAM_p1
+    inherits_from: CanAM6-0-MR_p1
+    description: Canadian Atmospheric Model version 6 with PLA Aerosol Model (PAM)
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-rc1.0
     components:
       CanAM:
         config: CanAM6_YY100_AMIP_PAM
@@ -16,8 +16,8 @@ experiments:
         namelists:
           canam_settings:
             phys_options:
-                pla: .true.
-                pam: .true.
+              pla: .true.
+              pam: .true.
             diag_switches:
               xtrapla1: .true.
               xtrapla2: .true.
