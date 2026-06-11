@@ -1446,7 +1446,7 @@ contains
           fNgasFire(i) = fNgasFire(i) + (emit_n2o(i,j)*convertn2o2N) + (emit_nh3(i,j)*convertnh32N) + (emit_nox(i,j)*convertnox2N)  * fcancmx(i,j) * convertkgN
           !fNgas(i) only done below in iccp1 section
           fNnetmin(i) = fNnetmin(i) + netnmineralveg(i,j) * fcancmx(i,j) * convertkgN
-          fNOx(i) = fNOx(i) + (emit_nox(i,j)*convertnox2N) * fcancmx(i,j) * convertkgN
+          fNOx(i) = fNOx(i) + ((emit_nox(i,j)*convertnox2N) + no_nitdenitveg(i,j)) * fcancmx(i,j) * convertkgN
           fNup(i) = fNup(i) + nuptakeveg(i,j) * fcancmx(i,j) * convertkgN
           fNvegSoil(i) = 0.0 !this is zero in the model at present (i.e. no fluxes from veg to soil)
           fN2o(i) = fN2o(i) + (n2o_nitdenitveg(i,j) + (emit_n2o(i,j)*convertn2o2N)) * fcancmx(i,j) * convertkgN
@@ -1465,6 +1465,7 @@ contains
           !fNgasFire(i) calculation omitted because emit_* variables don't include bare ground
           fNgas(i) = fNgasNonFire(i) + fNgasFire(i) !this is only done here after bare ground is considered
           fNnetmin(i) = fNnetmin(i) + netnmineralveg(i,iccp1) * barefrac(i) * convertkgN
+          fNOx(i) = fNOx(i) + ((emit_nox(i,j)*convertnox2N) + no_nitdenitveg(i,j)) * fcancmx(i,j) * convertkgN
           fN2o(i) = fN2o(i) + n2o_nitdenitveg(i,iccp1) * barefrac(i) * convertkgN !emit_n2o omitted because emit_* variables don't include bare ground
           fNleach(i) = fNleach(i) + nleachveg(i,iccp1) * barefrac(i) * convertkgN
           fNVol(i) = fNVol(i) + nvolveg(i,iccp1) * barefrac(i) * convertkgN
