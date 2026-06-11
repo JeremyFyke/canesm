@@ -1442,11 +1442,11 @@ contains
           fBNF(i) = fBNF(i) + bnf_tot(i,j) * fcancmx(i,j) * convertkgN  
           fNdep(i) = fNdep(i) + (ndep_nh4(i,j) + ndep_no3(i,j)) * fcancmx(i,j) * convertkgN
           fNfert(i) = fNfert(i) + appl_fert(i,j) * fcancmx(i,j) * convertkgN
-          fNgasNonFire(i) = fNgasNonFire(i) + (nvolveg(i,j)+n2o_nitdenitveg(i,j)+n2_denitveg(i,j)+no_denitveg(i,j)) * fcancmx(i,j) * convertkgN
+          fNgasNonFire(i) = fNgasNonFire(i) + (nvolveg(i,j)+n2o_nitdenitveg(i,j)+n2_denitveg(i,j)+no_nitdenitveg(i,j)) * fcancmx(i,j) * convertkgN
           fNgasFire(i) = fNgasFire(i) + (emit_n2o(i,j)*convertn2o2N) + (emit_nh3(i,j)*convertnh32N) + (emit_nox(i,j)*convertnox2N)  * fcancmx(i,j) * convertkgN
           !fNgas(i) only done below in iccp1 section
           fNnetmin(i) = fNnetmin(i) + netnmineralveg(i,j) * fcancmx(i,j) * convertkgN
-          fNOx(i) = fNOx(i) + ((emit_nox(i,j)*convertnox2N) + n2o_nitdenitveg(i,j)) * fcancmx(i,j) * convertkgN
+          fNOx(i) = fNOx(i) + (emit_nox(i,j)*convertnox2N) * fcancmx(i,j) * convertkgN
           fNup(i) = fNup(i) + nuptakeveg(i,j) * fcancmx(i,j) * convertkgN
           fNvegSoil(i) = 0.0 !this is zero in the model at present (i.e. no fluxes from veg to soil)
           fN2o(i) = fN2o(i) + (n2o_nitdenitveg(i,j) + (emit_n2o(i,j)*convertn2o2N)) * fcancmx(i,j) * convertkgN
@@ -1461,11 +1461,10 @@ contains
           fBNF(i) = fBNF(i) + bnf_tot(i,iccp1) * barefrac(i) * convertkgN  
           fNdep(i) = fNdep(i) + (ndep_nh4(i,iccp1) + ndep_no3(i,iccp1)) * barefrac(i) * convertkgN
           fNfert(i) = fNfert(i) + appl_fert(i,iccp1) * barefrac(i) * convertkgN
-          fNgasNonFire(i) = fNgasNonFire(i) + (nvolveg(i,iccp1)+n2o_nitdenitveg(i,iccp1)+n2_denitveg(i,iccp1)+no_denitveg(i,iccp1)) * barefrac(i) * convertkgN
+          fNgasNonFire(i) = fNgasNonFire(i) + (nvolveg(i,iccp1)+n2o_nitdenitveg(i,iccp1)+n2_denitveg(i,iccp1)+no_nitdenitveg(i,iccp1)) * barefrac(i) * convertkgN
           !fNgasFire(i) calculation omitted because emit_* variables don't include bare ground
           fNgas(i) = fNgasNonFire(i) + fNgasFire(i) !this is only done here after bare ground is considered
           fNnetmin(i) = fNnetmin(i) + netnmineralveg(i,iccp1) * barefrac(i) * convertkgN
-          fNOx(i) = fNOx(i) + n2o_nitdenitveg(i,iccp1) * barefrac(i) * convertkgN !emit_nox omitted because emit_* variables don't include bare ground
           fN2o(i) = fN2o(i) + n2o_nitdenitveg(i,iccp1) * barefrac(i) * convertkgN !emit_n2o omitted because emit_* variables don't include bare ground
           fNleach(i) = fNleach(i) + nleachveg(i,iccp1) * barefrac(i) * convertkgN
           fNVol(i) = fNVol(i) + nvolveg(i,iccp1) * barefrac(i) * convertkgN
