@@ -1465,7 +1465,7 @@ contains
           !fNgasFire(i) calculation omitted because emit_* variables don't include bare ground
           fNgas(i) = fNgasNonFire(i) + fNgasFire(i) !this is only done here after bare ground is considered
           fNnetmin(i) = fNnetmin(i) + netnmineralveg(i,iccp1) * barefrac(i) * convertkgN
-          fNOx(i) = fNOx(i) + ((emit_nox(i,j)*convertnox2N) + no_nitdenitveg(i,j)) * fcancmx(i,j) * convertkgN
+          fNOx(i) = fNOx(i) + no_nitdenitveg(i,iccp1) * barefrac(i) * convertkgN !emit_nox omitted because emit_* variables don't include bare ground
           fN2o(i) = fN2o(i) + n2o_nitdenitveg(i,iccp1) * barefrac(i) * convertkgN !emit_n2o omitted because emit_* variables don't include bare ground
           fNleach(i) = fNleach(i) + nleachveg(i,iccp1) * barefrac(i) * convertkgN
           fNVol(i) = fNVol(i) + nvolveg(i,iccp1) * barefrac(i) * convertkgN
