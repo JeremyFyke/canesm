@@ -1,0 +1,18 @@
+experiments:
+  piClim-aer-pam:
+    inherits_from: 'cmip6-piClim-aer'
+    start_time: '1850'
+    end_time: '1859'
+    supported_models:
+    - canam51_p1_pam
+    postproc_profile: postproc_piclim_pam_ghan
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            diag_switches:
+              xtrapla1: .true.
+              xtrapla2: .false.
+        input_files:
+          TRANS: slcf_full_cmip6hist_oldsec_spectral_185001_201412
+

@@ -1,0 +1,27 @@
+experiments:
+  cccma-amip-pam:
+    experiment_id: amip
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    inherits_from: cmip6-amip
+    start_time: '2003'
+    end_time: '2008'
+    parent_runid: restart-canesm5d1rc1-01
+    parent_branch_time: 0001_m12
+    model_type: AMIP
+    supported_models:
+      - canam51_p1_pam
+    postproc_profile: postproc_amip_pam
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            diag_switches:
+              aodpth_masked: .true.
+              xtrapla1: .true.
+              xtrapla2: .false.
+            phys_options:
+              with_2022_emissions: .true.
+        input_files:
+          TRANS: slcf_full_cmip6hist_oldsec_spectral_185001_201412

@@ -1,0 +1,27 @@
+experiments:
+  piClim-control-pam:
+    experiment_id: piClim-control
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    inherits_from: 'cmip6-piClim-control'
+    model_type: AMIP
+    supported_models:
+    - canam51_p1_pam
+    postproc_profile: postproc_piclim_pam
+    components:
+      CanAM:
+        namelists:
+          modl.dat:
+            agcm_options:
+              vtaufile_type: 2
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '01850'
+            phys_options:
+              with_solvar: .false.
+            diag_switches:
+              xtrapla1: .true.
+              xtrapla2: .false.
+        input_files:
+          TRANS: slcf_full_cmip6hist_oldsec_spectral_185001_201412
