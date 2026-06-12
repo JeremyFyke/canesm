@@ -1,7 +1,7 @@
 models:
   canam53_phy53_p1:
     source_id: CanESM5-3
-    variant_id: i1p1f1
+    variant_id: r1i1p1f1
     short_name: canam53_phy53_p1
     inherits_from: basemodel
     description: Canadian Atmospheric Model version 5-3 release candidate 1, with 5.3 physics
