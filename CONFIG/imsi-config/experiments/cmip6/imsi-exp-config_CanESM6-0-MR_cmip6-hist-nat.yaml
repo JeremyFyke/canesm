@@ -21,4 +21,4 @@ experiments:
             phys_options:
               with_solvar: .true.
         input_files:
-          vtau_inputs: \${CANAMG_FORCINGS_DIR}/v6_a3/vtau/canesm52_radiation_v1_yinyang_\${job_start_YYYY}.fst
+          vtau_inputs: strat_aer_cmip6_hist_001-yy100-z70-20260521-\${job_start_YYYY}.fst

@@ -4,7 +4,9 @@ post-processing:
     canam_diagnostics:
       canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh xtraconv2.sh
         effrdsrbc1.sh aodpth_volc1.sh sfctile.sh tmstats.sh xtrachemp.sh pla1d3.sh pla2d3x.sh
-        epflux_cmip6.sh gwdiag_cmip6.sh cleanall.sh
+        epflux_cmip6.sh gwdiag_cmip6.sh cosp4_monthly.sh cleanall.sh
       pla_access: 'on'
       trac: ALL
       canam_diag_trac: ALL
+    file_handling: 
+      with_del_tser: 0

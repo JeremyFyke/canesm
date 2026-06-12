@@ -5,7 +5,7 @@
 !
 subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
                                QSWNET, QLWOUT, QTRANS, QSENS, QEVAP, EVAP, &
-                               TZERO, QZERO, GZERO, QMELT, CDH, CDM, RIB, CFLUX, &
+                               TZERO, QZERO, GZERO, QMELT, CDH, CDM, z0_momentum, z0_heat, RIB, CFLUX, &
                                FTEMP, FVAP, ILMO, UE, H, &
                                QLWIN, TPOTA, QA, VA, PADRY, RHOAIR, &
                                ALVISG, ALNIRG, CRIB, CPHCH, CEVAP, TVIRTA, &
@@ -142,6 +142,8 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
   !< water at the surface \f$[W m^{-2}]\f$
   real, intent(inout) :: CDH   (ILG)  !< Surface drag coefficient for heat \f$[ ] (C_{DH}) \f$
   real, intent(inout) :: CDM   (ILG)  !< Surface drag coefficient for momentum [ ]
+  real, intent(inout) :: z0_momentum(ILG) !< Surface roughness length for momentum \f$[m]\f$
+  real, intent(inout) :: z0_heat(ILG) !< Surface roughness length for heat \f$[m]\f$
   real, intent(inout) :: RIB   (ILG)  !< Bulk Richardson number at surface [ ]
   real, intent(inout) :: CFLUX (ILG)  !< Product of surface drag coefficient and wind speed \f$[m s^{-1}]\f$
   real, intent(inout) :: FTEMP (ILG)  !< Product of surface-air temperature gradient,
@@ -502,7 +504,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
       !     * OTHER RELATED QUANTITIES.
       !
       if (ISLFD < 2) then
-        call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
+        call DRCOEF2(CDM, z0_momentum, z0_heat, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
                      CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
                      ILG, IL1, IL2)
       else
@@ -767,7 +769,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
       !
       if (NUMIT > 0) then
         if (ISLFD < 2) then
-          call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
+          call DRCOEF2(CDM, z0_momentum, z0_heat, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
                        CRIB, TVIRTS, TVIRTA, VA, FI, JEVAP, &
                        ILG, IL1, IL2)
         else
@@ -849,7 +851,7 @@ subroutine energBalNoVegSolve (ISNOW, FI, & ! Formerly TSOLVE
     !       * OTHER RELATED QUANTITIES.
     !
     if (ISLFD < 2) then
-      call DRCOEF2(CDM, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
+      call DRCOEF2(CDM, z0_momentum, z0_heat, CDH, RIB, CFLUX, QZERO, QA, ZOSCLM, ZOSCLH, &
                    CRIB, TVIRTS, TVIRTA, VA, FI, ITER, &
                    ILG, IL1, IL2)
     else
