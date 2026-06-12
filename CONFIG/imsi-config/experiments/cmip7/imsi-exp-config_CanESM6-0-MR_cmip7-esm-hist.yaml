@@ -1,0 +1,17 @@
+experiments:
+  CanESM6-0-MR_cmip7-esm-hist:
+    description: 'DRAFT PLACEHOLDER: CMIP7 free CO2 experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
+    experiment_id: esm-hist
+    inherits_from: CanESM6-0-MR_cmip7-historical
+    components:
+      CanAM:
+        config: CanAM6_YY100_AMIP_CO2
+        config_dir: models/atm/CanAM6_YY100_AMIP_CO2
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+            em_scenario_cfgs:
+              em_co2_scn_mode: -1
+        input_files:
+          co2_inputs: co2_cmip7_hist_001-yy100-z0-20260305_\${job_start_YYYY}.fst

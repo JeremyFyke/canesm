@@ -10,7 +10,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                                EVAPC, EVAPCG, EVAPG, EVAPCS, EVPCSG, EVAPGS, TCANO, TCANS, &
                                RAICAN, SNOCAN, RAICNS, SNOCNS, CHCAP, CHCAPS, TPONDC, TPONDG, &
                                TPNDCS, TPNDGS, TSNOCS, TSNOGS, WSNOCS, WSNOGS, RHOSCS, RHOSGS, &
-                               ITERCT, CDH, CDM, QSENS, TFLUX, QEVAP, EVAP, &
+                               ITERCT, CDH, CDM, z0_momentum, z0_heat, QSENS, TFLUX, QEVAP, EVAP, &
                                EVPPOT, ACOND, EVAPB, GT, QG, &
                                ST, stda, SU, SV, SQ, SRH, &
                                GTBS, SFCUBS, SFCVBS, USTARBS, USTARBS_GA, &
@@ -228,6 +228,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
   real, intent(out) :: ACOND (ILG) !< Diagnosed product of drag coefficient and wind speed over modelled area \f$[m s^{-1} ]\f$
   real, intent(out) :: CDH   (ILG) !< Surface drag coefficient for heat \f$[ ] (C_{DH} )\f$
   real, intent(out) :: CDM   (ILG) !< Surface drag coefficient for momentum \f$[ ] (C_{DM} )\f$
+  real, intent(inout) :: z0_momentum(ILG)  !< surface roughness for momentum \f$[m]\f$
+  real, intent(inout) :: z0_heat(ILG)      !< surface roughness for heat \f$[m]\f$
   real, intent(out) :: CHCAP (ILG) !< Surface drag coefficient for momentum \f$[ ] (C_{DM} )\f$
   real, intent(out) :: CHCAPS(ILG) !< Heat capacity of canopy over bare ground \f$[J m^{-2} K^{-1} ]\f$
   real, intent(out) :: DRAG  (ILG) !< Surface drag coefficient under neutral stability [ ]
@@ -502,7 +504,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
           A1    (ILG), A2    (ILG), B1    (ILG), B2    (ILG), &
           C2    (ILG), ZOM   (ILG), ZOH   (ILG), ZOSCLM(ILG), &
           ZOSCLH(ILG), VAC   (ILG), FCOR  (ILG), &
-          CFLUX (ILG), CDHX  (ILG), CDMX  (ILG), &
+          CFLUX (ILG), CDHX  (ILG), CDMX  (ILG), z0_momentum_x(ILG), z0_heat_x(ILG), &
           QSWX  (ILG), QSWNC (ILG), QSWNG (ILG), QLWX  (ILG), &
           QLWOC (ILG), QLWOG (ILG), QTRANS(ILG), &
           QSENSX(ILG), QSENSC(ILG), QSENSG(ILG), QEVAPX(ILG), &
@@ -970,7 +972,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           QSWX, QSWNC, QSWNG, QLWX, QLWOC, QLWOG, QTRANS, &
                           QSENSX, QSENSC, QSENSG, QEVAPX, QEVAPC, QEVAPG, EVAPCS, &
                           EVPCSG, EVAP, TCANS, QCANX, TSURX, QSURX, GSNOWC, QPHCHC, &
-                          QMELTC, RAICNS, SNOCNS, CDHX, CDMX, RIBX, TACCS, QACCS, &
+                          QMELTC, RAICNS, SNOCNS, CDHX, CDMX, z0_momentum_x, z0_heat_x, RIBX, TACCS, QACCS, &
                           CFLUX, FTEMPX, FVAPX, ILMOX, UEX, HBLX, QFCF, QFCL, HTCC, &
                           QSWINV, QSWINI, QLWIN, TPOTA, TA, QA, VA, VAC, PADRY, &
                           RHOAIR, ALVSCS, ALIRCS, ALVSSC, ALIRSC, TRVSCS, TRIRCS, &
@@ -1076,6 +1078,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         HBL(I)  = HBL(I) + FCS(I) * HBLX(I)
         CDH (I) = CDH(I) + FCS(I) * CDHX(I)
         CDM (I) = CDM(I) + FCS(I) * CDMX(I)
+        z0_momentum(I) = z0_momentum(I) + FCS(I) * z0_momentum_x(I)
+        z0_heat(I) = z0_heat(I) + FCS(I) * z0_heat_x(I)
         CFLUX_GA(I) = CFLUX_GA(I) + FCS(I) * CFLUX(I)
         TSFSAV(I,1) = TSURX(I)
         QG(I) = QG(I) + FCS(I) * QACCS(I)
@@ -1156,7 +1160,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
     ISNOW = 1
     call energBalNoVegSolve(ISNOW, FGS, & ! Formerly TSOLVE
                             QSWX, QLWX, QTRANS, QSENSX, QEVAPX, EVAPGS, &
-                            TSURX, QSURX, GSNOWG, QMELTG, CDHX, CDMX, RIBX, CFLUX, &
+                            TSURX, QSURX, GSNOWG, QMELTG, CDHX, CDMX, z0_momentum_x, z0_heat_x, RIBX, CFLUX, &
                             FTEMPX, FVAPX, ILMOX, UEX, HBLX, &
                             QLWIN, TPOTA, QA, VA, PADRY, RHOAIR, &
                             ALVSSN, ALIRSN, CRIB, CPHCHG, CEVAP, TVIRTA, &
@@ -1251,6 +1255,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         HBL(I)  = HBL(I) + FGS(I) * HBLX(I)
         CDH (I) = CDH(I) + FGS(I) * CDHX(I)
         CDM (I) = CDM(I) + FGS(I) * CDMX(I)
+        z0_momentum (I) = z0_momentum (I) + FGS(I) * z0_momentum_x(I)
+        z0_heat (I) = z0_heat (I) + FGS(I) * z0_heat_x(I)
         CFLUX_GA(I) = CFLUX_GA(I) + FGS(I) * CFLUX(I)
         TSFSAV(I,2) = TSURX(I)
         QG(I) = QG(I) + FGS(I) * QSURX(I)
@@ -1333,7 +1339,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
                           QSWX, QSWNC, QSWNG, QLWX, QLWOC, QLWOG, QTRANS, &
                           QSENSX, QSENSC, QSENSG, QEVAPX, QEVAPC, QEVAPG, EVAPC, &
                           EVAPCG, EVAP, TCANO, QCANX, TSURX, QSURX, GZEROC, QPHCHC, &
-                          QFREZC, RAICAN, SNOCAN, CDHX, CDMX, RIBX, TACCO, QACCO, &
+                          QFREZC, RAICAN, SNOCAN, CDHX, CDMX, z0_momentum_x, z0_heat_x, RIBX, TACCO, QACCO, &
                           CFLUX, FTEMPX, FVAPX, ILMOX, UEX, HBLX, QFCF, QFCL, HTCC, &
                           QSWINV, QSWINI, QLWIN, TPOTA, TA, QA, VA, VAC, PADRY, &
                           RHOAIR, ALVSCN, ALIRCN, ALVSGC, ALIRGC, TRVSCN, TRIRCN, &
@@ -1448,6 +1454,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         HBL(I)  = HBL(I) + FC(I) * HBLX(I)
         CDH (I) = CDH(I) + FC(I) * CDHX(I)
         CDM (I) = CDM(I) + FC(I) * CDMX(I)
+        z0_momentum (I) = z0_momentum(I) + FC(I) * z0_momentum_x(I)
+        z0_heat (I) = z0_heat(I) + FC(I) * z0_heat_x(I)
         CFLUX_GA(I) = CFLUX_GA(I) + FC(I) * CFLUX(I)
         TSFSAV(I,3) = TSURX(I)
         QG(I) = QG(I) + FC(I) * QACCO(I)
@@ -1520,7 +1528,7 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
     ISNOW = 0
     call energBalNoVegSolve(ISNOW, FG, & ! Formerly TSOLVE
                             QSWX, QLWX, QTRANS, QSENSX, QEVAPX, EVAPG, &
-                            TSURX, QSURX, GZEROG, QFREZG, CDHX, CDMX, RIBX, CFLUX, &
+                            TSURX, QSURX, GZEROG, QFREZG, CDHX, CDMX, z0_momentum_x, z0_heat_x, RIBX, CFLUX, &
                             FTEMPX, FVAPX, ILMOX, UEX, HBLX, &
                             QLWIN, TPOTA, QA, VA, PADRY, RHOAIR, &
                             ALVSG, ALIRG, CRIB, CPHCHG, CEVAP, TVIRTA, &
@@ -1615,6 +1623,8 @@ subroutine energyBudgetDriver (TBARC, TBARG, TBARCS, TBARGS, THLIQC, THLIQG, & !
         HBL(I)  = HBL(I) + FG(I) * HBLX(I)
         CDH (I) = CDH(I) + FG(I) * CDHX(I)
         CDM (I) = CDM(I) + FG(I) * CDMX(I)
+        z0_momentum(I) = z0_momentum(I) + FG(I) * z0_momentum_x(I)
+        z0_heat(I) = z0_heat(I) + FG(I) * z0_heat_x(I)
         CFLUX_GA(I) = CFLUX_GA(I) + FG(I) * CFLUX(I)
         TSFSAV(I,4) = TSURX(I)
         GTBS(I) = TSURX(I)
