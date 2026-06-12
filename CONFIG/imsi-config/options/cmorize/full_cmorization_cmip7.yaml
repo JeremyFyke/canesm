@@ -7,26 +7,41 @@ components:
           Out3_postproc_fact: 360
       canam_settings:
         diag_switches:
-          switch_pbl_diag: .true.
-          switch_human_surface_index_cmip: .true.
-          switch_vert_int_transports: .true.
-          wmo_tropopause: .true.
-          extra_diag_1h: .true.
-          extra_diag_3h: .true.
-          extra_diag_6h: .true.
+          switch_cosp_diag: .false.       # Switch to turn on COSP diagnostics (SLOW)
+          switch_pbl_diag: .true.        # Switch to turn on planetary boundary layer diagnostics
+          switch_human_surface_index_cmip: .true. # Switch to turn on surface index calculations for human comfort (CMIP7)
+          switch_human_surface_index_eccc: .true. # Swithc to turn on surface index calculations for human comfort (ECCC)
+          switch_vert_int_transports: .true. # Switch to turn on vertical integrals of transport terms
+          xtrals: .true.            # Switch to turn on cloud microphysics diagnostics
+          wmo_tropopause: .true.    # Switch to turn on WMO lapse rate tropopause calculation
+          extra_diag_1h: .true.     # Switch to save extra 1-hour diagnostic output
+          extra_diag_3h: .true.     # Switch to save extra 3-hour diagnostic output
+          extra_diag_6h: .true.     # Switch to save extra 6-hour diagnostic output
+          radforce: .false.                    # Perform diagnostic instantaneous radiative transfer calculations (.true.) (SLOW)
+          radforce_scenario: '4XCO2_GHAN'      # character variable for radiative forcing scenario
+          radforce_trop_idx: 0                 # Tropopause height index for radiative forcing
+          rad_flux_profs: .true.               # Save diagnostic radiative flux profiles (.true.) or not (.false.)
         pbl_diag_options:
-          switch_pbl_state_heights: .true.
+          switch_pbl_state_heights: .true.  # Switch to calculate state variables on predefined heights (z_pbl_state)
           switch_pbl_wind_gust: .true.
           z_pbl_thermo_state: 100
           z_pbl_momentum_state: 100
+        cosp_diag_param:
+          Lisccp_sim: .false.
+          Llidar_sim: .false.
+          Lmisr_sim: .false.
+          Lmodis_sim: .false.
 postproc:
   canam_diagnostics:
-    diag2ts_suffix_list: gp zp tp dx dsd ds dp dd 6h 3h 1h
+    diag2ts_suffix_list: gp zp xp tp dx dsd ds dp dd 6h 3h 1h
     canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh daily_cmip6.sh 
       xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh 
-      gwdiag_cmip7.sh cosp4_monthly.sh cleanall.sh
-    dxsave: 'on'
-    full_cmorization: 'on'
+      gwdiag_cmip7.sh cldmic2.dk radprof_radforce_cmip6.sh cosp4_monthly.sh cleanall.sh
+    rad_flux_profs: .true.
+    radforce: .false.
+    radforce_scenario: "4XCO2_GHAN"
+    gssave: 'on'
+    gpxsave: 'on'
   file_handling:
     lists:
       canesm_dump_diag_suffix_list_agcm:
