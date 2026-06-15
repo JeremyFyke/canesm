@@ -4,3 +4,4 @@ utility_config:
     imsi-tmp-compile.sh: imsi-tmp-compile.sh
     tapeload_rs.sh: models/tapeload_rs.sh
     README.md: templates/readme_template.md
+    imsi-archive-run: arch-run
