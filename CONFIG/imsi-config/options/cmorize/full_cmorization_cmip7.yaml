@@ -37,6 +37,8 @@ postproc:
     canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh daily_cmip6.sh 
       xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh 
       gwdiag_cmip7.sh cldmic2.sh radprof_radforce_cmip6.sh cosp4_monthly.sh cleanall.sh
+    dxsave: 'on'
+    full_cmorization: 'on'
     rad_flux_profs: .true.
     radforce: .false.
     radforce_scenario: "4XCO2_GHAN"
