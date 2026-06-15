@@ -8,6 +8,7 @@ models:
     Scientifically_validated: 'True'
     repository_tag: v5.1.6
     postproc_profile: postproc_amip_pam
+    flow: pam
     components:
       CanAM:
         input_files:
@@ -15,3 +16,14 @@ models:
           CHEM: ipemi_cl_128_64_duemi_orilai_l10_suz0_sah
           COAGDAT: coagdat
           SSDAT: ssdat
+          TRANS: slcf_full_cmip6hist_oldsec_spectral_185001_201412
+        namelists:
+          canam_settings:
+            adjustable_parm:
+              ap_dust_cuscale: 1.25
+              ap_facaut: 0.185185
+              ap_facacc: 10.0
+            phys_options:
+              pla: .true.
+              pam: .true.
+
