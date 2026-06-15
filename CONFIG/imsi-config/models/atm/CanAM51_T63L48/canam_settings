@@ -295,10 +295,13 @@
       ap_rkhmin = 0.1           ! background vertical diffusivity of temperature in vrtdf22.f
       ap_rkqmin = 0.1           ! background vertical diffusivity of moisture in vrtdf22.f
       ap_xlmin = 10.0           ! finite stability cutoff in vrtdf22.f
-      ap_almc_min = 600.0       ! Asymptotic cloudy mixing length in vrtdf22.f
+      ap_almc_min = 600.0       ! Asymptotic cloudy mixing length with bulk aerosols in vrtdf22.f
+      ap_vrtdf_almc_min_land = 600.0  ! Asymptotic cloudy mixing length over land with PAM in vrtdf22.f
+      ap_vrtdf_almc_min_ocean = 100.0 ! Asymptotic cloudy mixing length over ocean with PAM in vrtdf22.f
       ap_csigma = 0.2           ! Large-scale variance in statistical cloud scheme in statcld5.f
       ap_scale_cvsg = 3.0E-3    ! Convective variance in statistical cloud scheme in statcld5.f
       ap_drngat = 0.1           ! soil drainage parameter in sfcproc2.f
+      ap_dust_cuscale = 1.6     ! scale factor for wind stress threshold in dust emission
 
       ! Gravity Wave
       ap_gwd_fcrit = 0.22  ! critical inverse Froude number (gwdfl17) \f$[unitless]\f$
