@@ -3,7 +3,6 @@ experiment:
   production_staged_checks: 1
 postproc:
   netcdf_conversion:
-    with_dump_nc: 1
     override_source_id: ''
     override_activity_id: ''
     override_experiment_id: ''
@@ -12,9 +11,10 @@ postproc:
     ncconv_exptab_strict_parent: 1
     ncconv_prod_checks: 1
   file_handling:
+    with_dump_hist: 0
     with_dump_diag: 0
     with_dump_tser: 1
-    with_dump_hist: 0
+    with_dump_nc: 1
     canesm_dump_nc_project: 'crd_cccma'
     canesm_dump_hist_project: 'crd_cccma'
     canesm_dump_rs_project: 'crd_cccma'
