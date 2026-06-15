@@ -25,8 +25,7 @@
     "cp4c-dev-exp":{
         "activity_id":[
             "CMIP",
-            "CCCma",
-            "CP4C"
+            "CCCma"
         ],
         "experiment":"Development experiments under CP4C",
         "experiment_id": "cp4c-dev-exp",
