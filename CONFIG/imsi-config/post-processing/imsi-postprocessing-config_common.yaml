@@ -5,7 +5,7 @@ post-processing:
     float1: 'on'
     netcdf_conversion:
       with_netcdf_conv: '1'
-      variant_label: r1\${variant_id}
+      variant_label: \${variant_id}
       override_source_id: '\${source_id}-\${runid}'
       override_activity_id: 'CCCma'          # override the "activity_id" determined from the runmode if a string is given
       override_experiment_id: 'cccma-dev-exp'
