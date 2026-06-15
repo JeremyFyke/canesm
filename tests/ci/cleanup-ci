@@ -23,10 +23,12 @@ for clean_entry in $CLEAN_LOCATIONS; do
     host=${clean_entry%%:*}
     path_to_clean=${clean_entry##*:}
     if [[ $host == 'localhost' ]]; then
-        chmod -R +w ${path_to_clean}/${FILE_PATTERN}
-        rm -rf ${path_to_clean}/${FILE_PATTERN}
+        if ls ${path_to_clean}/${FILE_PATTERN}; then
+            chmod -R +w ${path_to_clean}/${FILE_PATTERN}
+            rm -rf ${path_to_clean}/${FILE_PATTERN}
+        fi
     else
-        ssh $host "chmod -R +w ${path_to_clean}/${FILE_PATTERN}; rm -rf ${path_to_clean}/${FILE_PATTERN}"
+        ssh $host "if ls ${path_to_clean}/${FILE_PATTERN}; then chmod -R +w ${path_to_clean}/${FILE_PATTERN}; rm -rf ${path_to_clean}/${FILE_PATTERN}; fi"
     fi
 done
 echo ""

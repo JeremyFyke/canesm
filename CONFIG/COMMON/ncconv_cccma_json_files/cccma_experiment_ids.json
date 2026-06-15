@@ -1,4 +1,53 @@
 {
+    "cccma-dev-exp":{
+        "activity_id":[
+            "CMIP",
+            "CCCma"
+        ],
+        "experiment":"Development experiments at the CCCma",
+        "experiment_id": "cccma-dev-exp",
+        "parent_activity_id":[
+            "no parent",
+            "CMIP",
+            "CCCma"
+        ],
+        "parent_experiment_id":[
+            "no parent",
+            "historical",
+            "piControl",
+            "cccma-dev-exp",
+            "piControl-spinup"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+    "cp4c-dev-exp":{
+        "activity_id":[
+            "CMIP",
+            "CCCma"
+        ],
+        "experiment":"Development experiments under CP4C",
+        "experiment_id": "cp4c-dev-exp",
+        "parent_activity_id":[
+            "no parent",
+            "CMIP",
+            "CCCma",
+            "CP4C"
+        ],
+        "parent_experiment_id":[
+            "no parent",
+            "historical",
+            "piControl",
+            "cccma-dev-exp",
+            "cp4c-dev-exp",
+            "amip",
+            "piControl-spinup"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
     "hist-noCFC":{
         "activity_id":[
             "CMIP",
@@ -1385,6 +1434,102 @@
             "none"
         ],
         "tier":"3"
-    }
+    },
 
+    "sofia-antwater":{
+        "activity_id":[
+            "CCCma"
+        ],
+        "experiment":"piControl experiment with addition 0.1Sv of freshwater inserted around the Antarctic coastline",
+        "experiment_id": "sofia-antwater",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "piControl"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+    "sofia-hist-antwater-70-01":{
+        "activity_id":[
+            "CCCma"
+        ],
+        "experiment":"CMIP6 historical experiment with addition of freshwater inserted around the Antarctic coastline, increasing at a linear rate of 0.0001Sv/yr starting in 1970",
+        "experiment_id": "sofia-hist-antwater-70-01",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+    "sofia-hist-antwater-70-03":{
+        "activity_id":[
+            "CCCma"
+        ],
+        "experiment":"CMIP6 historical experiment with addition of freshwater inserted around the Antarctic coastline, increasing at a linear rate of 0.0003Sv/yr starting in 1970",
+        "experiment_id": "sofia-hist-antwater-70-03",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+    "sofia-hist-antwater-70-05":{
+        "activity_id":[
+            "CCCma"
+        ],
+        "experiment":"CMIP6 historical experiment with addition of freshwater inserted around the Antarctic coastline, increasing at a linear rate of 0.0005Sv/yr starting in 1970",
+        "experiment_id": "sofia-hist-antwater-70-05",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+    "sofia-hist-antwater-92-11":{
+        "activity_id":[
+            "CCCma"
+        ],
+        "experiment":"CMIP6 historical experiment with addition of freshwater inserted around the Antarctic coastline, increasing at a linear rate of 0.0011Sv/yr starting in 1992",
+        "experiment_id": "sofia-hist-antwater-92-11",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    },
+    "sofia-hist-antwater-obs":{
+        "activity_id":[
+            "CCCma"
+        ],
+        "experiment":"CMIP6 historical experiment with addition of freshwater inserted around the Antarctic coastline, at a rate given from observational estimates, based on Schmidt et al. 2025",
+        "experiment_id": "sofia-hist-antwater-obs",
+        "parent_activity_id":[
+            "CMIP"
+        ],
+        "parent_experiment_id":[
+            "historical"
+        ],
+        "sub_experiment_id":[
+            "none"
+        ]
+    }
 }

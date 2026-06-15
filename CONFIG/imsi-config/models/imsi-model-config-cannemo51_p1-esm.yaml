@@ -32,7 +32,4 @@ models:
         input_files:
           runoff_core_monthly.nc: nemo_3.4_orca1_rout_socoeff_month_r1i1p1_1979-2005-mean.nc
           data_si_nomask.nc: uncs_orca1_data_si_nomask.nc
-        directory_packing:
-          1d_diaptr: \${runid}_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc
-        output_files:
-          1d_diaptr: \${model}1d_diaptr
+

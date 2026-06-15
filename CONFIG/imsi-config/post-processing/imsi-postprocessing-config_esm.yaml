@@ -1,5 +1,16 @@
 post-processing:
   postproc_esm:
     inherits_from:
-    - postproc_agcm
-    - postproc_ocean-lev-1
+      - postproc_agcm
+      - postproc_ocean
+    netcdf_conversion:
+      ncconv_tabs2conv: >-
+        fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday
+        AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day |
+        E1hr E3hr E3hrPt Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre
+        LImon Lmon Oclim Oday Omon Oyr SIday SImon
+      ncconv_exptab_src:  # list of alternative for experiment.txt, get the first valid table
+        - mc_\${parent_runid}_\${parent_branch_time}_cplrs # parent restarts from database
+        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case cplrs does not exist
+        - cfg_\${parent_runid} # parent configuration from archive
+        - https://gitlab.science.gc.ca/CanESM/cmip6_experiments/-/raw/master/cmip6_experiment.txt?ref_type=heads  # cmip6 production experiements lists

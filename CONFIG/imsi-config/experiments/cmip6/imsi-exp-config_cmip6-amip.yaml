@@ -12,6 +12,7 @@ experiments:
     model_type: AMIP
     supported_models:
     - canam51_p1
+    - canam51_p2
     postproc_profile: postproc_amip
     components:
       CanAM:

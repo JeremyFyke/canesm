@@ -1,0 +1,49 @@
+{
+  "run_tracker": {
+    "metadata": {
+      "tracking_systime": "{{current_sys_time}}",
+      "user": "{{user}}",
+      "runid": "{{runid}}",
+      "README": "{{readme_txt}}",
+      "runinfo": {
+        "model": "{{model_name}}",
+        "experiment": "{{experiment_name}}",
+        "parent_runid": "{{parent_runid}}",
+        "parent_branch_time": "{{parent_branch_time}}",
+        "production_staged_checks": "{{production_staged_checks}}"
+      },
+      "project": {
+        "project_mip_era": "{{mip_era}}",
+        "institution_id": "CCCma",
+        "activity_id": "{{activity_id}}",
+        "source_id": "{{source_id}}",
+        "variant_id": "{{variant_id}}",
+        "experiment_id": "{{experiment_id}}"
+      },
+      "init": {
+        "imsi_version": "{{imsi_version}}",
+        "repo": "{{source_repo}}",
+        "ver": "{{source_version}}",
+        "fetch_method": "{{fetch_method}}",
+        "init_imsi_state": "{{init_imsi_state}}",
+        "init_canesm_src_hash": "{{canesm_src_setup_hash}}"
+      },
+      "initialization_status_by_component": {
+        "ocean_from_initialization": "{{ocean_from_initialization}}",
+        "agcm_from_initialization": "{{agcm_from_initialization}}",
+        "coupler_from_initialization": "{{coupler_from_initialization}}"
+      },
+      "model_run_sequence": {
+        "start_date": "{{run_start_time}}",
+        "stop_date": "{{run_stop_time}}",
+        "current_job_start": "{{current_start_datetime}}",
+        "current_imsi_state_hash": ""
+      },
+      "location": {
+        "machine": "{{machine_name}}",
+        "work_dir": "{{work_dir}}",
+        "run_storage_dir": "{{storage_dir}}/canesm_runs/{{runid}}/data"
+      }
+    }
+  }
+}

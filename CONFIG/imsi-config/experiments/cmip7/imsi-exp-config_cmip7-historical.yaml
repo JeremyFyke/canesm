@@ -1,0 +1,31 @@
+experiments:
+  cmip7-historical:
+    experiment_id: historical
+    inherits_from: cmip7-piControl
+    start_time: '1850'
+    end_time: '2021'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+            phys_options:
+              with_solvar: .true.
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              conc_ozone_scn_mode: -1
+              em_co2_scn_mode: -185001
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              ghg_f113_scn_mode: 0
+              ghg_f114_scn_mode: 0
+              vtau_scn_mode: -1
+        input_files:
+          TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-184912_202401
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401
+      CanCPL: {}
+      CanNEMO: {}

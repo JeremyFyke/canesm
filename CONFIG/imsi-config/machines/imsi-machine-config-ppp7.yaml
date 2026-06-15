@@ -1,0 +1,8 @@
+machines:
+  ppp7:
+    inherits_from: moira
+    nodename_regex: ppp7.*
+    resources:
+      cores_per_node: 256
+      mem_per_node: 700GB
+      max_mem_per_node: 700GB

@@ -19,6 +19,8 @@ experiments:
           canam_settings:
             CTEM_PARAMS:
               lndcvrmod: '12345'
+            phys_options:
+              with_solvar: .true.
             diag_switches:
               radforce_scenario: "GHAN"
             em_scenario_cfgs:

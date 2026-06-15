@@ -1,12 +1,16 @@
 sites:
   eccc-u2-hall5:
-  - underhill
-  - ppp5
+    - underhill
+    - ppp5
   eccc-u2-hall6:
   - robert
   - ppp6
-  drac-niagara:
-  - niagara
+  eccc-u3-hall7:
+    - moira
+    - ppp7
+  eccc-u3-hall8:
+    - conrad
+    - ppp8   
   drac-trillium:
   - trillium
   drac-rorqual:

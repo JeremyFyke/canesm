@@ -14,15 +14,14 @@ set -ex
 # source global ci config vars
 source ./tests/ci/ci.conf
 
+# activate imsi
+source ${IMSI_VENV}/bin/activate
+
 # check for necessary config vars and set downstream ones
 [[ -z $REPO_PATH ]]             && { echo "REPO_PATH must be defined"; exit 1; }
 [[ -z $IDENTIFIER ]]            && { echo "IDENTIFIER must be defined"; exit 1; }
-[[ -z $RUN_CONFIG ]]            && { echo "RUN_CONFIG must be defined"; exit 1; }
-[[ -z $RUNMODE ]]               && { echo "RUNMODE must be defined"; exit 1; }
-[[ -z $START_YEAR ]]            && { echo "START_YEAR must be defined"; exit 1; }
-[[ -z $RESTART_RUNID ]]         && { echo "RESTART_RUNID must be defined"; exit 1; }
-[[ -z $RESTART_BRANCH_TIME ]]   && { echo "RESTART_BRANCH_TIME must be defined"; exit 1; }
-[[ -z $COMPUTE_SYSTEM ]]        && { echo "COMPUTE_SYSTEM must be defined"; exit 1; }
+[[ -z $IMSI_EXP ]]              && { echo "IMSI_EXP must be defined"; exit 1; }
+[[ -z $IMSI_MODEL ]]            && { echo "IMSI_MODEL must be defined"; exit 1; }
 [[ -z $TEST_RUN_DIR ]]          && { echo "TEST_RUN_DIR must be definied"; exit 1; }
 RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 
@@ -32,34 +31,44 @@ RUNID=ci-${IDENTIFIER}-${CI_COMMIT_SHA:0:7}
 mkdir -p $TEST_RUN_DIR
 cd $TEST_RUN_DIR
 echo ""
-echo "Setting up ${RUN_CONFIG} run, ${RUNID}..."
+echo "Setting up ${IMSI_EXP} run, ${RUNID}..."
 echo ""
-setup-canesm runid=${RUNID} config=${RUN_CONFIG} repo=${REPO_PATH} fetch_method=copy
-cd $RUNID
+if [ -d "$RUNID" ]; then
+    #clean up if this run directory already exists
+    rm -rf $RUNID
+fi
 
-# turn off set -x output while environment is sourced as it 
-# will fill up the CI terminal
-source env_setup_file 2> /dev/null
+imsi setup --fetch_method=copy --repo=${REPO_PATH} --exp=${IMSI_EXP} --model=${IMSI_MODEL} \
+        --runid=${RUNID}
+
+cd $RUNID
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # set necessary configuration settings and then config the test run
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-#   Notes:
-#       - we set run_start|stop_time and start|stop_time to be START_YEAR
-#           to get `config-canesm` to execute. In the run, we manually set
-#           the job stop date to execute a much shorter duration
+#   set the run duration using override
+#   imsi_save_output_files will fail because some files are only output monthly -- for now I'm turning off set -e
+#   todo: find a cleaner way to handle this issue -- perhaps overwrite imsi_save_output_files with only answer files? 
 echo ""
 echo "Configuring test run..."
 echo ""
-sed -i "s/^compute_system=.*/compute_system=${COMPUTE_SYSTEM}/" canesm.cfg
-sed -i "s/^run_start_time=.*/run_start_time=${START_YEAR}/" canesm.cfg
-sed -i "s/^run_stop_time=.*/run_stop_time=${START_YEAR}/" canesm.cfg
-sed -i "s/^start_time=.*/start_time=${START_YEAR}/" canesm.cfg
-sed -i "s/^stop_time=.*/stop_time=${START_YEAR}/" canesm.cfg
-sed -i "s/^runmode=.*/runmode=${RUNMODE}/" canesm.cfg
-sed -i "s/^parent_runid=.*/parent_runid=${RESTART_RUNID}/" canesm.cfg
-sed -i "s/^parent_branch_time=.*/parent_branch_time=${RESTART_BRANCH_TIME}/" canesm.cfg
-config-canesm
+
+# we need a shortened model name for the options file
+case $IMSI_MODEL in
+    *canesm*) short_model_name="canesm" ;;
+    *canam*) short_model_name="canam" ;;
+    *cannemo*) short_model_name="cannemo" ;;
+    *) echo "Unrecognized IMSI_MODEL = ${IMSI_MODEL}"; exit 1; ;; 
+esac
+
+# disable runlogs sent to tracking system
+imsi -f override -o run_type/ci
+imsi -f config
+
+# imsi -f override -o ci-sequencing/${short_model_name}-${IMSI_CI_DURATION}.yaml
+# below, hack to ignore errors from imsi_save_output_files because some files only get created at the end of a month or year
+sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh  
+echo -e "\nset -e" >> config/imsi_save_output_files.sh 
 
 #~~~~~~~~~~~~~~~~~~
 # save the restarts
@@ -67,7 +76,7 @@ config-canesm
 echo ""
 echo "Saving input restarts..."
 echo ""
-save_restart_files
+imsi save-restarts
 
 echo ""
 echo "Setup successful!"
