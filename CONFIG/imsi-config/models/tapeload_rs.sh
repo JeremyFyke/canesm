@@ -134,9 +134,9 @@ fi
 runid_out=${runid}                 # runid of your run
 date_out=$(increment_day $(echo ${run_start_date} | cut -c1-10) -1) # restart date of your run
 date_out=$(echo ${date_out} | sed "s/-//g")
-echo runid_in_a=${runid_in_a} date_in_a=${date_in_a}
-echo runid_in_c=${runid_in_c} date_in_c=${date_in_c}
-echo runid_in_o=${runid_in_o} date_in_o=${date_in_o}
+echo runid_in_a=${runid_in_a} date_in_a=${date_in}
+echo runid_in_c=${runid_in_c} date_in_c=${date_in}
+echo runid_in_o=${runid_in_o} date_in_o=${date_in}
 echo runid_out=${runid_out} date_out=${date_out}
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

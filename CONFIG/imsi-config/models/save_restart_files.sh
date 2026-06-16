@@ -300,16 +300,16 @@ fi
 if (( save_nemo_files == 1 )) ; then
     # get NEMO restart bundle
     nemo_restart=${uxxx}_${runid_out}_${grid_label_ocn}_${date_out}_nemors
-    env DATAPATH_DB=$DATAPATH_DB1 access ${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors nocp=off na >> ${access_log_file} 2>&1
+    env DATAPATH_DB=$DATAPATH_DB1 access ${nemo_restart} mc_${runid_in_o}_${date_in_o}_nemors nocp=off na >> ${access_log_file} 2>&1
 
     # Try tiled restart if the rebuilt one doesn't exist
     if [[ ! -d ${nemo_restart} ]]; then
-        env DATAPATH_DB=$DATAPATH_DB1 access ${nemo_restart} mc_${runid_in_c}_${date_in_c}_tiled_nemors nocp=off na >> ${access_log_file} 2>&1
+        env DATAPATH_DB=$DATAPATH_DB1 access ${nemo_restart} mc_${runid_in_o}_${date_in_o}_tiled_nemors nocp=off na >> ${access_log_file} 2>&1
     fi
 
     # Lastly try to look for a tar file
     if [[ ! -d ${nemo_restart} ]]; then
-        env DATAPATH_DB=$DATAPATH_DB1 access tmp_${nemo_restart} mc_${runid_in_c}_${date_in_c}_nemors.tar nocp=off
+        env DATAPATH_DB=$DATAPATH_DB1 access tmp_${nemo_restart} mc_${runid_in_o}_${date_in_o}_nemors.tar nocp=off
         mkdir $nemo_restart
         cd $nemo_restart
         tar -xvf ../tmp_${nemo_restart} >> /dev/null 2>&1
