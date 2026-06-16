@@ -11,7 +11,7 @@ postproc:
     ncconv_exptab_strict_parent: 1
     ncconv_prod_checks: 1
   file_handling:
-    with_dump_hist: 0
+    with_dump_hist: 1
     with_dump_diag: 0
     with_dump_tser: 1
     with_dump_nc: 1
@@ -21,3 +21,10 @@ postproc:
     canesm_dump_cfg_project: 'crd_cccma'
     canesm_dump_diag_project: 'crd_cccma'
     canesm_dump_tser_project: 'crd_cccma'
+sequencing:
+  sequencing_flow:
+    jobs:
+      archive_data:
+        resources:
+          memory: 24GB
+          processors: '12'

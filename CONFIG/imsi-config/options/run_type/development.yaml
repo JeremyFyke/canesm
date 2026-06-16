@@ -21,3 +21,10 @@ postproc:
     canesm_dump_cfg_project: 'crd_short_term'
     canesm_dump_diag_project: 'crd_short_term'
     canesm_dump_tser_project: 'crd_short_term'
+sequencing:
+  sequencing_flow:
+    jobs:
+      archive_data:
+        resources:
+          memory: 8GB
+          processors: '4'
