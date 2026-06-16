@@ -14,8 +14,8 @@ member_level:
     ver: PLEASE-UPDATE # replace with test branch
     runid: [
       "${oc.select:prefix}-amip",
-      # "${oc.select:prefix}-1pctco2", 
-      # "${oc.select:prefix}-abr-4xco2",
+      "${oc.select:prefix}-1pctco2", 
+      "${oc.select:prefix}-abr-4xco2",
       "${oc.select:prefix}-esm-pic",
       "${oc.select:prefix}-hist",
       "${oc.select:prefix}-esm-hist",
@@ -24,8 +24,8 @@ member_level:
     ]
     exp: [
       "CanAM6-0-MR_cmip7-amip",
-      # "CanESM6-0-MR_cmip7-1pctCO2", 
-      # "CanESM6-0-MR_cmip7-abrupt-4xCO2",
+      "CanESM6-0-MR_cmip7-1pctCO2", 
+      "CanESM6-0-MR_cmip7-abrupt-4xCO2",
       "CanESM6-0-MR_cmip7-esm-piControl",
       "CanESM6-0-MR_cmip7-historical",
       "CanESM6-0-MR_cmip7-esm-hist",
@@ -34,8 +34,8 @@ member_level:
     ]
     model: [
       "CanAM6-0-MR_p1",
-      # "CanESM6-0-MR_p1",
-      # "CanESM6-0-MR_p1",
+      "CanESM6-0-MR_p1",
+      "CanESM6-0-MR_p1",
       "CanESM6-0-MR_p1",
       "CanESM6-0-MR_p1",
       "CanESM6-0-MR_p1",
@@ -44,10 +44,30 @@ member_level:
     ]
   sequencing:
     run_dates:
+      run_start_time: [
+        "1979",
+        "1850",
+        "1850",
+        "1850",
+        "1850",
+        "1850",
+        "4487",
+        "1700"
+      ]
+      run_stop_time: [
+        "1979",
+        "1850",
+        "1850",
+        "1850",
+        "1850",
+        "1850",
+        "4487",
+        "1700"
+      ]
       run_segment_start_time: [
         "1979",
-        # "1850",
-        # "1850",
+        "1850",
+        "1850",
         "1850",
         "1850",
         "1850",
@@ -56,8 +76,8 @@ member_level:
       ]
       run_segment_stop_time: [
         "1979",
-        # "1850",
-        # "1850",
+        "1850",
+        "1850",
         "1850",
         "1850",
         "1850",
