@@ -1,3 +1,11 @@
+- 2026-06-16: Merge recent updates to v5.1_maint to v5.1_cp4c. 
+              This includes some refactoring of the model code and updates to CCCma_tools and CanDIAG for the CMIP7 data request.
+              This branch starts from v5.1_maint, with the cp4c/DRAC imsi-config files added manually, 
+              including the piClim and PAM experiments and their postproc_profile's. The cccma-tables for CMORizing
+              CanESM5-1-PAM, plus the PAM code updates from the CP4C port of CanESM5-1-PAM, were also added manually.
+              The DRAC imsi-config/machine files have been updated to use a new ncconv python environment AND to specify
+              some CP4C-specific postproc options, so CP4C and CCCma don't need to keep separate versions of imsi-config/postproc/.
+
 - 2026-02-06: change imsi-config files to work with imsi v0.8.
 
 - 2026-01-19: add config files to support DRAC Rorqual and Nibi with imsi v0.7. Also added a 
