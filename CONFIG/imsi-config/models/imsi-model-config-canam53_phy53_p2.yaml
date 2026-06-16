@@ -1,6 +1,6 @@
 models:
   canam53_phy53_p2:
-    variant_id: i1p2f1
+    variant_id: r1i1p2f1
     short_name: canam53_phy53_p2
     inherits_from: canam53_phy53_p1
     components:

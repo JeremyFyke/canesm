@@ -1,7 +1,7 @@
 models:
   canesm53-HR_phy53_p1:
     source_id: CanESM5-3
-    variant_id: i1p1f1
+    variant_id: r1i1p1f1
     short_name: canesm53-HR_phy53_p1
     inherits_from:
     - basemodel
