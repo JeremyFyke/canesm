@@ -67,4 +67,4 @@ models:
               nn_patmint: '3'
         input_files:
           runoffs.nc: friver_omon_canesm5-nemo4-picontrol_120101-125012_clim.nc
-          tsrefdata.nc: t30-esm60-w05p-004_thetao_so_2628_ymean.nc
+          tsrefdata.nc: c7-v60-may8-ref_bigthetao_so_2650_ymean.nc
