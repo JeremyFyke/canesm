@@ -8,7 +8,7 @@ postproc:
     override_activity_id: ''
     override_experiment_id: ''
     add_cccma_vars: '0'
-    add_cccma_json: '1'   # temporary, until we have official source_id
+    add_cccma_json: '0'
     ncconv_exptab_strict_parent: 1
     ncconv_prod_checks: 1
   file_handling:
