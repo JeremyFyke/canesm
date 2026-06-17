@@ -12,8 +12,6 @@ post-processing:
       override_subexperiment_id: ''
       add_cccma_vars: '1' # add cccma specific variables from src/CONFIG/COMMON/ncconv_cccma_json_files/cccma_vars.json
       add_cccma_json: '1' # add other cccma specific json from src/CONFIG/COMMON/ncconv_cccma_json_files/
-      with_dump_nc: 0
-      with_del_nc: 0
       ncconv_commit: ''                                                                                  # rename to ncconv_cmmt        in imsi:config_hooks_collection.py
       ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt  # rename to ncconv_exptab_repo in imsi:config_hooks_collection.py
       ncconv_exptab_commit: ''                                                                           # rename to ncconv_exptab_cmmt in imsi:config_hooks_collection.py
@@ -53,6 +51,8 @@ post-processing:
       with_load_tser: 0
       with_dump_diag: 0
       with_dump_config: 1
+      with_dump_nc: 0
+      with_del_nc: 0
       tser_load_vars: ''
       keep_old_rtdiag: 'off'
       canesm_dump_nc_project: 'crd_short_term'
