@@ -18,6 +18,7 @@ models:
             phys_options:
               pla: .true.
               pam: .true.
+              pam_levels: 22
             diag_switches:
               xtrapla1: .true.
               xtrapla2: .true.
