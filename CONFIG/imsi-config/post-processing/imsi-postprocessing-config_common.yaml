@@ -10,7 +10,7 @@ post-processing:
       override_activity_id: CCCma       # override the "activity_id" determined from the experient if a string is given
       override_experiment_id: cccma-dev-exp  # override the "experiment_id" determined from the runmode if a string is given
       override_subexperiment_id: ''     # override the "subexperiment_id" determined from the runmode if a string is given
-      variant_label: r1\${variant_id}   # increment the (r)ealization, (i)nitialization, or (f)orcing index if needed
+      variant_label: \${variant_id}   # increment the (r)ealization, (i)nitialization, or (f)orcing index if needed
       add_cccma_vars: '1'               # add cccma specific variables from CanESM5/CONFIG/COMMON/ncconv_cccma_json_files/cccma_vars.json
                                         # to the cmor/cccma variable tables, allowing them to be netcdf_conv
       add_cccma_json: '1' # add other cccma specific json from src/CONFIG/COMMON/ncconv_cccma_json_files/
