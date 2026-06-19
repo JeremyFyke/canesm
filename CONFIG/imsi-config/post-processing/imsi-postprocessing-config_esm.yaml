@@ -15,5 +15,5 @@ post-processing:
         - mc_\${parent_runid}_\${parent_branch_time}_cplrs # parent restarts from database
         - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case cplrs does not exist
         - /home/scrd104/run_logging_files/run_logging_final/runlog_\${parent_runid} # runlog json files database
-        - cfg_\${parent_runid} # parent configuration from archive
+        - cfg_\${parent_runid}_ # parent configuration from archive
         - https://gitlab.science.gc.ca/CanESM/cmip6_experiments/-/raw/master/cmip6_experiment.txt?ref_type=heads  # cmip6 production experiements lists
