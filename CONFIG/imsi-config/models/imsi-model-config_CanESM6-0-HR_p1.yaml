@@ -1,7 +1,7 @@
 models:
   CanESM6-0-HR_p1:
     source_id: CanESM6-0-rc1-HR
-    variant_id: i1p1f1
+    variant_id: r1i1p1f1
     short_name: canesm6-0-HR_p1
     inherits_from:
       - basemodel
@@ -56,7 +56,7 @@ models:
         config: CCC_CanCPL_eORCA025_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE_CMOC/EXPREF
         resources: 
-          mpiprocs: 846
+          mpiprocs: 927
         namelists:
           namelist_cfg:
             namsbc:
@@ -71,5 +71,5 @@ models:
               nn_co2int: '3'
               nn_patmint: '3'
         input_files:
-          runoffs.nc: friver_1m_rodepth_canesm5-eorca025_pi_r1i1p2f1_gn_clim_6501-6600.nc
-          tsrefdata.nc: ocn-v6b10-r025cd01p5_thetao_so_0420_ymean.nc 
+          runoffs.nc: friver_omon_canesm6-picontrol_eorca025_2001-2030.nc
+          tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc 

@@ -37,4 +37,4 @@ experiments:
           ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_1850.fst
           population_density_inputs: population_histsoc_annual_1850.fst
           solvar_inputs: varsolar
-          vtau_inputs: canesm52_radiation_v1_yinyang_1850.fst
+          vtau_inputs: strat_aer_cmip6_pi_001-yy100-z70-20260521-1850.fst

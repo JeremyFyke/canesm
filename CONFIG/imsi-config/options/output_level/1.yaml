@@ -5,6 +5,7 @@ components:
       ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc: ${model}1m_grid_u.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc: ${model}1m_grid_v.nc
       ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc: ${model}1m_grid_w.nc
+      ${runid}_1m_*[0-9]_*[0-9]*_grid_F.nc: ${model}1m_grid_f.nc
       ${runid}_1m_*[0-9]_*[0-9]_icemod.nc: ${model}1m_icemod.nc
       ${runid}_1m_*[0-9]_*[0-9]_scalar.nc: ${model}1m_scalar.nc
       ${runid}_1m_*[0-9]_*[0-9]_diaptr.nc: ${model}1m_diaptr.nc
@@ -33,14 +34,13 @@ postproc:
         - 1m_grid_u.nc+months_gs
         - 1m_grid_v.nc+months_gs
         - 1m_grid_w.nc+months_gs
+        - 1m_grid_f.nc+months_gs
         - 1m_icemod.nc+months_gs
         - mesh_mask.nc+months_gs
         - domain_cfg.nc+months_gs
         - 1m_scalar.nc+months_gs
         - 1ts_cfg.nc+months_gs
         - 1m_diaptr.nc+months_gs
-        - 1y_heat_budget.nc+months_gs
-        - 1y_mass_budget.nc+months_gs
         - 1d_grid_u.nc+months_gs
         - 1d_grid_v.nc+months_gs
         - 1d_grid_t.nc+months_gs
@@ -54,6 +54,7 @@ postproc:
         - 1m_grid_u
         - 1m_grid_v
         - 1m_grid_w
+        - 1m_grid_f
         - 1m_icemod
         - 1m_scalar
         - 1ts_cfg
@@ -73,11 +74,10 @@ postproc:
         - 1m_grid_u.nc
         - 1m_grid_v.nc
         - 1m_grid_w.nc
+        - 1m_grid_f.nc
         - 1m_icemod.nc
         - 1m_scalar.nc
         - 1ts_cfg.nc
-        - 1y_heat_budget.nc
-        - 1y_mass_budget.nc
         - domain_cfg.nc
         - 1m_diaptr.nc
         - mesh_mask.nc

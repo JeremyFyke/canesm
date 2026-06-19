@@ -1,4 +1,4 @@
-subroutine DRCOEF2(cdm,cdh,rib,cflux,qg,qa,zomin,zohin, &
+subroutine DRCOEF2(cdm,z0_momentum, z0_heat,cdh,rib,cflux,qg,qa,zomin,zohin, &
                         crib,tvirtg,tvirta,va,fi,iter, &
                         ilg,il1,il2)
   !
@@ -76,8 +76,8 @@ subroutine DRCOEF2(cdm,cdh,rib,cflux,qg,qa,zomin,zohin, &
   !     * output arrays.
 
   real, intent(out) :: cdm    (ilg) !< stability-dependent drag coefficient for momentum
- ! real, intent(inout) :: z0_momentum    (ilg) !< surface roughness length for momentum
- ! real, intent(inout) :: z0_heat    (ilg) !< surface roughness length for heat
+  real, intent(inout) :: z0_momentum    (ilg) !< surface roughness length for momentum
+  real, intent(inout) :: z0_heat    (ilg) !< surface roughness length for heat
   real, intent(out) :: cdh    (ilg) !< stability-dependent drag coefficient for heat
   real, intent(inout) :: rib    (ilg) !< Bulk Richardson number
   real, intent(out) :: cflux  (ilg) !< cd * mod(v), bounded by free-convective limit: term in momentum flux (surface stress) calculations
@@ -259,8 +259,8 @@ subroutine DRCOEF2(cdm,cdh,rib,cflux,qg,qa,zomin,zohin, &
       cdm(i)=ustar**2.0
       cdh(i)=ustar*tstar/pr
 !
-      !z0_momentum(i)=exp(zmln)*zlev
-      !z0_heat(i)=exp(zoln)*zlev
+      z0_momentum(i)=exp(zmln)*zlev
+      z0_heat(i)=exp(zoln)*zlev
 !     * calculate cd*mod(v) under free-convective limit.
 !
       if(tvirtg(i).gt.tvirta(i))    then
@@ -373,8 +373,8 @@ subroutine DRCOEF2(cdm,cdh,rib,cflux,qg,qa,zomin,zohin, &
         cdm(i)=ustar**2.0
         cdh(i)=ustar*tstar/pr
 
-        !z0_momentum(i)=exp(zmln)*zlev
-        !z0_heat(i)=exp(zoln)*zlev
+        z0_momentum(i)=exp(zmln)*zlev
+        z0_heat(i)=exp(zoln)*zlev
         !         * calculate cd*mod(v) under free-convective limit.
 
         if (tvirtg(i)>tvirta(i)) then

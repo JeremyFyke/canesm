@@ -13,14 +13,14 @@ post-processing:
       with_time_series: 1    # include creation of AGCM time series files
       diag2ts_prefix_list: dc          # for time-series creation
       diag2ts_suffix_list: gp zp tp    # for time-series creation
-      nprocs_rebuild_agcm_tiles: '80'  # number of parallel processes in rebuild task
+      nprocs_rebuild_agcm_tiles: '40'  # number of parallel processes in rebuild task
       agcm_diag_parallel: 1            # run AGCM diagnostic for all months in parallel
       diag_uxxx: dc
       AWK: awk
       # canam_diag_decks = List of AGCM diagnostic decks to run.  They will be merged by the script make_merged_diag_deck
       canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh
         xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh
-        epflux_cmip6.sh gwdiag_cmip6.sh cleanall.sh
+        epflux_cmip6.sh gwdiag_cmip7.sh cleanall.sh
       allow_candiag_deck_failures: 'yes'
       year_offset: 0 
       nsavesgw_per_day: '   4'
@@ -130,7 +130,9 @@ post-processing:
           - $canesm_dump_histRS_suffix_list_agcm
         # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_agcm:
-          - gs
+          - gem+months_gs
+          - canamg_outcfg+months_rs
+          - tracers_info+months_rs
         # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_diag_suffix_list_agcm:
           - gp

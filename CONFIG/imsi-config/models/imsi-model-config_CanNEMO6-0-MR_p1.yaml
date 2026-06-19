@@ -1,7 +1,7 @@
 models:
   CanNEMO6-0-MR_p1:
     source_id: CanESM6-0-rc1-MR
-    variant_id: i1p1f1
+    variant_id: r1i1p1f1
     short_name: cannemo6-0-MR_p1
     inherits_from: basemodel
     description: CanNEMO Ocean Model version 6
@@ -14,7 +14,7 @@ models:
         config: CCC_eORCA1_ICE                             # ocean only setting 
         config_dir: models/ocn/CCC_eORCA1_ICE/EXPREF       # ocean only setting
         resources:
-          mpiprocs: 317                                    # ocean only setting
+          mpiprocs: 256                                    # ocean only setting
           ompthreads: 1
         namelists:
           namelist_cfg:
@@ -69,7 +69,7 @@ models:
           NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors na nocp=off
           subbasins.nc: urgs_eorca1_subbasins_v2.nc
           zdfiwm_forcing.nc: urdy_eorca1_zdfiwm.nc
-          tsrefdata.nc: imsi-omip2-esm6tst_thetao_so_2067_ymean.nc
+          tsrefdata.nc: c7-v60-may8-ref_bigthetao_so_2650_ymean.nc
         directory_packing:
           mesh_mask: mesh_mask_[0-9][0-9][0-9][0-9].nc
           tiled_nemors: \${runid}_*\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc
