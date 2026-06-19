@@ -399,7 +399,7 @@
 		"release_year":"2023",
 		"source_id":"CanESM5-2"
 	},
-    "CanESM6-0-rc1-MR":{
+    "CanESM6-0-MR":{
         "activity_participation":[
             "C4MIP",
             "CDRMIP",
@@ -428,8 +428,8 @@
         "institution_id":[
             "CCCma"
         ],
-        "label":"CanESM6-0-rc1-MR",
-        "label_extended":"CanESM6-0-rc1-MR",
+        "label":"CanESM6-0-MR",
+        "label_extended":"CanESM6-0-MR",
         "model_component":{
             "aerosol":{
                 "description":"interactive",
@@ -465,10 +465,10 @@
             }
         },
         "release_year":"2025",
-        "source_id":"CanESM6-0-rc1-MR",
-        "source":"CanESM6-0-rc1-MR"
+        "source_id":"CanESM6-0-MR",
+        "source":"CanESM6-0-MR"
     },
-    "CanESM6-0-rc1-MR-C":{
+    "CanESM6-0-MR-C":{
         "activity_participation":[
             "C4MIP",
             "CDRMIP",
@@ -497,8 +497,8 @@
         "institution_id":[
             "CCCma"
         ],
-        "label":"CanESM6-0-rc1-MR-C",
-        "label_extended":"CanESM6-0-rc1-MR-C",
+        "label":"CanESM6-0-MR-C",
+        "label_extended":"CanESM6-0-MR-C",
         "model_component":{
             "aerosol":{
                 "description":"interactive",
@@ -534,10 +534,10 @@
             }
         },
         "release_year":"2025",
-        "source_id":"CanESM6-0-rc1-MR-C",
-        "source":"CanESM6-0-rc1-MR-C"
+        "source_id":"CanESM6-0-MR-C",
+        "source":"CanESM6-0-MR-C"
     },
-    "CanESM6-0-rc1-PAM":{
+    "CanESM6-0-PAM":{
         "activity_participation":[
             "CMIP",
             "DAMIP",
@@ -549,8 +549,8 @@
         "institution_id":[
             "CCCma"
         ],
-        "label":"CanESM6-0-rc1-PAM",
-        "label_extended":"CanESM6-0-rc1-PAM",
+        "label":"CanESM6-0-PAM",
+        "label_extended":"CanESM6-0-PAM",
         "model_component":{
             "aerosol":{
                 "description":"PLA Aerosol Model (PAM)",
@@ -586,10 +586,10 @@
             }
         },
         "release_year":"2025",
-        "source_id":"CanESM6-0-rc1-PAM",
-        "source":"CanESM6-0-rc1-PAM"
+        "source_id":"CanESM6-0-PAM",
+        "source":"CanESM6-0-PAM"
     },
-    "CanESM6-0-rc1-HR":{
+    "CanESM6-0-HR":{
         "activity_participation":[
             "C4MIP",
             "CDRMIP",
@@ -618,8 +618,8 @@
         "institution_id":[
             "CCCma"
         ],
-        "label":"CanESM6-0-rc1-HR",
-        "label_extended":"CanESM6-0-rc1-HR",
+        "label":"CanESM6-0-HR",
+        "label_extended":"CanESM6-0-HR",
         "model_component":{
             "aerosol":{
                 "description":"interactive",
@@ -655,8 +655,8 @@
             }
         },
         "release_year":"2025",
-        "source_id":"CanESM6-0-rc1-HR",
-        "source":"CanESM6-0-rc1-HR"
+        "source_id":"CanESM6-0-HR",
+        "source":"CanESM6-0-HR"
     },
     "CanESM6-0-HR050":{
         "activity_participation":[

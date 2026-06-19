@@ -1,6 +1,6 @@
 models:
   CanNEMO6-0-MR_p1:
-    source_id: CanESM6-0-rc1-MR
+    source_id: CanESM6-0-MR
     variant_id: r1i1p1f1
     short_name: cannemo6-0-MR_p1
     inherits_from: basemodel
