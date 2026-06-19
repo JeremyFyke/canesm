@@ -22,7 +22,6 @@ components:
           rad_flux_profs: .false.              # Save diagnostic radiative flux profiles (.true.) or not (.false.)
         pbl_diag_options:
           switch_pbl_state_heights: .true.  # Switch to calculate state variables on predefined heights (z_pbl_state)
-          switch_pbl_wind_gust: .true.
           z_pbl_thermo_state: 100
           z_pbl_momentum_state: 100
         cosp_diag_param:
@@ -43,6 +42,7 @@ postproc:
     radforce_scenario: "4XCO2_GHAN"
     gssave: 'on'
     gpxsave: 'on'
+    highVolSave: 'on'
   file_handling:
     lists:
       canesm_dump_diag_suffix_list_agcm:

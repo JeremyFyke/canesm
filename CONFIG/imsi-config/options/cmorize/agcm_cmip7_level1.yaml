@@ -22,7 +22,6 @@ components:
           rad_flux_profs: .false.              # Save diagnostic radiative flux profiles (.true.) or not (.false.)
         pbl_diag_options:
           switch_pbl_state_heights: .true.  # Switch to calculate state variables on predefined heights (z_pbl_state)
-          switch_pbl_wind_gust: .true.
           z_pbl_thermo_state: 100
           z_pbl_momentum_state: 100
         cosp_diag_param:
@@ -43,6 +42,7 @@ postproc:
     radforce_scenario: "4XCO2_GHAN"
     gssave: 'on'
     gpxsave: 'on'
+    highVolSave: 'off'
   file_handling:
     lists:
       canesm_dump_diag_suffix_list_agcm:
@@ -98,6 +98,11 @@ postproc:
           rlus_tavg-u-hxy-u rlut_tclmdc-u-hxy-u rlutcs_tclmdc-u-hxy-u rsds_tavg-u-hxy-u rsdsdiff_tavg-u-hxy-u/
       | atmos_1hr_glb/rsdt_tclmdc-u-hxy-u rsus_tavg-u-hxy-u rsut_tclmdc-u-hxy-u rsutcs_tclmdc-u-hxy-u sfcWind_tavg-h10m-hxy-u
           tas_tavg-h2m-hxy-u ts_tavg-u-hxy-u ua_tpt-h100m-hxy-u uas_tpt-h10m-hxy-u va_tpt-h100m-hxy-u vas_tpt-h10m-hxy-u wsg_tmax-h100m-hxy-u wsg_tmax-h10m-hxy-u/
+      | atmos_6hr_glb/hus_tpt-al-hxy-u/
+      | atmos_6hr_glb/ta_tpt-al-hxy-u/
+      | atmos_6hr_glb/ua_tpt-al-hxy-u/
+      | atmos_6hr_glb/va_tpt-al-hxy-u/
+      | atmos_6hr_glb/zg_tpt-al-hxy-u/
       | atmos_6hr_glb/hus_tpt-p7h-hxy-air huss_tavg-h2m-hxy-u hurs_tavg-h2m-hxy-u hur_tpt-100hPa-hxy-u hur_tpt-500hPa-hxy-air hur_tpt-850hPa-hxy-air intuaw_tpt-u-hxy-u intvaw_tpt-u-hxy-u pr_tavg-u-hxy-u
           pr_tmax-u-hxy-u pr_tpt-u-hxy-u prra_tavg-u-hxy-u prsn_tavg-u-hxy-u prw_tpt-u-hxy-u ps_tavg-u-hxy-u ps_tpt-u-hxy-u psl_tavg-u-hxy-u psl_tpt-u-hxy-u rlds_tavg-u-hxy-u
           rsds_tavg-u-hxy-u ta_tpt-p7h-hxy-air ta_tpt-p5u-hxy-u ta_tpt-p3-hxy-air tas_tavg-h2m-hxy-u ts_tavg-u-hxy-u ts_tpt-u-hxy-u ua_tpt-p7h-hxy-air/
