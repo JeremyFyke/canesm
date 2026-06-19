@@ -31,5 +31,8 @@ shell_config:
   prefix: '{{prefix}}'
   model: '{{model_filename_prefix}}'
   model_rs: '{{model_rs_filename_prefix}}'
+  log_state_model_run: '{{log_state_model_run}}'
+  control_check_config: '{{control_check_config}}'
+  control_check_src: '{{control_check_src}}'
   IMSI_VENV: '{{imsi_venv}}'
   SEQ_EXP_HOME: '{{work_dir}}/sequencer'

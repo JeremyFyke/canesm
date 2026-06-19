@@ -22,3 +22,8 @@ postproc:
     canesm_dump_cfg_project: 'crd_short_term'
     canesm_dump_diag_project: 'crd_short_term'
     canesm_dump_tser_project: 'crd_short_term'
+utilities:
+  switches:
+    log_state_model_run: 1
+    control_check_config: none
+    control_check_src: none
