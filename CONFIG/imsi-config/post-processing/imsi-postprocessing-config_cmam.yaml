@@ -58,8 +58,10 @@ post-processing:
       r1: '        1'
       r2: '999999999'
       r3: '   1'
-      g1: '0.001080000'
-      g2: '0.001440000'
+      # All of these single-letter variables used to be related to spectral
+      # diagnostics. Now, g1 and g2 are the top two hybrid momentum levels.
+      g1: '0.000000778'
+      g2: '0.000001090'
       g3: '   1'
       a1: '        1'
       a2: '999999999'
