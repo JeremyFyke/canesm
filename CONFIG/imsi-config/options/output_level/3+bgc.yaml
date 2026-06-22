@@ -96,6 +96,7 @@ postproc:
         - domain_cfg.nc
         - 1m_diaptr.nc
         - mesh_mask.nc
+        - mesh_mask
         - 1m_grid_t.nc
         - 1m_grid_w.nc
         - 1m_scalar.nc
