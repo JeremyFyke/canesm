@@ -8,7 +8,6 @@ experiments:
       CanNEMO:
         input_files:
           runoffs.nc: runoff_riv_mask_0.5_corev2_eorca025_rodepth_clim_1948-2009.nc
-          subbasins.nc: urgs_eorca025_subbasins.nc
           weights_bil3.nc: rjoi_weights_bilinear_jra55_areacella-2-eorca025.nc
           weights_bic3.nc: rjoi_weights_bicubic_jra55_areacella-2-eorca025.nc
           weights_bil4.nc: rjoi_weights_bilinear_jra55_areacello-2-eorca025.nc

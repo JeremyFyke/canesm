@@ -18,11 +18,11 @@ models:
             namdom:
               rn_Dt: 900
         input_files:
-          basin_cmip6.nc: urgs_eorca025_basin_cmip6.nc
+          basin_cmip6.nc: urgs_eorca025_basin_cmip6_v3.nc
           domain_cfg.nc: eorca025_domcfg_v2.2_caspian_only_v4.2.nc
           data_1m_temperature.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
           data_1m_salinity.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
-          subbasins.nc: urgs_eorca025_subbasins_v2.nc
+          subbasins.nc: urgs_eorca025_subbasins_v3.nc
           zdfiwm_forcing.nc: urdy_eorca025_zdfiwm.nc
           chlorophyll.nc: ukrr_nemo4_eorca025_surf_chla_nomask.nc
           geothermal_heating.nc: gh_flux_lucazeau-eorca025.nc

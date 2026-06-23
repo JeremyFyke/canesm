@@ -89,7 +89,6 @@ models:
           namelist_cmoc_cfg: {}
           namelist_cmoc_ref: {}
         input_files:
-          bathy.orca.nc: uror_nemo4_eorca1_bathy_nomask.nc
           data_1m_temperature.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           data_1m_salinity.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           chlorophyll.nc: ukrr_nemo4_eorca1_surf_chla.nc
@@ -109,7 +108,7 @@ models:
           presatm.nc: uncs_orca1_presatm.nc
           river.orca.nc: uror_nemo4_eorca1_surf_rivercarbon_nomask.nc
           runoffs.nc: friver_1m_rodepth_canesm5-eorca1_pi_r1i1p2f1_gn_clim_6501-6600.nc
-          subbasins.nc: urgs_eorca1_subbasins.nc
+          subbasins.nc: urgs_eorca1_subbasins_v3.nc
           solubility.orca.nc: uror_nemo4_eorca1_surf_fesolub_nomask.nc
         output_files:
           ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: \${model}1m_btrc_t.nc
