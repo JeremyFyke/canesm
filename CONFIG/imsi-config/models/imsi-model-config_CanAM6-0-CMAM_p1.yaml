@@ -22,7 +22,7 @@ models:
           GEM_NGRIDS: 2
           NEWDATE_OPTIONS: year=365_day
           phys_restart_type: fst
-          ilev: 49
+          ilev: 80
           USE_SAS: 0
           AGCM_HXY_RES: 1.0
         namelists:
