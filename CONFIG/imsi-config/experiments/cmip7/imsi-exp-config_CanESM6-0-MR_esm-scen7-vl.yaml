@@ -6,6 +6,8 @@ experiments:
     end_time: '2100'
     components:
       CanAM:
+        config: CanAM6_YY100_AMIP_CO2
+        config_dir: models/atm/CanAM6_YY100_AMIP_CO2
         namelists:
           canam_settings:
             phys_options:
