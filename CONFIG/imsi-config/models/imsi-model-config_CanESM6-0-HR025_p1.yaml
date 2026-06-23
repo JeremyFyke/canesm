@@ -1,7 +1,7 @@
 models:
   CanESM6-0-HR025_p1:
     source_id: CanESM6-0-rc1-HR
-    variant_id: i1p1f1
+    variant_id: r1i1p1f1
     short_name: canesm6-0-HR025_p1
     inherits_from:
       - basemodel
@@ -72,4 +72,4 @@ models:
               nn_patmint: '3'
         input_files:
           runoffs.nc: friver_omon_canesm6-picontrol_eorca025_2001-2030.nc
-          tsrefdata.nc: ocn-v6b10-r025cd01p5_thetao_so_0420_ymean.nc 
+          tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc 

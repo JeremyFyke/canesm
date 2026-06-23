@@ -1,0 +1,15 @@
+experiments:
+  CanAM6-0-MR_cccma-amip-fire:
+    description: 'CCCma amip experiment (6 year only) for CanESM6, medium resolution, with 5.3 atmospheric physics and prognostic wildfires.'
+    activity_id: CMIP
+    inherits_from: 'CanAM6-0-MR_cccma-amip'
+    start_time: '2003'
+    end_time: '2008'
+    postproc_profile: postproc_amip-fire
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+                ctem_fire: .true.
+                cffeps_plume: .true.

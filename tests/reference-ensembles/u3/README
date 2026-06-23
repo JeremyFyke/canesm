@@ -1,0 +1,11 @@
+This folder contains:
+
+  - *.yaml files: imsi configuration files for reference ensembles
+
+  - check_ref_answers.sh: script to quickly check reference ensembles
+                          for bit identity against stored answers
+  
+  - answers: stored answers/checksums for each experiment in the ensembles
+
+Usage instrctions can be found here:
+  https://gitlab.science.gc.ca/CCCma/CanESM/-/wikis/Using-IMSI-to-launch-reference-ensembles
