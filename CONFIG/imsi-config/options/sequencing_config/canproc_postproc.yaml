@@ -5,6 +5,7 @@ postproc:
         - gs
         - gem
         - nc
+        - canamg_outcfg
       mdeleteDIAG_prefix_list:
         - dc
         - canproc_diag
