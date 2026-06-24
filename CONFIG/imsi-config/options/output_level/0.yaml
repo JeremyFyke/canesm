@@ -46,3 +46,4 @@ postproc:
         - 1ts_cfg.nc
         - domain_cfg.nc
         - mesh_mask.nc
+        - mesh_mask
