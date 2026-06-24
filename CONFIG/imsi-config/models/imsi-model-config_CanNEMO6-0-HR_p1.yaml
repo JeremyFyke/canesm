@@ -1,6 +1,6 @@
 models:
   CanNEMO6-0-HR_p1:
-    source_id: CanESM6-0-rc1-HR
+    source_id: CanESM6-0-HR
     variant_id: r1i1p1f1
     short_name: cannemo6-0-HR_p1
     inherits_from: CanNEMO6-0-MR_p1
@@ -28,4 +28,4 @@ models:
           zdfiwm_forcing.nc: urdy_eorca025_zdfiwm.nc
           chlorophyll.nc: ukrr_nemo4_eorca025_surf_chla_nomask.nc
           geothermal_heating.nc: gh_flux_lucazeau-eorca025.nc
-          tsrefdata.nc: ocn-v6b10-r025cd01p5_thetao_so_0420_ymean.nc
+          tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc

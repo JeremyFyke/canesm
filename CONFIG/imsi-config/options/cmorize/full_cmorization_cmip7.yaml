@@ -7,26 +7,43 @@ components:
           Out3_postproc_fact: 360
       canam_settings:
         diag_switches:
-          switch_pbl_diag: .true.
-          switch_human_surface_index_cmip: .true.
-          switch_vert_int_transports: .true.
-          wmo_tropopause: .true.
-          extra_diag_1h: .true.
-          extra_diag_3h: .true.
-          extra_diag_6h: .true.
+          switch_cosp_diag: .false.       # Switch to turn on COSP diagnostics (SLOW)
+          switch_pbl_diag: .true.        # Switch to turn on planetary boundary layer diagnostics
+          switch_human_surface_index_cmip: .true. # Switch to turn on surface index calculations for human comfort (CMIP7)
+          switch_human_surface_index_eccc: .true. # Swithc to turn on surface index calculations for human comfort (ECCC)
+          switch_vert_int_transports: .true. # Switch to turn on vertical integrals of transport terms
+          xtrals: .true.            # Switch to turn on cloud microphysics diagnostics
+          wmo_tropopause: .true.    # Switch to turn on WMO lapse rate tropopause calculation
+          extra_diag_1h: .true.     # Switch to save extra 1-hour diagnostic output
+          extra_diag_3h: .true.     # Switch to save extra 3-hour diagnostic output
+          extra_diag_6h: .true.     # Switch to save extra 6-hour diagnostic output
+          radforce: .false.                    # Perform diagnostic instantaneous radiative transfer calculations (.true.) (SLOW)
+          radforce_scenario: '4XCO2_GHAN'      # character variable for radiative forcing scenario
+          radforce_trop_idx: 0                 # Tropopause height index for radiative forcing
+          rad_flux_profs: .true.               # Save diagnostic radiative flux profiles (.true.) or not (.false.)
         pbl_diag_options:
-          switch_pbl_state_heights: .true.
+          switch_pbl_state_heights: .true.  # Switch to calculate state variables on predefined heights (z_pbl_state)
           switch_pbl_wind_gust: .true.
           z_pbl_thermo_state: 100
           z_pbl_momentum_state: 100
+        cosp_diag_param:
+          Lisccp_sim: .false.
+          Llidar_sim: .false.
+          Lmisr_sim: .false.
+          Lmodis_sim: .false.
 postproc:
   canam_diagnostics:
-    diag2ts_suffix_list: gp zp tp dx dsd ds dp dd 6h 3h 1h
+    diag2ts_suffix_list: gp zp xp tp dx dsd ds dp dd 6h 3h 1h
     canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh daily_cmip6.sh 
       xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh 
-      gwdiag_cmip7.sh cosp4_monthly.sh cleanall.sh
+      gwdiag_cmip7.sh cldmic2.sh radprof_radforce_cmip6.sh cosp4_monthly.sh cleanall.sh
     dxsave: 'on'
     full_cmorization: 'on'
+    rad_flux_profs: .true.
+    radforce: .false.
+    radforce_scenario: "4XCO2_GHAN"
+    gssave: 'on'
+    gpxsave: 'on'
   file_handling:
     lists:
       canesm_dump_diag_suffix_list_agcm:
@@ -58,19 +75,52 @@ postproc:
   netcdf_conversion:
     # The section below will need to be updated as more vars are added to tables, especially atmos_6hr_glb.
     # Consider removing tables that don't have anything getting converted, e.g., 30S-90S tables
-    ncconv_tabs2conv: atmos_3hr_glb atmos_mon_glb aerosol_day_glb aerosol_mon_glb atmosChem_mon_glb 
-      aerosol_1hr_glb aerosol_mon_nh aerosol_3hr_glb aerosol_mon_30S-90S aerosol_6hr_glb atmosChem_day_glb atmosChem_fx_glb atmosChem_mon_30S-90S 
-      | atmos_day_glb atmos_fx_glb 
-      atmos_1hr_30S-90S atmos_1hr_glb atmos_mon_grl atmos_mon_30S-90S atmos_subhr_glb atmos_mon_ata  
-      | atmos_6hr_glb/hus_tpt-al-hxy-u hus_tpt-p7h-hxy-air huss_tavg-h2m-hxy-u  hurs_tavg-h2m-hxy-u hur_tpt-100hPa-hxy-u hur_tpt-500hPa-hxy-air hur_tpt-850hPa-hxy-air intuaw_tpt-u-hxy-u intvaw_tpt-u-hxy-u pr_tavg-u-hxy-u pr_tmax-u-hxy-u pr_tpt-u-hxy-u prra_tavg-u-hxy-u prsn_tavg-u-hxy-u prw_tpt-u-hxy-u ps_tavg-u-hxy-u ps_tpt-u-hxy-u psl_tavg-u-hxy-u psl_tpt-u-hxy-u rlds_tavg-u-hxy-u rsds_tavg-u-hxy-u /
-      | atmos_6hr_glb/ta_tpt-al-hxy-u ta_tpt-p7h-hxy-air ta_tpt-p5u-hxy-u ta_tpt-p3-hxy-air tas_tavg-h2m-hxy-u  ts_tavg-u-hxy-u ts_tpt-u-hxy-u /
-      | atmos_6hr_glb/ua_tpt-al-hxy-u ua_tpt-p7h-hxy-air ua_tpt-p5u-hxy-air ua_tpt-p3-hxy-air ua_tpt-200hPa-hxy-u uas_tavg-h10m-hxy-u uas_tpt-h10m-hxy-u /
-      | atmos_6hr_glb/va_tpt-al-hxy-u va_tpt-p7h-hxy-air va_tpt-p5u-hxy-air va_tpt-p3-hxy-air va_tpt-200hPa-hxy-u vas_tavg-h10m-hxy-u vas_tpt-h10m-hxy-u /
-      | atmos_6hr_glb/zg_tpt-al-hxy-u zg_tpt-p7h-hxy-air zg_tpt-p3-hxy-air zg_tavg-1000hPa-hxy-air zg_tpt-500hPa-hxy-air zg_tpt-700hPa-hxy-u zg_tpt-925hPa-hxy-u rv850_tavg-850hPa-hxy-air rv850_tpt-850hPa-hxy-air sfcWind_tavg-h10m-hxy-u /
-      | land_day_glb land_mon_glb land_fx_glb land_yr_glb land_3hr_glb landIce_day_glb landIce_mon_glb
-      land_1hr_30S-90S land_fx_30S-90S land_mon_ata land_mon_grl land_1hr_glb land_fx_ata land_fx_grl land_yr_ata land_yr_grl landIce_fx_glb landIce_mon_ata landIce_mon_grl landIce_yr_ata landIce_fx_ata landIce_fx_grl landIce_subhr_glb landIce_yr_grl 
-      | ocean_mon_glb ocean_3hr_glb ocean_day_glb ocean_fx_glb ocean_yr_glb ocnBgchem_mon_30S-90S ocnBgchem_mon_glb seaIce_mon_glb seaIce_day_glb 
-      ocean_dec_glb ocean_mon_30S-90S ocnBgchem_day_glb seaIce_day_nh seaIce_day_sh seaIce_mon_30S-90S seaIce_mon_nh seaIce_mon_sh
+    ncconv_tabs2conv: atmos_3hr_glb
+      | atmos_mon_glb aerosol_day_glb aerosol_mon_glb
+          atmosChem_mon_glb aerosol_1hr_glb aerosol_mon_nh aerosol_3hr_glb aerosol_mon_30S-90S
+          aerosol_6hr_glb atmosChem_day_glb atmosChem_fx_glb atmosChem_mon_30S-90S
+          atmos_fx_glb atmos_1hr_30S-90S  atmos_mon_grl atmos_mon_30S-90S
+          atmos_subhr_glb atmos_mon_ata
+      | atmos_day_glb/albisccp_tavg-u-hxy-cl bldep_tmax-u-hxy-u bldep_tmin-u-hxy-u ccb_tavg-u-hxy-ccl cct_tavg-u-hxy-ccl cl_tavg-al-hxy-u clcalipso_tavg-220hPa-hxy-air clcalipso_tavg-560hPa-hxy-air clcalipso_tavg-840hPa-hxy-air clcalipso_tavg-h40-hxy-air
+          cldnci_tavg-u-hxy-cl cldnvi_tavg-u-hxy-u cli_tavg-al-hxy-u clisccp_tavg-p7c-hxy-air clivi_tavg-u-hxy-u clivic_tavg-u-hxy-u clt_tavg-u-hxy-lnd clt_tavg-u-hxy-u cltcalipso_tavg-u-hxy-u cltisccp_tavg-u-hxy-u
+          clw_tavg-al-hxy-u clwvi_tavg-u-hxy-u clwvic_tavg-u-hxy-u epfy_tavg-p39-hy-air epfz_tavg-p39-hy-air evspsbl_tavg-u-hxy-lnd hfdsnb_tavg-u-hxy-lnd hfls_tavg-u-hxy-u hfss_tavg-u-hxy-u hur_tavg-700hPa-hxy-air
+          hur_tavg-al-hxy-u hur_tavg-p19-hxy-u hurs_tavg-h2m-hxy-u hurs_tmax-h2m-hxy-u hurs_tmin-h2m-hxy-crp hurs_tmin-h2m-hxy-u hus_tavg-al-hxy-u hus_tavg-p19-hxy-u huss_tavg-h2m-hxy-u intuadse_tavg-u-hxy-u
+          intuaw_tavg-u-hxy-u intvadse_tavg-u-hxy-u intvaw_tavg-u-hxy-u jpdftaureicemodis_tavg-u-hxy-u jpdftaureliqmodis_tavg-u-hxy-u loadbc_tavg-u-hxy-u loaddust_tavg-u-hxy-u loadnh4_tavg-u-hxy-u loadno3_tavg-u-hxy-u loadoa_tavg-u-hxy-u/
+      | atmos_day_glb/loadpoa_tavg-u-hxy-u loadso4_tavg-u-hxy-u loadsoa_tavg-u-hxy-u loadss_tavg-u-hxy-u mc_tavg-alh-hxy-u noaahi2m_tavg-h2m-hxy-u noaahi2m_tmax-h2m-hxy-u parasolRefl_tavg-u-hxy-sea pctisccp_tavg-u-hxy-cl pfull_tavg-al-hxy-u
+          phalf_tavg-alh-hxy-u pr_tavg-u-hxy-crp pr_tavg-u-hxy-u pr_tmax-u-hxy-u prc_tavg-u-hxy-u prra_tavg-u-hxy-lnd prrsn_tavg-u-hxy-lnd prsn_tavg-u-hxy-u prsnc_tavg-u-hxy-lnd prsnsn_tavg-u-hxy-lnd
+          prw_tavg-u-hxy-u ps_tavg-u-hxy-u psitem_tavg-p39-hy-air psl_tavg-u-hxy-u reffcclwtop_tavg-u-hxy-ccl reffsclwtop_tavg-u-hxy-scl rlds_tavg-u-hxy-u rldscs_tavg-u-hxy-u rls_tavg-u-hxy-u rlus_tavg-u-hxy-u
+          rluscs_tavg-u-hxy-u rlut_tavg-u-hxy-u rlutcs_tavg-u-hxy-u rsds_tavg-u-hxy-u rsdscs_tavg-u-hxy-u rsdscsdiff_tavg-u-hxy-u rsdsdiff_tavg-u-hxy-u rsdt_tavg-u-hxy-u rss_tavg-u-hxy-u rsus_tavg-u-hxy-u
+          rsuscs_tavg-u-hxy-u rsut_tavg-u-hxy-u rsutcs_tavg-u-hxy-u scldncl_tavg-u-hxy-scl sfcWind_tavg-h10m-hxy-u sfcWind_tmax-h10m-hxy-u snmsl_tavg-u-hxy-lnd snrefr_tavg-u-hxy-lnd snwc_tavg-u-hxy-lnd ta_tavg-700hPa-hxy-air/
+      | atmos_day_glb/ta_tavg-850hPa-hxy-air ta_tavg-al-hxy-u ta_tavg-p19-hxy-air ta_tavg-p39-hy-air tas_tavg-h2m-hxy-u tas_tmax-h2m-hxy-crp tas_tmax-h2m-hxy-u tas_tmin-h2m-hxy-crp tas_tmin-h2m-hxy-u tauu_tavg-u-hxy-u
+          tauunoegw_tavg-p39-hy-air tauunowgw_tavg-p39-hy-air tauuogw_tavg-p39-hy-air tauupbl_tavg-u-hxy-u tauv_tavg-u-hxy-u tauvnogw_tavg-p39-hy-air tauvogw_tavg-p39-hy-air tauvpbl_tavg-u-hxy-u tdps_tavg-h2m-hxy-u tntmp_tavg-p39-hy-air
+          tntrl_tavg-p39-hy-air tntrs_tavg-p39-hy-air ts_tavg-u-hxy-lnd ts_tavg-u-hxy-u ua_tavg-al-hxy-u ua_tavg-p19-hxy-air ua_tavg-p39-hy-air uas_tavg-h10m-hxy-u utendepfd_tavg-p39-hy-air utendnogw_tavg-p19-hxy-air
+          utendnogw_tavg-p39-hy-air utendogw_tavg-p19-hxy-air utendogw_tavg-p39-hy-air utendvtem_tavg-p39-hy-air utendwtem_tavg-p39-hy-air va_tavg-al-hxy-u va_tavg-p19-hxy-air vas_tavg-h10m-hxy-u vtem_tavg-p39-hy-air vtendnogw_tavg-p19-hxy-air
+          vtendogw_tavg-p19-hxy-air wap_tavg-500hPa-hxy-air wap_tavg-al-hxy-u wap_tavg-p19-hxy-u wbgt_tavg-h2m-hxy-u wbgt_tmax-h2m-hxy-u wtem_tavg-p39-hy-air zg_tavg-1000hPa-hxy-air zg_tavg-500hPa-hxy-air zg_tavg-al-hxy-u
+          zg_tavg-p19-hxy-air zg_tavg-p39-hy-air/
+      | atmos_1hr_glb/bldep_tavg-u-hxy-u hfls_tavg-u-hxy-u hfss_tavg-u-hxy-u hurs_tavg-h2m-hxy-u huss_tpt-h2m-hxy-u pr_tavg-u-hxy-u ps_tavg-u-hxy-u ps_tpt-u-hxy-u psl_tpt-u-hxy-u rlds_tavg-u-hxy-u
+          rlus_tavg-u-hxy-u rlut_tclmdc-u-hxy-u rlutcs_tclmdc-u-hxy-u rsds_tavg-u-hxy-u rsdsdiff_tavg-u-hxy-u/
+      | atmos_1hr_glb/rsdt_tclmdc-u-hxy-u rsus_tavg-u-hxy-u rsut_tclmdc-u-hxy-u rsutcs_tclmdc-u-hxy-u sfcWind_tavg-h10m-hxy-u
+          tas_tavg-h2m-hxy-u ts_tavg-u-hxy-u ua_tpt-h100m-hxy-u uas_tpt-h10m-hxy-u va_tpt-h100m-hxy-u vas_tpt-h10m-hxy-u wsg_tmax-h100m-hxy-u wsg_tmax-h10m-hxy-u/
+      | atmos_6hr_glb/hus_tpt-al-hxy-u/
+      | atmos_6hr_glb/ta_tpt-al-hxy-u/
+      | atmos_6hr_glb/ua_tpt-al-hxy-u/
+      | atmos_6hr_glb/va_tpt-al-hxy-u/
+      | atmos_6hr_glb/zg_tpt-al-hxy-u/
+      | atmos_6hr_glb/hus_tpt-p7h-hxy-air huss_tavg-h2m-hxy-u hurs_tavg-h2m-hxy-u hur_tpt-100hPa-hxy-u hur_tpt-500hPa-hxy-air hur_tpt-850hPa-hxy-air intuaw_tpt-u-hxy-u intvaw_tpt-u-hxy-u pr_tavg-u-hxy-u
+          pr_tmax-u-hxy-u pr_tpt-u-hxy-u prra_tavg-u-hxy-u prsn_tavg-u-hxy-u prw_tpt-u-hxy-u ps_tavg-u-hxy-u ps_tpt-u-hxy-u psl_tavg-u-hxy-u psl_tpt-u-hxy-u rlds_tavg-u-hxy-u
+          rsds_tavg-u-hxy-u ta_tpt-p7h-hxy-air ta_tpt-p5u-hxy-u ta_tpt-p3-hxy-air tas_tavg-h2m-hxy-u ts_tavg-u-hxy-u ts_tpt-u-hxy-u ua_tpt-p7h-hxy-air/
+      | atmos_6hr_glb/ua_tpt-p5u-hxy-air ua_tpt-p3-hxy-air ua_tpt-200hPa-hxy-u
+          uas_tavg-h10m-hxy-u uas_tpt-h10m-hxy-u va_tpt-p7h-hxy-air va_tpt-p5u-hxy-air va_tpt-p3-hxy-air va_tpt-200hPa-hxy-u vas_tavg-h10m-hxy-u vas_tpt-h10m-hxy-u zg_tpt-p7h-hxy-air zg_tpt-p3-hxy-air
+          zg_tavg-1000hPa-hxy-air zg_tpt-500hPa-hxy-air zg_tpt-700hPa-hxy-u zg_tpt-925hPa-hxy-u rv850_tavg-850hPa-hxy-air rv850_tpt-850hPa-hxy-air sfcWind_tavg-h10m-hxy-u/
+      | land_day_glb land_mon_glb land_fx_glb land_yr_glb land_3hr_glb landIce_day_glb
+          landIce_mon_glb land_1hr_30S-90S land_fx_30S-90S land_mon_ata land_mon_grl land_1hr_glb
+          land_fx_ata land_fx_grl land_yr_ata land_yr_grl landIce_fx_glb landIce_mon_ata
+          landIce_mon_grl landIce_yr_ata landIce_fx_ata landIce_fx_grl landIce_subhr_glb
+          landIce_yr_grl
+      | ocean_mon_glb ocean_3hr_glb ocean_day_glb ocean_fx_glb ocean_yr_glb
+          ocnBgchem_mon_30S-90S ocnBgchem_mon_glb seaIce_mon_glb seaIce_day_glb ocean_dec_glb
+          ocean_mon_30S-90S ocnBgchem_day_glb seaIce_day_nh seaIce_day_sh seaIce_mon_30S-90S
+          seaIce_mon_nh seaIce_mon_sh
 sequencing:
   sequencing_flow:
     jobs:
@@ -81,7 +131,7 @@ sequencing:
       netcdf_conv:
         resources:
           memory: 200GB
-          processors: '10'
+          processors: '16'
       cmorization:
         resources:
           memory: 200GB

@@ -1,0 +1,9 @@
+post-processing:
+  postproc_amip-fire:
+    inherits_from: postproc_amip
+    canam_diagnostics:
+      canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh
+        xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh
+        epflux_cmip6.sh gwdiag_cmip6.sh daily_cmip6.sh cleanall.sh
+    file_handling: 
+      with_del_tser: 0
