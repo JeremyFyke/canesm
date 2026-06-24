@@ -50,7 +50,7 @@ postproc:
         - 1d_grid_v.nc+months_gs
         - 1d_grid_t.nc+months_gs
         - 1d_icemod.nc+months_gs
-        - 1d_diad_t.nc+month_gs
+        - 1d_diad_t.nc+months_gs
         - 1y_grid_t.nc+months_gs
         - 3h_grid_t.nc+months_gs
         - 3h_grid_u.nc+months_gs
@@ -91,7 +91,9 @@ postproc:
         - 1ts_cfg.nc
         - domain_cfg.nc
         - 1m_diaptr.nc
+        - mesh_mask
         - mesh_mask.nc
+        - mesh_mask
         - 1d_grid_t.nc
         - 1d_grid_u.nc
         - 1d_grid_v.nc
