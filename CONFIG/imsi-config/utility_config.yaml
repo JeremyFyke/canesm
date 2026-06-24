@@ -4,3 +4,7 @@ utility_config:
     tapeload_rs.sh: models/tapeload_rs.sh
     imsi-tmp-compile.sh: imsi-tmp-compile.sh
     README.md: templates/readme_template.md
+  switches:
+    log_state_model_run: 1
+    control_check_config: 'none'  # none|clean|frozen
+    control_check_src: 'none'     # none|clean|frozen

@@ -239,6 +239,8 @@ if (( save_agcm_files == 1 )); then
         echo " stdcopi(-1)"                                         >> $directive_file # copy fields
         echo " desire("X",-1,-1,-1,-1,-1)"                          >> $directive_file # select positional fields
         echo " stdcopi(-1)"                                         >> $directive_file # add them to file
+        echo " desire("Y",-1,-1,-1,-1,-1)"                          >> $directive_file # select Y gridded scalar data
+        echo " stdcopi(-1)"                                         >> $directive_file # add them to file
 
         #-- modify the original phys file, creating a copy, and finally overwritting the old one
         editfst -s $phys_input_file -d ${phys_input_file}.new -i $directive_file > .editfst$$.log 2>&1
