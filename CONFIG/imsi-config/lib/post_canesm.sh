@@ -18,3 +18,17 @@ year=${job_start_year}
 export RUNPATH=${RUNPATH}/${year}
 mkdir -p ${RUNPATH}
 source ${WRK_DIR}/config/imsi_save_output_files.sh
+
+#
+# logging infrastructure
+#
+if [[ $LOG_STATE_FILE -eq 1 ]]; then
+  # save the cumulated state and send to the tracking system (if all internal loop succeeded)
+  cp $joblog_file $runlog_runid $log_output_dir/
+  save $runlog_runid runlog_${runid}_${run_start_date_YYYYMMDD}-${job_stop_date_YYYYMMDD}.json
+  if [[ $send_state_to_tracking -eq 1 ]]; then
+    cp -L $runlog_runid ${tracking_staging_dir}/runlog_${runid}_${run_start_date_YYYYMMDD}-${job_stop_date_YYYYMMDD}.json
+  fi
+  release $runlog_runid $joblog_file
+fi
+
