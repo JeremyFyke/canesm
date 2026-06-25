@@ -97,8 +97,8 @@ experiments:
           weights_bic.nc: joi_weights_bic_canam-2-eorca1.nc
         forcing:
           atmos_forcing:
-            dada_parent_run: CanESM5-NEMO4-esm-cannemo6a3-e1
-            dada_parent_path: /fs/site6/eccc/crd/ccrn/users/scrd111/canesm_runs/esm-cannemo6a3-e1/data/nc_output/CMIP6/CCCma/CCCma/CanESM5-NEMO4-esm-cannemo6a3-e1/
+            dada_parent_run: CanESM6-0-MR-esm-cannemo6a3-e1
+            dada_parent_path: /fs/site6/eccc/crd/ccrn/users/scrd111/canesm_runs/esm-cannemo6a3-e1/data/nc_output/CMIP6/CCCma/CCCma/CanESM6-0-MR-esm-cannemo6a3-e1/
             dada_loop_year: '1313'
             dada_year_offset: '1000'
             dada_parent_experiment: piControl
