@@ -1,0 +1,13 @@
+experiments:
+  cmip7-amip-p4K:
+    experiment_id: amip-p4K
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP7
+    inherits_from: 'cmip7-amip'
+    start_time: '1979'
+    end_time: '2021'
+    components:
+      CanCPL:
+        input_files:
+          coupler_specified_bc_file_gt.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT-CMIP7-HIST-P4K-001/SPEC/GT_CMIP7_HIST_P4K_001-SPEC-Z0-20260625-186912_202301.nc
