@@ -1,0 +1,68 @@
+experiments:
+  CanESM6-0-HR050_cmip7-historical:
+    description: 'DRAFT PLACEHOLDER: CMIP7 historical experiment for CanESM6, YY050/eORC025 resolution, with 5.3 atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
+    experiment_id: historical
+    inherits_from: CanESM6-0-HR050_cmip7-piControl
+    start_time: '1850'
+    end_time: '2021'
+    parent_runid: t30-esm60-wrcp-004c
+    parent_branch_time: 2649_m12
+    parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_short_term  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'off'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
+    postproc_profile: postproc_esm-cfc-cmip7
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_parm:
+              pp_rdm_num_pert : 30
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              em_co2_scn_mode: 0
+              conc_ozone_scn_mode: -1
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              vtau_scn_mode: -1
+              vtaufile_type: 3
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+            phys_options:
+              with_solvar: .true.
+              phys_init_mode: .false.
+          classic_settings:
+            job_options:
+              transientPOPD: .true.
+              transientDEP: .true.
+              transientFER: .true.
+          gem_settings.nml:
+            gem_cfgs:
+              phy_rstr_anydate_l: .true.
+        input_files:
+          albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
+          gemdyn_init_file: era5_6hr_\${job_start_YYYY}\${job_start_MM}\${job_start_DD}.rpn
+          landcover_inputs: /home/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_05deg_grid/hist/fst/ulg-cmip7-landcover-hist-9pft-ESACCI-LUH311-LAND_YG050_20260428_\${job_start_YYYY}.fst
+          landcover_inputs_next_year: /home/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_05deg_grid/hist/fst/ulg-cmip7-landcover-hist-9pft-ESACCI-LUH311-LAND_YG050_20260428_$(( job_start_YYYY + 1 )).fst
+          n_deposition_inputs: /home/rlg001/data/CMIP7_forcings/nitrogen/deposition/model_input/yinyang_05deg_grid/hist/fst/ulg-cmip7-deposition-hist-FZJ-CMIP-nitrogen-2-0_LAND_YG050_20260427_\${job_start_YYYY}.fst
+          n_fertilizer_inputs: /home/rlg001/data/CMIP7_forcings/nitrogen/fertilizer/model_input/yinyang_05deg_grid/hist/fst/ulg-cmip7-fertilizer-hist_LAND_YG050_20260429_\${job_start_YYYY}.fst
+          population_density_inputs: /home/rlg001/data/CMIP7_forcings/population/model_input/yinyang_05deg_grid/hist/fst/ulg-cmip7-popd-hist_LAND_YG050_20260430_\${job_start_YYYY}.fst
+          solvar_inputs: solar_trans_anom_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000.fst
+          vtau_inputs: strat_aer_cmip7_hist_001-yy100-z70-20260514-\${job_start_YYYY}.fst
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy050-z0-20251218-\${job_start_YYYY}.fst
+          ozone_inputs: ozone_cmip7_hist_001-yy050-z49-20260219_\${job_start_YYYY}.fst
+      CanNEMO:
+        namelists:
+          namelist_trc_cfg: {}
+          namelist_trc_ref: {}
+          namelist_top_cfg:
+            namtrc:
+              ln_cfc11: .true.
+              ln_cfc12: .true.
+              ln_sf6: .true.   
+        input_files:
+          cfc.dat: krr000_nemo_cfc_atmhist.dat

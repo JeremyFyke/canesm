@@ -1,7 +1,7 @@
 components:
   CanNEMO:
     resources:
-      mpiprocs: 743
+      mpiprocs: 768
 post-processing:
   postproc_ocean:
     nemo_diagnostics:
@@ -15,17 +15,21 @@ sequencing:
     jobs:
       model_run:
         resources:
-          memory: 1024GB
+          memory: 3072GB
           processors: '1536'
       rebuild_ocean_tiles:
         resources:
-          memory: 8G
+          memory: 12G
           wallclock: '180'
       regrid_fst2nc:
         resources:
-          memory: 8GB
+          memory: 48GB
           processors: '24'
           wallclock: '120'
+      agcm_runtime_diag:
+        resources:
+          memory: 60GB
+          wallclock: '90'
       ocean_runtime_diag:
         resources:
           memory: 80G
@@ -41,4 +45,3 @@ sequencing:
       archive_data:
         resources:
           memory: 60GB
-

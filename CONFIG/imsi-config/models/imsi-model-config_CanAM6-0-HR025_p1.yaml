@@ -14,11 +14,11 @@ models:
         config: CanAM6_YY025_AMIP
         config_dir: models/atm/CanAM6_YY025_AMIP
         resources:
-          mpiprocs: 792
+          mpiprocs: 988
           ompthreads: 1
         env_params:
-          GEM_NPEX: 33
-          GEM_NPEY: 12
+          GEM_NPEX: 38
+          GEM_NPEY: 13
           AGCM_HXY_RES: 0.25
           grid_label_atm: 'YY025'
         namelists:
@@ -26,8 +26,6 @@ models:
             step:
               Step_dt: 600
         input_files:
-          geophy_inputs: /space/hall5/sitestore/eccc/crd/ccrn/users/rlg001/repos/gy025init/GEOPHY_LUKE_19_08_2025/geophy_yinyang.rpn
-          ipemi_inputs: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ipemi/IPEMI-CLIM-001/YG025/IPEMI-CLIM-001_YG025_Z6_Z25_20251027_1979.fst
-          oxidants_inputs: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/oxidants/OX-CLIM-001/YG025/OX-CLIM-001_YG025_Z19_20251027_1849.fst
-          aerosol_inputs: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP6HIST-NEWSECTORS-001/YG025/AER-EMIS-CMIP6HIST-NEWSECTORS-001_YG025_Z0_20251027_\${job_start_YYYY}.fst
-          ozone_inputs: /space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-HIST-001/YG025/OZONE-HIST-001_Y025_Z49_20251027_\${job_start_YYYY}.fst
+          geophy_inputs: geophy_yinyang_yy025.rpn
+          ipemi_inputs: ipemi_clim_002-atm-yy025-z06-z25-20260331.fst
+          oxidants_inputs: ox-clim-001_yg025_z19_20251027_1849.fst

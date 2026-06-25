@@ -13,18 +13,21 @@ sequencing:
     jobs:
       model_run:
         resources:
-          memory: 1024GB
+          memory: 2048GB
           wallclock: '180'
           processors: '1024'
       regrid_fst2nc:
         resources:
-          memory: 8GB
-          processors: '24'
+          memory: 144GB
+          processors: '48'
           wallclock: '120'
+      agcm_runtime_diag:
+        resources:
+          memory: 80GB
+          wallclock: '90'
       amip_plotmix:
         resources:
           wallclock: '60'
       amip_pooling:
         resources:
           wallclock: '60'
-

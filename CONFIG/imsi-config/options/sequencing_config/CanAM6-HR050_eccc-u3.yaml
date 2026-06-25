@@ -19,8 +19,12 @@ sequencing:
           processors: '768'
       regrid_fst2nc:
         resources:
-          memory: 8GB
-          processors: '24'
+          memory: 144GB
+          processors: '48'
+          wallclock: '90'
+      agcm_runtime_diag:
+        resources:
+          memory: 40GB
           wallclock: '90'
       amip_plotmix:
         resources:
@@ -28,4 +32,3 @@ sequencing:
       amip_pooling:
         resources:
           wallclock: '60'
-
