@@ -8,7 +8,7 @@ components:
           Out3_postproc_fact: 360
       canam_settings:
         diag_switches:
-          switch_cosp_diag: .false.       # Switch to turn on COSP diagnostics (SLOW)
+          switch_cosp_diag: .true.       # Switch to turn on COSP diagnostics (SLOW)
           switch_pbl_diag: .true.        # Switch to turn on planetary boundary layer diagnostics
           switch_human_surface_index_cmip: .true. # Switch to turn on surface index calculations for human comfort (CMIP7)
           switch_human_surface_index_eccc: .true. # Swithc to turn on surface index calculations for human comfort (ECCC)
@@ -35,7 +35,7 @@ postproc:
     diag2ts_suffix_list: gp zp xp tp dx dsd ds dp dd 6h 3h 1h
     canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh daily_cmip6.sh 
       xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh 
-      gwdiag_cmip7.sh cleanall.sh
+      gwdiag_cmip7.sh cldmic2.sh cleanall.sh
     dxsave: 'on'
     rad_flux_profs: .false.
     radforce: .false.
@@ -127,6 +127,6 @@ sequencing:
           processors: '16'
       cmorization:
         resources:
-          memory: 220GB
+          memory: 240GB
           processors: '16'
           wallclock: '90'

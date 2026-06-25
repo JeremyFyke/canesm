@@ -8,7 +8,7 @@ components:
           Out3_postproc_fact: 360
       canam_settings:
         diag_switches:
-          switch_cosp_diag: .false.       # Switch to turn on COSP diagnostics (SLOW)
+          switch_cosp_diag: .true.       # Switch to turn on COSP diagnostics (SLOW)
           switch_pbl_diag: .true.        # Switch to turn on planetary boundary layer diagnostics
           switch_human_surface_index_cmip: .true. # Switch to turn on surface index calculations for human comfort (CMIP7)
           switch_human_surface_index_eccc: .true. # Swithc to turn on surface index calculations for human comfort (ECCC)
@@ -127,6 +127,6 @@ sequencing:
           processors: '16'
       cmorization:
         resources:
-          memory: 220GB
+          memory: 240GB
           processors: '16'
           wallclock: '90'
