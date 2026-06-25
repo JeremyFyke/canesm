@@ -26,6 +26,7 @@ machines:
     cannemo_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/cannemo
     classic_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/classic
     tracking_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/run_logging/staging_dir
+    tracking_final_dir: /home/scrd104/run_logging_files/run_logging_final
     ncconv_env_setup_command: source /home/scrd102/canesm_libs/uv/pyenv_3.12_pycmor_cmor_3.15.1-2026-05-29_dev/bin/activate
     input_file_database: /home/scrd106/forcing_site7/databases/datapath.db
     scratch_dir: /space/hall7/sitestore/eccc/crd/cccma/scratch/\${USER}
