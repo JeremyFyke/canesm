@@ -34,7 +34,7 @@ experiments:
               radforce: .true.
               radforce_scenario: "4XCO2_GHAN"
             em_scenario_cfgs:
-              vtaufile_type: 2
+              vtaufile_type: 3
               em_aerosol_scn_mode: -185001
               conc_ozone_scn_mode: -185001
               ghg_co2_scn_mode: 18500702
