@@ -1,4 +1,3 @@
 version_requirements_description:
-  - 'Defines the imsi version requirements for these configurations. TODO: add doc page
-    on imsi versioning'
-imsi_version_requirements: '0.8'
+  - 'Defines the imsi version requirements for these configurations (https://imsi.readthedocs.io/en/latest/releases_and_versioning.html#configuration-version-mismatch).'
+imsi_version_requirements: '1.0'

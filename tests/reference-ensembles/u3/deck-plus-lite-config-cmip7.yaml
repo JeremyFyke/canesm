@@ -1,0 +1,65 @@
+# This config file is intended to collect a SUBSET of DECK experiments, plus any other experiments that CCCma needs to test regularly (to minimally match the CI pipeline)
+# CMIP7 DECK is piControl, esm-piControl, historical, esm-hist, AMIP, abrupt-4xCO2, 1pctCO2, piClim-control, piClim-anthro, and piClim-4xCO2
+# Other important tests are OMIP1, ssp585, possibly also: relaxed CO2 exps, MAM exps, data assimilation exps, different resolutions... 
+# Some experiment configs have not been developed yet for this branch
+prefix: PLEASE-UPDATE # replace this with an appropriate name, <= 9 characters, other runid restrictions apply
+
+ensemble_level:
+  user: ${oc.env:USER}
+  share_repo: true
+
+member_level:
+  setup:
+    repo: PLEASE-UPDATE # replace with user fork
+    ver: PLEASE-UPDATE # replace with test branch
+    runid: [
+      "${oc.select:prefix}-amip",
+      "${oc.select:prefix}-esm-pic",
+      "${oc.select:prefix}-hist",
+      "${oc.select:prefix}-pic",
+      "${oc.select:prefix}-omip1",
+    ]
+    exp: [
+      "CanAM6-0-MR_cmip7-amip",
+      "CanESM6-0-MR_cmip7-esm-piControl",
+      "CanESM6-0-MR_cmip7-historical",
+      "CanESM6-0-MR_cmip7-piControl",
+      "CanNEMO6-0-MR_cmip7-omip2"
+    ]
+    model: [
+      "CanAM6-0-MR_p1",
+      "CanESM6-0-MR_p1",
+      "CanESM6-0-MR_p1",
+      "CanESM6-0-MR_p1",
+      "CanNEMO6-0-MR_p1"
+    ]
+  sequencing:
+    run_dates:
+      run_start_time: [
+        "1979",
+        "1850",
+        "1850",
+        "4487",
+        "1700"
+      ]
+      run_stop_time: [
+        "1979",
+        "1850",
+        "1850",
+        "4487",
+        "1700"
+      ]
+      run_segment_start_time: [
+        "1979",
+        "1850",
+        "1850",
+        "4487",
+        "1700"
+      ]
+      run_segment_stop_time: [
+        "1979",
+        "1850",
+        "1850",
+        "4487",
+        "1700"
+      ]

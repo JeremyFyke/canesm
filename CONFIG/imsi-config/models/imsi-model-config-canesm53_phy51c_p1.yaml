@@ -1,12 +1,12 @@
 models:
   canesm53_phy51c_p1:
     source_id: CanESM5-3
-    variant_id: i1p1f1
+    variant_id: r1i1p1f1
     short_name: canesm53_phy51c_p1
     inherits_from:
     - basemodel
     - canam53_phy51c_p1
-    - cannemo53_p1
+    - CanNEMO6-0-MR_p1
     description: Canadian Earth System Model version 5-3 release candidate 1, with 5.1c physics
     Scientifically_validated: 'False'
     repository_tag: v5.3-rc1
