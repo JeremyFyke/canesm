@@ -1,0 +1,15 @@
+experiments:
+  cmip7-piClim-histaer:
+    experiment_id: piClim-histaer
+    subexperiment_id: none
+    inherits_from: 'cmip7-piClim-control'
+    start_time: '1850'
+    end_time: '2021'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+        input_files:
+          TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-184912_202401

@@ -1,0 +1,17 @@
+experiments:
+  cmip7-piClim-histnat:
+    experiment_id: piClim-histnat
+    subexperiment_id: none
+    inherits_from: 'cmip7-piClim-control'
+    start_time: '1850'
+    end_time: '2021'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              vtau_scn_mode: -1
+            phys_options:
+              with_solvar: .true.
+        input_files:
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401
