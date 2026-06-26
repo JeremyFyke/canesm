@@ -26,7 +26,7 @@ sequencing:
           memory: 80G
       ocean_diag:
         resources:
-          memory: 48G
+          memory: 72G
       split_ocean_files:
         resources:
           memory: 24G
