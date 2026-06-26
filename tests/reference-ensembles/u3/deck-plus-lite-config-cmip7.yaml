@@ -18,7 +18,7 @@ member_level:
       "${oc.select:prefix}-esm-pic",
       "${oc.select:prefix}-hist",
       "${oc.select:prefix}-pic",
-      "${oc.select:prefix}-omip1",
+      "${oc.select:prefix}-omip2",
     ]
     exp: [
       "CanAM6-0-MR_cmip7-amip",
