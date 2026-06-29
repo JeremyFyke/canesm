@@ -17,7 +17,7 @@ experiments:
               ln_rnf_depth: .true.
             namsbc_rnf:
               sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .false.    ,
-                .true. , ''yearly''  , '''', '''', '''''
+                .false. , ''yearly''  , '''', '''', '''''
         input_files:
           obc_atl_cantods025_yCurrentYear.nc: dada_obc_atl_y\${forcing_year}.nc
           obc_atl_cantods025_yNextYear.nc: dada_obc_atl_y\${forcing_year_plus1}.nc

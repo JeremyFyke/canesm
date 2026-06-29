@@ -46,7 +46,7 @@ experiments:
               sn_sss: '''sss_data''              ,        -1.        , ''so'',    .true.   , .true. , ''yearly''  ,    ''''            ,    ''''    ,     '''''
             namsbc_rnf:
               sn_rnf: '''runoffs''       ,        -1         , ''friver''  ,   .false.    ,
-                .true. , ''yearly''  , '''', '''', '''''
+                .false. , ''yearly''  , '''', '''', '''''
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''''
             namtsd:
@@ -74,9 +74,9 @@ experiments:
           qsr_yNextYear.nc: qsr_dada_y\${forcing_year_plus1}.nc
           qsr_yPrevYear.nc: qsr_dada_y\${forcing_year_minus1}.nc
           runoffs.nc: rvr_dada.masked.nc
-          runoffs_yCurrentYear.nc: rvr_dada.nc #rvr_dada.masked_y\${forcing_year}.nc
-          runoffs_yNextYear.nc: rvr_dada.nc #rvr_dada.masked_y\${forcing_year}.nc
-          runoffs_yPrevYear.nc: rvr_dada.nc #rvr_dada.masked_y\${forcing_year}.nc
+          runoffs_yCurrentYear.nc: rvr_dada_y\${forcing_year}.nc
+          runoffs_yNextYear.nc: rvr_dada_y\${forcing_year_plus1}.nc
+          runoffs_yPrevYear.nc: rvr_dada_y\${forcing_year_minus1}.nc
           slp_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
           slp_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc
           slp_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc
