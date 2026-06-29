@@ -51,7 +51,7 @@ experiments:
               transientFER: .true.
           gem_settings.nml:
             out:
-              Out3_postproc_fact: 120
+              Out3_postproc_fact: 360
               Out3_close_interval_S: 6h
             canam_gem_cfgs:
               cplocn_l: .false.
@@ -65,7 +65,7 @@ experiments:
         input_files:
           aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
           albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
-          amip_bc_inputs: gt_sic_sicn_cmip7_hist_001-ll100-z0-20260316_\${job_start_YYYY}.fst
+          amip_bc_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/SST-SIC-SICN-CMIP7-HIST-001/YY100/SST_SIC_SICN_CMIP7_001-YY100-Z0-20260525-\${job_start_YYYY}.fst
           gemdyn_init_file: era5_6hr_\${job_start_YYYY}0101.rpn
           landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_\${job_start_YYYY}.fst
           landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_$(( job_start_YYYY + 1 )).fst

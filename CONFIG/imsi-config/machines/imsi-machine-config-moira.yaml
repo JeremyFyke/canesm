@@ -26,7 +26,7 @@ machines:
     cannemo_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/cannemo
     classic_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/classic
     tracking_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/run_logging/staging_dir
-    ncconv_env_setup_command: source activate /home/scrd108/canesm_libs/pycmor/pyenv_3.14_cmor_3.14.0_2026-03-03
+    ncconv_env_setup_command: source /home/scrd102/canesm_libs/uv/pyenv_3.12_pycmor_cmor_3.15.1-2026-05-29_dev/bin/activate
     input_file_database: /home/scrd106/forcing_site7/databases/datapath.db
     scratch_dir: /space/hall7/sitestore/eccc/crd/cccma/scratch/\${USER}
     storage_dir: /space/hall7/sitestore/eccc/crd/cccma/users/\${USER}
@@ -51,7 +51,7 @@ machines:
           CANESM_UDUNITS_INSTALL_DIR: /home/scrd102/cccma_libs/udunits-1.12.11
           CANESM_XIOS_REF_PATH: /home/scrd102/cccma_libs/CanXIOS/
           PYCMOR_DEPS: /home/scrd102/canesm_libs/pycmor_deps
-          CANDIAG_REF_PATH: /home/ords/crd/cccma/scrd102/canesm_runs/v6.0.0-2d9dcd/CanESM/CanDIAG
+          CANDIAG_REF_PATH: /home/ords/crd/cccma/scrd102/canesm_runs/refenv-769bf334/src/CanDIAG
           CCCMA_CONDA_PATH: /home/scrd102/cccma_conda/4.12.0/bin
           CCCMA_CONDA_ENV_PATH: /home/scrd102/cccma_conda/envs/
           ORDENV_SITE_PROFILE: '20251217'

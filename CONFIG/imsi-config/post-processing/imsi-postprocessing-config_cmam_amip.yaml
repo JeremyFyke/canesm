@@ -13,7 +13,9 @@ post-processing:
           - $canesm_dump_histRS_suffix_list_agcm
         # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_agcm:
-          - gs
+          - gem+months_gs
+          - canamg_outcfg+months_rs
+          - tracers_info+months_rs
         # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_diag_suffix_list_agcm:
           - gp
@@ -24,6 +26,7 @@ post-processing:
         mdeleteHIST_suffix_list_agcm:
           - gs
           - gem
+          - canamg_outcfg
         # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_agcm:
           - agcmrs
