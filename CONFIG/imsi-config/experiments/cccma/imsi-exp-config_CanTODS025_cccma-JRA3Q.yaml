@@ -33,7 +33,7 @@ experiments:
             namsbc_apr:
               sn_apr: '''apr'',     1 , ''prmsl-msl-fc-gauss'',       .true. , .false. , ''yearly''  , ''weights_bilinear_cantods025.nc'', '''',   '''''
             namsbc_rnf:
-              sn_rnf: '''runoffs'' ,        3   , ''fout''     ,   .true.    , .false.  , ''yearly''  , '''', '''', '''''
+              sn_rnf: '''runoffs'' ,        3   , ''fout''     ,   .false.    , .false.  , ''yearly''  , '''', '''', '''''
               sn_cnf: '''runoff_mask.nc'',  0   , ''fout''     ,   .false.    , .true.  , ''yearly''  , '''', '''', '''''
               sn_dep_rnf: '''runoffs'' ,        0.  , ''rodepth''  ,   .false.    , .true.  , ''yearly''  , '''', '''', '''''
             namtsd:

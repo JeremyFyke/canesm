@@ -9,7 +9,7 @@ experiments:
         namelists:
           namelist_cfg:
             namsbc_rnf:
-              sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .true.    ,
+              sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''''
         input_files:
             dada_ic_template.nc: urdy_eorca025_omip1_ic.nc
