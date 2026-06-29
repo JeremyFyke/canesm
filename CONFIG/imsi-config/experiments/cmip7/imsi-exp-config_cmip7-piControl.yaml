@@ -23,6 +23,7 @@ experiments:
           canam_settings:
             phys_parm:
               pp_solar_const: 1361.617
+              pp_rdm_num_pert: 0
             em_scenario_cfgs:
               conc_ozone_scn_mode: -184901
               vtaufile_type: 3

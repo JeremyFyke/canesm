@@ -33,6 +33,7 @@ experiments:
               with_solvar: .true.
             phys_parm:
               pp_solar_const: 1361.617
+              pp_rdm_num_pert: 0
             em_scenario_cfgs:
               em_aerosol_scn_mode: -1
               conc_ozone_scn_mode: -1
