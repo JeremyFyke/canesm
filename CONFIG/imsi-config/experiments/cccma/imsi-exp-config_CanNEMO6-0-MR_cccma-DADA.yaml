@@ -56,43 +56,43 @@ experiments:
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
         input_files:
           apr_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
-          apr_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc
-          apr_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc
+          apr_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc na
+          apr_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc na
           data_1m_temperature.nc: dada_ic_ts.nc
           data_1m_salinity.nc: dada_ic_ts.nc
           dada_ic_template.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           humi_yCurrentYear.nc: humi_dada_y\${forcing_year}.nc
-          humi_yNextYear.nc: humi_dada_y\${forcing_year_plus1}.nc
-          humi_yPrevYear.nc: humi_dada_y\${forcing_year_minus1}.nc
+          humi_yNextYear.nc: humi_dada_y\${forcing_year_plus1}.nc na
+          humi_yPrevYear.nc: humi_dada_y\${forcing_year_minus1}.nc na
           precip_yCurrentYear.nc: prec_dada_y\${forcing_year}.nc
-          precip_yNextYear.nc: prec_dada_y\${forcing_year_plus1}.nc
-          precip_yPrevYear.nc: prec_dada_y\${forcing_year_minus1}.nc
+          precip_yNextYear.nc: prec_dada_y\${forcing_year_plus1}.nc na
+          precip_yPrevYear.nc: prec_dada_y\${forcing_year_minus1}.nc na
           qlw_yCurrentYear.nc: qlw_dada_y\${forcing_year}.nc
-          qlw_yNextYear.nc: qlw_dada_y\${forcing_year_plus1}.nc
-          qlw_yPrevYear.nc: qlw_dada_y\${forcing_year_minus1}.nc
+          qlw_yNextYear.nc: qlw_dada_y\${forcing_year_plus1}.nc na
+          qlw_yPrevYear.nc: qlw_dada_y\${forcing_year_minus1}.nc na
           qsr_yCurrentYear.nc: qsr_dada_y\${forcing_year}.nc
-          qsr_yNextYear.nc: qsr_dada_y\${forcing_year_plus1}.nc
-          qsr_yPrevYear.nc: qsr_dada_y\${forcing_year_minus1}.nc
+          qsr_yNextYear.nc: qsr_dada_y\${forcing_year_plus1}.nc na
+          qsr_yPrevYear.nc: qsr_dada_y\${forcing_year_minus1}.nc na
           runoffs.nc: rvr_dada.masked.nc
           runoffs_yCurrentYear.nc: rvr_dada_y\${forcing_year}.nc
-          runoffs_yNextYear.nc: rvr_dada_y\${forcing_year_plus1}.nc
-          runoffs_yPrevYear.nc: rvr_dada_y\${forcing_year_minus1}.nc
+          runoffs_yNextYear.nc: rvr_dada_y\${forcing_year_plus1}.nc na
+          runoffs_yPrevYear.nc: rvr_dada_y\${forcing_year_minus1}.nc na
           slp_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
-          slp_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc
-          slp_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc
+          slp_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc na
+          slp_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc na
           snow_yCurrentYear.nc: snow_dada_y\${forcing_year}.nc
-          snow_yNextYear.nc: snow_dada_y\${forcing_year_plus1}.nc
-          snow_yPrevYear.nc: snow_dada_y\${forcing_year_minus1}.nc
+          snow_yNextYear.nc: snow_dada_y\${forcing_year_plus1}.nc na
+          snow_yPrevYear.nc: snow_dada_y\${forcing_year_minus1}.nc na
           sss_data.nc: sss_dada_y\${forcing_year}.nc
           tair_yCurrentYear.nc: tair_dada_y\${forcing_year}.nc
-          tair_yNextYear.nc: tair_dada_y\${forcing_year_plus1}.nc
-          tair_yPrevYear.nc: tair_dada_y\${forcing_year_minus1}.nc
+          tair_yNextYear.nc: tair_dada_y\${forcing_year_plus1}.nc na
+          tair_yPrevYear.nc: tair_dada_y\${forcing_year_minus1}.nc na
           uwnd_yCurrentYear.nc: u_dada_y\${forcing_year}.nc
-          uwnd_yNextYear.nc: u_dada_y\${forcing_year_plus1}.nc
-          uwnd_yPrevYear.nc: u_dada_y\${forcing_year_minus1}.nc
+          uwnd_yNextYear.nc: u_dada_y\${forcing_year_plus1}.nc na
+          uwnd_yPrevYear.nc: u_dada_y\${forcing_year_minus1}.nc na
           vwnd_yCurrentYear.nc: v_dada_y\${forcing_year}.nc
-          vwnd_yNextYear.nc: v_dada_y\${forcing_year_plus1}.nc
-          vwnd_yPrevYear.nc: v_dada_y\${forcing_year_minus1}.nc
+          vwnd_yNextYear.nc: v_dada_y\${forcing_year_plus1}.nc na
+          vwnd_yPrevYear.nc: v_dada_y\${forcing_year_minus1}.nc na
           weights_bil.nc: joi_weights_bil_canam-2-eorca1.nc
           weights_bic.nc: joi_weights_bic_canam-2-eorca1.nc
         forcing:
