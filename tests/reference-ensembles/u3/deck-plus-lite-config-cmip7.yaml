@@ -14,7 +14,6 @@ member_level:
       "${oc.select:prefix}-esm-hist",
       "${oc.select:prefix}-hist",
       "${oc.select:prefix}-pic",
-      "${oc.select:prefix}-ssp585",
       "${oc.select:prefix}-omip1",
     ]
     exp: [
@@ -22,12 +21,10 @@ member_level:
       "cmip7-esm-hist",
       "cmip7-historical",
       "cmip7-piControl",
-      "cmip7-ssp585",
       "cmip7-omip1"
     ]
     model: [
       "canam51_p1",
-      "canesm51_p1",
       "canesm51_p1",
       "canesm51_p1",
       "canesm51_p1",
@@ -40,7 +37,6 @@ member_level:
         "1850",
         "1850",
         "6000",
-        "2015",
         "1700"
       ]
       run_stop_time: [
@@ -48,7 +44,6 @@ member_level:
         "1850",
         "1850",
         "6000",
-        "2015",
         "1700"
       ]
       run_segment_start_time: [
@@ -56,7 +51,6 @@ member_level:
         "1850",
         "1850",
         "6000",
-        "2015",
         "1700"
       ]
       run_segment_stop_time: [
@@ -64,6 +58,5 @@ member_level:
         "1850",
         "1850",
         "6000",
-        "2015",
         "1700"
       ]
