@@ -1,5 +1,6 @@
 components:
   CanAM:
+    agcm_output_level: 3
     namelists:
       gem_settings.nml:
         out:
@@ -7,30 +8,28 @@ components:
           Out3_postproc_fact: 360
       canam_settings:
         diag_switches:
-          switch_cosp_diag: .false.       # Switch to turn on COSP diagnostics (SLOW)
+          switch_cosp_diag: .true.       # Switch to turn on COSP diagnostics (SLOW)
           switch_pbl_diag: .true.        # Switch to turn on planetary boundary layer diagnostics
           switch_human_surface_index_cmip: .true. # Switch to turn on surface index calculations for human comfort (CMIP7)
           switch_human_surface_index_eccc: .true. # Swithc to turn on surface index calculations for human comfort (ECCC)
           switch_vert_int_transports: .true. # Switch to turn on vertical integrals of transport terms
-          xtrals: .true.            # Switch to turn on cloud microphysics diagnostics
           wmo_tropopause: .true.    # Switch to turn on WMO lapse rate tropopause calculation
           extra_diag_1h: .true.     # Switch to save extra 1-hour diagnostic output
           extra_diag_3h: .true.     # Switch to save extra 3-hour diagnostic output
           extra_diag_6h: .true.     # Switch to save extra 6-hour diagnostic output
-          radforce: .false.                    # Perform diagnostic instantaneous radiative transfer calculations (.true.) (SLOW)
+          radforce: .true.                     # Perform diagnostic instantaneous radiative transfer calculations (.true.) (SLOW)
           radforce_scenario: '4XCO2_GHAN'      # character variable for radiative forcing scenario
           radforce_trop_idx: 0                 # Tropopause height index for radiative forcing
           rad_flux_profs: .true.               # Save diagnostic radiative flux profiles (.true.) or not (.false.)
         pbl_diag_options:
           switch_pbl_state_heights: .true.  # Switch to calculate state variables on predefined heights (z_pbl_state)
-          switch_pbl_wind_gust: .true.
           z_pbl_thermo_state: 100
           z_pbl_momentum_state: 100
         cosp_diag_param:
-          Lisccp_sim: .false.
-          Llidar_sim: .false.
-          Lmisr_sim: .false.
-          Lmodis_sim: .false.
+          Lisccp_sim: .true.
+          Llidar_sim: .true.
+          Lmisr_sim: .true.
+          Lmodis_sim: .true.
 postproc:
   canam_diagnostics:
     diag2ts_suffix_list: gp zp xp tp dx dsd ds dp dd 6h 3h 1h
@@ -38,12 +37,12 @@ postproc:
       xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh 
       gwdiag_cmip7.sh cldmic2.sh radprof_radforce_cmip6.sh cosp4_monthly.sh cleanall.sh
     dxsave: 'on'
-    full_cmorization: 'on'
     rad_flux_profs: .true.
-    radforce: .false.
+    radforce: .true.
     radforce_scenario: "4XCO2_GHAN"
     gssave: 'on'
     gpxsave: 'on'
+    highVolSave: 'on'
   file_handling:
     lists:
       canesm_dump_diag_suffix_list_agcm:
@@ -74,13 +73,11 @@ postproc:
         - 1h
   netcdf_conversion:
     # The section below will need to be updated as more vars are added to tables, especially atmos_6hr_glb.
-    # Consider removing tables that don't have anything getting converted, e.g., 30S-90S tables
+    # omitted atmos tables:  aerosol_mon_30S-90S atmosChem_mon_30S-90S atmos_1hr_30S-90S atmos_mon_30S-90S atmos_mon_grl atmos_subhr_glb atmos_mon_ata
+    # omitted land tables: land_1hr_30S-90S land_fx_30S-90S land_mon_ata land_mon_grl land_fx_ata land_fx_grl land_yr_ata land_yr_grl landIce_mon_ata landIce_mon_grl landIce_yr_ata landIce_fx_ata landIce_fx_grl landIce_yr_grl
     ncconv_tabs2conv: atmos_3hr_glb
-      | atmos_mon_glb aerosol_day_glb aerosol_mon_glb
-          atmosChem_mon_glb aerosol_1hr_glb aerosol_mon_nh aerosol_3hr_glb aerosol_mon_30S-90S
-          aerosol_6hr_glb atmosChem_day_glb atmosChem_fx_glb atmosChem_mon_30S-90S
-          atmos_fx_glb atmos_1hr_30S-90S  atmos_mon_grl atmos_mon_30S-90S
-          atmos_subhr_glb atmos_mon_ata
+      | atmos_mon_glb aerosol_day_glb aerosol_mon_glb atmosChem_mon_glb aerosol_1hr_glb aerosol_mon_nh aerosol_3hr_glb
+          aerosol_6hr_glb atmosChem_day_glb atmosChem_fx_glb atmos_fx_glb
       | atmos_day_glb/albisccp_tavg-u-hxy-cl bldep_tmax-u-hxy-u bldep_tmin-u-hxy-u ccb_tavg-u-hxy-ccl cct_tavg-u-hxy-ccl cl_tavg-al-hxy-u clcalipso_tavg-220hPa-hxy-air clcalipso_tavg-560hPa-hxy-air clcalipso_tavg-840hPa-hxy-air clcalipso_tavg-h40-hxy-air
           cldnci_tavg-u-hxy-cl cldnvi_tavg-u-hxy-u cli_tavg-al-hxy-u clisccp_tavg-p7c-hxy-air clivi_tavg-u-hxy-u clivic_tavg-u-hxy-u clt_tavg-u-hxy-lnd clt_tavg-u-hxy-u cltcalipso_tavg-u-hxy-u cltisccp_tavg-u-hxy-u
           clw_tavg-al-hxy-u clwvi_tavg-u-hxy-u clwvic_tavg-u-hxy-u epfy_tavg-p39-hy-air epfz_tavg-p39-hy-air evspsbl_tavg-u-hxy-lnd hfdsnb_tavg-u-hxy-lnd hfls_tavg-u-hxy-u hfss_tavg-u-hxy-u hur_tavg-700hPa-hxy-air
@@ -112,11 +109,7 @@ postproc:
       | atmos_6hr_glb/ua_tpt-p5u-hxy-air ua_tpt-p3-hxy-air ua_tpt-200hPa-hxy-u
           uas_tavg-h10m-hxy-u uas_tpt-h10m-hxy-u va_tpt-p7h-hxy-air va_tpt-p5u-hxy-air va_tpt-p3-hxy-air va_tpt-200hPa-hxy-u vas_tavg-h10m-hxy-u vas_tpt-h10m-hxy-u zg_tpt-p7h-hxy-air zg_tpt-p3-hxy-air
           zg_tavg-1000hPa-hxy-air zg_tpt-500hPa-hxy-air zg_tpt-700hPa-hxy-u zg_tpt-925hPa-hxy-u rv850_tavg-850hPa-hxy-air rv850_tpt-850hPa-hxy-air sfcWind_tavg-h10m-hxy-u/
-      | land_day_glb land_mon_glb land_fx_glb land_yr_glb land_3hr_glb landIce_day_glb
-          landIce_mon_glb land_1hr_30S-90S land_fx_30S-90S land_mon_ata land_mon_grl land_1hr_glb
-          land_fx_ata land_fx_grl land_yr_ata land_yr_grl landIce_fx_glb landIce_mon_ata
-          landIce_mon_grl landIce_yr_ata landIce_fx_ata landIce_fx_grl landIce_subhr_glb
-          landIce_yr_grl
+      | land_day_glb land_mon_glb land_fx_glb land_yr_glb land_3hr_glb landIce_day_glb landIce_mon_glb land_1hr_glb landIce_fx_glb landIce_subhr_glb
       | ocean_mon_glb ocean_3hr_glb ocean_day_glb ocean_fx_glb ocean_yr_glb
           ocnBgchem_mon_30S-90S ocnBgchem_mon_glb seaIce_mon_glb seaIce_day_glb ocean_dec_glb
           ocean_mon_30S-90S ocnBgchem_day_glb seaIce_day_nh seaIce_day_sh seaIce_mon_30S-90S
@@ -134,6 +127,6 @@ sequencing:
           processors: '16'
       cmorization:
         resources:
-          memory: 200GB
-          processors: '10'
+          memory: 240GB
+          processors: '16'
           wallclock: '90'
