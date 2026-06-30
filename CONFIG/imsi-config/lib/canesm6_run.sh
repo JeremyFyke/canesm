@@ -3,6 +3,9 @@
 # This is the imsi specific version, and is using many input and features from imsi
 set -e
 
+# control checks
+source ${CANESM_SRC_ROOT}/imsi-config/lib/control_check.sh
+
 #
 # logging infrastructure
 #

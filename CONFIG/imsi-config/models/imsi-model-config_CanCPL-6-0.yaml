@@ -6,8 +6,8 @@ models:
     components:
       CanCPL:
         exec: cancpl_gem
-        config: CanCPL6_YY1_ORCA1
-        config_dir: models/cpl/CanCPL6_YY1_ORCA1
+        config: CanCPL6_YYG_eORCA
+        config_dir: models/cpl/CanCPL6_YYG_eORCA
         resources:
           mpiprocs: 1
           ompthreads: 1
