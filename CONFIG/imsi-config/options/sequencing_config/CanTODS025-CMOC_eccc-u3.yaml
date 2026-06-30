@@ -15,12 +15,12 @@ sequencing:
           processors: '768'
       rebuild_ocean_tiles:
         resources:
-          memory: 24GB
+          memory: 32GB
           wallclock: '180'
       ocean_runtime_diag:
         resources:
           memory: 24GB
-          wallclock: '60'
+          wallclock: '90'
       ocean_diag:
         resources:
           memory: 48GB
@@ -28,6 +28,7 @@ sequencing:
       split_ocean_files:
         resources:
           memory: 16GB
+          wallclock: '240'
       netcdf_conv:
         resources:
           memory: 32GB
