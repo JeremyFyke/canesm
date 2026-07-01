@@ -6,7 +6,7 @@ post-processing:
   postproc_ocean:
     nemo_diagnostics:
       nemo_data_si_nomask: ukrr_nemo4_eorca025_si_nomask.nc
-      nemo_basin_cmip6: urgs_eorca025_basin_cmip6.nc
+      nemo_basin_cmip6: urgs_eorca025_basin_cmip6_v3.nc
 sequencing:
   run_dates:
     model_chunk_size: P12MS
@@ -35,7 +35,7 @@ sequencing:
           memory: 80G
       ocean_diag:
         resources:
-          memory: 48G
+          memory: 72G
       split_ocean_files:
         resources:
           memory: 24G

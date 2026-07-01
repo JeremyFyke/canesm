@@ -20,12 +20,9 @@ cat canam_settings >> model_settings.nml
 cat classic_settings >> model_settings.nml
 [[ -e $config_namelist ]] || mv model_settings.nml $config_namelist
 
-# if using full_cmorization, then get the correct output_settings file
-if [[ ${full_cmorization} == "on" ]]; then
-    specific_output_settings_file=output_settings_full_cmorize
-else 
-    specific_output_settings_file=output_settings_monthly
-fi
+# Select the rigth output_settings file to use based on the ${agcm_output_level}
+[[ -z "$agcm_output_level" ]] && { >&2 echo "agcm_output_level must be defined!"; exit 1; }
+specific_output_settings_file="output_settings_level"${agcm_output_level}
 
 # if the output settings file has a suffix, remove it and set to expected name
 if [[ -e $specific_output_settings_file ]]; then
