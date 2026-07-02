@@ -1,0 +1,36 @@
+experiments:
+  CanAM6-0-MR_cmip7-amip-piForcing: 
+    description: 'DRAFT PLACEHOLDER: CMIP7 amip-piForcing experiment for CanAM6, medium resolution, with 5.3/5.1c atmospheric physics.'
+    experiment_id: amip-piForcing
+    subexperiment_id: none
+    model_type: AMIP
+    inherits_from: 'CanESM6-0-MR_cmip7-piControl'
+    start_time: '1870'
+    end_time: '2021'
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
+    supported_models:
+      - CanAM6-0-MR_p1
+      - CanAM6-0-MR-phy51c_p1
+      - CanAM6-0-MR-C_p1
+    postproc_profile: postproc_amip-cmip7
+    components:
+      CanAM:
+        config: CanAM6_YY100_AMIP
+        config_dir: models/atm/CanAM6_YY100_AMIP
+        resources:
+          mpiprocs: 240
+        env_params:
+          GEM_NPEX: 15
+          GEM_NPEY: 8
+          cpl_bc_to_gem: .false.
+          amip_bc_mode: -1
+        input_files:
+          amip_bc_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/SST-SIC-SICN-CMIP7-HIST-001/YY100/SST_SIC_SICN_CMIP7_001-YY100-Z0-20260525-\${job_start_YYYY}.fst
+      CanCPL:
+        namelists:
+          nl_coupler_par:
+            comm_coupler_par:
+              specified_bc_type: '3'
+              use_nemo: .false.
