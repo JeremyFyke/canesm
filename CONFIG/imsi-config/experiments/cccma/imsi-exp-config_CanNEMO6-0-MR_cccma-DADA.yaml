@@ -73,7 +73,7 @@ experiments:
           qsr_yCurrentYear.nc: qsr_dada_y\${forcing_year}.nc
           qsr_yNextYear.nc: qsr_dada_y\${forcing_year_plus1}.nc na
           qsr_yPrevYear.nc: qsr_dada_y\${forcing_year_minus1}.nc na
-          runoffs.nc: rvr_dada_y\$forcing_year}.nc
+          runoffs.nc: rvr_dada_y\${forcing_year}.nc
           runoffs_yCurrentYear.nc: rvr_dada_y\${forcing_year}.nc
           runoffs_yNextYear.nc: rvr_dada_y\${forcing_year_plus1}.nc na
           runoffs_yPrevYear.nc: rvr_dada_y\${forcing_year_minus1}.nc na
