@@ -8,6 +8,7 @@ member_level:
   setup:
     repo: PLEASE-UPDATE # replace with user fork
     ver: PLEASE-UPDATE # replace with test branch
+    fetch_method: clone
     runid: [
       "${oc.select:prefix}-amip",
       "${oc.select:prefix}-esm-hist",
@@ -34,6 +35,22 @@ member_level:
     ]
   sequencing:
     run_dates:
+      run_start_time: [
+        "2003",
+        "1850",
+        "1850",
+        "6000",
+        "2015",
+        "1700"
+      ]
+      run_stop_time: [
+        "2003",
+        "1850",
+        "1850",
+        "6000",
+        "2015",
+        "1700"
+      ]
       run_segment_start_time: [
         "2003",
         "1850",
