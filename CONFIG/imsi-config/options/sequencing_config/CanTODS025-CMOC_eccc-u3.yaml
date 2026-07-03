@@ -4,8 +4,8 @@ components:
       mpiprocs: 768
 sequencing:
   run_dates:
-    model_chunk_size: P3MS
-    model_internal_chunk_size: P3MS
+    model_chunk_size: P2MS
+    model_internal_chunk_size: P2MS
   sequencing_flow:
     jobs:
       model_run:
