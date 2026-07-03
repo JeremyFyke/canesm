@@ -26,6 +26,7 @@ post-processing:
         mdeleteHIST_suffix_list_agcm:
           - gs
           - gem
+          - canamg_outcfg
         # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_agcm:
           - agcmrs

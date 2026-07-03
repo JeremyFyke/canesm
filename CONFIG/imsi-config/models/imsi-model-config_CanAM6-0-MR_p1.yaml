@@ -1,6 +1,6 @@
 models:
   CanAM6-0-MR_p1:
-    source_id: CanESM6-0-rc1-MR
+    source_id: CanESM6-0-MR
     variant_id: r1i1p1f1
     short_name: canam6-0-MR_p1
     inherits_from: basemodel
@@ -13,6 +13,7 @@ models:
         exec: maingemdm
         config: CanAM6_YY100_AMIP
         config_dir: models/atm/CanAM6_YY100_AMIP
+        agcm_output_level: 0
         resources:
           mpiprocs: 352
           ompthreads: 1
@@ -81,8 +82,10 @@ models:
           gem_settings.nml:
             gem_cfgs:
               Tr3d_list_S: "'HU,hzd=0,mono=1,mass=1,min=1.0e-20,intp=TRICUB',"
-          output_settings_monthly: {}       # the full_cmorization switch will determine which of these gets used
-          output_settings_full_cmorize: {}  # the full_cmorization switch will determine which of these gets used
+          output_settings_level0: {}  # the agcm_output_level setting will determine which of these gets used
+          output_settings_level1: {}  # the agcm_output_level setting will determine which of these gets used
+          output_settings_level2: {}  # the agcm_output_level setting will determine which of these gets used
+          output_settings_level3: {}  # the agcm_output_level setting will determine which of these gets used
           physics_input_table: {}
         input_files:
           gem_constants_inputs: \${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts

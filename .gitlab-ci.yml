@@ -366,3 +366,55 @@ run-CanESM-cmip7-historical:
 comp-ans-CanESM-cmip7-historical:
     <<: *CanESM-cmip7-historical_config
     <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-cmip7-esm-PICONTROL TEST
+#~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-cmip7-esm-piControl_config_template: &CanESM-cmip7-esm-piControl_config
+    variables:
+        IDENTIFIER: cm7-epict
+        IMSI_MODEL: CanESM6-0-MR_p1
+        IMSI_EXP: CanESM6-0-MR_ci-cmip7-esm-piControl
+        IMSI_CI_DURATION: 7days
+
+setup-CanESM-cmip7-esm-piControl:
+    <<: *CanESM-cmip7-esm-piControl_config
+    <<: *setup_definition
+
+build-CanESM-cmip7-esm-piControl:
+    <<: *CanESM-cmip7-esm-piControl_config
+    <<: *build_definition
+
+run-CanESM-cmip7-esm-piControl:
+    <<: *CanESM-cmip7-esm-piControl_config
+    <<: *run_definition
+
+comp-ans-CanESM-cmip7-esm-piControl:
+    <<: *CanESM-cmip7-esm-piControl_config
+    <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~~~~~~~~
+# CanESM-cmip7-esm-hist TEST
+#~~~~~~~~~~~~~~~~~~~~~~~
+.CanESM-cmip7-esm-hist_config_template: &CanESM-cmip7-esm-hist_config
+    variables:
+        IDENTIFIER: cm7-ehist
+        IMSI_MODEL: CanESM6-0-MR_p1
+        IMSI_EXP: CanESM6-0-MR_ci-cmip7-esm-hist
+        IMSI_CI_DURATION: 7days
+
+setup-CanESM-cmip7-esm-hist:
+    <<: *CanESM-cmip7-esm-hist_config
+    <<: *setup_definition
+
+build-CanESM-cmip7-esm-hist:
+    <<: *CanESM-cmip7-esm-hist_config
+    <<: *build_definition
+
+run-CanESM-cmip7-esm-hist:
+    <<: *CanESM-cmip7-esm-hist_config
+    <<: *run_definition
+
+comp-ans-CanESM-cmip7-esm-hist:
+    <<: *CanESM-cmip7-esm-hist_config
+    <<: *compare_answers_definition
