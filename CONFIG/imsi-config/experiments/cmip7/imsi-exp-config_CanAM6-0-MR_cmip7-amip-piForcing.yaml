@@ -4,33 +4,39 @@ experiments:
     experiment_id: amip-piForcing
     subexperiment_id: none
     model_type: AMIP
-    inherits_from: 'CanESM6-0-MR_cmip7-piControl'
+    inherits_from: 'CanAM6-0-MR_cmip7-amip'
     start_time: '1870'
     end_time: '2021'
-    ocean_from_initialization: 'on'
-    coupler_from_initialization: 'on'
-    agcm_from_initialization: 'on'
-    supported_models:
-      - CanAM6-0-MR_p1
-      - CanAM6-0-MR-phy51c_p1
-      - CanAM6-0-MR-C_p1
-    postproc_profile: postproc_amip-cmip7
     components:
       CanAM:
-        config: CanAM6_YY100_AMIP
-        config_dir: models/atm/CanAM6_YY100_AMIP
-        resources:
-          mpiprocs: 240
-        env_params:
-          GEM_NPEX: 15
-          GEM_NPEY: 8
-          cpl_bc_to_gem: .false.
-          amip_bc_mode: -1
-        input_files:
-          amip_bc_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/SST-SIC-SICN-CMIP7-HIST-001/YY100/SST_SIC_SICN_CMIP7_001-YY100-Z0-20260525-\${job_start_YYYY}.fst
-      CanCPL:
         namelists:
-          nl_coupler_par:
-            comm_coupler_par:
-              specified_bc_type: '3'
-              use_nemo: .false.
+          classic_settings:
+            job_options:
+              transientPOPD: .false.
+              transientDEP: .false.
+              transientFER: .false.
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '01850'
+            phys_options:
+              with_solvar: .false.
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -185001
+              conc_ozone_scn_mode: -185001
+              ghg_co2_scn_mode: 18500702
+              ghg_ch4_scn_mode: 18500702
+              ghg_n2o_scn_mode: 18500702
+              ghg_f11_scn_mode: 18500702
+              ghg_f12_scn_mode: 18500702
+              vtau_scn_mode: -185001
+        input_files:
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-1850.fst
+          albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
+          gemdyn_init_file: canam_init1850010100.rpn
+          landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_1850.fst
+          n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip-nitrogen-2-0_land_yg100_20260320_1850.fst
+          n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_1850.fst
+          ozone_inputs: ozone_cmip7_pi_001-yy100-z49-20260218_1850.fst
+          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260316_1850.fst
+          solvar_inputs: solar_trans_anom_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000.fst
+          vtau_inputs: strat_aer_cmip7_pi_001-yy100-z70-20260427-1850.fst
