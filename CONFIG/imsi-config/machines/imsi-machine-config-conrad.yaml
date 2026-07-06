@@ -7,6 +7,7 @@ machines:
     cannemo_rtd_staging_dir: /space/hall8/sitestore/eccc/crd/cccma/rtd_files/cannemo
     classic_rtd_staging_dir: /space/hall8/sitestore/eccc/crd/cccma/rtd_files/classic
     tracking_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/run_logging/staging_dir
+    tracking_final_dir: /home/scrd104/run_logging_files/run_logging_final
     input_file_database: /home/scrd106/forcing_site8/databases/datapath.db
     scratch_dir: /space/hall8/sitestore/eccc/crd/cccma/scratch/\${USER}
     storage_dir: /space/hall8/sitestore/eccc/crd/cccma/users/\${USER}
