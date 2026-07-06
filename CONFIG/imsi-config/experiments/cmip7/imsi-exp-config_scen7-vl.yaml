@@ -7,9 +7,9 @@ experiments:
     components:
       CanAM:
         input_files:
-          GHG_SCENARIO: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-SCENVL-001/GM/GHG_CMIP7_SCENVL_001-ATM-GM-Z0-20260409-2021_2101
-          HISTOZ_RAD: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-SCENVL-001/SPEC/OZONE_CMIP7_SCENVL_001-SPEC-Z49-20260416-202112_210101
-          LNDCVR18502100: /home/rlg001/repos/CMIP7_forcings/landcover/future_5.1/ulg-cmip7-landcover-vl-monthly-9pft-GLC2000-LUH311_LAND_SPEC_20260424_2022_2100.ccc
-          TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-SCENVL-001/SPEC/AER_EMIS_51_CMIP7_SCENVL_001-ATM-SPEC-Z0-20260428-2022_2100
+          GHG_SCENARIO: ghg_cmip7_scenvl_001-atm-gm-z0-20260409-2021_2101
+          HISTOZ_RAD: ozone_cmip7_scenvl_001-spec-z49-20260416-202112_210101_\${job_start_YYYY}
+          LNDCVR18502100: ulg-cmip7-landcover-vl-monthly-9pft-glc2000-luh311_land_spec_20260424_2022_2100.ccc_\${job_start_YYYY}
+          TRANS: aer_emis_51_cmip7_scenvl_001-atm-spec-z0-20260428-2022_2100_\${job_start_YYYY}
       CanCPL: {}
       CanNEMO: {}
