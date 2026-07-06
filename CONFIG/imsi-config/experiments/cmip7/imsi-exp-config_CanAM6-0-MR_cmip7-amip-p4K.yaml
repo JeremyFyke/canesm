@@ -9,4 +9,4 @@ experiments:
     components:
       CanAM:
         input_files:
-          amip_bc_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/SST-CMIP7-HIST-P4K-001/YY100/SST_CMIP7_HIST_P4K_001-SPEC-Z0-20260702-\${job_start_YYYY}.fst
+          amip_bc_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/SST-CMIP7-HIST-P4K-001/YY100/SST_CMIP7_HIST_P4K_001-SPEC-Z0-20260706-\${job_start_YYYY}.fst
