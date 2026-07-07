@@ -47,3 +47,4 @@ shell_config:
   USE_CANCPL: '{{USE_CANCPL}}'
   USE_CANNEMO: '{{USE_CANNEMO}}'
   save_output_files: '{{save_output_files}}'
+  output_level: '{{output_level}}'
