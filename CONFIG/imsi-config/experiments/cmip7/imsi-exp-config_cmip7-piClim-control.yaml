@@ -2,14 +2,9 @@ experiments:
   cmip7-piClim-control:
     experiment_id: piClim-control
     subexperiment_id: none
-    activity_id: CMIP
-    mip_era: CMIP7
     inherits_from: 'cmip7-amip'
     start_time: '1850'
     end_time: '1899'
-    model_type: AMIP
-    supported_models:
-    - canam51_p1
     postproc_profile: postproc_piclim
     components:
       CanAM:
@@ -45,4 +40,4 @@ experiments:
               specified_bc_file: coupler_specified_bc_file_clim
               specified_bc_type: '1'
         input_files:
-          coupler_specified_bc_file_clim.nc: td_p2-pictrl_555001-569912_monthly_clim_bc_v1.nc  # to be updated with a climatology derived from the CMIP7 piControl simulation
+          coupler_specified_bc_file_clim.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT_SIC_SICN_CMIP7_PI_CLIM_6600_6749_001/SPEC/GT_SIC_SICN_CMIP7_PI_CLIM_6600_6749_001-SPEC-Z0-20260707.nc
