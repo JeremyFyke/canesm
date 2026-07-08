@@ -123,6 +123,7 @@ if (( need_ocean == 1 )); then
     fi
 fi
 if (( need_agcm_diags == 1 )); then
+    source ${RUN_DIRECTORY}/config/computational_environment
     true_agcm_diag_bin_path=$(readlink -e ${exec_storage_dir}/bin_diag)
     true_ref_agcm_diag_path=$(readlink -e $CANDIAG_REF_PATH)
     if ! [[ $true_agcm_diag_bin_path/ == $true_ref_agcm_diag_path/* ]]; then
