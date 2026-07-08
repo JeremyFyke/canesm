@@ -7,11 +7,10 @@ postproc:
     override_activity_id: ''
     override_experiment_id: ''
     add_cccma_vars: '0'
-    add_cccma_json: '1'  # to be set to `0` once CanESM6 source_id is in the official CVs.
+    add_cccma_json: '0'
     ncconv_exptab_strict_parent: 1
     ncconv_prod_checks: 1
   file_handling:
-    send_state_to_tracking: 1
     with_dump_hist: 0
     with_dump_diag: 0
     with_dump_tser: 1
@@ -31,6 +30,7 @@ sequencing:
           processors: '12'
 utilities:
   switches:
+    send_state_to_tracking: 1
     log_state_model_run: 1
     control_check_config: clean
     control_check_src: frozen

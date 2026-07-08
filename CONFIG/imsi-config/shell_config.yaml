@@ -38,6 +38,7 @@ shell_config:
   prefix: '{{prefix}}'
   model: '{{model_filename_prefix}}'
   model_rs: '{{model_rs_filename_prefix}}'
+  send_state_to_tracking: '{{send_state_to_tracking}}'
   log_state_model_run: '{{log_state_model_run}}'
   control_check_config: '{{control_check_config}}'
   control_check_src: '{{control_check_src}}'

@@ -30,6 +30,7 @@ sequencing:
           processors: '4'
 utilities:
   switches:
+    send_state_to_tracking: 1
     log_state_model_run: 1
     control_check_config: none
     control_check_src: none
