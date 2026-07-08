@@ -1,73 +1,73 @@
 
 amip:
   aerosol:
-    minimum: 32
+    minimum: 34
   atmos:
-    minimum: 90
+    minimum: 191
   atmosChem: 
     minimum: 1
   land:
-    minimum: 100
+    minimum: 75
   landIce:
-    minimum: 8
+    minimum: 9
 
-esm-pic:
+esm-hist:
   aerosol:
-    minimum: 32
+    minimum: 34
   atmos:
-    minimum: 90
+    minimum: 191
   atmosChem: 
     minimum: 1
   land:
-    minimum: 100
+    minimum: 75
   landIce:
-    minimum: 8
+    minimum: 10
   ocean:
-    minimum: 37
+    minimum: 31
   ocnBgchem:
-    minimum: 11
+    minimum: 20
   seaIce:
-    minimum: 12
-
+    minimum: 13
+   
 hist:
   aerosol:
-    minimum: 32
+    minimum: 34
   atmos:
-    minimum: 90
+    minimum: 191
   atmosChem: 
     minimum: 1
   land:
-    minimum: 100
+    minimum: 75
   landIce:
-    minimum: 8
+    minimum: 10
   ocean:
-    minimum: 37
+    minimum: 31
   ocnBgchem:
-    minimum: 11
+    minimum: 20
   seaIce:
-    minimum: 12
+    minimum: 13
 
-omip2:
+omip1:
   ocean:
-    minimum: 36
+    minimum: 0
   seaIce:
-    minimum: 11
+    minimum: 0
 
 pic:
   aerosol:
-    minimum: 32
+    minimum: 34
   atmos:
-    minimum: 90
+    minimum: 191
   atmosChem: 
     minimum: 1
   land:
-    minimum: 100
+    minimum: 75
   landIce:
-    minimum: 8
+    minimum: 10
   ocean:
-    minimum: 37
+    minimum: 31
   ocnBgchem:
-    minimum: 11
+    minimum: 20
   seaIce:
-    minimum: 12
+    minimum: 13
 
