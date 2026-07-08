@@ -1,0 +1,13 @@
+experiments:
+  scen7-m:
+    experiment_id: scen7-m
+    inherits_from: scen7-h
+    start_time: '2022'
+    end_time: '2100'
+    components:
+      CanAM:
+        input_files:
+          GHG_SCENARIO: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-SCENM-001/GM/GHG_CMIP7_SCENM_001-ATM-GM-Z0-20260409-2021_2101
+          HISTOZ_RAD: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-SCENM-001/SPEC/OZONE_CMIP7_SCENM_001-SPEC-Z49-20260708-202112_210101
+          #LNDCVR18502100:
+          TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-SCENM-001/SPEC/AER_EMIS_51_CMIP7_SCENM_001-ATM-SPEC-Z0-20260513-2022_2100

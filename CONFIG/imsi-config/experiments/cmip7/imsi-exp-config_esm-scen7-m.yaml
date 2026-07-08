@@ -1,0 +1,17 @@
+experiments:
+  esm-scen7-m:
+    experiment_id: esm-scen7-m
+    inherits_from: scen7-m
+    start_time: '2022'
+    end_time: '2100'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+            em_scenario_cfgs:
+              em_co2_scn_mode: -1
+        input_files:
+          EMCO2S: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENM-001/SPEC/CO2_CMIP7_SCENM_001-SPEC-Z0-20260507-202112_210101
+          EM_CO2: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENM-001/SPEC/CO2_CMIP7_SCENM_001-SPEC-Z0-20260507-202112_210101
