@@ -33,3 +33,6 @@ experiments:
           EM_CO2: historical_co2_em_input4mips_1850-2014_v3_\${year}
           GHG_SCENARIO: mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1
           SOLVAR: solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1_v2
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: v60p1-c7pic-r1_bigthetao_so_5400_ymean.nc

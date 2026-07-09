@@ -69,7 +69,6 @@ models:
           NEMORS_IN_tiled: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_tiled_nemors na nocp=off
           subbasins.nc: urgs_eorca1_subbasins_v3.nc
           zdfiwm_forcing.nc: urdy_eorca1_zdfiwm.nc
-          tsrefdata.nc: c7-v60-may8-ref_bigthetao_so_2650_ymean.nc
         directory_packing:
           mesh_mask: mesh_mask_[0-9][0-9][0-9][0-9].nc
           tiled_nemors: \${runid}_*\${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc

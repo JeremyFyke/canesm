@@ -80,6 +80,7 @@ experiments:
           vwnd_yCurrentYear.nc: urdy_eorca1_corev2_v_10_nomask_js_y\${forcing_year}.nc
           vwnd_yNextYear.nc: urdy_eorca1_corev2_v_10_nomask_js_y\${forcing_year_plus1}.nc
           vwnd_yPrevYear.nc: urdy_eorca1_corev2_v_10_nomask_js_y\${forcing_year_minus1}.nc
+          tsrefdata.nc: v60p1-c7pic-r1_bigthetao_so_5400_ymean.nc
         forcing:
           atmos_forcing:
             iaf_year_offset: '1947'
