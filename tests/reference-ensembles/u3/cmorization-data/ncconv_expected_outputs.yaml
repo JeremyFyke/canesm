@@ -49,9 +49,11 @@ hist:
 
 omip1:
   ocean:
-    minimum: 0
+    minimum: 29
+  ocnBgchem:
+    minimum: 20
   seaIce:
-    minimum: 0
+    minimum: 11
 
 pic:
   aerosol:
