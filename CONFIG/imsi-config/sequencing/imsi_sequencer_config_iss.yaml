@@ -2,11 +2,6 @@ sequencing:
   sequencers:
     iss:
       supported_machines:
-      - robert
-      - underhill
-      - ppp5
-      - ppp6
-      - hpcr-vis
       - niagara
       - ppp8
       - ppp7

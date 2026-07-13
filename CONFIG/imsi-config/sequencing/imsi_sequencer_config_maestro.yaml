@@ -3,11 +3,6 @@ sequencing:
     # Information to be used in setup/config maestro (along with others)
     maestro:
       supported_machines:
-      - robert
-      - underhill
-      - ppp5
-      - ppp6
-      - hpcr-vis
       - moira
       - conrad
       - ppp7
