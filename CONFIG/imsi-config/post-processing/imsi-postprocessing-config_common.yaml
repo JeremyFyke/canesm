@@ -36,7 +36,6 @@ post-processing:
       year_rtdiag_start: \${run_start_year}
       month_rtdiag_start: \${run_start_month}
     file_handling:
-      send_state_to_tracking: 1
       with_delhist: 1
       with_del_tiled_hist: 1
       with_dump_hist: 0
