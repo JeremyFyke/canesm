@@ -22,6 +22,8 @@ experiments:
       CanNEMO:
         namelists:
           namelist_cfg:
+              ln_ssr: .true.
+              nn_fwb: '3'
             namsbc_blk:
               sn_qsr:  ' ''qsr''       ,           3      ,    ''rsds''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
               sn_tair: ' ''tair''      ,           3      ,    ''-tas''    ,  .true.  ,  .false. , ''yearly''  , ''weights_bil3'' , ''''    , '''' '
