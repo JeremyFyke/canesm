@@ -75,6 +75,7 @@ experiments:
           weights_bil3.nc: rjoi_weights_bilinear_jra55_areacella-2-eorca1.nc
           weights_bic3.nc: rjoi_weights_bicubic_jra55_areacella-2-eorca1.nc
           weights_bil4.nc: rjoi_weights_bilinear_jra55_areacello-2-eorca1.nc
+          tsrefdata.nc: v60p1-c7pic-r1_bigthetao_so_5400_ymean.nc
         forcing:
           atmos_forcing:
             iaf_year_offset: '1957'

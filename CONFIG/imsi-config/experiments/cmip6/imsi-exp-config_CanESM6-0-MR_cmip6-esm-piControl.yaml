@@ -13,3 +13,6 @@ experiments:
           canam_settings:
             phys_options:
               specified_co2: .false.
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: v60p1-c7pic-r1_bigthetao_so_5400_ymean.nc

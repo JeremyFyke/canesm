@@ -37,7 +37,6 @@ post-processing:
       year_rtdiag_start: \${run_start_year}   # set this to the first year of the simulation
       month_rtdiag_start: \${run_start_month} # set this to the first month of the simulation
     file_handling:
-      send_state_to_tracking: 1
       with_delhistFE: 1        # 0/1 -> delete history files after diagnostics
       with_dump_hist: 0        # 0/1 -> dump history files specified in canesm_dump_hist_suffix_list to tape
       with_delrsFE: 1          # 0/1 -> delete restart files after diagnostics

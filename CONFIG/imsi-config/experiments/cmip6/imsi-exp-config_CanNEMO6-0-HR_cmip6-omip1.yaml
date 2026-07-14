@@ -43,3 +43,4 @@ experiments:
           vwnd_yCurrentYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year}.nc
           vwnd_yNextYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year_plus1}.nc
           vwnd_yPrevYear.nc: urdy_eorca025_corev2_v_10_nomask_y\${forcing_year_minus1}.nc
+          tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc
