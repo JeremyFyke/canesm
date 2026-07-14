@@ -1,5 +1,7 @@
 components:
   CanNEMO:
+    env_params:
+      output_level: 1 #NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
     directory_packing:
       NEMO_OUTPUT: ${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc
          ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc
@@ -25,7 +27,6 @@ components:
       domain_cfg.nc: ${model}domain_cfg.nc
 postproc:
   nemo_diagnostics:
-    output_level: 1 #NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
     nemo_calc_diag: 1
     nemo_data_si_nomask: ukrr_nemo4_eorca1_si_nomask.nc
   file_handling:

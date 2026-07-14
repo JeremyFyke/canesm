@@ -13,7 +13,6 @@ models:
         exec: maingemdm
         config: CanAM6_YY100_AMIP
         config_dir: models/atm/CanAM6_YY100_AMIP
-        agcm_output_level: 0
         resources:
           mpiprocs: 352
           ompthreads: 1
@@ -27,6 +26,7 @@ models:
           USE_SAS: 0
           AGCM_HXY_RES: 1.0
           grid_label_atm: 'YY100'
+          agcm_output_level: 0
         namelists:
           canam_settings:
             tracer_config:

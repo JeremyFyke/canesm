@@ -1,6 +1,7 @@
 components:
   CanAM:
-    agcm_output_level: 2
+    env_params:
+      agcm_output_level: 2
     namelists:
       gem_settings.nml:
         out:

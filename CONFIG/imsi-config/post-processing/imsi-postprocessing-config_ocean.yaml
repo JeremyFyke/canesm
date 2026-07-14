@@ -3,7 +3,6 @@ post-processing:
   postproc_ocean:
     inherits_from: postproc_common
     nemo_diagnostics:
-      output_level: 0    # NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
       with_rbld_nemo: 1  # with_rbld_nemo = 1 means to rebuild the nemo tiles, 0 means do not rebuild the nemo tiles
       canesm_nemo_rbld_save_hist: '1'
       canesm_nemo_rbld1st_save_hist: '0'

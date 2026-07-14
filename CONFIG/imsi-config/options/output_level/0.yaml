@@ -1,6 +1,9 @@
+components:
+  CanNEMO:
+    env_params:
+      output_level: 0
 postproc:
   nemo_diagnostics:
-    output_level: 0
     nemo_calc_diag: 0
   file_handling:
     lists:
