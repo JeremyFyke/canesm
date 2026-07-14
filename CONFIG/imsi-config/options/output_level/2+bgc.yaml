@@ -1,0 +1,109 @@
+components:
+  CanNEMO:
+    namelists:
+      namelist_cfg:
+        namrun:
+          nn_istate: 1
+    output_files:
+      ${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc: ${model}1m_grid_t.nc
+      ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc: ${model}1m_grid_u.nc
+      ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc: ${model}1m_grid_v.nc
+      ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc: ${model}1m_grid_w.nc
+      ${runid}_1m_*[0-9]_*[0-9]*_grid_F.nc: ${model}1m_grid_f.nc
+      ${runid}_1m_*[0-9]_*[0-9]_icemod.nc: ${model}1m_icemod.nc
+      ${runid}_1m_*[0-9]_*[0-9]_scalar.nc: ${model}1m_scalar.nc
+      ${runid}_1m_*[0-9]_*[0-9]_diaptr.nc: ${model}1m_diaptr.nc
+      ${runid}_1ts_*[0-9]_*[0-9]_cfg.nc: ${model}1ts_cfg.nc
+      mesh_mask: ${model}mesh_mask
+      tiled_nemors: ${model_rs}tiled_nemors
+      domain_cfg.nc: ${model}domain_cfg.nc
+      ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: ${model}1m_btrc_t.nc
+      ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: ${model}1m_diad_t.nc
+      ${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc: ${model}1d_grid_t.nc
+      ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: ${model}1d_icemod.nc
+      ${runid}_1d_*[0-9]_*[0-9]*_diad_T.nc: ${model}1d_diad_t.nc
+      ${runid}_1y_*[0-9]_*[0-9]*_grid_T.nc: ${model}1y_grid_t.nc
+      ${runid}_1d_*[0-9]_*[0-9]*_grid_U.nc: ${model}1d_grid_u.nc
+      ${runid}_1d_*[0-9]_*[0-9]*_grid_V.nc: ${model}1d_grid_v.nc
+      ${runid}_3h_*[0-9]_*[0-9]*_grid_T.nc: ${model}3h_grid_t.nc
+      ${runid}_3h_*[0-9]_*[0-9]*_grid_U.nc: ${model}3h_grid_u.nc
+      ${runid}_3h_*[0-9]_*[0-9]*_grid_V.nc: ${model}3h_grid_v.nc
+postproc:
+  nemo_diagnostics:
+    output_level: 2 #NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
+    nemo_calc_diag: 1
+    nemo_data_si_nomask: ukrr_nemo4_eorca1_si_nomask.nc
+  file_handling:
+    lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+      # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+      canesm_dump_hist_suffix_list_ocean:
+        - 1m_grid_t.nc+months_gs
+        - 1m_grid_u.nc+months_gs
+        - 1m_grid_v.nc+months_gs
+        - 1m_grid_w.nc+months_gs
+        - 1m_grid_f.nc+months_gs
+        - 1m_icemod.nc+months_gs
+        - 1m_btrc_t.nc+months_gs
+        - 1m_diad_t.nc+months_gs
+        - mesh_mask.nc+months_gs
+        - domain_cfg.nc+months_gs
+        - 1m_scalar.nc+months_gs
+        - 1ts_cfg.nc+months_gs
+        - 1m_diaptr.nc+months_gs
+        - 1d_grid_u.nc+months_gs
+        - 1d_grid_v.nc+months_gs
+        - 1d_grid_t.nc+months_gs
+        - 1d_icemod.nc+months_gs
+        - 1d_diad_t.nc+months_gs
+        - 1y_grid_t.nc+months_gs
+        - 3h_grid_t.nc+months_gs
+        - 3h_grid_u.nc+months_gs
+        - 3h_grid_v.nc+months_gs
+      nemo_diag_file_suffix_list:
+        - 1m_grid_t
+        - 1m_grid_u
+        - 1m_grid_v
+        - 1m_grid_w
+        - 1m_grid_f
+        - 1m_icemod
+        - 1m_scalar
+        - 1ts_cfg
+        - 1m_btrc_t
+        - 1m_diad_t
+        - 1m_diaptr
+        - 1d_grid_t
+        - 1d_grid_u
+        - 1d_grid_v
+        - 1d_icemod
+        - 1d_diad_t
+        - 3h_grid_t
+        - 3h_grid_u
+        - 3h_grid_v
+      nemo_diag_file_1y_suffix_list:
+        - 1y_grid_t
+      # indicates history file suffixes to remove after diagnostics are done
+      mdeleteHIST_suffix_list_ocean:
+        - 1m_grid_t.nc
+        - 1m_grid_u.nc
+        - 1m_grid_v.nc
+        - 1m_grid_w.nc
+        - 1m_grid_f.nc
+        - 1m_icemod.nc
+        - 1m_btrc_t.nc
+        - 1m_diad_t.nc
+        - 1m_scalar.nc
+        - 1ts_cfg.nc
+        - domain_cfg.nc
+        - 1m_diaptr.nc
+        - mesh_mask
+        - mesh_mask.nc
+        - mesh_mask
+        - 1d_grid_t.nc
+        - 1d_grid_u.nc
+        - 1d_grid_v.nc
+        - 1d_icemod.nc
+        - 1d_diad_t.nc
+        - 1y_grid_t.nc
+        - 3h_grid_t.nc
+        - 3h_grid_u.nc
+        - 3h_grid_v.nc
