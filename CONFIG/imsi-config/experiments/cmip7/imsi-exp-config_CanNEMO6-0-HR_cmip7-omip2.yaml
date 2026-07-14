@@ -11,3 +11,4 @@ experiments:
           weights_bil3.nc: rjoi_weights_bilinear_jra55_areacella-2-eorca025.nc
           weights_bic3.nc: rjoi_weights_bicubic_jra55_areacella-2-eorca025.nc
           weights_bil4.nc: rjoi_weights_bilinear_jra55_areacello-2-eorca025.nc
+          tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc

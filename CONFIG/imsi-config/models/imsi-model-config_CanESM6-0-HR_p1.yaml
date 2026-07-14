@@ -56,4 +56,3 @@ models:
               nn_patmint: '3'
         input_files:
           runoffs.nc: friver_omon_canesm6-picontrol_eorca025_2001-2030.nc
-          tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc 
