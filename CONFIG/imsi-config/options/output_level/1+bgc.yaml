@@ -93,7 +93,6 @@ postproc:
         - 1m_diaptr.nc
         - mesh_mask
         - mesh_mask.nc
-        - mesh_mask
         - 1d_grid_t.nc
         - 1d_grid_u.nc
         - 1d_grid_v.nc
