@@ -1,0 +1,10 @@
+# Set of options for integration testing
+# Similar to CI, but we need to save the output files
+postproc:
+  file_handling:
+    send_state_to_tracking: 0
+utilities:
+  switches:
+    log_state_model_run: 1
+    control_check_config: clean    # by definition; set this to ensure this gets tested
+    control_check_src: frozen      # by definition; set this to ensure this gets tested

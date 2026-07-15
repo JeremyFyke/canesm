@@ -10,7 +10,7 @@ post-processing:
         - mc_\${runid}_*_nemors # this runid restarts from database
         - mc_\${parent_runid}_\${parent_branch_time}_nemors # parent restarts
         - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case nemors does not exist
-        - /home/scrd104/run_logging_files/run_logging_final/runlog_\${parent_runid}_ # runlog json files database
+        - /home/scrd104/run_logging_files/run_logging_final/runlog_\${parent_runid} # runlog json files database
         - cfg_\${parent_runid}_ # parent configuration in the archive
     file_handling:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
