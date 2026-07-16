@@ -12,6 +12,7 @@ experiments:
     parent_branch_time: 1699_m12
     parent_archive_user: scrd103
     parent_archive_class: crd_cccma
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
     supported_models:
     - cannemo51_p1
     postproc_profile: postproc_omip-cmip7

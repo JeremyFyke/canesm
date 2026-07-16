@@ -1,6 +1,7 @@
 experiments:
   scen7-vl:
     experiment_id: scen7-vl
+    activity_id: ScenarioMIP
     inherits_from: scen7-h
     start_time: '2022'
     end_time: '2100'

@@ -11,6 +11,7 @@ experiments:
     parent_branch_time: 0001_m12
     parent_archive_user: scrd103
     parent_archive_class: crd_cccma
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
     model_type: AMIP
     supported_models:
     - canam51_p1
@@ -33,6 +34,7 @@ experiments:
               with_solvar: .true.
             phys_parm:
               pp_solar_const: 1361.617
+              pp_rdm_num_pert: 0
             em_scenario_cfgs:
               em_aerosol_scn_mode: -1
               conc_ozone_scn_mode: -1
