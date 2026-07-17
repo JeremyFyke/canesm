@@ -70,11 +70,11 @@ function parse_args(){
                 case $var in
                     opt_lvl) user_defined_optimization_level="$val"     ;; # user/CLI defined optimization level
                     *) echo "Invalid command line arg --> $arg <--" >&2
-                    echo "$Usage"
+                    echo "$Usage" >&2
                     exit 1 ;;
                 esac ;;
             *) echo "Invalid command line arg --> $arg <--" >&2
-            echo "$Usage"
+            echo "$Usage" >&2
             exit 1 ;;
         esac
     done
@@ -655,26 +655,8 @@ echo "Compiling!"  >&1
 
 # Launch all the compilation, keep the pids for later
 if (( compile_agcm == 1)); then
-<<<<<<< HEAD
-    if (( canam_use_gem == 1 )); then
-        echo "  compiling AGCM (GEM) ..."  >&1
-        ( compile_CanAM-gem   > $canam_bld_log 2>&1)   & pid_agcm=($!)
-    else
-        echo "  compiling AGCM (spectral) ..."
-        ( compile_CanAM-spectral   > $canam_bld_log 2>&1)   & pid_agcm=($!)
-    fi
-||||||| parent of 84838721b (Remove all the elements related to CanESM5.3 from this branch.)
-    if (( canam_use_gem == 1 )); then
-        echo "  compiling AGCM (GEM) ..."
-        ( compile_CanAM-gem   > $canam_bld_log 2>&1)   & pid_agcm=($!)
-    else
-        echo "  compiling AGCM (spectral) ..."
-        ( compile_CanAM-spectral   > $canam_bld_log 2>&1)   & pid_agcm=($!)
-    fi
-=======
     echo "  compiling AGCM ..."
     ( compile_CanAM   > $canam_bld_log 2>&1)   & pid_agcm=($!)
->>>>>>> 84838721b (Remove all the elements related to CanESM5.3 from this branch.)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_coupler == 1)); then
@@ -708,7 +690,7 @@ if (( compile_candiag == 1 )); then
     if  [[ $status -eq 0 ]]; then
         echo "  Built CanDIAG successful"  >&1
     else
-        echo "  Failed to build CanDIAG"  >&1
+        echo "  Failed to build CanDIAG" >&2
         ((fail_count++))
     fi
 fi
@@ -718,7 +700,7 @@ if (( compile_coupler == 1 )); then
     if  [[ $status -eq 0 ]]; then
         echo "  Built CanCPL successful"  >&1
     else
-        echo "  Failed to build CanCPL"  >&1
+        echo "  Failed to build CanCPL" >&2
         ((fail_count++))
     fi
 fi
@@ -728,7 +710,7 @@ if (( compile_nemo == 1 )); then
     if  [[ $status -eq 0 ]]; then
         echo "  Built CanNEMO & tools successful"  >&1
     else
-        echo "  Failed to build CanNEMO & tools"  >&1
+        echo "  Failed to build CanNEMO & tools" >&2
         ((fail_count++))
     fi
 fi
@@ -738,7 +720,7 @@ if (( compile_agcm == 1 )); then
     if  [[ $status -eq 0 ]]; then
         echo "  Built CanAM & tools successful"  >&1
     else
-        echo "  Failed to build CanAM & tools"  >&1
+        echo "  Failed to build CanAM & tools" >&2
         ((fail_count++))
     fi
 fi
