@@ -19,8 +19,8 @@ sequencing:
           wallclock: '180'
       ocean_runtime_diag:
         resources:
-          memory: 24GB
-          wallclock: '90'
+          memory: 48GB
+          wallclock: '180'
       ocean_diag:
         resources:
           memory: 48GB
