@@ -4,8 +4,6 @@ experiments:
     experiment_id: piClim-N2O
     subexperiment_id: none
     inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
-    start_time: '1850'
-    end_time: '1899'
     components:
       CanAM:
         namelists:

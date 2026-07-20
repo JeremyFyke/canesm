@@ -1,0 +1,9 @@
+experiments:
+  CanAM6-0-MR_cmip7-piClim-p4K:
+    description: 'CMIP7 piClim p4K experiment for CanESM6, medium resolution.'
+    experiment_id: piClim-p4K
+    inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
+    components:
+      CanAM:
+        input_files:
+          amip_bc_inputs: #*climatology taken from at least 30 years of picontrol simulation
