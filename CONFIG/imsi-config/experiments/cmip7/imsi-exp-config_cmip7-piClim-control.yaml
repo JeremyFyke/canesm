@@ -31,8 +31,12 @@ experiments:
               ghg_f12_scn_mode: 18500702
               vtau_scn_mode: -185001
         input_files:
+          SOLVAR: solar_trans_anom_51_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000
+          GHG_SCENARIO: ghg_cmip7_hist_001-atm-gm-z0-20251217-00000702120000_20230702120000
+          HISTOZ_RAD: ozone_cmip7_hist_001-spec-z49-20260218-184901_202212_1849
           TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-1850
           VTAU: strat_aer_cmip7_pi_001-spec-z70-20260309-1850
+          LNDCVR18502100: ulg-cmip7-landcover-hist-monthly-9pft-glc2000-luh311_land_spec_20260423_1850_2021.ccc_1850
       CanCPL:
         namelists:
           nl_coupler_par:
