@@ -11,6 +11,9 @@ experiments:
           canam_settings:
             em_scenario_cfgs:
               vtau_scn_mode: -1
+            diag_switches:
+              rad_flux_profs: .false.
+              radforce: .false.
             phys_options:
               with_solvar: .true.
         input_files:

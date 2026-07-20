@@ -9,6 +9,9 @@ experiments:
       CanAM:
         namelists:
           canam_settings:
+            diag_switches:
+              rad_flux_profs: .false.
+              radforce: .false.
             em_scenario_cfgs:
               ghg_co2_scn_mode: -1
               ghg_ch4_scn_mode: -1

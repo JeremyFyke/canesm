@@ -20,7 +20,7 @@ experiments:
             diag_switches:
               rad_flux_profs: .true.
               radforce: .true.
-              radforce_scenario: "4XCO2_GHAN"
+              radforce_scenario: "GHAN"
             em_scenario_cfgs:
               em_aerosol_scn_mode: -185001
               conc_ozone_scn_mode: -185001
