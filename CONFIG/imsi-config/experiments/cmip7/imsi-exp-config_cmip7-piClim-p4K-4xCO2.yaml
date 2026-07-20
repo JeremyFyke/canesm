@@ -1,0 +1,9 @@
+experiments:
+  cmip7-piClim-p4K-4xCO2:
+    experiment_id: piClim-p4K-4xCO2
+    subexperiment_id: none
+    inherits_from: 'cmip7-piClim-4xCO2'
+    components:
+      CanAM:
+        input_files:
+          coupler_specified_bc_file_clim.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT_SIC_SICN_CMIP7_PI_CLIM_6600_6749_P4K_001/SPEC/GT_SIC_SICN_CMIP7_PI_CLIM_6600_6749_P4K_001-SPEC-Z0-20260720.nc
