@@ -32,7 +32,7 @@ experiments:
             diag_switches:
               rad_flux_profs: .true.
               radforce: .true.
-              radforce_scenario: "4XCO2_GHAN"
+              radforce_scenario: "GHAN"
             em_scenario_cfgs:
               vtaufile_type: 3
               em_aerosol_scn_mode: -185001

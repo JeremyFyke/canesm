@@ -13,4 +13,5 @@ experiments:
             phys_options:
               co2_mult: '4.0'
             diag_switches:
-              radforce_scenario: "GHAN"
+              rad_flux_profs: .false.
+              radforce: .false.

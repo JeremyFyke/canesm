@@ -17,8 +17,6 @@ experiments:
           canam_settings:
             CTEM_PARAMS:
               lndcvrmod: '02021'
-            diag_switches:
-              radforce_scenario: "GHAN"
             em_scenario_cfgs:
               em_aerosol_scn_mode: -202101
               conc_ozone_scn_mode: -202101

@@ -10,11 +10,9 @@ experiments:
       CanAM:
         namelists:
           canam_settings:
-            diag_switches:
-              radforce_scenario: "GHAN"
             em_scenario_cfgs:
               em_aerosol_scn_mode: -202101
-              ghg_co2_scn_mode: -202101
+              em_co2_scn_mode: -202101
         input_files:
           co2_inputs: co2_cmip7_hist_001-yy100-z0-20260305_2021.fst
           aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-2021.fst
