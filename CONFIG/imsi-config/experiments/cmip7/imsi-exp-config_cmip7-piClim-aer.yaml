@@ -11,8 +11,8 @@ experiments:
               radforce_scenario: "GHAN"
             em_scenario_cfgs:
               em_aerosol_scn_mode: -202101
-              ghg_co2_scn_mode: -202101
+              em_co2_scn_mode: -202101
         input_files:
-          EMCO2S: co2_cmip7_hist_001-spec-z0-20251204-184912_202401
-          EM_CO2: co2_cmip7_hist_001-spec-z0-20251204-184912_202401
-          TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-184912_202401
+          EMCO2S: co2_cmip7_hist_001-spec-z0-20251204-184912_202401_2021
+          EM_CO2: co2_cmip7_hist_001-spec-z0-20251204-184912_202401_2021
+          TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-184912_202401_2021

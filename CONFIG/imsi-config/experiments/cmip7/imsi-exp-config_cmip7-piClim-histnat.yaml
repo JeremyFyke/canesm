@@ -14,4 +14,4 @@ experiments:
             phys_options:
               with_solvar: .true.
         input_files:
-          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401_\${job_start_YYYY}
