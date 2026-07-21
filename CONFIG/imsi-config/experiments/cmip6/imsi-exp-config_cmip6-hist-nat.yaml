@@ -1,6 +1,6 @@
 experiments:
-  cmip6-hist-aer:
-    experiment_id: hist-GHG
+  cmip6-hist-nat:
+    experiment_id: hist-nat
     inherits_from: cmip6-piControl
     start_time: '1850'
     end_time: '2014'

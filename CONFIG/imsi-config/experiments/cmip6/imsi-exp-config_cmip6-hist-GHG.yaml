@@ -1,5 +1,5 @@
 experiments:
-  cmip6-hist-aer:
+  cmip6-hist-GHG:
     experiment_id: hist-GHG
     inherits_from: cmip6-piControl
     start_time: '1850'
