@@ -714,18 +714,18 @@
             },
             "ocean":{
                 "description":"NEMO4.2 (eORCA1 tripolar grid, 1 deg with refinement to 1/3 deg within 20 degrees of the equator; 360 x 331 longitude/latitude; 74 vertical levels; top grid cell 0-1.0m)",
-                "native_nominal_resolution":"100 km"
+                "native_nominal_resolution":"25 km"
             },
             "ocnBgchem":{
                 "description":"(If enabled) Canadian Model of Ocean Carbon (CMOC); NPZD ecosystem with OMIP prescribed carbonate chemistry",
-                "native_nominal_resolution":"100 km"
+                "native_nominal_resolution":"25 km"
             },
             "seaIce":{
                 "description":"SI3",
-                "native_nominal_resolution":"100 km"
+                "native_nominal_resolution":"25 km"
             }
         },
-        "release_year":"2025",
+        "release_year":"2026",
         "source_id":"CanESM6-0-HR050",
         "source":"CanESM6-0-HR050"
     },
