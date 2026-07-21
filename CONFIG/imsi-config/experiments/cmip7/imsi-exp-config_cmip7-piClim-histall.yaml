@@ -18,7 +18,6 @@ experiments:
             em_scenario_cfgs:
               em_aerosol_scn_mode: -1
               conc_ozone_scn_mode: -1
-              em_co2_scn_mode: -185001
               ghg_co2_scn_mode: -1
               ghg_ch4_scn_mode: -1
               ghg_n2o_scn_mode: -1
