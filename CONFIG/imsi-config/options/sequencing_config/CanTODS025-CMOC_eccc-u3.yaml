@@ -1,7 +1,7 @@
 components:
   CanNEMO:
     resources:
-      mpiprocs: 768
+      mpiprocs: 1004
 sequencing:
   run_dates:
     model_chunk_size: P3MS
@@ -10,9 +10,9 @@ sequencing:
     jobs:
       model_run:
         resources:
-          memory: 1536GB
+          memory: 2048GB
           wallclock: '180'
-          processors: '768'
+          processors: '1024'
       rebuild_ocean_tiles:
         resources:
           memory: 32GB
