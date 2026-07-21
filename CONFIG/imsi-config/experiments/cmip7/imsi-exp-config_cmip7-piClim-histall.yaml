@@ -12,7 +12,6 @@ experiments:
             CTEM_PARAMS:
               lndcvrmod: '12345'
             diag_switches:
-              rad_flux_profs: .false.
               radforce: .false.
             phys_options:
               with_solvar: .true.
