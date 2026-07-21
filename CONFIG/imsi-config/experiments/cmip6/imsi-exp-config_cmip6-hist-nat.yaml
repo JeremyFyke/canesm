@@ -21,3 +21,4 @@ experiments:
               with_solvar: .true.
         input_files:
           VTAU: cmip_canesm_strat_aerosol_radiation_185001-201412_v3_v4_\${year}
+          SOLVAR: solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1_v2
