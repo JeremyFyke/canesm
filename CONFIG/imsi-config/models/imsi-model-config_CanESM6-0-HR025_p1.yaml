@@ -5,7 +5,7 @@ models:
     short_name: canesm6-0-HR025_p1
     inherits_from:
       - basemodel
-      - CanAM6-0-HR_p1
+      - CanAM6-0-HR025_p1
       - CanNEMO6-0-HR_p1-CMOC
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
@@ -17,8 +17,6 @@ models:
         config_dir: models/atm/CanAM6_YY025_AMIP
         namelists:
           canam_settings:
-            adjustable_parm:
-              ap_facacc: 8.0
             em_scenario_cfgs:
               em_co2_scn_mode: '-185001'
       CanCPL:
@@ -32,7 +30,7 @@ models:
           nl_coupler_par:
             main_coupler_par:
               use_routehandle_files: .true.
-              use_runoff_spreading: .false.
+              use_runoff_spreading: .true.
             comm_coupler_horz_dims:
               nlon_a: 1173
               nlat_a: 421
