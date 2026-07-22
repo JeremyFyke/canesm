@@ -1,5 +1,5 @@
 experiments:
-  CanESM6-0-MR_cmip7-piControl: 
+  CanESM6-0-MR-nobgc_cmip7-piControl: 
     description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Needs forcing updates for CMIP7'
     experiment_id: piControl
     subexperiment_id: none
