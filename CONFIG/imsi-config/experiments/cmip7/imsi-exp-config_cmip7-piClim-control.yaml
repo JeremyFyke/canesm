@@ -44,4 +44,4 @@ experiments:
               specified_bc_file: coupler_specified_bc_file_clim
               specified_bc_type: '1'
         input_files:
-          coupler_specified_bc_file_clim.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT_SIC_SICN_CMIP7_PI_CLIM_6600_6749_001/SPEC/GT_SIC_SICN_CMIP7_PI_CLIM_6600_6749_001-SPEC-Z0-20260707.nc
+          coupler_specified_bc_file_clim.nc: gt_sic_sicn_cmip7_pi_clim_6600_6749_001-spec-z0-20260707.nc
