@@ -9,7 +9,6 @@ experiments:
     agcm_from_initialization: 'on'
     supported_models:
       - CanESM6-0-HR_p1
-      - CanESM6-0-HR_p1-PHY
     components:
       CanNEMO:
         input_files:
