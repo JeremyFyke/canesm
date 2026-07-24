@@ -34,3 +34,6 @@ experiments:
           TRANS: aer-emis-cmip7-hist-001_atm_spec_z0_20251117_1850_2023
           VTAU: strat_aer_cmip7_pi_001-spec-z70-20260309-1850
           LNDCVR18502100: ulg-cmip7-landcover-hist-9pft-esacci-luh311_land_spec_20251210_1700_2024.ccc
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: v60p1-c7pic-r1_bigthetao_so_5400_ymean.nc

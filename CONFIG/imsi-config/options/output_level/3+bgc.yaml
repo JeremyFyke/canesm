@@ -50,13 +50,11 @@ postproc:
         - 1m_scalar.nc+months_gs
         - 1ts_cfg.nc+months_gs
         - 1m_diaptr.nc+months_gs
-        - 1y_heat_budget.nc+months_gs
-        - 1y_mass_budget.nc+months_gs
         - 1d_grid_u.nc+months_gs
         - 1d_grid_v.nc+months_gs
         - 1d_grid_t.nc+months_gs
         - 1d_icemod.nc+months_gs
-        - 1d_diad_t.nc+month_gs
+        - 1d_diad_t.nc+months_gs
         - 1y_grid_t.nc+months_gs
         - 3h_grid_t.nc+months_gs
         - 3h_grid_u.nc+months_gs
@@ -95,14 +93,10 @@ postproc:
         - 1m_diad_t.nc
         - 1m_scalar.nc
         - 1ts_cfg.nc
-        - 1y_heat_budget.nc
-        - 1y_mass_budget.nc
         - domain_cfg.nc
         - 1m_diaptr.nc
+        - mesh_mask
         - mesh_mask.nc
-        - 1m_grid_t.nc
-        - 1m_grid_w.nc
-        - 1m_scalar.nc
         - 1d_grid_t.nc
         - 1d_grid_u.nc
         - 1d_grid_v.nc

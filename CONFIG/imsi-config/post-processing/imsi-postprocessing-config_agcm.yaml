@@ -119,7 +119,6 @@ post-processing:
       p48: '     '
       p49: '     '
       p50: '     '
-      full_cmorization: 'off' #this will control which output_settings file that GEM gets at runtime
     file_handling:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
         # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
@@ -130,7 +129,9 @@ post-processing:
           - $canesm_dump_histRS_suffix_list_agcm
         # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_agcm:
-          - gs
+          - gem+months_gs
+          - canamg_outcfg+months_rs
+          - tracers_info+months_rs
         # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_diag_suffix_list_agcm:
           - gp
@@ -141,6 +142,7 @@ post-processing:
         mdeleteHIST_suffix_list_agcm:
           - gs
           - gem
+          - canamg_outcfg
         # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_agcm:
           - agcmrs

@@ -33,6 +33,8 @@ function usage(){
     echo "  Arguments:"
     echo "      opt_lvl : (optional) specify additional optimization level information for component compilation"
     echo "                  debug       -> use debugging compilation flags/optimization settings"
+    echo "                  debug-lite  -> use debugging-lite compilation flags/optimization settings"
+    echo "                  repro       -> use bit-pattern reproducible compilation flags/optimization settings"
     echo "                  opt|default -> (default) use optimization compilation settings"
     echo ""
     return 0
@@ -440,7 +442,7 @@ function compile_CanNEMO(){
                 FFLAGS_NEMO="${FFLAGS_DEBUG_NEMO}"
             ;;
             --debug-lite)
-                FFLAGS_NEMO="${FFLAGS_DEBUG_LITE_NEMO}"
+                FFLAGS_NEMO="${FFLAGS_DEBUG_NEMO_LITE}"
             ;;
             *)
                 FFLAGS_NEMO="${FFLAGS_DEFAULT_NEMO}"
@@ -591,11 +593,11 @@ function compile_CanNEMO(){
     cd ${canesm_src}/CanNEMO/nemo/
     ARGS=( -j 12 -m nemo-imsi -n $CanNEMO_CONFIG -r $CanNEMO_CONFIG )
     if (( full_compile == 1 )); then
-        ./makenemo -r $CanNEMO_CONFIG clean
+        ./makenemo "${ARGS[@]}" -r $CanNEMO_CONFIG clean
         ./makenemo "${ARGS[@]}"
         store_exec $EXEC_STORAGE_DIR ${canesm_src}/CanNEMO/nemo/cfgs/$CanNEMO_CONFIG/BLD/bin/$CanNEMO_EXEC
     elif (( clean_compile == 1 )); then
-        ./makenemo -r $CanNEMO_CONFIG clean
+        ./makenemo "${ARGS[@]}" -r $CanNEMO_CONFIG clean
     else
         ./makenemo "${ARGS[@]}"
         store_exec $EXEC_STORAGE_DIR ${canesm_src}/CanNEMO/nemo/cfgs/$CanNEMO_CONFIG/BLD/bin/$CanNEMO_EXEC

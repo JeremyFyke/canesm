@@ -3,7 +3,6 @@ experiment:
   production_staged_checks: 0
 postproc:
   netcdf_conversion:
-    with_dump_nc: 0
     override_source_id: '${source_id}-${runid}'
     override_activity_id: 'CCCma'
     override_experiment_id: 'cccma-dev-exp'
@@ -12,12 +11,26 @@ postproc:
     ncconv_exptab_strict_parent: 0
     ncconv_prod_checks: 0
   file_handling:
+    with_dump_hist: 0
     with_dump_diag: 0
     with_dump_tser: 0
-    with_dump_hist: 0
+    with_dump_nc: 0
     canesm_dump_nc_project: 'crd_short_term'
     canesm_dump_hist_project: 'crd_short_term'
     canesm_dump_rs_project: 'crd_short_term'
     canesm_dump_cfg_project: 'crd_short_term'
     canesm_dump_diag_project: 'crd_short_term'
     canesm_dump_tser_project: 'crd_short_term'
+sequencing:
+  sequencing_flow:
+    jobs:
+      archive_data:
+        resources:
+          memory: 8GB
+          processors: '4'
+utilities:
+  switches:
+    send_state_to_tracking: 1
+    log_state_model_run: 1
+    control_check_config: none
+    control_check_src: none

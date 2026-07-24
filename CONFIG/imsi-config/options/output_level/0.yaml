@@ -45,4 +45,5 @@ postproc:
         - 1m_scalar.nc
         - 1ts_cfg.nc
         - domain_cfg.nc
+        - mesh_mask
         - mesh_mask.nc

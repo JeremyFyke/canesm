@@ -1,16 +1,15 @@
 models:
   CanAM6-0-CMAM_p1:
-    source_id: CanESM6-0-rc1-MR
-    variant_id: i1p1f1
+    source_id: CanESM6-0-MR
+    variant_id: r1i1p1f1
     short_name: canam6-0-cmam_p1
-    inherits_from: basemodel
+    inherits_from: CanAM6-0-MR_p1
     description: Canadian Atmospheric Model version 6 for the Middle Atmosphere
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
     USE_CANAM: 1      # should compiler build canam?
     components:
       CanAM:
-        exec: maingemdm
         config: CanAM6_YY100_CMAM
         config_dir: models/atm/CanAM6_YY100_CMAM
         resources:
@@ -27,10 +26,6 @@ models:
           AGCM_HXY_RES: 1.0
         namelists:
           canam_settings:
-            tracer_config:
-              tr_intp: "'tricub'"
-            phys_parm:
-              pp_rdm_num_pert : 20
             adjustable_parm:
               ap_facacc: 13.17372199
               ap_deep_conv_scale_cvmc: 1.0

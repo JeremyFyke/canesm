@@ -38,3 +38,6 @@ experiments:
           population_density_inputs: population_histsoc_annual_1850.fst
           solvar_inputs: varsolar
           vtau_inputs: strat_aer_cmip6_pi_001-yy100-z70-20260521-1850.fst
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: v60p1-c7pic-r1_bigthetao_so_5400_ymean.nc
