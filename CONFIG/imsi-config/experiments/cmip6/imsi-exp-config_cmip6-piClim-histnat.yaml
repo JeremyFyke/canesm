@@ -1,0 +1,28 @@
+experiments:
+  cmip6-piClim-histnat:
+    experiment_id: piClim-histnat
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    inherits_from: 'cmip6-piClim-control'
+    start_time: '1850'
+    end_time: '1899'
+    parent_runid: restart-canesm5d1rc1-01
+    parent_branch_time: 0001_m12
+    model_type: AMIP
+    supported_models:
+    - canam51_p1
+    - canam51_p2
+    postproc_profile: postproc_piclim
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              with_solvar: .true.
+            diag_switches:
+              radforce: .false.
+            em_scenario_cfgs:
+              vtau_scn_mode: -1
+        input_files:
+          VTAU: cmip_canesm_strat_aerosol_radiation_185001-201412_v3_v4_\${year}
