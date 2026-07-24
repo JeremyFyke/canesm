@@ -7,11 +7,11 @@ experiments:
     components:
       CanAM:
         input_files:
-          aerosol_inputs: aer_emis_cmip7_scenvl_001-atm-yy100-z0-20260506-\${job_start_yyyy}.fst
+          aerosol_inputs: aer_emis_cmip7_scenvl_001-atm-yy100-z0-20260506-\${job_start_YYYY}.fst
           albedo_table: ghg_cmip7_scenvl_001-atm-gm-z0-20260409-2021_2101.fst
-          ozone_inputs: ozone_cmip7_scenvl_001-yy100-z49-20260416_\${job_start_yyyy}.fst
-          landcover_inputs: ulg-cmip7-landcover-vl-9pft-esacci-luh311-land_yg100_20260319_\${job_start_yyyy}.fst
+          ozone_inputs: ozone_cmip7_scenvl_001-yy100-z49-20260416_\${job_start_YYYY}.fst
+          landcover_inputs: ulg-cmip7-landcover-vl-9pft-esacci-luh311-land_yg100_20260319_\${job_start_YYYY}.fst
           landcover_inputs_next_year: ulg-cmip7-landcover-vl-9pft-esacci-luh311-land_yg100_20260319_$(( job_start_yyyy + 1 )).fst
-          n_deposition_inputs: ulg-cmip7-deposition-vl-fzj-cmip-nitrogen-vl-1-0_land_yg100_20260420_\${job_start_yyyy}.fst
-          n_fertilizer_inputs: ulg-cmip7-fertilizer-vl_land_yg100_20260324_\${job_start_yyyy}.fst
-          population_density_inputs: ulg-cmip7-popd-vl_land_yg100_20260529_\${job_start_yyyy}.fst
+          n_deposition_inputs: ulg-cmip7-deposition-vl-fzj-cmip-nitrogen-vl-1-0_land_yg100_20260420_\${job_start_YYYY}.fst
+          n_fertilizer_inputs: ulg-cmip7-fertilizer-vl_land_yg100_20260324_\${job_start_YYYY}.fst
+          population_density_inputs: ulg-cmip7-popd-vl_land_yg100_20260529_\${job_start_YYYY}.fst
