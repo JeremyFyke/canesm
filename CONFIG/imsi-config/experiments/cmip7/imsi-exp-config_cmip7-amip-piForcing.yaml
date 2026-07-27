@@ -24,6 +24,6 @@ experiments:
               specified_bc_year_offset: '1'
               specified_bc_type: '3'
         input_files:
-          coupler_specified_bc_file_gt.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT-SIC-SICN-CMIP7-HIST-001/SPEC/GT_CMIP7_HIST_001-SPEC-Z0-20260429-186912_202301.nc
-          coupler_specified_bc_file_sic.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT-SIC-SICN-CMIP7-HIST-001/SPEC/SIC_CMIP7_HIST_001-SPEC-Z0-20260429-186912_202301.nc
-          coupler_specified_bc_file_sicn.nc: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/GT-SIC-SICN-CMIP7-HIST-001/SPEC/SICN_CMIP7_HIST_001-SPEC-Z0-20260429-186912_202301.nc
+          coupler_specified_bc_file_gt.nc: gt_cmip7_hist_001-spec-z0-20260429-186912_202301.nc
+          coupler_specified_bc_file_sic.nc: sic_cmip7_hist_001-spec-z0-20260429-186912_202301.nc
+          coupler_specified_bc_file_sicn.nc: sicn_cmip7_hist_001-spec-z0-20260429-186912_202301.nc
