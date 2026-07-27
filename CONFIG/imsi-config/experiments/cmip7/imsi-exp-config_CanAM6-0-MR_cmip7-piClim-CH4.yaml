@@ -11,5 +11,4 @@ experiments:
             em_scenario_cfgs:
               ghg_ch4_scn_mode: -202101
             diag_switches:
-              rad_flux_profs: .false.
               radforce: .false.
