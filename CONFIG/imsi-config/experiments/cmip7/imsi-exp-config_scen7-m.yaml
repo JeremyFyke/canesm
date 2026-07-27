@@ -11,4 +11,4 @@ experiments:
           GHG_SCENARIO: ghg_cmip7_scenm_001-atm-gm-z0-20260409-2021_2101
           HISTOZ_RAD: ozone_cmip7_scenm_001-spec-z49-20260708-202112_210101_\${job_start_YYYY}
           LNDCVR18502100: ulg-cmip7-landcover-m-monthly-9pft-glc2000-luh311_land_spec_20260720_2022_2100.ccc_\${job_start_YYYY}
-          TRANS: aer_emis_51_cmip7_scenm_001-atm-spec-z0-20260513-2022_2100_\${job_start_YYYY}
+          TRANS: aer_emis_51_cmip7_scenm_001-atm-spec-z0-20260513-202112_210101_\${job_start_YYYY}
