@@ -1,0 +1,30 @@
+models:
+  CanAM6-0-HR025_p1:
+    source_id: CanESM6-0-HR
+    variant_id: r1i1p1f1
+    short_name: canam6-0-HR025_p1
+    inherits_from:
+      - basemodel
+      - CanAM6-0-MR_p1
+    description: Canadian Atmospheric Model version 6
+    Scientifically_validated: 'False'
+    repository_tag: v6.0-rc1.0
+    components:
+      CanAM:
+        config: CanAM6_YY025_AMIP
+        config_dir: models/atm/CanAM6_YY025_AMIP
+        resources:
+          mpiprocs: 988
+          ompthreads: 1
+        env_params:
+          GEM_NPEX: 38
+          GEM_NPEY: 13
+          AGCM_HXY_RES: 0.25
+        namelists:
+          gem_settings.nml:
+            step:
+              Step_dt: 600
+        input_files:
+          geophy_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rlg001/repos/gy025init/GEOPHY_LUKE_19_08_2025/geophy_yinyang.rpn
+          ipemi_inputs: ipemi_clim_002-atm-yy025-z06-z25-20260331.fst
+          oxidants_inputs: ox-clim-001_yg025_z19_20251027_1849.fst

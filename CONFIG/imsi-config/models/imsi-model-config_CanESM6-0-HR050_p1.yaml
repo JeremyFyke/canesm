@@ -1,6 +1,6 @@
 models:
   CanESM6-0-HR050_p1:
-    source_id: CanESM6-0-HR050
+    source_id: CanESM6-0-rc1-HR
     variant_id: r1i1p1f1
     short_name: canesm6-0-HR050_p1
     inherits_from:
@@ -17,8 +17,6 @@ models:
         config_dir: models/atm/CanAM6_YY050_AMIP
         namelists:
           canam_settings:
-            adjustable_parm:
-              ap_facacc: 8.0
             em_scenario_cfgs:
               em_co2_scn_mode: '-185001'
       CanCPL:
@@ -32,7 +30,7 @@ models:
           nl_coupler_par:
             main_coupler_par:
               use_routehandle_files: .true.
-              use_runoff_spreading: .false.
+              use_runoff_spreading: .true.
             comm_coupler_horz_dims:
               nlat_a: 217
               nlon_a: 593
@@ -47,9 +45,11 @@ models:
           cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
         directory_packing:
           CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt
-            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc cpl.timing
+            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc  *.RH cpl.timing
         output_files:
           CPLRS: \${model_rs}cplrs
+          cpl_history.nc: \${model}cplhist.nc
+          cpl_history_riv.nc: \${model}cplhist_riv.nc
       CanNEMO:
         config: CCC_CanCPL_eORCA025_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE_CMOC/EXPREF
