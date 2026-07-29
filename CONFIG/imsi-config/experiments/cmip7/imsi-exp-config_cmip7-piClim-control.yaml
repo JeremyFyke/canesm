@@ -5,7 +5,7 @@ experiments:
     inherits_from: 'cmip7-amip'
     start_time: '1850'
     end_time: '1899'
-    postproc_profile: postproc_piclim
+    postproc_profile: postproc_piclim-cmip7
     components:
       CanAM:
         namelists:
