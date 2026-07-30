@@ -25,3 +25,6 @@ experiments:
       CanAM:
         input_files:
           TRANS: aer-emis-cmip6hist-newsectors-001_atm_spec_z0_20250819_184912-201501
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: v60p1-c7pic-r1_bigthetao_so_5400_ymean.nc

@@ -34,3 +34,6 @@ experiments:
           n_fertilizer_inputs: rlg_n_fertilizer_luh2_v2h_cmip6_hist_1850_2014_yinyang_nov_2024_1850.fst
           population_density_inputs: population_histsoc_annual_1850.fst
           vtau_inputs: strat_aer_cmip6_pi_001-yy100-z70-20260521-1850.fst
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc

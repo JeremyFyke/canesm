@@ -135,10 +135,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 8GB
+            memory: 2GB
             wallclock: '180'
             nodes: ''
-            processors: '4'
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -261,10 +261,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 8GB
+            memory: 2GB
             wallclock: '180'
             nodes: ''
-            processors: '4'
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -360,10 +360,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 8GB
+            memory: 2GB
             wallclock: '180'
             nodes: ''
-            processors: '4'
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -468,10 +468,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 8GB
+            memory: 2GB
             wallclock: '180'
             nodes: ''
-            processors: '4'
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
