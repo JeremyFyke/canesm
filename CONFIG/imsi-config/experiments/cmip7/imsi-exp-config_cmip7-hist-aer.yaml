@@ -18,4 +18,4 @@ experiments:
               ghg_f12_scn_mode: 18500702
               vtau_scn_mode: -185001
         input_files:
-          TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-184912_202401_\${job_start_YYYY}
+          TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-HISTORICAL-SCEN7M-001/SPEC/aer_emis_51_cmip7_historical_scen7m_001-atm-gm-z0-20260730-184912_210101
