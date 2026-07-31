@@ -19,4 +19,4 @@ experiments:
               ghg_f12_scn_mode: 18500702
               vtau_scn_mode: -185001
         input_files:
-          ozone_inputs: ozone_cmip7_hist_001-yy100-z49-20260213_\${job_start_YYYY}.fst
+          ozone_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-HISTORICAL-SCEN7M-001/YY100/ozone_cmip7_historical_scen7m_001-atm-yy100-z49-20260730-\${job_start_YYYY}.fst

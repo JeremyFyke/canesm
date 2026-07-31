@@ -21,4 +21,5 @@ experiments:
             phys_options:
               with_solvar: .true.
         input_files:
-          vtau_inputs: strat_aer_cmip7_hist_001-yy100-z70-20260514-\${job_start_YYYY}.fst
+          solvar_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-CMIP7-HISTORICAL-SCEN7-001/GM/solar_trans_anom_cmip7_historical_scen7_001-atm-gm-z0-20260724-184912_230001.fst
+          vtau_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001//forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols//STRAT-AER-CMIP7-HISTORICAL-SCEN7M-001/YY100/strat_aer_cmip7_historical_scen7m_001-atm-yy100-z70-20260731-\${job_start_YYYY}.fst
