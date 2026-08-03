@@ -1,6 +1,6 @@
 models:
   CanAM6-0-HR025_p1:
-    source_id: CanESM6-0-HR
+    source_id: CanESM6-0-HR025
     variant_id: r1i1p1f1
     short_name: canam6-0-HR025_p1
     inherits_from:
@@ -25,6 +25,6 @@ models:
             step:
               Step_dt: 600
         input_files:
-          geophy_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rlg001/repos/gy025init/GEOPHY_LUKE_19_08_2025/geophy_yinyang.rpn
+          geophy_inputs: geophy_yinyang_yy025.rpn
           ipemi_inputs: ipemi_clim_002-atm-yy025-z06-z25-20260331.fst
           oxidants_inputs: ox-clim-001_yg025_z19_20251027_1849.fst
