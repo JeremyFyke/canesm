@@ -31,11 +31,12 @@ post-processing:
       keep_vartab_pairs: '' # **IF with_del_nc=1**, keep the desired variable/table pairs, given in "keep_vartab_pairs", as a
                             #   space delimited list with the format of variable_name:table_name. If this list is empty and
                             #   with_del_nc=1, ALL FILES WILL BE DELETED.
+      netcdf_concat_interval: 10 # The interval in years of how often you concatenate netcdf data
+      ncconv_error_handling: True
     runtime_diagnostics:
       year_rtdiag_start: \${run_start_year}   # set this to the first year of the simulation
       month_rtdiag_start: \${run_start_month} # set this to the first month of the simulation
     file_handling:
-      send_state_to_tracking: 1
       with_delhistFE: 1        # 0/1 -> delete history files after diagnostics
       with_dump_hist: 0        # 0/1 -> dump history files specified in canesm_dump_hist_suffix_list to tape
       with_delrsFE: 1          # 0/1 -> delete restart files after diagnostics
@@ -48,7 +49,7 @@ post-processing:
       with_dump_nc: 0          # 0/1 -> dump output data to tape in yearly chunks
       with_dump_config: 1      # 0/1 -> dump the config dir (which is a git repo) to tape
       with_nc_compress: 2      # integer file compression (netCDF Deflate Level - not recommended to go further than 2)
-      keep_old_rtdiag: 'off'   # =on to keep rtds for all years on disk
+      keep_old_rtdiag: 'off'   # =on to keep rtds for all years on disk (now rtd is deleted with `with_del_tser`).
       canesm_dump_nc_project: 'crd_short_term'
       canesm_dump_hist_project: 'crd_short_term'
       canesm_dump_rs_project: 'crd_short_term'
