@@ -6,7 +6,6 @@ experiments:
     start_time: '1501'
     supported_models:
       - CanTODS025_p1-CMOC
-    postproc_profile: postproc_omip-bgc
     components:
       CanNEMO:
     #     namelists:

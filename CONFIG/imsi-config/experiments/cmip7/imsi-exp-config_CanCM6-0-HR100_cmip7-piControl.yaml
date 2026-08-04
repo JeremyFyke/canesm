@@ -4,6 +4,8 @@ experiments:
     inherits_from: 'CanCM6-0-MR_cmip7-piControl'
     start_time: '1850'
     end_time: '2100'
+    parent_runid: none
+    parent_branch_time: none
     ocean_from_initialization: 'on'
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'

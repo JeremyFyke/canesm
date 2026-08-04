@@ -9,6 +9,7 @@ experiments:
     ocean_from_initialization: 'on'
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
+    postproc_profile: postproc_esm-cmip7
     supported_models:
       - CanESM6-0-HR100_p1
     components:

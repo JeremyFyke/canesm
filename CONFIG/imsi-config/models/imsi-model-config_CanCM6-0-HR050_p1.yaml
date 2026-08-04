@@ -1,6 +1,6 @@
 models:
-  CanCM6-0-HR100_p1:
-    source_id: CanESM6-0-HR100
+  CanCM6-0-HR050_p1:
+    source_id: CanESM6-0-HR050
     variant_id: r1i1p1f1
     short_name: cancm6-0-HR050_p1
     inherits_from:
@@ -10,6 +10,7 @@ models:
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
+    postproc_profile: postproc_cm
     USE_CANCPL: 1      # should compiler build cancpl?
     components:
       CanAM:

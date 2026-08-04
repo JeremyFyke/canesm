@@ -1,6 +1,6 @@
 models:
   basemodel:
-    postproc_profile: postproc_esm
+    postproc_profile: postproc_common
     uxxx: mc
     prefix: mc_\${runid}
     model_filename_prefix: \${prefix}_\${inner_loop_start_YYYY}_m\${inner_loop_start_MM}_

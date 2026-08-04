@@ -1,0 +1,5 @@
+post-processing:
+  postproc_cm-cmip7:
+    inherits_from:
+      - postproc_common-cmip7
+      - postproc_cm

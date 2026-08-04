@@ -1,0 +1,9 @@
+post-processing:
+  postproc_omip-bgc-cmip7:
+    inherits_from:
+      - postproc_common-cmip7
+      - postproc_omip-bgc
+    netcdf_conversion:
+      ncconv_tabs2conv: ocean_3hr_glb ocean_day_glb ocean_dec_glb ocean_fx_glb ocean_mon_30S-90S ocean_mon_glb ocean_yr_glb
+                        ocnBgchem_day_glb ocnBgchem_mon_30S-90S ocnBgchem_mon_glb
+                        seaIce_day_glb seaIce_day_nh seaIce_day_sh seaIce_mon_30S-90S seaIce_mon_glb seaIce_mon_nh seaIce_mon_sh

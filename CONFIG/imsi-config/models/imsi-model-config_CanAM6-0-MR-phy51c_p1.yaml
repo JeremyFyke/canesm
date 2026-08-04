@@ -7,6 +7,7 @@ models:
     description: Canadian Atmospheric Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
+    postproc_profile: postproc_amip
     components:
       CanAM:
         namelists:

@@ -16,8 +16,8 @@ experiments:
       - CanNEMO6-0-MR_p1
       - CanNEMO6-0-MR_p1-CMOC
       - CanNEMO6-0-MR_p1-CANOE      
-    postproc_profile: postproc_omip-cmip7
     ocean_from_initialization: 'on'
+    postproc_profile: postproc_omip-bgc-cmip7
     components:
       CanNEMO:
         namelists:
