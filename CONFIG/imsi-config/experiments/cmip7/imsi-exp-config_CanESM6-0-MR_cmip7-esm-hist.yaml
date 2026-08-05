@@ -17,4 +17,4 @@ experiments:
           co2_inputs: co2_cmip7_hist_001-yy100-z0-20260305_\${job_start_YYYY}.fst
       CanNEMO:
         input_files:
-          tsrefdata.nc: v60p1-c7pic-r1_bigthetao_so_5400_ymean.nc
+          tsrefdata.nc: v60p1-c7esmpic-r1b_bigthetao_so_5200_ymean.nc
