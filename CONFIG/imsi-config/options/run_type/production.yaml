@@ -21,13 +21,6 @@ postproc:
     canesm_dump_cfg_project: 'crd_cccma'
     canesm_dump_diag_project: 'crd_cccma'
     canesm_dump_tser_project: 'crd_cccma'
-sequencing:
-  sequencing_flow:
-    jobs:
-      archive_data:
-        resources:
-          memory: 24GB
-          processors: '12'
 utilities:
   switches:
     send_state_to_tracking: 1

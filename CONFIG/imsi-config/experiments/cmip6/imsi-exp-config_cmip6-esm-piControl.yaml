@@ -12,4 +12,4 @@ experiments:
               specified_co2: .false.
       CanNEMO:
         input_files:
-          tsrefdata.nc: v60p1-c7pic-r1_bigthetao_so_5400_ymean.nc
+          tsrefdata.nc: v60p1-c7esmpic-r1b_bigthetao_so_5200_ymean.nc
