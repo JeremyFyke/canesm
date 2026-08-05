@@ -1,5 +1,5 @@
 experiments:
-  cmip7-abrupt-4xCO2:
+  cmip7-abrupt-0p5xCO2:
     experiment_id: abrupt-0p5xCO2
     inherits_from: cmip7-piControl
     start_time: '0001'
