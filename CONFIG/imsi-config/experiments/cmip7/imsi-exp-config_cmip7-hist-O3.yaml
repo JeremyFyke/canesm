@@ -1,0 +1,14 @@
+experiments:
+  cmip7-hist-O3:
+    experiment_id: hist-O3
+    inherits_from: 'cmip7-piControl'
+    start_time: '1850'
+    end_time: '2021'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              conc_ozone_scn_mode: -1
+        input_files:
+          HISTOZ_RAD: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-HISTORICAL-SCEN7M-001/SPEC/ozone_cmip7_historical_scen7m_001-atm-gm-z49-20260730-184901_210101
