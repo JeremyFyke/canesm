@@ -3,7 +3,7 @@ experiments:
     experiment_id: hist-nat
     inherits_from: cmip7-piControl
     start_time: '1850'
-    end_time: '2021'
+    end_time: '2100'
     components:
       CanAM:
         namelists:
