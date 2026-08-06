@@ -1,6 +1,6 @@
 models:
   CanESM6-0-HR-nobgc_p1:
-    source_id: CanESM6-0-HR
+    source_id: CanESM6-0-HR100
     variant_id: r1i1p1f1
     short_name: canesm6-0-HR-nobgc_p1
     inherits_from:
