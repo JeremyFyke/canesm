@@ -1,6 +1,6 @@
 experiments:
   cmip7-piClim-historical-nat:
-    experiment_id: piClim-historical-nat
+    experiment_id: piClim-histnat
     subexperiment_id: none
     inherits_from: 'cmip7-piClim-control'
     start_time: '1850'

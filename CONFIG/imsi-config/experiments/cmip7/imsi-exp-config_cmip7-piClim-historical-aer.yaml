@@ -1,8 +1,8 @@
 experiments:
-  cmip7-piClim-histaer:
+  cmip7-piClim-historical-aer:
     experiment_id: piClim-histaer
     subexperiment_id: none
-    inherits_from: 'cmip7-piClim-historical-aer'
+    inherits_from: 'cmip7-piClim-control'
     start_time: '1850'
     end_time: '2021'
     components:

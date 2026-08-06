@@ -1,5 +1,5 @@
 experiments:
-  cmip7-piClim-histall:
+  cmip7-piClim-scen7-m-all:
     experiment_id: piClim-histall
     subexperiment_id: none
     inherits_from: 'cmip7-piClim-historical-all'

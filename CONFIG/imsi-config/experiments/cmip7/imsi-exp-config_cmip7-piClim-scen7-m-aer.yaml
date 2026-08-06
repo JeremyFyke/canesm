@@ -1,5 +1,5 @@
 experiments:
-  cmip7-piClim-histaer:
+  cmip7-piClim-scen7-m-aer:
     experiment_id: piClim-histaer
     subexperiment_id: none
     inherits_from: 'cmip7-piClim-historical-aer'

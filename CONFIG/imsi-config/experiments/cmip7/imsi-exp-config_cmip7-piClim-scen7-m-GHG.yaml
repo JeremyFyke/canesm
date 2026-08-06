@@ -1,5 +1,5 @@
 experiments:
-  cmip7-piClim-histGHG:
+  cmip7-piClim-scen7-m-GHG:
     experiment_id: piClim-histGHG
     subexperiment_id: none
     inherits_from: 'cmip7-piClim-historical-GHG'

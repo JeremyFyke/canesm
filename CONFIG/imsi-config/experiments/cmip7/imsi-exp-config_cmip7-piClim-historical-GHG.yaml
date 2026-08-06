@@ -1,6 +1,6 @@
 experiments:
   cmip7-piClim-historical-GHG:
-    experiment_id: piClim-historical-GHG
+    experiment_id: piClim-histGHG
     subexperiment_id: none
     inherits_from: 'cmip7-piClim-control'
     start_time: '1850'

@@ -1,5 +1,5 @@
 experiments:
-  cmip7-piClim-histnat:
+  cmip7-piClim-scen7-m-nat:
     experiment_id: piClim-histnat
     subexperiment_id: none
     inherits_from: 'cmip7-piClim-historical-nat'
