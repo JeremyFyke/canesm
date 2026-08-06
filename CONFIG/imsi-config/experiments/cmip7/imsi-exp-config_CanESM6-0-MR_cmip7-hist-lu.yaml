@@ -4,7 +4,7 @@ experiments:
     experiment_id: hist-lu
     inherits_from: 'CanESM6-0-MR_cmip7-piControl'
     start_time: '1850'
-    end_time: '2021'
+    end_time: '2035'
     components:
       CanAM:
         namelists:
