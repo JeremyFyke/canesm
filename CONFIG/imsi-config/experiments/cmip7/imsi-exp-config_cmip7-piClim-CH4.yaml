@@ -1,0 +1,13 @@
+experiments:
+  cmip7-piClim-CH4:
+    experiment_id: piClim-CH4
+    subexperiment_id: none
+    inherits_from: 'cmip7-piClim-control'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              ghg_ch4_scn_mode: -202101
+            diag_switches:
+              radforce: .false.
