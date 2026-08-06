@@ -1,0 +1,35 @@
+experiments:
+  cmip7-piClim-historical-all:
+    experiment_id: piClim-historical-all
+    subexperiment_id: none
+    inherits_from: 'cmip7-piClim-control'
+    start_time: '1850'
+    end_time: '2021'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+            diag_switches:
+              radforce: .false.
+            phys_options:
+              with_solvar: .true.
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              conc_ozone_scn_mode: -1
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              ghg_f113_scn_mode: 0
+              ghg_f114_scn_mode: 0
+              vtau_scn_mode: -1
+        input_files:
+          GHG_SCENARIO: ghg_cmip7_hist_001-atm-gm-z0-20251217-00000702120000_20230702120000
+          HISTOZ_RAD: ozone_cmip7_hist_001-spec-z49-20260218-184901_202212_\${job_start_YYYY}
+          LNDCVR18502100: ulg-cmip7-landcover-hist-monthly-9pft-glc2000-luh311_land_spec_20260423_1850_2021.ccc_\${job_start_YYYY}
+          SOLVAR: solar_trans_anom_51_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000
+          TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-184912_202401_\${job_start_YYYY}
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401_\${job_start_YYYY}
