@@ -2,6 +2,7 @@ experiments:
   CanESM6-0-MR_scen7-h:
     experiment_id: scen7-h
     inherits_from: CanESM6-0-MR_cmip7-historical
+    activity_id: ScenarioMIP
     start_time: '2022'
     end_time: '2100'
     components:
