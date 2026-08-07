@@ -14,6 +14,8 @@ components:
       ${runid}_1m_*[0-9]_*[0-9]_scalar.nc: ${model}1m_scalar.nc
       ${runid}_1m_*[0-9]_*[0-9]_diaptr.nc: ${model}1m_diaptr.nc
       ${runid}_1ts_*[0-9]_*[0-9]_cfg.nc: ${model}1ts_cfg.nc
+      ${runid}_1ts_*[0-9]_*[0-9]_cfg_u.nc: ${model}1ts_cfg_u.nc
+      ${runid}_1ts_*[0-9]_*[0-9]_cfg_v.nc: ${model}1ts_cfg_v.nc
       mesh_mask: ${model}mesh_mask
       tiled_nemors: ${model_rs}tiled_nemors
       domain_cfg.nc: ${model}domain_cfg.nc
@@ -49,6 +51,8 @@ postproc:
         - domain_cfg.nc+months_gs
         - 1m_scalar.nc+months_gs
         - 1ts_cfg.nc+months_gs
+        - 1ts_cfg_u.nc+months_gs
+        - 1ts_cfg_v.nc+months_gs
         - 1m_diaptr.nc+months_gs
         - 1d_grid_u.nc+months_gs
         - 1d_grid_v.nc+months_gs
@@ -68,6 +72,8 @@ postproc:
         - 1m_icemod
         - 1m_scalar
         - 1ts_cfg
+        - 1ts_cfg_u
+        - 1ts_cfg_v
         - 1m_btrc_t
         - 1m_diad_t
         - 1m_diaptr
@@ -93,6 +99,8 @@ postproc:
         - 1m_diad_t.nc
         - 1m_scalar.nc
         - 1ts_cfg.nc
+        - 1ts_cfg_u.nc
+        - 1ts_cfg_v.nc
         - domain_cfg.nc
         - 1m_diaptr.nc
         - mesh_mask
