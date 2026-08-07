@@ -2,11 +2,18 @@ experiments:
   cmip7-piClim-histnat:
     experiment_id: piClim-histnat
     subexperiment_id: none
-    inherits_from: 'cmip7-piClim-historical-nat'
-    start_time: '2022'
-    end_time: '2100'
+    inherits_from: 'cmip7-piClim-control'
+    start_time: '1850'
+    end_time: '2021'
     components:
       CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              vtau_scn_mode: -1
+            diag_switches:
+              radforce: .false.
+            phys_options:
+              with_solvar: .true.
         input_files:
-          SOLVAR: solar_trans_anom_51_cmip7_scen_001-atm-gm-z0-20260723-202112_230001
-          VTAU: strat_aer_cmip7_scen_001-spec-z70-20260407-202112_210101_\${job_start_YYYY}
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401_\${job_start_YYYY}
