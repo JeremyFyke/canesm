@@ -11,12 +11,5 @@ experiments:
           canam_settings:
             em_scenario_cfgs:
               em_aerosol_scn_mode: -1
-              conc_ozone_scn_mode: -185001
-              ghg_co2_scn_mode: 18500702
-              ghg_ch4_scn_mode: 18500702
-              ghg_n2o_scn_mode: 18500702
-              ghg_f11_scn_mode: 18500702
-              ghg_f12_scn_mode: 18500702
-              vtau_scn_mode: -185001
         input_files:
           TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-HISTORICAL-SCEN7M-001/SPEC/aer_emis_51_cmip7_historical_scen7m_001-atm-gm-z0-20260730-184912_210101

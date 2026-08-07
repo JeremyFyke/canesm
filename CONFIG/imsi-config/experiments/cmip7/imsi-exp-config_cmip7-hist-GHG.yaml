@@ -10,13 +10,10 @@ experiments:
         namelists:
           canam_settings:
             em_scenario_cfgs:
-              em_aerosol_scn_mode: -185001
-              conc_ozone_scn_mode: -185001
               ghg_co2_scn_mode: -1
               ghg_ch4_scn_mode: -1
               ghg_n2o_scn_mode: -1
               ghg_f11_scn_mode: -1
               ghg_f12_scn_mode: -1
-              vtau_scn_mode: -185001
         input_files:
           GHG_SCENARIO: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-HISTORICAL-SCEN7M-001/GM/ghg_cmip7_historical_scen7m_001-atm-gm-z0-20260731-0000_2101
