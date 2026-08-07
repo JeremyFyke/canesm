@@ -2,6 +2,7 @@ experiments:
   CanESM6-0-MR_cmip7-hist-GHG:
     description: 'CMIP7 hist-GHG experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics.'
     experiment_id: hist-GHG
+    activity_id: DAMIP
     inherits_from: 'CanESM6-0-MR_cmip7-piControl'
     start_time: '1850'
     end_time: '2035'
