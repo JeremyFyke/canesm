@@ -112,8 +112,8 @@ if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
      mkdir -p ${job_workspace}/cfg_0000
      ln -sf ${PREP_BASEDIR}/atm ${job_input_dir}/cfg_0000
      ln -sf ${PREP_BASEDIR}/atm/model_settings.nml ${job_workspace}/cfg_0000/model_settings.nml
-     ln -sf ${PREP_BASEDIR}/atm/output_settings ${job_workspace}/cfg_0000/output_settings
   fi
+  cp ${PREP_BASEDIR}/atm/output_settings ${job_workspace}/cfg_0000/output_settings
 
   Fcst_rstrt_S=${fcst_days}
   mod_nl ${job_workspace}/cfg_0000/model_settings.nml _char_Fcst_rstrt_S

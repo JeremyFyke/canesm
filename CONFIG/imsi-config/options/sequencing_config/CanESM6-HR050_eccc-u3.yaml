@@ -17,7 +17,7 @@ post-processing:
 sequencing:
   run_dates:
     model_chunk_size: P12MS
-    model_internal_chunk_size: P6MS
+    model_internal_chunk_size: P2MS
   sequencing_flow:
     jobs:
       model_run:
@@ -31,7 +31,7 @@ sequencing:
           wallclock: '180'
       regrid_fst2nc:
         resources:
-          memory: 144GB
+          memory: 240GB
           processors: '48'
           wallclock: '90'
       agcm_runtime_diag:
@@ -46,10 +46,14 @@ sequencing:
           memory: 72G
       split_ocean_files:
         resources:
-          memory: 24G
+          memory: 200G
+          processors: '10'
       netcdf_conv:
         resources:
           memory: 80GB
+      cmorization:
+        resources:
+          memory: 120GB
       archive_data:
         resources:
           memory: 60GB
