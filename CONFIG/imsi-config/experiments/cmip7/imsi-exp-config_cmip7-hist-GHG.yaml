@@ -1,6 +1,7 @@
 experiments:
   cmip7-hist-GHG:
     experiment_id: hist-GHG
+    activity_id: DAMIP
     inherits_from: cmip7-piControl
     start_time: '1850'
     end_time: '2035'
