@@ -35,4 +35,4 @@ experiments:
           SOLVAR: solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1_v2
       CanNEMO:
         input_files:
-          tsrefdata.nc: v60p1-c7pic-r1_bigthetao_so_5400_ymean.nc
+          tsrefdata.nc: v60p1-c7esmpic-r1b_bigthetao_so_5200_ymean.nc
