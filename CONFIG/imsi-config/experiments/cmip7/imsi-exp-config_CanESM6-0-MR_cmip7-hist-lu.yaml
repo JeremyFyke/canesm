@@ -18,8 +18,8 @@ experiments:
               transientDEP: .true.
               transientFER: .true.
         input_files:
-          landcover_inputs: /home/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_grid/damip/ulg-cmip7-landcover-9pft-ESACCI-LUH311_hist_scen7m_LAND_YG100_20260806_\${job_start_YYYY}.fst
-          landcover_inputs_next_year: /home/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_grid/damip/ulg-cmip7-landcover-9pft-ESACCI-LUH311_hist_scen7m_LAND_YG100_20260806_$(( job_start_YYYY + 1 )).fst
-          n_deposition_inputs: /home/rlg001/data/CMIP7_forcings/nitrogen/deposition/model_input/yinyang_grid/damip/ulg-cmip7-deposition_hist_scen7m_LAND_YG100_20260806_\${job_start_YYYY}.fst
-          n_fertilizer_inputs: /home/rlg001/data/CMIP7_forcings/nitrogen/fertilizer/model_input/yinyang_grid/damip/ulg-cmip7-fertilizer_hist_scen7m_LAND_YG100_20260806_\${job_start_YYYY}.fst
-          population_density_inputs: /home/rlg001/data/CMIP7_forcings/population/model_input/yinyang_grid/damip/ulg-cmip7-popd_hist_scen7m_LAND_YG100_20260806_\${job_start_YYYY}.fst
+          landcover_inputs: ulg-cmip7-landcover-9pft-esacci-luh311_hist_scen7m_land_yg100_20260806_\${job_start_YYYY}.fst
+          landcover_inputs_next_year: ulg-cmip7-landcover-9pft-esacci-luh311_hist_scen7m_land_yg100_20260806_$(( job_start_YYYY + 1 )).fst
+          n_deposition_inputs: ulg-cmip7-deposition_hist_scen7m_land_yg100_20260806_\${job_start_YYYY}.fst
+          n_fertilizer_inputs: ulg-cmip7-fertilizer_hist_scen7m_land_yg100_20260806_\${job_start_YYYY}.fst
+          population_density_inputs: ulg-cmip7-popd_hist_scen7m_land_yg100_20260806_\${job_start_YYYY}.fst
