@@ -1,6 +1,7 @@
 experiments:
   cmip7-abrupt-2xCO2:
     experiment_id: abrupt-2xCO2
+    activity_id: CFMIP
     inherits_from: cmip7-piControl
     start_time: '0001'
     end_time: '0300'
