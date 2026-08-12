@@ -12,4 +12,4 @@ experiments:
             em_scenario_cfgs:
               conc_ozone_scn_mode: -1
         input_files:
-          HISTOZ_RAD: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ozone/OZONE-CMIP7-HISTORICAL-SCEN7M-001/SPEC/ozone_cmip7_historical_scen7m_001-atm-gm-z49-20260730-184901_210101
+          HISTOZ_RAD: ozone_cmip7_historical_scen7m_001-atm-gm-z49-20260730-184901_210101_\${job_start_YYYY}

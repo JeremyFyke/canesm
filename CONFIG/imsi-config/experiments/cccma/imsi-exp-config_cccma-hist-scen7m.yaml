@@ -7,8 +7,9 @@ experiments:
     components:
       CanAM:
         input_files:
-          TRANS: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-HISTORICAL-SCEN7M-001/SPEC/aer_emis_51_cmip7_historical_scen7m_001-atm-gm-z0-20260730-184912_210101
-          GHG_SCENARIO: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-HISTORICAL-SCEN7M-001/GM/ghg_cmip7_historical_scen7m_001-atm-gm-z0-20260731-0000_2101
-          SOLVAR: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-51-CMIP7-HISTORICAL-SCEN7-001/GM/solar_trans_anom_51_cmip7_historical_scen7_001-atm-gm-z0-20260724-184912_230001
-          VTAU: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/stratospheric_aerosols/STRAT-AER-CMIP7-HISTORICAL-SCEN7M-001/SPEC/strat_aer_cmip7_historical_scen7m_001-atm-gm-z70-20260731-184901_210101
-          LNDCVR18502100: ulg-cmip7-landcover-hist-monthly-9pft-glc2000-luh311_land_spec_20260423_1850_2021.ccc_\${job_start_YYYY}
+          TRANS: aer_emis_51_cmip7_historical_scen7m_001-atm-gm-z0-20260730-184912_210101_\${job_start_YYYY}
+          GHG_SCENARIO: ghg_cmip7_historical_scen7m_001-atm-gm-z0-20260731-0000_2101
+          HISTOZ_RAD: ozone_cmip7_historical_scen7m_001-atm-gm-z49-20260730-184901_210101_\${job_start_YYYY}
+          SOLVAR: solar_trans_anom_51_cmip7_historical_scen7_001-atm-gm-z0-20260724-184912_230001
+          VTAU: strat_aer_cmip7_historical_scen7m_001-atm-gm-z70-20260731-184901_210101_\${job_start_YYYY}
+          LNDCVR18502100: ulg-cmip7-landcover-hist-m-monthly-9pft-glc2000-luh311_land_spec_20260720_1849_2101.ccc_\${job_start_YYYY}
