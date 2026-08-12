@@ -1,6 +1,6 @@
 post-processing:
   postproc_piclim:
-    inherits_from: postproc_agcm
+    inherits_from: postproc_amip
     canam_diagnostics:
       canesm_diag_decks: delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk
         xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk

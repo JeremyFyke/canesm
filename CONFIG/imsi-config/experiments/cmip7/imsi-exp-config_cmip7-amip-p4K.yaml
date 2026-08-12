@@ -2,7 +2,7 @@ experiments:
   cmip7-amip-p4K:
     experiment_id: amip-p4K
     subexperiment_id: none
-    activity_id: CMIP
+    activity_id: CFMIP
     mip_era: CMIP7
     inherits_from: 'cmip7-amip'
     start_time: '1979'
