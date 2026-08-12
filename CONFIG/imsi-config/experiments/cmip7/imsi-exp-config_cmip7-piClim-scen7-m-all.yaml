@@ -2,6 +2,7 @@ experiments:
   cmip7-piClim-scen7-m-all:
     experiment_id: piClim-histall
     subexperiment_id: none
+    activity_id: RFMIP
     inherits_from: 'cmip7-piClim-historical-all'
     start_time: '2022'
     end_time: '2100'
