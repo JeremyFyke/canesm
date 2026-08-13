@@ -5,7 +5,6 @@ components:
   CanAM:
     resources:
       mpiprocs: 676
-      ompthreads: 1
     env_params:
       GEM_NPEX: 26
       GEM_NPEY: 13
@@ -22,8 +21,8 @@ sequencing:
     jobs:
       model_run:
         resources:
-          memory: 1024GB
-          wallclock: '120'
+          memory: 3072GB
+          wallclock: '180'
           processors: '1536'
       rebuild_ocean_tiles:
         resources:
@@ -34,6 +33,9 @@ sequencing:
           memory: 8GB
           processors: '24'
           wallclock: '90'
+      agcm_runtime_diag:
+        resources:
+          memory: 30GB
       ocean_runtime_diag:
         resources:
           memory: 80G
@@ -46,7 +48,4 @@ sequencing:
       netcdf_conv:
         resources:
           memory: 80GB
-      archive_data:
-        resources:
-          memory: 60GB
 

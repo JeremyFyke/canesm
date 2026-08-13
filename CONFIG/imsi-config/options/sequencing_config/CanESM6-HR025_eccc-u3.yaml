@@ -1,7 +1,13 @@
 components:
   CanNEMO:
     resources:
-      mpiprocs: 743
+      mpiprocs: 547
+  CanAM:
+    resources:
+      mpiprocs: 988
+    env_params:
+      GEM_NPEX: 38
+      GEM_NPEY: 13
 post-processing:
   postproc_ocean:
     nemo_diagnostics:
@@ -9,13 +15,14 @@ post-processing:
       nemo_basin_cmip6: urgs_eorca025_basin_cmip6_v3.nc
 sequencing:
   run_dates:
-    model_chunk_size: P3MS
-    model_internal_chunk_size: P3MS
+    model_chunk_size: P2MS
+    model_internal_chunk_size: P2MS
   sequencing_flow:
     jobs:
       model_run:
         resources:
-          memory: 1024GB
+          memory: 3072GB
+          wallclock: '180'
           processors: '1536'
       rebuild_ocean_tiles:
         resources:
@@ -26,6 +33,9 @@ sequencing:
           memory: 8GB
           processors: '24'
           wallclock: '120'
+      agcm_runtime_diag:
+        resources:
+          memory: 30GB
       ocean_runtime_diag:
         resources:
           memory: 80G
@@ -38,7 +48,4 @@ sequencing:
       netcdf_conv:
         resources:
           memory: 80GB
-      archive_data:
-        resources:
-          memory: 60GB
 

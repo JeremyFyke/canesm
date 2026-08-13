@@ -52,6 +52,7 @@ experiments:
               Out3_close_interval_S: 6h
             canam_gem_cfgs:
               cplocn_l: .false.
+              amip_bc_hint: 'linear'
         resources:
           mpiprocs: 240
         env_params:
