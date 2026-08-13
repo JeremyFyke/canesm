@@ -54,12 +54,12 @@ if [[ "$nemo_from_rest" == "off" ]]; then
     rs_prefix=$(echo $rs_files | cut -d' ' -f1 | cut -d'_' -f1-2)
 
     # apply to namelists so nemo picks up the right restart files
-    cn_ocerst_in=${rs_prefix}_restart
-    cn_icerst_in=${rs_prefix}_restart_ice
+    cn_ocerst_in=${restart_dir}/${rs_prefix}_restart
+    cn_icerst_in=${restart_dir}/${rs_prefix}_restart_ice
     mod_nl namelist_cfg cn_ocerst_in
     mod_nl namelist_ice_cfg cn_icerst_in
     if (( USE_SAS == 0 )); then
-        cn_trcrst_in=${rs_prefix}_restart_trc
+        cn_trcrst_in=${restart_dir}/${rs_prefix}_restart_trc
         mod_nl namelist_top_cfg cn_trcrst_in
     fi
 fi
