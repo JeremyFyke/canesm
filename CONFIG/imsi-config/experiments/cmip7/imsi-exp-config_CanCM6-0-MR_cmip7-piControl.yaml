@@ -18,7 +18,7 @@ experiments:
     coupler_from_initialization: 'off'
     agcm_from_initialization: 'off'
     supported_models:
-      - CanCM-0-MR_p1
+      - CanCM6-0-MR_p1
     postproc_profile: postproc_cm
     components:
       CanAM:
