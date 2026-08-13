@@ -1,5 +1,5 @@
 post-processing:
-  postproc_esm-nobgc:
+  postproc_cm:
     inherits_from:
       - postproc_agcm
       - postproc_omip
