@@ -1,0 +1,47 @@
+experiments:
+  CanESM6-0-HR025_cmip7-piControl:
+    description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, YY025/eORCA025 resolution, with 5.3 atmospheric physics. Needs forcing updates for CMIP7'
+    experiment_id: piControl
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP7
+    model_type: ESM
+    inherits_from: ''
+    start_time: '1850'
+    end_time: '2000'
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
+    parent_runid: none
+    parent_branch_time: none
+    parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
+    supported_models:
+      - CanESM6-0-HR025_p1
+    postproc_profile: postproc_esm-cmip7
+    components:
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              vtaufile_type: 3
+            phys_parm:
+              pp_solar_const: 1361.617
+          gem_settings.nml:
+            gem_cfgs:
+              phy_rstr_anydate_l: .true.
+        input_files:
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy025-z0-20251218-1850.fst
+          ozone_inputs: ozone_cmip7_pi_001-yy025-z49-20260218_1850.fst
+          albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
+          gemdyn_init_file: canam_init1850010100.rpn
+          landcover_inputs: /home/rlg001/data/CMIP7_forcings/landcover/model_input/yinyang_025deg_grid/hist/fst/ulg-cmip7-landcover-hist-9pft-ESACCI-LUH311-LAND_YG025_20260416_1850.fst
+          n_deposition_inputs: /home/rlg001/data/CMIP7_forcings/nitrogen/deposition/model_input/yinyang_025deg_grid/hist/fst/ulg-cmip7-deposition-hist-FZJ-CMIP-nitrogen-2-0_LAND_YG025_20260427_1850.fst
+          n_fertilizer_inputs: /home/rlg001/data/CMIP7_forcings/nitrogen/fertilizer/model_input/yinyang_025deg_grid/hist/fst/ulg-cmip7-fertilizer-hist_LAND_YG025_20260428_1850.fst
+          population_density_inputs: /home/rlg001/data/CMIP7_forcings/population/model_input/yinyang_025deg_grid/hist/fst/ulg-cmip7-popd-hist_LAND_YG025_20260430_1850.fst
+          solvar_inputs: solar_trans_anom_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000.fst
+          vtau_inputs: strat_aer_cmip7_pi_001-yy100-z70-20260427-1850.fst

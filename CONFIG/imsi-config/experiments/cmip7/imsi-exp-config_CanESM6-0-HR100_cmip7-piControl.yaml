@@ -1,5 +1,5 @@
 experiments:
-  CanESM6-0-HR_cmip7-piControl: 
+  CanESM6-0-HR100_cmip7-piControl: 
     description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, high resolution, with 5.3 atmospheric physics.'
     inherits_from: 'CanESM6-0-MR_cmip7-piControl'
     start_time: '1850'
@@ -8,7 +8,7 @@ experiments:
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
-      - CanESM6-0-HR_p1
+      - CanESM6-0-HR100_p1
     components:
       CanNEMO:
         input_files:
