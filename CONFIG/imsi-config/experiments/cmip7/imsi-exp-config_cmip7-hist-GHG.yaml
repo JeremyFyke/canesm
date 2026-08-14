@@ -16,4 +16,4 @@ experiments:
               ghg_f11_scn_mode: -1
               ghg_f12_scn_mode: -1
         input_files:
-          GHG_SCENARIO: ghg_cmip7_historical_scen7m_001-atm-gm-z0-20260731-0000_2101
+          GHG_SCENARIO: ghg_cmip7_historical_scen7m_001-atm-gm-z0-20260814-0000_2101
