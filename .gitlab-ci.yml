@@ -212,29 +212,29 @@ clean_up_on_failure:
         when: on_failure
  
 #~~~~~~~~~~~~~~~~~~~~
-# CanNEMO-cmip6-omip1 TEST
+# CanNEMO-cmip7-omip2 TEST
 #~~~~~~~~~~~~~~~~~~~~
-.CanNEMO-cmip6-omip1_config_template: &CanNEMO-cmip6-omip1_config
+.CanNEMO-cmip7-omip2_config_template: &CanNEMO-cmip7-omip2_config
     variables:
-        IDENTIFIER: c6-omip1
+        IDENTIFIER: c7-omip2
         IMSI_MODEL: CanNEMO6-0-MR_p1
-        IMSI_EXP: CanNEMO6-0-MR_ci-cmip6-omip1
+        IMSI_EXP: CanNEMO6-0-MR_ci-cmip7-omip2
         IMSI_CI_DURATION: 7days
 
-setup-CanNEMO-cmip6-omip1:
-    <<: *CanNEMO-cmip6-omip1_config
+setup-CanNEMO-cmip7-omip2:
+    <<: *CanNEMO-cmip7-omip2_config
     <<: *setup_definition
 
-build-CanNEMO-cmip6-omip1:
-    <<: *CanNEMO-cmip6-omip1_config
+build-CanNEMO-cmip7-omip2:
+    <<: *CanNEMO-cmip7-omip2_config
     <<: *build_definition
 
-run-CanNEMO-cmip6-omip1:
-    <<: *CanNEMO-cmip6-omip1_config
+run-CanNEMO-cmip7-omip2:
+    <<: *CanNEMO-cmip7-omip2_config
     <<: *run_definition
 
-comp-ans-CanNEMO-cmip6-omip1:
-    <<: *CanNEMO-cmip6-omip1_config
+comp-ans-CanNEMO-cmip7-omip2:
+    <<: *CanNEMO-cmip7-omip2_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~~
