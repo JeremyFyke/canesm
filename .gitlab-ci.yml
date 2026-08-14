@@ -418,3 +418,30 @@ run-CanESM-cmip7-esm-hist:
 comp-ans-CanESM-cmip7-esm-hist:
     <<: *CanESM-cmip7-esm-hist_config
     <<: *compare_answers_definition
+
+#~~~~~~~~~~~~~~~~
+# CanAM-cmip7-amip TEST
+#~~~~~~~~~~~~~~~~
+.CanAM-cmip7-amip_config_template: &CanAM-cmip7-amip_config
+    variables:
+        IDENTIFIER: cm7-amip
+        IMSI_MODEL: CanAM6-0-MR_p1
+        IMSI_EXP: CanAM6-0-MR_ci-cmip7-amip
+        IMSI_CI_DURATION: 7days
+
+setup-CanAM-cmip7-amip:
+    <<: *CanAM-cmip7-amip_config
+    <<: *setup_definition
+
+build-CanAM-cmip7-amip:
+    <<: *CanAM-cmip7-amip_config
+    <<: *build_definition
+
+run-CanAM-cmip7-amip:
+    <<: *CanAM-cmip7-amip_config
+    <<: *run_definition
+
+comp-ans-CanAM-cmip7-amip:
+    <<: *CanAM-cmip7-amip_config
+    <<: *compare_answers_definition
+

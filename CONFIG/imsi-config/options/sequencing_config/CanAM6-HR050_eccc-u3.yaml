@@ -22,6 +22,9 @@ sequencing:
           memory: 8GB
           processors: '24'
           wallclock: '90'
+      agcm_runtime_diag:
+        resources:
+          memory: 30GB
       amip_plotmix:
         resources:
           wallclock: '60'
