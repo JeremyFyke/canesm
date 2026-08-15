@@ -3,14 +3,14 @@ post-processing:
   postproc_ocean:
     inherits_from: postproc_common
     nemo_diagnostics:
-      output_level: 0    # NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
+      output_level: -1  # NEMO output fields priority levels (-1 = minimal, 0 = CMIP7 CORE, 1 = CMIP7 HIGH, 2 = CMIP7 MEDIUM, 3 = CMIP7 LOW )
       with_rbld_nemo: 1  # with_rbld_nemo = 1 means to rebuild the nemo tiles, 0 means do not rebuild the nemo tiles
       canesm_nemo_rbld_save_hist: '1'
       canesm_nemo_rbld1st_save_hist: '0'
       with_nemo_diag: 1  # run with CMIP6 NEMO diagnostics (with_rbld_nemo must be 1)
-      nemo_calc_diag: 1  # to have the calcualtion of the diagnostics in `nemko_diag` done
+      nemo_calc_diag: 1  # to have the calcualtion of the diagnostics in `nemo_diag` done
       nemo_data_si_nomask: ukrr_nemo4_eorca1_si_nomask.nc # required in nemo_diag_carbon when output_level>0
-      nemo_basin_cmip6: urgs_eorca1_basin_cmip6_v3.nc  # required in canesm_nemo_split.sh
+      nemo_basin_cmip6: urgs_eorca1_basin_cmip6_v3.nc  # required in canesm_nemo_split.sh, and whence for the RTD
       with_nemo_bgc_diag: 0     # offline biogeochemical diagnostics will be calculated
       with_nemo_time_series: 1  # include creation of Ocean time series files
       with_merge_1y_nemo: 1     # with_merge_1y_nemo = 1 means to merge the sub-yearly outputs into a 1y file, 0 means do not merge the sub-yearly outputs
@@ -30,19 +30,15 @@ post-processing:
           - $canesm_dump_histRS_suffix_list_ocean
         # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_ocean:
-          - 1d_grid_t.nc+months_gs
           - 1m_grid_t.nc+months_gs
           - 1m_grid_u.nc+months_gs
           - 1m_grid_v.nc+months_gs
-          - 1m_grid_w.nc+months_gs
-          - 1d_icemod.nc+months_gs
           - 1m_icemod.nc+months_gs
           - mesh_mask.nc+months_gs
           - domain_cfg.nc+months_gs
           - 1m_scalar.nc+months_gs
           - 1m_btrc_t.nc+months_gs
           - 1m_diad_t.nc+months_gs
-          - 1ts_cfg.nc+months_gs
         # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_diag_suffix_list_ocean:
           - ''
@@ -51,34 +47,26 @@ post-processing:
           - ''
         # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
-          - 1d_grid_t
           - 1m_grid_t
           - 1m_grid_u
           - 1m_grid_v
-          - 1m_grid_w
-          - 1d_icemod
           - 1m_icemod
           - 1m_scalar
           - 1m_btrc_t
           - 1m_diad_t
-          - 1ts_cfg
         nemo_diag_file_1y_suffix_list:
           - ''
         # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_ocean:
-          - 1d_grid_t.nc
           - 1m_grid_t.nc
           - 1m_grid_u.nc
           - 1m_grid_v.nc
-          - 1m_grid_w.nc
-          - 1d_icemod.nc
           - 1m_icemod.nc
           - mesh_mask
           - mesh_mask.nc
           - 1m_scalar.nc
           - 1m_btrc_t.nc
           - 1m_diad_t.nc
-          - 1ts_cfg.nc
           - domain_cfg.nc
         # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_ocean:
