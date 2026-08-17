@@ -41,7 +41,7 @@ experiments:
               sn_apr: '''apr''          ,          -1        , ''ps''     ,    .true.    ,
                 .false. , ''yearly''  , ''''        , ''''           , '''' '
             namsbc_ssr:
-              ln_rnf_depth: .false.
+              nn_rnf_depth: 0
               sn_sss: '''sss_data''              ,        -1.        , ''so'',    .true.   , .true. , ''yearly''  ,    ''''            ,    ''''    ,     '''''
             namsbc_rnf:
               sn_rnf: '''runoffs''       ,        -1         , ''friver''  ,   .false.    ,

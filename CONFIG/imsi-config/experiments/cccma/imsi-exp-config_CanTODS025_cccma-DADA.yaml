@@ -14,7 +14,7 @@ experiments:
             namsbc:
               nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
             namsbc_ssr:
-              ln_rnf_depth: .true.
+              nn_rnf_depth: 1
             namsbc_rnf:
               sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .false.    ,
                 .false. , ''yearly''  , '''', '''', '''''

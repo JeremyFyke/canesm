@@ -64,7 +64,7 @@ models:
               nn_fsbc: '6'
               nn_fwb: '0'
             namsbc_rnf:
-              ln_rnf_depth: .true.
+              nn_rnf_depth: 1
               sn_dep_rnf: '''runoffs''   ,         0.        , ''rodepth'' ,   .false.    ,
                 .true. , ''yearly'' , ''''       , ''''       , '''' '
           namelist_top_cfg:
