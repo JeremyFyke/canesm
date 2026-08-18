@@ -18,7 +18,6 @@ models:
             namdom:
               rn_Dt: 900
         input_files:
-          basin_cmip6.nc: urgs_eorca025_basin_cmip6_v3.nc
           domain_cfg.nc: eorca025_domcfg_v2.2_caspian_only_v4.2.nc
           data_1m_temperature.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
           data_1m_salinity.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
