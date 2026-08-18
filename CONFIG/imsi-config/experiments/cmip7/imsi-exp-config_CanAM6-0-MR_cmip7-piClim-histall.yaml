@@ -6,7 +6,7 @@ experiments:
     activity_id: "RFMIP"
     inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
     start_time: '1850'
-    end_time: '2021'
+    end_time: '2100'
     components:
       CanAM:
         namelists:
