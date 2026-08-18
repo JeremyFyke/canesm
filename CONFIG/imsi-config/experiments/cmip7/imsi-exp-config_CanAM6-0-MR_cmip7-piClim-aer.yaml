@@ -3,6 +3,7 @@ experiments:
     description: 'CMIP7 piClim aer experiment for CanESM6, medium resolution.'
     experiment_id: piClim-aer
     subexperiment_id: none
+    activity_id: RFMIP
     inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
     components:
       CanAM:

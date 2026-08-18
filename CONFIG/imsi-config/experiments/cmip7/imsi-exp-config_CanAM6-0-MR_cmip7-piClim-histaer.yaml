@@ -3,6 +3,7 @@ experiments:
     description: 'CMIP7 piClim-histaer experiment for CanESM6, medium resolution.'
     experiment_id: piClim-histaer
     subexperiment_id: none
+    activity_id: "RFMIP"
     inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
     start_time: '1850'
     end_time: '2021'
@@ -13,4 +14,4 @@ experiments:
             em_scenario_cfgs:
               em_aerosol_scn_mode: -1
         input_files:
-          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
+          aerosol_inputs: aer_emis_cmip7_historical_scen7m_001-atm-yy100-z0-20260730-\${job_start_YYYY}.fst

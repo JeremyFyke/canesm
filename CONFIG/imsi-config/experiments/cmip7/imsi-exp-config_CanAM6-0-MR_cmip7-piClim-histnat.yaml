@@ -17,4 +17,5 @@ experiments:
             phys_options:
               with_solvar: .true.
         input_files:
-          vtau_inputs: strat_aer_cmip7_hist_001-yy100-z70-20260514-\${job_start_YYYY}.fst
+          solvar_inputs: solar_trans_anom_cmip7_historical_scen7_001-atm-gm-z0-20260724-184912_230001.fst
+          vtau_inputs: strat_aer_cmip7_historical_scen7m_001-atm-yy100-z70-20260731-\${job_start_YYYY}.fst

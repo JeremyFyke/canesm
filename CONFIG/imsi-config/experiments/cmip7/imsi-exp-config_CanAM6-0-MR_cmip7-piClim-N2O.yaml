@@ -3,6 +3,7 @@ experiments:
     description: 'CMIP7 piClim N2O experiment for CanESM6, medium resolution.'
     experiment_id: piClim-N2O
     subexperiment_id: none
+    activity_id: "AerChemMIP"
     inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
     components:
       CanAM:
