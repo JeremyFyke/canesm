@@ -1,19 +1,19 @@
 experiments:
   cmip7-hist-GHG:
     experiment_id: hist-GHG
+    activity_id: DAMIP
     inherits_from: cmip7-piControl
     start_time: '1850'
-    end_time: '2100'
+    end_time: '2035'
     components:
       CanAM:
         namelists:
           canam_settings:
             em_scenario_cfgs:
-              em_aerosol_scn_mode: -185001
-              conc_ozone_scn_mode: -185001
               ghg_co2_scn_mode: -1
               ghg_ch4_scn_mode: -1
               ghg_n2o_scn_mode: -1
               ghg_f11_scn_mode: -1
               ghg_f12_scn_mode: -1
-              vtau_scn_mode: -185001
+        input_files:
+          GHG_SCENARIO: ghg_cmip7_historical_scen7m_001-atm-gm-z0-20260814-0000_2101

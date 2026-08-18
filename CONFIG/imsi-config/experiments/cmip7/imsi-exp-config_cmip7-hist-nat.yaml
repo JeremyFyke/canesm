@@ -1,23 +1,18 @@
 experiments:
   cmip7-hist-nat:
     experiment_id: hist-nat
+    activity_id: DAMIP
     inherits_from: cmip7-piControl
     start_time: '1850'
-    end_time: '2100'
+    end_time: '2035'
     components:
       CanAM:
         namelists:
           canam_settings:
             em_scenario_cfgs:
-              em_aerosol_scn_mode: -185001
-              conc_ozone_scn_mode: -185001
-              ghg_co2_scn_mode: 18500702
-              ghg_ch4_scn_mode: 18500702
-              ghg_n2o_scn_mode: 18500702
-              ghg_f11_scn_mode: 18500702
-              ghg_f12_scn_mode: 18500702
               vtau_scn_mode: -1
             phys_options:
               with_solvar: .true.
         input_files:
-          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401_\${job_start_YYYY}
+          SOLVAR: solar_trans_anom_51_cmip7_historical_scen7_001-atm-gm-z0-20260724-184912_230001
+          VTAU: strat_aer_cmip7_historical_scen7m_001-atm-gm-z70-20260731-184901_210101_\${job_start_YYYY}
