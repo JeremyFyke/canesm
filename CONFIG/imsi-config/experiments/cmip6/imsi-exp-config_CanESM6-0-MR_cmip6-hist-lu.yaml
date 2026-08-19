@@ -9,15 +9,6 @@ experiments:
       CanAM:
         namelists:
           canam_settings:
-            em_scenario_cfgs:
-              em_aerosol_scn_mode: -185001
-              conc_ozone_scn_mode: -185001
-              ghg_co2_scn_mode: 18500702
-              ghg_ch4_scn_mode: 18500702
-              ghg_n2o_scn_mode: 18500702
-              ghg_f11_scn_mode: 18500702
-              ghg_f12_scn_mode: 18500702
-              vtau_scn_mode: -185001
             CTEM_PARAMS:
               lndcvrmod: '12345'
           classic_settings:

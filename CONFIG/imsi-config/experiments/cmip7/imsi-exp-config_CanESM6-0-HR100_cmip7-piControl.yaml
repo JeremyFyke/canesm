@@ -1,0 +1,16 @@
+experiments:
+  CanESM6-0-HR100_cmip7-piControl: 
+    description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, high resolution, with 5.3 atmospheric physics.'
+    inherits_from: 'CanESM6-0-MR_cmip7-piControl'
+    start_time: '1850'
+    end_time: '2100'
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
+    supported_models:
+      - CanESM6-0-HR100_p1
+    components:
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc
+

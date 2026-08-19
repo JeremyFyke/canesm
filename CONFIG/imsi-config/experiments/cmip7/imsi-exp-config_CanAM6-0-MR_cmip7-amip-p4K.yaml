@@ -1,0 +1,12 @@
+experiments:
+  CanAM6-0-MR_cmip7-amip-p4K: 
+    description: 'DRAFT PLACEHOLDER: CMIP7 amip-p4K experiment for CanAM6, medium resolution, with 5.3/5.1c atmospheric physics.'
+    experiment_id: amip-p4K
+    subexperiment_id: none
+    inherits_from: 'CanAM6-0-MR_cmip7-amip'
+    start_time: '1979'
+    end_time: '2021'
+    components:
+      CanAM:
+        input_files:
+          amip_bc_inputs: sst_cmip7_hist_p4k_001-spec-z0-20260706-\${job_start_YYYY}.fst

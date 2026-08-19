@@ -1,0 +1,37 @@
+components:
+  CanNEMO:
+    resources:
+      mpiprocs: 1004
+sequencing:
+  run_dates:
+    model_chunk_size: P6MS
+    model_internal_chunk_size: P6MS
+  sequencing_flow:
+    jobs:
+      model_run:
+        resources:
+          memory: 2048GB
+          wallclock: '180'
+          processors: '1024'
+      rebuild_ocean_tiles:
+        resources:
+          memory: 32GB
+          wallclock: '180'
+      ocean_runtime_diag:
+        resources:
+          memory: 48GB
+          wallclock: '180'
+      ocean_diag:
+        resources:
+          memory: 48GB
+          wallclock: '180'
+      split_ocean_files:
+        resources:
+          memory: 16GB
+          wallclock: '240'
+      netcdf_conv:
+        resources:
+          memory: 32GB
+      archive_data:
+        resources:
+          memory: 16GB

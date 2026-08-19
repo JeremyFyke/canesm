@@ -55,18 +55,13 @@ machines:
           CANDIAG_REF_PATH: /home/ords/crd/cccma/scrd102/canesm_runs/refenv-769bf334/src/CanDIAG
           CCCMA_CONDA_PATH: /home/scrd102/cccma_conda/4.12.0/bin
           CCCMA_CONDA_ENV_PATH: /home/scrd102/cccma_conda/envs/
-          ORDENV_SITE_PROFILE: '20251217'
-          ORDENV_COMM_PROFILE: eccc/20251126
-          ORDENV_GROUP_PROFILE: eccc/cmc/1.16.0
           CANAMG_FORCINGS_DIR: /space/hall7/sitestore/eccc/crd/cccma/forcing/data/canesm_input_data/CanAMg
       environment_commands:
         all:
           ulimit: '-all -s unlimited || :'
-          . /fs/ssm/main/env/ordenv-boot-20250226.sh: ' > /dev/null 2>&1'
           . r.load.dot rpn/code-tools/20260219/env/inteloneapi-2025.1.0: ' > /dev/null 2>&1'
           . r.load.dot rpn/utils/20260224: ' > /dev/null 2>&1'
           . r.load.dot /fs/ssm/eccc/cmd/cmds/ext/20250808: ' > /dev/null 2>&1'
           . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2025.1.0/alllib/inteloneapi-2025.1.0/01: ' > /dev/null 2>&1'
-          . ssmuse-sh -x hpci/opt/hpcarchive-latest: ' > /dev/null 2>&1'
           . ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20250808: ' > /dev/null 2>&1'
           export PATH=${PATH}:${CCCMA_CONDA_PATH}: ''
