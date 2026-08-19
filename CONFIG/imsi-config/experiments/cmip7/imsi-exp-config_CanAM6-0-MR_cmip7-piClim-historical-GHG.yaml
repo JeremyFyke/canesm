@@ -1,11 +1,11 @@
 experiments:
-  CanAM6-0-MR_cmip7-piClim-histGHG:
-    description: 'CMIP7 piClim-histGHG experiment for CanESM6, medium resolution.'
+  CanAM6-0-MR_cmip7-piClim-historical-GHG:
+    description: 'CMIP7 piClim-histGHG experiment (historical segment) for CanESM6, medium resolution.'
     experiment_id: piClim-histGHG
     subexperiment_id: none
     inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
     start_time: '1850'
-    end_time: '2100'
+    end_time: '2021'
     components:
       CanAM:
         namelists:
@@ -18,5 +18,3 @@ experiments:
               ghg_n2o_scn_mode: -1
               ghg_f11_scn_mode: -1
               ghg_f12_scn_mode: -1
-        input_files:
-          albedo_table: ghg_alb_cmip7_historical_scen7m_001-atm-gm-z0-20260727-0000_2101.fst

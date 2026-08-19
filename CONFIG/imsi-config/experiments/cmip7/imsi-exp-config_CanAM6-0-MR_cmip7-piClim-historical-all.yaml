@@ -1,0 +1,40 @@
+experiments:
+  CanAM6-0-MR_cmip7-piClim-historical-all:
+    description: 'CMIP7 piClim-histall experiment (historical segment) for CanESM6, medium resolution.'
+    experiment_id: piClim-histall
+    subexperiment_id: none
+    activity_id: "RFMIP"
+    inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
+    start_time: '1850'
+    end_time: '2021'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+            diag_switches:
+              radforce: .false.
+            phys_options:
+              with_solvar: .true.
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              conc_ozone_scn_mode: -1
+              em_co2_scn_mode: -185001
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              ghg_f113_scn_mode: 0
+              ghg_f114_scn_mode: 0
+              vtau_scn_mode: -1
+        input_files:
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
+          landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_\${job_start_YYYY}.fst
+          landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_$(( job_start_YYYY + 1 )).fst
+          n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip-nitrogen-2-0_land_yg100_20260320_\${job_start_YYYY}.fst
+          n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_\${job_start_YYYY}.fst
+          ozone_inputs: ozone_cmip7_hist_001-yy100-z49-20260213_\${job_start_YYYY}.fst
+          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260316_\${job_start_YYYY}.fst
+          vtau_inputs: strat_aer_cmip7_hist_001-yy100-z70-20260514-\${job_start_YYYY}.fst
