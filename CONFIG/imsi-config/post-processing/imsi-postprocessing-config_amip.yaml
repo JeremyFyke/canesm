@@ -1,8 +1,6 @@
 post-processing:
   postproc_amip:
     inherits_from: postproc_agcm
-    file_handling:
-      with_deldiag: 0
     netcdf_conversion:
       ncconv_exptab_src: # list of alternative for experiment.txt, get the first valid table
         - \${WRK_DIR}/parent_experiments.txt
