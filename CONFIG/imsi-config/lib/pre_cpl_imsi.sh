@@ -23,6 +23,13 @@ if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
           ln -sf $rhf $(basename ${rhf})
         done
     fi
+else
+# create any necessary directory for cpl_rs_file_name_in (file is created by the coupler if not provided)
+    cpl_rs_file_name_in=$( get_namelist_var cpl_rs_file_name_in nl_coupler_par )
+    cpl_dir_in=$(dirname $cpl_rs_file_name_in)
+    if [[ "${cpl_dir_in}" != "." ]] ; then
+      mkdir -p $cpl_dir_in
+    fi
 fi
 
 # update counters
