@@ -8,7 +8,6 @@ experiments:
     end_time: '2100'
     components:
       CanAM:
-        namelists:
         input_files:
           GHG_SCENARIO: ghg_cmip7_scenm_001-atm-gm-z0-20260409-2021_2101
           HISTOZ_RAD: ozone_cmip7_scenm_001-spec-z49-20260708-202112_210101_\${job_start_YYYY}
