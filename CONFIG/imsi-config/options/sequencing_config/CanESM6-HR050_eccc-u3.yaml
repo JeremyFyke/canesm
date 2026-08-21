@@ -1,7 +1,7 @@
 components:
   CanNEMO:
     resources:
-      mpiprocs: 850
+      mpiprocs: 1618
   CanAM:
     resources:
       mpiprocs: 676
@@ -20,9 +20,9 @@ sequencing:
     jobs:
       model_run:
         resources:
-          memory: 3072GB
+          memory: 4608GB
           wallclock: '180'
-          processors: '1536'
+          processors: '2304'
       rebuild_ocean_tiles:
         resources:
           memory: 8G
