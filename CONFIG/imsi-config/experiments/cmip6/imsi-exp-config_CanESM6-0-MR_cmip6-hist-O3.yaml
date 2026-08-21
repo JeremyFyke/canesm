@@ -10,13 +10,6 @@ experiments:
         namelists:
           canam_settings:
             em_scenario_cfgs:
-              em_aerosol_scn_mode: -185001
               conc_ozone_scn_mode: -1
-              ghg_co2_scn_mode: 18500702
-              ghg_ch4_scn_mode: 18500702
-              ghg_n2o_scn_mode: 18500702
-              ghg_f11_scn_mode: 18500702
-              ghg_f12_scn_mode: 18500702
-              vtau_scn_mode: -185001
         input_files:
           ozone_inputs: ozone_cmip6_hist_002-atm-yy100-z49-20260203_\${job_start_YYYY}.fst

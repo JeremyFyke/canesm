@@ -59,7 +59,6 @@ models:
           iodef.xml: {}
           field_def_nemo-innerttrc.xml: {}
         input_files:
-          basin_cmip6.nc: urgs_eorca1_basin_cmip6_v3.nc
           domain_cfg.nc: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
           data_1m_temperature.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
           data_1m_salinity.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
