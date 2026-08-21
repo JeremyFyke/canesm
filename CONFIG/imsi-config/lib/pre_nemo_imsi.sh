@@ -8,16 +8,14 @@ echo "#################### Start NEMO pre-processing #################"
 if [[ "$ocean_from_initialization" == "on" ]] && [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
     ln_rstart=.false.
     ln_rsttr=.false.
-    nn_istate=1
     nemo_from_rest="on"
 else
     ln_rstart=.true.
     ln_tsd_init=.false.
     ln_rsttr=.true.
-    nn_istate=0
     nemo_from_rest="off"
 fi
-mod_nl namelist_cfg ln_rstart nn_istate
+mod_nl namelist_cfg ln_rstart 
 if [ -e namelist_top_cfg ]; then
     # we don't use the top file in AMIP + SAS mode
     mod_nl namelist_top_cfg ln_rsttr
