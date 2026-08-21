@@ -54,6 +54,15 @@ if [[ "$nemo_from_rest" == "off" ]]; then
     #       rs_prefix=EXP1_00000008
     rs_prefix=$(echo $rs_files | cut -d' ' -f1 | cut -d'_' -f1-2)
 
+    # NEMO doesn't like compressed restart files (originate when `with_nc_compress>0`)
+    # convert rebuilt files to 64-bit offset just in case (tiled restarts unaffected)
+    if [[ "$restart_dir" == "NEMORS_IN" ]] && [[ "$(ncdump -k NEMORS_IN/${rs_prefix}_restart.nc)" != "64-bit offset" ]] ; then
+      for rst in {restart,restart_ice,restart_trc} ; do
+        ncks -6 NEMORS_IN/${rs_prefix}_${rst}.nc ${rs_prefix}_${rst}.nc
+      done
+      restart_dir="."
+    fi
+
     # apply to namelists so nemo picks up the right restart files
     cn_ocerst_in=${rs_prefix}_restart ; cn_ocerst_indir=$restart_dir
     cn_icerst_in=${rs_prefix}_restart_ice ; cn_icerst_indir=$restart_dir
