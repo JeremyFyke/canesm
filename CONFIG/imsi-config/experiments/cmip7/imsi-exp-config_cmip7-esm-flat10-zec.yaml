@@ -1,0 +1,20 @@
+experiments:
+  cmip7-esm-flat10-zec:
+    experiment_id: esm-flat10-zec
+    activity_id: C4MIP
+    inherits_from: cmip7-piControl
+    start_time: '1951'
+    end_time: '2170'
+    runmode_status: functional
+    contact: CanESM group
+    parent_runid: v-e51-c7-eflt10-au26 # change this to official esm-flat10 run which is meant to run 1850-2170, i.e., 320 years. PoC = Vivek
+    parent_branch_time: 1950_m12 # assuming esm-flat10 runs 1850-2170, esm0flat10-cdr branches after 100 years off esm-flat10 hence the parent branch time of year 1950
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+        input_files:
+          EMCO2S: ulg-cmip7-co2-esm-flat10-zec_land_spec_20260706_1849_2171.ccc
+          EM_CO2: ulg-cmip7-co2-esm-flat10-zec_land_spec_20260706_1849_2171.ccc
