@@ -1,6 +1,6 @@
 experiments:
   ci-amip:
-    inherits_from: cmip6-amip
+    inherits_from: cmip7-amip
     start_time: '2003-01-01'
     end_time: '2003-01-07'
     flow: ci

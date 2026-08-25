@@ -1,0 +1,6 @@
+experiments:
+  ci-scen7-h:
+    inherits_from: scen7-h
+    start_time: '2022-01-01'
+    end_time: '2022-01-07'
+    flow: ci
