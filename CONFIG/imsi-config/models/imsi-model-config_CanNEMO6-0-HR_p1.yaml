@@ -1,8 +1,8 @@
 models:
   CanNEMO6-0-HR_p1:
-    source_id: CanESM6-0-HR
+    source_id: CanESM6-0-HR100
     variant_id: r1i1p1f1
-    short_name: cannemo6-0-HR_p1
+    short_name: cannemo6-0-HR100_p1
     inherits_from: CanNEMO6-0-MR_p1
     description: CanNEMO Ocean Model version 6
     Scientifically_validated: 'False'
@@ -20,7 +20,6 @@ models:
             namdom:
               rn_Dt: 900
         input_files:
-          basin_cmip6.nc: urgs_eorca025_basin_cmip6_v3.nc
           domain_cfg.nc: eorca025_domcfg_v2.2_caspian_only_v4.2.nc
           data_1m_temperature.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
           data_1m_salinity.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc

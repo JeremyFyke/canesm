@@ -91,7 +91,7 @@ models:
         input_files:
           gem_constants_inputs: \${CANESM_SRC_ROOT}/CanAM/gem/maestrofiles/config/canesm/runcycle/model_run/gem/thermoconsts
           geophy_inputs: gem_geophy_classic.fst
-          input_agcm_restart: \${prefix}_\${grid_label_atm}_\${job_restart_YYYY}\${job_restart_MM}\${job_restart_DD}_agcmrs na nocp=off
+          input_agcm_restart: \${prefix}_\${grid_label_atm}_\${job_restart_YYYY}\${job_restart_MM}\${job_restart_DD}_agcmrs na
           ipemi_inputs: ipemi_clim_002-atm-yy100-z06-z25-20260209.fst
           oxidants_inputs: iphoxlp_CanAM6.fst
           srf_aux_inputs: classic_wetf_lightning_soilph.fst
