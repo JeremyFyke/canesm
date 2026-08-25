@@ -1,8 +1,8 @@
 models:
   CanNEMO6-0-HR_p1-CMOC:
-    source_id: CanESM6-0-HR
+    source_id: CanESM6-0-HR100
     variant_id: r1i1p1f1
-    short_name: cannemo6-0-HR_p1-cmoc
+    short_name: cannemo6-0-HR100_p1-CMOC
     inherits_from: 
       - basemodel
       - CanNEMO6-0-HR_p1

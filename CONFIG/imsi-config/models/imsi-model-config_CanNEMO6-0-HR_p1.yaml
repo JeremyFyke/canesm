@@ -1,8 +1,8 @@
 models:
   CanNEMO6-0-HR_p1:
-    source_id: CanESM6-0-HR
+    source_id: CanESM6-0-HR100
     variant_id: r1i1p1f1
-    short_name: cannemo6-0-HR_p1
+    short_name: cannemo6-0-HR100_p1
     inherits_from: CanNEMO6-0-MR_p1
     description: CanNEMO Ocean Model version 6
     Scientifically_validated: 'False'
