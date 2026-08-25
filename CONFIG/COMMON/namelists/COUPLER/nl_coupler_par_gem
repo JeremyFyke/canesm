@@ -38,6 +38,7 @@
   ! the follow values are configuration parameters that are required across multiple programs
   couple_serial = .false.                           ! If true, the AGCM and ocean are stepped sequentially
   use_gem = .true.                                  ! If true, expect the use of GEM dyn core
+  coupler_parallel_type= 2                          ! determines the order of communication between the coupler and component models
   atm_forcing_from_file = .false.                   ! False for ESM runs (forcing comes from ocean, True for AMIP
   use_nemo = .true.                                 ! True for ESM runs, False for AMIP
   specified_bc_file = 'coupler_specified_bc_file'   !
@@ -208,4 +209,6 @@
     msg_list(25) = 'stop_cpl2ice',  "SpOp", "signal"
     msg_list(26) = 'start_ice2cpl', "SpOp", "signal"
     msg_list(27) = 'stop_ice2cpl',  "SpOp", "signal"
+    msg_list(28) = 'prepare_nemo',  "SpOp", "signal"
+    msg_list(29) = 'prepare_agcm',  "SpOp", "signal"
 /
