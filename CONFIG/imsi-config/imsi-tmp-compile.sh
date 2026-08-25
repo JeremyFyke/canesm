@@ -137,29 +137,29 @@ function determine_required_compilation(){
         'debug'|'none')
             MAKE_CMD="make DEBUG=1"
             nemo_opt_suffix="-debug"
-            gem_cmake_command="make cmake-all-debug"
+            cmake_command="make cmake-all-debug"
             nemo_mode="--debug"
             xios_mode="--debug"
             ;;
         'debug-lite')
             MAKE_CMD="make DEBUGLITE=1"
             nemo_opt_suffix="-debug-lite"
-            gem_cmake_command="make cmake-all-debug-lite"
+            cmake_command="make cmake-all-debug-lite"
             nemo_mode="--debug-lite"
             xios_mode="--dev"
             ;;
         'repro')
             MAKE_CMD="make REPRO=1"
             nemo_opt_suffix="-repro"
-         #   gem_cmake_command="cmake-all-repro"
-            gem_cmake_command="cmake-all-debug-lite"
+         #   cmake_command="cmake-all-repro"
+            cmake_command="cmake-all-debug-lite"
             xios_mode="--dev"
             nemo_mode="--repro"
             ;;
         'opt'|'default')
             MAKE_CMD="make OPT=1"
             nemo_opt_suffix=""
-            gem_cmake_command="make cmake-all"
+            cmake_command="make cmake-all"
             nemo_mode="--prod"
             xios_mode="--prod"
             ;;
@@ -179,14 +179,6 @@ function determine_required_compilation(){
     else
         # compile in the source location
         export canesm_src=${CANESM_SRC_ROOT}
-    fi
-
-    # The check on "CanAM6" may need to change, depending on naming convention 
-    # for spectral and GEM versions, once settled
-    if [[ "$CanAM_CONFIG" == "CanAM6"* ]]; then
-        canam_use_gem=1
-    else
-        canam_use_gem=0
     fi
 
     return 0
@@ -294,32 +286,7 @@ function compile_CanDIAG(){
     return 0
 }
 
-function compile_CanAM-spectral(){
-    set -e  # required so any failure in the function will return 1
-    # TODO
-    #   - integrate compilation flag/environment configuration with imsi system
-    local AGCM_build_dir
-    AGCM_build_dir=${canesm_src}/CanAM/build
-    files2combine_into_template="$WRK_DIR/config/compilation_template ${WRK_DIR}/config/CanAM/compilation/mkmf.template"
-    full_template="$WRK_DIR/config/CanAM/compilation/mkmf.template.with_flags"
-    cat $files2combine_into_template > $full_template
-
-    cd $AGCM_build_dir
-    if (( clean_compile == 1 )); then
-        make clean
-        return 0 # retunr when only for clean
-    fi
-    if (( full_compile == 1 )); then
-        make clean
-    fi
-
-    # compile and place into background
-    $MAKE_CMD AGCM_32BIT=1 MKMF_TEMPLATE=${full_template}
-    store_exec $EXEC_STORAGE_DIR ${AGCM_build_dir}/bin/${CanAM_EXEC}
-    return 0
-}
-
-function compile_CanAM-gem(){
+function compile_CanAM(){
     set -e  # required so any failure in the function will return 1
     # TODO
     #   - integrate compilation flag/environment configuration with imsi system
@@ -353,7 +320,7 @@ function compile_CanAM-gem(){
 
     # check if the cmake files have been generated and make them if needed
     if [[ ! -d ${build_dir}/CMakeFiles ]]; then
-        $gem_cmake_command
+        $cmake_command
     fi
 
     make -j 16
@@ -400,7 +367,7 @@ function compile_CanCPL(){
     fi
     $MAKE_CMD \
          MKMF_TEMPLATE=$full_template \
-         USE_GEM=$canam_use_gem \
+         USE_GEM=1 \
          CPL_EXE=${CanCPL_EXEC}
 
     store_exec $EXEC_STORAGE_DIR ${cpl_build_dir}/$CanCPL_EXEC
@@ -688,6 +655,7 @@ echo "Compiling!"  >&1
 
 # Launch all the compilation, keep the pids for later
 if (( compile_agcm == 1)); then
+<<<<<<< HEAD
     if (( canam_use_gem == 1 )); then
         echo "  compiling AGCM (GEM) ..."  >&1
         ( compile_CanAM-gem   > $canam_bld_log 2>&1)   & pid_agcm=($!)
@@ -695,6 +663,18 @@ if (( compile_agcm == 1)); then
         echo "  compiling AGCM (spectral) ..."
         ( compile_CanAM-spectral   > $canam_bld_log 2>&1)   & pid_agcm=($!)
     fi
+||||||| parent of 84838721b (Remove all the elements related to CanESM5.3 from this branch.)
+    if (( canam_use_gem == 1 )); then
+        echo "  compiling AGCM (GEM) ..."
+        ( compile_CanAM-gem   > $canam_bld_log 2>&1)   & pid_agcm=($!)
+    else
+        echo "  compiling AGCM (spectral) ..."
+        ( compile_CanAM-spectral   > $canam_bld_log 2>&1)   & pid_agcm=($!)
+    fi
+=======
+    echo "  compiling AGCM ..."
+    ( compile_CanAM   > $canam_bld_log 2>&1)   & pid_agcm=($!)
+>>>>>>> 84838721b (Remove all the elements related to CanESM5.3 from this branch.)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_coupler == 1)); then
