@@ -1,0 +1,16 @@
+experiments:
+  cmip7-1pctCO2-bgc:
+    experiment_id: 1pctCO2-bgc
+    activity_id: C4MIP
+    inherits_from: cmip7-piControl
+    start_time: '1850'
+    end_time: '2000'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              co2_1ppy: .true.
+              decoupled_rad_co2: .true.  # Decoupled radiation in free CO2 simulations (.true.).  Radiation see constant CO2.
+
+
