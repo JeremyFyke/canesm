@@ -27,6 +27,8 @@ fi
 # TODO: replace with xml editing, if/when possible
 sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" "context_nemo.xml"
  
+mkdir -p ${prep_config_dir}
+
 if [[ "$nemo_from_rest" == "off" ]]; then
     if [[ -d NEMORS_IN_tiled ]]; then
         restart_dir=NEMORS_IN_tiled
@@ -72,6 +74,11 @@ if [[ "$nemo_from_rest" == "off" ]]; then
         cn_trcrst_in=${rs_prefix}_restart_trc ; cn_trcrst_indir=$restart_dir
         mod_nl namelist_top_cfg cn_trcrst_in cn_trcrst_indir
     fi
+
+    mkdir -p ${prep_config_dir}/$restart_dir
+    for rstr in $restart_dir/${rs_prefix}_restart*.nc ; do
+      ln -sf $PWD/$rstr ${prep_config_dir}/$rstr
+    done
 fi
 
 # rename input files with "CurrentYear" token
@@ -93,8 +100,6 @@ prev_year_list=$(find . -name "*PrevYear*")
 for prev_year_file in $prev_year_list; do
     mv $prev_year_file ${prev_year_file/PrevYear/${prev_year_YYYY}}
 done
-
-mkdir -p ${prep_config_dir}
 
 # Move nemo input files to the task's output directory
 mv *.xml *.nc namelist_* ${prep_config_dir}/

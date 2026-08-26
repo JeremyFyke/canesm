@@ -1,7 +1,7 @@
 components:
   CanNEMO:
     resources:
-      mpiprocs: 995
+      mpiprocs: 994
   CanAM:
     resources:
       mpiprocs: 780
@@ -15,13 +15,13 @@ postproc:
 sequencing:
   run_dates:
     model_chunk_size: P12MS
-    model_internal_chunk_size: P2MS
+    model_internal_chunk_size: P3MS
   sequencing_flow:
     jobs:
       model_run:
         resources:
           memory: 3584GB
-          wallclock: '120'
+          wallclock: '180'
           processors: '1792'
       rebuild_ocean_tiles:
         resources:

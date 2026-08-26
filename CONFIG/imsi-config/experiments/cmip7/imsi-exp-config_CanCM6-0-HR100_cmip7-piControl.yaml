@@ -10,6 +10,11 @@ experiments:
     supported_models:
       - CanCM6-0-HR100_p1
     components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              em_co2_scn_mode: '-185001'
       CanNEMO:
         input_files:
           tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc

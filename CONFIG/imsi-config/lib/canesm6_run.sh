@@ -130,6 +130,10 @@ if [ "${model_config}" = "ESM" ] || ([ "${model_config}" = "AMIP" ] && (( USE_SA
     total_mpi_tasks=$(( total_mpi_tasks + CanCPL_MPIPROCS ))
     if (( nbclone == 0 )) ; then
        cp -rs ${PREP_BASEDIR}/cpl/* ${job_workspace}/
+    else
+       for rstr in ${job_workspace}/cpl_*restart.nc ; do
+          ln -sf $rstr ${job_workspace}/CPLRS_IN/$(basename $rstr)
+       done
     fi
     cp ${WRK_DIR}/bin/${CanCPL_EXEC} ./${CanCPL_EXEC}
 
@@ -169,18 +173,23 @@ if [ "${model_config}" = "ESM" ] || [[ "${model_config}" == OMIP* ]] || (( USE_S
     if (( nbclone > 0 )) ; then
        # apply to namelists so nemo picks up the right restart files
        nemo_rstrt_step=$(get_namelist_var nn_it000 namelist_cfg) # Internal restart step
+       ocn_restart_dir=$(get_namelist_var cn_ocerst_indir namelist_cfg)
        nemo_rstrt_step=$(( nemo_rstrt_step - 1 ))
        ln_rstart=.true.
        ln_rsttr=.true.
        nn_istate=0
-       cn_ocerst_in=${runid}_$(printf "%08d" ${nemo_rstrt_step})_restart
-       cn_icerst_in=${runid}_$(printf "%08d" ${nemo_rstrt_step})_restart_ice
+       restart_prefix=${runid}_$(printf "%08d" ${nemo_rstrt_step})_restart
+       cn_ocerst_in=${restart_prefix}
+       cn_icerst_in=${restart_prefix}"_ice"
        mod_nl namelist_cfg ln_rstart nn_istate cn_ocerst_in
        mod_nl namelist_ice_cfg cn_icerst_in
        if [ -e namelist_top_cfg ]; then
-           cn_trcrst_in=${runid}_$(printf "%08d" ${nemo_rstrt_step})_restart_trc
+           cn_trcrst_in=${restart_prefix}"_trc"
            mod_nl namelist_top_cfg ln_rsttr cn_trcrst_in
        fi
+       for rstr in ${job_workspace}/${restart_prefix}_*.nc ; do
+          ln -sf $rstr ${job_workspace}/${ocn_restart_dir}/$(basename $rstr)
+       done
     fi
 fi
 

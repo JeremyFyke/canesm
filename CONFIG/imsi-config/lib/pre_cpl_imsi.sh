@@ -15,25 +15,18 @@ mod_nl nl_coupler_par cpl_use_initial_conditions
 mkdir -p ${prep_config_dir}
 # process restart if necessary
 if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
-    rm -f cpl_restart.nc
-    ln -sf CPLRS_IN/cpl_restart.nc ${prep_config_dir}/cpl_restart.nc
-
-    # check if river routing is running
-    # NOTE: this could be avoided if we make assuptions about filenaming in the
-    #   the coupler restart
-    cancpl_river_route=$( get_namelist_var cpl_river_route nl_coupler_par )
-    if [[ "$cancpl_river_route" == ".true." ]]; then
-        # get the river restart file
-        rm -f cpl_river_restart.nc
-        ln -sf CPLRS_IN/cpl_river_restart.nc ${prep_config_dir}/cpl_river_restart.nc
-    fi
+    mkdir -p ${prep_config_dir}/CPLRS_IN
+    rm -f ${prep_config_dir}/CPLRS_IN/cpl_*restart.nc
+    for rstr in CPLRS_IN/cpl_*restart.nc ; do
+       ln -sf $PWD/$rstr ${prep_config_dir}/$rstr
+    done
 
     # get the .RH traceroute from ESMF for the remaping
     cancpl_routehandle=$( get_namelist_var use_routehandle_files nl_coupler_par )
     if [[ "$cancpl_routehandle" == ".true." ]]; then
         # get the river restart file
         for rhf in CPLRS_IN/*.RH ; do
-          ln -sf $rhf ${prep_config_dir}/$(basename ${rhf})
+          ln -sf $PWD/$rhf ${prep_config_dir}/${rhf}
         done
     fi
 else
@@ -41,7 +34,7 @@ else
     cpl_rs_file_name_in=$( get_namelist_var cpl_rs_file_name_in nl_coupler_par )
     cpl_dir_in=$(dirname $cpl_rs_file_name_in)
     if [[ "${cpl_dir_in}" != "." ]] ; then
-      mkdir -p $cpl_dir_in
+      mkdir -p ${prep_config_dir}/$cpl_dir_in
     fi
 fi
 

@@ -7,3 +7,9 @@ experiments:
     supported_models:
       - CanCM6-0-MR_p1
     postproc_profile: postproc_cm
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              em_co2_scn_mode: '-185001'
