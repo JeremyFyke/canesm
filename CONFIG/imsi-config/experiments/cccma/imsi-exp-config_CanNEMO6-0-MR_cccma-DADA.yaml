@@ -54,6 +54,9 @@ experiments:
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
               sn_sal: '''data_1m_salinity''             ,     -12.     ,''salinity''   ,   .false.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
+          namelist_ice_cfg:
+            namini:
+              nn_iceini_file: 1
         input_files:
           apr_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
           apr_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc na
