@@ -1,0 +1,13 @@
+experiments:
+  CanCM6-0-HR050_cmip7-piControl:
+    description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, high resolution, with 5.3 atmospheric physics.'
+    inherits_from: 'CanESM6-0-HR050_cmip7-piControl'
+    start_time: '1850'
+    end_time: '2100'
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
+    supported_models:
+      - CanCM6-0-HR050_p1
+    postproc_profile: postproc_cm-cmip7
+

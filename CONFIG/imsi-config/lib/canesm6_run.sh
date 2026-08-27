@@ -187,9 +187,13 @@ if [ "${model_config}" = "ESM" ] || [[ "${model_config}" == OMIP* ]] || (( USE_S
            cn_trcrst_in=${restart_prefix}"_trc"
            mod_nl namelist_top_cfg ln_rsttr cn_trcrst_in
        fi
-       for rstr in ${job_workspace}/${restart_prefix}_*.nc ; do
-          ln -sf $rstr ${job_workspace}/${ocn_restart_dir}/$(basename $rstr)
-       done
+       if [ "${job_workspace}" -ef "${job_workspace}/${ocn_restart_dir}" ] ; then
+          true
+       else
+          for rstr in ${job_workspace}/${restart_prefix}_*.nc ; do
+             ln -sf $rstr ${job_workspace}/${ocn_restart_dir}/$(basename $rstr)
+          done
+       fi
     fi
 fi
 

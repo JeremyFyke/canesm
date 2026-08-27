@@ -6,7 +6,7 @@ experiments:
     end_time: '4487'
     supported_models:
       - CanCM6-0-MR_p1
-    postproc_profile: postproc_cm
+    postproc_profile: postproc_cm-cmip7
     components:
       CanAM:
         namelists:

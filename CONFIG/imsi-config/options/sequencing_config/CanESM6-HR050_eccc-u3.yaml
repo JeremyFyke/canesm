@@ -55,6 +55,7 @@ sequencing:
       cmorization:
         resources:
           memory: 120GB
+          wallclock: '90'
       archive_data:
         resources:
           memory: 60GB

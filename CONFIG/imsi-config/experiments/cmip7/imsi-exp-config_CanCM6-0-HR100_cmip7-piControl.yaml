@@ -9,6 +9,7 @@ experiments:
     agcm_from_initialization: 'on'
     supported_models:
       - CanCM6-0-HR100_p1
+    postproc_profile: postproc_cm-cmip7
     components:
       CanAM:
         namelists:
