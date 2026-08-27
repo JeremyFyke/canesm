@@ -18,4 +18,6 @@ experiments:
               ghg_f11_scn_mode: -202101
               ghg_f12_scn_mode: -202101
         input_files:
+          HISTOZ_RAD: ozone_cmip7_hist_001-spec-z49-20260218-184901_202212_2021
           TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-184912_202401_2021
+          LNDCVR18502100: ulg-cmip7-landcover-hist-monthly-9pft-glc2000-luh311_land_spec_20260423_1850_2021.ccc_2021
