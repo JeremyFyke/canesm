@@ -29,5 +29,6 @@ models:
           dust.orca.nc: ukrr_nemo4_eorca025_surf_dust_nomask.nc
           femask.nc: ukrr_nemo4_eorca025_surf_femask_nomask.nc
         output_files:
-          ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: \${model}1m_btrc_t.nc
-          ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: \${model}1m_diad_t.nc
+          # begin file_def_nemo-cmoc.xml files
+          ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: \${model}1m_btrc_t.nc  # level -2
+          ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: \${model}1m_diad_t.nc  # level -2
