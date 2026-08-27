@@ -56,7 +56,7 @@ function parse_args(){
             r) clean_compile=1      ;;
             f) full_compile=1      ;;
             h) usage; exit 0;;
-            ?) echo "Invalid flag! --> $opt <--"; usage; exit 1;;
+            ?) echo "Invalid flag! --> $opt <--" >&2; usage; exit 1;;
         esac
     done
     shift $(( OPTIND - 1 ))
@@ -69,11 +69,11 @@ function parse_args(){
                 val=$(echo $arg | awk -F\= '{printf "%s",$2}')
                 case $var in
                     opt_lvl) user_defined_optimization_level="$val"     ;; # user/CLI defined optimization level
-                    *) echo "Invalid command line arg --> $arg <--"
+                    *) echo "Invalid command line arg --> $arg <--" >&2
                     echo "$Usage"
                     exit 1 ;;
                 esac ;;
-            *) echo "Invalid command line arg --> $arg <--"
+            *) echo "Invalid command line arg --> $arg <--" >&2
             echo "$Usage"
             exit 1 ;;
         esac
@@ -94,11 +94,11 @@ function parse_args(){
                 echo "Proceeding with local compilation (option \"-l\" forced)..."
                 ;;
             2)
-                echo "Aborting script."
+                echo "Aborting script." >&2
                 exit 1
                 ;;
             *)
-                echo "Invalid choice. Aborting script."
+                echo "Invalid choice. Aborting script." >&2
                 exit 1
                 ;;
         esac
@@ -164,7 +164,7 @@ function determine_required_compilation(){
             xios_mode="--prod"
             ;;
         *)
-            echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default."; exit 1
+            echo "Unsupported optimization level! Must be one of none/debug/repro/opt/default." >&2; exit 1
             ;;
     esac
 
@@ -173,7 +173,7 @@ function determine_required_compilation(){
         # compile locally
         #   - use readlink to avoid just copying a link to another source repo
         export canesm_src="$(pwd)/tmp_canesm_build"
-        echo "compiling in a local, temporary, source location: $canesm_src"
+        echo "compiling in a local, temporary, source location: $canesm_src" >&1
         cp -rp $(readlink -f ${CANESM_SRC_ROOT}) ${canesm_src}
         chmod -R u+w ${canesm_src}
     else
@@ -193,18 +193,18 @@ function determine_required_compilation(){
 }
 
 function check_env(){
-    [[ -z $WRK_DIR ]]                   && { >&2 echo "WRK_DIR must be defined!"; exit 1; }
-    [[ -z $EXEC_STORAGE_DIR ]]          && { >&2 echo "EXEC_STORAGE_DIR must be defined!"; exit 1; }
-    [[ -z $CANESM_SRC_ROOT ]]           && { >&2 echo "CANESM_SRC_ROOT must be defined!"; exit 1; }
+    [[ -z $WRK_DIR ]]                   && { >&2 echo "WRK_DIR must be defined!" >&2; exit 1; }
+    [[ -z $EXEC_STORAGE_DIR ]]          && { >&2 echo "EXEC_STORAGE_DIR must be defined!" >&2; exit 1; }
+    [[ -z $CANESM_SRC_ROOT ]]           && { >&2 echo "CANESM_SRC_ROOT must be defined!" >&2; exit 1; }
     if (( compile_agcm == 1 )); then
-        [[ -z $CanAM_EXEC ]]            && { >&2 echo "CanAM_EXEC must be defined!"; exit 1; }
+        [[ -z $CanAM_EXEC ]]            && { >&2 echo "CanAM_EXEC must be defined!" >&2; exit 1; }
     fi
     if (( compile_coupler == 1 )); then
-        [[ -z $CanCPL_EXEC ]]           && { >&2 echo "CanCPL_EXEC must be defined!"; exit 1; }
+        [[ -z $CanCPL_EXEC ]]           && { >&2 echo "CanCPL_EXEC must be defined!" >&2; exit 1; }
     fi
     if (( compile_nemo == 1 )); then
-        [[ -z $CanNEMO_CONFIG ]]        && { >&2 echo "CanNEMO_CONFIG must be defined!"; exit 1; }
-        [[ -z $CanNEMO_EXEC ]]          && { >&2 echo "CanNEMO_EXEC must be defined!"; exit 1; }
+        [[ -z $CanNEMO_CONFIG ]]        && { >&2 echo "CanNEMO_CONFIG must be defined!" >&2; exit 1; }
+        [[ -z $CanNEMO_EXEC ]]          && { >&2 echo "CanNEMO_EXEC must be defined!" >&2; exit 1; }
     fi
     return 0
 }
@@ -270,7 +270,7 @@ function compile_CanDIAG(){
        return 0
     fi
     if (( candiag_updates == 1 || full_compile == 1 || candiag_ref_exist == 0 )); then
-        echo "Compiling CanDIAG.."
+        echo "Compiling CanDIAG.." >&1
 
 		# clean the build directory if the reference lib was previously linked in
         if [[ -L "bin" ]] || (( full_compile == 1 )); then
@@ -285,7 +285,7 @@ function compile_CanDIAG(){
         make all_diag_bins -j 4 COMPILER_TEMPLATE=${make_template}
         rm $make_template
     else
-        echo "Using CanDIAG reference library.."
+        echo "Using CanDIAG reference library.." >&1
         make clean 2> /dev/null # clean existing links/dirs and swallow warnings about no arguments
         ln -s ${CANDIAG_REF_PATH}/build/bin bin
     fi
@@ -420,7 +420,7 @@ function compile_CanNEMO(){
 		#
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
         local target_fcm_file=$1
-		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" )
+		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" >&1 )
         if [ -z "$nemo_mode" ]; then
            echo "make to_fcm:  Warning, nemo_mode not defined, set to --prod by default"
            nemo_mode="--prod"
@@ -428,7 +428,7 @@ function compile_CanNEMO(){
 
         # create the fcm file!
 		echo > $target_fcm_file
-		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
+		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" >&2 ; exit 1 )
         #
         # Set FFLAGS based on nemo_mode
         case "$nemo_mode" in
@@ -488,12 +488,12 @@ function compile_CanNEMO(){
 		#
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
         local target_fcm_file=$1
-		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" )
+		[[ -f "$target_fcm_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output fcm file $target_fcm_file" >&1 )
 
 
         # create the fcm file!
 		echo > $target_fcm_file
-		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" ; exit 1 )
+		[[ -f "$target_fcm_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_fcm_file" >&2 ; exit 1 )
 
         echo "
             %CCOMPILER      mpicxx
@@ -529,11 +529,11 @@ function compile_CanNEMO(){
 		#
 		# This could also be expanded to key of repo/debug settings, like the mkmf templates
         local target_path_file=$1
-		[[ -f "$target_path_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output path file $target_path_file" )
+		[[ -f "$target_path_file" ]] && ( >&2 echo "$FUNCNAME:  Warning, overwriting output path file $target_path_file" >&1 )
 
         # create the path file!
 		echo > $target_path_file
-		[[ -f "$target_path_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_path_file" ; exit 1 )
+		[[ -f "$target_path_file" ]] || ( >&2 echo "$FUNCNAME:  Could not create output file $target_path_file" >&2 ; exit 1 )
 
         echo "
             NETCDF_INCDIR=\"${FFLAGS_NETCDF}\"
@@ -566,7 +566,7 @@ function compile_CanNEMO(){
 	rm .tmp_compilation_template_bash
 
     if (( compile_xios == 0 )) && [[ ! -d "${FFLAGS_INCLUDE_XIOS}" ]]; then
-        echo "${FFLAGS_INCLUDE_XIOS}" does not exist, compiling the local XIOS libraries
+        echo "${FFLAGS_INCLUDE_XIOS}" does not exist, compiling the local XIOS libraries >&1
         compile_xios=1
     fi
 
@@ -662,7 +662,7 @@ function check_repo_status(){
     # check if we have the tracking program
     which strict_check > /dev/null 2>&1 || is_available=0
     if (( is_available == 0 )); then
-        >&2 echo "strick_check unavailable! It must be on your PATH to check the repo status"
+        >&2 echo "strick_check unavailable! It must be on your PATH to check the repo status" >&2
         exit 1
     fi
 
@@ -684,12 +684,12 @@ canam_bld_log="${WRK_DIR}/.compile-canam_$$.log"
 cancpl_bld_log="${WRK_DIR}/.compile-cancpl_$$.log"
 cannemo_bld_log="${WRK_DIR}/.compile-cannemo_$$.log"
 candiag_bld_log="${WRK_DIR}/.compile-candiag_$$.log"
-echo "Compiling!"
+echo "Compiling!"  >&1
 
 # Launch all the compilation, keep the pids for later
 if (( compile_agcm == 1)); then
     if (( canam_use_gem == 1 )); then
-        echo "  compiling AGCM (GEM) ..."
+        echo "  compiling AGCM (GEM) ..."  >&1
         ( compile_CanAM-gem   > $canam_bld_log 2>&1)   & pid_agcm=($!)
     else
         echo "  compiling AGCM (spectral) ..."
@@ -698,37 +698,37 @@ if (( compile_agcm == 1)); then
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_coupler == 1)); then
-    echo "  compiling Coupler ..."
+    echo "  compiling Coupler ..."  >&1
     ( compile_CanCPL  > $cancpl_bld_log 2>&1)  & pid_cpl=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_nemo == 1 )); then
     if (( compile_xios == 1 )); then
-        echo "  compiling Ocean+XIOS ..."
+        echo "  compiling Ocean+XIOS ..."  >&1
     else
-        echo "  compiling Ocean ..."
+        echo "  compiling Ocean ..."  >&1
     fi
     ( compile_CanNEMO > $cannemo_bld_log 2>&1) & pid_nemo=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 if (( compile_candiag == 1 )); then
-    echo "  compiling CanDIAG lib ..."
+    echo "  compiling CanDIAG lib ..."  >&1
     ( compile_CanDIAG > $candiag_bld_log 2>&1) & pid_diag=($!)
     sleep 1 # pause 1sec to avoid compiling launched at the same time
 fi
 
 # wait that the background compilation on after the other 
 # (will work even in disorder)
-echo Waiting for the builds
-echo ...
+echo Waiting for the builds  >&1
+echo ...  >&1
 fail_count=0
 if (( compile_candiag == 1 )); then
     wait $pid_diag 
     status=$?
     if  [[ $status -eq 0 ]]; then
-        echo "  Built CanDIAG successful"
+        echo "  Built CanDIAG successful"  >&1
     else
-        echo "  Failed to build CanDIAG"
+        echo "  Failed to build CanDIAG"  >&1
         ((fail_count++))
     fi
 fi
@@ -736,9 +736,9 @@ if (( compile_coupler == 1 )); then
     wait $pid_cpl 
     status=$?
     if  [[ $status -eq 0 ]]; then
-        echo "  Built CanCPL successful"
+        echo "  Built CanCPL successful"  >&1
     else
-        echo "  Failed to build CanCPL"
+        echo "  Failed to build CanCPL"  >&1
         ((fail_count++))
     fi
 fi
@@ -746,9 +746,9 @@ if (( compile_nemo == 1 )); then
     wait $pid_nemo 
     status=$?
     if  [[ $status -eq 0 ]]; then
-        echo "  Built CanNEMO & tools successful"
+        echo "  Built CanNEMO & tools successful"  >&1
     else
-        echo "  Failed to build CanNEMO & tools"
+        echo "  Failed to build CanNEMO & tools"  >&1
         ((fail_count++))
     fi
 fi
@@ -756,9 +756,9 @@ if (( compile_agcm == 1 )); then
     wait $pid_agcm 
     status=$?
     if  [[ $status -eq 0 ]]; then
-        echo "  Built CanAM & tools successful"
+        echo "  Built CanAM & tools successful"  >&1
     else
-        echo "  Failed to build CanAM & tools"
+        echo "  Failed to build CanAM & tools"  >&1
         ((fail_count++))
     fi
 fi
@@ -770,15 +770,15 @@ fi
 
 # quit if this is to clean the compilation objects
 if (( clean_compile == 1 )); then
-    echo "Compilation objects cleaned."
+    echo "Compilation objects cleaned."  >&1
     exit 0
 fi
 
 if (( fail_count == 0 )); then
-    echo "Compilation complete! See .compile*_$$.log files for logs"
+    echo "Compilation complete! See .compile*_$$.log files for logs"  >&1
     exit 0
 else
-    echo "Compilation FAILED! See .compile*_$$.log files for errors"
+    echo "Compilation FAILED! See .compile*_$$.log files for errors" >&2
     exit 1
 fi
 

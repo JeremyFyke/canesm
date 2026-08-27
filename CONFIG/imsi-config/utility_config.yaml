@@ -3,6 +3,7 @@ utility_config:
     save_restart_files.sh: models/save_restart_files.sh
     tapeload_rs.sh: models/tapeload_rs.sh
     imsi-tmp-compile.sh: imsi-tmp-compile.sh
+    imsi-archive-run: arch-run
     README.md: templates/readme_template.md
   switches:
     log_state_model_run: 1        # Activate the local run log at every model_run loop

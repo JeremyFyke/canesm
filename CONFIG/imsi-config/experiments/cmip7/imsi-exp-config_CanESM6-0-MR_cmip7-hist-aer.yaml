@@ -2,21 +2,15 @@ experiments:
   CanESM6-0-MR_cmip7-hist-aer:
     description: 'CMIP7 hist-aer experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics.'
     experiment_id: hist-aer
+    activity_id: DAMIP
     inherits_from: 'CanESM6-0-MR_cmip7-piControl'
     start_time: '1850'
-    end_time: '2021'
+    end_time: '2035'
     components:
       CanAM:
         namelists:
           canam_settings:
             em_scenario_cfgs:
               em_aerosol_scn_mode: -1
-              conc_ozone_scn_mode: -185001
-              ghg_co2_scn_mode: 18500702
-              ghg_ch4_scn_mode: 18500702
-              ghg_n2o_scn_mode: 18500702
-              ghg_f11_scn_mode: 18500702
-              ghg_f12_scn_mode: 18500702
-              vtau_scn_mode: -185001
         input_files:
-          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
+          aerosol_inputs: aer_emis_cmip7_historical_scen7m_001-atm-yy100-z0-20260730-\${job_start_YYYY}.fst

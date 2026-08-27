@@ -1,11 +1,11 @@
 models:
   CanESM6-0-HR025_p1:
-    source_id: CanESM6-0-HR
+    source_id: CanESM6-0-HR025
     variant_id: r1i1p1f1
     short_name: canesm6-0-HR025_p1
     inherits_from:
       - basemodel
-      - CanAM6-0-HR_p1
+      - CanAM6-0-HR025_p1
       - CanNEMO6-0-HR_p1-CMOC
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
@@ -17,8 +17,6 @@ models:
         config_dir: models/atm/CanAM6_YY025_AMIP
         namelists:
           canam_settings:
-            adjustable_parm:
-              ap_facacc: 8.0
             em_scenario_cfgs:
               em_co2_scn_mode: '-185001'
       CanCPL:
@@ -32,7 +30,7 @@ models:
           nl_coupler_par:
             main_coupler_par:
               use_routehandle_files: .true.
-              use_runoff_spreading: .false.
+              use_runoff_spreading: .true.
             comm_coupler_horz_dims:
               nlon_a: 1173
               nlat_a: 421
@@ -43,11 +41,11 @@ models:
         compilation:
           mkmf.template: {}
         input_files:
-          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na nocp=off
+          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na
           cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
         directory_packing:
           CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt
-            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc
+            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc  *.RH
         output_files:
           CPLRS: \${model_rs}cplrs
           cpl_history.nc: \${model}cplhist.nc
@@ -56,7 +54,7 @@ models:
         config: CCC_CanCPL_eORCA025_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE_CMOC/EXPREF
         resources: 
-          mpiprocs: 743
+          mpiprocs: 547
         namelists:
           namelist_cfg:
             namsbc:

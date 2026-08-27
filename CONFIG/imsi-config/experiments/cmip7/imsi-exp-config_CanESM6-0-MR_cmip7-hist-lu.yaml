@@ -2,22 +2,14 @@ experiments:
   CanESM6-0-MR_cmip7-hist-lu:
     description: 'CMIP7 hist-lu experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics.'
     experiment_id: hist-lu
+    activity_id: DAMIP
     inherits_from: 'CanESM6-0-MR_cmip7-piControl'
     start_time: '1850'
-    end_time: '2021'
+    end_time: '2035'
     components:
       CanAM:
         namelists:
           canam_settings:
-            em_scenario_cfgs:
-              em_aerosol_scn_mode: -185001
-              conc_ozone_scn_mode: -185001
-              ghg_co2_scn_mode: 18500702
-              ghg_ch4_scn_mode: 18500702
-              ghg_n2o_scn_mode: 18500702
-              ghg_f11_scn_mode: 18500702
-              ghg_f12_scn_mode: 18500702
-              vtau_scn_mode: -185001
             CTEM_PARAMS:
               lndcvrmod: '12345'
           classic_settings:
@@ -26,8 +18,8 @@ experiments:
               transientDEP: .true.
               transientFER: .true.
         input_files:
-          landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_\${job_start_YYYY}.fst
-          landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_$(( job_start_YYYY + 1 )).fst
-          n_deposition_inputs: ulg-cmip7-deposition-hist_land_yg100_20260217_\${job_start_YYYY}.fst
-          n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_\${job_start_YYYY}.fst
-          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260212_\${job_start_YYYY}.fst
+          landcover_inputs: ulg-cmip7-landcover-9pft-esacci-luh311_hist_scen7m_land_yg100_20260806_\${job_start_YYYY}.fst
+          landcover_inputs_next_year: ulg-cmip7-landcover-9pft-esacci-luh311_hist_scen7m_land_yg100_20260806_$(( job_start_YYYY + 1 )).fst
+          n_deposition_inputs: ulg-cmip7-deposition_hist_scen7m_land_yg100_20260806_\${job_start_YYYY}.fst
+          n_fertilizer_inputs: ulg-cmip7-fertilizer_hist_scen7m_land_yg100_20260806_\${job_start_YYYY}.fst
+          population_density_inputs: ulg-cmip7-popd_hist_scen7m_land_yg100_20260806_\${job_start_YYYY}.fst
