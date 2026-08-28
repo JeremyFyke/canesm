@@ -76,11 +76,11 @@ models:
         output_files:
           # begin file_def_nemo-oce.xml files
           ${runid}_1m_*[0-9]_*[0-9]*_scalar.nc: \${model}1m_scalar.nc  # level -2
-          ${runid}_1m_*[0-9]_*[0-9]*_grid_t.nc: \${model}1m_grid_t.nc  # level -2
-          ${runid}_1m_*[0-9]_*[0-9]*_grid_u.nc: \${model}1m_grid_u.nc  # level -2
-          ${runid}_1m_*[0-9]_*[0-9]*_grid_v.nc: \${model}1m_grid_v.nc  # level -2
-          ${runid}_1m_*[0-9]_*[0-9]*_grid_w.nc: \${model}1m_grid_w.nc  # level -2
-          ${runid}_1d_*[0-9]_*[0-9]*_grid_t.nc: \${model}1d_grid_t.nc  # level -1
+          ${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc: \${model}1m_grid_t.nc  # level -2
+          ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc: \${model}1m_grid_u.nc  # level -2
+          ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc: \${model}1m_grid_v.nc  # level -2
+          ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc: \${model}1m_grid_w.nc  # level -2
+          ${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc: \${model}1d_grid_t.nc  # level -1
           ${runid}_1ts_*[0-9]_*[0-9]*_cfg.nc:   \${model}1ts_cfg.nc    # level -1
           # begin file_def_nemo-ice.xml files
           ${runid}_1m_*[0-9]_*[0-9]*_icemod.nc: \${model}1m_icemod.nc  # level -2
