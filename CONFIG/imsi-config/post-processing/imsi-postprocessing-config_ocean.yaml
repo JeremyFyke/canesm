@@ -25,7 +25,7 @@ post-processing:
         # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         # Order of files should match order in file_def_nemo*.xml
         canesm_dump_histRS_suffix_list_ocean:
-          - nemors+months_rs
+          - nemors+last_month_in_year
         # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_ocean:
           - $canesm_dump_histRS_suffix_list_ocean

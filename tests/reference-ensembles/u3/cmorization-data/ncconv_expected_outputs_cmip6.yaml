@@ -1,0 +1,127 @@
+amip:
+  AERmon:
+    minimum: 22
+  AERmonZ:
+    minimum: 5
+  Amon:
+    minimum: 48
+  CFmon:
+    minimum: 1
+  Emon:
+    minimum: 26
+  EmonZ:
+    minimum: 5
+  fx:
+    minimum: 5
+  LImon:
+    minimum: 6
+  Lmon:
+    minimum: 33
+
+esm-pic:
+  AERmon:
+    minimum: 22
+  AERmonZ:
+    minimum: 5
+  Amon:
+    minimum: 48
+  CFmon:
+    minimum: 1
+  Emon:
+    minimum: 26
+  EmonZ:
+    minimum: 5
+  fx:
+    minimum: 5
+  LImon:
+    minimum: 6
+  Lmon:
+    minimum: 33
+  Oday:
+    minimum: 2
+  Ofx:
+    minimum: 4
+  Omon:
+    minimum: 40
+  Oyr:
+    minimum: 9
+  SIday:
+    minimum: 1
+  SImon:
+    minimum: 16
+
+hist:
+  AERmon:
+    minimum: 22
+  AERmonZ:
+    minimum: 5
+  Amon:
+    minimum: 48
+  CFmon:
+    minimum: 1
+  Emon:
+    minimum: 26
+  EmonZ:
+    minimum: 5
+  fx:
+    minimum: 5
+  LImon:
+    minimum: 6
+  Lmon:
+    minimum: 33
+  Oday:
+    minimum: 2
+  Ofx:
+    minimum: 4
+  Omon:
+    minimum: 40
+  Oyr:
+    minimum: 9
+  SIday:
+    minimum: 1
+  SImon:
+    minimum: 16
+
+pic:
+  AERmon:
+    minimum: 22
+  AERmonZ:
+    minimum: 5
+  Amon:
+    minimum: 48
+  CFmon:
+    minimum: 1
+  Emon:
+    minimum: 26
+  EmonZ:
+    minimum: 5
+  fx:
+    minimum: 5
+  LImon:
+    minimum: 6
+  Lmon:
+    minimum: 33
+  Oday:
+    minimum: 2
+  Ofx:
+    minimum: 4
+  Omon:
+    minimum: 40
+  Oyr:
+    minimum: 9
+  SIday:
+    minimum: 1
+  SImon:
+    minimum: 16
+
+omip1:
+  Oday:
+    minimum: 2
+  Ofx:
+    minimum: 4
+  Omon:
+    minimum: 28
+  SIday:
+    minimum: 1
+  SImon:
+    minimum: 15
