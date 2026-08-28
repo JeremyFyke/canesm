@@ -8,16 +8,14 @@ echo "#################### Start NEMO pre-processing #################"
 if [[ "$ocean_from_initialization" == "on" ]] && [[ "$inner_loop_start_date" == "$run_start_date" ]]; then
     ln_rstart=.false.
     ln_rsttr=.false.
-    nn_istate=1
     nemo_from_rest="on"
 else
     ln_rstart=.true.
     ln_tsd_init=.false.
     ln_rsttr=.true.
-    nn_istate=0
     nemo_from_rest="off"
 fi
-mod_nl namelist_cfg ln_rstart nn_istate
+mod_nl namelist_cfg ln_rstart 
 if [ -e namelist_top_cfg ]; then
     # we don't use the top file in AMIP + SAS mode
     mod_nl namelist_top_cfg ln_rsttr
@@ -35,17 +33,18 @@ if [[ "$nemo_from_rest" == "off" ]]; then
     else
         >&2 echo "No nemo restart available!" 
     fi
-    cp -Lr ${restart_dir}/*restart*.nc .
 
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Determine restart prefix and apply to nemo namelist
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # check untiled pattern
+    cd $restart_dir
     rs_files=$(ls -1 *[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_restart.nc || :)
     
-    # if non found check tiled pattern
+    # if none found check tiled pattern
     [[ -z "$rs_files" ]] && rs_files=$(ls -1 *[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_restart_[0-9][0-9][0-9][0-9].nc || :)
     [[ -z "$rs_files" ]] && { >&2 echo "Failed to find any restart files!"; exit 1; }
+    cd -
 
     # get the prefix
     #   echo filelist | get first entry in list | using '_' as the deliminter, get first two fields, joined
@@ -53,14 +52,23 @@ if [[ "$nemo_from_rest" == "off" ]]; then
     #       rs_prefix=EXP1_00000008
     rs_prefix=$(echo $rs_files | cut -d' ' -f1 | cut -d'_' -f1-2)
 
+    # NEMO doesn't like compressed restart files (originate when `with_nc_compress>0`)
+    # convert rebuilt files to 64-bit offset just in case (tiled restarts unaffected)
+    if [[ "$restart_dir" == "NEMORS_IN" ]] && [[ "$(ncdump -k NEMORS_IN/${rs_prefix}_restart.nc)" != "64-bit offset" ]] ; then
+      for rst in {restart,restart_ice,restart_trc} ; do
+        ncks -6 NEMORS_IN/${rs_prefix}_${rst}.nc ${rs_prefix}_${rst}.nc
+      done
+      restart_dir="."
+    fi
+
     # apply to namelists so nemo picks up the right restart files
-    cn_ocerst_in=${rs_prefix}_restart
-    cn_icerst_in=${rs_prefix}_restart_ice
-    mod_nl namelist_cfg cn_ocerst_in
-    mod_nl namelist_ice_cfg cn_icerst_in
+    cn_ocerst_in=${rs_prefix}_restart ; cn_ocerst_indir=$restart_dir
+    cn_icerst_in=${rs_prefix}_restart_ice ; cn_icerst_indir=$restart_dir
+    mod_nl namelist_cfg cn_ocerst_in cn_ocerst_indir
+    mod_nl namelist_ice_cfg cn_icerst_in cn_icerst_indir
     if (( USE_SAS == 0 )); then
-        cn_trcrst_in=${rs_prefix}_restart_trc
-        mod_nl namelist_top_cfg cn_trcrst_in
+        cn_trcrst_in=${rs_prefix}_restart_trc ; cn_trcrst_indir=$restart_dir
+        mod_nl namelist_top_cfg cn_trcrst_in cn_trcrst_indir
     fi
 fi
 

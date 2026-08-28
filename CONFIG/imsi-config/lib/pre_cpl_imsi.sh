@@ -14,24 +14,21 @@ mod_nl nl_coupler_par cpl_use_initial_conditions
 
 # process restart if necessary
 if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
-    rm -f cpl_restart.nc
-    cp CPLRS_IN/cpl_restart.nc cpl_restart.nc
-
-    # check if river routing is running
-    # NOTE: this could be avoided if we make assuptions about filenaming in the
-    #   the coupler restart
-    cancpl_river_route=$( get_namelist_var cpl_river_route nl_coupler_par )
-    if [[ "$cancpl_river_route" == ".true." ]]; then
-        # get the river restart file
-        rm -f cpl_river_restart.nc
-        cp CPLRS_IN/cpl_river_restart.nc cpl_river_restart.nc
-    fi
 
     # get the .RH traceroute from ESMF for the remaping
     cancpl_routehandle=$( get_namelist_var use_routehandle_files nl_coupler_par )
     if [[ "$cancpl_routehandle" == ".true." ]]; then
         # get the river restart file
-        cp CPLRS_IN/*.RH ./
+        for rhf in CPLRS_IN/*.RH ; do
+          ln -sf $rhf $(basename ${rhf})
+        done
+    fi
+else
+# create any necessary directory for cpl_rs_file_name_in (file is created by the coupler if not provided)
+    cpl_rs_file_name_in=$( get_namelist_var cpl_rs_file_name_in nl_coupler_par )
+    cpl_dir_in=$(dirname $cpl_rs_file_name_in)
+    if [[ "${cpl_dir_in}" != "." ]] ; then
+      mkdir -p $cpl_dir_in
     fi
 fi
 
