@@ -26,7 +26,7 @@ if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
     if [[ "$cancpl_routehandle" == ".true." ]]; then
         # get the river restart file
         for rhf in CPLRS_IN/*.RH ; do
-          ln -sf $PWD/$rhf ${prep_config_dir}/${rhf}
+          ln -sf $PWD/$rhf ${prep_config_dir}/$(basename ${rhf})
         done
     fi
 else

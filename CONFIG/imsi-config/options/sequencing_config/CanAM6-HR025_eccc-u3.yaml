@@ -16,11 +16,14 @@ sequencing:
           memory: 2048GB
           wallclock: '180'
           processors: '1024'
+      convert_agcm_data_format:
+        resources:
+          memory: 60GB
       regrid_fst2nc:
         resources:
-          memory: 144GB
+          memory: 288GB
           processors: '48'
-          wallclock: '120'
+          wallclock: '150'
       agcm_runtime_diag:
         resources:
           memory: 80GB
