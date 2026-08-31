@@ -9,7 +9,6 @@ post-processing:
       canesm_nemo_rbld1st_save_hist: '0'
       with_nemo_diag: 1  # run with CMIP6 NEMO diagnostics (with_rbld_nemo must be 1)
       nemo_calc_diag: 1  # to have the calcualtion of the diagnostics in `nemo_diag` done
-      nemo_data_si_nomask: ukrr_nemo4_eorca1_si_nomask.nc # required in nemo_diag_carbon when output_level>0
       nemo_basin_cmip6: urgs_eorca1_basin_cmip6_v3.nc  # required in canesm_nemo_split.sh, and whence for the RTD
       with_nemo_bgc_diag: 0     # offline biogeochemical diagnostics will be calculated
       with_nemo_time_series: 1  # include creation of Ocean time series files

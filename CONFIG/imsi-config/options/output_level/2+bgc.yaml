@@ -32,7 +32,6 @@ postproc:
   nemo_diagnostics:
     output_level: 2 #NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
     nemo_calc_diag: 1
-    nemo_data_si_nomask: ukrr_nemo4_eorca1_si_nomask.nc
   file_handling:
     lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
       # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist. Order of files should match order in file_def_nemo*.xml
