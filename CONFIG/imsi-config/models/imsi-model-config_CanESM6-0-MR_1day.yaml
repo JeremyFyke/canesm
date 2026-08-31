@@ -1,0 +1,23 @@
+models:
+  CanESM6-0-MR_1day:
+    source_id: CanESM6-0-MR
+    variant_id: r1i1p1f1
+    short_name: canesm6-0-MR_1day
+    inherits_from:
+      - CanESM6-0-MR_p1
+    description: Canadian Earth System Model version 6
+    Scientifically_validated: 'False'
+    repository_tag: v6.0.0
+    postproc_profile: postproc_1day
+    components:
+      CanNEMO:
+        config: CCC_CanCPL_eORCA1_ICE_1DAY
+        config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_1DAY/EXPREF
+        directory_packing:
+          NEMO_OUTPUT: \${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc
+             \${runid}_1d_*[0-9]_*[0-9]*_grid_U.nc
+             \${runid}_1d_*[0-9]_*[0-9]*_grid_V.nc
+             \${runid}_1d_*[0-9]_*[0-9]*_grid_W.nc
+             \${runid}_1d_*[0-9]_*[0-9]*_icemod.nc
+             \${runid}_1d_*[0-9]_*[0-9]*_scalar.nc
+             \${runid}_1ts_*[0-9]_*[0-9]*_cfg.nc

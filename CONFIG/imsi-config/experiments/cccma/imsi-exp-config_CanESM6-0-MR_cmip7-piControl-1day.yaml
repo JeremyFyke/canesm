@@ -1,0 +1,8 @@
+experiments:
+  CanESM6-0-MR_cmip7-piControl-1day:
+    description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Needs forcing updates for CMIP7'
+    inherits_from: 'CanESM6-0-MR_cmip7-piControl'
+    start_time: '4487-01-01'
+    end_time: '4487-01-01'
+    supported_models:
+      - CanESM6-0-MR_1day
