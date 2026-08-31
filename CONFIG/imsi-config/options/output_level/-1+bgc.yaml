@@ -24,8 +24,7 @@ postproc:
     nemo_calc_diag: 0
   file_handling:
     lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
-      # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
-      # Order of files should match order in file_def_nemo*.xml
+      # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist. Order of files should match order in file_def_nemo*.xml
       canesm_dump_hist_suffix_list_ocean:
         # begin file_def_nemo-oce.xml files
         - 1m_scalar.nc+months_gs  # level -2
@@ -43,7 +42,7 @@ postproc:
         # begin other files
         - mesh_mask.nc+months_gs  
         - domain_cfg.nc+months_gs
-      # Nemo offline diag & hist suffixes for timeseries splitting
+      # Nemo offline diag & hist suffixes for timeseries splitting. Order of files should match order in file_def_nemo*.xml
       nemo_diag_file_suffix_list:
         # begin file_def_nemo-oce.xml files
         - 1m_scalar  # level -2
@@ -60,7 +59,7 @@ postproc:
         - 1m_diad_t  # level -2
       nemo_diag_file_1y_suffix_list:
         - ''
-      # indicates history file suffixes to remove after diagnostics are done
+      # indicates history file suffixes to remove after diagnostics are done. Order of files should match order in file_def_nemo*.xml
       mdeleteHIST_suffix_list_ocean:
         # begin file_def_nemo-oce.xml files
         - 1m_scalar.nc  # level -2

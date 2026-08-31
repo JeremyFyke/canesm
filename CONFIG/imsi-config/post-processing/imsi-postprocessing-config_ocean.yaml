@@ -3,7 +3,7 @@ post-processing:
   postproc_ocean:
     inherits_from: postproc_common
     nemo_diagnostics:
-      output_level: -1  # NEMO output fields priority levels (-4 = none, -3 = CCCma essential, -2 = RTD only, -1 = CCCma fast, 0 = CMIP7 CORE, 1 = CMIP7 HIGH, 2 = CMIP7 MEDIUM, 3 = CMIP7 LOW )
+      output_level: 0  # NEMO output fields priority levels (-2 = RTD only, -1 = CCCma fast, 0 = CMIP7 CORE, 1 = CMIP7 HIGH, 2 = CMIP7 MEDIUM, 3 = CMIP7 LOW )
       with_rbld_nemo: 1  # with_rbld_nemo = 1 means to rebuild the nemo tiles, 0 means do not rebuild the nemo tiles
       canesm_nemo_rbld_save_hist: '1'
       canesm_nemo_rbld1st_save_hist: '0'
@@ -23,13 +23,12 @@ post-processing:
     file_handling:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
         # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
-        # Order of files should match order in file_def_nemo*.xml
         canesm_dump_histRS_suffix_list_ocean:
           - nemors+last_month_in_year
         # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_ocean:
           - $canesm_dump_histRS_suffix_list_ocean
-        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist. Order of files should match order in file_def_nemo*.xml
         canesm_dump_hist_suffix_list_ocean:
           # begin file_def_nemo-oce.xml files
           - 1m_scalar.nc+months_gs  # level -2
@@ -41,19 +40,20 @@ post-processing:
           - 1ts_cfg.nc+months_gs    # level -1
           # begin file_def_nemo-ice.xml files
           - 1m_icemod.nc+months_gs  # level -2
+          - 1d_icemod.nc+months_gs  # level 0
           # begin file_def_nemo-cmoc.xml files
           - 1m_btrc_t.nc+months_gs  # level -2
           - 1m_diad_t.nc+months_gs  # level -2
           # begin other files
           - mesh_mask.nc+months_gs  
           - domain_cfg.nc+months_gs
-        # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist. Order of files should match order in file_def_nemo*.xml
         canesm_dump_diag_suffix_list_ocean:
           - ''
         # Nemo hist file suffixes and freqs for rebuilding from tiles (none, rebuilt in XIOS)
         nemo_rbld_hist_file_suffix_list:
           - ''
-        # Nemo offline diag & hist suffixes for timeseries splitting
+        # Nemo offline diag & hist suffixes for timeseries splitting. Order of files should match order in file_def_nemo*.xml
         nemo_diag_file_suffix_list:
           # begin file_def_nemo-oce.xml files
           - 1m_scalar  # level -2
@@ -65,12 +65,13 @@ post-processing:
           - 1ts_cfg    # level -1
           # begin file_def_nemo-ice.xml files
           - 1m_icemod  # level -2
+          - 1d_icemod  # level 0
           # begin file_def_nemo-cmoc.xml files
           - 1m_btrc_t  # level -2
           - 1m_diad_t  # level -2
         nemo_diag_file_1y_suffix_list:
           - ''
-        # indicates history file suffixes to remove after diagnostics are done
+        # indicates history file suffixes to remove after diagnostics are done. Order of files should match order in file_def_nemo*.xml
         mdeleteHIST_suffix_list_ocean:
           # begin file_def_nemo-oce.xml files
           - 1m_scalar.nc  # level -2
@@ -82,11 +83,12 @@ post-processing:
           - 1ts_cfg.nc    # level -1
           # begin file_def_nemo-ice.xml files
           - 1m_icemod.nc  # level -2
+          - 1d_icemod.nc  # level 0
           # begin file_def_nemo-cmoc.xml files
           - 1m_btrc_t.nc  # level -2
           - 1m_diad_t.nc  # level -2
           # begin other files
-          - mesh_mask  
+          - mesh_mask
           - mesh_mask.nc
           - domain_cfg.nc
         # indicates restart file suffixes to remove after diagnostics are done
