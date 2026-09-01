@@ -1,9 +1,0 @@
-machines:
-  ppp5:
-    inherits_from: underhill
-    nodename_regex: ppp5.*
-    default_sequencing_suffix: hall5
-    resources:
-      cores_per_node: 80
-      mem_per_node: 512GB
-      max_mem_per_node: 187GB
