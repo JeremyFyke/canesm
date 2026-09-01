@@ -117,17 +117,17 @@ references can be found in the :ref:`component-documentation` section.
 
 **CanAM**
 
-* Cole et al. (in prep.)
+* `Cole et al. (2023) <https://gmd.copernicus.org/articles/16/5427/2023/>`_
 
 * `von Salzen et al. (2013) <https://doi.org/10.1080/07055900.2012.755610>`_
-
 
 **CLASS / CTEM**
 
 * `Arora and Scinocca (2016) <https://doi.org/10.5194/gmd-9-2357-2016>`_
 
 **CanNEMO, CMOC and CanOE**
-* `Christian et al. (preprint) <https://gmd.copernicus.org/preprints/gmd-2021-327/>`_
+
+* `Christian et al. (2022) <https://gmd.copernicus.org/articles/15/4393/2022/>`_
 
 * `Christian et al. (2010) <https://doi.org/10.1029/2008JG000920>`_
 
