@@ -1,8 +1,0 @@
-models:
-  canesm53_phy51c_p2:
-    source_id: CanESM5-3
-    variant_id: r1i1p2f1
-    short_name: canesm53_phy51c_p2
-    inherits_from:
-    - canesm53_phy51c_p1
-    - canam53_phy51c_p2

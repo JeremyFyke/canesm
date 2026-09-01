@@ -1,4 +1,0 @@
-machines:
-  hpcr-vis:
-    inherits_from: robert
-    nodename_regex: hpcr.*-vis
