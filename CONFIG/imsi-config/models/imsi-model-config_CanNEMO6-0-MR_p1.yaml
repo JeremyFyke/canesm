@@ -84,6 +84,7 @@ models:
           ${runid}_1ts_*[0-9]_*[0-9]*_cfg.nc:   \${model}1ts_cfg.nc    # level -1
           # begin file_def_nemo-ice.xml files
           ${runid}_1m_*[0-9]_*[0-9]*_icemod.nc: \${model}1m_icemod.nc  # level -2
+          ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: \${model}1d_icemod.nc  # level 0
           # begin other files
           mesh_mask: \${model}mesh_mask
           tiled_nemors: \${model_rs}tiled_nemors
