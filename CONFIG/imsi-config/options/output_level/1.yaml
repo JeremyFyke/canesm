@@ -26,7 +26,7 @@ components:
       domain_cfg.nc: ${model}domain_cfg.nc
 postproc:
   nemo_diagnostics:
-    output_level: 1 #NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
+    output_level: 1
     nemo_calc_diag: 1
   file_handling:
     lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
@@ -74,9 +74,6 @@ postproc:
         # begin file_def_nemo-ice.xml files
         - 1m_icemod  # level -2
         - 1d_icemod  # level 0
-        # begin file_def_nemo-cmoc.xml files
-        - 1m_btrc_t  # level -2
-        - 1m_diad_t  # level -2
       nemo_diag_file_1y_suffix_list:
         # begin file_def_nemo-oce.xml files
         - 1y_grid_t  # level 1
