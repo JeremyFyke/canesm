@@ -31,7 +31,7 @@ access_log_file="${call_dir}/.save_restarts_$$_access.log"
 while getopts h opt; do
     case $opt in
         h) echo "$Usage"; exit 0;;
-        *) echo "$Usage"; exit 1;;
+        *) echo "$Usage" >&2; exit 1;;
     esac
 done
 shift $(( OPTIND - 1 ))
@@ -46,12 +46,12 @@ for arg in "$@"; do
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
                 config_file) config_file="$val" ;; # file containing high level config settings
-                          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+                          *) echo "Invalid command line arg --> $arg <--" >&2; exit 1 ;;
             esac ;;
-          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+          *) echo "Invalid command line arg --> $arg <--" >&2; exit 1 ;;
     esac
 done
-[[ -z $config_file ]] && { echo "save_restart_files needs to know the config file"; exit 1;}
+[[ -z $config_file ]] && { echo "save_restart_files needs to know the config file" >&2; exit 1;}
 source ${config_file}
 
 # get useful shell functions

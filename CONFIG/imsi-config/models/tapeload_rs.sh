@@ -30,7 +30,7 @@ access_log_file="${call_dir}/.tapeload_rs_$$_access.log"
 while getopts h opt; do
     case $opt in
         h) echo "$Usage"; exit 0;;
-        *) echo "$Usage"; exit 1;;
+        *) echo "$Usage" >&2; exit 1;;
     esac
 done
 shift $(( OPTIND - 1 ))
@@ -45,12 +45,12 @@ for arg in "$@"; do
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
                 config_file) config_file="$val" ;; # file containing high level config settings
-                          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+                          *) echo "Invalid command line arg --> $arg <--" >&2; exit 1 ;;
             esac ;;
-          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+          *) echo "Invalid command line arg --> $arg <--" >&2; exit 1 ;;
     esac
 done
-[[ -z $config_file ]] && { echo "tapeload_rs needs to know the config file"; exit 1;}
+[[ -z $config_file ]] && { echo "tapeload_rs needs to know the config file" >&2; exit 1;}
 source ${config_file}
 
 # get useful shell functions
@@ -178,7 +178,7 @@ if [[ $hpcarchive == "" ]] ; then
   echo "Try another prefix: $hpcarchive_pfx"
   hpcarchive=$(hpcarchive -p $archive_class $archive_user_arg -L -x -s -c "^$hpcarchive_pfx" | grep $hpcarchive_pfx | head -1)
   if [[ $hpcarchive == "" ]] ; then
-    echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!"
+    echo "ERROR: no HPC archive is found with this prefix: $hpcarchive_pfx!" >&2
     exit 1
   fi
 fi

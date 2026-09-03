@@ -9,6 +9,7 @@ experiments:
     inherits_from: ''
     start_time: '2003'
     end_time: '2008'
+    production_staged_checks: 0 # 1: stage a production run  or  0: don't
     parent_runid: c6a1-amip-dyn-init
     parent_branch_time: 2002_m12
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
@@ -37,7 +38,7 @@ experiments:
             phys_options:
               with_solvar: .true.
             phys_parm:
-              pp_rdm_num_pert: 6
+              pp_rdm_num_pert: 20
             freq_cfgs:
               isbeg: 86400
           classic_settings:
@@ -48,6 +49,7 @@ experiments:
           gem_settings.nml:
             out:
               Out3_postproc_fact: 120
+              Out3_close_interval_S: 6h
             canam_gem_cfgs:
               cplocn_l: .false.
               amip_bc_hint: 'linear'
@@ -62,7 +64,6 @@ experiments:
           aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
           albedo_table: albtable_snow_ghg
           amip_bc_inputs: sst_sic_sicn_cmip6_hist_001-atm-ll100-z0-20260610-\${job_start_YYYY}.fst
-            #gemdyn_init_file: era5_6hr_\${job_start_YYYY}0101.rpn
           gemdyn_init_file: mam_961w_init_dyn.\${job_start_YYYY}0101.fst
           landcover_inputs: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_\${job_start_YYYY}.fst
           landcover_inputs_next_year: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_$(( job_start_YYYY + 1 )).fst
