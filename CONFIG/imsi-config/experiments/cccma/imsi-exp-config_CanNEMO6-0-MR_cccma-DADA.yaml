@@ -65,6 +65,8 @@ experiments:
           data_1m_salinity.nc: dada_ic_ts.nc na
           ice_restart.nc: dada_ic_ice.nc na
           dada_ic_template.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
+          dada_parent_mask.nc: eorca1_meshmask_eorca1v2.2x_v4.2_closea.nc
+          dada_child_mask.nc: eorca1_meshmask_eorca1v2.2x_v4.2_closea.nc
           humi_yCurrentYear.nc: humi_dada_y\${forcing_year}.nc
           humi_yNextYear.nc: humi_dada_y\${forcing_year_plus1}.nc na
           humi_yPrevYear.nc: humi_dada_y\${forcing_year_minus1}.nc na
