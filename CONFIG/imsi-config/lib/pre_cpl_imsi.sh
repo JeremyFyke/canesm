@@ -25,8 +25,10 @@ if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
     cancpl_routehandle=$( get_namelist_var use_routehandle_files nl_coupler_par )
     if [[ "$cancpl_routehandle" == ".true." ]]; then
         for rhf in CPLRS_IN/*.RH ; do
-         # ln -sf $PWD/$rhf ${prep_config_dir}/$(basename ${rhf})
-          cp $PWD/$rhf ${prep_config_dir}/ # it needs to be "cp" so it is stored in the cplrs bundle for next year??
+          if [ -f $rhf ] ; then
+            # ln -sf $PWD/$rhf ${prep_config_dir}/$(basename ${rhf})
+            cp $PWD/$rhf ${prep_config_dir}/ # it needs to be "cp" so it is stored in the cplrs bundle for next year??
+          fi
         done
     fi
 else
