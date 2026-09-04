@@ -17,6 +17,7 @@ experiments:
     ocean_from_initialization: 'on'
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
+    postproc_profile: postproc_amip
     supported_models:
       - CanAM6-0-MR_p1
       - CanAM6-0-MR-phy51c_p1

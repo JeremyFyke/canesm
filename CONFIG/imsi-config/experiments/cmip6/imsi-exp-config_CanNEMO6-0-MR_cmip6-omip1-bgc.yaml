@@ -2,6 +2,7 @@ experiments:
   CanNEMO6-0-MR_cmip6-omip1-bgc:
     description: 'CCCma omip1 experiment for CanESM6, medium resolution, with 5.3 atmospheric physics. BGC models CMOC and CANOE are available/functional but not yet validated.'
     inherits_from: 'CanNEMO6-0-MR_cmip6-omip1'
+    postproc_profile: postproc_omip-bgc
     supported_models:
       - CanNEMO6-0-MR_p1-CMOC
       - CanNEMO6-0-MR_p1-CANOE

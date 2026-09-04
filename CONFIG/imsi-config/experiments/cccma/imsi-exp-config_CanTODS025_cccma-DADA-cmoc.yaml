@@ -4,6 +4,7 @@ experiments:
     experiment_id: 'cccma-dada-cmoc'
     inherits_from: 'CanTODS025_cccma-DADA'
     start_time: '1501'
+    postproc_profile: postproc_omip-bgc
     supported_models:
       - CanTODS025_p1-CMOC
     components:

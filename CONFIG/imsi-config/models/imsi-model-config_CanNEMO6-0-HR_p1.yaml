@@ -7,7 +7,7 @@ models:
     description: CanNEMO Ocean Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
-    postproc_profile: postproc_omip
+    postproc_profile: postproc_omip-cmip7
     components:
       CanNEMO:
         config: CCC_eORCA025_ICE                             # ocean only setting 

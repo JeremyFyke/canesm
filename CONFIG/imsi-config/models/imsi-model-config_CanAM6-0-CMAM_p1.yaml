@@ -7,7 +7,7 @@ models:
     description: Canadian Atmospheric Model version 6 for the Middle Atmosphere
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
-    postproc_profile: postproc_cmam_amip
+    postproc_profile: postproc_cmam_amip-cmip7
     USE_CANAM: 1      # should compiler build canam?
     components:
       CanAM:

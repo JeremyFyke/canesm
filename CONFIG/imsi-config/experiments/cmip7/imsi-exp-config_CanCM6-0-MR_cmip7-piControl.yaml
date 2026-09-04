@@ -9,6 +9,5 @@ experiments:
     ocean_from_initialization: 'on'
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
-    postproc_profile: postproc_cm-cmip7
     supported_models:
       - CanCM6-0-MR_p1
