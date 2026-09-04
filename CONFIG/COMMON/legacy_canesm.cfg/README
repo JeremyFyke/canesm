@@ -1,0 +1,6 @@
+This folder, `CONFIG/COMMON/legacy_canesm.cfg/`, contains the configuration files used in the legacy system `setup-canesm`. 
+- canesm.cfg.AMIP was in CONFIG/AMIP/canesm.cfg 
+- canesm.cfg.ESM was in CONFIG/ESM/canesm.cfg 
+- canesm.cfg.OMIP was in CONFIG/OMIP/canesm.cfg 
+
+Those files contains useful comments and are kept are for documentation purpose only. They are meant the be temporary and they can be removed when proper documentation are in place.

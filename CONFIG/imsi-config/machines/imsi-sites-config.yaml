@@ -1,10 +1,4 @@
 sites:
-  eccc-u2-hall5:
-  - underhill
-  - ppp5
-  eccc-u2-hall6:
-    - robert
-    - ppp6
   eccc-u3-hall7:
     - moira
     - ppp7
