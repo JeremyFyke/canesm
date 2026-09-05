@@ -6,3 +6,5 @@ experiments:
     end_time: '4487-01-01'
     supported_models:
       - CanCM6-0-MR_1day
+    postproc_profile: postproc_1day
+

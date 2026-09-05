@@ -1,6 +1,6 @@
 models:
   CanCM6-0-MR_1day:
-    source_id: CanCM6-0-MR
+    source_id: CanESM6-0-MR
     variant_id: r1i1p1f1
     short_name: cancm6-0-MR_1day
     inherits_from:
