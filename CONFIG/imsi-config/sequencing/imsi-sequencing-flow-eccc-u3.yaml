@@ -58,6 +58,7 @@ sequencing:
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
 
     canesm_two_job_flow-hall8:
@@ -116,6 +117,7 @@ sequencing:
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
         amip_pooling: *ppp8_resources
         amip_plotmix: *ppp8_resources
@@ -172,6 +174,7 @@ sequencing:
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
 
     cannemo_dada_split_job_flow-hall8:
@@ -199,6 +202,7 @@ sequencing:
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
 
     canesm_split_job_flow-hall7:
@@ -233,6 +237,7 @@ sequencing:
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources
 
     canesm_two_job_flow-hall7:
@@ -285,6 +290,7 @@ sequencing:
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources
         amip_pooling: *ppp7_resources
         amip_plotmix: *ppp7_resources
@@ -337,6 +343,7 @@ sequencing:
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources
 
     cannemo_dada_split_job_flow-hall7:
@@ -364,4 +371,5 @@ sequencing:
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources
