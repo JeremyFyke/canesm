@@ -2,6 +2,7 @@
 experiment:
   production_staged_checks: 0
 postproc:
+  wait_when_postproc_trailing: 0
   netcdf_conversion:
     override_source_id: '${source_id}-${runid}'
     override_activity_id: 'CCCma'

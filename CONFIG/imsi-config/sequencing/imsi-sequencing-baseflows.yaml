@@ -144,7 +144,7 @@ sequencing:
         clean_run_files:
           resources:
             memory: 2GB
-            wallclock: '60'
+            wallclock: '360'
             nodes: ''
             processors: '1'
             mpiprocs: ''

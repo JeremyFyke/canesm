@@ -2,7 +2,8 @@ post-processing:
   postproc_common:
     inherits_from: ''
     with_postprocessing: 1
-    stop_when_postproc_fails: 1
+    stop_when_postproc_fails: 1         # When this is enabled (=0), the model_loop will bail if any failure in the postproc is detected
+    wait_when_postproc_trailing: 0      # Number of loops "clean_run_files" can be trailing  before the task "clean_loop_files" of model_loop will wait (=0 to deactivate)
     float1: 'on'
     netcdf_conversion:
       with_netcdf_conv: '1'             # whether or not to run cmorization
