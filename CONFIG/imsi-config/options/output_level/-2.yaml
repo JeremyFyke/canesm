@@ -7,8 +7,11 @@ components:
       ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc: ${model}1m_grid_u.nc  # level -2
       ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc: ${model}1m_grid_v.nc  # level -2
       ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc: ${model}1m_grid_w.nc  # level -2
+      ${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc: ${model}1d_grid_t.nc || true  # level -1. `|| true` is a hack to "remove" this line; the `save` command for this file will fail, but the script will continue.
+      ${runid}_1ts_*[0-9]_*[0-9]*_cfg.nc:   ${model}1ts_cfg.nc   || true  # level -1. `|| true` is a hack to "remove" this line; the `save` command for this file will fail, but the script will continue.
       # begin file_def_nemo-ice.xml files
       ${runid}_1m_*[0-9]_*[0-9]*_icemod.nc: ${model}1m_icemod.nc  # level -2
+      ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: ${model}1d_icemod.nc || true # level 0. `|| true` is a hack to "remove" this line; the `save` command for this file will fail, but the script will continue.
       # begin other files
       mesh_mask: ${model}mesh_mask
       tiled_nemors: ${model_rs}tiled_nemors
