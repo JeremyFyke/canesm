@@ -3,66 +3,20 @@ experiments:
     description: 'CCCma CanTODS experiment with 1/4-degree ocean on modified eORCA025 grid (boundaries at 32N in the Pacific and 26N in the Atlantic). Ocean-only simulation with atmospheric forcing boundary conditions from an existing CanESM run. CMOC is activated.'
     experiment_id: 'cccma-dada-cmoc'
     inherits_from: 'CanTODS025_cccma-DADA'
-    start_time: '1501'
     supported_models:
       - CanTODS025_p1-CMOC
     postproc_profile: postproc_omip-bgc
     components:
       CanNEMO:
-    #     namelists:
-    #       namelist_ice_cfg:
-    #         namini:
-    #           nn_iceini_file: 0
-    #       namelist_cfg:
-    #         namsbc:
-    #           nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
-    #         namsbc_ssr:
-    #           ln_rnf_depth: .true.
-    #         namsbc_rnf:
-    #           sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .true.    ,
-    #             .true. , ''yearly''  , '''', '''', '''''
         input_files:
-          # obc_atl_cantods025_yCurrentYear.nc: dada_obc_atl_y\${forcing_year}.nc
-          # obc_atl_cantods025_yNextYear.nc: dada_obc_atl_y\${forcing_year_plus1}.nc na
-          # obc_atl_cantods025_yPrevYear.nc: dada_obc_atl_y\${forcing_year_minus1}.nc na
-          # obc_pac_cantods025_yCurrentYear.nc: dada_obc_pac_y\${forcing_year}.nc
-          # obc_pac_cantods025_yNextYear.nc: dada_obc_pac_y\${forcing_year_plus1}.nc na
-          # obc_pac_cantods025_yPrevYear.nc: dada_obc_pac_y\${forcing_year_minus1}.nc na
-          # dada_bdy_pac.nc: joi_cantods025_bdy_P32N.nc
-          # dada_bdy_atl.nc: joi_cantods025_bdy_A26N.nc
           bdy_dta_trc_pac_yCurrentYear.nc: dada_obc_trc_pac_y\${forcing_year}.nc
           bdy_dta_trc_pac_yNextYear.nc: dada_obc_trc_pac_y\${forcing_year_plus1}.nc na
           bdy_dta_trc_pac_yPrevYear.nc: dada_obc_trc_pac_y\${forcing_year_minus1}.nc na
           bdy_dta_trc_atl_yCurrentYear.nc: dada_obc_trc_atl_y\${forcing_year}.nc
           bdy_dta_trc_atl_yNextYear.nc: dada_obc_trc_atl_y\${forcing_year_plus1}.nc na
           bdy_dta_trc_atl_yPrevYear.nc: dada_obc_trc_atl_y\${forcing_year_minus1}.nc na
-          #bdy_dta_trc_pac_yCurrentYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year}.nc
-          #bdy_dta_trc_pac_yNextYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year_plus1}.nc na
-          #bdy_dta_trc_pac_yPrevYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_P32N_CMOC_1m_y\${forcing_year_minus1}.nc na
-          #bdy_dta_trc_atl_yCurrentYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year}.nc
-          #bdy_dta_trc_atl_yNextYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year_plus1}.nc na
-          #bdy_dta_trc_atl_yPrevYear.nc: dada_obc_CanESM5_dcppAassim_domain_cfg_eORCA025_gbl_bdy_A26N_CMOC_1m_y\${forcing_year_minus1}.nc na
           data_trc_init_yCurrentYearm01.nc: dada_ic_trc_y\${run_start_year}m01.nc
           data_trc_init_yPrevYearm12.nc: dada_ic_trc_y$((run_start_year-1))m12.nc na
-          # data_DIC_init_yCurrentYearm01.nc: dada_ic_DIC_y\${run_start_year}m01.nc
-          # data_DIC_init_yPrevYearm12.nc: dada_ic_DIC_y$((run_start_year-1))m12.nc
-          # data_Alkalini_init_yCurrentYearm01.nc: dada_ic_Alkalini_y\${run_start_year}m01.nc
-          # data_Alkalini_init_yPrevYearm12.nc: dada_ic_Alkalini_y$((run_start_year-1))m12.nc
-          # data_NO3_init_yCurrentYearm01.nc: dada_ic_NO3_y\${run_start_year}m01.nc
-          # data_NO3_init_yPrevYearm12.nc: dada_ic_NO3_y$((run_start_year-1))m12.nc
-          # data_O2_init_yCurrentYearm01.nc: dada_ic_O2_y\${run_start_year}m01.nc
-          # data_O2_init_yPrevYearm12.nc: dada_ic_O2_y$((run_start_year-1))m12.nc
-          # data_POC_init_yCurrentYearm01.nc: dada_ic_POC_y\${run_start_year}m01.nc
-          # data_POC_init_yPrevYearm12.nc: dada_ic_POC_y$((run_start_year-1))m12.nc
-          # data_PHY_init_yCurrentYearm01.nc: dada_ic_PHY_y\${run_start_year}m01.nc
-          # data_PHY_init_yPrevYearm12.nc: dada_ic_PHY_y$((run_start_year-1))m12.nc
-          # data_ZOO_init_yCurrentYearm01.nc: dada_ic_ZOO_y\${run_start_year}m01.nc
-          # data_ZOO_init_yPrevYearm12.nc: dada_ic_ZOO_y$((run_start_year-1))m12.nc
-          # data_NCHL_init_yCurrentYearm01.nc: dada_ic_NCHL_y\${run_start_year}m01.nc
-          # data_NCHL_init_yPrevYearm12.nc: dada_ic_NCHL_y$((run_start_year-1))m12.nc
         forcing:
           atmos_forcing:
             dada_bgc_json: remap_canesm_cmocfromcmor_compensate.json
-            dada_ic_year: 1501
-            dada_year_offset: '1500'
-            iaf_year_offset: '1500'
