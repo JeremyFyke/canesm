@@ -13,7 +13,7 @@ experiments:
                 .false. , ''yearly''  , '''', '''', '''''
         input_files:
             dada_ic_template.nc: urdy_eorca025_omip1_ic.nc
-            dada_child_mask: eorca025_meshmask_v2.2_caspian_only_v4.2.nc
+            dada_child_mask.nc: eorca025_meshmask_v2.2_caspian_only_v4.2.nc
             weights_bil.nc: joi_weights_bil_canam-2-eorca025.nc
             weights_bic.nc: joi_weights_bic_canam-2-eorca025.nc
             tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc
