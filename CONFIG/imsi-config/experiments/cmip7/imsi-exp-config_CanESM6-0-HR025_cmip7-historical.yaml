@@ -12,7 +12,6 @@ experiments:
     ocean_from_initialization: 'off'
     coupler_from_initialization: 'off'
     agcm_from_initialization: 'off'
-    postproc_profile: postproc_esm-cfc-cmip7
     components:
       CanAM:
         namelists:
