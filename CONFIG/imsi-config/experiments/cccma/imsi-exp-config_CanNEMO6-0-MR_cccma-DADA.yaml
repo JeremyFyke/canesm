@@ -32,14 +32,14 @@ experiments:
                 .false. , ''yearly''  , '''' , ''Uwnd'', '''''
               sn_wndj: '''vwnd''     ,         3         , ''vas'',   .true.    ,
                 .false. , ''yearly''  , '''' , ''Vwnd'', '''''
-              sn_qlw: '''qlw''         ,        3         , ''rlds'',   .true.    ,
+              sn_qlw: '''qlw''         ,        6         , ''rlds'',   .true.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
               sn_snow: '''snow''        ,        3         , ''prsn''    ,   .true.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
-              sn_slp: '''slp''          ,          3        , ''ps''     ,    .true.    ,
+              sn_slp: '''slp''          ,          6        , ''psl''     ,    .true.    ,
                 .false. , ''yearly''  , ''''        , ''''           , '''' '
             namsbc_apr:
-              sn_apr: '''apr''          ,          3        , ''ps''     ,    .true.    ,
+              sn_apr: '''apr''          ,          6        , ''psl''     ,    .true.    ,
                 .false. , ''yearly''  , ''''        , ''''           , '''' '
             namsbc_ssr:
               ln_rnf_depth: .false.
