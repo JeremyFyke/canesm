@@ -24,11 +24,14 @@ post-processing:
       with_gcmpak: 1         # repack AGCM history files
       with_fst2cccma: 0
       with_time_series: 0    # include creation of AGCM time series files
+      with_canproc_diag: 0
+      with_canproc_rtd: 0
       agcm_diag_parallel: 0            # run AGCM diagnostic for all months in parallel
       nprocs_rebuild_agcm_tiles: '20'  # number of parallel processes in rebuild task
     nemo_diagnostics:
       output_level: 0    # NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
-      with_rbld_nemo: 0  # with_rbld_nemo = 1 means to rebuild the nemo tiles, 0 means do not rebuild the nemo tiles
+      with_rbld_nemo: 1  # with_rbld_nemo = 1 means to rebuild the nemo tiles, 0 means do not rebuild the nemo tiles
+      canesm_nemo_rbld_save_hist: '0'
       with_nemo_diag: 0  # run with CMIP6 NEMO diagnostics (with_rbld_nemo must be 1)
       nemo_calc_diag: 0  # to have the calcualtion of the diagnostics in `nemko_diag` done
       with_nemo_bgc_diag: 0     # offline biogeochemical diagnostics will be calculated

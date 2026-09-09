@@ -1,0 +1,16 @@
+experiments:
+  CanSIPS4-0-HR050_assim:
+    description: 'CanSIPSv4 assimilation experiment based on CMIP7 historical experiment, high resolution, with 5.3 atmospheric physics.'
+    inherits_from: 'CanESM6-0-HR050_cmip7-historical'
+    start_time: '1850'
+    end_time: '1851'
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
+    supported_models:
+      - CanESM6-0-HR050_p1
+    postproc_profile: postproc_cansips
+    components:
+      CanAM:
+        config: CanAM6_YY050_CanSIPS
+        config_dir: models/atm/CanAM6_YY050_CanSIPS

@@ -1,4 +1,7 @@
 postproc:
+  canam_diagnostics:
+    with_canproc_diag: 1
+    with_canproc_rtd: 1
   file_handling:
     lists:
       mdeleteHIST_suffix_list_agcm:
