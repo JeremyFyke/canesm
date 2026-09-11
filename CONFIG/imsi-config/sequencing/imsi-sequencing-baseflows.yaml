@@ -11,6 +11,14 @@ sequencing:
             wallclock: '180'
             processors: '560'
             ompthreads: ''
+        wait_model_loop:
+          resources:
+            memory: 1GB
+            wallclock: '360'
+            nodes: ''
+            processors: '1'
+            mpiprocs: ''
+            ompthreads: ''
         rebuild_agcm_tiles:
           depends_on: model_run
           resources:
@@ -144,7 +152,7 @@ sequencing:
         clean_run_files:
           resources:
             memory: 2GB
-            wallclock: '360'
+            wallclock: '60'
             nodes: ''
             processors: '1'
             mpiprocs: ''
@@ -184,6 +192,14 @@ sequencing:
             wallclock: '180'
             nodes: ''
             processors: '400'
+            mpiprocs: ''
+            ompthreads: ''
+        wait_model_loop:
+          resources:
+            memory: 1GB
+            wallclock: '360'
+            nodes: ''
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         rebuild_agcm_tiles:
@@ -330,6 +346,14 @@ sequencing:
             wallclock: '180'
             nodes: ''
             processors: '320'
+            mpiprocs: ''
+            ompthreads: ''
+        wait_model_loop:
+          resources:
+            memory: 1GB
+            wallclock: '360'
+            nodes: ''
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         rebuild_ocean_tiles:
