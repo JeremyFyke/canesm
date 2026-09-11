@@ -90,6 +90,7 @@ experiments:
           snow_yNextYear.nc: snow_dada_y\${forcing_year_plus1}.nc na
           snow_yPrevYear.nc: snow_dada_y\${forcing_year_minus1}.nc na
           sss_data.nc: sss_dada_y\${forcing_year}.nc
+          sst_data.nc: sst_dada_y\${forcing_year}.nc
           tair_yCurrentYear.nc: tair_dada_y\${forcing_year}.nc
           tair_yNextYear.nc: tair_dada_y\${forcing_year_plus1}.nc na
           tair_yPrevYear.nc: tair_dada_y\${forcing_year_minus1}.nc na
