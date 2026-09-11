@@ -32,7 +32,7 @@ experiments:
                 .false. , ''yearly''  , '''' , ''Uwnd'', '''''
               sn_wndj: '''vwnd''     ,         3         , ''vas'',   .true.    ,
                 .false. , ''yearly''  , '''' , ''Vwnd'', '''''
-              sn_qlw: '''qlw''         ,        6         , ''rlds'',   .true.    ,
+              sn_qlw: '''qlw''         ,        3         , ''rlds'',   .true.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
               sn_snow: '''snow''        ,        3         , ''prsn''    ,   .true.    ,
                 .false. , ''yearly''  , '''' , '''', '''''

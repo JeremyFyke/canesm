@@ -37,8 +37,8 @@ experiments:
               sn_cnf: '''runoff_mask.nc'',  0   , ''fout''     ,   .false.    , .true.  , ''yearly''  , '''', '''', '''''
               sn_dep_rnf: '''runoffs'' ,        0.  , ''rodepth''  ,   .false.    , .true.  , ''yearly''  , '''', '''', '''''
             namtsd:
-              sn_tem: '''data_1m_temperature'',  -12 , ''conservative_temperature'' ,  .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
-              sn_sal: '''data_1m_salinity'',               -12 , ''preformed_salinity'' ,      .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
+              sn_tem: '''data_1m_temperature'',  -12 , ''temperature'' ,  .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
+              sn_sal: '''data_1m_salinity'',               -12 , ''salinity'' ,      .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
         input_files:
           apr_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
           apr_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc

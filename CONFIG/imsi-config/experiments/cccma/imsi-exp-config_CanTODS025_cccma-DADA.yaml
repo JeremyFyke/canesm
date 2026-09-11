@@ -7,9 +7,6 @@ experiments:
     components:
       CanNEMO:
         namelists:
-          namelist_ice_cfg:
-            namini:
-              nn_iceini_file: 0
           namelist_cfg:
             namsbc:
               nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
