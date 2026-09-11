@@ -1,8 +1,0 @@
-machines:
-  ppp6:
-    inherits_from: robert
-    nodename_regex: ppp6.*
-    resources:
-      cores_per_node: 80
-      mem_per_node: 512GB
-      max_mem_per_node: 187GB
