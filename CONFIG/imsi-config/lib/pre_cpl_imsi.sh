@@ -18,9 +18,9 @@ if [[ "$cpl_use_initial_conditions" == ".false." ]]; then
     # get the .RH traceroute from ESMF for the remaping
     cancpl_routehandle=$( get_namelist_var use_routehandle_files nl_coupler_par )
     if [[ "$cancpl_routehandle" == ".true." ]]; then
-        # get the river restart file
         for rhf in CPLRS_IN/*.RH ; do
-          ln -sf $rhf $(basename ${rhf})
+          [ -f "$rhf" ] || continue
+          cp $rhf ./ # it needs to be "cp" so it is stored in the cplrs bundle for next year
         done
     fi
 else

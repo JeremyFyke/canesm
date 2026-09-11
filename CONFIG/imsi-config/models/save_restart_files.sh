@@ -31,7 +31,7 @@ access_log_file="${call_dir}/.save_restarts_$$_access.log"
 while getopts h opt; do
     case $opt in
         h) echo "$Usage"; exit 0;;
-        *) echo "$Usage"; exit 1;;
+        *) echo "$Usage" >&2; exit 1;;
     esac
 done
 shift $(( OPTIND - 1 ))
@@ -46,12 +46,12 @@ for arg in "$@"; do
             val=$(echo $arg | awk -F\= '{printf "%s",$2}')
             case $var in
                 config_file) config_file="$val" ;; # file containing high level config settings
-                          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+                          *) echo "Invalid command line arg --> $arg <--" >&2; exit 1 ;;
             esac ;;
-          *) echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+          *) echo "Invalid command line arg --> $arg <--" >&2; exit 1 ;;
     esac
 done
-[[ -z $config_file ]] && { echo "save_restart_files needs to know the config file"; exit 1;}
+[[ -z $config_file ]] && { echo "save_restart_files needs to know the config file" >&2; exit 1;}
 source ${config_file}
 
 # get useful shell functions
@@ -160,8 +160,8 @@ echo year_out=$year_out month_out=$month_out iyear=$iyear
 month_in_a=$(echo $date_in_a | cut -f2 -d'_' | cut -c2-3)
 month_in_c=$(echo $date_in_c | cut -f2 -d'_' | cut -c2-3)
 if [[ $month_in_a != $month_out ]] || [[ $month_in_a != $month_in_c ]]; then
-  echo "month_in_a=$month_in_a month_in_c=$month_in_c month_out=$month_out"
-  echo "ERROR in save_restart_files: Input and output restart months must be the same."
+  echo "month_in_a=$month_in_a month_in_c=$month_in_c month_out=$month_out" >&2
+  echo "ERROR in save_restart_files: Input and output restart months must be the same." >&2
   exit 1
 fi
 
