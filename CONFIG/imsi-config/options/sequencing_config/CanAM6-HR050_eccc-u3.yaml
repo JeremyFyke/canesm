@@ -14,7 +14,7 @@ sequencing:
     jobs:
       model_run:
         resources:
-          memory: 1024GB
+          memory: 1536GB
           wallclock: '120'
           processors: '768'
       regrid_fst2nc:
