@@ -1,0 +1,57 @@
+experiments:
+  CanAM6-0-MR_cmip7-piClim-control:
+    description: 'CMIP7 piClim control experiment for CanESM6, medium resolution.'
+    experiment_id: piClim-control
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP7
+    model_type: AMIP
+    inherits_from: 'CanAM6-0-MR_cmip7-amip'
+    start_time: '1850'
+    end_time: '1899'
+    parent_runid: c6a1-amip-dyn-init
+    parent_branch_time: 2002_m12
+    supported_models:
+      - CanAM6-0-MR_p1
+      - CanAM6-0-MR-phy51c_p1
+      - CanAM6-0-MR-C_p1
+    postproc_profile: postproc_piclim-cmip7
+    components:
+      CanAM:
+        namelists:
+          classic_settings:
+            job_options:
+              transientPOPD: .false.
+              transientDEP: .false.
+              transientFER: .false.
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '01850'
+            phys_options:
+              with_solvar: .false.
+            diag_switches:
+              rad_flux_profs: .true.
+              radforce: .true.
+              radforce_scenario: "GHAN"
+            em_scenario_cfgs:
+              vtaufile_type: 3
+              em_aerosol_scn_mode: -185001
+              conc_ozone_scn_mode: -185001
+              ghg_co2_scn_mode: 18500702
+              ghg_ch4_scn_mode: 18500702
+              ghg_n2o_scn_mode: 18500702
+              ghg_f11_scn_mode: 18500702
+              ghg_f12_scn_mode: 18500702
+              vtau_scn_mode: -185001
+        env_params:
+          amip_bc_mode: 1979
+        input_files:
+          amip_bc_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/SST_SIC_SICN_CMIP7_PI_CLIM_5501_5530_001/YY100/SST_SIC_SICN_CMIP7_PI_CLIM_5501_5530_001-ATM-YY100-Z0-20260825.fst
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-1850.fst
+          ozone_inputs: ozone_cmip7_pi_001-yy100-z49-20260218_1850.fst
+          landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_1850.fst
+          landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_1850.fst
+          population_density_inputs: ulg-cmip7-popd-hist_land_yg100_20260316_1850.fst
+          n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip-nitrogen-2-0_land_yg100_20260320_1850.fst
+          n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_1850.fst
+          vtau_inputs: strat_aer_cmip7_pi_001-yy100-z70-20260427-1850.fst
