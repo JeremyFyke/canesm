@@ -1,7 +1,7 @@
 # NOTES FOR RUNNING CANTODS
 # Following imsi setup [...], you will need to ensure the appropriate resources are allocated.
 # To do this, simply run:
-#   imsi override -o sequencing_config/CanNEMO6-HR_eccc-u2.yaml
+#   imsi override -o sequencing_config/CanNEMO6-HR_eccc-u3.yaml
 #
 models:
   CanTODS025_p1:

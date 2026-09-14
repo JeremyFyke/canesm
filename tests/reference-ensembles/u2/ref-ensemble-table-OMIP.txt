@@ -1,2 +1,0 @@
-runid      restart_files   restart_dates   tapeload    canesm_cfg:run_start_time   canesm_cfg:run_stop_time    start_time      stop_time
-v6omip-REF    dummy-value    1900_m12        False       1900                        1901                        1900_m01        1901_m12

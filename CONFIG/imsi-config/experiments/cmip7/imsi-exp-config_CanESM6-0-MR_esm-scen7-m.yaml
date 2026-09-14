@@ -16,3 +16,6 @@ experiments:
               em_co2_scn_mode: -1
         input_files:
           co2_inputs: co2_cmip7_scenm_001-yy100-z0-20260525_\${job_start_YYYY}.fst
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: v60p1-c7esmpic-r1b_bigthetao_so_5200_ymean.nc
