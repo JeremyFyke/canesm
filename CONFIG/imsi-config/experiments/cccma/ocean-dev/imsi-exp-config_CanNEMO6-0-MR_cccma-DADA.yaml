@@ -117,6 +117,7 @@ experiments:
             dada_ic_month: 1
             dada_convertT2teos10: 0
             dada_convertS2teos10: 0
+            dada_correctPrecip: 1
             dada_remap_method: 'remapbil'
             dada_smooth_radius: 0
             iaf_year_offset: '5399'
