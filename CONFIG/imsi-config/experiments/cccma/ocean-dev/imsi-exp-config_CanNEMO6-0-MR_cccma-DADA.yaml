@@ -20,7 +20,7 @@ experiments:
             namsbc_blk:
               rn_zqt: '2.'  # heights of atmospheric variables
               rn_zU: '10.'
-              sn_qsr: '''qsr''         ,        3         , ''rsds'',   .true.    ,
+              sn_qsr: '''qsr''         ,        6         , ''rsds'',   .true.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
               sn_tair: '''tair''     ,         3         , ''tas'',   .true.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
@@ -32,7 +32,7 @@ experiments:
                 .false. , ''yearly''  , '''' , ''Uwnd'', '''''
               sn_wndj: '''vwnd''     ,         3         , ''vas'',   .true.    ,
                 .false. , ''yearly''  , '''' , ''Vwnd'', '''''
-              sn_qlw: '''qlw''         ,        3         , ''rlds'',   .true.    ,
+              sn_qlw: '''qlw''         ,        6         , ''rlds'',   .true.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
               sn_snow: '''snow''        ,        3         , ''prsn''    ,   .true.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
@@ -45,7 +45,7 @@ experiments:
               ln_rnf_depth: .false.
               sn_sss: '''sss_data''              ,        -1        , ''so'',    .true.   , .true. , ''yearly''  ,    ''''            ,    ''''    ,     '''''
             namsbc_rnf:
-              sn_rnf: '''runoffs''       ,        3         , ''friver''  ,   .false.    ,
+              sn_rnf: '''runoffs''       ,        -1         , ''friver''  ,   .false.    ,
                 .false. , ''yearly''  , '''', '''', '''''
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''''
