@@ -1,0 +1,103 @@
+
+amip:
+  aerosol:
+    minimum: 32
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/aerosol
+  atmos:
+    minimum: 90
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/atmos
+  atmosChem: 
+    minimum: 1
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/atmosChem
+  land:
+    minimum: 100
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/land
+  landIce:
+    minimum: 8
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/landIce
+
+esm-pic:
+  aerosol:
+    minimum: 32
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/aerosol
+  atmos:
+    minimum: 90
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/atmos
+  atmosChem: 
+    minimum: 1
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/atmosChem
+  land:
+    minimum: 100
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/land
+  landIce:
+    minimum: 8
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/landIce
+  ocean:
+    minimum: 37
+    varlist: successful_output_lists/output_level/3+bgc/ocean
+  ocnBgchem:
+    minimum: 11
+    varlist: successful_output_lists/output_level/3+bgc/ocnBgchem
+  seaIce:
+    minimum: 12
+    varlist: successful_output_lists/output_level/3+bgc/seaIce
+
+hist:
+  aerosol:
+    minimum: 32
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/aerosol
+  atmos:
+    minimum: 90
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/atmos
+  atmosChem: 
+    minimum: 1
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/atmosChem
+  land:
+    minimum: 100
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/land
+  landIce:
+    minimum: 8
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/landIce
+  ocean:
+    minimum: 37
+    varlist: successful_output_lists/output_level/3+bgc/ocean
+  ocnBgchem:
+    minimum: 11
+    varlist: successful_output_lists/output_level/3+bgc/ocnBgchem
+  seaIce:
+    minimum: 12
+    varlist: successful_output_lists/output_level/3+bgc/seaIce
+
+omip2:
+  ocean:
+    minimum: 36
+    varlist: successful_output_lists/output_level/0/ocean
+  seaIce:
+    minimum: 11
+    varlist: successful_output_lists/output_level/0/seaIce
+
+pic:
+  aerosol:
+    minimum: 32
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/aerosol
+  atmos:
+    minimum: 90
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/atmos
+  atmosChem: 
+    minimum: 1
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/atmosChem
+  land:
+    minimum: 100
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/land
+  landIce:
+    minimum: 8
+    varlist: successful_output_lists/cmorize/agcm_cmip7_level1/landIce
+  ocean:
+    minimum: 37
+    varlist: successful_output_lists/output_level/3+bgc/ocean
+  ocnBgchem:
+    minimum: 11
+    varlist: successful_output_lists/output_level/3+bgc/ocnBgchem
+  seaIce:
+    minimum: 12
+    varlist: successful_output_lists/output_level/3+bgc/seaIce

@@ -41,11 +41,11 @@ models:
         compilation:
           mkmf.template: {}
         input_files:
-          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na nocp=off
+          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na
           cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
         directory_packing:
           CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt
-            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc cpl.timing
+            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc cpl.timing *.RH
         output_files:
           CPLRS: \${model_rs}cplrs
           cpl_history.nc: \${model}cplhist.nc
@@ -54,7 +54,7 @@ models:
         config: CCC_CanCPL_eORCA025_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE_CMOC/EXPREF
         resources: 
-          mpiprocs: 743
+          mpiprocs: 547
         namelists:
           namelist_cfg:
             namsbc:

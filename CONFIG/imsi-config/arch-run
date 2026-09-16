@@ -1,0 +1,360 @@
+#!/usr/bin/env -S python -u
+"""
+    This is a tool for archiving the setup and source code directories for a given run. 
+    It also includes the bin and bin_diag directories if they exist, and will create a second
+    archive for data if the `-d` flag is used. 
+
+    The data is a seperate archive because the backed up data can be very large, and if you 
+    just want to retrieve the setup of a run you shouldn't have to also retrieve all of the model data.
+
+    Parameters
+    ----------
+        archname : Name of the archive you want to create (default is {runid}_{user}_{date}_archtool)
+        archproj : Name of the project you want to write to (default is crd_cccma)
+        data (-d): a flag for if you want to include data as well (archive name is archname_data)
+
+"""
+from __future__ import print_function # required to print to stderr
+from contextlib import closing
+import traceback
+import glob
+import argparse
+import json
+import shutil
+import re
+import os
+import subprocess as sp
+import sys
+import getpass
+import datetime
+import tarfile
+from pathlib import Path
+
+def call_hpcarchive(hpcarch_cmd):
+    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
+    tmp_otp,err = prc.communicate()
+    tmp_otp = tmp_otp.decode('ascii')
+
+    return prc, tmp_otp, err
+
+def get_writeable_projects():
+    """
+        Get list of writeable hpcarchive projects for the current user.
+
+        Returns
+        -------
+            projects : list of str
+                List of writeable projects.
+    """
+    hpcarch_cmd = ['hpcarchive','-w']
+    proc, output, err = call_hpcarchive(hpcarch_cmd)
+    projects    = [ proj.strip() for proj in output.split('-')[1:] ] 
+    return projects
+
+def process_args(raw_args):
+    """ 
+        Process raw argument list and produce a dictionary of processed args,
+        then check for argument validity, depending on the flags given.
+
+        .. note::
+            
+            Execution is terminated via ``sys.exit(1)`` if any errors in the 
+            arguments or environment is encountered.
+
+        Parameters
+        ----------
+            raw_args : ``argparse.Namespace`` object
+                A namespace object that contains the arguments given at the command line.
+
+        Returns
+        -------
+            args : dict
+                Dictionary of process arguments
+
+    """
+
+    args = { 'runid' : Path(os.getcwd()).name}
+
+    # Check that the user has access to hpcarchive
+    hpcarch_cmd = ['which','hpcarchive']
+    proc, output, err = call_hpcarchive(hpcarch_cmd)
+
+    if not proc.returncode == 0:
+        print("hpcarchive not accessible! Aborting ...",file=sys.stderr)
+        sys.exit(1)
+
+    #==============
+    # set arguments
+    #==============
+    args['data'] = raw_args.data
+
+    # archive project
+    args['archproj'] = raw_args.archproj
+
+    setup_dir = Path(os.getcwd())
+    runid = setup_dir.name
+
+    args['runid'] = runid
+    args['setup_dir'] = setup_dir
+
+    # archive name
+    if raw_args.archname:
+        args['archname'] = raw_args.archname
+    else:
+        # specify name of archive being created
+        user = getpass.getuser() 
+        date = datetime.date.today().strftime("%Y%m%d") 
+        args['archname'] = "{0}_{1}_{2}_archtool".format(args['runid'],user,date)
+
+    return args
+
+def check_archive_args(archproj, archname):
+    """ 
+        Check that the given argument dictionary will work for archiving,
+        exiting with a non-zero exit status if not.
+
+        .. note::
+            
+            Execution is terminated via ``sys.exit(1)`` if any errors in the 
+            arguments are encountered.
+
+        Parameters
+        ----------
+            archproj : string
+                name of the archive project (Ex. crd_cccma)
+            archname : string
+                name of the archive being created
+    """
+
+    # check if the given archive name already exists
+    hpcarch_cmd = "hpcarchive -Lj -p {0} -c {1}".format(archproj,archname).split()
+    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+
+    if proc.returncode == 0:
+        if len(json.loads(tmp_otp)['results']) == 1:
+            print("WARNING: {0} already exists for project {1}! Specify a new name for your archive or delete the existing one!".format(args['archname'], args['archproj']),file=sys.stderr)
+            return False
+        
+    # check that the user can write to the given project
+    writeable_projects = get_writeable_projects()
+    if not archproj in writeable_projects:
+        print("Either you do not have write access to hpcarchive project {0}".format(archproj),file=sys.stderr)
+        print("or the project does not exist!",file=sys.stderr)
+        print("Please specify a valid project. Aborting..",file=sys.stderr)
+        sys.exit(1)
+
+    return True
+
+def check_symlink(base_dir, additional):
+    symlinked_location = (base_dir / additional)
+    if not symlinked_location.exists():
+        print(f"{base_dir}/{additional} does not exist, not archiving {additional}")
+        return None
+    if not symlinked_location.is_symlink(): # src is not symlinked
+        print(f"{additional} is not symlinked.")
+        return None
+    return symlinked_location.resolve()
+
+
+def get_symlinked_locations(setup_dir):
+    """
+    Takes in the setup_dir and then checks all potentially symlinked locations 
+    to see if they are symlinked. If they are return name and the location it is symlinked to
+    """
+    locations = {}
+    locations["src"] = check_symlink(setup_dir, "src")
+    locations["bin"] = check_symlink(setup_dir, "bin")
+    locations["bin_diag"] = check_symlink(setup_dir / "bin", "bin_diag")
+
+    return locations
+
+
+def pad_archive_files(files, minimum_mb=600.0, pad_fname='PAD_FILE'):
+    """
+        Take in a list of files and check if a padding file is required in order to be 
+        archived on hpcarchive, which has an archive size minimum.
+
+        Parameters
+        ----------
+            files : list of str
+                list of files for which the total size is being checked
+            minimum_mb : float **optional**
+                minimum megabyte requirement. Defaults to 600.
+            padd_fname : str **optional**
+                name of padding file. Defaults to 'PAD_FILE'.
+
+        .. note::
+
+            It is not immediately clear how hpcarchive determines filesize, as calculating
+            ``total_size`` below leads to a smaller size then that returned from hpcarchive.
+            As a result, it is recommended that you use a value for ``minimum_mb`` that is 
+            higher than than the hpcarchive limit.
+                
+        Returns
+        -------
+            files : list of str
+                the padded file list, with the combined size meeting the minimum requirement.
+    """
+    bytes2megabytes = 1.0e-6
+
+    # calculate required padding file size, in mb
+    total_size = float(sum( [ os.path.getsize(f) for f in files ] ))*bytes2megabytes
+    req_padd_size = minimum_mb - total_size
+
+    if req_padd_size > 0:
+        print("Padding required. Adding padding file with size {0} mb".format(req_padd_size))
+
+        # convert to an even number of bytes and write file
+        num_chars = int(round(req_padd_size/bytes2megabytes))
+        with open(pad_fname,'w') as f:
+            f.write('0'*num_chars)
+
+        # add to filelist
+        files.append(pad_fname)
+    else:
+        print("No padding required. Minimum size met.")
+    return files
+
+def get_export_variable(filepath, var_name):
+    with open(filepath, 'r') as f:
+        for line in f:
+            match = re.match(rf'export\s+{var_name}="([^"]*)"', line.strip())
+            if match:
+                value = match.group(1)
+                return Path(value)
+    return None
+
+
+def save_data_files(setup_dir):
+
+    user_id = getpass.getuser()
+    data_dir = get_export_variable((setup_dir / "config" / "shell_parameters"), "RUNID_ROOT")
+    data_dir = Path(str(data_dir).replace('${USER}', user_id))
+
+    if not data_dir.exists():
+        print(f"data directory {str(data_dir)} does not exist. Exiting.")
+        sys.exit(1)
+
+    return data_dir
+
+def archive_rundirs(runid, setup_dir, archname, archproj, data=False, pad_fname='PAD_FILE'):
+    """ 
+        Archive the given setup directory, and its associated source/code directory, deleting
+        the archived directories once completed, if desired.
+
+        Parameters
+        ----------
+            runid : str
+                runid for which to archive its setup and source/code directories
+            setup_dir : str
+                path to the setup directory for the run of interest
+            archname : str
+                name of resulting hpcarchive entry
+            archproj : str
+                name of the hpcarhive project to archive to
+            padd_fname : str **optional**
+                defines the name of a 'padding file' that is created if it is required
+                to meet hpcarchive's minimum archive size. Defaults to 'PAD_FILE'.
+    """
+    #========================
+    # Perform validity checks
+    #========================
+    valid = check_archive_args(archproj, archname)
+
+    # valid if archname is available for archproj 
+    if valid:
+
+        # tar up setup and source/code directories
+        setup_tarf  = "{0}-setup.tar".format(runid)
+        with closing(tarfile.open(setup_tarf,"w")) as tar:
+            tar.add(setup_dir, arcname=setup_dir.name)
+        
+        files = [setup_tarf]
+
+        # get location of potentially symlinked directories directory
+        locations = get_symlinked_locations(setup_dir)
+
+        for dir, location in locations.items():
+
+            if location != None: # if location symlinked we tar the symlinked data
+                source_tarf = "{0}-{1}.tar".format(runid, dir)
+                with closing(tarfile.open(source_tarf,"w")) as tar:
+                    tar.add(location, arcname=location.name)
+                files.append(source_tarf)
+
+        files = pad_archive_files(files,pad_fname=pad_fname) 
+
+        # archive on hpcarchive
+        hpcarch_cmd = ["hpcarchive","-a"] + files + ["-p",archproj,"-c",archname]
+        proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+
+        # clean temporary files and then check return status
+        for f in files: os.remove(f)
+        if not proc.returncode == 0:
+            print("A problem occured when trying to archive the run directories")
+            print("hpcarhive error:")
+            print(err)
+            sys.exit(1)
+        else:
+            print("Successfully archived run directories for {0} in archive {1}".format(runid,archname))
+
+    if data:
+        
+        data_archname = f"{archname}_data"
+        #========================
+        # Perform validity checks
+        #========================
+        valid = check_archive_args(archproj, data_archname)
+        
+        # valid if data_archname is available for archproj 
+        if valid:
+            print("Storing data...")
+            # get the location of the data directory
+            data_dir = save_data_files(setup_dir)
+            data_tarf = "{0}-data.tar".format(runid)
+            with closing(tarfile.open(data_tarf,"w")) as tar:
+                tar.add(data_dir, arcname=data_dir.name)
+            files = [ data_tarf ]
+            files = pad_archive_files(files,pad_fname=pad_fname) 
+            hpcarch_cmd = ["hpcarchive","-a"] + files + ["-p",archproj,"-c",data_archname]
+            proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+
+            for f in files: os.remove(f)
+            if not proc.returncode == 0:
+                print("A problem occured when trying to archive the data directories")
+                print("hpcarhive error:")
+                print(err)
+                sys.exit(1)
+            else:
+                print("Successfully archived data directories for {0} in archive {1}".format(runid,data_archname))
+
+if __name__ == '__main__':
+
+    scrpt_name = os.path.basename(__file__)
+    
+    #====================================
+    # Define command line argument parser
+    #====================================
+    description = ("Archive to tape tar'd setup and source directories"+
+                   " and optionally run data from the imsi setup directory using hpcarchive.")
+    parser = argparse.ArgumentParser(description=description)
+    
+    # OPTIONAL
+    parser.add_argument("-d", "--data", action="store_true", default=False,
+                help=("When archiving allows you to store data alongside src and setup." +
+                      "With the name of the archive set to ARCHIVE_NAME_data"))
+    parser.add_argument("--archproj", metavar="ARCHIVE_PROJECT", action="store", default='crd_cccma',
+                help=("The hpcarchive project to archive to, or containing the desired archive. Defaults to 'crd_cccma' if not given."))
+    parser.add_argument("--archname", metavar="ARCHIVE_NAME", action="store", default=None,
+                help=("The archive name to look for or create."+
+                      " If not used while archiving, defaults to RUNID_USER_DATEOFARCHIVE_archtool."))
+    
+    #==========================================
+    # Parse arguments and perform sanity checks
+    #==========================================
+    raw_args = parser.parse_args()
+    args = process_args(raw_args)
+
+    pad_fname = 'PAD_FILE'
+    
+    archive_rundirs(pad_fname=pad_fname, **args)

@@ -73,42 +73,6 @@ compilers:
       CC: ''
       CFLAGS: 
         BASE: []
-  intel-u2:
-    implementation: intel
-    inherits_from: intel-base
-    description: Intel compiler settings on U2 platform
-    fortran:
-      GEM_setup: .eccc_setup_intel_2022.1.2
-      FC: mpif90
-      LD: mpif90
-      FFLAGS:
-        DEFAULT:
-          - -traceback -fpp -D_IMPI_=4 -Qoption,link,--noinhibit-exec -list -convert big_endian
-          - -threads -DIntelFTN -qmkl -static-intel -assume buffered_stdout,protect_parens
-        OPT:
-          - -O2 -mp1 -xCORE-AVX512 -align array64byte
-        NETCDF:
-          - -I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/include
-        INCLUDE_ESMF:
-          - -I\${CANESM_ESMF_INSTALL_DIR}/mod -I\${CANESM_ESMF_INSTALL_DIR}/include
-      LDFLAGS:
-        DEFAULT: []
-        ESMF:
-          - -L\${CANESM_ESMF_INSTALL_DIR}/lib -lesmf
-        NETCDF:
-          - -L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-parallel-static_rhel-8-amd64-64/lib
-            -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm
-    c:
-      CC: icc
-      CFLAGS:
-        BASE:
-          - -O0
-        PROD_XIOS:
-          - -O2 -mp1 -xCORE-AVX512
-        DEV_XIOS:
-          - -O2
-        DEBUG_XIOS:
-          - -O0 -g
   intel-u3:
     implementation: intel
     inherits_from: intel-base

@@ -22,11 +22,15 @@
   sim_stop_hour = 0
   sim_stop_min = 0
   cpl_use_initial_conditions = .false.       ! If true, the coupler is initialized from initial conditions
+  cpl_rs_file_name_in   = "CPLRS_IN/cpl_restart.nc"  ! Filename of the restart file to be read in
+  cpl_rs_file_name_out  = "cpl_restart_out.nc"
   write_time_dependent_history = .false.    ! If true, write coupler fields every step
   yyg_correction_type = "goddard_weighting" ! When using gem (see use_gem), 'goddard_weighting' or 'full_seam_ones' are supported
   use_routehandle_files=.false.             ! If true, the coupler is will produce the routing files at the first jobs
                                             !  and used them to initialize the regrid information for th next job. 
   cpl_river_route = .true.
+  cpl_river_restart_file_in = "CPLRS_IN/cpl_river_restart.nc"
+  cpl_river_restart_file_out = "cpl_river_restart_out.nc"
   write_history_river = .false.
 /
 
@@ -34,6 +38,7 @@
   ! the follow values are configuration parameters that are required across multiple programs
   couple_serial = .false.                           ! If true, the AGCM and ocean are stepped sequentially
   use_gem = .true.                                  ! If true, expect the use of GEM dyn core
+  coupler_parallel_type= 2                          ! determines the order of communication between the coupler and component models
   atm_forcing_from_file = .false.                   ! False for ESM runs (forcing comes from ocean, True for AMIP
   use_nemo = .true.                                 ! True for ESM runs, False for AMIP
   specified_bc_file = 'coupler_specified_bc_file'   !
@@ -205,4 +210,6 @@
     msg_list(25) = 'stop_cpl2ice',  "SpOp", "signal"
     msg_list(26) = 'start_ice2cpl', "SpOp", "signal"
     msg_list(27) = 'stop_ice2cpl',  "SpOp", "signal"
+    msg_list(28) = 'prepare_nemo',  "SpOp", "signal"
+    msg_list(29) = 'prepare_agcm',  "SpOp", "signal"
 /

@@ -19,4 +19,8 @@ experiments:
     agcm_from_initialization: 'on'
     supported_models:
       - CanESM6-0-HR100_p1
+    components:
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc
 

@@ -24,7 +24,7 @@ post-processing:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
         # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_histRS_suffix_list_ocean:
-          - nemors+months_rs
+          - nemors+last_month_in_year
         # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_ocean:
           - $canesm_dump_histRS_suffix_list_ocean

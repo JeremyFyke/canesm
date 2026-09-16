@@ -31,6 +31,8 @@ models:
             main_coupler_par:
               use_routehandle_files: .true.
               use_runoff_spreading: .true.
+            comm_coupler_par:
+              coupler_parallel_type: 4
             comm_coupler_horz_dims:
               nlat_a: 217
               nlon_a: 593
@@ -41,7 +43,7 @@ models:
         compilation:
           mkmf.template: {}
         input_files:
-          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na nocp=off
+          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na 
           cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
         directory_packing:
           CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt
@@ -54,7 +56,7 @@ models:
         config: CCC_CanCPL_eORCA025_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE_CMOC/EXPREF
         resources:
-          mpiprocs: 850
+          mpiprocs: 1618
         namelists:
           namelist_cfg:
             namsbc:

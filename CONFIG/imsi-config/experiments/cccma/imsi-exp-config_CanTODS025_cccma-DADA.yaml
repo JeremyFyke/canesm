@@ -16,14 +16,14 @@ experiments:
             namsbc_ssr:
               ln_rnf_depth: .true.
             namsbc_rnf:
-              sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .true.    ,
-                .true. , ''yearly''  , '''', '''', '''''
+              sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .false.    ,
+                .false. , ''yearly''  , '''', '''', '''''
         input_files:
           obc_atl_cantods025_yCurrentYear.nc: dada_obc_atl_y\${forcing_year}.nc
-          obc_atl_cantods025_yNextYear.nc: dada_obc_atl_y\${forcing_year_plus1}.nc
-          obc_atl_cantods025_yPrevYear.nc: dada_obc_atl_y\${forcing_year_minus1}.nc
+          obc_atl_cantods025_yNextYear.nc: dada_obc_atl_y\${forcing_year_plus1}.nc na
+          obc_atl_cantods025_yPrevYear.nc: dada_obc_atl_y\${forcing_year_minus1}.nc na
           obc_pac_cantods025_yCurrentYear.nc: dada_obc_pac_y\${forcing_year}.nc
-          obc_pac_cantods025_yNextYear.nc: dada_obc_pac_y\${forcing_year_plus1}.nc
-          obc_pac_cantods025_yPrevYear.nc: dada_obc_pac_y\${forcing_year_minus1}.nc
+          obc_pac_cantods025_yNextYear.nc: dada_obc_pac_y\${forcing_year_plus1}.nc na
+          obc_pac_cantods025_yPrevYear.nc: dada_obc_pac_y\${forcing_year_minus1}.nc na
           dada_bdy_pac.nc: joi_cantods025_bdy_P32N.nc
           dada_bdy_atl.nc: joi_cantods025_bdy_A26N.nc
