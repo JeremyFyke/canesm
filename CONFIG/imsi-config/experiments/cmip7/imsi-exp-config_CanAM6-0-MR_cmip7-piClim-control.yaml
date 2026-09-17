@@ -55,3 +55,4 @@ experiments:
           n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip-nitrogen-2-0_land_yg100_20260320_1850.fst
           n_fertilizer_inputs: ulg-cmip7-fertilizer-hist_land_yg100_20260216_1850.fst
           vtau_inputs: strat_aer_cmip7_pi_001-yy100-z70-20260427-1850.fst
+          gemdyn_init_file: canam_init1850010100.rpn
