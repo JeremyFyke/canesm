@@ -1,0 +1,24 @@
+experiments:
+  CanESM6-0-MR_cmip7-esm-flat10:
+    description: 'CMIP7 free CO2 experiment for CanESM6, medium resolution, 10 PgC/yr emissions for 320 years emitted starting from esm-piControl'
+    experiment_id: esm-flat10
+    inherits_from: CanESM6-0-MR_cmip7-piControl
+    start_time: '1850'
+    end_time: '2169'
+    parent_runid: v60p1-c7esmpic-r1b
+    parent_branch_time: 5300_m12
+    components:
+      CanAM:
+        config: CanAM6_YY100_AMIP_CO2
+        config_dir: models/atm/CanAM6_YY100_AMIP_CO2
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+            em_scenario_cfgs:
+              em_co2_scn_mode: -1
+        input_files:
+          co2_inputs: ulg-cmip7-ecol-esm-flat10_land_yg100_20260903_\${job_start_YYYY}.fst
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: v60p1-c7esmpic-r1b_bigthetao_so_5200_ymean.nc

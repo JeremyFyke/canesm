@@ -1,0 +1,22 @@
+experiments:
+  CanESM6-0-MR_cmip7-esm-flat10-cdr:
+    description: 'CMIP7 free CO2 experiment for CanESM6, medium resolution, esm-flat1-cdr simulation'
+    experiment_id: esm-flat10-cdr
+    inherits_from: CanESM6-0-MR_cmip7-piControl
+    start_time: '1950'
+    end_time: '2169'
+    components:
+      CanAM:
+        config: CanAM6_YY100_AMIP_CO2
+        config_dir: models/atm/CanAM6_YY100_AMIP_CO2
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+            em_scenario_cfgs:
+              em_co2_scn_mode: -1
+        input_files:
+          co2_inputs: ulg-cmip7-ecol-esm-flat10-cdr_land_yg100_20260903_\${job_start_YYYY}.fst
+      CanNEMO:
+        input_files:
+          tsrefdata.nc: v60p1-c7esmpic-r1b_bigthetao_so_5200_ymean.nc

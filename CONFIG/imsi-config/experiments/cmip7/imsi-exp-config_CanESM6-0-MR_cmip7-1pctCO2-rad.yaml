@@ -1,0 +1,17 @@
+experiments:
+  CanESM6-0-MR_cmip7-1pctCO2-rad:
+    description: 'CanESM6 MR radiatively-coupled version of 1pctCO2, i.e. biogeochemistry sees pre-industrial CO2 and is decoupled'
+    experiment_id: 1pctCO2-rad
+    activity_id: C4MIP
+    inherits_from: CanESM6-0-MR_cmip7-piControl
+    start_time: '1850'
+    end_time: '1999'
+    parent_runid: v60p1-c7pic-r1 # 1st CanESM6 CMIP7 production hist ens member, and 1pctCO2, were launched from here.
+    parent_branch_time: 5500_m12 # Feel free to change this to some offical year for CMIP7 production esm-hist run. PoC = Vivek
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              co2_1ppy: .true.
+              decoupled_bgc_co2 : .true.  # Decoupled biogeochemistry in free CO2 simulations (.true.). Biogeochemistry sees constant CO2.
