@@ -50,12 +50,12 @@ post-processing:
       with_dump_config: 1      # 0/1 -> dump the config dir (which is a git repo) to tape
       with_nc_compress: 2      # integer file compression (netCDF Deflate Level - not recommended to go further than 2)
       keep_old_rtdiag: 'off'   # =on to keep rtds for all years on disk (now rtd is deleted with `with_del_tser`).
-      canesm_dump_nc_project: 'crd_short_term'
-      canesm_dump_hist_project: 'crd_short_term'
-      canesm_dump_rs_project: 'crd_short_term'
-      canesm_dump_cfg_project: 'crd_short_term'
-      canesm_dump_diag_project: 'crd_short_term'
-      canesm_dump_tser_project: 'crd_short_term'
+      canesm_dump_nc_project: 'crd_short_1year'
+      canesm_dump_hist_project: 'crd_short_1year'
+      canesm_dump_rs_project: 'crd_short_1year'
+      canesm_dump_cfg_project: 'crd_short_1year'
+      canesm_dump_diag_project: 'crd_short_1year'
+      canesm_dump_tser_project: 'crd_short_1year'
       hpcarchive_checksum: 'off'          # Archive checksum switch (=off means no checksum, =on compute checksums)
       mdeleteHIST_leave_last_mon: 'off'   # when with_delhistFE=1, don't delete last month
       mdeleteRS_leave_last_mon: 'on'      # when with_delrsFE=1, don't delete last month
