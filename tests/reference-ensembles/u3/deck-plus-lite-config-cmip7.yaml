@@ -1,0 +1,62 @@
+prefix: PLEASE-UPDATE # replace this with an appropriate name, <= 9 characters, other runid restrictions apply
+
+ensemble_level:
+  user: ${oc.env:USER}
+  share_repo: true
+
+member_level:
+  setup:
+    repo: PLEASE-UPDATE # replace with user fork
+    ver: PLEASE-UPDATE # replace with test branch
+    fetch_method: clone
+    runid: [
+      "${oc.select:prefix}-amip",
+      "${oc.select:prefix}-esm-hist",
+      "${oc.select:prefix}-hist",
+      "${oc.select:prefix}-pic",
+      "${oc.select:prefix}-omip1",
+    ]
+    exp: [
+      "cmip7-amip",
+      "cmip7-esm-hist",
+      "cmip7-historical",
+      "cmip7-piControl",
+      "cmip7-omip1"
+    ]
+    model: [
+      "canam51_p1",
+      "canesm51_p1",
+      "canesm51_p1",
+      "canesm51_p1",
+      "cannemo51_p1"
+    ]
+  sequencing:
+    run_dates:
+      run_start_time: [
+        "2003",
+        "1850",
+        "1850",
+        "6000",
+        "1700"
+      ]
+      run_stop_time: [
+        "2003",
+        "1850",
+        "1850",
+        "6000",
+        "1700"
+      ]
+      run_segment_start_time: [
+        "2003",
+        "1850",
+        "1850",
+        "6000",
+        "1700"
+      ]
+      run_segment_stop_time: [
+        "2003",
+        "1850",
+        "1850",
+        "6000",
+        "1700"
+      ]

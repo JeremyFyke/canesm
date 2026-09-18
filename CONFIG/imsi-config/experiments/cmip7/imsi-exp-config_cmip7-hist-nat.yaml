@@ -1,0 +1,18 @@
+experiments:
+  cmip7-hist-nat:
+    experiment_id: hist-nat
+    activity_id: DAMIP
+    inherits_from: cmip7-piControl
+    start_time: '1850'
+    end_time: '2035'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              vtau_scn_mode: -1
+            phys_options:
+              with_solvar: .true.
+        input_files:
+          SOLVAR: solar_trans_anom_51_cmip7_historical_scen7_001-atm-gm-z0-20260724-184912_230001
+          VTAU: strat_aer_cmip7_historical_scen7m_001-atm-gm-z70-20260731-184901_210101_\${job_start_YYYY}

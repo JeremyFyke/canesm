@@ -1,7 +1,7 @@
 models:
   cannemo51_p1-base:
     source_id: CanESM5-1
-    variant_id: i1p1f1
+    variant_id: r1i1p1f1
     short_name: cannemo51_p1-base
     inherits_from: basemodel
     description: CanNEMO Ocean Model version 5-1, base layer

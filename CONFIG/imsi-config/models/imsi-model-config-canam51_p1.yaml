@@ -1,7 +1,7 @@
 models:
   canam51_p1:
     source_id: CanESM5-1
-    variant_id: i1p1f1
+    variant_id: r1i1p1f1
     short_name: canam51_p1
     inherits_from: basemodel
     description: Canadian Atmospheric Model version 5-1

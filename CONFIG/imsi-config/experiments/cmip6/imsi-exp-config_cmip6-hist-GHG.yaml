@@ -1,0 +1,18 @@
+experiments:
+  cmip6-hist-GHG:
+    experiment_id: hist-GHG
+    inherits_from: cmip6-piControl
+    start_time: '1850'
+    end_time: '2014'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+        input_files:
+          GHG_SCENARIO: mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1

@@ -1,0 +1,15 @@
+experiments:
+  cmip7-hist-O3:
+    experiment_id: hist-O3
+    activity_id: DAMIP
+    inherits_from: 'cmip7-piControl'
+    start_time: '1850'
+    end_time: '2035'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              conc_ozone_scn_mode: -1
+        input_files:
+          HISTOZ_RAD: ozone_cmip7_historical_scen7m_001-atm-gm-z49-20260730-184901_210101_\${job_start_YYYY}

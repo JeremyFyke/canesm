@@ -1,0 +1,20 @@
+experiments:
+  cmip7-esm-flat10:
+    experiment_id: esm-flat10
+    activity_id: C4MIP
+    inherits_from: cmip7-piControl
+    start_time: '1850'
+    end_time: '2170'
+    runmode_status: functional
+    contact: CanESM group
+    parent_runid: v51p2-c7esmpic-r1 # 1st CanESM5.1 CMIP7 production hist was launched from here. Feel free to change this to another production esm-hist run 
+    parent_branch_time: 6600_m12 # Feel free to change this too to some offical year for CMIP7 production esm-hist run. PoC = Vivek
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+        input_files:
+          EMCO2S: ulg-cmip7-co2-esm-flat10_land_spec_20260702_1849_2171.ccc
+          EM_CO2: ulg-cmip7-co2-esm-flat10_land_spec_20260702_1849_2171.ccc

@@ -1,0 +1,67 @@
+experiments:
+  cmip6-cccma-amip:
+    experiment_id: amip
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP6
+    inherits_from: ''
+    start_time: '2003'
+    end_time: '2008'
+    parent_runid: restart-canesm5d1rc1-01
+    parent_branch_time: 0001_m12
+    model_type: AMIP
+    supported_models:
+    - canam51_p1
+    - canam51_p2
+    postproc_profile: postproc_amip
+    components:
+      CanAM:
+        namelists:
+          modl.dat:
+            INGCM:
+              ksteps: '96'
+            agcm_options:
+              biogeochem: .false.
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+            freq_cfgs:
+              isbeg: '96'
+            phys_options:
+              with_solvar: .true.
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              conc_ozone_scn_mode: -1
+              em_co2_scn_mode: -185001
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              ghg_f113_scn_mode: 0
+              ghg_f114_scn_mode: 0
+              vtau_scn_mode: -1
+        input_files:
+          GHG_SCENARIO: mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1
+          HISTOZ_RAD: cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\${year}
+          LNDCVR18502100: uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_\${year}
+          SOLVAR: solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1_v2
+          TRANS: historical_slcf_em_input4mips_1850_2014_v3_\${year}
+          VTAU: cmip_canesm_strat_aerosol_radiation_185001-201412_v3_v4_\${year}
+      CanCPL:
+        namelists:
+          nl_coupler_par:
+            comm_coupler_par:
+              couple_serial: .true.
+              atm_forcing_from_file: .true.
+              use_nemo: .false.
+              specified_bc_file: coupler_specified_bc_file
+              specified_bc_year_offset: '1'
+              specified_bc_type: '3'
+        input_files:
+          coupler_specified_bc_file_gt.nc: td_pcmdi-amip-1-1-6-v1-inf99_186912-201812_gp_128_64_gt.nc
+          coupler_specified_bc_file_sic.nc: td_orap5-piomas-v1_186912-201812_gp_128_64_sic.nc
+          coupler_specified_bc_file_sicn.nc: td_pcmdi-amip-1-1-6-v1-inf99_186912-201812_gp_128_64_sicn.nc
+    postproc:
+      file_handling:
+        with_deldiag: 0            

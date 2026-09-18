@@ -279,29 +279,29 @@ comp-ans-CanESM-historical:
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~
-# CanESM-SSP585 TEST
+# CanESM-scen7-h TEST
 #~~~~~~~~~~~~~~~~~~~
-.CanESM-ssp585_config_template: &CanESM-ssp585_config
+.CanESM-scen7-h_config_template: &CanESM-scen7-h_config
     variables:
-        IDENTIFIER: ssp585
+        IDENTIFIER: scen7-h
         IMSI_MODEL: canesm51_p1
-        IMSI_EXP: ci-ssp585
+        IMSI_EXP: ci-scen7-h
         IMSI_CI_DURATION: 7days
 
-setup-CanESM-ssp585:
-    <<: *CanESM-ssp585_config
+setup-CanESM-scen7-h:
+    <<: *CanESM-scen7-h_config
     <<: *setup_definition
 
-build-CanESM-ssp585:
-    <<: *CanESM-ssp585_config
+build-CanESM-scen7-h:
+    <<: *CanESM-scen7-h_config
     <<: *build_definition
 
-run-CanESM-ssp585:
-    <<: *CanESM-ssp585_config
+run-CanESM-scen7-h:
+    <<: *CanESM-scen7-h_config
     <<: *run_definition
 
-comp-ans-CanESM-ssp585:
-    <<: *CanESM-ssp585_config
+comp-ans-CanESM-scen7-h:
+    <<: *CanESM-scen7-h_config
     <<: *compare_answers_definition
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

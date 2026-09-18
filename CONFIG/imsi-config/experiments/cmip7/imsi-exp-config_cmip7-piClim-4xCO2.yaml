@@ -1,0 +1,13 @@
+experiments:
+  cmip7-piClim-4xCO2:
+    experiment_id: piClim-4xCO2
+    subexperiment_id: none
+    inherits_from: 'cmip7-piClim-control'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              co2_mult: '4.0'
+            diag_switches:
+              radforce: .false.

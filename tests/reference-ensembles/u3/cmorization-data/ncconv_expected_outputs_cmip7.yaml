@@ -1,0 +1,106 @@
+
+amip:
+  aerosol:
+    minimum: 34
+    varlist: successful_output_lists/agcm_output/medium/aerosol
+  atmos:
+    minimum: 191
+    varlist: successful_output_lists/agcm_output/medium/atmos
+  atmosChem: 
+    minimum: 1
+    varlist: successful_output_lists/agcm_output/medium/atmosChem
+  land:
+    minimum: 75
+    varlist: successful_output_lists/agcm_output/medium/land
+  landIce:
+    minimum: 9
+    varlist: successful_output_lists/agcm_output/medium/landIce
+
+esm-hist:
+  aerosol:
+    minimum: 34
+    varlist: successful_output_lists/agcm_output/medium/aerosol
+  atmos:
+    minimum: 191
+    varlist: successful_output_lists/agcm_output/medium/atmos
+  atmosChem: 
+    minimum: 1
+    varlist: successful_output_lists/agcm_output/medium/atmosChem
+  land:
+    minimum: 75
+    varlist: successful_output_lists/agcm_output/medium/land
+  landIce:
+    minimum: 10
+    varlist: successful_output_lists/agcm_output/medium/landIce
+  ocean:
+    minimum: 31
+    varlist: successful_output_lists/output_level/3+bgc/ocean
+  ocnBgchem:
+    minimum: 20
+    varlist: successful_output_lists/output_level/3+bgc/ocnBgchem
+  seaIce:
+    minimum: 13
+    varlist: successful_output_lists/output_level/3+bgc/seaIce
+   
+hist:
+  aerosol:
+    minimum: 34
+    varlist: successful_output_lists/agcm_output/medium/aerosol
+  atmos:
+    minimum: 191
+    varlist: successful_output_lists/agcm_output/medium/atmos
+  atmosChem: 
+    minimum: 1
+    varlist: successful_output_lists/agcm_output/medium/atmosChem
+  land:
+    minimum: 75
+    varlist: successful_output_lists/agcm_output/medium/land
+  landIce:
+    minimum: 10
+    varlist: successful_output_lists/agcm_output/medium/landIce
+  ocean:
+    minimum: 31
+    varlist: successful_output_lists/output_level/3+bgc/ocean
+  ocnBgchem:
+    minimum: 20
+    varlist: successful_output_lists/output_level/3+bgc/ocnBgchem
+  seaIce:
+    minimum: 13
+    varlist: successful_output_lists/output_level/3+bgc/seaIce
+
+omip1:
+  ocean:
+    minimum: 29
+    varlist: successful_output_lists/output_level/0/ocean
+  ocnBgchem:
+    minimum: 20
+    varlist: successful_output_lists/output_level/0/ocnBgchem
+  seaIce:
+    minimum: 11
+    varlist: successful_output_lists/output_level/0/seaIce
+
+pic:
+  aerosol:
+    minimum: 34
+    varlist: successful_output_lists/agcm_output/medium/aerosol
+  atmos:
+    minimum: 191
+    varlist: successful_output_lists/agcm_output/medium/atmos
+  atmosChem: 
+    minimum: 1
+    varlist: successful_output_lists/agcm_output/medium/atmosChem
+  land:
+    minimum: 75
+    varlist: successful_output_lists/agcm_output/medium/land
+  landIce:
+    minimum: 10
+    varlist: successful_output_lists/agcm_output/medium/landIce
+  ocean:
+    minimum: 31
+    varlist: successful_output_lists/output_level/3+bgc/ocean
+  ocnBgchem:
+    minimum: 20
+    varlist: successful_output_lists/output_level/3+bgc/ocnBgchem
+  seaIce:
+    minimum: 13
+    varlist: successful_output_lists/output_level/3+bgc/seaIce

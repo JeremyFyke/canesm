@@ -9,14 +9,16 @@
         "parent_activity_id":[
             "no parent",
             "CMIP",
-            "CCCma"
+            "CCCma",
+            "OMIP"
         ],
         "parent_experiment_id":[
             "no parent",
             "historical",
             "piControl",
             "cccma-dev-exp",
-            "piControl-spinup"
+            "piControl-spinup",
+            "omip1"
         ],
         "sub_experiment_id":[
             "none"

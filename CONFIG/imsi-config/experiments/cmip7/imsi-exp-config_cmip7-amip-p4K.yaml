@@ -1,0 +1,13 @@
+experiments:
+  cmip7-amip-p4K:
+    experiment_id: amip-p4K
+    subexperiment_id: none
+    activity_id: CFMIP
+    mip_era: CMIP7
+    inherits_from: 'cmip7-amip'
+    start_time: '1979'
+    end_time: '2021'
+    components:
+      CanCPL:
+        input_files:
+          coupler_specified_bc_file_gt.nc: gt_cmip7_hist_p4k_001-spec-z0-20260629-186912_202301.nc
