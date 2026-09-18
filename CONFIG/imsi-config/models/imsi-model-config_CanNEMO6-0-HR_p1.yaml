@@ -20,7 +20,7 @@ models:
               rn_Dt: 900
             namsbc_rnf:
               nn_rnf_depth: 2
-              rn_rnf_max: 0.027103 
+              rn_rnf_max: 0.01
               rn_dep_max: 12.
               rn_rnf_depth_alpha: 0.5
         input_files:
