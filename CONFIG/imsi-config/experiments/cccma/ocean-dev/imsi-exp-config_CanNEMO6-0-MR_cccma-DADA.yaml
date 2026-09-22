@@ -7,7 +7,7 @@ experiments:
     mip_era: CMIP6
     inherits_from: 'CanNEMO6-0-MR_cmip6-omip1'
     start_time: '5400'
-    end_time: '6232'
+    end_time: '5410'
     model_type: OMIP-DADA
     ocean_from_initialization: 'on'
     supported_models:
