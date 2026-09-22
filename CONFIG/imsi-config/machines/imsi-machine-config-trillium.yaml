@@ -21,8 +21,8 @@ machines:
           - netcdf-fortran-mpi/4.6.1
           - esmf/8.7.0
           - cdo/2.2.2
-          - python/3.11.5
-          - rust/1.85.0
+          - python/3.12.4
+          - rust/1.91.0
           - arrow/21.0.0
           - nco/5.1.7
           unload: []
@@ -39,7 +39,7 @@ machines:
           KMP_AFFINITY: disabled
           PMI_NO_FORK: '1'
           CANESM_UDUNITS_INSTALL_DIR: /project/rpp-cp4c/cp4c/reference_libs/udunits-1.12.11
-          PYCMOR_DEPS: /project/rpp-cp4c/cp4c/canesm_deps/pycmor-python311-cmor3.14.0/pycmor_deps
+          PYCMOR_DEPS: /project/rpp-cp4c/cp4c/canesm_deps/pycmor-python3.12.4-cmor3.14.0/pycmor_deps
           DIAG_NOCP: "on"
       environment_commands:
         all:
@@ -50,7 +50,7 @@ machines:
     input_file_database: /project/rpp-cp4c/cp4c/forcing_data/databases/datapath.db
     canam_rtd_staging_dir: /scratch/cp4c/rtdfiles/canam
     cannemo_rtd_staging_dir: /scratch/cp4c/rtdfiles/cannemo
-    ncconv_env_setup_command: source /project/rpp-cp4c/cp4c/pyenvs/pyenv-ncconv-py311-cmor3.14.0/bin/activate
+    ncconv_env_setup_command: source /project/rpp-cp4c/cp4c/pyenvs/pyenv-ncconv-py3.12.4-cmor3.14.0/bin/activate
     scratch_dir: \${SCRATCH}
     storage_dir: \${SCRATCH}
     resources:
