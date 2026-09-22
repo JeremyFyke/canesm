@@ -1,7 +1,7 @@
 post-processing:
   postproc_cm:
     inherits_from:
-      - postproc_agcm
+      - postproc_amip
       - postproc_omip
     netcdf_conversion:
       # ncconv_tabs2conv -> space delimited list of tables to convert. If left empty, the conv code will attempt to convert all CMOR tables.
