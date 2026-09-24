@@ -21,6 +21,7 @@ experiments:
             phys_options:
               with_solvar: .false.
             em_scenario_cfgs:
+              vtaufile_type: 3
               em_aerosol_scn_mode: -185001
               conc_ozone_scn_mode: -185001
               ghg_co2_scn_mode: 18500702
@@ -29,7 +30,10 @@ experiments:
               ghg_f11_scn_mode: 18500702
               ghg_f12_scn_mode: 18500702
               vtau_scn_mode: -185001
+        env_params:
+          amip_bc_mode: 1870
         input_files:
+          amip_bc_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/SST-SIC-SICN-CMIP7-CLIM-1870-1879-002/YY100/SST_SIC_SICN_CMIP7_CLIM_1870_1879_002-ATM-YY100-Z0-20260910.fst
           aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-1850.fst
           albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
           gemdyn_init_file: canam_init1850010100.rpn
