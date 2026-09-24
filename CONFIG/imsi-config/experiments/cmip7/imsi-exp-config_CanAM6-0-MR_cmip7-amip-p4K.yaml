@@ -8,5 +8,7 @@ experiments:
     end_time: '2021'
     components:
       CanAM:
-        input_files:
-          amip_bc_inputs: sst_cmip7_hist_p4k_001-spec-z0-20260706-\${job_start_YYYY}.fst
+        namelists:
+          canam_settings:
+            phys_options:
+              amip_bc_gtano: '4.0'
