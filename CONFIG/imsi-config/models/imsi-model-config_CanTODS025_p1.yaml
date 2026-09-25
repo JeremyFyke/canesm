@@ -8,6 +8,7 @@ models:
     short_name: cantods025_p1
     inherits_from: CanNEMO6-0-HR_p1 # we want to inherit most of the configuration from the "high resolution" (1/4-degree) global model
     Scientifically_validated: 'False'
+    options: sequencing_config/CanTODS025-nobgc_eccc-u3
     components:
       CanNEMO:
         config: CCC_CanTODS025_ICE                             # ocean only setting 

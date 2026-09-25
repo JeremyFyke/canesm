@@ -7,6 +7,7 @@ models:
     description: Canadian Atmospheric Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
+    options: sequencing_config/CanAM6-HR025_eccc-u3
     components:
       CanAM:
         config: CanAM6_YY025_AMIP

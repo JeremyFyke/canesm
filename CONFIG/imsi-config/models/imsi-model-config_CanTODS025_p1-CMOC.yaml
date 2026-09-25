@@ -11,6 +11,7 @@ models:
       - CanTODS025_p1 # CanTODS which in turn inherit most of the configuration from the "high resolution" (1/4-degree) global model
       - CanNEMO6-0-HR_p1-CMOC # CanNEMO HR with CMOC for BGC files
     Scientifically_validated: 'False'
+    options: sequencing_config/CanTODS025-CMOC_eccc-u3
     components:
       CanNEMO:
         config: CCC_CanTODS025_ICE_CMOC                             # ocean only setting 
