@@ -1,0 +1,14 @@
+experiments:
+  CanESM6-0-MR_esm-scen7-h-Aer:
+    experiment_id: esm-scen7-h-Aer
+    inherits_from: CanESM6-0-MR_esm-scen7-h
+    start_time: '2022'
+    end_time: '2100'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -202101
+        input_files:
+          aerosol_inputs: aer_emis_cmip7_scenh_001-atm-yy100-z0-20260506-2021.fst
