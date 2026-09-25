@@ -58,7 +58,9 @@ source ${config_file}
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
 # we need some stuff for fst functionality
-. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20251231
+command -v r.fstliste >/dev/null 2>&1  || { >&2 echo "r.fstliste must be on your PATH!"; exit 1; }
+command -v editfst >/dev/null 2>&1     || { >&2 echo "editfst must be on your PATH!"; exit 1; }
+command -v r.date >/dev/null 2>&1      || { >&2 echo "r.date must be on your PATH!"; exit 1; }
 
 # make sure the RUNPATH is created
 mkdir -p $RUNPATH

@@ -22,7 +22,7 @@ shell_config:
   RUNID_ROOT: '{{storage_dir}}/canesm_runs/{{runid}}'
   RUNPATH: \${RUNID_ROOT}/data
   DATAPATH_DB: \${RUNID_ROOT}/database_{{runid}}.db:{{input_file_database}}
-  PATH: \${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:\${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:\${EXEC_STORAGE_DIR}:$WRK_DIR/bin/bin_diag:\${WRK_DIR}/bin:\${CANESM_SRC_ROOT}/CanDIAG/diag4:\${CANESM_SRC_ROOT}/CanAM/gem/RPN_GEM/scripts/rpy:\${PATH}
+  PATH: \${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:\${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:\${EXEC_STORAGE_DIR}:$WRK_DIR/bin/bin_diag:\${WRK_DIR}/bin:\${CANESM_SRC_ROOT}/CanDIAG/diag4:\${CANESM_SRC_ROOT}/CanAM/gem/RPN_GEM/scripts/rpy:\${CANESM_SRC_ROOT}/CanAM/gem/RPN_GEM/scripts/support:\${PATH}
   MPI_EXEC: '{{mpi_exec}}'
   canam_rtd_staging_dir: '{{canam_rtd_staging_dir}}'
   cannemo_rtd_staging_dir: '{{cannemo_rtd_staging_dir}}'
