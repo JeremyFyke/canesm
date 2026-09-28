@@ -1,14 +1,11 @@
 experiments:
   CanESM6-0-MR_esm-scen7-vl-Aer:
     experiment_id: esm-scen7-vl-Aer
+    activity_id: AerChemMIP
     inherits_from: CanESM6-0-MR_esm-scen7-vl
     start_time: '2022'
     end_time: '2100'
     components:
       CanAM:
-        namelists:
-          canam_settings:
-            em_scenario_cfgs:
-              em_aerosol_scn_mode: -202101
         input_files:
-          aerosol_inputs: aer_emis_cmip7_scenvl_001-atm-yy100-z0-20260506-2021.fst
+          aerosol_inputs: aer_emis_cmip7_scenh_001-atm-yy100-z0-20260506-\${job_start_YYYY}.fst
