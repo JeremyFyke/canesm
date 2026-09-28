@@ -4,8 +4,8 @@ experiments:
     inherits_from: cmip6-ssp126
     start_time: '2101'
     end_time: '2300'
-    parent_runid: v5.1-histens-01
-    parent_branch_time: 2014_m12
+    parent_runid: imsi-ssp126-01
+    parent_branch_time: 2100_m12
     components:
       CanAM:
         namelists:
