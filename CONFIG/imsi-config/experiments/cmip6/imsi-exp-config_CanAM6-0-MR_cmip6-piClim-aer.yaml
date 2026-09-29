@@ -1,0 +1,18 @@
+experiments:
+  CanAM6-0-MR_cmip6-piClim-aer:
+    description: 'CMIP6 piClim aer experiment for CanESM6, medium resolution.'
+    experiment_id: piClim-histaer
+    subexperiment_id: none
+    inherits_from: 'CanAM6-0-MR_cmip6-piClim-control'
+    start_time: '1850'
+    end_time: '1899'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            diag_switches:
+              radforce_scenario: "GHAN"
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -201401
+        input_files:
+          aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-2014.fst
