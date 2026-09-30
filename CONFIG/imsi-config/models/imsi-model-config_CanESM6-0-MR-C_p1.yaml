@@ -19,11 +19,6 @@ models:
           canam_settings:
             em_scenario_cfgs:
               em_co2_scn_mode: '-185001'
-      CanCPL:
-        namelists:
-          nl_coupler_par: 
-            comm_coupler_par:
-              cpl_verbosity: 0 # Verbosity of CanCPL rank file output. 0 is mainly initialization information, 1 adds component model data transfer inforation, 2 adds all regrid information
       CanNEMO:
         config: CCC_CanCPL_eORCA1_ICE_CANOE
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CANOE/EXPREF

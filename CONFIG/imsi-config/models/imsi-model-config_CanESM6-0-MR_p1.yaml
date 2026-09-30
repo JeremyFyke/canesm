@@ -17,17 +17,6 @@ models:
           canam_settings:
             em_scenario_cfgs:
               em_co2_scn_mode: '-185001'
-      CanCPL:
-        namelists:
-          nl_coupler_par: 
-            main_coupler_par:
-              use_routehandle_files: .true.
-              use_runoff_spreading: .true.
-            comm_coupler_par:
-              coupler_parallel_type: 2
-              cpl_verbosity: 0 # Verbosity of CanCPL rank file output. 0 is mainly initialization information, 1 adds component model data transfer inforation, 2 adds all regrid information
-        directory_packing:
-          CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt \${CanCPL_EXEC} cpl_river_restart.nc *.RH
       CanNEMO:
         config: CCC_CanCPL_eORCA1_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CMOC/EXPREF

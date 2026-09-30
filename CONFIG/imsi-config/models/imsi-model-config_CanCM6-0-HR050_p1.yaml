@@ -15,9 +15,6 @@ models:
       CanCPL:
         namelists:
           nl_coupler_par:
-            main_coupler_par:
-              use_routehandle_files: .true.
-              use_runoff_spreading: .true.
             comm_coupler_par:
               coupler_parallel_type: 4
             comm_coupler_horz_dims:
@@ -27,8 +24,6 @@ models:
               nlat_o: 1206
               nlon_i: 1440
               nlat_i: 1206
-        directory_packing:
-          CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt \${CanCPL_EXEC} cpl_river_restart.nc *.RH
       CanNEMO:
         config: CCC_CanCPL_eORCA025_ICE
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE/EXPREF

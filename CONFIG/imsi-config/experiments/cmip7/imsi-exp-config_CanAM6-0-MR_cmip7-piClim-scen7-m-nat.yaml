@@ -1,0 +1,13 @@
+experiments:
+  CanAM6-0-MR_cmip7-piClim-scen7-m-nat:
+    description: 'CMIP7 piClim-histnat experiment (future segment) for CanESM6, medium resolution.'
+    experiment_id: piClim-histnat
+    subexperiment_id: none
+    inherits_from: 'CanAM6-0-MR_cmip7-piClim-historical-nat'
+    start_time: '2022'
+    end_time: '2100'
+    components:
+      CanAM:
+        input_files:
+          solvar_inputs: solar_trans_anom_cmip7_scen_001-atm-gm-z0-20260320-202112_230001.fst
+          vtau_inputs: strat_aer_cmip7_scen_001-yy100-z70-20260508-\${job_start_YYYY}.fst

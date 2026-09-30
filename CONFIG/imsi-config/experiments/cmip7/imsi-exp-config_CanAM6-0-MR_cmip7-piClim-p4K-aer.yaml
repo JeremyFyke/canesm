@@ -1,0 +1,12 @@
+experiments:
+  CanAM6-0-MR_cmip7-piClim-p4K-aer:
+    description: 'CMIP7 piClim p4K aer experiment for CanESM6, medium resolution.'
+    experiment_id: piClim-p4K-aer
+    subexperiment_id: none
+    inherits_from: 'CanAM6-0-MR_cmip7-piClim-aer'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              amip_bc_gtano: '4.0'
