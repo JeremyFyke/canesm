@@ -106,6 +106,7 @@ sequencing:
         archive_data:
           resources:
             <<: *ppp7_resources
+            queue: archive
         clean_run_files:
           resources:
             <<: *ppp7_resources
@@ -166,6 +167,7 @@ sequencing:
         archive_data:
           resources:
             <<: *ppp7_resources
+            queue: archive
         clean_run_files:
           resources:
             <<: *ppp7_resources
@@ -230,6 +232,7 @@ sequencing:
         archive_data:
           resources:
             <<: *ppp7_resources
+            queue: archive
         clean_run_files:
           resources:
             <<: *ppp7_resources
@@ -279,6 +282,7 @@ sequencing:
         archive_data:
           resources:
             <<: *ppp8_resources
+            queue: archive
         clean_run_files:
           resources:
             <<: *ppp8_resources
@@ -339,6 +343,7 @@ sequencing:
         archive_data:
           resources:
             <<: *ppp8_resources
+            queue: archive
         clean_run_files:
           resources:
             <<: *ppp8_resources
@@ -401,6 +406,7 @@ sequencing:
         archive_data:
           resources:
             <<: *ppp8_resources
+            queue: archive
         clean_run_files:
           resources:
             <<: *ppp8_resources
