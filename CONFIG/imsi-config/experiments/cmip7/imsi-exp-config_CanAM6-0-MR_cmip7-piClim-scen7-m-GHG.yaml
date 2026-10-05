@@ -1,0 +1,12 @@
+experiments:
+  CanAM6-0-MR_cmip7-piClim-scen7-m-GHG:
+    description: 'CMIP7 piClim-histGHG experiment (future segment) for CanESM6, medium resolution.'
+    experiment_id: piClim-histGHG
+    subexperiment_id: none
+    inherits_from: 'CanAM6-0-MR_cmip7-piClim-historical-GHG'
+    start_time: '2022'
+    end_time: '2100'
+    components:
+      CanAM:
+        input_files:
+          albedo_table: ghg_cmip7_scenm_001-atm-gm-z0-20260409-2021_2101.fst

@@ -39,7 +39,7 @@ models:
           cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
         directory_packing:
           CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt
-            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc  *.RH
+            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc cpl.timing *.RH
         output_files:
           CPLRS: \${model_rs}cplrs
           cpl_history.nc: \${model}cplhist.nc
