@@ -1,5 +1,18 @@
 post-processing:
   postproc_esm-cmip7:
     inherits_from:
-      - postproc_common-cmip7
       - postproc_esm
+    netcdf_conversion:
+      add_cccma_vars: '0'  #we don't have any vars yet to add to CMIP7
+      ncconv_user_table: cccma_user_input_CMIP7.json
+      ncconv_conv_project: CMIP7
+      ncconv_drs_specs: 'MIP-DRS7'   # this path is needed in ncconv.sh for cmip7. need to assess the need for this
+      #list below: some of these (subdaily?) should only be active with full_cmorization, probably
+      ncconv_tabs2conv: aerosol_1hr_glb aerosol_day_glb aerosol_mon_nh aerosol_3hr_glb aerosol_mon_30S-90S aerosol_6hr_glb aerosol_mon_glb
+                        atmos_1hr_30S-90S atmos_day_glb atmos_mon_glb atmos_1hr_glb atmos_fx_glb atmos_mon_grl | atmos_3hr_glb atmos_mon_30S-90S atmos_subhr_glb atmos_6hr_glb atmos_mon_ata
+                        atmosChem_day_glb atmosChem_fx_glb atmosChem_mon_30S-90S atmosChem_mon_glb | 
+                        land_1hr_30S-90S land_3hr_glb land_fx_30S-90S land_fx_glb land_mon_ata land_mon_grl land_yr_glb land_1hr_glb land_day_glb land_fx_ata land_fx_grl land_mon_glb land_yr_ata land_yr_grl
+                        landIce_day_glb landIce_fx_glb landIce_mon_ata landIce_mon_grl landIce_yr_ata landIce_fx_ata landIce_fx_grl landIce_mon_glb landIce_subhr_glb landIce_yr_grl |
+                        ocean_3hr_glb ocean_day_glb ocean_dec_glb ocean_fx_glb ocean_mon_30S-90S ocean_mon_glb ocean_yr_glb
+                        ocnBgchem_day_glb ocnBgchem_mon_30S-90S ocnBgchem_mon_glb
+                        seaIce_day_glb seaIce_day_nh seaIce_day_sh seaIce_mon_30S-90S seaIce_mon_glb seaIce_mon_nh seaIce_mon_sh

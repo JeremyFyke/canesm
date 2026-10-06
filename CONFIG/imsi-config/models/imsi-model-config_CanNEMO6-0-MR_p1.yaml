@@ -7,6 +7,7 @@ models:
     description: CanNEMO Ocean Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
+    postproc_profile: postproc_omip-cmip7
     USE_CANNEMO: 1      # should compiler build cannemo?
     components:
       CanNEMO:

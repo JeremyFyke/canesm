@@ -1,13 +1,11 @@
 post-processing:
   postproc_omip-bgc:
-    inherits_from: postproc_ocean
-    netcdf_conversion:
-      ncconv_tabs2conv: 3hr SIday SImon | Ofx Oclim Oday Omon Oyr
+    inherits_from: postproc_omip
+    runtime_diagnostics: 
+      nemo_carbon: 'on'   # switch to turn off/on CMOC or CanOE (depends on the nemo_config)
+      nemo_carbon_rtd_exe: nemo_carbon-cmoc_rtd.exe
     file_handling:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
-        # list of restart files before the very 1st year.
-        canesm_dump_histRS0_suffix_list_ocean:
-          - ''
         # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_ocean:
           - 1d_grid_t.nc+months_gs
@@ -23,9 +21,6 @@ post-processing:
           - 1m_btrc_t.nc+months_gs
           - 1m_diad_t.nc+months_gs
           - 1ts_cfg.nc+months_gs
-        # Nemo hist file suffixes and freqs for rebuilding from tiles (none, tiled rebuilt in NEMO)
-        nemo_rbld_hist_file_suffix_list: 
-          - ''
         # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
           - 1d_grid_t
@@ -39,8 +34,6 @@ post-processing:
           - 1m_btrc_t
           - 1m_diad_t
           - 1ts_cfg
-        nemo_diag_file_1y_suffix_list:
-          - ''
         # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_ocean:
           - 1d_grid_t.nc
@@ -57,3 +50,5 @@ post-processing:
           - 1m_diad_t.nc
           - 1ts_cfg.nc
           - domain_cfg.nc
+          - 1m_btrc_t.nc
+          - 1m_diad_t.nc

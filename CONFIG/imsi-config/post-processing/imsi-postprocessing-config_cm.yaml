@@ -1,7 +1,7 @@
 post-processing:
   postproc_cm:
     inherits_from:
-      - postproc_agcm
+      - postproc_amip
       - postproc_omip
     netcdf_conversion:
       # ncconv_tabs2conv -> space delimited list of tables to convert. If left empty, the conv code will attempt to convert all CMOR tables.
@@ -20,7 +20,7 @@ post-processing:
       with_deldiag: 1 # 0/1 -> delete diagnostic files
       lists:
         canesm_dump_histRS_suffix_list_cpl:
-          - cplrs+months_rs
+          - cplrs+last_month_in_year
         # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_cpl:
           - $canesm_dump_histRS_suffix_list_cpl
