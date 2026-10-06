@@ -11,6 +11,7 @@ experiments:
     agcm_from_initialization: 'on'
     supported_models:
       - CanCM6-0-HR100_p1
+      - CanCM6-0-HR050_p1
     components:
       CanNEMO:
         input_files:
