@@ -2,7 +2,7 @@
 experiment:
   production_staged_checks: 1
 postproc:
-  wait_when_postproc_trailing: 3
+  wait_when_postproc_trailing: 5
   netcdf_conversion:
     override_source_id: ''
     override_activity_id: ''
