@@ -2,6 +2,7 @@ experiments:
   CanESM6-0-MR_cmip7-esm-flat10:
     description: 'CMIP7 free CO2 experiment for CanESM6, medium resolution, 10 PgC/yr emissions for 320 years emitted starting from esm-piControl'
     experiment_id: esm-flat10
+    activity_id: C4MIP
     inherits_from: CanESM6-0-MR_cmip7-esm-piControl
     start_time: '1850'
     end_time: '2169'
