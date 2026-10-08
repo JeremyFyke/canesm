@@ -2,8 +2,12 @@ experiments:
   CanCM6-0-MR_cmip7-piControl: 
     description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Needs forcing updates for CMIP7'
     inherits_from: 'CanESM6-0-MR_cmip7-piControl'
-    start_time: '4487'
-    end_time: '4487'
+    start_time: '1850'
+    end_time: '2100'
+    parent_runid: none
+    parent_branch_time: none
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
     supported_models:
       - CanCM6-0-MR_p1
-    postproc_profile: postproc_cm

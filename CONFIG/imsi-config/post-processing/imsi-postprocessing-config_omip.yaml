@@ -1,8 +1,6 @@
 post-processing:
   postproc_omip:
-    inherits_from: postproc_ocean
-    runtime_diagnostics:
-      nemo_carbon: 'off'  # switch to turn off/on CMOC or CanOE (depends on the nemo_config)
+    inherits_from: postproc_common
     netcdf_conversion:
       ncconv_tabs2conv: 3hr SIday SImon | Ofx Oclim Oday Omon Oyr
       ncconv_exptab_src:  # list of alternative for experiment.txt, get the first valid table
@@ -12,51 +10,91 @@ post-processing:
         - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case nemors does not exist
         - /home/scrd104/run_logging_files/run_logging_final/runlog_\${parent_runid} # runlog json files database
         - cfg_\${parent_runid}_ # parent configuration in the archive
+    nemo_diagnostics:
+      output_level: 0    # NEMO output fields priority levels (e.i. CMIP6 priority level 1~3 fields )
+      with_rbld_nemo: 1  # with_rbld_nemo = 1 means to rebuild the nemo tiles, 0 means do not rebuild the nemo tiles
+      canesm_nemo_rbld_save_hist: '1'
+      canesm_nemo_rbld1st_save_hist: '0'
+      with_nemo_diag: 1  # run with CMIP6 NEMO diagnostics (with_rbld_nemo must be 1)
+      nemo_calc_diag: 1  # to have the calcualtion of the diagnostics in `nemko_diag` done
+      nemo_basin_cmip6: urgs_eorca1_basin_cmip6_v3.nc  # required in canesm_nemo_split.sh
+      with_nemo_bgc_diag: 0     # offline biogeochemical diagnostics will be calculated
+      with_nemo_time_series: 1  # include creation of Ocean time series files
+      with_merge_1y_nemo: 1     # with_merge_1y_nemo = 1 means to merge the sub-yearly outputs into a 1y file, 0 means do not merge the sub-yearly outputs
+    runtime_diagnostics: 
+      with_rtd_nemo: 1    # include creation of NEMO RTD
+      nemo_physical_rtd_exe: nemo_physical_rtd.exe
+      nemo_ice_rtd_exe: nemo_ice_rtd.exe
+      nemo_carbon: 'off'   # switch to turn off/on CMOC or CanOE (depends on the nemo_config)
+      nemo_carbon_rtd_exe: ''
     file_handling:
       lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+        # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_histRS_suffix_list_ocean:
+          - nemors+last_month_in_year
         # list of restart files before the very 1st year.
         canesm_dump_histRS0_suffix_list_ocean:
-          - ''
+          - $canesm_dump_histRS_suffix_list_ocean
         # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
         canesm_dump_hist_suffix_list_ocean:
-          - 1d_grid_t.nc+months_gs
-          - 1m_grid_t.nc+months_gs
-          - 1m_grid_u.nc+months_gs
-          - 1m_grid_v.nc+months_gs
-          - 1m_grid_w.nc+months_gs
-          - 1d_icemod.nc+months_gs
-          - 1m_icemod.nc+months_gs
-          - mesh_mask.nc+months_gs
+          # begin file_def_nemo-oce.xml files
+          - 1m_scalar.nc+months_gs  # level -2
+          - 1m_grid_t.nc+months_gs  # level -2
+          - 1m_grid_u.nc+months_gs  # level -2
+          - 1m_grid_v.nc+months_gs  # level -2
+          - 1m_grid_w.nc+months_gs  # level -2
+          - 1d_grid_t.nc+months_gs  # level -1
+          - 1ts_cfg.nc+months_gs    # level -1
+          # begin file_def_nemo-ice.xml files
+          - 1m_icemod.nc+months_gs  # level -2
+          - 1d_icemod.nc+months_gs  # level 0
+          # begin other files
+          - mesh_mask.nc+months_gs  
           - domain_cfg.nc+months_gs
-          - 1m_scalar.nc+months_gs
-          - 1ts_cfg.nc+months_gs
-        # Nemo hist file suffixes and freqs for rebuilding from tiles (none, rebuilt in NEMO)
+        # list of diagnostic files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_diag_suffix_list_ocean:
+          - ''
+        # Nemo hist file suffixes and freqs for rebuilding from tiles (none, rebuilt in XIOS)
         nemo_rbld_hist_file_suffix_list:
           - ''
         # Nemo offline diag & hist suffixes for timeseries splitting
         nemo_diag_file_suffix_list:
-          - 1d_grid_t
-          - 1m_grid_t
-          - 1m_grid_u
-          - 1m_grid_v
-          - 1m_grid_w
-          - 1d_icemod
-          - 1m_icemod
-          - 1m_scalar
-          - 1ts_cfg
+          # begin file_def_nemo-oce.xml files
+          - 1m_scalar  # level -2
+          - 1m_grid_t  # level -2
+          - 1m_grid_u  # level -2
+          - 1m_grid_v  # level -2
+          - 1m_grid_w  # level -2
+          - 1d_grid_t  # level -1
+          - 1ts_cfg    # level -1
+          # begin file_def_nemo-ice.xml files
+          - 1m_icemod  # level -2
+          - 1d_icemod  # level 0
+        # indicates history file suffixes to remove after diagnostics are done
         nemo_diag_file_1y_suffix_list:
           - ''
         # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_ocean:
-          - 1d_grid_t.nc
-          - 1m_grid_t.nc
-          - 1m_grid_u.nc
-          - 1m_grid_v.nc
-          - 1m_grid_w.nc
-          - 1d_icemod.nc
-          - 1m_icemod.nc
+          # begin file_def_nemo-oce.xml files
+          - 1m_scalar.nc  # level -2
+          - 1m_grid_t.nc  # level -2
+          - 1m_grid_u.nc  # level -2
+          - 1m_grid_v.nc  # level -2
+          - 1m_grid_w.nc  # level -2
+          - 1d_grid_t.nc  # level -1
+          - 1ts_cfg.nc    # level -1
+          # begin file_def_nemo-ice.xml files
+          - 1m_icemod.nc  # level -2
+          - 1d_icemod.nc  # level 0
+          # begin other files
           - mesh_mask
           - mesh_mask.nc
-          - 1m_scalar.nc
-          - 1ts_cfg.nc
           - domain_cfg.nc
+          - 1d_grid_t.nc
+        # indicates restart file suffixes to remove after diagnostics are done
+        mdeleteRS_suffix_list_ocean:
+          - nemors
+          - tiled_nemors
+        # indicates diagnostic file suffixes to remove after diagnostics are done
+        mdeleteDIAG_suffix_list_ocean:
+          - ''

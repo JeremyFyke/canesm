@@ -1,7 +1,7 @@
 post-processing:
-  postproc_common-cmip7:
+  postproc_cm-cmip7:
     inherits_from:
-      - postproc_common
+      - postproc_cm
     netcdf_conversion:
       add_cccma_vars: '0'  #we don't have any vars yet to add to CMIP7
       ncconv_user_table: cccma_user_input_CMIP7.json
