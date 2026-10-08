@@ -12,7 +12,6 @@ experiments:
     ocean_from_initialization: 'on'
     supported_models:
       - CanNEMO6-0-MR_p1
-    postproc_profile: postproc_omip
     components:
       CanNEMO:
         namelists:

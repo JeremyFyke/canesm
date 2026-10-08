@@ -54,14 +54,6 @@ echo ""
 imsi -f override -o run_type/ci
 imsi -f config
 
-#~~~~~~~~~~~~~~~~~~
-# save the restarts
-#~~~~~~~~~~~~~~~~~~
-echo ""
-echo "Saving input restarts..."
-echo ""
-imsi save-restarts
-
 echo ""
 echo "Setup successful!"
 echo ""

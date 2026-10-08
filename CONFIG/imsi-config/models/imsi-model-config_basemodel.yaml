@@ -1,6 +1,6 @@
 models:
   basemodel:
-    postproc_profile: postproc_esm
+    postproc_profile: postproc_common-cmip7
     uxxx: mc
     prefix: mc_\${runid}
     model_filename_prefix: \${prefix}_\${job_start_YYYY}\${job_start_MM}\${job_start_DD}_

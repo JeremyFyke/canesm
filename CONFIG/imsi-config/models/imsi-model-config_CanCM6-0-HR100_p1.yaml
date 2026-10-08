@@ -11,6 +11,7 @@ models:
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0.0
+    postproc_profile: postproc_cm-cmip7
     components:
       CanAM:
         namelists:

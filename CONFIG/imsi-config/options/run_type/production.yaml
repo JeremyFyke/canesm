@@ -2,6 +2,7 @@
 experiment:
   production_staged_checks: 1
 postproc:
+  wait_when_postproc_trailing: 5
   netcdf_conversion:
     override_source_id: ''
     override_activity_id: ''
@@ -13,7 +14,7 @@ postproc:
   file_handling:
     with_dump_hist: 1
     with_dump_diag: 0
-    with_dump_tser: 1
+    with_dump_tser: 0
     with_dump_nc: 1
     canesm_dump_nc_project: 'crd_cccma'
     canesm_dump_hist_project: 'crd_cccma'

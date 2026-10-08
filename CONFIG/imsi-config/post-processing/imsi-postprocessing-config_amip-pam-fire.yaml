@@ -1,6 +1,6 @@
 post-processing:
-  postproc_amip-pam:
-    inherits_from: postproc_amip-pam-fire
+  postproc_amip-pam-fire:
+    inherits_from: postproc_amip-pam
     canam_diagnostics:
       canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh xtraconv2.sh
         effrdsrbc1.sh aodpth_volc1.sh sfctile.sh tmstats.sh xtrachemp.sh pla1d3.sh pla2d3x.sh

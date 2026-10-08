@@ -328,15 +328,11 @@ function compile_CanAM(){
 
     # Copy executable
     store_exec $EXEC_STORAGE_DIR ${GEM_WRK_BINDIR}/${CanAM_EXEC}
-    fst_tools="editfst pgsm r.fstinfo canam_fst2nc"
+    fst_tools="editfst pgsm r.fstinfo canam_fst2nc r.date"
     for fst_tool in ${fst_tools} ; do
         exec_path=$(find ${GEM_WRK_BINDIR} -type f -name "${fst_tool}*")
         exec_path=$(readlink -f $exec_path)
-          if [ "${fst_tool}" == "canam_fst2nc" ]; then
-             store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
-          else
-             store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
-          fi
+        store_exec $EXEC_STORAGE_DIR $exec_path ${fst_tool}
     done
     return 0
 }

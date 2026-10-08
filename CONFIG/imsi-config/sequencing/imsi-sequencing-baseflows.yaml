@@ -16,6 +16,14 @@ sequencing:
             wallclock: '180'
             processors: '560'
             ompthreads: ''
+        wait_model_loop:
+          resources:
+            memory: 1GB
+            wallclock: '360'
+            nodes: ''
+            processors: '1'
+            mpiprocs: ''
+            ompthreads: ''
         rebuild_agcm_tiles:
           depends_on: model_run
           resources:
@@ -140,10 +148,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 8GB
+            memory: 2GB
             wallclock: '180'
             nodes: ''
-            processors: '4'
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -170,6 +178,14 @@ sequencing:
             processors: '1'
             mpiprocs: ''
             ompthreads: ''
+        finalized_runlogs:
+          resources:
+            memory: 2GB
+            wallclock: '30'
+            nodes: ''
+            processors: '1'
+            mpiprocs: ''
+            ompthreads: ''
     canam_split_job_flow:
       inherits_from: ''
       base_flow: canam_split_job_flow
@@ -186,6 +202,14 @@ sequencing:
             wallclock: '180'
             nodes: ''
             processors: '400'
+            mpiprocs: ''
+            ompthreads: ''
+        wait_model_loop:
+          resources:
+            memory: 1GB
+            wallclock: '360'
+            nodes: ''
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         rebuild_agcm_tiles:
@@ -271,10 +295,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 8GB
+            memory: 2GB
             wallclock: '180'
             nodes: ''
-            processors: '4'
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -294,6 +318,14 @@ sequencing:
             mpiprocs: ''
             ompthreads: ''
         clean_exp_workspace:
+          resources:
+            memory: 2GB
+            wallclock: '30'
+            nodes: ''
+            processors: '1'
+            mpiprocs: ''
+            ompthreads: ''
+        finalized_runlogs:
           resources:
             memory: 2GB
             wallclock: '30'
@@ -329,6 +361,14 @@ sequencing:
             wallclock: '180'
             nodes: ''
             processors: '320'
+            mpiprocs: ''
+            ompthreads: ''
+        wait_model_loop:
+          resources:
+            memory: 1GB
+            wallclock: '360'
+            nodes: ''
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         rebuild_ocean_tiles:
@@ -375,10 +415,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 8GB
+            memory: 2GB
             wallclock: '180'
             nodes: ''
-            processors: '4'
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -398,6 +438,14 @@ sequencing:
             mpiprocs: ''
             ompthreads: ''
         clean_exp_workspace:
+          resources:
+            memory: 2GB
+            wallclock: '30'
+            nodes: ''
+            processors: '1'
+            mpiprocs: ''
+            ompthreads: ''
+        finalized_runlogs:
           resources:
             memory: 2GB
             wallclock: '30'
@@ -483,10 +531,10 @@ sequencing:
             ompthreads: ''
         archive_data:
           resources:
-            memory: 8GB
+            memory: 2GB
             wallclock: '180'
             nodes: ''
-            processors: '4'
+            processors: '1'
             mpiprocs: ''
             ompthreads: ''
         clean_run_files:
@@ -506,6 +554,14 @@ sequencing:
             mpiprocs: ''
             ompthreads: ''
         clean_exp_workspace:
+          resources:
+            memory: 2GB
+            wallclock: '30'
+            nodes: ''
+            processors: '1'
+            mpiprocs: ''
+            ompthreads: ''
+        finalized_runlogs:
           resources:
             memory: 2GB
             wallclock: '30'

@@ -1,13 +1,16 @@
 post-processing:
   postproc_cmam_amip-cmip7:
     inherits_from:
-      - postproc_common-cmip7
       - postproc_cmam_amip
     canam_diagnostics:       # Disable CanDIAG diagnostics pipeline
       with_diag: 0           # include creation of AGCM diagnostic
       with_time_series: 0    # include creation of AGCM time series files
       with_fst2cccma: 1      # Currently needed for RTD
     netcdf_conversion:
+      add_cccma_vars: '0'  #we don't have any vars yet to add to CMIP7
+      ncconv_user_table: cccma_user_input_CMIP7.json
+      ncconv_conv_project: CMIP7
+      ncconv_drs_specs: 'MIP-DRS7'   # this path is needed in ncconv.sh for cmip7. need to assess the need for this
       #list below: some of these (subdaily?) should only be active with full_cmorization, probably
       ncconv_diagnostics_pipeline: "CanPROC"
       ncconv_tabs2conv: aerosol_1hr_glb aerosol_day_glb aerosol_3hr_glb aerosol_6hr_glb aerosol_mon_glb

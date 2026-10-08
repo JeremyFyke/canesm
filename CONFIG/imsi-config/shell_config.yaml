@@ -13,6 +13,7 @@ shell_config:
   agcm_from_initialization: '{{agcm_from_initialization}}'
   coupler_from_initialization: '{{coupler_from_initialization}}'
   stop_when_postproc_fails: '{{stop_when_postproc_fails}}'
+  wait_when_postproc_trailing: '{{wait_when_postproc_trailing}}'
   model_config: '{{model_type}}'
   config: '{{model_type}}'
   WRK_DIR: '{{work_dir}}'
@@ -21,7 +22,7 @@ shell_config:
   RUNID_ROOT: '{{storage_dir}}/canesm_runs/{{runid}}'
   RUNPATH: \${RUNID_ROOT}/data
   DATAPATH_DB: \${RUNID_ROOT}/database_{{runid}}.db:{{input_file_database}}
-  PATH: \${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:\${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:\${EXEC_STORAGE_DIR}:$WRK_DIR/bin/bin_diag:\${WRK_DIR}/bin:\${CANESM_SRC_ROOT}/CanDIAG/diag4:\${CANESM_SRC_ROOT}/CanAM/gem/RPN_GEM/scripts/rpy:\${PATH}
+  PATH: \${CANESM_SRC_ROOT}/CCCma_tools/scripts/subproc/:\${CANESM_SRC_ROOT}/CCCma_tools/scripts/comm:\${EXEC_STORAGE_DIR}:$WRK_DIR/bin/bin_diag:\${WRK_DIR}/bin:\${CANESM_SRC_ROOT}/CanDIAG/diag4:\${CANESM_SRC_ROOT}/CanAM/gem/RPN_GEM/scripts/rpy:\${CANESM_SRC_ROOT}/CanAM/gem/RPN_GEM/scripts/support:\${PATH}
   MPI_EXEC: '{{mpi_exec}}'
   canam_rtd_staging_dir: '{{canam_rtd_staging_dir}}'
   cannemo_rtd_staging_dir: '{{cannemo_rtd_staging_dir}}'
