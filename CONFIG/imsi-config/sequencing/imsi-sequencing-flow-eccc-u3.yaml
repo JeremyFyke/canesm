@@ -38,7 +38,6 @@ sequencing:
                      -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
                      -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \
                      -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
-        wait_model_loop: *ppp8_resources
         rebuild_agcm_tiles: *ppp8_resources
         rebuild_ocean_tiles:
           resources:
@@ -109,7 +108,6 @@ sequencing:
                      -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
             machine: conrad
             queue: development
-        wait_model_loop: *ppp8_resources
         rebuild_agcm_tiles: *ppp8_resources
         convert_agcm_data_format: *ppp8_resources
         regrid_fst2nc: *ppp8_resources
@@ -174,7 +172,6 @@ sequencing:
                      -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
             machine: conrad
             queue: development
-        wait_model_loop: *ppp8_resources
         rebuild_ocean_tiles: *ppp8_resources
         canproc_runtime_diag: *ppp8_resources
         ocean_runtime_diag: *ppp8_resources
@@ -235,7 +232,6 @@ sequencing:
             machine: moira
             queue: development
             model_run_commands: *canesm_split_job_flow
-        wait_model_loop: *ppp7_resources
         rebuild_agcm_tiles: *ppp7_resources
         rebuild_ocean_tiles:
           resources:
@@ -300,7 +296,6 @@ sequencing:
             model_run_commands: *canam_split_job_flow
             machine: moira
             queue: development
-        wait_model_loop: *ppp7_resources
         rebuild_agcm_tiles: *ppp7_resources
         convert_agcm_data_format: *ppp7_resources
         regrid_fst2nc: *ppp7_resources
@@ -361,7 +356,6 @@ sequencing:
             model_run_commands: *cannemo_split_job_flow
             machine: moira
             queue: development
-        wait_model_loop: *ppp7_resources
         rebuild_ocean_tiles: *ppp7_resources
         canproc_runtime_diag: *ppp7_resources
         ocean_runtime_diag: *ppp7_resources
