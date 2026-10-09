@@ -2,6 +2,7 @@ experiments:
   CanESM6-0-MR_cmip7-esm-flat10-cdr:
     description: 'CMIP7 free CO2 experiment for CanESM6, medium resolution, esm-flat1-cdr simulation'
     experiment_id: esm-flat10-cdr
+    activity_id: C4MIP
     inherits_from: CanESM6-0-MR_cmip7-esm-piControl
     start_time: '1950'
     end_time: '2169'

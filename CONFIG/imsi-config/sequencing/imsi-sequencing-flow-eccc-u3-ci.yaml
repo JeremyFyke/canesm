@@ -16,6 +16,7 @@ sequencing:
         model_run:
           resources:
             wallclock: '10'
+        wait_model_loop: *ppp8_resources
         rebuild_agcm_tiles: *ppp8_resources
         rebuild_ocean_tiles: *ppp8_resources
         convert_agcm_data_format: *ppp8_resources
@@ -34,6 +35,7 @@ sequencing:
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
 
     canam_split_job_flow-ci-hall8:
@@ -43,6 +45,7 @@ sequencing:
         model_run:
           resources:
             wallclock: '10'
+        wait_model_loop: *ppp8_resources
         rebuild_agcm_tiles: *ppp8_resources
         convert_agcm_data_format: *ppp8_resources
         regrid_fst2nc: *ppp8_resources
@@ -57,6 +60,7 @@ sequencing:
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
         amip_pooling: *ppp8_resources
         amip_plotmix: *ppp8_resources
@@ -68,6 +72,7 @@ sequencing:
         model_run:
           resources:
             wallclock: '10'
+        wait_model_loop: *ppp8_resources
         rebuild_ocean_tiles: *ppp8_resources
         canproc_runtime_diag: *ppp8_resources
         ocean_runtime_diag: *ppp8_resources
@@ -79,6 +84,7 @@ sequencing:
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
 
     canesm_split_job_flow-ci-hall7:
@@ -87,6 +93,7 @@ sequencing:
         model_run:
           resources:
             wallclock: '10'
+        wait_model_loop: *ppp7_resources
         rebuild_agcm_tiles: *ppp7_resources
         rebuild_ocean_tiles: *ppp7_resources
         convert_agcm_data_format: *ppp7_resources
@@ -105,6 +112,7 @@ sequencing:
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources
 
     canam_split_job_flow-ci-hall7:
@@ -114,6 +122,7 @@ sequencing:
         model_run:
           resources:
             wallclock: '10'
+        wait_model_loop: *ppp7_resources
         rebuild_agcm_tiles: *ppp7_resources
         convert_agcm_data_format: *ppp7_resources
         regrid_fst2nc: *ppp7_resources
@@ -128,6 +137,7 @@ sequencing:
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources
         amip_pooling: *ppp7_resources
         amip_plotmix: *ppp7_resources
@@ -139,6 +149,7 @@ sequencing:
         model_run:
           resources:
             wallclock: '10'
+        wait_model_loop: *ppp7_resources
         rebuild_ocean_tiles: *ppp7_resources
         canproc_runtime_diag: *ppp7_resources
         ocean_runtime_diag: *ppp7_resources
@@ -150,4 +161,5 @@ sequencing:
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources

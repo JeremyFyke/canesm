@@ -62,14 +62,6 @@ imsi -f config
 # sed -i '1s/^/set +e\n/' config/imsi_save_output_files.sh
 # echo -e "\nset -e" >> config/imsi_save_output_files.sh
 
-#~~~~~~~~~~~~~~~~~~
-# save the restarts
-#~~~~~~~~~~~~~~~~~~
-echo ""
-echo "Saving input restarts..."
-echo ""
-imsi save-restarts
-
 echo ""
 echo "Setup successful!"
 echo ""

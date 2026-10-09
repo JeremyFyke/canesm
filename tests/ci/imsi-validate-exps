@@ -11,26 +11,74 @@ source ./tests/ci/ci.conf
 #activate imsi env
 source ${IMSI_VENV}/bin/activate
 
-# list of model|experiment pairs
-#   - discard the first line (contains repo src information)
+# list of all top-level models
+# imsi list models --plain --repo-path=$REPO_PATH
+all_models=$( imsi list models --plain --repo-path=$REPO_PATH | tail -n +2 )
+declare -A seen
+for item in $all_models; do
+  seen["$item"]=1
+done
+echo $seen
+
+#
+# Registry
+#
+# (discard the first line (contains repo src information)
+#   - all models (all)
+#   - all models with parents (parents)
+#   - all model/experiment pairs (modex)
+models_all=$( imsi list models --plain --repo-path=$REPO_PATH | tail -n +2 )
+models_parents=$( imsi list models --plain --with-children --repo-path=$REPO_PATH | tail -n +2 )
 info=$( imsi list models --with-supports --plain --repo-path=$REPO_PATH)
 modex="$(echo "$info" | tail -n +2)"
 
-# Validate for each model-experiment pair
-#   - validations for model, experiment, and components must be done
-#     separately, as these are three separate schemas.
 configs_with_errors=()
 
+#
+# Check model registry
+#
+# A model listed in the registry (all) that :
+#   - is not supported by an experiment (modex), AND
+#   - is not used for inheritance (parent)
+# is likely an anomaly, and should be revised or removed
+#   -> ie report in configs_with_errors
+
+read -ra all_arr <<< "$models_all"
+read -ra parents_arr <<< "$models_parents"
+declare -A parents_set
+for p in "${parents_arr[@]}"; do
+  parents_set["$p"]=1
+done
+declare -A modex_set
+while IFS='|' read -r model experiments; do
+  modex_set["$model"]=1
+done <<< "$modex"
+
+# check:
+for m in "${all_arr[@]}"; do
+  if [[ -z "${parents_set[$m]}" && -z "${modex_set[$m]}" ]]; then
+    configs_with_errors+=("model: $m")
+  fi
+done
+
+#
+# Validate model/experiment pairs
+#
+# Validation must be done separately for: model, experiment, components
+#    since these are three separate schemas.
 while IFS='|' read -r model experiments; do
   model=$(echo "$model" | xargs)
   experiments=$(echo "$experiments" | xargs)
 
+  echo validating model "-->" $model
   imsi validate --imsi-config-path=$REPO_PATH/imsi-config model $model >/dev/null 2>&1 || { configs_with_errors+=("model : $model"); }
 
   for exp in $experiments; do
+    echo validating exp  "------>" $exp
     imsi validate --imsi-config-path=$REPO_PATH/imsi-config experiment $exp $model >/dev/null 2>&1 || { configs_with_errors+=("experiment : $exp $model"); }
     imsi validate --imsi-config-path=$REPO_PATH/imsi-config components $exp $model >/dev/null 2>&1 || { configs_with_errors+=("components : $exp $model"); }
   done
+
 done < <(echo "$modex")
 
 if [ ${#configs_with_errors[@]} -gt 0 ]; then

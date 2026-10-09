@@ -37,6 +37,7 @@ sequencing:
                      -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC} : \
                      -n \${CanCPL_MPIPROCS} -env OMP_NUM_THREADS \${CanCPL_OMPTHREADS}  ./\${CanCPL_EXEC} : \
                      -n \${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
+        wait_model_loop: *ppp8_resources
         rebuild_agcm_tiles: *ppp8_resources
         rebuild_ocean_tiles:
           resources:
@@ -54,10 +55,14 @@ sequencing:
         canproc_diag: *ppp8_resources
         netcdf_conv: *ppp8_resources
         cmorization: *ppp8_resources
-        archive_data: *ppp8_resources
+        archive_data:
+          resources:
+            <<: *ppp8_defaults
+            queue: archive
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
 
     canesm_two_job_flow-hall8:
@@ -102,6 +107,7 @@ sequencing:
                      -n \${CanAM_MPIPROCS} -env OMP_NUM_THREADS \${CanAM_OMPTHREADS} ./\${CanAM_EXEC}
             machine: conrad
             queue: development
+        wait_model_loop: *ppp8_resources
         rebuild_agcm_tiles: *ppp8_resources
         convert_agcm_data_format: *ppp8_resources
         regrid_fst2nc: *ppp8_resources
@@ -112,10 +118,14 @@ sequencing:
         canproc_diag: *ppp8_resources
         netcdf_conv: *ppp8_resources
         cmorization: *ppp8_resources
-        archive_data: *ppp8_resources
+        archive_data:
+          resources:
+            <<: *ppp8_defaults
+            queue: archive
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
         amip_pooling: *ppp8_resources
         amip_plotmix: *ppp8_resources
@@ -161,6 +171,7 @@ sequencing:
                      -env OMP_NUM_THREADS \${CanNEMO_OMPTHREADS} ./\${CanNEMO_EXEC}
             machine: conrad
             queue: development
+        wait_model_loop: *ppp8_resources
         rebuild_ocean_tiles: *ppp8_resources
         canproc_runtime_diag: *ppp8_resources
         ocean_runtime_diag: *ppp8_resources
@@ -168,10 +179,14 @@ sequencing:
         split_ocean_files: *ppp8_resources
         canproc_diag: *ppp8_resources
         netcdf_conv: *ppp8_resources
-        archive_data: *ppp8_resources
+        archive_data:
+          resources:
+            <<: *ppp8_defaults
+            queue: archive
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
 
     cannemo_dada_split_job_flow-hall8:
@@ -195,10 +210,14 @@ sequencing:
         split_ocean_files: *ppp8_resources
         canproc_diag: *ppp8_resources
         netcdf_conv: *ppp8_resources
-        archive_data: *ppp8_resources
+        archive_data:
+          resources:
+            <<: *ppp8_defaults
+            queue: archive
         clean_run_files: *ppp8_resources
         netcdf_concat: *ppp8_resources
         clean_exp_workspace: *ppp8_resources
+        finalized_runlogs: *ppp8_resources
         clean_loop_files: *ppp8_resources
 
     canesm_split_job_flow-hall7:
@@ -212,6 +231,7 @@ sequencing:
             machine: moira
             queue: development
             model_run_commands: *canesm_split_job_flow
+        wait_model_loop: *ppp7_resources
         rebuild_agcm_tiles: *ppp7_resources
         rebuild_ocean_tiles:
           resources:
@@ -229,10 +249,14 @@ sequencing:
         canproc_diag: *ppp7_resources
         netcdf_conv: *ppp7_resources
         cmorization: *ppp7_resources
-        archive_data: *ppp7_resources
+        archive_data:
+          resources:
+            <<: *ppp7_defaults
+            queue: archive
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources
 
     canesm_two_job_flow-hall7:
@@ -271,6 +295,7 @@ sequencing:
             model_run_commands: *canam_split_job_flow
             machine: moira
             queue: development
+        wait_model_loop: *ppp7_resources
         rebuild_agcm_tiles: *ppp7_resources
         convert_agcm_data_format: *ppp7_resources
         regrid_fst2nc: *ppp7_resources
@@ -281,10 +306,14 @@ sequencing:
         canproc_diag: *ppp7_resources
         netcdf_conv: *ppp7_resources
         cmorization: *ppp7_resources
-        archive_data: *ppp7_resources
+        archive_data:
+          resources:
+            <<: *ppp7_defaults
+            queue: archive
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources
         amip_pooling: *ppp7_resources
         amip_plotmix: *ppp7_resources
@@ -326,6 +355,7 @@ sequencing:
             model_run_commands: *cannemo_split_job_flow
             machine: moira
             queue: development
+        wait_model_loop: *ppp7_resources
         rebuild_ocean_tiles: *ppp7_resources
         canproc_runtime_diag: *ppp7_resources
         ocean_runtime_diag: *ppp7_resources
@@ -333,10 +363,14 @@ sequencing:
         split_ocean_files: *ppp7_resources
         canproc_diag: *ppp7_resources
         netcdf_conv: *ppp7_resources
-        archive_data: *ppp7_resources
+        archive_data:
+          resources:
+            <<: *ppp7_defaults
+            queue: archive
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources
 
     cannemo_dada_split_job_flow-hall7:
@@ -360,8 +394,12 @@ sequencing:
         split_ocean_files: *ppp7_resources
         canproc_diag: *ppp7_resources
         netcdf_conv: *ppp7_resources
-        archive_data: *ppp7_resources
+        archive_data:
+          resources:
+            <<: *ppp7_defaults
+            queue: archive
         clean_run_files: *ppp7_resources
         netcdf_concat: *ppp7_resources
         clean_exp_workspace: *ppp7_resources
+        finalized_runlogs: *ppp7_resources
         clean_loop_files: *ppp7_resources

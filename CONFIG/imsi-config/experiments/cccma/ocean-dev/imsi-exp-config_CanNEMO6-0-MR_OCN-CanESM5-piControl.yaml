@@ -15,9 +15,9 @@ experiments:
     parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     ocean_from_initialization: 'on'
+    postproc_profile: postproc_omip
     supported_models:
       - CanNEMO6-0-MR_p1
-    postproc_profile: postproc_omip
     components:
       CanNEMO:
         namelists:

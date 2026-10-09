@@ -19,7 +19,6 @@ experiments:
     agcm_from_initialization: 'on'
     supported_models:
       - CanESM6-0-HR050_p1
-    postproc_profile: postproc_esm-cmip7
     components:
       CanNEMO:
         input_files:

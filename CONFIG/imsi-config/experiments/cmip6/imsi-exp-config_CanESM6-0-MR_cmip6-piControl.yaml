@@ -17,6 +17,7 @@ experiments:
     ocean_from_initialization: 'off'
     coupler_from_initialization: 'off'
     agcm_from_initialization: 'off'
+    postproc_profile: postproc_esm
     supported_models:
       - CanESM6-0-MR_p1
       - CanESM6-0-MR-phy51c_p1
