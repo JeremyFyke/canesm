@@ -28,10 +28,12 @@ post-processing:
         canesm_dump_hist_suffix_list_cpl:
           - cplhist.nc+months_gs
           - cplhist_riv.nc+months_gs
+          - cplhist_heat_budget.nc+months_gs
         # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_cpl:
           - cplhist.nc
           - cplhist_riv.nc
+          - cplhist_heat_budget.nc
         # indicates restart file suffixes to remove after diagnostics are done
         mdeleteRS_suffix_list_cpl:
           - cplrs
