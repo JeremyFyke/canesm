@@ -16,6 +16,10 @@ post-processing:
         - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case cplrs does not exist
         - /home/scrd104/run_logging_files/run_logging_final/runlog_\${parent_runid} # runlog json files database
         - cfg_\${parent_runid}_ # parent configuration in the archive
+    runtime_diagnostics:
+      with_rtd_cpl: 1
+    cpl_diagnostics:
+      with_merge_1y_cpl: 1
     file_handling:
       with_deldiag: 1 # 0/1 -> delete diagnostic files
       lists:
