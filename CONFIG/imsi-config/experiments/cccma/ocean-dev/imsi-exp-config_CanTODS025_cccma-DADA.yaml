@@ -10,11 +10,12 @@ experiments:
           namelist_cfg:
             namsbc:
               nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
-            namsbc_ssr:
-              ln_rnf_depth: .true.
             namsbc_rnf:
               sn_rnf: '''runoffs''       ,        -1         , ''runoff''  ,   .false.    ,
                 .false. , ''yearly''  , '''', '''', '''''
+          namelist_ice_cfg:
+            namdyn_rhg:
+              ln_aEVP: .true.
         input_files:
           obc_atl_cantods025_yCurrentYear.nc: dada_obc_atl_y\${forcing_year}.nc
           obc_atl_cantods025_yNextYear.nc: dada_obc_atl_y\${forcing_year_plus1}.nc na

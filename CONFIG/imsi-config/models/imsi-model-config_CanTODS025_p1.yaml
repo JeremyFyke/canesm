@@ -24,7 +24,6 @@ models:
               nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
             namsbc_ssr:
               ln_rnf_depth: .false.
-              ln_rnf_mouth: .true.
           namelist_ice_ref: {}
           namelist_ice_cfg: {}
           namelist_ref: {}

@@ -14,6 +14,9 @@ experiments:
           namelist_cfg:
             namsbc:
               nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
+          namelist_ice_cfg:
+            namdyn_rhg:
+              ln_aEVP: .true.
         input_files:
           obc_atl_cantods025_yCurrentYear.nc: dada_obc_atl_y\${forcing_year}.nc
           obc_atl_cantods025_yNextYear.nc: dada_obc_atl_y\${forcing_year_plus1}.nc
@@ -37,3 +40,4 @@ experiments:
             dada_convertT2teos10: 1
             dada_convertS2teos10: 1
             dada_smooth_radius: 0
+            dada_correctPrecip: 0

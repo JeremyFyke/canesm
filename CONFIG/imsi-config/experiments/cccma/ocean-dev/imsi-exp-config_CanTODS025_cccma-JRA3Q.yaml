@@ -38,6 +38,9 @@ experiments:
             namtsd:
               sn_tem: '''data_1m_temperature'',  -12 , ''temperature'' ,  .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
               sn_sal: '''data_1m_salinity'',               -12 , ''salinity'' ,      .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
+          namelist_ice_cfg:
+            namdyn_rhg:
+              ln_aEVP: .true.
         input_files:
           apr_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
           apr_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
