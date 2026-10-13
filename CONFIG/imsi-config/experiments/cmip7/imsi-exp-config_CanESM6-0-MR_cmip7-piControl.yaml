@@ -21,7 +21,6 @@ experiments:
       - CanESM6-0-MR_p1
       - CanESM6-0-MR-phy51c_p1
       - CanESM6-0-MR-C_p1
-    postproc_profile: postproc_esm-cmip7
     components:
       CanAM:
         namelists:

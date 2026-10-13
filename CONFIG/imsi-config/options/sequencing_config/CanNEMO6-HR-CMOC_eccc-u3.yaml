@@ -4,7 +4,6 @@ components:
       mpiprocs: 760
 postproc:
   nemo_diagnostics:
-    nemo_data_si_nomask: ukrr_nemo4_eorca025_si_nomask.nc
     nemo_basin_cmip6: urgs_eorca025_basin_cmip6_v3.nc
 sequencing:
   run_dates:

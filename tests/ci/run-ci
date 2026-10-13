@@ -29,6 +29,14 @@ stored_job_stdout=${output_storage_dir}/$(basename $job_stdout)
 rm -rf $output_storage_dir
 mkdir $output_storage_dir
 
+#~~~~~~~~~~~~~~~~~~
+# save the restarts
+#~~~~~~~~~~~~~~~~~~
+echo ""
+echo "Saving input restarts..."
+echo ""
+imsi save-restarts
+
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Bring pbs script to remote mach and submit!
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
