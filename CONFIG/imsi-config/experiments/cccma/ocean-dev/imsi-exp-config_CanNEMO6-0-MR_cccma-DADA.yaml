@@ -5,7 +5,7 @@ experiments:
     subexperiment_id: none
     activity_id: OMIP
     mip_era: CMIP7
-    inherits_from: 'CanNEMO6-0-MR_cmip6-omip1'
+    inherits_from: 'CanNEMO6-0-MR_cmip7-omip2'
     start_time: '5400'
     end_time: '5410'
     model_type: OMIP-DADA

@@ -1,8 +1,7 @@
 experiments:
   CanTODS025_cccma-OMIP:
     description: 'CCCma CanTODS experiment with 1/4-degree ocean on modified eORCA025 grid (boundaries at 32N in the Pacific and 26N in the Atlantic). Ocean-only simulation with OMIP atmospheric forcing.'
-    inherits_from: 'CanNEMO6-0-HR_cmip6-omip1'
-    mip_era: CMIP7
+    inherits_from: 'CanNEMO6-0-HR_cmip7-omip2'
     model_type: OMIP-DADA
     supported_models:
       - CanTODS025_p1

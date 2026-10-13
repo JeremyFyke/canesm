@@ -4,8 +4,7 @@ experiments:
     experiment_id: cccma-jra3q
     subexperiment_id: none
     activity_id: OMIP
-    mip_era: CMIP7
-    inherits_from: 'CanNEMO6-0-HR_cmip6-omip1'
+    inherits_from: 'CanNEMO6-0-HR_cmip7-omip2'
     start_time: '1993'
     end_time: '2020'
     model_type: OMIP
