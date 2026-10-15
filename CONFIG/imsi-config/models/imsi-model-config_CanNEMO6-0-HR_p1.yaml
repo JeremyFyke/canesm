@@ -18,6 +18,20 @@ models:
           namelist_cfg:
             namdom:
               rn_Dt: 900
+            namdyn_ldf:
+              nn_ahm_ijk_t: 30
+              rn_Uv: 0.15
+            namtra_ldf:
+              rn_Ud: 0.018
+            namdrg_bot:
+              rn_Cd0: 3.0e-3
+            namzdf_tke:
+              nn_eice: 1
+            namdyn_adv:
+              nn_dynkeg: 1
+          namelist_ice_cfg:
+            namdyn_rhg:
+              ln_aEVP: .true.            
         input_files:
           domain_cfg.nc: eorca025_domcfg_v2.2_caspian_only_v4.2.nc
           data_1m_temperature.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
