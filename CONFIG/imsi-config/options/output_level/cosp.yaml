@@ -1,0 +1,67 @@
+components:
+  CanAM:
+    namelists:
+      canam_settings:
+        diag_switches:
+          switch_cosp_diag: .true.
+          rad_flux_profs: .true.
+          radforce: .true.
+          radforce_scenario: "GHAN"
+        cosp_diag_param:
+          Lisccp_sim: .true.
+          Llidar_sim: .true.
+          Lradar_sim: .true.
+          LcfadDbze94: .true.
+          Lclcalipsotmp: .true.
+          Lclcalipsotmpliq: .true.
+          Lclcalipsotmpice: .true.
+          Lclcalipsotmpun: .true.
+          LcfadLidarsr532: .true.
+          Lmisr_sim: .true.
+          Lmodis_sim: .true.
+          Lceres_sim: .true.
+postproc:
+  canam_diagnostics:
+    canesm_diag_decks: delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk
+        xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk
+        tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk
+        cosp4_daily_cmip6.dk radprof_radforce_cmip6.dk cldmic2.dk cleanall.dk
+    diag2ts_prefix_list: dc:mc
+    diag2ts_suffix_list: gp zp tp dd dp 6h 1h dx ds dsd dcosp:3h
+    gssave: 'on'
+  diag_switches:
+    rad_flux_profs: .true.
+    radforce: .true.
+    radforce_scenario: "GHAN"
+  file_handling:
+    with_deldiag: 0
+    with_del_tser: 0
+    lists:
+      mdeleteDIAG_suffix_list_agcm:
+      - gp
+      - zp
+      - tp
+      - dd
+      - dp
+      - 6h
+      - 1h
+      - dx
+      - xp
+      - ds
+      - dsd
+      - dcosp
+      canesm_dump_diag_suffix_list_agcm:
+      - gp
+      - xp
+      - zp
+      - tp
+      - dd
+      - dp
+      - 6h
+      - 1h
+      - dx
+      - ds
+      - dsd
+      - dcosp
+
+  
