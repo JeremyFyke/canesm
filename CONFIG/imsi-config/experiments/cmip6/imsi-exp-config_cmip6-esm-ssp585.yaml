@@ -1,39 +1,21 @@
 experiments:
   cmip6-esm-ssp585:
     experiment_id: esm-ssp585
+    parent_runid: tri-esm-hist-2
     activity_id: C4MIP
     inherits_from: cmip6-ssp585
     runmode_status: functional
     contact: CanESM group
-    parent_runid: mm-esm-hist
     components:
       CanAM:
         namelists:
           canam_settings:
-            CTEM_PARAMS:
-              lndcvrmod: '12345'
             em_scenario_cfgs:
               em_co2_scn_mode: -1
-              conc_ozone_scn_mode: -1
-              ghg_co2_scn_mode: -1
-              ghg_ch4_scn_mode: -1
-              ghg_n2o_scn_mode: -1
-              ghg_f11_scn_mode: -1
-              ghg_f12_scn_mode: -1
-              vtau_scn_mode: -1
-              vtaulfile_type: 2
-            phys_dims:
-              ioztyp: '    6'
             phys_options:
               specified_co2: .false.
         input_files:
-          HISTOZ_RAD: cmip6_radozone_ccmi-ssp585-1-0_2015_2100_c1-0_t63_\${year}
-          TRANS: slcf_em_input4mips_remind-magpie-ssp585_extended_1850_2300_v3_\${year}
-          VTAU: cmip_canesm_strat_aerosol_radiation_201501-250012_v3.0.1_v1_\${year}
-          LNDCVR18502100: uva_cmip6_luh_v2f_land_cover_2015_2100_linear_128_64_ssp5-8.5_sep_2018_\${year}
           EMCO2S: co2_em_input4mips_remind-magpie-ssp585_1850_2100_v3_\${year}
           EM_CO2: co2_em_input4mips_remind-magpie-ssp585_1850_2100_v3_\${year}
-          GHG_SCENARIO: mole_fraction_in_air_input4mips_ghgconcentrations_scenariomip_uom-remind-magpie-ssp585-1-2-0_gr1-gmnhsh_2015-2500_v2
-          SOLVAR: solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1_v2
       CanCPL: {}
       CanNEMO: {}
