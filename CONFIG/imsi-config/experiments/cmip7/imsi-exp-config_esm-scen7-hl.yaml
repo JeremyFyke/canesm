@@ -13,5 +13,5 @@ experiments:
             em_scenario_cfgs:
               em_co2_scn_mode: -1
         input_files:
-          EMCO2S: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENHL-001/SPEC/CO2_CMIP7_SCENHL_001-ATM-SPEC-Z0-20260507-202112_210101
-          EM_CO2: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/anthro_co2/CO2-CMIP7-SCENHL-001/SPEC/CO2_CMIP7_SCENHL_001-ATM-SPEC-Z0-20260507-202112_210101
+          EMCO2S: co2_cmip7_scenhl_001-atm-spec-z0-20260507-202112_210101
+          EM_CO2: co2_cmip7_scenhl_001-atm-spec-z0-20260507-202112_210101
