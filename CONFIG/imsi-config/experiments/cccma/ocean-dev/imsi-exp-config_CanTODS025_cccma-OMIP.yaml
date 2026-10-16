@@ -1,7 +1,7 @@
 experiments:
   CanTODS025_cccma-OMIP:
     description: 'CCCma CanTODS experiment with 1/4-degree ocean on modified eORCA025 grid (boundaries at 32N in the Pacific and 26N in the Atlantic). Ocean-only simulation with OMIP atmospheric forcing.'
-    inherits_from: 'CanNEMO6-0-HR_cmip6-omip1'
+    inherits_from: 'CanNEMO6-0-HR_cmip7-omip2'
     model_type: OMIP-DADA
     supported_models:
       - CanTODS025_p1
@@ -11,16 +11,18 @@ experiments:
           namelist_ice_cfg:
             namini:
               nn_iceini_file: 0
+            namdyn_rhg:
+              ln_aEVP: .true.
           namelist_cfg:
             namsbc:
               nn_fwb: '0'                                  # Do not balance global freshwater budget in regional model
         input_files:
           obc_atl_cantods025_yCurrentYear.nc: dada_obc_atl_y\${forcing_year}.nc
-          obc_atl_cantods025_yNextYear.nc: dada_obc_atl_y\${forcing_year_plus1}.nc
-          obc_atl_cantods025_yPrevYear.nc: dada_obc_atl_y\${forcing_year_minus1}.nc
+          obc_atl_cantods025_yNextYear.nc: dada_obc_atl_y\${forcing_year_plus1}.nc na
+          obc_atl_cantods025_yPrevYear.nc: dada_obc_atl_y\${forcing_year_minus1}.nc na
           obc_pac_cantods025_yCurrentYear.nc: dada_obc_pac_y\${forcing_year}.nc
-          obc_pac_cantods025_yNextYear.nc: dada_obc_pac_y\${forcing_year_plus1}.nc
-          obc_pac_cantods025_yPrevYear.nc: dada_obc_pac_y\${forcing_year_minus1}.nc
+          obc_pac_cantods025_yNextYear.nc: dada_obc_pac_y\${forcing_year_plus1}.nc na
+          obc_pac_cantods025_yPrevYear.nc: dada_obc_pac_y\${forcing_year_minus1}.nc na
           dada_bdy_pac.nc: joi_cantods025_bdy_P32N.nc
           dada_bdy_atl.nc: joi_cantods025_bdy_A26N.nc
         forcing:
@@ -37,3 +39,4 @@ experiments:
             dada_convertT2teos10: 1
             dada_convertS2teos10: 1
             dada_smooth_radius: 0
+            dada_correctPrecip: 0
