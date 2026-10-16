@@ -33,7 +33,7 @@ sequencing:
           wallclock: '120'
       agcm_runtime_diag:
         resources:
-          memory: 30GB
+          memory: 40GB
       ocean_runtime_diag:
         resources:
           memory: 80G

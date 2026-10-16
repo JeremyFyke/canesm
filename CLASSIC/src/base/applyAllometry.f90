@@ -374,7 +374,7 @@ contains
         totala(i,j) = 1.0 - exp( - a(i,j) * zroot)
 
         !! if rootdepth is shallower than the bottom of the first layer
-        if (zroot <= zbotw(i,1)) then
+        if (zroot <= zbotw(i,1).or.totala(i,j).eq.0) then
           rmatctem(i,j,1) = 1.0
           do k = 2,ignd
             rmatctem(i,j,k) = 0.0
