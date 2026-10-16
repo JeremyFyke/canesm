@@ -56,10 +56,6 @@ source ${config_file}
 # get useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
-# we need some stuff for fst functionality
-command -v r.fstliste >/dev/null 2>&1  || { >&2 echo "r.fstliste must be on your PATH!"; exit 1; }
-command -v editfst >/dev/null 2>&1     || { >&2 echo "editfst must be on your PATH!"; exit 1; }
-command -v r.date >/dev/null 2>&1      || { >&2 echo "r.date must be on your PATH!"; exit 1; }
 
 # make sure the RUNPATH is created
 mkdir -p $RUNPATH
@@ -218,6 +214,11 @@ if is_directory ${hpcarcname}; then
 fi
 
 if (( save_agcm_files == 1 )); then
+
+    # we need some stuff for fst functionality
+    command -v r.fstliste >/dev/null 2>&1  || { >&2 echo "r.fstliste tool must be built!"; exit 1; }
+    command -v editfst >/dev/null 2>&1     || { >&2 echo "editfst tool must be built!"; exit 1; }
+    command -v r.date >/dev/null 2>&1      || { >&2 echo "r.date too must be built!"; exit 1; }
 
     # rename restart
     agcm_restart_in=${uxxx}_${runid_in}_${date_in}_${agcm_restart_identifier}
