@@ -17,14 +17,15 @@ machines:
           - arch/avx512
           - intel/2023.2.1
           - imkl/2023.2.0
-          - openmpi/4.1.5
-          - netcdf-fortran-mpi/4.6.1
           - esmf/8.7.0
           - cdo/2.2.2
           - python/3.12.4
           - rust/1.91.0
           - arrow/21.0.0
           - nco/5.1.7
+          - openmpi/4.1.5
+          - netcdf-fortran-mpi/4.6.1
+          - mpi4py/4.0.3
           unload: []
         intel:
           load: []
