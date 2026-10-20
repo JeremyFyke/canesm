@@ -2,6 +2,7 @@ experiments:
   CanNEMO6-0-HR_cccma-DADA:
     description: 'CCCma ocean-only experiment, high resolution. Atmospheric forcing is derived at run time from an existing CanESM run.'
     inherits_from: 'CanNEMO6-0-MR_cccma-DADA'
+    end_time: '5405'
     supported_models:
       - CanNEMO6-0-HR_p1
     components:
@@ -13,6 +14,7 @@ experiments:
                 .false. , ''yearly''  , '''', '''', '''''
         input_files:
             dada_ic_template.nc: urdy_eorca025_omip1_ic.nc
+            dada_child_mask.nc: eorca025_meshmask_v2.2_caspian_only_v4.2.nc
             weights_bil.nc: joi_weights_bil_canam-2-eorca025.nc
             weights_bic.nc: joi_weights_bic_canam-2-eorca025.nc
             tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc

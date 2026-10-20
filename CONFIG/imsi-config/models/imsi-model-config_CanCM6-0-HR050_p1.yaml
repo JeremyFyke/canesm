@@ -63,13 +63,7 @@ models:
             namsbc:
               nn_fsbc: '6' 
               nn_fwb: '0'         
-            namsbc_rnf:
-              ln_rnf_depth: .true.
-              sn_dep_rnf: '''runoffs''   ,         0.        , ''rodepth'' ,   .false.    ,
-                .true. , ''yearly'' , ''''       , ''''       , '''' '
           namelist_top_cfg:
             nambgcext:
               nn_co2int: '3'
               nn_patmint: '3'
-        input_files:
-          runoffs.nc: friver_omon_canesm6-picontrol_eorca025_2001-2030.nc
