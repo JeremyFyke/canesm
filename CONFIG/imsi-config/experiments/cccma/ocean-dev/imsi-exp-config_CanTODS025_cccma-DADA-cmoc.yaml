@@ -1,0 +1,22 @@
+experiments:
+  CanTODS025_cccma-DADA-cmoc:
+    description: 'CCCma CanTODS experiment with 1/4-degree ocean on modified eORCA025 grid (boundaries at 32N in the Pacific and 26N in the Atlantic). Ocean-only simulation with atmospheric forcing boundary conditions from an existing CanESM run. CMOC is activated.'
+    experiment_id: 'cccma-dada-cmoc'
+    inherits_from: 'CanTODS025_cccma-DADA'
+    supported_models:
+      - CanTODS025_p1-CMOC
+    postproc_profile: postproc_omip-bgc
+    components:
+      CanNEMO:
+        input_files:
+          bdy_dta_trc_pac_yCurrentYear.nc: dada_obc_trc_pac_y\${forcing_year}.nc
+          bdy_dta_trc_pac_yNextYear.nc: dada_obc_trc_pac_y\${forcing_year_plus1}.nc na
+          bdy_dta_trc_pac_yPrevYear.nc: dada_obc_trc_pac_y\${forcing_year_minus1}.nc na
+          bdy_dta_trc_atl_yCurrentYear.nc: dada_obc_trc_atl_y\${forcing_year}.nc
+          bdy_dta_trc_atl_yNextYear.nc: dada_obc_trc_atl_y\${forcing_year_plus1}.nc na
+          bdy_dta_trc_atl_yPrevYear.nc: dada_obc_trc_atl_y\${forcing_year_minus1}.nc na
+          data_trc_init_yCurrentYearm01.nc: dada_ic_trc_y\${run_start_year}m01.nc
+          data_trc_init_yPrevYearm12.nc: dada_ic_trc_y$((run_start_year-1))m12.nc na
+        forcing:
+          atmos_forcing:
+            dada_bgc_json: remap_canesm_cmocfromcmor.json

@@ -36,7 +36,7 @@ models:
               nn_fsbc: '3'                                 
               nn_fwb: '0'         
             namsbc_rnf:
-              ln_rnf_depth: .true.
+              nn_rnf_depth: 1
               sn_cnf: '''runoffs''       ,        0        , ''riv_mask'' ,   .false.    ,
                 .true. , ''yearly''  , '''', '''', '''' '
               sn_dep_rnf: '''runoffs''   ,         0.        , ''rodepth'' ,   .false.    ,

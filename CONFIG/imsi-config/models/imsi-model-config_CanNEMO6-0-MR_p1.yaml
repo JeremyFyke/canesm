@@ -43,7 +43,7 @@ models:
               ln_rnf: .true.
               ln_apr_dyn: .true.
             namsbc_rnf:
-              ln_rnf_depth: .true.
+              nn_rnf_depth: 1
               ln_rnf_mouth: .false. 
             namzdf_tmx:
               ln_leewmx: .false.

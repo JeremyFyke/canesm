@@ -20,6 +20,11 @@ models:
           namelist_cfg:
             namdom:
               rn_Dt: 900
+            namsbc_rnf:
+              nn_rnf_depth: 2
+              rn_rnf_max: 0.01
+              rn_dep_max: 12.
+              rn_rnf_depth_alpha: 0.5
         input_files:
           domain_cfg.nc: eorca025_domcfg_v2.2_caspian_only_v4.2.nc
           data_1m_temperature.nc: urgs_eorca025_omip1_ts_ic_woav2013v2.nc
