@@ -4,10 +4,10 @@ experiments:
     experiment_id: cccma-dada
     subexperiment_id: none
     activity_id: OMIP
-    mip_era: CMIP6
-    inherits_from: 'CanNEMO6-0-MR_cmip6-omip1'
-    start_time: '1500'
-    end_time: '1810'
+    mip_era: CMIP7
+    inherits_from: 'CanNEMO6-0-MR_cmip7-omip2'
+    start_time: '5400'
+    end_time: '5410'
     model_type: OMIP-DADA
     ocean_from_initialization: 'on'
     supported_models:
@@ -19,30 +19,30 @@ experiments:
             namsbc_blk:
               rn_zqt: '2.'  # heights of atmospheric variables
               rn_zU: '10.'
-              sn_qsr: '''qsr''         ,        -1         , ''rsds'',   .true.    ,
+              sn_qsr: '''qsr''         ,        6         , ''rsds'',   .false.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
-              sn_tair: '''tair''     ,         -1         , ''tas'',   .true.    ,
+              sn_tair: '''tair''     ,         3         , ''tas'',   .false.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
-              sn_humi: '''humi''     ,         -1         , ''huss'',   .true.    ,
+              sn_humi: '''humi''     ,         3         , ''huss'',   .false.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
-              sn_prec: '''precip''      ,        -1         , ''pr'' ,   .true.    ,
+              sn_prec: '''precip''      ,        3         , ''pr'' ,   .false.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
-              sn_wndi: '''uwnd''     ,         -1         , ''uas'',   .true.    ,
+              sn_wndi: '''uwnd''     ,         3         , ''uas'',   .false.    ,
                 .false. , ''yearly''  , '''' , ''Uwnd'', '''''
-              sn_wndj: '''vwnd''     ,         -1         , ''vas'',   .true.    ,
+              sn_wndj: '''vwnd''     ,         3         , ''vas'',   .false.    ,
                 .false. , ''yearly''  , '''' , ''Vwnd'', '''''
-              sn_qlw: '''qlw''         ,        -1         , ''rlds'',   .true.    ,
+              sn_qlw: '''qlw''         ,        6         , ''rlds'',   .false.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
-              sn_snow: '''snow''        ,        -1         , ''prsn''    ,   .true.    ,
+              sn_snow: '''snow''        ,        3         , ''prsn''    ,   .false.    ,
                 .false. , ''yearly''  , '''' , '''', '''''
-              sn_slp: '''slp''          ,          -1        , ''ps''     ,    .true.    ,
+              sn_slp: '''slp''          ,          6        , ''psl''     ,    .false.    ,
                 .false. , ''yearly''  , ''''        , ''''           , '''' '
             namsbc_apr:
-              sn_apr: '''apr''          ,          -1        , ''ps''     ,    .true.    ,
+              sn_apr: '''apr''          ,          6        , ''psl''     ,    .false.    ,
                 .false. , ''yearly''  , ''''        , ''''           , '''' '
             namsbc_ssr:
-              ln_rnf_depth: .false.
-              sn_sss: '''sss_data''              ,        -1.        , ''so'',    .true.   , .true. , ''yearly''  ,    ''''            ,    ''''    ,     '''''
+              nn_rnf_depth: 0
+              sn_sss: '''sss_data''              ,        -1.        , ''so'',    .false.   , .true. , ''yearly''  ,    ''''            ,    ''''    ,     '''''
             namsbc_rnf:
               sn_rnf: '''runoffs''       ,        -1         , ''friver''  ,   .false.    ,
                 .false. , ''yearly''  , '''', '''', '''''
@@ -53,13 +53,19 @@ experiments:
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
               sn_sal: '''data_1m_salinity''             ,     -12.     ,''salinity''   ,   .false.    ,
                 .true. , ''yearly''  ,    ''''    ,    ''''    ,    '''' '
+          namelist_ice_cfg:
+            namini:
+              nn_iceini_file: 1
         input_files:
           apr_yCurrentYear.nc: slp_dada_y\${forcing_year}.nc
           apr_yNextYear.nc: slp_dada_y\${forcing_year_plus1}.nc na
           apr_yPrevYear.nc: slp_dada_y\${forcing_year_minus1}.nc na
-          data_1m_temperature.nc: dada_ic_ts.nc
-          data_1m_salinity.nc: dada_ic_ts.nc
+          data_1m_temperature.nc: dada_ic_ts.nc na
+          data_1m_salinity.nc: dada_ic_ts.nc na
+          ice_restart.nc: dada_ic_ice.nc na
           dada_ic_template.nc: urgs_eorca1_omip1_ts_ic_woav2013v2.nc
+          dada_parent_mask.nc: eorca1_meshmask_eorca1v2.2x_v4.2_closea.nc
+          dada_child_mask.nc: eorca1_meshmask_eorca1v2.2x_v4.2_closea.nc
           humi_yCurrentYear.nc: humi_dada_y\${forcing_year}.nc
           humi_yNextYear.nc: humi_dada_y\${forcing_year_plus1}.nc na
           humi_yPrevYear.nc: humi_dada_y\${forcing_year_minus1}.nc na
@@ -83,6 +89,7 @@ experiments:
           snow_yNextYear.nc: snow_dada_y\${forcing_year_plus1}.nc na
           snow_yPrevYear.nc: snow_dada_y\${forcing_year_minus1}.nc na
           sss_data.nc: sss_dada_y\${forcing_year}.nc
+          sst_data.nc: sst_dada_y\${forcing_year}.nc
           tair_yCurrentYear.nc: tair_dada_y\${forcing_year}.nc
           tair_yNextYear.nc: tair_dada_y\${forcing_year_plus1}.nc na
           tair_yPrevYear.nc: tair_dada_y\${forcing_year_minus1}.nc na
@@ -96,20 +103,22 @@ experiments:
           weights_bic.nc: joi_weights_bic_canam-2-eorca1.nc
         forcing:
           atmos_forcing:
-            dada_parent_run: CanESM5-NEMO4-esm-cannemo6a4-e1
-            dada_parent_path: /fs/site8/eccc/crd/cccma/users/scrd111/u2/canesm_runs/esm-cannemo6a4-e1/data/nc_output/CMIP6/CCCma/CCCma/CanESM5-NEMO4-esm-cannemo6a4-e1
-            dada_year_offset: '1499'
-            dada_loop_year: '1810'
+            dada_parent_run: v60p1-c7pic-r1b
+            dada_parent_path: /fs/site8/eccc/crd/cccma/users/scrd103/canesm_runs/v60p1-c7pic-r1b/data/nc_output/MIP-DRS7/CMIP7/CMIP/CCCma/CanESM6-0-MR
+            dada_year_offset: '5399'
+            dada_loop_year: '6232'
             dada_parent_experiment: piControl
             dada_parent_ensemble: r1i1p1f1
             dada_parent_grid: eorca1_domcfg_eorca1v2.2x_v4.2_closea.nc
-            dada_forcing_freq: Amon
+            dada_forcing_freq: 3hr
+            dada_forcing_type: tpt  # CMIP7 forcing type; tpt or tavg
             DADA_VENV: /home/scrd118/envs/pyenv_3.12_remap_canesm_20260525
-            dada_ic_year: 1500
+            dada_ic_year: 5400
             dada_ic_month: 1
             dada_convertT2teos10: 0
             dada_convertS2teos10: 0
+            dada_correctPrecip: 1
             dada_remap_method: 'remapbil'
             dada_smooth_radius: 0
-            iaf_year_offset: '1499'
-            iaf_loop_year: '1810'
+            iaf_year_offset: '5399'
+            iaf_loop_year: '6232'

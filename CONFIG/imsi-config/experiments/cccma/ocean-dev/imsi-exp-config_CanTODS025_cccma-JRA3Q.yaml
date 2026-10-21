@@ -4,8 +4,7 @@ experiments:
     experiment_id: cccma-jra3q
     subexperiment_id: none
     activity_id: OMIP
-    mip_era: CMIP6
-    inherits_from: 'CanNEMO6-0-HR_cmip6-omip1'
+    inherits_from: 'CanNEMO6-0-HR_cmip7-omip2'
     start_time: '1993'
     end_time: '2020'
     model_type: OMIP
@@ -36,26 +35,26 @@ experiments:
               sn_cnf: '''runoff_mask.nc'',  0   , ''fout''     ,   .false.    , .true.  , ''yearly''  , '''', '''', '''''
               sn_dep_rnf: '''runoffs'' ,        0.  , ''rodepth''  ,   .false.    , .true.  , ''yearly''  , '''', '''', '''''
             namtsd:
-              sn_tem: '''data_1m_temperature'',  -12 , ''conservative_temperature'' ,  .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
-              sn_sal: '''data_1m_salinity'',               -12 , ''preformed_salinity'' ,      .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
+              sn_tem: '''data_1m_temperature'',  -12 , ''temperature'' ,  .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
+              sn_sal: '''data_1m_salinity'',               -12 , ''salinity'' ,      .false. , .true. , ''yearly''  ,    ''''   , ''''  , '''''
+          namelist_ice_cfg:
+            namdyn_rhg:
+              ln_aEVP: .true.
         input_files:
           apr_yCurrentYear.nc: jra3q-P_y\${forcing_year}.nc
           apr_yNextYear.nc: jra3q-P_y\${forcing_year_plus1}.nc
           apr_yPrevYear.nc: jra3q-P_y\${forcing_year_minus1}.nc
-          data_1m_temperature.nc: joi_glorys12_teos10_ic_cantods025_a26np32n_y1993m01.nc
-          data_1m_salinity.nc: joi_glorys12_teos10_ic_cantods025_a26np32n_y1993m01.nc
+          data_1m_temperature.nc: joi_glorys12_ic_cantods025_a26np32n_y1993m01_remapdis_teos10.nc
+          data_1m_salinity.nc: joi_glorys12_ic_cantods025_a26np32n_y1993m01_remapdis_teos10.nc
           humi_yCurrentYear.nc: jra3q-Q2m_y\${forcing_year}.nc
           humi_yNextYear.nc: jra3q-Q2m_y\${forcing_year_plus1}.nc
           humi_yPrevYear.nc: jra3q-Q2m_y\${forcing_year_minus1}.nc
-          # NOTE: THE BOUNDARIES ARE CURRENTLY SET UP TO USE EOS80 T & S, not TEOS10
-          # SINCE THE NAMELIST USES THE SAME VARIABLE NAME, THIS CANNOT BE CHANGED EASILY
-          # ENSURE CORRECT VARIABLES ARE USED IN NAMELIST_CFG
-          obc_atl_cantods025_yCurrentYear.nc: joi_glorys12_teos10_obc_cantods025_a26n_y\${forcing_year}.nc
-          obc_atl_cantods025_yNextYear.nc: joi_glorys12_teos10_obc_cantods025_a26n_y\${forcing_year_plus1}.nc
-          obc_atl_cantods025_yPrevYear.nc: joi_glorys12_teos10_obc_cantods025_a26n_y\${forcing_year_minus1}.nc
-          obc_pac_cantods025_yCurrentYear.nc: joi_glorys12_teos10_obc_cantods025_p32n_y\${forcing_year}.nc
-          obc_pac_cantods025_yNextYear.nc: joi_glorys12_teos10_obc_cantods025_p32n_y\${forcing_year_plus1}.nc
-          obc_pac_cantods025_yPrevYear.nc: joi_glorys12_teos10_obc_cantods025_p32n_y\${forcing_year_minus1}.nc
+          obc_atl_cantods025_yCurrentYear.nc: joi_glorys12_obc_cantods025_a26n_y\${forcing_year}_remapdis_teos10.nc
+          obc_atl_cantods025_yNextYear.nc: joi_glorys12_obc_cantods025_a26n_y\${forcing_year_plus1}_remapdis_teos10.nc
+          obc_atl_cantods025_yPrevYear.nc: joi_glorys12_obc_cantods025_a26n_y\${forcing_year_minus1}_remapdis_teos10.nc
+          obc_pac_cantods025_yCurrentYear.nc: joi_glorys12_obc_cantods025_p32n_y\${forcing_year}_remapdis_teos10.nc
+          obc_pac_cantods025_yNextYear.nc: joi_glorys12_obc_cantods025_p32n_y\${forcing_year_plus1}_remapdis_teos10.nc
+          obc_pac_cantods025_yPrevYear.nc: joi_glorys12_obc_cantods025_p32n_y\${forcing_year_minus1}_remapdis_teos10.nc
           precip_yCurrentYear.nc: jra3q-total_precip_y\${forcing_year}.nc
           precip_yNextYear.nc: jra3q-total_precip_y\${forcing_year_plus1}.nc
           precip_yPrevYear.nc: jra3q-total_precip_y\${forcing_year_minus1}.nc
