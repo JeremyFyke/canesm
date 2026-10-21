@@ -14,5 +14,4 @@ experiments:
               em_aerosol_oc_scn_mode: -202101
               em_aerosol_sulf_scn_mode: -185001
         input_files:
-          aerosol_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/aerosol_emission/AER-EMIS-CMIP7-HIST-001/YY100/aer_emis_cmip7_hist_001-atm-yy100-z0-20260925-1850and2021.fst
-            
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20260925-1850and2021.fst
