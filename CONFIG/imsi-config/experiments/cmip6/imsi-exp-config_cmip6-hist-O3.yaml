@@ -1,0 +1,14 @@
+experiments:
+  cmip6-hist-O3:
+    experiment_id: hist-O3
+    inherits_from: 'cmip6-piControl'
+    start_time: '1850'
+    end_time: '2014'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              conc_ozone_scn_mode: -1
+        input_files:
+          HISTOZ_RAD: cmip6_radozone_histo_picontrol_1850_2014_monthly_128_64_\${year}
