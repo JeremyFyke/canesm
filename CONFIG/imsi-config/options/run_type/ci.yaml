@@ -7,3 +7,12 @@ utilities:
     log_state_model_run: 1
     control_check_config: clean    # by definition; set this to ensure this gets tested
     control_check_src: frozen      # by definition; set this to ensure this gets tested
+sequencing:
+  sequencing_flow:
+    jobs:
+      model_run:
+        resources:
+          wallclock: '10'
+      wait_model_loop:
+        resources:
+          catchup: '9'

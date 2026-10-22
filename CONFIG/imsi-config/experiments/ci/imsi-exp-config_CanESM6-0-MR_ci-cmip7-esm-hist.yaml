@@ -3,4 +3,3 @@ experiments:
     inherits_from: CanESM6-0-MR_cmip7-esm-hist
     start_time: '1850-01-01'
     end_time: '1850-01-07' 
-    flow: ci
