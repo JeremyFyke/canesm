@@ -43,7 +43,7 @@ models:
           CPLRS: \${model_rs}cplrs
           cpl_history.nc: \${model}cplhist.nc
           cpl_history_riv.nc: \${model}cplhist_riv.nc
-          cpl_heat_budget.nc: \${model}cplhist_heat_budget.nc
+          cpl_heat_budget.nc: \${model}cplhist_heat_budget.nc || true # avoid error when write_heat_budgets: .false.
       CanNEMO:
         config: CCC_CanCPL_eORCA1_ICE_CANOE
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CANOE/EXPREF

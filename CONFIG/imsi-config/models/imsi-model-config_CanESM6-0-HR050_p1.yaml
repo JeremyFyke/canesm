@@ -32,7 +32,7 @@ models:
             main_coupler_par:
               use_routehandle_files: .true.
               use_runoff_spreading: .true.
-              write_heat_budgets: .true.
+              write_heat_budgets: .false.
             comm_coupler_par:
               coupler_parallel_type: 4
             comm_coupler_horz_dims:
@@ -54,7 +54,7 @@ models:
           CPLRS: \${model_rs}cplrs
           cpl_history.nc: \${model}cplhist.nc
           cpl_history_riv.nc: \${model}cplhist_riv.nc
-          cpl_heat_budget.nc: \${model}cplhist_heat_budget.nc
+          cpl_heat_budget.nc: \${model}cplhist_heat_budget.nc || true # avoid error when write_heat_budgets: .false.
       CanNEMO:
         config: CCC_CanCPL_eORCA025_ICE_CMOC
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE_CMOC/EXPREF

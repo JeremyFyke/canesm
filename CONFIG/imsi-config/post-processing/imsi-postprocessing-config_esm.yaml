@@ -17,7 +17,7 @@ post-processing:
         - /home/scrd104/run_logging_files/run_logging_final/runlog_\${parent_runid} # runlog json files database
         - cfg_\${parent_runid}_ # parent configuration in the archive
     runtime_diagnostics:
-      with_rtd_cpl: 1
+      with_rtd_cpl: 0  # do the cpl RTDs or not (requires write_heat_budgets: true in nl_coupler_par)
     cpl_diagnostics:
       with_merge_1y_cpl: 1
     file_handling:
@@ -32,7 +32,6 @@ post-processing:
         canesm_dump_hist_suffix_list_cpl:
           - cplhist.nc+months_gs
           - cplhist_riv.nc+months_gs
-          - cplhist_heat_budget.nc+months_gs
         # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_cpl:
           - cplhist.nc
