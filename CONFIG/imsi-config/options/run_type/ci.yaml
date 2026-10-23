@@ -16,3 +16,6 @@ sequencing:
       wait_model_loop:
         resources:
           catchup: '9'
+      clean_loop_files:
+        resources:
+          catchup: '9'
