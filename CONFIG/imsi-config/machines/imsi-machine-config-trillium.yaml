@@ -18,13 +18,14 @@ machines:
           - intel/2023.2.1
           - imkl/2023.2.0
           - openmpi/4.1.5
-          - netcdf-fortran-mpi/4.6.1
+          - mpi4py/4.0.3
           - esmf/8.7.0
           - cdo/2.2.2
-          - python/3.11.5
-          - rust/1.85.0
+          - python/3.12.4
+          - rust/1.91.0
           - arrow/21.0.0
           - nco/5.1.7
+          - netcdf-fortran-mpi/4.6.1
           unload: []
         intel:
           load: []
@@ -39,7 +40,7 @@ machines:
           KMP_AFFINITY: disabled
           PMI_NO_FORK: '1'
           CANESM_UDUNITS_INSTALL_DIR: /project/rpp-cp4c/cp4c/reference_libs/udunits-1.12.11
-          PYCMOR_DEPS: /project/rpp-cp4c/cp4c/canesm_deps/pycmor/pycmor_deps
+          PYCMOR_DEPS: /project/rpp-cp4c/cp4c/canesm_deps/pycmor-python3.12.4-cmor3.14.0/pycmor_deps
           DIAG_NOCP: "on"
       environment_commands:
         all:
@@ -50,8 +51,7 @@ machines:
     input_file_database: /project/rpp-cp4c/cp4c/forcing_data/databases/datapath.db
     canam_rtd_staging_dir: /scratch/cp4c/rtdfiles/canam
     cannemo_rtd_staging_dir: /scratch/cp4c/rtdfiles/cannemo
-    ncconv_env_setup_command: module load arch/avx512 StdEnv/2020 gcc/9.3.0 intel/2020.1.217 netcdf/4.7.4 hdf5/1.10.6 ucx/1.8.0
-       openmpi/4.0.3 cmake/3.27.7 cdo/2.0.5 udunits/2.2.28 python/2.7.18 ; source /project/rpp-cp4c/cp4c/pyenvs/pyenv-ncconv-0.1/bin/activate
+    ncconv_env_setup_command: source /project/rpp-cp4c/cp4c/pyenvs/pyenv-ncconv-py3.12.4-cmor3.14.0/bin/activate
     scratch_dir: \${SCRATCH}
     storage_dir: \${SCRATCH}
     resources:
@@ -63,6 +63,10 @@ machines:
       mpi_exec: mpirun
       pes_per_node: 192
       submit_prefix: 'ssh tri-login01 '
-
-
+    post-processing:
+      netcdf_conversion:
+        ncconv_user_table: cp4c_user_input.json
+        ncconv_override_license: "^.*$"
+        override_experiment_id: "cp4c-dev-exp"
+        ncconv_exptab_src: \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt
 

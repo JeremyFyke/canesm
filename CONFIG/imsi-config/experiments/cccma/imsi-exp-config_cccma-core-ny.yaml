@@ -74,7 +74,3 @@ experiments:
           vwnd10m.nc: uncs_corev2-ny_v_10.15JUNE2009.nc
           weights_bic2.nc: uncs_orca1_corev2_weights_bicubic.nc
           weights_bil2.nc: uncs_orca1_corev2_weights_bilin.nc
-        directory_packing:
-          1d_diaptr: \${runid}_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc
-        output_files:
-          1d_diaptr: \${model}1d_diaptr

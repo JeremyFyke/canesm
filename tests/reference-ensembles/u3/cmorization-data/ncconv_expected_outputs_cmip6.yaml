@@ -1,0 +1,221 @@
+amip:
+  AERday:
+    minimum: 6
+  AERmon:
+    minimum: 23
+  AERmonZ:
+    minimum: 5
+  Amon:
+    minimum: 54
+  CFday:
+    minimum: 13
+  CFmon:
+    minimum: 10
+  day:
+    minimum: 36
+  Eday:
+    minimum: 23
+  EdayZ:
+    minimum: 14
+  Emon:
+    minimum: 35
+  EmonZ:
+    minimum: 5
+  fx:
+    minimum: 5
+  LImon:
+    minimum: 6
+  Lmon:
+    minimum: 33
+
+esm-hist:
+  AERday:
+    minimum: 6
+  AERmon:
+    minimum: 23
+  AERmonZ:
+    minimum: 5
+  Amon:
+    minimum: 54
+  CFday:
+    minimum: 13
+  CFmon:
+    minimum: 10
+  day:
+    minimum: 37
+  Eday:
+    minimum: 23
+  EdayZ:
+    minimum: 14
+  Emon:
+    minimum: 35
+  EmonZ:
+    minimum: 5
+  fx:
+    minimum: 5
+  LImon:
+    minimum: 6
+  Lmon:
+    minimum: 33
+  Oclim:
+    minimum: 1
+  Oday:
+    minimum: 2
+  Ofx:
+    minimum: 7
+  Omon:
+    minimum: 50
+  Oyr:
+    minimum: 11
+  SIday:
+    minimum: 2
+  SImon:
+    minimum: 13
+
+hist:
+  AERday:
+    minimum: 6
+  AERmon:
+    minimum: 23
+  AERmonZ:
+    minimum: 5
+  Amon:
+    minimum: 54
+  CFday:
+    minimum: 13
+  CFmon:
+    minimum: 10
+  day:
+    minimum: 37
+  Eday:
+    minimum: 23
+  EdayZ:
+    minimum: 14
+  Emon:
+    minimum: 35
+  EmonZ:
+    minimum: 5
+  fx:
+    minimum: 5
+  LImon:
+    minimum: 6
+  Lmon:
+    minimum: 33
+  Oclim:
+    minimum: 1
+  Oday:
+    minimum: 2
+  Ofx:
+    minimum: 7
+  Omon:
+    minimum: 50
+  Oyr:
+    minimum: 11
+  SIday:
+    minimum: 2
+  SImon:
+    minimum: 13
+
+pic:
+  AERday:
+    minimum: 6
+  AERmon:
+    minimum: 23
+  AERmonZ:
+    minimum: 5
+  Amon:
+    minimum: 54
+  CFday:
+    minimum: 13
+  CFmon:
+    minimum: 10
+  day:
+    minimum: 37
+  Eday:
+    minimum: 23
+  EdayZ:
+    minimum: 14
+  Emon:
+    minimum: 35
+  EmonZ:
+    minimum: 5
+  fx:
+    minimum: 5
+  LImon:
+    minimum: 6
+  Lmon:
+    minimum: 33
+  Oclim:
+    minimum: 1
+  Oday:
+    minimum: 2
+  Ofx:
+    minimum: 7
+  Omon:
+    minimum: 50
+  Oyr:
+    minimum: 11
+  SIday:
+    minimum: 2
+  SImon:
+    minimum: 13
+
+ssp585:
+  AERday:
+    minimum: 6
+  AERmon:
+    minimum: 23
+  AERmonZ:
+    minimum: 5
+  Amon:
+    minimum: 54
+  CFday:
+    minimum: 13
+  CFmon:
+    minimum: 10
+  day:
+    minimum: 37
+  Eday:
+    minimum: 23
+  EdayZ:
+    minimum: 14
+  Emon:
+    minimum: 35
+  EmonZ:
+    minimum: 5
+  fx:
+    minimum: 5
+  LImon:
+    minimum: 6
+  Lmon:
+    minimum: 33
+  Oclim:
+    minimum: 1
+  Oday:
+    minimum: 2
+  Ofx:
+    minimum: 7
+  Omon:
+    minimum: 50
+  Oyr:
+    minimum: 11
+  SIday:
+    minimum: 2
+  SImon:
+    minimum: 13
+
+omip1:
+  Oclim:
+    minimum: 1
+  Oday:
+    minimum: 2
+  Ofx:
+    minimum: 7
+  Omon:
+    minimum: 48
+  Oyr:
+    minimum: 11
+  SIday:
+    minimum: 1
+  SImon:
+    minimum: 11

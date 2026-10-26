@@ -1,0 +1,114 @@
+# Default section populates the main config
+ppp6_resources: &ppp6_resources
+  resources: 
+    catchup: '9'
+
+ppp5_resources: &ppp5_resources
+  resources: 
+    catchup: '9'
+
+# main config
+sequencing:
+  sequencing_flow:
+    canesm_split_job_flow-ci-hall6:
+      inherits_from: canesm_split_job_flow-hall6
+      jobs:
+        model_run:
+          resources:
+            wallclock: '10'
+        rebuild_agcm_tiles: *ppp6_resources
+        rebuild_ocean_tiles: *ppp6_resources
+        agcm_runtime_diag: *ppp6_resources
+        ocean_runtime_diag: *ppp6_resources
+        agcm_diag: *ppp6_resources
+        split_agcm_files: *ppp6_resources
+        ocean_diag: *ppp6_resources
+        netcdf_conv: *ppp6_resources
+        archive_data: *ppp6_resources
+        clean_run_files: *ppp6_resources
+        netcdf_concat: *ppp6_resources
+
+    canam_split_job_flow-ci-hall6:
+      inherits_from: canam_split_job_flow-hall6
+      base_flow: canam_split_job_flow
+      jobs:
+        model_run:
+          resources:
+            wallclock: '10'
+        rebuild_agcm_tiles: *ppp6_resources
+        agcm_runtime_diag: *ppp6_resources
+        agcm_diag: *ppp6_resources
+        split_agcm_files: *ppp6_resources
+        netcdf_conv: *ppp6_resources
+        archive_data: *ppp6_resources
+        clean_run_files: *ppp6_resources
+        netcdf_concat: *ppp6_resources
+        amip_pooling: *ppp6_resources
+        amip_plotmix: *ppp6_resources
+
+    cannemo_split_job_flow-ci-hall6:
+      inherits_from: cannemo_split_job_flow-hall6
+      base_flow: cannemo_split_job_flow
+      jobs:
+        model_run:
+          resources:
+            wallclock: '10'
+        rebuild_ocean_tiles: *ppp6_resources
+        ocean_runtime_diag: *ppp6_resources
+        ocean_diag: *ppp6_resources
+        netcdf_conv: *ppp6_resources
+        archive_data: *ppp6_resources
+        clean_run_files: *ppp6_resources
+        netcdf_concat: *ppp6_resources
+
+    canesm_split_job_flow-ci-hall5:
+      inherits_from: canesm_split_job_flow-hall5
+      jobs:
+        model_run:
+          resources:
+            wallclock: '10'
+        rebuild_agcm_tiles: *ppp5_resources
+        rebuild_ocean_tiles: *ppp5_resources
+        agcm_runtime_diag: *ppp5_resources
+        ocean_runtime_diag: *ppp5_resources
+        agcm_diag: *ppp5_resources
+        split_agcm_files: *ppp5_resources
+        ocean_diag: *ppp5_resources
+        netcdf_conv: *ppp5_resources
+        archive_data: *ppp5_resources
+        clean_run_files: *ppp5_resources
+        netcdf_concat: *ppp5_resources
+
+    canam_split_job_flow-ci-hall5:
+      inherits_from: canam_split_job_flow-hall5
+      base_flow: canam_split_job_flow
+      jobs:
+        model_run:
+          resources:
+            wallclock: '10'
+        rebuild_agcm_tiles: *ppp5_resources
+        agcm_runtime_diag: *ppp5_resources
+        agcm_diag: *ppp5_resources
+        split_agcm_files: *ppp5_resources
+        netcdf_conv: *ppp5_resources
+        archive_data: *ppp5_resources
+        clean_run_files: *ppp5_resources
+        netcdf_concat: *ppp5_resources
+        amip_pooling: *ppp5_resources
+        amip_plotmix: *ppp5_resources
+
+    cannemo_split_job_flow-ci-hall5:
+      inherits_from: cannemo_split_job_flow-hall5
+      base_flow: cannemo_split_job_flow
+      jobs:
+        model_run:
+          resources:
+            wallclock: '10'
+        rebuild_ocean_tiles: *ppp5_resources
+        ocean_runtime_diag: *ppp5_resources
+        ocean_diag: *ppp5_resources
+        netcdf_conv: *ppp5_resources
+        archive_data: *ppp5_resources
+        clean_run_files: *ppp5_resources
+        netcdf_concat: *ppp5_resources
+

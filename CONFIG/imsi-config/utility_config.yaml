@@ -2,3 +2,11 @@ utility_config:
   files_to_extract:
     save_restart_files.sh: models/save_restart_files.sh
     imsi-tmp-compile.sh: imsi-tmp-compile.sh
+    tapeload_rs.sh: models/tapeload_rs.sh
+    README.md: templates/readme_template.md
+    imsi-archive-run: arch-run
+  switches:
+    log_state_model_run: 1        # Activate the local run log at every model_run loop
+    send_state_to_tracking: 1     # send the local run log to the central logging system in "tracking_staging_dir".
+    control_check_config: 'none'  # none|clean|frozen
+    control_check_src: 'none'     # none|clean|frozen

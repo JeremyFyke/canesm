@@ -1,0 +1,81 @@
+experiments:
+  cmip7-omip1:
+    experiment_id: omip1
+    subexperiment_id: none
+    activity_id: OMIP
+    mip_era: CMIP7
+    inherits_from: ''
+    start_time: '1700'
+    end_time: '2009'
+    model_type: OMIP
+    parent_runid: omip-cmoc08
+    parent_branch_time: 1699_m12
+    parent_archive_user: scrd103
+    parent_archive_class: crd_cccma
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
+    supported_models:
+    - cannemo51_p1
+    postproc_profile: postproc_omip-cmip7
+    components:
+      CanNEMO:
+        resources:
+          mpiprocs: 288
+        namelists:
+          EXP00/namelist:
+            nammpp:
+              jpni: '18'
+              jpnj: '16'
+              jpnij: '288'
+            namsbc_flx:
+              sn_qsr: '''qsw''         ,        24         , ''SWDN_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+            namsbc_clio:
+              sn_tair: '''tair10m''     ,         6         , ''T_10_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+              sn_humi: '''humi10m''     ,         6         , ''Q_10_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+              sn_prec: '''precip''      ,        -1         , ''PRC_MOD'' ,   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+            namsbc_core:
+              sn_wndi: '''uwnd10m''     ,         6         , ''U_10_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , ''Uwnd'''
+              sn_wndj: '''vwnd10m''     ,         6         , ''V_10_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , ''Vwnd'''
+              sn_qlw: '''qlw''         ,        24         , ''LWDN_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+              sn_tair: '''tair10m''     ,         6         , ''T_10_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+              sn_humi: '''humi10m''     ,         6         , ''Q_10_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+              sn_prec: '''precip''      ,        -1         , ''PRC_MOD'' ,   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+              sn_snow: '''snow''        ,        -1         , ''SNOW''    ,   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+            namsbc_mfs:
+              sn_wndi: '''uwnd10m''     ,         6         , ''U_10_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , ''Uwnd'''
+              sn_wndj: '''vwnd10m''     ,         6         , ''V_10_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , ''Vwnd'''
+              sn_tair: '''tair10m''     ,         6         , ''T_10_MOD'',   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+              sn_prec: '''precip''      ,        -1         , ''PRC_MOD'' ,   .true.    ,
+                .false. , ''yearly''  , '''' , '''''
+            namsbc_rnf:
+              sn_rnf: '''runoff''       ,        -1         , ''runoff''  ,   .true.    ,
+                .false. , ''yearly''  , '''', '''''
+              sn_cnf: '''runoff''       ,        -1         , ''socoeff'' ,   .true.    ,
+                .false. , ''yearly''  , '''', '''''
+        input_files:
+          humi10m_y${inner_loop_start_YYYY}.nc: omip6_orca1_corev2_q_10_y\${forcing_year}.nc
+          precip_y${inner_loop_start_YYYY}.nc: omip6_orca1_corev2_ncar_precip_y\${forcing_year}.nc
+          qlw_y${inner_loop_start_YYYY}.nc: omip6_orca1_corev2_ncar_rad_y\${forcing_year}.nc
+          qsw_y${inner_loop_start_YYYY}.nc: omip6_orca1_corev2_ncar_rad_y\${forcing_year}.nc
+          runoff_y${inner_loop_start_YYYY}.nc: omip6_orca1_corev2_runoff_y\${forcing_year}.nc
+          snow_y${inner_loop_start_YYYY}.nc: omip6_orca1_corev2_ncar_precip_y\${forcing_year}.nc
+          tair10m_y${inner_loop_start_YYYY}.nc: omip6_orca1_corev2_t_10_y\${forcing_year}.nc
+          uwnd10m_y${inner_loop_start_YYYY}.nc: omip6_orca1_corev2_u_10_y\${forcing_year}.nc
+          vwnd10m_y${inner_loop_start_YYYY}.nc: omip6_orca1_corev2_v_10_y\${forcing_year}.nc
+        forcing:
+          atmos_forcing:
+            iaf_year_offset: '1947'
+            iaf_loop_year: '2009'

@@ -1,0 +1,9 @@
+experiments:
+  cmip7-piClim-p4K-aer:
+    experiment_id: piClim-p4K-aer
+    subexperiment_id: none
+    inherits_from: 'cmip7-piClim-aer'
+    components:
+      CanAM:
+        input_files:
+          coupler_specified_bc_file_gt.nc: gt_sic_sicn_cmip7_pi_clim_6600_6749_p4k_001-spec-z0-20260720.nc

@@ -1,0 +1,19 @@
+experiments:
+  esm-scen7-h:
+    experiment_id: esm-scen7-h
+    inherits_from: scen7-h
+    start_time: '2022'
+    end_time: '2100'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              specified_co2: .false.
+            em_scenario_cfgs:
+              em_co2_scn_mode: -1
+        input_files:
+          EMCO2S: co2_cmip7_scenh_001-spec-z0-20260507-202112_210101
+          EM_CO2: co2_cmip7_scenh_001-spec-z0-20260507-202112_210101
+      CanCPL: {}
+      CanNEMO: {}

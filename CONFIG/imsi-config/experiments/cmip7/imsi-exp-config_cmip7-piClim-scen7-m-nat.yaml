@@ -1,0 +1,13 @@
+experiments:
+  cmip7-piClim-scen7-m-nat:
+    experiment_id: piClim-histnat
+    subexperiment_id: none
+    activity_id: RFMIP
+    inherits_from: 'cmip7-piClim-historical-nat'
+    start_time: '2022'
+    end_time: '2100'
+    components:
+      CanAM:
+        input_files:
+          SOLVAR: solar_trans_anom_51_cmip7_scen_001-atm-gm-z0-20260723-202112_230001
+          VTAU: strat_aer_cmip7_scen_001-spec-z70-20260407-202112_210101_\${job_start_YYYY}

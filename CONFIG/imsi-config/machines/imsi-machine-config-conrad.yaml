@@ -1,0 +1,12 @@
+machines:
+  conrad:
+    inherits_from: moira
+    nodename_regex: sc8.*
+    default_sequencing_suffix: hall8
+    canam_rtd_staging_dir: /space/hall8/sitestore/eccc/crd/cccma/rtd_files/canam
+    cannemo_rtd_staging_dir: /space/hall8/sitestore/eccc/crd/cccma/rtd_files/cannemo
+    tracking_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/run_logging/staging_dir
+    tracking_final_dir: /home/scrd104/run_logging_files/run_logging_final
+    input_file_database: /home/scrd106/forcing_site8/databases/datapath.db
+    scratch_dir: /space/hall8/sitestore/eccc/crd/cccma/scratch/\${USER}
+    storage_dir: /space/hall8/sitestore/eccc/crd/cccma/users/\${USER}

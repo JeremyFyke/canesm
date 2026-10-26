@@ -222,6 +222,7 @@ if (( compile_diags == 1 )) ; then
         make COMPILER_TEMPLATE=${make_template} \
             -j 4 > ${WRK_DIR}/.compile-canesm-candiag-$$.log 2>&1
         echo "FINISHED CANDIAG"
+        rm $make_template
 
     else
         echo "Using CanDIAG Reference Library..."

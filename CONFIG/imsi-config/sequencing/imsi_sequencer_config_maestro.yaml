@@ -8,6 +8,10 @@ sequencing:
       - ppp5
       - ppp6
       - hpcr-vis
+      - moira
+      - conrad
+      - ppp7
+      - ppp8
       SEQ_EXP_HOME: '{{work_dir}}/sequencer'
       baseflows:
         ESM:

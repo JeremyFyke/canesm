@@ -1,8 +1,21 @@
 post-processing:
   postproc_omip:
-    inherits_from: postproc_ocean-lev-1
+    inherits_from: postproc_ocean
+    runtime_diagnostics:
+      nemo_carbon: 'off'
+    nemo_diagnostics:
+      with_merge_1y_nemo: 1
     file_handling:
       with_deldiag: 0
       lists:
         canesm_dump_histRS0_suffix_list_ocean:
         - ''
+    netcdf_conversion:
+      ncconv_exptab_src:  # list of alternative for experiment.txt, get the first valid table
+        - \${WRK_DIR}/parent_experiments.txt
+        - mc_\${runid}_*_nemors # this runid restarts from database
+        - mc_\${parent_runid}_\${parent_branch_time}_nemors # parent restarts from database
+        - \${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt #table_template in case cplrs does not exist
+        - /home/scrd104/run_logging_files/run_logging_final/runlog_\${parent_runid} # runlog json files database
+        - cfg_\${parent_runid}_ # parent configuration from archive
+        - https://gitlab.science.gc.ca/CanESM/cmip6_experiments/-/raw/master/cmip6_experiment.txt?ref_type=heads  # cmip6 production experiements lists

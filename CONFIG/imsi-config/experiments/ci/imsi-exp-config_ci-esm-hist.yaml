@@ -1,0 +1,6 @@
+experiments:
+  ci-esm-hist:
+    inherits_from: cmip7-esm-hist
+    start_time: '1850-01-01'
+    end_time: '1850-01-07' 
+    flow: ci

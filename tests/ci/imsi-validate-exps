@@ -1,0 +1,43 @@
+#!/bin/bash
+#
+#   IMSI VALIDATE MODELS AND EXPERIMENTS CI
+#
+#   This script runs imsi validate on each experiment and supported model.
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+# source global ci config vars
+source ./tests/ci/ci.conf
+
+#activate imsi env
+source ${IMSI_VENV}/bin/activate
+
+# list of model|experiment pairs
+#   - discard the first line (contains repo src information)
+info=$( imsi list models --with-supports --plain --repo-path=$REPO_PATH)
+modex="$(echo "$info" | tail -n +2)"
+
+# Validate for each model-experiment pair
+#   - validations for model, experiment, and components must be done
+#     separately, as these are three separate schemas.
+configs_with_errors=()
+
+while IFS='|' read -r model experiments; do
+  model=$(echo "$model" | xargs)
+  experiments=$(echo "$experiments" | xargs)
+
+  imsi validate --imsi-config-path=$REPO_PATH/imsi-config model $model >/dev/null 2>&1 || { configs_with_errors+=("model : $model"); }
+
+  for exp in $experiments; do
+    imsi validate --imsi-config-path=$REPO_PATH/imsi-config experiment $exp $model >/dev/null 2>&1 || { configs_with_errors+=("experiment : $exp $model"); }
+    imsi validate --imsi-config-path=$REPO_PATH/imsi-config components $exp $model >/dev/null 2>&1 || { configs_with_errors+=("components : $exp $model"); }
+  done
+done < <(echo "$modex")
+
+if [ ${#configs_with_errors[@]} -gt 0 ]; then
+  echo ""
+  echo "-------------------------------------------------------------------------------------"
+  echo "ERROR schema validation errors detected: "
+  printf "  %s\n" "${configs_with_errors[@]}"
+  echo "-------------------------------------------------------------------------------------"
+  exit 1
+fi

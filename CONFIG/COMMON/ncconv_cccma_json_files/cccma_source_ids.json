@@ -72,6 +72,7 @@
         "source_id":"CanESM5-64b"
     },
     "CanESM5-1-PAM":{
+        "source":"CanESM5-1-PAM",
         "source_id":"CanESM5-1-PAM",
         "activity_participation":[
             "CMIP",

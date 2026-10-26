@@ -1,0 +1,15 @@
+experiments:
+  cmip7-hist-lu:
+    experiment_id: hist-lu
+    activity_id: DAMIP
+    inherits_from: cmip7-piControl
+    start_time: '1850'
+    end_time: '2035'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+        input_files:
+          LNDCVR18502100: ulg-cmip7-landcover-hist-m-monthly-9pft-glc2000-luh311_land_spec_20260720_1849_2101.ccc_\${job_start_YYYY}

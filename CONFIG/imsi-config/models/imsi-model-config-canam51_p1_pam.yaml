@@ -1,7 +1,7 @@
 models:
   canam51_p1_pam:
     source_id: CanESM5-1-PAM
-    variant_id: i1p1f1
+    variant_id: r1i1p1f1
     short_name: canam51_p1_pam
     inherits_from: canam51_p1
     description: Canadian Atmospheric Model version 5-1 with PLA aerosol model (PAM)

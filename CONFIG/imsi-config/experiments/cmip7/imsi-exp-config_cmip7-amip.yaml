@@ -1,0 +1,71 @@
+experiments:
+  cmip7-amip:
+    experiment_id: amip
+    subexperiment_id: none
+    activity_id: CMIP
+    mip_era: CMIP7
+    inherits_from: ''
+    start_time: '1979'
+    end_time: '2021'
+    parent_runid: restart-canesm5d1rc1-01
+    parent_branch_time: 0001_m12
+    parent_archive_user: scrd103
+    parent_archive_class: crd_cccma
+    production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
+    model_type: AMIP
+    supported_models:
+    - canam51_p1
+    - canam51_p2
+    postproc_profile: postproc_amip-cmip7
+    components:
+      CanAM:
+        namelists:
+          modl.dat:
+            INGCM:
+              ksteps: '96'
+            agcm_options:
+              biogeochem: .false.
+          canam_settings:
+            CTEM_PARAMS:
+              lndcvrmod: '12345'
+            freq_cfgs:
+              isbeg: '96'
+            phys_options:
+              with_solvar: .true.
+            phys_parm:
+              pp_solar_const: 1361.617
+              pp_rdm_num_pert: 0
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -1
+              conc_ozone_scn_mode: -1
+              em_co2_scn_mode: -185001
+              ghg_co2_scn_mode: -1
+              ghg_ch4_scn_mode: -1
+              ghg_n2o_scn_mode: -1
+              ghg_f11_scn_mode: -1
+              ghg_f12_scn_mode: -1
+              ghg_f113_scn_mode: 0
+              ghg_f114_scn_mode: 0
+              vtau_scn_mode: -1
+              vtaufile_type: 3
+        input_files:
+          SOLVAR: solar_trans_anom_51_cmip7_hist_001-atm-gm-z0-20260116-18491215120000_20240115120000
+          GHG_SCENARIO: ghg_cmip7_hist_001-atm-gm-z0-20251217-00000702120000_20230702120000
+          HISTOZ_RAD: ozone_cmip7_hist_001-spec-z49-20260218-184901_202212_\${job_start_YYYY}
+          TRANS: aer_emis_51_cmip7_hist_001-atm-spec-z0-20251211-184912_202401_\${job_start_YYYY}
+          VTAU: strat_aer_cmip7_hist_001-spec-z70-20260309-184912_202401_\${job_start_YYYY}
+          LNDCVR18502100: ulg-cmip7-landcover-hist-monthly-9pft-glc2000-luh311_land_spec_20260423_1850_2021.ccc_\${job_start_YYYY}
+      CanCPL:
+        namelists:
+          nl_coupler_par:
+            comm_coupler_par:
+              couple_serial: .true.
+              atm_forcing_from_file: .true.
+              use_nemo: .false.
+              specified_bc_file: coupler_specified_bc_file
+              specified_bc_year_offset: '1'
+              specified_bc_type: '3'
+        input_files:
+          coupler_specified_bc_file_gt.nc: gt_cmip7_hist_001-spec-z0-20260429-186912_202301.nc
+          coupler_specified_bc_file_sic.nc: sic_cmip7_hist_001-spec-z0-20260429-186912_202301.nc
+          coupler_specified_bc_file_sicn.nc: sicn_cmip7_hist_001-spec-z0-20260429-186912_202301.nc
