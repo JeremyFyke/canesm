@@ -64,7 +64,7 @@ experiments:
           aerosol_inputs: aer_emis_cmip6hist_newsectors_002-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
           albedo_table: albtable_snow_ghg
           amip_bc_inputs: sst_sic_sicn_cmip6_hist_001-atm-ll100-z0-20260610-\${job_start_YYYY}.fst
-          gemdyn_init_file: mam_961w_init_dyn.\${run_start_year}0101.fst
+          gemdyn_init_file: mam_961w_init_dyn.\${run_start_year}0101.v2.fst
           landcover_inputs: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_\${job_start_YYYY}.fst
           landcover_inputs_next_year: luh_hyde_based_crop_area_adjusted_land_cover_esa_cci_ctem_fractions_hist_$(( job_start_YYYY + 1 )).fst
           n_deposition_inputs: rlg_n_deposition_input4mips_cmip6_hist_1850_2014_yinyang_nov_2024_\${job_start_YYYY}.fst
