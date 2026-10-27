@@ -64,7 +64,7 @@ experiments:
           aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
           albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
           amip_bc_inputs: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/sst_seaice/SST-SIC-SICN-CMIP7-HIST-001/YY100/SST_SIC_SICN_CMIP7_001-YY100-Z0-20260525-\${job_start_YYYY}.fst
-          gemdyn_init_file: mam_961w_init_dyn.\${job_start_YYYY}0101.fst
+          gemdyn_init_file: mam_961w_init_dyn.\${run_start_year}0101.fst
           landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_\${job_start_YYYY}.fst
           landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_$(( job_start_YYYY + 1 )).fst
           n_deposition_inputs: ulg-cmip7-deposition-hist-fzj-cmip-nitrogen-2-0_land_yg100_20260320_\${job_start_YYYY}.fst

@@ -29,6 +29,11 @@ models:
               nn_eice: 1
             namdyn_adv:
               nn_dynkeg: 1
+            namsbc_rnf:
+              nn_rnf_depth: 2
+              rn_rnf_max: 0.01
+              rn_dep_max: 12.
+              rn_rnf_depth_alpha: 0.5
           namelist_ice_cfg:
             namdyn_rhg:
               ln_aEVP: .true.            

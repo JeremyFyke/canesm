@@ -57,10 +57,6 @@ source ${config_file}
 # get useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
-# we need some stuff for fst functionality
-command -v r.fstliste >/dev/null 2>&1  || { >&2 echo "r.fstliste must be on your PATH!"; exit 1; }
-command -v editfst >/dev/null 2>&1     || { >&2 echo "editfst must be on your PATH!"; exit 1; }
-command -v r.date >/dev/null 2>&1      || { >&2 echo "r.date must be on your PATH!"; exit 1; }
 
 # make sure the RUNPATH is created
 mkdir -p $RUNPATH
@@ -106,7 +102,7 @@ if [[ $save_coupler_files == 1 ]] && [[ $coupler_from_initialization == "on" ]];
     save_coupler_files=0
 fi
 
-# disable the agcm restart grabbing if initialzing AGCM fields
+# disable the agcm restart grabbing if initializing AGCM fields
 if [[ $save_agcm_files == 1 ]] && [[ $agcm_from_initialization == "on" ]]; then
     echo "Ignoring agcm save as agcm_init == 1"
     save_agcm_files=0
@@ -195,6 +191,11 @@ mkdir -p $tmpdir
 cd $tmpdir
 
 if (( save_agcm_files == 1 )); then
+
+    # we need some stuff for fst functionality
+    command -v r.fstliste >/dev/null 2>&1  || { >&2 echo "r.fstliste tool must be built!"; exit 1; }
+    command -v editfst >/dev/null 2>&1     || { >&2 echo "editfst tool must be built!"; exit 1; }
+    command -v r.date >/dev/null 2>&1      || { >&2 echo "r.date tool must be built!"; exit 1; }
 
     # get restart
     agcm_restart=${uxxx}_${runid_out}_${date_out}_${agcm_restart_identifier}
