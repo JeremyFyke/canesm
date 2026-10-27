@@ -1,8 +1,4 @@
 machines:
-  ppp7:
+  ppp7: # ppp7 environment&computational variables (batch_commands, resources, etc
     inherits_from: moira
     nodename_regex: ppp7.*
-    resources:
-      cores_per_node: 256
-      mem_per_node: 700GB
-      max_mem_per_node: 700GB

@@ -1,13 +1,7 @@
 machines:
-  moira:
-    inherits_from: ''
+  moira: # sc7 environment&computational variables (batch_commands, resources, etc)
+    inherits_from: 'u3-login'
     nodename_regex: sc7.*
-    supported_compilers:
-      - intel-u3
-    default_compiler: intel-u3
-    sequencers:
-      - maestro
-      - iss
     default_sequencing_suffix: hall7
     batch_commands:
       scheduler: pbs
@@ -26,41 +20,23 @@ machines:
     cannemo_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/cannemo
     classic_rtd_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/rtd_files/classic
     tracking_staging_dir: /space/hall7/sitestore/eccc/crd/cccma/run_logging/staging_dir
-    tracking_final_dir: /home/scrd104/run_logging_files/run_logging_final
-    ncconv_env_setup_command: source /home/scrd102/canesm_libs/uv/pyenv_3.12_pycmor_cmor_3.15.1-2026-05-29_dev/bin/activate
     input_file_database: /home/scrd106/forcing_site7/databases/datapath.db
     scratch_dir: /space/hall7/sitestore/eccc/crd/cccma/scratch/\${USER}
     storage_dir: /space/hall7/sitestore/eccc/crd/cccma/users/\${USER}
-    exe_storage_dir: /home/ords/crd/cccma/\${USER}/canesm_runs
-    setup:
-      src_storage_dir: /home/ords/crd/cccma/\${USER}/canesm_runs
     resources:
       cores_per_node: 256
       mem_per_node: 700GB
       max_mem_per_node: 700GB
     computational_environment:
-      modules:
-        all: ''
       environment_variables:
         all:
-          F_UFMTENDIAN: big
-          OMP_STACKSIZE: 4G
           CANESM_ESMF_INSTALL_DIR: /home/scrd102/cccma_libs/esmf/ESMF_8_8_0
           LD_LIBRARY_PATH: \${LD_LIBRARY_PATH}:\${CANESM_ESMF_INSTALL_DIR}/lib
-          FORT_BUFFERED: 'TRUE'
-          CCC_TMPFSDIR: \${PBSTMPFSDIR}
-          CANESM_UDUNITS_INSTALL_DIR: /home/scrd102/cccma_libs/udunits-1.12.11
           CANESM_XIOS_REF_PATH: /home/scrd102/cccma_libs/CanXIOS/
-          PYCMOR_DEPS: /home/scrd102/canesm_libs/pycmor_deps
-          CANDIAG_REF_PATH: /home/ords/crd/cccma/scrd102/canesm_runs/refenv-769bf334/src/CanDIAG
-          CCCMA_CONDA_PATH: /home/scrd102/cccma_conda/4.12.0/bin
-          CCCMA_CONDA_ENV_PATH: /home/scrd102/cccma_conda/envs/
           CANAMG_FORCINGS_DIR: /space/hall7/sitestore/eccc/crd/cccma/forcing/data/canesm_input_data/CanAMg
       environment_commands:
         all:
-          ulimit: '-all -s unlimited || :'
           . r.load.dot rpn/code-tools/20260219/env/inteloneapi-2025.1.0: ' > /dev/null 2>&1'
           . r.load.dot /fs/ssm/eccc/cmd/cmds/ext/20250808: ' > /dev/null 2>&1'
+          . r.load.dot rpn/utils/20250804: ' > /dev/null 2>&1'
           . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2025.1.0/alllib/inteloneapi-2025.1.0/01: ' > /dev/null 2>&1'
-          . ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20250808: ' > /dev/null 2>&1'
-          export PATH=${PATH}:${CCCMA_CONDA_PATH}: ''
