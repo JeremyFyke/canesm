@@ -41,6 +41,9 @@ fi
 # Get config info from namelists
 #   TODO: assess if we can do this some other way
 em_aerosol_scn_mode=$( get_namelist_var em_aerosol_scn_mode $config_namelist )
+em_aerosol_bc_scn_mode=$( get_namelist_var em_aerosol_bc_scn_mode $config_namelist )
+em_aerosol_oc_scn_mode=$( get_namelist_var em_aerosol_oc_scn_mode $config_namelist )
+em_aerosol_sulf_scn_mode=$( get_namelist_var em_aerosol_sulf_scn_mode $config_namelist )
 em_co2_scn_mode=$( get_namelist_var em_co2_scn_mode $config_namelist )
 conc_ozone_scn_mode=$( get_namelist_var conc_ozone_scn_mode $config_namelist )
 vtau_scn_mode=$( get_namelist_var vtau_scn_mode $config_namelist )
