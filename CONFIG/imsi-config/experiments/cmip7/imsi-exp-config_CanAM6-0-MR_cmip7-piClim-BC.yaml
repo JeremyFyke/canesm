@@ -1,0 +1,17 @@
+experiments:
+  CanAM6-0-MR_cmip7-piClim-BC:
+    description: 'CMIP7 piClim-BC experiment for CanESM6, medium resolution.'
+    experiment_id: piClim-BC
+    subexperiment_id: none
+    activity_id: AerChemMIP
+    inherits_from: 'CanAM6-0-MR_cmip7-piClim-control'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              em_aerosol_bc_scn_mode: -202101
+              em_aerosol_oc_scn_mode: -185001
+              em_aerosol_sulf_scn_mode: -185001
+        input_files:
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20260925-1850and2021.fst
