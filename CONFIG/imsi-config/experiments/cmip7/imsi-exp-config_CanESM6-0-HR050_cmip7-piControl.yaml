@@ -7,16 +7,16 @@ experiments:
     mip_era: CMIP7
     model_type: ESM
     inherits_from: ''
-    start_time: '1850'
-    end_time: '2000'
+    start_time: '2022'
+    end_time: '2022'
     production_staged_checks: 0 # indicator if the run has the "production checks" activated to staged a production run.
-    parent_runid: none
-    parent_branch_time: none
-    parent_archive_user: scrd103     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_runid: esm6-hr050-pict-6
+    parent_branch_time: 2021_m12
+    parent_archive_user: nil001     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
-    ocean_from_initialization: 'on'
-    coupler_from_initialization: 'on'
-    agcm_from_initialization: 'on'
+    ocean_from_initialization: 'off'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
     supported_models:
       - CanESM6-0-HR050_p1
     components:
