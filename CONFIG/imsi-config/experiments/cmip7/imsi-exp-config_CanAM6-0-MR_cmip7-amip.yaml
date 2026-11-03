@@ -64,7 +64,7 @@ experiments:
         input_files:
           aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-\${job_start_YYYY}.fst
           albedo_table: ghg_alb_cmip7_hist_001-atm-gm-z0-20260123-00000702120000_20230702120000.fst
-          amip_bc_inputs: sst_sic_sicn_cmip7_002-atm-yy100-z0-20260910-\${job_start_YYYY}.fst
+          amip_bc_inputs: sst_sic_sicn_cmip7_003-atm-yy100-z0-20261027-\${job_start_YYYY}.fst
           gemdyn_init_file: era5_6hr_\${run_start_year}0101.rpn
           landcover_inputs: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_\${job_start_YYYY}.fst
           landcover_inputs_next_year: ulg-cmip7-landcover-hist-9pft-esacci-luh311-land_yg100_20260216_$(( job_start_YYYY + 1 )).fst
