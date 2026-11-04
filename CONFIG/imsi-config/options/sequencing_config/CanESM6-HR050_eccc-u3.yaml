@@ -1,12 +1,12 @@
 components:
   CanNEMO:
     resources:
-      mpiprocs: 994
+      mpiprocs: 1618
   CanAM:
     resources:
-      mpiprocs: 780
+      mpiprocs: 676
     env_params:
-      GEM_NPEX: 30
+      GEM_NPEX: 26
       GEM_NPEY: 13
 postproc:
   nemo_diagnostics:
@@ -19,9 +19,9 @@ sequencing:
     jobs:
       model_run:
         resources:
-          memory: 3584GB
+          memory: 4608GB
           wallclock: '180'
-          processors: '1792'
+          processors: '2304'
       rebuild_ocean_tiles:
         resources:
           memory: 12G
@@ -55,6 +55,3 @@ sequencing:
         resources:
           memory: 120GB
           wallclock: '90'
-      archive_data:
-        resources:
-          memory: 60GB

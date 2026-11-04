@@ -44,6 +44,3 @@ sequencing:
       netcdf_conv:
         resources:
           memory: 80GB
-      archive_data:
-        resources:
-          memory: 60GB
