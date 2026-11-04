@@ -49,6 +49,7 @@ hist:
   atmos:
     minimum: 90
     varlist: successful_output_lists/cmorize/agcm_cmip7_level1/atmos
+    cmordiff: tas_tavg-h2m-hxy-u_mon_glb
   atmosChem: 
     minimum: 1
     varlist: successful_output_lists/cmorize/agcm_cmip7_level1/atmosChem
@@ -61,6 +62,7 @@ hist:
   ocean:
     minimum: 37
     varlist: successful_output_lists/output_level/3+bgc/ocean
+    cmordiff: tos_tavg-u-hxy-sea_mon_glb
   ocnBgchem:
     minimum: 11
     varlist: successful_output_lists/output_level/3+bgc/ocnBgchem
