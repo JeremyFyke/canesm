@@ -1,0 +1,15 @@
+experiments:
+  CanESM6-0-MR_cmip7-hist-piAer:
+    experiment_id: hist-piAer
+    activity_id: AerChemMIP
+    inherits_from: CanESM6-0-MR_cmip7-historical
+    start_time: '1850'
+    end_time: '2021'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              em_aerosol_scn_mode: -185001
+        input_files:
+          aerosol_inputs: aer_emis_cmip7_hist_001-atm-yy100-z0-20251218-1850.fst

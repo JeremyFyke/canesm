@@ -3,7 +3,6 @@ experiments:
     inherits_from: CanESM6-0-MR_cmip7-esm-piControl
     start_time: '2650-01-01'
     end_time: '2650-01-07' 
-    flow: ci
     components:
       CanNEMO:
         directory_packing:

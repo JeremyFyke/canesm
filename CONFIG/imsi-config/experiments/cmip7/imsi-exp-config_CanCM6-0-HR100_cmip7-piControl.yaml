@@ -2,11 +2,13 @@ experiments:
   CanCM6-0-HR100_cmip7-piControl: 
     description: 'DRAFT PLACEHOLDER: CMIP7 piControl experiment for CanESM6, high resolution, with 5.3 atmospheric physics.'
     inherits_from: 'CanCM6-0-MR_cmip7-piControl'
-    start_time: '1850'
-    end_time: '2100'
-    parent_runid: none
-    parent_branch_time: none
-    ocean_from_initialization: 'on'
+    start_time: '2022'
+    end_time: '2022'
+    parent_runid: esm6-hr050-pict-6
+    parent_branch_time: 2021_m12
+    parent_archive_user: nil001     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'off'
     coupler_from_initialization: 'on'
     agcm_from_initialization: 'on'
     supported_models:
