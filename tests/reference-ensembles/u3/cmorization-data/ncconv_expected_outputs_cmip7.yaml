@@ -6,6 +6,8 @@ amip:
   atmos:
     minimum: 191
     varlist: successful_output_lists/agcm_output/medium/atmos
+    cmordiff: tas_tavg-h2m-hxy-u_mon_glb
+    cmordiffref: '/home/scrd108/ords/integration_testing/reference_run_data/v51-c7/amip'
   atmosChem: 
     minimum: 1
     varlist: successful_output_lists/agcm_output/medium/atmosChem
@@ -23,6 +25,8 @@ esm-hist:
   atmos:
     minimum: 191
     varlist: successful_output_lists/agcm_output/medium/atmos
+    cmordiff: tas_tavg-h2m-hxy-u_mon_glb
+    cmordiffref: '/home/scrd108/ords/integration_testing/reference_run_data/v51-c7/esm-hist'
   atmosChem: 
     minimum: 1
     varlist: successful_output_lists/agcm_output/medium/atmosChem
@@ -35,6 +39,8 @@ esm-hist:
   ocean:
     minimum: 31
     varlist: successful_output_lists/output_level/3+bgc/ocean
+    cmordiff: tos_tavg-u-hxy-sea_mon_glb
+    cmordiffref: '/home/scrd108/ords/integration_testing/reference_run_data/v51-c7/esm-hist'
   ocnBgchem:
     minimum: 20
     varlist: successful_output_lists/output_level/3+bgc/ocnBgchem
@@ -49,6 +55,8 @@ hist:
   atmos:
     minimum: 191
     varlist: successful_output_lists/agcm_output/medium/atmos
+    cmordiff: tas_tavg-h2m-hxy-u_mon_glb
+    cmordiffref: '/home/scrd108/ords/integration_testing/reference_run_data/v51-c7/hist'
   atmosChem: 
     minimum: 1
     varlist: successful_output_lists/agcm_output/medium/atmosChem
@@ -61,6 +69,8 @@ hist:
   ocean:
     minimum: 31
     varlist: successful_output_lists/output_level/3+bgc/ocean
+    cmordiff: tos_tavg-u-hxy-sea_mon_glb
+    cmordiffref: '/home/scrd108/ords/integration_testing/reference_run_data/v51-c7/hist'
   ocnBgchem:
     minimum: 20
     varlist: successful_output_lists/output_level/3+bgc/ocnBgchem
@@ -72,6 +82,8 @@ omip1:
   ocean:
     minimum: 29
     varlist: successful_output_lists/output_level/0/ocean
+    cmordiff: tos_tavg-u-hxy-sea_mon_glb
+    cmordiffref: '/home/scrd108/ords/integration_testing/reference_run_data/v51-c7/omip1'
   ocnBgchem:
     minimum: 20
     varlist: successful_output_lists/output_level/0/ocnBgchem
@@ -86,6 +98,8 @@ pic:
   atmos:
     minimum: 191
     varlist: successful_output_lists/agcm_output/medium/atmos
+    cmordiff: tas_tavg-h2m-hxy-u_mon_glb
+    cmordiffref: '/home/scrd108/ords/integration_testing/reference_run_data/v51-c7/esm-hist'
   atmosChem: 
     minimum: 1
     varlist: successful_output_lists/agcm_output/medium/atmosChem
@@ -98,6 +112,8 @@ pic:
   ocean:
     minimum: 31
     varlist: successful_output_lists/output_level/3+bgc/ocean
+    cmordiff: tos_tavg-u-hxy-sea_mon_glb
+    cmordiffref: '/home/scrd108/ords/integration_testing/reference_run_data/v51-c7/pic'
   ocnBgchem:
     minimum: 20
     varlist: successful_output_lists/output_level/3+bgc/ocnBgchem
