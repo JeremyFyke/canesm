@@ -16,11 +16,14 @@ experiments:
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     ocean_from_initialization: 'on'
     coupler_from_initialization: 'on'
-    agcm_from_initialization: 'on'
+    agcm_from_initialization: 'off'
     supported_models:
       - CanAM6-0-MR_p1
       - CanAM6-0-MR-phy51c_p1
       - CanAM6-0-MR-C_p1
+    postproc:
+      file_handling:
+        with_deldiag: 1
     components:
       CanAM:
         namelists:
