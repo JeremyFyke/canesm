@@ -99,7 +99,7 @@ pic:
     minimum: 191
     varlist: successful_output_lists/agcm_output/medium/atmos
     cmordiff: tas_tavg-h2m-hxy-u_mon_glb
-    cmordiffref: '/home/scrd108/ords/integration_testing/reference_run_data/v51-c7/esm-hist'
+    cmordiffref: '/home/scrd108/ords/integration_testing/reference_run_data/v51-c7/pic'
   atmosChem: 
     minimum: 1
     varlist: successful_output_lists/agcm_output/medium/atmosChem
