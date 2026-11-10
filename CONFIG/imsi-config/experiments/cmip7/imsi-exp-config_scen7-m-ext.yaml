@@ -13,7 +13,7 @@ experiments:
               conc_ozone_scn_mode: -210001
               vtau_scn_mode: -210001
         input_files:
-          SOLVAR: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-51-CMIP7-SCEN7-EXT-001/GM/solar_trans_anom_51_cmip7_scen7_ext_001-atm-gm-z0-20261029-202112_250101
+          SOLVAR: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/solar/SOLAR-TRANS-ANOM-51-CMIP7-SCEN-EXT-001/GM/solar_trans_anom_51_cmip7_scen_ext_001-atm-gm-z0-20261109-202112_256104
           GHG_SCENARIO: /space/hall7/sitestore/eccc/crd/cccma/users/rvs001/forcingfiles/prelim_forcings_dir/canesm_input_data/ATM/ghg_concentration/GHG-CMIP7-SCENM-EXT-001/GM/GHG_CMIP7_SCENM_EXT_001-ATM-GM-Z0-20260824-2100_2501
           LNDCVR18502100: /fs/site7/eccc/crd/cccma/users/rlg001/repos/CMIP7_forcings/landcover/future_5.1/extensions/final/ulg-cmip7-landcover-m-ext-monthly-9pft-GLC2000-LUH311_LAND_SPEC_20261026_2100_2501.ccc
           HISTOZ_RAD: ozone_cmip7_scenm_001-spec-z49-20260708-202112_210101_2100
