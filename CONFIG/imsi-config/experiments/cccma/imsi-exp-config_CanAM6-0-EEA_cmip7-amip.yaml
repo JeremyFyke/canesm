@@ -1,0 +1,24 @@
+experiments:
+  CanAM6-0-EEA_cmip7-amip:
+    description: 'Transient AMIP experiment with cmip7 inputs/tuning for the Extreme Event Attribution Project (medium-resolution CanESM6, 5.3 atmospheric physics)'
+    inherits_from: 'CanAM6-0-MR_cccma-amip'
+    start_time: '2003'
+    end_time: '2004'
+    production_staged_checks: 0 # 1: stage a production run  or  0: don't
+    parent_runid: c6a1-amip-dyn-init
+    parent_branch_time: 2002_m12
+    parent_archive_user: unknown     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
+    postproc_profile: postproc_eea-cmip7
+    components:
+      CanAM:
+        exec: maingemdm
+        config: CanAM6_YY100_EEA
+        config_dir: models/atm/CanAM6_YY100_EEA
+        namelists:
+          canam_settings:
+            diag_switches:
+              extra_diag_6h: .true.     # Switch to save extra 6-hour diagnostic output

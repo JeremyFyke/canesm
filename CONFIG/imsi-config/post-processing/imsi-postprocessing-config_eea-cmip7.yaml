@@ -1,0 +1,53 @@
+post-processing:
+  postproc_eea-cmip7:
+    inherits_from:
+      - postproc_amip
+    netcdf_conversion:
+      add_cccma_vars: '0'  #we don't have any vars yet to add to CMIP7
+      ncconv_user_table: cccma_user_input_CMIP7.json
+      ncconv_conv_project: CMIP7
+      ncconv_drs_specs: 'MIP-DRS7'   # this path is needed in ncconv.sh for cmip7. need to assess the need for this
+      #list below: some of these (subdaily?) should only be active with full_cmorization, probably
+      ncconv_diagnostics_pipeline: "CanPROC"
+      ncconv_tabs2conv: atmos_day_glb atmos_3hr_glb atmos_6hr_glb land_day_glb
+    runtime_diagnostics:
+      with_rtd: 0        # do AGCM rtds
+      with_canproc_rtd: 0
+    canam_diagnostics:
+      with_diag: 0           # include creation of AGCM diagnostic
+      with_gcmpak: 1         # repack AGCM history files
+      with_fst2cccma: 0
+      with_fst2nc: 1
+      with_time_series: 0    # include creation of AGCM time series files
+      nprocs_rebuild_agcm_tiles: '40'  # number of parallel processes in rebuild task
+      diag_uxxx: dc
+      with_canproc_diag: 1
+      canproc_diag_pipeline: "eea/eea_cmip7.yaml"
+      canproc_diag_plev_pipeline: "eea/eea_cmip7_plev.yaml"
+    file_handling:
+      lists: # NOTE: suffix lists common, agcm, and ocean will be concatenated in archive_run_files.sh and clean_run_files.sh
+        # list of restart files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_histRS_suffix_list_agcm:
+          - agcmrs+months_rs
+        # list of restart files before the very 1st year.
+        canesm_dump_histRS0_suffix_list_agcm:
+          - $canesm_dump_histRS_suffix_list_agcm
+        # list of model history files which will get dumped from sitestore to tape using hpcarchive. Files must exist.
+        canesm_dump_hist_suffix_list_agcm:
+          - gem+months_gs
+          - canamg_outcfg+months_rs
+          - tracers_info+months_rs
+        mdeleteDIAG_prefix_list:
+          - dc
+          - canproc_diag
+        # indicates history file suffixes to remove after diagnostics are done
+        mdeleteHIST_suffix_list_agcm:
+          - nc
+          - gem
+          - tiled_gem
+          - canamg_outcfg
+        # indicates restart file suffixes to remove after diagnostics are done
+        mdeleteRS_suffix_list_agcm:
+          - agcmrs
+          - tracers_info
+          - canamg_outcfg
