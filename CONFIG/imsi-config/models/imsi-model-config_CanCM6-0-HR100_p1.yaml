@@ -18,6 +18,8 @@ models:
           canam_settings:
             adjustable_parm:
               ap_facacc: 8.0
+        input_files:
+          geophy_inputs: gem_geophy_eorca025_yy1.fst
       CanCPL:
         namelists:
           nl_coupler_par:

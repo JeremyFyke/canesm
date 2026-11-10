@@ -21,7 +21,6 @@
   sim_stop_day = 01
   sim_stop_hour = 0
   sim_stop_min = 0
-  cpl_use_initial_conditions = .false.       ! If true, the coupler is initialized from initial conditions
   cpl_rs_file_name_in   = "CPLRS_IN/cpl_restart.nc"  ! Filename of the restart file to be read in
   cpl_rs_file_name_out  = "cpl_restart_out.nc"
   write_time_dependent_history = .false.    ! If true, write coupler fields every step
@@ -45,6 +44,7 @@
   specified_bc_year_offset = 1                      ! (AMIP-only) Value added to the year in the specified boundary conditions (AMIP-only)
   specified_bc_type = 3                             ! (AMIP-only) Define the TYPE of data that is fed to the AGCM for its bcs (1 = monthly climatology, 2 = daily climatology, 3 = multi-year monthly data, 4 = multi-year daily data
   cpl_verbosity = 0                                 ! Verbosity of CanCPL rank file output. 0 is mainly initialization information, 1 adds component model data transfer inforation, 2 adds all regrid information
+  cpl_use_initial_conditions = .false.              ! If true, the coupler is initialized from initial conditions
 /
 
 &comm_coupler_horz_dims
