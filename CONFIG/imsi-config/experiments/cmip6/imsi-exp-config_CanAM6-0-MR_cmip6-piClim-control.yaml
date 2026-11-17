@@ -9,7 +9,7 @@ experiments:
     inherits_from: 'CanAM6-0-MR_cmip6-amip'
     start_time: '1850'
     end_time: '1899'
-    parent_runid: c6a1-amip-dyn-init
+    parent_runid: v60p1-c7hist-r1
     parent_branch_time: 2002_m12
     supported_models:
       - CanAM6-0-MR_p1
