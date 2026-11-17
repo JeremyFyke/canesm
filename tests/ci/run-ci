@@ -144,21 +144,10 @@ echo ""
 source ${RUN_DIRECTORY}/config/shell_parameters
 START_YEAR=$(printf "%04d" $run_start_year)  #make sure this is zero padded
 
-#TODO: refactor how we fetch the answer files once we have submonthly model configs
-# The method below is fragile because it relies on assumptions for the name of the 
-# nemo restart directory. But if we can re-enable `imsi_save_output_files`, we can
-# filter using the year in $RUNPATH, as was done on v5.1_maint.
-state_files=$(find -L ${RUN_DIRECTORY}/sequencer/hub/${RUN_MACH} -name *final.state)
+state_files=$(find -L ${RUN_DIRECTORY}/sequencer/hub/${RUN_MACH}/work/*/canesm/model/model_loop/model_run* -name *final.state)
 for state_file in $state_files; do
-    if [[ $state_file == *"NEMORS_IN"* ]]; then  
-        #we'll need to rethink this if we change how directory packing dir or restarts are named
-        echo "Skipping answer file ${state_file}"
-        continue
-    else
-        # mv 
-        echo "Moving answer file ${state_file}"
-        scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
-    fi
+    echo "Moving answer file ${state_file}"
+    scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
 done
 
 # rename them with the run duration for clarity
