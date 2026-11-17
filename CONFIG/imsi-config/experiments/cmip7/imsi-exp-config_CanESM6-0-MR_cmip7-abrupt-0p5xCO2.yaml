@@ -1,0 +1,13 @@
+experiments:
+  CanESM6-0-MR_cmip7-abrupt-0p5xCO2:
+    description: 'DRAFT PLACEHOLDER: CMIP7 abrupt-4xCO2 experiment for CanESM6, medium resolution, with 5.3/5.1c atmospheric physics. Configuration is NOT validated; in particular equilibrium piControl restarts are still needed.'
+    experiment_id: abrupt-0p5xCO2
+    inherits_from: CanESM6-0-MR_cmip7-piControl
+    start_time: '0001'
+    end_time: '0300'
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            phys_options:
+              co2_mult: 0.5
