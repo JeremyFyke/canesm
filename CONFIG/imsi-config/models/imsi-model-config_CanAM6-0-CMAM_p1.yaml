@@ -7,6 +7,7 @@ models:
     description: Canadian Atmospheric Model version 6 for the Middle Atmosphere
     Scientifically_validated: 'False'
     repository_tag: v6.0.0
+    options: sequencing_config/CanAM6-dynMAM
     USE_CANAM: 1      # should compiler build canam?
     components:
       CanAM:

@@ -12,6 +12,7 @@ models:
     Scientifically_validated: 'False'
     repository_tag: v6.0.0
     postproc_profile: postproc_cm-cmip7
+    options: sequencing_config/CanCM6-HR100_eccc-u3
     components:
       CanAM:
         namelists:
