@@ -1,9 +1,9 @@
 sites:
-  eccc-u3-hall7:
-    - moira
-    - ppp7
-  eccc-u3-hall8:
-    - conrad
-    - ppp8   
+  eccc-u3:
+    - u3-login # site reference environment (baseline variable)
+    - moira    # sc7 environment&computational variables (batch_commands, resources, etc)
+    - ppp7     # ppp7 environment&computational variables (batch_commands, resources, etc)
+    - conrad   # sc8 environment&computational variables (batch_commands, resources, etc)
+    - ppp8     # ppp8 environment&computational variables (batch_commands, resources, etc)
   drac-niagara:
   - niagara
