@@ -24,13 +24,13 @@ for i in $runid_prefix-*; do
   agcm_final=${answers_dir}/${activity}.${exp}.${flag}.*.gem.final.state
   if [ -f $ogcm_final ]; then
     cdate=`basename $ogcm_final | cut -d'.' -f4`
-    year=$(echo $cdate | cut -d'_' -f1)
+    year=$(echo $cdate | cut -c 1-4)
     ogcm_present=1
   fi
 
   if [ -f $agcm_final ]; then
     cdate=`basename $agcm_final | cut -d'.' -f4`
-    year=$(echo $cdate | cut -d'_' -f1)
+    year=$(echo $cdate | cut -c 1-4)
     agcm_present=1
   fi
 
@@ -40,7 +40,7 @@ for i in $runid_prefix-*; do
   fi
 
   if (( ogcm_present == 1 )); then
-    dev_answer_file=$(find $i/data/${year}/mc_${i}_${cdate}_tiled_nemors.001/ -name *final.state)
+    dev_answer_file=$(find $i/data/${year}/mc_${i}*${cdate}_tiled_nemors.001/ -name *final.state)
     #echo $dev_answer_file
     diff $dev_answer_file $ogcm_final
     diff_status=$?
@@ -52,7 +52,7 @@ for i in $runid_prefix-*; do
   fi
 
   if (( agcm_present == 1 )); then
-    dev_answer_file=$(find $i/data/${year}/mc_${i}_${cdate}_agcmrs.001/ -name *final.state)
+    dev_answer_file=$(find $i/data/${year}/mc_${i}*${cdate}_agcmrs.001/ -name *final.state)
     #echo $dev_answer_file
     diff $dev_answer_file $agcm_final
     diff_status=$?
