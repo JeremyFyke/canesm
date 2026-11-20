@@ -7,11 +7,11 @@ models:
       - basemodel
       - CanAM6-0-MR-C_p1
       - CanNEMO6-0-MR_p1-CANOE
+      - CanCPL6-0
     description: Canadian Earth System Model version 6
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
     postproc_profile: postproc_esm-cmip7
-    USE_CANCPL: 1
     components:
       CanAM:
         config: CanAM6_YY100_AMIP
@@ -20,29 +20,6 @@ models:
           canam_settings:
             em_scenario_cfgs:
               em_co2_scn_mode: '-185001'
-      CanCPL:
-        exec: cancpl_gem
-        config: CanCPL6_YY1_ORCA1
-        config_dir: models/cpl/CanCPL6_YY1_ORCA1
-        resources:
-          mpiprocs: 1
-          ompthreads: 1
-        namelists:
-          nl_coupler_par: 
-            comm_coupler_par:
-              cpl_verbosity: 0 # Verbosity of CanCPL rank file output. 0 is mainly initialization information, 1 adds component model data transfer inforation, 2 adds all regrid information
-        compilation:
-          mkmf.template: {}
-        input_files:
-          CPLRS_IN: mc_\${runid}_\${inner_loop_restart_YYYY}_m\${inner_loop_restart_MM}_cplrs na
-          cpl_river_parameters.nc: trip_river_parameters_05deg_Oct_2023_slingshot.nc
-        directory_packing:
-          CPLRS: cpl_restart.nc nl_coupler_par experiments_cpl.txt
-            \${CanCPL_EXEC} cpl_river_restart.nc cpl_river_parameters.nc cpl.timing
-        output_files:
-          CPLRS: \${model_rs}cplrs
-          cpl_history.nc: \${model}cplhist.nc
-          cpl_history_riv.nc: \${model}cplhist_riv.nc
       CanNEMO:
         config: CCC_CanCPL_eORCA1_ICE_CANOE
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE_CANOE/EXPREF

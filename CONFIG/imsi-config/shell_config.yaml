@@ -12,7 +12,6 @@ shell_config:
   with_nc_compress: '{{with_nc_compress}}'
   agcm_from_initialization: '{{agcm_from_initialization}}'
   coupler_from_initialization: '{{coupler_from_initialization}}'
-  agcm_output_level: '{{agcm_output_level}}'
   stop_when_postproc_fails: '{{stop_when_postproc_fails}}'
   wait_when_postproc_trailing: '{{wait_when_postproc_trailing}}'
   model_config: '{{model_type}}'
@@ -48,5 +47,3 @@ shell_config:
   USE_CANAM: '{{USE_CANAM}}'
   USE_CANCPL: '{{USE_CANCPL}}'
   USE_CANNEMO: '{{USE_CANNEMO}}'
-  save_output_files: '{{save_output_files}}'
-  output_level: '{{output_level}}'

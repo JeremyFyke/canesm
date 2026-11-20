@@ -52,11 +52,11 @@ while [[ -z "$nodelog" ]]; do
 done 
 
 # use sed on the nodelog to get the job id
-job_id=$(sed -n 's/.*model_run:MSGTYPE=postsubmit.*job_ID=//p' ${nodelog})
+job_id=$(sed -n 's/.*model_loop\/model_run:MSGTYPE=postsubmit.*job_ID=//p' ${nodelog})
 
 while [[ -z "$job_id" ]]; do
-    sleep 15
-    job_id=$(sed -n 's/.*model_run:MSGTYPE=postsubmit.*job_ID=//p' ${nodelog})
+    sleep 30
+    job_id=$(sed -n 's/.*model_loop\/model_run:MSGTYPE=postsubmit.*job_ID=//p' ${nodelog})
 done
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -96,7 +96,7 @@ echo "$job_id complete! Checking status..."
 echo ""
 
 # check nodelog file for success
-if is_string_in_file "model_run:MSGTYPE=end" $nodelog; then
+if is_string_in_file "model_loop/model_run:MSGTYPE=end" $nodelog; then
     echo ""
     echo "CI run successful!"
     echo ""
@@ -144,21 +144,10 @@ echo ""
 source ${RUN_DIRECTORY}/config/shell_parameters
 START_YEAR=$(printf "%04d" $run_start_year)  #make sure this is zero padded
 
-#TODO: refactor how we fetch the answer files once we have submonthly model configs
-# The method below is fragile because it relies on assumptions for the name of the 
-# nemo restart directory. But if we can re-enable `imsi_save_output_files`, we can
-# filter using the year in $RUNPATH, as was done on v5.1_maint.
-state_files=$(find -L ${RUN_DIRECTORY}/sequencer/hub/${RUN_MACH} -name *final.state)
+state_files=$(find -L ${RUN_DIRECTORY}/sequencer/hub/${RUN_MACH}/work/*/canesm/model/model_loop/model_run* -name *final.state)
 for state_file in $state_files; do
-    if [[ $state_file == *"NEMORS_IN"* ]]; then  
-        #we'll need to rethink this if we change how directory packing dir or restarts are named
-        echo "Skipping answer file ${state_file}"
-        continue
-    else
-        # mv 
-        echo "Moving answer file ${state_file}"
-        scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
-    fi
+    echo "Moving answer file ${state_file}"
+    scp $(whoami)@${RUN_MACH}:${state_file} ${stored_answer_dir}/
 done
 
 # rename them with the run duration for clarity

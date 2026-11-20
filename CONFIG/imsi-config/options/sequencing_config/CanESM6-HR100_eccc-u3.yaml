@@ -1,14 +1,14 @@
 components:
   CanNEMO:
     resources:
-      mpiprocs: 927
+      mpiprocs: 920
 postproc:
   nemo_diagnostics:
     nemo_basin_cmip6: urgs_eorca025_basin_cmip6_v3.nc
 sequencing:
   run_dates:
-    model_chunk_size: P3MS
-    model_internal_chunk_size: P3MS
+    model_chunk_size: P12MS
+    model_internal_chunk_size: P4MS
   sequencing_flow:
     jobs:
       model_run:
@@ -31,6 +31,3 @@ sequencing:
       netcdf_conv:
         resources:
           memory: 80GB
-      archive_data:
-        resources:
-          memory: 60GB

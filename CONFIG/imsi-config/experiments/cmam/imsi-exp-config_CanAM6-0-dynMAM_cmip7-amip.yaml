@@ -19,6 +19,7 @@ experiments:
     agcm_from_initialization: 'on'
     supported_models:
       - CanAM6-0-CMAM_p1
+    postproc_profile: postproc_cmam_amip-cmip7
     components:
       CanAM:
         namelists:

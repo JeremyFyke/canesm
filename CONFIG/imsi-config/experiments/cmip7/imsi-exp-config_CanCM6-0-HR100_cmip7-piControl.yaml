@@ -4,17 +4,21 @@ experiments:
     inherits_from: 'CanCM6-0-MR_cmip7-piControl'
     start_time: '2022'
     end_time: '2022'
-    parent_runid: esm6-hr050-pict-6
-    parent_branch_time: 2021_m12
-    parent_archive_user: nil001     # insert username of the restart archive, if you know (e.g cpd103)
+    parent_runid: esm-hr100-pict-aya1
+    parent_branch_time: 2022_m12
+    parent_archive_user: aya001     # insert username of the restart archive, if you know (e.g cpd103)
     parent_archive_class: crd_cccma  # crd_cccma = long term archive; crd_short_term = short term archive
     ocean_from_initialization: 'off'
-    coupler_from_initialization: 'on'
-    agcm_from_initialization: 'on'
+    coupler_from_initialization: 'off'
+    agcm_from_initialization: 'off'
     supported_models:
       - CanCM6-0-HR100_p1
-      - CanCM6-0-HR050_p1
     components:
+      CanAM:
+        namelists:
+          canam_settings:
+            em_scenario_cfgs:
+              em_co2_scn_mode: '-185001'
       CanNEMO:
         input_files:
           tsrefdata.nc: esm6-hr-pict-rc6_bigthetao_so_2378_ymean.nc

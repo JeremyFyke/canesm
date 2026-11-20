@@ -26,21 +26,21 @@ post-processing:
           - mesh_mask.nc+months_gs  
           - domain_cfg.nc+months_gs
         # Nemo offline diag & hist suffixes for timeseries splitting
-        nemo_diag_file_suffix_list:
+        nemo_hist_file_suffix_list:
           # begin file_def_nemo-oce.xml files
           - 1m_scalar  # level -2
-          - 1m_grid_t  # level -2
-          - 1m_grid_u  # level -2
-          - 1m_grid_v  # level -2
-          - 1m_grid_w  # level -2
-          - 1d_grid_t  # level -1
+          - 1m_grid_T  # level -2
+          - 1m_grid_U  # level -2
+          - 1m_grid_V  # level -2
+          - 1m_grid_W  # level -2
+          - 1d_grid_T  # level -1
           - 1ts_cfg    # level -1
           # begin file_def_nemo-ice.xml files
           - 1m_icemod  # level -2
           - 1d_icemod  # level 0
           # begin file_def_nemo-cmoc.xml files
-          - 1m_btrc_t  # level -2
-          - 1m_diad_t  # level -2
+          - 1m_btrc_T  # level -2
+          - 1m_diad_T  # level -2
         # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_ocean:
           # begin file_def_nemo-oce.xml files

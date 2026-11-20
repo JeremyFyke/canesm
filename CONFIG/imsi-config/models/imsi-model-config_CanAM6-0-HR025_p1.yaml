@@ -18,6 +18,7 @@ models:
           GEM_NPEX: 38
           GEM_NPEY: 13
           AGCM_HXY_RES: 0.25
+          grid_label_atm: 'YY025'
         namelists:
           gem_settings.nml:
             step:

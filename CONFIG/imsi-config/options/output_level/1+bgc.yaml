@@ -1,33 +1,29 @@
 components:
   CanNEMO:
-    output_files:
-      # begin file_def_nemo-oce.xml files
-      ${runid}_1m_*[0-9]_*[0-9]*_scalar.nc: ${model}1m_scalar.nc  # level -2
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc: ${model}1m_grid_t.nc  # level -2
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc: ${model}1m_grid_u.nc  # level -2
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc: ${model}1m_grid_v.nc  # level -2
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc: ${model}1m_grid_w.nc  # level -2
-      ${runid}_1m_*[0-9]_*[0-9]*_grid_F.nc: ${model}1m_grid_f.nc  # level 1
-      ${runid}_1m_*[0-9]_*[0-9]*_diaptr.nc: ${model}1m_diaptr.nc  # level 1
-      ${runid}_3h_*[0-9]_*[0-9]*_grid_T.nc: ${model}3h_grid_t.nc  # level 1
-      ${runid}_3h_*[0-9]_*[0-9]*_grid_U.nc: ${model}3h_grid_u.nc  # level 1
-      ${runid}_3h_*[0-9]_*[0-9]*_grid_V.nc: ${model}3h_grid_v.nc  # level 1
-      ${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc: ${model}1d_grid_t.nc  # level -1
-      ${runid}_1d_*[0-9]_*[0-9]*_grid_U.nc: ${model}1d_grid_u.nc  # level 1
-      ${runid}_1d_*[0-9]_*[0-9]*_grid_V.nc: ${model}1d_grid_v.nc  # level 1
-      ${runid}_1y_*[0-9]_*[0-9]*_grid_T.nc: ${model}1y_grid_t.nc  # level 1
-      ${runid}_1ts_*[0-9]_*[0-9]*_cfg.nc:   ${model}1ts_cfg.nc    # level -1
-      # begin file_def_nemo-ice.xml files
-      ${runid}_1m_*[0-9]_*[0-9]*_icemod.nc: ${model}1m_icemod.nc  # level -2
-      ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc: ${model}1d_icemod.nc  # level 0
-      # begin file_def_nemo-cmoc.xml files
-      ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc: ${model}1m_btrc_t.nc  # level -2
-      ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc: ${model}1m_diad_t.nc  # level -2
-      ${runid}_1d_*[0-9]_*[0-9]*_diad_T.nc: ${model}1d_diad_t.nc  # level 1
-      # begin other files
-      mesh_mask: ${model}mesh_mask
-      tiled_nemors: ${model_rs}tiled_nemors
-      domain_cfg.nc: ${model}domain_cfg.nc
+    env_params:
+      output_level: 1 #NEMO output fields priority levels
+    directory_packing:
+      NEMO_OUTPUT:
+         ${runid}_1m_*[0-9]_*[0-9]*_scalar.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_T.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_U.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_V.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_W.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_grid_F.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_diaptr.nc
+         ${runid}_3h_*[0-9]_*[0-9]*_grid_T.nc
+         ${runid}_3h_*[0-9]_*[0-9]*_grid_U.nc
+         ${runid}_3h_*[0-9]_*[0-9]*_grid_V.nc
+         ${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc
+         ${runid}_1d_*[0-9]_*[0-9]*_grid_U.nc
+         ${runid}_1d_*[0-9]_*[0-9]*_grid_V.nc
+         ${runid}_1y_*[0-9]_*[0-9]*_grid_T.nc
+         ${runid}_1ts_*[0-9]_*[0-9]*_cfg.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_icemod.nc
+         ${runid}_1d_*[0-9]_*[0-9]*_icemod.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_btrc_T.nc
+         ${runid}_1m_*[0-9]_*[0-9]*_diad_T.nc
+         ${runid}_1d_*[0-9]_*[0-9]*_diad_T.nc
 postproc:
   nemo_diagnostics:
     output_level: 1
@@ -62,34 +58,32 @@ postproc:
         # begin other files
         - mesh_mask.nc+months_gs  
         - domain_cfg.nc+months_gs
-      # Nemo offline diag & hist suffixes for timeseries splitting. Order of files should match order in file_def_nemo*.xml
-      nemo_diag_file_suffix_list:
+      nemo_hist_file_suffix_list:
         # begin file_def_nemo-oce.xml files
         - 1m_scalar  # level -2
-        - 1m_grid_t  # level -2
-        - 1m_grid_u  # level -2
-        - 1m_grid_v  # level -2
-        - 1m_grid_w  # level -2
-        - 1m_grid_f  # level 1
+        - 1m_grid_T  # level -2
+        - 1m_grid_U  # level -2
+        - 1m_grid_V  # level -2
+        - 1m_grid_W  # level -2
+        - 1m_grid_F  # level 1
         - 1m_diaptr  # level 1
-        - 3h_grid_t  # level 1
-        - 3h_grid_u  # level 1
-        - 3h_grid_v  # level 1
-        - 1d_grid_t  # level -1
-        - 1d_grid_u  # level 1
-        - 1d_grid_v  # level 1
+        - 3h_grid_T  # level 1
+        - 3h_grid_U  # level 1
+        - 3h_grid_V  # level 1
+        - 1d_grid_T  # level -1
+        - 1d_grid_U  # level 1
+        - 1d_grid_V  # level 1
         - 1ts_cfg    # level -1
         # begin file_def_nemo-ice.xml files
         - 1m_icemod  # level -2
         - 1d_icemod  # level 0
         # begin file_def_nemo-cmoc.xml files
-        - 1m_btrc_t  # level -2
-        - 1m_diad_t  # level -2
-        - 1d_diad_t  # level 1
-      nemo_diag_file_1y_suffix_list:
-        # begin file_def_nemo-oce.xml files
-        - 1y_grid_t  # level 1
-      # indicates history file suffixes to remove after diagnostics are done. Order of files should match order in file_def_nemo*.xml
+        - 1m_btrc_T  # level -2
+        - 1m_diad_T  # level -2
+        - 1d_diad_T  # level 1
+      nemo_hist_file_1y_suffix_list:
+        - 1y_grid_T
+      # indicates history file suffixes to remove after diagnostics are done
       mdeleteHIST_suffix_list_ocean:
         # begin file_def_nemo-oce.xml files
         - 1m_scalar.nc  # level -2

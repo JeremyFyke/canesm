@@ -4,22 +4,17 @@
 
 #~~~~~~~~~~~~~~~~~~~~~~
 # Setup File Structure
-gem_input_dir=${tmp_rundir}/input
-gem_output_dir=${tmp_rundir}/output
-gem_config_dir=${tmp_workspace}/cfg_0000
-phys_forcing_dir=$gem_input_dir/cfg_0000/MODEL_INPUT
-mkdir -p ${gem_output_dir}/cfg_0000
-mkdir -p ${gem_input_dir}/cfg_0000
-mkdir -p ${gem_config_dir}
+mkdir -p ${prep_config_dir}
+phys_forcing_dir=${prep_config_dir}/MODEL_INPUT
 mkdir -p ${phys_forcing_dir}
 CANAM_SRC_ROOT=${CANESM_SRC_ROOT}/CanAM
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Move config files into GEM's assumed directory structure
 #   TODO: could do this better (looping/getting a list from the config)
-config_output_settings=${gem_config_dir}/output_settings
-config_phys_inp_table=${gem_input_dir}/cfg_0000/physics_input_table
-export config_namelist=${gem_config_dir}/model_settings.nml
+export config_namelist=${prep_config_dir}/model_settings.nml
+config_output_settings=${prep_config_dir}/output_settings
+config_phys_inp_table=${prep_config_dir}/physics_input_table
 cat gem_settings.nml >> model_settings.nml
 cat canam_settings >> model_settings.nml
 cat classic_settings >> model_settings.nml
@@ -57,10 +52,12 @@ else
     Ncycle_on=.false.
 fi
 
+job_start_yyyymmdd=$(echo ${job_start_date} | cut -c1-10)
+run_start_yyyymmdd=$(echo ${run_start_date} | cut -c1-10)
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Determine if initialization chunk or not
 phys_from_rest=.false.
-if [[ $agcm_from_initialization == "on" ]] && [[ $inner_loop_start_date == $run_start_date ]]; then
+if [[ $agcm_from_initialization == "on" ]] && [[ $job_start_yyyymmdd == $run_start_yyyymmdd ]]; then
     phys_from_rest=.true.
 fi
 
@@ -71,31 +68,24 @@ source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_physics_forcings.sh
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Store GEM's GEOPHY file in the expected location
 # TODO: Assess what can be linked here
-geophy_target=$gem_input_dir/cfg_0000/GEOPHY/Gem_geophy.fst
-analysis_target=${gem_input_dir}/cfg_0000/ANALYSIS
-climato_target=${gem_input_dir}/cfg_0000/CLIMATO
+geophy_target=$prep_config_dir/GEOPHY/Gem_geophy.fst
+analysis_target=${prep_config_dir}/ANALYSIS
+climato_target=${prep_config_dir}/CLIMATO
 mkdir -p $(dirname $geophy_target)
 mkdir -p $(dirname $analysis_target)
 cp -L geophy_inputs $geophy_target
-ln -s $(pwd)/analysis.fst $analysis_target
-ln -s $(pwd)/canam_gem_climato.fst $climato_target
+mv $(pwd)/analysis.fst $analysis_target
+ln -s $phys_forcing_dir/canam_gem_clim_forcings.fst $climato_target
 
 source ${CANAM_SRC_ROOT}/scripts/imsi/gem_prep_restart.sh
 
 #~~~~~~~~~~~~~~~~~
-# Update counters
-update_gem_counters start_date=${inner_loop_start_YYYY}-${inner_loop_start_MM}-${inner_loop_start_DD} \
-                    stop_date=${inner_loop_stop_YYYY}-${inner_loop_stop_MM}-${inner_loop_stop_DD} \
+# Set date-time information in the model input namelist
+update_gem_counters start_date=$job_start_yyyymmdd \
+                    stop_date=$(echo ${job_stop_date} | cut -c1-10) \
                     namelist_file=$config_namelist \
                     output_settings_file=$config_output_settings \
                     phys_from_rest_switch=$phys_from_rest 
-                    
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Set GEM Specific environment
-#   NOTE: it seems this needs to be unset when editfst (maybe other fst utils?) is ran, else
-#       it affects the behaviour of those tools - it seems other tools also used CCARD_ARGS if it
-#       is present in the environment.
-export CCARD_ARGS="-dom_start 0 -dom_end 0 -dom_last 0 -npex $GEM_NPEX -npey $GEM_NPEY -ngrids $GEM_NGRIDS -smtdyn 0 -smtphy 0 -along_Y .true. -input $gem_input_dir -output $gem_output_dir"
 
 # make sure we have the right MPI config
 # NOTE: it would _likely_ be better to have this validated at the config step but that requires model

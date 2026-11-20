@@ -1,6 +1,7 @@
 components:
   CanAM:
-    agcm_output_level: 1
+    env_params:
+      agcm_output_level: 1
     namelists:
       gem_settings.nml:
         out:
@@ -32,6 +33,7 @@ components:
           Lmodis_sim: .false.
 postproc:
   canam_diagnostics:
+    canproc_diag_pipeline: "cmip/level1_cmip7.yaml"
     diag2ts_suffix_list: gp zp xp tp dx dp dd 6h 3h 1h
     canam_diag_decks: delmodinfo.sh gpintstat2.sh gsstats7.sh xstats5.sh tmstats.sh daily_cmip6.sh 
       xtrachem.sh xtraconv2.sh effrdsrbc1.sh aodpth_volc1.sh sfctile.sh xtradust_bulk.sh epflux_cmip6.sh 

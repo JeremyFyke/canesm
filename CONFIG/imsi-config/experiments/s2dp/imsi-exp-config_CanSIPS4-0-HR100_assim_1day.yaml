@@ -1,0 +1,16 @@
+experiments:
+  CanSIPS4-0-HR100_assim_1day:
+    description: 'CanSIPSv4 assimilation experiment based on CMIP7 historical experiment, high resolution, with 5.3 atmospheric physics.'
+    inherits_from: 'CanSIPS4-0-HR100_assim'
+    start_time: '1850-01-01T00:00:00'
+    end_time: '1850-01-01T23:59:59'
+    ocean_from_initialization: 'on'
+    coupler_from_initialization: 'on'
+    agcm_from_initialization: 'on'
+    postproc_profile: postproc_1day
+    components:
+      CanNEMO:
+        directory_packing:
+          NEMO_OUTPUT: \${runid}_1d_*[0-9]_*[0-9]*_grid_T.nc
+             \${runid}_1d_*[0-9]_*[0-9]*_icemod.nc
+             \${runid}_1ts_*[0-9]_*[0-9]*_cfg.nc

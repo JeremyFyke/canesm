@@ -20,6 +20,7 @@ post-processing:
       nemo_basin_cmip6: urgs_eorca1_basin_cmip6_v3.nc  # required in canesm_nemo_split.sh
       with_nemo_bgc_diag: 0     # offline biogeochemical diagnostics will be calculated
       with_nemo_time_series: 1  # include creation of Ocean time series files
+      with_merge_chunk_nemo: 1
       with_merge_1y_nemo: 1     # with_merge_1y_nemo = 1 means to merge the sub-yearly outputs into a 1y file, 0 means do not merge the sub-yearly outputs
     runtime_diagnostics: 
       with_rtd_nemo: 1    # include creation of NEMO RTD
@@ -58,20 +59,20 @@ post-processing:
         nemo_rbld_hist_file_suffix_list:
           - ''
         # Nemo offline diag & hist suffixes for timeseries splitting
-        nemo_diag_file_suffix_list:
+        nemo_hist_file_suffix_list:
           # begin file_def_nemo-oce.xml files
           - 1m_scalar  # level -2
-          - 1m_grid_t  # level -2
-          - 1m_grid_u  # level -2
-          - 1m_grid_v  # level -2
-          - 1m_grid_w  # level -2
-          - 1d_grid_t  # level -1
+          - 1m_grid_T  # level -2
+          - 1m_grid_U  # level -2
+          - 1m_grid_V  # level -2
+          - 1m_grid_W  # level -2
+          - 1d_grid_T  # level -1
           - 1ts_cfg    # level -1
           # begin file_def_nemo-ice.xml files
           - 1m_icemod  # level -2
           - 1d_icemod  # level 0
         # indicates history file suffixes to remove after diagnostics are done
-        nemo_diag_file_1y_suffix_list:
+        nemo_hist_file_1y_suffix_list:
           - ''
         # indicates history file suffixes to remove after diagnostics are done
         mdeleteHIST_suffix_list_ocean:

@@ -8,27 +8,30 @@ components:
       GEM_NPEY: 13        
 sequencing:
   run_dates:
-    model_chunk_size: P6MS
+    model_chunk_size: P12MS
     model_internal_chunk_size: P6MS
   sequencing_flow:
     jobs:
       model_run:
         resources:
-          memory: 1024GB
+          memory: 1536GB
           wallclock: '120'
           processors: '768'
       regrid_fst2nc:
         resources:
-          memory: 8GB
-          processors: '24'
+          memory: 240GB
+          processors: '48'
           wallclock: '90'
       agcm_runtime_diag:
         resources:
           memory: 40GB
+          wallclock: '90'
+      cmorization:
+        resources:
+          memory: 120GB
       amip_plotmix:
         resources:
           wallclock: '60'
       amip_pooling:
         resources:
           wallclock: '60'
-

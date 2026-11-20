@@ -14,6 +14,8 @@ models:
         config_dir: models/ocn/CCC_eORCA025_ICE/EXPREF       # ocean only setting
         resources:
           mpiprocs: 512                                    # ocean only setting
+        env_params:
+          grid_label_ocn: 'eORCA025'
         namelists:
           namelist_cfg:
             namdom:

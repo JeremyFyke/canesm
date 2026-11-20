@@ -13,7 +13,7 @@ postproc:
     nemo_basin_cmip6: urgs_eorca025_basin_cmip6_v3.nc
 sequencing:
   run_dates:
-    model_chunk_size: P6MS
+    model_chunk_size: P12MS
     model_internal_chunk_size: P6MS
   sequencing_flow:
     jobs:
@@ -24,12 +24,16 @@ sequencing:
           processors: '2304'
       rebuild_ocean_tiles:
         resources:
-          memory: 8G
+          memory: 12G
           wallclock: '180'
       regrid_fst2nc:
         resources:
-          memory: 8GB
-          processors: '24'
+          memory: 240GB
+          processors: '48'
+          wallclock: '90'
+      agcm_runtime_diag:
+        resources:
+          memory: 40GB
           wallclock: '90'
       agcm_runtime_diag:
         resources:
@@ -42,8 +46,12 @@ sequencing:
           memory: 72G
       split_ocean_files:
         resources:
-          memory: 24G
+          memory: 200G
+          processors: '10'
       netcdf_conv:
         resources:
           memory: 80GB
-
+      cmorization:
+        resources:
+          memory: 120GB
+          wallclock: '90'

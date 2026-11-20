@@ -8,6 +8,6 @@ postproc:
   nemo_diagnostics:
     with_nemo_diag: 0
     with_nemo_bgc_diag: 0
-    with_merge_1y_nemo: 0
+    with_merge_chunk_nemo: 0
     with_nemo_time_series: 0
     canesm_nemo_rbld_save_hist: 0

@@ -1,5 +1,12 @@
 sequencing:
   run_dates:
-    model_chunk_size: P6MS
+    model_chunk_size: P12MS
     model_internal_chunk_size: P6MS
+  sequencing_flow:
+    jobs:
+      model_run:
+        resources:
+          memory: 1024GB
+          wallclock: '150'
+          processors: '512'
 
