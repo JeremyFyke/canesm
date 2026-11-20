@@ -8,6 +8,7 @@ models:
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
     postproc_profile: postproc_amip-pam
+    options: sequencing_config/CanAM6-PAM
     components:
       CanAM:
         config: CanAM6_YY100_AMIP_PAM
