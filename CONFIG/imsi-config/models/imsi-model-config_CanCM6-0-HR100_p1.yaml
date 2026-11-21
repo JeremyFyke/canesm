@@ -11,6 +11,7 @@ models:
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
     postproc_profile: postproc_cm-cmip7
+    options: sequencing_config/CanCM6-HR100_eccc-u3
     USE_CANCPL: 1      # should compiler build cancpl?
     components:
       CanAM:
@@ -38,6 +39,7 @@ models:
               use_runoff_spreading: .true.
             comm_coupler_par:
               coupler_parallel_type: 4
+              write_heat_budgets: .false.
             comm_coupler_horz_dims:
               nlon_o: 1440
               nlat_o: 1206
@@ -55,6 +57,7 @@ models:
           CPLRS: \${model_rs}cplrs
           cpl_history.nc: \${model}cplhist.nc
           cpl_history_riv.nc: \${model}cplhist_riv.nc
+          cpl_heat_budget.nc: \${model}cplhist_heat_budget.nc || true # avoid error when write_heat_budgets: .false.
       CanNEMO:
         config: CCC_CanCPL_eORCA025_ICE
         config_dir: models/ocn/CCC_CanCPL_eORCA025_ICE/EXPREF

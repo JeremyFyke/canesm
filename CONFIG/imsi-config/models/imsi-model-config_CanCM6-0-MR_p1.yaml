@@ -27,6 +27,10 @@ models:
           ompthreads: 1
         namelists:
           nl_coupler_par: 
+            main_coupler_par:
+              use_routehandle_files: .true.
+              use_runoff_spreading: .true.
+              write_heat_budgets: .false.
             comm_coupler_par:
               cpl_verbosity: 0 # Verbosity of CanCPL rank file output. 0 is mainly initialization information, 1 adds component model data transfer inforation, 2 adds all regrid information
         compilation:
@@ -41,6 +45,7 @@ models:
           CPLRS: \${model_rs}cplrs
           cpl_history.nc: \${model}cplhist.nc
           cpl_history_riv.nc: \${model}cplhist_riv.nc
+          cpl_heat_budget.nc: \${model}cplhist_heat_budget.nc || true # avoid error when write_heat_budgets: .false.
       CanNEMO:
         config: CCC_CanCPL_eORCA1_ICE
         config_dir: models/ocn/CCC_CanCPL_eORCA1_ICE/EXPREF

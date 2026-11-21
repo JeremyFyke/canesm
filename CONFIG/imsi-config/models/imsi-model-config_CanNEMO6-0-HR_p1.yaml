@@ -8,6 +8,7 @@ models:
     Scientifically_validated: 'False'
     repository_tag: v6.0-rc1.0
     postproc_profile: postproc_omip-cmip7
+    options: sequencing_config/CanNEMO6-HR-nobgc_eccc-u3
     components:
       CanNEMO:
         config: CCC_eORCA025_ICE                             # ocean only setting 

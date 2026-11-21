@@ -5,3 +5,4 @@ experiments:
     inherits_from: 'CanAM6-0-MR_cmip7-amip'
     start_time: '2003'
     end_time: '2008'
+    agcm_from_initialization: 'off'
