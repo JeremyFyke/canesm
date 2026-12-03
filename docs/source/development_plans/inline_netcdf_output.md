@@ -1141,12 +1141,47 @@ New CanAM code:
 - the call from `phy_terminate`;
 - reading `&canam_ncout`.
 
-Library additions (`canam_ncout`, step 3b):
+Library additions (`canam_ncout`, step 3b), **done 2026-12-03**:
 
-- Yin-Yang cell corners, `cell_area` with `cell_measures`, and the overlap
-  weight;
-- writing single planes into a record chosen by time;
-- the `_dlev` file-name token.
+- `ncout_grid_set_vertices`, `ncout_grid_set_cell_area` and
+  `ncout_grid_set_overlap_weight` (inputs in GEM 'U'-grid layout). Files
+  then carry:
+  - `lon_vertices`/`lat_vertices(nv=4, x, y, panel)`, named by the
+    `bounds` attribute of `lon` and `lat`;
+  - `cell_area`, named by `cell_measures`;
+  - `yy_weight`, named by `ancillary_variables`, with the global-mean
+    formula in its `comment`.
+
+  Lat-lon grids take `cell_area` too (for Phase 5).
+- `ncout_write_plane(file, time, level, plane, time_bounds, new_record)`:
+  - writes one level into the record chosen by time;
+  - levels may come in any order;
+  - an earlier time, a level written twice, or time bounds that differ
+    within a record stop the program;
+  - `ncout_record_is_complete` reports whether the last record has all its
+    levels, and `file%nincomplete` counts records closed with levels
+    missing.
+- Variable options:
+  - `height`, a scalar `height` coordinate for fields on the screen level;
+  - extra text attributes (`att_names`, `att_values`).
+- Utilities:
+  - the `_dlev` file-name token;
+  - `NCOUT_FREQ_FIXED` (`fx`);
+  - `ncout_noleap_date`;
+  - `ncout_file_month`, which implements the monthly-file rule above.
+- Tests:
+  - 134 unit-test checks, 48 of them new;
+  - a second program, `test_ncout_abort`, with 10 cases that must stop with
+    a given message (CTest `PASS_REGULAR_EXPRESSION`).
+
+  All tests pass in the three Phase 2 configurations: debug with full run-time
+  checks and no warnings; Release with OpenMP on 4 threads; AddressSanitizer
+  and UndefinedBehaviorSanitizer with no errors or leaks.
+- The sources parse as Fortran 2008 (`fparser`). The CCCma linter reports
+  no errors, only the `single_var` style warning, as for the Phase 2 code.
+- `cfchecks` (CF 1.8, standard-name table 95) reports no errors on the
+  test files. The remaining warnings are for test variables without a
+  `long_name` and for the `panel` flag variable, which has no units.
 
 **Validation (`BOTH` mode, one month of AMIP).**
 
