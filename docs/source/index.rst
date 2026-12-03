@@ -24,6 +24,7 @@ in the overview section.
    code
    contributing/contributing
    advanced
+   development_plans/development_plans
    component_documentation
    platform_porting/porting
 
