@@ -559,14 +559,26 @@ New `&regrid_opt` entries (all optional; defaults keep today's behaviour):
 - `weights_src_file` (default `''`): with `weights_only`, the model output
   file that defines the grid.
 
-Checked so far: all new and changed Fortran sources parse as Fortran 2008
-(`fparser`), and the new library and tests pass the CCCma linter rules. The
-converter's only linter error is an existing false positive: the string
-`'3H22'` is read as a Hollerith constant. The comparison script was tested on synthetic
-files. The expected values in the unit tests were checked with an
-independent NumPy model of the synthetic case. **Not yet done:** compiling,
-running the unit tests, and the HPC validation above. The development
-container has no Fortran compiler or netCDF-Fortran.
+Checked so far:
+
+- The `canam_ncout` library and its unit tests build with gfortran 13.3 and
+  netCDF-Fortran 4.5.4 (quantization therefore off), with no compiler
+  warnings, in three configurations:
+  - Debug with `-std=f2008 -Wall -Wextra -fcheck=all
+    -ffpe-trap=invalid,zero,overflow`.
+  - Release with OpenMP, tests run on 4 threads.
+  - AddressSanitizer and UndefinedBehaviorSanitizer: no errors or leaks.
+- All 86 unit-test checks pass in each configuration. The expected values
+  were checked with an independent NumPy model of the synthetic case.
+- All new and changed Fortran sources parse as Fortran 2008 (`fparser`), and
+  the new library and tests pass the CCCma linter rules. The converter's only
+  linter error is an existing false positive: the string `'3H22'` is read as a
+  Hollerith constant.
+- The comparison script was tested on synthetic files.
+
+**Not yet done:** compiling the converter changes (`regrid_canamg_mod.F90`,
+`canamg_fst2nc.F90`), which need ESMF, librmn and vgrid, and the HPC
+validation above.
 
 To build and run the unit tests where gfortran (or ifx) and
 netCDF-Fortran are available:
