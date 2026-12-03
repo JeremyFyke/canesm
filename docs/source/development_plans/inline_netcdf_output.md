@@ -54,9 +54,10 @@ All references are relative to the CanESM super-repo.
    with `fstecr`.
 4. **Where the tiling comes from.** Each I/O rank writes its own FST file in
    `laststep_NNNNNNNNNN/CCC-RRR/` (`out_outdir.F90`, `out_open_file.F90`),
-   and files are closed every `Out3_close_interval_S` (1 h in current
-   configs). The levels of one variable are therefore spread across up to
-   49 files × every hour. Data are packed at `Out3_nbitg = 12` bits (lossy).
+   and files are closed every `Out3_close_interval_S` (3 h in the CanAM6
+   YY100 configurations). The levels of one variable are therefore spread
+   across up to 49 files every 3 hours. Data are written at `Out3_nbitg`
+   bits: 32 (lossless float32) in the CanAM6 YY100 configurations.
 5. **Post-processing chain** (`CanAM/scripts/`):
    - `gem_save_output.sh`: saves the raw tiles as `${model}tiled_gem`.
    - `gem_rebuild_output.sh`: concatenates tiles with `editfst`.
@@ -86,24 +87,27 @@ All references are relative to the CanESM super-repo.
   containing: output-stream registry, time-operation engine, rotation of
   winds to geographic components, and the netCDF writer (the `canam_ncout`
   library from Phase 2). The model does no horizontal regridding (D3).
-- A small hook in `out_stkecr.F90` (plus `out_open_file.F90`, `out_cfile.F90`,
-  `out_outdir.F90`) routes planes to the new backend instead of `fstecr`.
-- Namelist switch in `&out`: `Out3_format_S = 'FST' | 'NC' | 'BOTH'`
-  (`BOTH` for validation; default `FST` until the switch-over phase).
+- A small hook in `out_fstecr.F90` (plus `out_open_file.F90`,
+  `out_cfile.F90`, `out_href.F90`, `out_vref_mod.F90`) routes planes to the
+  new backend as well as, or instead of, FST (Phase 3 design).
+- Switch in a CanAM namelist group, `&canam_ncout` in `canam_settings`:
+  `ncout_format = 'FST' | 'NC' | 'BOTH'` (`BOTH` for validation; default
+  `FST` until the switch-over phase). GEM's `&out` namelist is unchanged.
 - Changes to vendored ECCC/RPN code under `CanAM/gem/RPN_GEM` are kept to
   minimal, clearly marked hooks to ease future GEM upgrades.
-- The other direct `fstecr` writers must be covered:
-  `out_href.F90` (grid descriptors), `out_vref*` (vertical coordinate),
-  `write_fst.F90`, and `phy_output_xgrid` in
-  `CanAM/gem/interface/api/phy_output_mod.F90` (scalar CO2 records).
+- The other direct `fstecr` writers must be covered: `out_href.F90` (grid
+  descriptors) and `out_vref*` (vertical coordinate) become coordinate
+  variables. `phy_output_xgrid` (scalar CO2 records) is called only by the
+  physics restart writer, so it stays FST with the restarts (Phase 3
+  findings).
 
 ### D2. One owner rank per output file (whole-domain, unified files)
 
-- Each output file (one variable × level type × output stream) is assigned
-  to exactly one I/O rank at initialisation; the full list is known from
-  `outcfg.out`.
-- The plane distribution in `out_stkecr` is changed from round-robin to
-  "send to owner". All levels of `TT` reach the rank that owns `TT`, which
+- Each output file (one variable × level type × output stream) has exactly
+  one owner among the Yin I/O ranks, a fixed function of the file's key
+  that every rank computes alone (Phase 3 design).
+- Planes are collected as today and then forwarded to the owner. All
+  levels of `TT` reach the rank that owns `TT`, which
   writes each Yin-Yang plane (both panels, as the I/O ranks already
   assemble them today) straight into its slot (`start=[1,1,1,k,t]`); no 3-D
   buffering is required.
@@ -252,9 +256,9 @@ Engine:
   metadata, `phy_getmeta` / `phys_arrays.inc` descriptions), `cell_methods`,
   `coordinates`, and global attributes (runid, model version, git hashes).
 - Data written as float32 with optional netCDF quantization
-  (`nf90_def_var_quantize`) and deflate, replacing 12-bit FST packing.
-  Precision increases, so validation against the current chain uses
-  tolerances, not bit comparison.
+  (`nf90_def_var_quantize`) and deflate. The CanAM6 YY100 configurations
+  already write lossless 32-bit FST, so without quantization the native
+  netCDF values equal the FST values (Phase 3 validation).
 
 ### D6. File naming and layout (decided: consistent with NEMO)
 
@@ -949,24 +953,220 @@ default:
 
 ### Phase 3 — Native-grid whole-domain netCDF from the model
 
-This is now the model's main output (D3).
+This is now the model's main output (D3). Phase 3 writes exactly the fields
+that `outcfg.out` defines today (instantaneous fields, and the existing
+`accum`/`average` physics fields), so its output can be compared one to one
+with FST output from the same run. Generic time operations are Phase 4.
 
-- Output-stream registry built from `outcfg.out`; owner assignment (D2).
-- Hook in `out_stkecr`; `Out3_format_S` switch; native Yin-Yang files with
-  the `canam_ncout` writer, which gains:
-  - cell corners (`lon_vertices`, `lat_vertices`);
-  - cell area, with `cell_measures`;
-  - the overlap (Goddard) weight variable, referenced from each data
-    variable.
-- Rotate winds to geographic east/north on the native grid: 2x2
-  coefficients per point, computed once at start-up from `gdlluvfuv`, and
-  applied with `regrid_rotate_winds`.
-- Cover `out_href`, `out_vref`, `phy_output_xgrid` extras.
-- Link `netcdff` into the GEM executable (the CanAM build already finds it
-  for `canam_fst2nc`, Phase 2).
-- Test in `BOTH` mode against FST from the same run. Values should agree to
-  the 12-bit FST packing, and rotated winds should match the converter's
-  rotation.
+#### Findings from the GEM output code (2026-12-03)
+
+File references are under `CanAM/gem/RPN_GEM/src/gemdyn/src/base/` unless
+stated otherwise.
+
+1. **Output path.** Every writer of regular output calls `out_fstecr` with
+   the planes of one variable on the rank's own subdomain. `out_fstecr`
+   applies the unit conversion (`mul`, `add`), puts the planes on a stack of
+   `out_stk_size` (`2 × Out3_npes`) planes, and passes a full stack to
+   `out_stkecr`. There, `RPN_COMM_shuf_ezcoll` gathers whole panel planes on
+   the `Out3_npes` I/O ranks of each panel, plane `k` of the stack going to
+   I/O rank `mod(k-1, npes) + 1` (`RPN_COMM_shuf_coll`). Each Yang I/O rank
+   then sends its plane to its Yin peer, which writes the `(ni, 2nj)` record
+   with `fstecr`. `Out3_ezcoll_L` is always true (`set_world_view.F90`), so
+   the other collection path (`block_collect_fullp`) is not used.
+2. **Callers of `out_fstecr`.**
+   - Regular dynamics output: `out_dyn` (regular block) → `out_tracer`,
+     `out_thm`, `out_uv`, `out_dq`, `out_gmm`.
+   - Regular physics output: `itf_phy_output`.
+   - Physics restarts: `itf_phy_outrst` (file prefix `rs`). It sets the same
+     `out_type_S = 'REGPHY'` as regular physics output, so the output type
+     cannot tell them apart. Restarts must stay FST.
+   - Cascade output: `out_dyn_casc` (not used by CanAM).
+   - Grid and vertical descriptors: `out_href` (`>>`, `^^`, `^>`) and
+     `out_vref` (`!!`). In netCDF these become coordinate variables.
+   - `phy_output_xgrid` (scalar CO2 records, `CanAM/gem/interface/api/
+     phy_output_mod.F90`) is called only from `itf_phy_outrst`, so it is
+     restart data, not regular output, and needs no netCDF counterpart.
+3. **Winds.** `out_uv` writes `UU` and `VV` from `pw_uu_plus` and
+   `pw_vv_plus`: both components at mass points, relative to the panel's
+   rotated grid, both present on every rank. Wind speed `UV` is computed in
+   the model. Physics vector fields (`SU`/`SV`, `UFS`/`VFS` and 16 other
+   pairs, the converter's `phy_wind_flds`) are written one variable at a
+   time.
+4. **Grid geometry on each rank.** `geomh_latrx`/`geomh_lonrx` (geographic
+   coordinates of local points), `geomh_lonF`/`geomh_latF` (rotated
+   cell-face coordinates of the whole panel), the local `ezscint` grid
+   `Grd_local_gid`, and the physics bus variables `DXDY` (cell area) and
+   `GRDMASK` (overlap weight), which FST output writes as `DX` and `GMSK`.
+   So corners, areas, overlap weights and wind-rotation coefficients can
+   all be computed or read in the model.
+5. **Precision.** The CanAM6 YY100 configurations set `Out3_nbitg = 32`;
+   FST records are lossless float32 (`datyp` 133), not 12-bit packed. A
+   `BOTH`-mode run can therefore compare netCDF with FST exactly.
+6. **Run segments.** A model job is split into segments of
+   `model_internal_chunk_size`, which is a whole number of months in every
+   configuration (`P…MS`), and GEM is restarted for each one. GEM writes
+   step-0 output only at a cold start (`gem_run.F90`). So a monthly file
+   never spans a restart; only short test runs end mid-month.
+7. **Multi-plane physics fields.** A 2-D physics field with `fmul > 1`
+   (surface tiles, PFTs, soil layers) is written as `fmul` planes indexed by
+   `ip1`. The converter decides the meaning from the count: 20 → soil
+   depths, 9 → PFTs (`regrid_canamg_mod.F90`).
+8. **Accumulated fields.** For `accum`/`average` output sets the interval is
+   from `Outp_lasstep(kk, stepno)` to `lctl_step`; `average` fields are
+   divided by its length before writing.
+9. **End of run.** `stop_world_view` calls CanAM's `phy_terminate`
+   (`CanAM/gem/interface/api/`), so files can be closed without a change to
+   GEM code.
+10. **CanAM namelists.** CanAM reads its own groups from `canam_settings`
+    (`CanAM/glue/comopen10.F90`).
+11. **Physics output window.** `itf_phy_output` passes
+    `[1 + Grd_bsc_ext1, G_ni - Grd_bsc_ext1]` (and the same in y) to
+    `out_href`. The converter regrids dynamics and physics fields with one
+    grid, so the two must have the same size on Yin-Yang grids
+    (`Grd_bsc_ext1 = 0`). To be confirmed in the first run (open point 1
+    below).
+
+#### Design
+
+- **Hook at `out_fstecr`, not `out_stkecr`.** In `out_fstecr` the data are
+  still on the rank's own subdomain, so:
+  - winds can be rotated locally, with both components present and no
+    communication;
+  - Phase 4's time operations, which keep local buffers, feed the same
+    entry point;
+  - in `BOTH` mode the FST path is left exactly as it is.
+
+  The netCDF branch keeps its own stack of planes and metadata and does its
+  own collection.
+- **Activation.** The regular-output callers (`out_dyn`'s regular block and
+  `itf_phy_output`) set a flag, `ncout_capture_L`, on entry and clear it on
+  exit. Restarts and cascade output never set it, so they always write FST.
+- **Switch and options**, read by CanAM from a new group `&canam_ncout` in
+  `canam_settings`, not from GEM's `&out`, so GEM's namelist is unchanged
+  (D1):
+  - `ncout_format` = `'FST'` (default), `'NC'` or `'BOTH'`;
+  - `ncout_expname` (the run identifier for file names; default: the
+    output label `Out3_etik_S`);
+  - `ncout_dir` (default `<output directory>/netcdf`);
+  - `ncout_deflate_level` (default 1) and `ncout_quantize_nsd` (default 0,
+    off).
+- **Collection and owners.** The netCDF stack is gathered with
+  `RPN_COMM_shuf_ezcoll` on the same I/O set, and Yang planes go to their
+  Yin peers as today. Each Yin I/O rank then sends each plane to the owner
+  of its file (a point-to-point message among the Yin I/O ranks, like the
+  existing Yang-to-Yin step) unless it is the owner.
+  - The owner is a fixed function of the file's key (variable, level type,
+    frequency, operation) modulo the number of Yin I/O ranks. Every rank
+    computes it alone, so no registry has to be exchanged (D2).
+  - Weighting by file size, if needed, is Phase 7.
+  - Alternative, if forwarding proves costly: order the stack so that each
+    plane lands on its owner directly (plane `k` goes to I/O rank
+    `mod(k-1, npes) + 1`), padding with empty slots.
+- **Plane metadata** sent with each plane: variable name, level type
+  (`M`, `T`, `P`, screen level, tile, soil), level index and value, number
+  of levels, model-level index (for `ap` and `b`), time step, start of the
+  accumulation interval, and operation. An owner creates a file when its
+  first plane arrives.
+- **Wind rotation.** At start-up each rank computes 2x2 coefficients for
+  its points with `gdlluvfuv` on `Grd_local_gid`, using unit vectors as the
+  Phase 2 weight generator does.
+  - In the netCDF branch the first component of a pair is held until its
+    partner arrives; both are then rotated to east/north and stacked. The
+    pairs are `UU`/`VV` and the converter's 18 physics pairs.
+  - If one component of a pair is output without the other, the model
+    stops with a clear message (netCDF modes only).
+  - Wind speed `UV` needs no rotation.
+- **Static grid fields.** At the first netCDF output, the ranks gather the
+  following, and every Yin I/O rank receives the complete set. The fields
+  are written into every file:
+  - `lon` and `lat` (from `geomh_lonrx`, `geomh_latrx`);
+  - `lon_vertices` and `lat_vertices` (4 corners, from a grid of cell-face
+    coordinates and `gdll`);
+  - `cell_area` (`DXDY`, as FST `DX`);
+  - `yy_weight` (`GRDMASK`, as FST `GMSK`).
+- **Vertical axes.**
+  - Model levels: `alevel` (thermodynamic) or `alevhalf` (momentum), with
+    `ap` and `b` from the vertical-grid descriptor, as the converter does.
+  - Pressure levels: `plev`.
+  - The screen-level diagnostic (level `G_nk+1`): a separate 2-D variable,
+    file token `<VAR>_dlev`, with its height as an attribute.
+  - Multi-plane physics fields: `sdepth` (20 planes, the converter's
+    depths), `vegtype` with labels (9 planes, the converter's PFT names),
+    otherwise an index axis `level`.
+- **Time.**
+  - `time` is in days since the run start, `noleap` calendar.
+  - Instantaneous fields: no bounds, `cell_methods = "time: point"`.
+  - `average` fields: bounds `[lasstep, step]`, `time: mean`.
+  - `accum` fields: the same bounds, `time: sum` (the meaning of each
+    accumulator to be confirmed with the physics developers).
+  - Hand-coded accumulators (`1H*`, `3H*`, …) stay `time: point` until
+    Phase 7.
+- **Monthly files.**
+  - An instantaneous record at time `t` belongs to the month containing
+    `t - dt/2`, so the 00Z record on the 1st closes the previous month,
+    as XIOS does. The exception is step 0 of a cold start, which belongs to
+    its own month.
+  - A record with an interval belongs to the month of its midpoint.
+  - The owner closes a file when a record of a later month arrives, and at
+    the end of the run (`phy_terminate`).
+  - The file name uses the first and last day of data (D6), so a partial
+    month is visible in the name.
+- **Writing by level.** Owners receive one level at a time, possibly from
+  several flushes, so the writer writes single planes into
+  `(..., k, record)`. The record is chosen by time: the same time as the
+  last record, or a new one. The owner counts planes per record and warns
+  if a record is incomplete when the next one starts.
+- **Output only in netCDF (`'NC'`).** The regular-output FST writes are
+  skipped:
+  - `out_fstecr` returns after the netCDF branch;
+  - `out_open_file`, `out_cfile`, `out_href` and `out_vref_itf` return early
+    while `ncout_capture_L` is set.
+
+  Restarts are unaffected. Phase 3 is validated in `'BOTH'` mode.
+
+**Code changes.** Hooks in vendored GEM code, each marked `!CanAM-ncout`:
+
+- `out_fstecr` (the branch);
+- `out_dyn` and `itf_phy_output` (set and clear the flag, and pass the
+  interval and operation of each output set);
+- `out_open_file`, `out_cfile`, `out_href`, `out_vref_mod` (early return in
+  `'NC'` mode);
+- the GEM CMake files (link `canam_ncout` and netCDF into `maingemdm`).
+
+New CanAM code:
+
+- `CanAM/gem/interface/io/canam_ncout_model_mod.F90`: options, plane
+  stack, collection, owners, wind pairs, static grid fields and the file
+  table;
+- the call from `phy_terminate`;
+- reading `&canam_ncout`.
+
+Library additions (`canam_ncout`, step 3b):
+
+- Yin-Yang cell corners, `cell_area` with `cell_measures`, and the overlap
+  weight;
+- writing single planes into a record chosen by time;
+- the `_dlev` file-name token.
+
+**Validation (`BOTH` mode, one month of AMIP).**
+
+- Non-wind fields, and the static fields against FST `LA`, `LO`, `DX` and
+  `GMSK`: bit-identical to FST, as FST is lossless float32 here.
+- Winds: equal to the FST winds rotated offline with `gdlluvfuv`, within
+  1e-6 relative.
+- File names, counts, time axes, bounds and `cell_methods` checked by
+  script; CF check with `cfchecks`.
+- The comparison reads FST with `rpnpy`, which is available at ECCC.
+
+**Open points to settle during implementation:**
+
+1. Confirm that dynamics and physics planes have the same size on
+   Yin-Yang grids (finding 11), e.g. with `r.fstinfo` on existing output.
+2. The meaning of each `accum` field (sum or running total) for
+   `cell_methods`.
+3. Whether owners should call `nf90_sync` after each output step (safer if
+   the model crashes, slower).
+4. The cost of forwarding planes to owners at HR025 (Phase 7 check).
 
 ### Phase 4 — Generic time operations (`outcfg.out` extension)
 
@@ -1000,12 +1200,14 @@ This is now the model's main output (D3).
   - native netCDF → `canam_yy2ll`;
   - FST → `canam_fst2nc` (ESMF), the Phase 1 reference.
 
-  Differences should come only from the 12-bit FST packing. Check field-wise
-  max/RMS differences, global means and conservation.
+  Differences should come only from the regridding method (precomputed
+  weights against ESMF, at round-off level, as in Phase 2) and from the
+  missing-value treatment. Check field-wise max/RMS differences, global
+  means and conservation.
 
 ### Phase 6 — Switch-over and sequencing changes
 
-- Set `Out3_format_S='NC'` in the imsi configurations (`imsi-config/`,
+- Set `ncout_format = 'NC'` in the imsi configurations (`imsi-config/`,
   `CanAM/configs/*`).
 - In the sequencing, replace the `tiled_gem` save and the
   `gem_rebuild_output` and `regrid_fst2nc` jobs with a save of the native
@@ -1032,8 +1234,8 @@ This is now the model's main output (D3).
 
 - Every phase is testable in `BOTH` mode, so the old and new paths run in
   the same simulation with identical model state.
-- Comparisons: per-variable max absolute and RMS differences against
-  tolerance thresholds set by the 12-bit FST packing; global and area-
+- Comparisons: per-variable max absolute and RMS differences (exact where
+  FST is lossless, as in the CanAM6 YY100 configurations); global and area-
   weighted means (on native files, weighted by cell area and overlap
   weight); conservation of fluxes through regridding; CF compliance
   (`cfchecks`); and CanPROC/`ncconv` end-to-end runs on the lat-lon output.
