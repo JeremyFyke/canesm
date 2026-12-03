@@ -379,14 +379,219 @@ exists on `canesm` and `CanAM`.
 - Confirm that GEM's CMake (`CanAM/gem/CMakeLists.txt` and below) can find
   and link `netcdff` on target platforms.
 
-### Phase 2 — Refactor the converter into a reusable library
+### Phase 2 — Reusable regridding and output library (proof of concept)
 
-- Split `regrid_canamg_mod.F90` / `nc_helpher.F90` into: weight
-  generation (offline, ESMF), weight application (no ESMF), wind rotation,
-  vertical-coordinate metadata (`convert_hybrid_to_cccma`, `ap`/`b`,
-  bounds), and the netCDF writer.
-- Add an offline tool that writes the weights file.
-- Keep `canam_fst2nc` working on top of the library; verify identical output.
+**Goal.** Show that a precomputed weight matrix, applied without ESMF,
+reproduces the converter's ESMF regridding of Yin-Yang output to the
+regular lat-lon grid. Also provide the netCDF writer that the model will use
+from Phase 3 onwards. The converter's default behaviour does not change.
+
+#### Findings from the converter code that shape the design
+
+All references are to `CanAM/gem/utils/regrid_canamg_mod.F90`.
+
+1. **The whole regrid is one linear operator.** The converter multiplies each
+   field by the Goddard overlap weight `g` (the `GMSK` field, line 942). It
+   regrids the Yin and Yang panels separately with conservative,
+   `FRACAREA`-normalised ESMF weights `w`, sums them, and divides by the
+   regridded Goddard weights `c` (lines 1446–1468 and 1562):
+
+   ```
+   out_i = ( sum_j w_ij g_j f_j ) / c_i ,   c_i = sum_j w_ij g_j
+   ```
+
+   This equals `out_i = sum_j S_ij f_j` with `S_ij = w_ij g_j / c_i`, a
+   single sparse matrix from the full Yin-Yang array (`nip x njp`, Yin rows
+   first) to the lat-lon grid. It can be computed once and applied with a
+   plain sparse matrix-vector product: no ESMF and no communication.
+2. **The land mask has no effect today.** `yyg_esmf_add_land_mask` attaches
+   a mask to the ESMF grids after the route handles are computed, and the
+   `srcMaskValues`/`dstMaskValues` arguments are commented out. There is
+   therefore a single weight set to reproduce.
+3. **Wind rotation is linear at each point.** `gdlluvfuv` (librmn
+   `gdlluvfuv.c` → `c_ezllwfgff`) converts grid-relative `(u, v)` to
+   Cartesian, applies a fixed rotation and converts back. It is reproduced
+   exactly by a 2x2 matrix per source point, obtained by rotating the unit
+   vectors `(1, 0)` and `(0, 1)` once.
+4. **Pre-existing issues, recorded but not changed in Phase 2** so that
+   outputs stay comparable:
+   - `define_esmf_grid` writes latitudes into the cell-centre *longitude*
+     array (line 1316) and never sets centre latitudes. Conservative
+     regridding uses cell corners, so the weights are probably unaffected.
+     To be confirmed and fixed separately.
+   - Temperature is converted from °C with 273.16 instead of 273.15
+     (line 1080).
+   - Lat-lon cells not covered by either panel would give `0/0` (NaN). On
+     the global Yin-Yang grid there should be none; the weight generator
+     reports how many there are.
+   - Files carry no `_FillValue`, and levels are classified by heuristics
+     (e.g. 20 levels means soil, 9 means plant functional types).
+   - `nc_helpher.F90` writes `lon_bnds` and `lat_bnds` with the bounds
+     dimension first (CDL `lon_bnds(bnds, lon)`); CF puts it last. The new
+     writer follows CF.
+   - In `write_field`, the branch for non-Yin-Yang (LAM) grids indexes the
+     output with `jk`, which is not set there.
+
+#### Components
+
+**A. New library `CanAM/gem/ncout/` (static library `canam_ncout`).** It
+depends only on netCDF-Fortran: no librmn, ESMF or MPI, so it can be built
+and unit-tested anywhere. It sits outside `gem/interface/` on purpose:
+`cccmaphy` compiles everything under `gem/interface/` and does not link
+netCDF yet (Phase 3 adds that).
+
+- `canam_ncout_util_mod.F90`: netCDF error handling, the `noleap`
+  calendar helpers, and the NEMO-style file-name builder (D6).
+- `canam_regrid_weights_mod.F90`: the weight-matrix type, reading and
+  writing the weight file, `apply` (sparse matrix-vector product, one 2-D
+  plane at a time, real64 accumulation, fill value for uncovered cells),
+  and `rotate_winds` (per-point 2x2 matrix).
+- `canam_ncout_writer_mod.F90`: per-variable output files with a regular
+  lat-lon grid or the native Yin-Yang grid (`x, y, panel`), an optional
+  vertical axis (with `ap`/`b` formula terms and CF bounds), an unlimited
+  `time` axis with optional `time_bnds`, `cell_methods`, `_FillValue`,
+  chunking (one horizontal plane per chunk) and optional deflate.
+  Quantization is compiled in only with `-DNCOUT_HAVE_QUANTIZE`, because it
+  needs netCDF-Fortran 4.6 or later.
+- `tests/`: unit tests on a synthetic Yin-Yang-like grid, built with
+  `nf-config`.
+
+**B. Converter changes (`CanAM/gem/utils/`)**, all off by default:
+
+- *Weights mode.* With `write_weights = .true.` and `weights_file = '...'`,
+  `canam_fst2nc` builds its usual ESMF route handles, then also asks ESMF
+  for the same weights as factor lists
+  (`ESMF_FieldRegridStore(..., factorList, factorIndexList)` with identical
+  arguments, before the land masks are added to the grids). It folds in `g`
+  and `c`, computes the wind rotation coefficients with `gdlluvfuv`, runs
+  the self-checks below and writes the weight file. With
+  `weights_only = .true.` it reads the grid from `weights_src_file` (a model
+  output file with `GMSK`), does not need `output_settings`, and stops after
+  writing the file. Because this reuses the converter's own grid set-up, the
+  weights describe exactly the regridding the converter performs.
+- *Precomputed-weights backend.* With `regrid_method = 'SMM'` and
+  `weights_file = '...'`, the converter reads the weight file and regrids
+  every field with the library's `apply` instead of ESMF. ESMF is then not
+  initialised. Fields are no longer multiplied by `GMSK` when read, because
+  `S` already contains it. Before use, the converter checks that the
+  file's grid shapes, Goddard weights and source coordinates match the
+  model output; it stops if they do not. Lat-lon cells that no source point
+  covers are set to NaN, as in ESMF mode. Wind rotation keeps using
+  `gdlluvfuv` in both modes.
+- Without the new namelist entries (as `regrid_fst2nc.sh` writes it today)
+  the converter behaves exactly as before.
+
+**C. Script `CanAM/scripts/make_yy_regrid_weights.sh`.** It runs the
+converter in weights-only mode on a model's time-invariant output file
+(`<runstart>_00000000`) to produce the weight file for that grid pair.
+
+#### Weight file format
+
+The file follows the ESMF/SCRIP offline weight-file conventions so that
+standard tools can read it, with CanAM-specific additions.
+
+- Dimensions: `n_a` (source points, `nip*njp`), `n_b` (destination points,
+  `nlon*nlat`), `n_s` (non-zero weights), `nv_b` (4 corners),
+  `src_grid_rank` = `dst_grid_rank` = 2.
+- Source and destination indices are 1-based and column-major:
+  `col = i + (j-1)*nip`, with the Yin panel in rows `1..njp/2` and the Yang
+  panel in rows `njp/2+1..njp` (the layout of a GEM `U`-grid record);
+  `row = i + (j-1)*nlon`.
+- Variables: `col(n_s)`, `row(n_s)`, `S(n_s)` (double, Goddard correction
+  folded in); `src_grid_dims`, `dst_grid_dims`; `xc_a`, `yc_a`, `xc_b`,
+  `yc_b` (centres, degrees); `xv_b`, `yv_b` (destination corners);
+  `area_b`; `frac_b` (1 where a destination cell is covered, else 0).
+- CanAM additions: `goddard_weight_a(n_a)` (`g`),
+  `goddard_correction_b(n_b)` (`c`), and `wind_rot_11_a`, `wind_rot_12_a`,
+  `wind_rot_21_a`, `wind_rot_22_a` (`n_a`), so that
+  `u_geo = r11 u + r12 v` and `v_geo = r21 u + r22 v`.
+- Global attributes describe the method (`map_method`, `normalization =
+  "fracarea"`, how `S` was formed), the source file and the creating
+  program.
+
+#### Validation
+
+1. **Unit tests (no ESMF, librmn or HPC needed):** weight-file round trip;
+   `apply` preserves a constant field exactly and is linear; rotation by the
+   identity and by known angles; the writer's files pass `ncdump` inspection
+   and CF checks; file names match the D6 convention.
+2. **Self-checks when generating weights,** which stop with an error if they
+   fail:
+   - `S` applied to an analytic field matches the ESMF route-handle result
+     on the same field (relative tolerance 1e-5, i.e. float32 round-off).
+     This also confirms the source and destination index conventions.
+   - `S` applied to a constant field returns that constant in every covered
+     cell.
+   - The stored rotation matrices reproduce `gdlluvfuv` on test winds at
+     every point.
+   - It reports the number of uncovered destination cells (expected 0).
+3. **On ECCC HPC:** run `canam_fst2nc` on the same month twice, once with
+   ESMF and once with `regrid_method='SMM'`, and compare every output file
+   with `CanAM/gem/utils/compare_regrid_outputs.py`. Expected: differences
+   at float32 round-off only. Also check that ESMF-mode output from the
+   modified converter is bit-identical to output from the unmodified one.
+
+#### Implementation status (proof of concept)
+
+Implemented on `feature/inline-netcdf-output` (CanAM):
+
+- Library (utilities, weights, writer):
+  `CanAM/gem/ncout/canam_ncout_util_mod.F90`,
+  `canam_regrid_weights_mod.F90` and `canam_ncout_writer_mod.F90`.
+- Library build (static `canam_ncout`, also buildable on its own):
+  `CanAM/gem/ncout/CMakeLists.txt`, added from `CanAM/gem/CMakeLists.txt`.
+- Unit tests (synthetic two-panel grid with analytic weights):
+  `CanAM/gem/ncout/tests/`, built with `-DNCOUT_BUILD_TESTS=ON`.
+- Converter weights mode, SMM backend and self-checks:
+  `CanAM/gem/utils/regrid_canamg_mod.F90` and `canamg_fst2nc.F90`.
+- Weight-file script: `CanAM/scripts/make_yy_regrid_weights.sh`.
+- Output comparison script: `CanAM/gem/utils/compare_regrid_outputs.py`.
+
+New `&regrid_opt` entries (all optional; defaults keep today's behaviour):
+
+- `regrid_method` (default `'ESMF'`): `'SMM'` regrids with the weights in
+  `weights_file`.
+- `weights_file` (default `''`): weight file to read (`'SMM'`) or to write
+  (`write_weights`).
+- `write_weights` (default `.false.`): also save the ESMF regridding to
+  `weights_file`.
+- `weights_only` (default `.false.`): only write `weights_file`, then stop.
+- `weights_src_file` (default `''`): with `weights_only`, the model output
+  file that defines the grid.
+
+Checked so far: all new and changed Fortran sources parse as Fortran 2008
+(`fparser`), and the new library and tests pass the CCCma linter rules. The
+converter's only linter error is an existing false positive: the string
+`'3H22'` is read as a Hollerith constant. The comparison script was tested on synthetic
+files. The expected values in the unit tests were checked with an
+independent NumPy model of the synthetic case. **Not yet done:** compiling,
+running the unit tests, and the HPC validation above. The development
+container has no Fortran compiler or netCDF-Fortran.
+
+To build and run the unit tests where gfortran (or ifx) and
+netCDF-Fortran are available:
+
+```bash
+cmake -S CanAM/gem/ncout -B build-ncout -DNCOUT_BUILD_TESTS=ON
+cmake --build build-ncout
+ctest --test-dir build-ncout --output-on-failure
+```
+
+To make a weight file on ECCC HPC, after building `canam_fst2nc`:
+
+```bash
+CanAM/scripts/make_yy_regrid_weights.sh -i gem_output/model/<YYYYMMDDHH>_00000000 -o canam_yy_to_1deg_weights.nc -r 1.0
+```
+
+#### Exit criteria
+
+- `canam_fst2nc` builds with the new library, and its default (ESMF)
+  output is bit-identical to before.
+- A weight file is generated for the CanAM6 1° configuration with all
+  self-checks passing.
+- SMM-mode output matches ESMF-mode output within float32 round-off for
+  every variable.
+- The writer's unit-test files follow the D6 naming and pass CF checks.
 
 ### Phase 3 — Native-grid whole-domain netCDF from the model
 
