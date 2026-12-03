@@ -1,6 +1,6 @@
 # Development plan: inline whole-domain netCDF output for GEM/CanAM and coupled CLASSIC
 
-*Status: draft plan, December 2026; Phase 0 largely complete. Branch: `feature/inline-netcdf-output`.*
+*Status: draft plan, December 2026; Phase 0 complete. Branch: `feature/inline-netcdf-output`.*
 
 ## 1. Goal
 
@@ -325,22 +325,13 @@ remotes configured, feature branches created, and this plan committed on
 `feature/inline-netcdf-output`.
 
 
-**Status (2026-12-03): done, except tags.** All seven forks exist under
-`github.com/JeremyFyke` with every branch from `gitlab.com/cccma`. A
-recursive clone of `JeremyFyke/canesm` (`develop_canesm`) resolves all six
-submodules to the forks at the pinned commits. The working clone uses
-`origin` = GitHub fork and `upstream` = GitLab. Outstanding:
-
-- Tags were not pushed: the Claude Code cloud session that set up the
-  forks may push branches but not tags. Push them from a workstation:
-  `git push --tags origin` in the super-repo and each submodule, after
-  `git fetch --tags upstream`.
-- `JeremyFyke/CanCPL` has a stray branch named `HEAD` (created by mistake;
-  the session cannot delete branches). Delete it on GitHub, or with
-  `git push origin --delete refs/heads/HEAD`; until then git warns that
-  `HEAD` is ambiguous in CanCPL clones.
-- Set the default branch of each fork to `develop_canesm` in the GitHub
-  repository settings.
+**Status (2026-12-03): complete.** All seven forks exist under
+`github.com/JeremyFyke` with every branch from `gitlab.com/cccma` and
+`develop_canesm` as the default branch. A recursive clone of
+`JeremyFyke/canesm` resolves all six submodules to the forks at the pinned
+commits. Working clones use `origin` = GitHub fork and `upstream` = GitLab.
+Tags were deliberately not copied (not needed). `feature/inline-netcdf-output`
+exists on `canesm` and `CanAM`.
 
 ### Phase 1 — Baseline and test case
 
@@ -435,5 +426,3 @@ submodules to the forks at the pinned commits. The working clone uses
    CanPROC / `ncconv` maintainers.
 3. Should native Yin-Yang output be offered in production, or only as a
    verification option?
-4. Tags have not been copied to the forks yet (see Phase 0 status). Are any
-   CanESM version tags needed for setting up runs from the forks?
