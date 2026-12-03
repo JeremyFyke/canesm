@@ -816,13 +816,29 @@ with the same compiler and flags, and linked statically into
    `imsi_configuration_<runid>.yaml` (with the step 1 edits), then run
    `imsi config`.
 
+   Second, turn on the `regrid_fst2nc` job, which is off by default. The
+   base sequencing configuration
+   (`sequencing/imsi-sequencing-baseflows.yaml`) gives it maestro
+   `catchup: '9'`, which makes it a discretionary node: maestro never
+   submits it, and the jobs that depend on it go ahead without it. Only the
+   `sequencing_config/canproc_postproc` option, and the HR model
+   configurations, lower it (to `'4'`). In the first attempt the node log
+   shows `rebuild_agcm_tiles`, `convert_agcm_data_format` and
+   `clean_loop_files`, but no `regrid_fst2nc`. In
+   `imsi_configuration_<runid>.yaml`, set `catchup: '4'` in the
+   `regrid_fst2nc` job's `resources` (under `sequencing_flow`, `jobs`), with
+   the other edits, before `imsi config`. Do not use the whole
+   `canproc_postproc` option: it also adds `nc` to the files that
+   `clean_run_files` deletes. After `imsi config`, check that the run's
+   maestro resource file for `regrid_fst2nc` has `catchup="4"`.
+
    Then run `imsi save-restarts` and `imsi submit`. The baseline run does
    not need to be submitted. The feature run's
-   `regrid_fst2nc` job already uses the modified converter in ESMF mode
-   (the default), so a successful job is the first check of the default
-   path.
-4. Once the first chunk's `regrid_fst2nc` job has succeeded, run the
-   comparison. The rest of the run need not have finished. Use an
+   `regrid_fst2nc` job uses the modified converter in ESMF mode (the
+   default), so a successful job is the first check of the default path.
+4. Once the first chunk's `rebuild_agcm_tiles` job has ended, run the
+   comparison. The driver runs the converters itself, so it does not need
+   the `regrid_fst2nc` job. The rest of the run need not have finished. Use an
    interactive or batch job on a PPP node, not a login node: the
    `regrid_fst2nc` job's resources (12 cores, 120 GB) are ample. In the
    feature run directory, load the run's environment:
@@ -836,7 +852,8 @@ with the same compiler and flags, and linked statically into
    ```
 
    Then fetch the chunk's rebuilt output and the output settings, as
-   `regrid_fst2nc.sh` does. The exact names are in that job's listing:
+   `regrid_fst2nc.sh` does. The exact name of the rebuilt output is in the
+   `rebuild_agcm_tiles` listing, which saves it:
    `access gem_output ${model}gem` and
    `access output_settings ${model_rs_atm}canamg_outcfg`. With
    `with_delhistFE: 0` (step 3) they stay in the run's database.
