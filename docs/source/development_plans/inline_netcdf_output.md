@@ -111,8 +111,9 @@ All references are relative to the CanESM super-repo.
   bounds; or `plev`). The near-surface diagnostic level (`write_diag_lev`,
   level `G_nk+1`) is written as a separate 2-D screen-level variable rather
   than appended to the hybrid axis.
-- File period: one file per variable per month by default (matches today's
-  converter output); configurable to the run segment length.
+- File period: **one file per variable per calendar month** (decided).
+  Output streams with a frequency of a month or longer still use monthly
+  files; yearly means go in yearly files.
 
 ### D3. Regridding inside the model with precomputed weights
 
@@ -126,8 +127,10 @@ All references are relative to the CanESM super-repo.
 - Wind components are rotated from panel-relative to geographic (as in
   `read_wind_fields`) before regridding.
 - Optional native Yin-Yang output (`panel=2, nj, ni` with 2-D lat/lon
-  coordinates) for verification and for users wanting native data; off by
-  default.
+  coordinates) for verification and for users wanting native data,
+  controlled by a switch in the `&out` namelist,
+  `Out3_native_yy_L = .false.` (default **off**). When on, native files are
+  written in addition to the lat-lon files and carry the `_yy` suffix (D6).
 
 ### D4. Time operations: extend `outcfg.out`
 
@@ -198,14 +201,45 @@ Engine:
   Precision increases, so validation against the current chain uses
   tolerances, not bit comparison.
 
-### D6. File naming and layout
+### D6. File naming and layout (decided: consistent with NEMO)
 
-- For output equivalent to today's, keep today's names/layout
-  (per-variable files, `model/` vs `pres/`), so downstream jobs need minimal
-  change.
-- For new time-operated streams, add the frequency and operation to the
-  name, e.g. `TT_plev_mon_tmean.nc`. The exact scheme is to be agreed with
-  CanPROC/`ncconv` maintainers (see open questions).
+NEMO/XIOS names files
+`@expname@_@freq@_@startdate@_@enddate@<name_suffix>.nc`
+(`CanNEMO/nemo/cfgs/CCC_CanCPL_eORCA1_ICE/EXPREF/file_def_nemo-oce.xml:11`),
+e.g. `<runid>_1m_20000101_20000131_grid_T.nc`. Atmosphere and land files use
+the same pattern, with one variable per file:
+
+```
+<expname>_<freq>_<startdate>_<enddate>_<VAR>[_plev][_<op>][_yy].nc
+```
+
+- `<expname>`: the run identifier, the same value NEMO uses for
+  `@expname@` in a coupled run, so both components' files sort together.
+- `<freq>`: the output frequency, using the XIOS tokens `3h`, `6h`, `1d`,
+  `1m`, `1y` (NEMO's `1m`/`1d` as seen in `imsi-config` output lists).
+- `<startdate>`, `<enddate>`: `YYYYMMDD` of the first and last day in the
+  file (the file's month).
+- `<VAR>`: the GEM/CanAM output name (e.g. `TT`, `PR`).
+- `_plev`: present for variables on pressure levels; absent for model
+  levels and single-level fields.
+- `<op>`: the time operation. Means carry no tag (as NEMO output, which is
+  averaged by default); other operations are tagged `_inst`, `_max`,
+  `_min`, `_sum`.
+- `_yy`: native Yin-Yang grid (only with `Out3_native_yy_L = .true.`).
+
+Examples:
+
+```
+<runid>_1m_20000101_20000131_TT_plev.nc   # monthly-mean air temperature, pressure levels
+<runid>_6h_20000101_20000131_TT_inst.nc   # 6-hourly instantaneous, model levels
+<runid>_3h_20000101_20000131_PR.nc        # 3-hourly mean precipitation
+<runid>_1d_20000101_20000131_TJ_max.nc    # daily maximum screen temperature
+<runid>_1m_20000101_20000131_TT_yy.nc     # monthly mean, native Yin-Yang
+```
+
+Downstream (CanPROC, CanDIAG, `ncconv`) and the run database `save`/`access`
+naming are adapted to these names in Phase 6, in the same way the
+sequencing already handles NEMO files (e.g. `${model1}1m_grid_t.nc`).
 
 ### D7. Restarts
 
@@ -335,6 +369,8 @@ exists on `canesm` and `CanAM`.
 
 ### Phase 1 — Baseline and test case
 
+*Deferred: carried out after the Phase 2 proof of concept is complete.*
+
 - Choose a short coupled test (e.g. CanESM6 MR, 2–3 months) and an AMIP
   equivalent. Archive the current `regrid_fst2nc` netCDF output as the
   reference.
@@ -418,11 +454,17 @@ exists on `canesm` and `CanAM`.
 - **Environment**: GEM needs ECCC's librmn / rpncomm / vgrid stack;
   integration testing happens on ECCC HPC, not in CI.
 
-## 7. Open questions
+## 7. Decisions and open questions
 
-1. File period: monthly files (current convention) or one file per run
-   segment?
-2. File naming for new time-operated streams (D6), to be agreed with
-   CanPROC / `ncconv` maintainers.
-3. Should native Yin-Yang output be offered in production, or only as a
-   verification option?
+Decided (2026-12-03):
+
+- Files are monthly (D2).
+- File naming follows NEMO (D6).
+- Native Yin-Yang output is available behind `Out3_native_yy_L`, default
+  off (D3).
+- The Phase 1 baseline is done after the Phase 2 proof of concept.
+
+Open:
+
+1. Agreement with CanPROC / `ncconv` maintainers on reading the new file
+   names (Phase 6).
