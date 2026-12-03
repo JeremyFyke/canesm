@@ -1,6 +1,6 @@
 # Development plan: inline whole-domain netCDF output for GEM/CanAM and coupled CLASSIC
 
-*Status: draft plan, December 2026; Phase 0 complete; Phase 2 proof of concept validated on HPC (7-day run). Branch: `feature/inline-netcdf-output`.
+*Status: draft plan, December 2026; Phase 0 complete; Phase 2 proof of concept validated on HPC (7-day run); Phase 3 steps 3a-3c done (design, library additions, local gfortran build and idealised Yin-Yang test run). Branch: `feature/inline-netcdf-output`.
 Design revised 2026-12-03: the model writes native Yin-Yang netCDF, and lat-lon files are made
 by a post-processing job (see D3 and section 7).*
 
@@ -1182,6 +1182,42 @@ Library additions (`canam_ncout`, step 3b), **done 2026-12-03**:
 - `cfchecks` (CF 1.8, standard-name table 95) reports no errors on the
   test files. The remaining warnings are for test variables without a
   `long_name` and for the `panel` flag variable, which has no units.
+
+Local build and test run (step 3c), **done 2026-12-03**:
+
+- GEM + CanAM (`maingemdm`) now builds with gfortran 13.3 and Open MPI 4.1
+  outside ECCC, from the sources in `gem/RPN_GEM` (RPN-SI libraries
+  included). Tools and instructions: `CanAM/gem/ncout/devtools/gfortran_dcmip/`
+  (README there). They are development tools only and can be dropped before
+  merging.
+- `build_gem_gfortran.sh` copies the CanAM working tree to a work directory,
+  applies two patches to the copy only, and builds incrementally. GEM's CMake
+  modules need CMake 3.29 or newer.
+- CanAM needed these changes to compile with gfortran (in
+  `gfortran_portability.patch`; Intel builds are unaffected):
+  - the Intel-only `-nostand` option for CLASSIC, given to every compiler;
+  - `namelist` statements after executable statements in `agcm_types.F90`;
+  - a `merge` with mixed real kinds in PAM's `gtpcnv.F90`;
+  - `/*` and `*/` inside Fortran comments in `plumeheight.F90`, which
+    gfortran's preprocessor removes as C comments with the code between;
+  - the `##` and `#` macro operators in `array_operations.inc` and
+    `phyvars_macros.inc`, which gfortran's traditional-mode preprocessor lacks.
+    A CMake compiler launcher runs ISO cpp on the five files that use them,
+    and `phyvars_macros.inc` gets an ISO-cpp branch for the physics-bus
+    descriptors.
+
+  The first four are small portability fixes that could go upstream.
+- `run_dcmip_yy.sh` runs GEM's DCMIP-2016 case 163: Yin-Yang at 1 degree,
+  40 levels, dynamics only, no input files. Six hours take one minute on 4
+  ranks. CanAM normally reads its namelists unconditionally;
+  `no_physics_without_physics_cfgs.patch` lets it run without physics when
+  `&physics_cfgs` is absent.
+- The run writes model-level and pressure-level files through
+  `out_fstecr`, with winds (`UU`, `VV`) and a static field (`ME`), on
+  283 x 190 Yin-Yang records as in production. So for dynamics output the
+  Phase 3 hooks can be run and checked against FST here before an HPC run.
+  Physics output still needs the HPC run (CanAM physics needs its input
+  files); here its code is compile-checked only.
 
 **Validation (`BOTH` mode, one month of AMIP).**
 
