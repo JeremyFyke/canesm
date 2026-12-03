@@ -546,6 +546,8 @@ Implemented on `feature/inline-netcdf-output` (CanAM):
   `CanAM/gem/utils/regrid_canamg_mod.F90` and `canamg_fst2nc.F90`.
 - Weight-file script: `CanAM/scripts/make_yy_regrid_weights.sh`.
 - Output comparison script: `CanAM/gem/utils/compare_regrid_outputs.py`.
+- HPC validation driver (makes the weight file, runs the unmodified and
+  modified converters, compares): `CanAM/scripts/validate_regrid_smm.sh`.
 
 New `&regrid_opt` entries (all optional; defaults keep today's behaviour):
 
@@ -575,10 +577,16 @@ Checked so far:
   linter error is an existing false positive: the string `'3H22'` is read as a
   Hollerith constant.
 - The comparison script was tested on synthetic files.
+- The library's netCDF detection was tested in six configurations (see
+  "Building and validating on ECCC HPC with IMSI" below).
+- The validation driver was tested with a stand-in converter that follows
+  `canam_fst2nc`'s interface: it passes matching outputs and reports
+  a 3e-6 relative difference in the bit-identity check, a 1e-3 difference
+  in the SMM check, and failed conversions.
 
 **Not yet done:** compiling the converter changes (`regrid_canamg_mod.F90`,
 `canamg_fst2nc.F90`), which need ESMF, librmn and vgrid, and the HPC
-validation above.
+validation (steps below).
 
 To build and run the unit tests where gfortran (or ifx) and
 netCDF-Fortran are available:
@@ -589,11 +597,211 @@ cmake --build build-ncout
 ctest --test-dir build-ncout --output-on-failure
 ```
 
-To make a weight file on ECCC HPC, after building `canam_fst2nc`:
+#### Building and validating on ECCC HPC with IMSI
 
-```bash
-CanAM/scripts/make_yy_regrid_weights.sh -i gem_output/model/<YYYYMMDDHH>_00000000 -o canam_yy_to_1deg_weights.nc -r 1.0
-```
+**How IMSI builds CanAM.** The IMSI stages are:
+
+- `imsi setup` clones the super-repository and its submodules. The
+  submodule URLs are relative, so a setup from the GitHub fork also takes
+  the forked submodules, including `CanAM/external/PAM`.
+- `imsi config` writes the run's `config/` files (`compilation_template`,
+  `computational_environment`, `shell_parameters`).
+- `imsi build` runs `imsi-config/imsi-tmp-compile.sh`.
+- `imsi save-restarts` and `imsi submit` start the run.
+
+For a CanAM model, `compile_CanAM` in `imsi-tmp-compile.sh` does the
+following:
+
+- Sources `config/computational_environment` (Intel oneAPI 2025.1.0, the
+  `hdf5-netcdf4/parallel/.../alllib` package and `CANESM_ESMF_INSTALL_DIR`
+  on U3), then the GEM setup script named by `GEM_setup`
+  (`.eccc_setup_intel_2025.1.0`).
+- Runs `make cmake-all`, which builds the RPN-SI libraries from source
+  (`WITH_SYSTEM_RPN=FALSE`). With `opt_lvl=debug` or `debug-lite` it runs
+  `cmake-all-debug` or `cmake-all-debug-lite` instead.
+- Runs `make` and `make work`.
+- Copies `maingemdm`, `canam_fst2nc` and four FST tools into
+  `EXEC_STORAGE_DIR` (`<run directory>/bin`).
+
+`CanAM/gem` is part of GEM's CMake tree: `RPN_GEM/src/CMakeLists.txt`
+adds `../../`. So `canam_ncout` is configured and built by the same `make`,
+with the same compiler and flags, and linked statically into
+`canam_fst2nc`. `maingemdm` does not link it.
+
+**Conclusion: the default setup and build flow needs no change.**
+
+- `imsi-tmp-compile.sh`, the compiler and machine configurations and the
+  GEM setup scripts stay as they are. There is no new executable to copy.
+- `canam_fst2nc` links the same netCDF and ESMF libraries as before, so the
+  runtime environment and the `regrid_fst2nc` job need no change.
+- The model executable, and so the simulation, is unaffected.
+- Debug and debug-lite builds go through the same path.
+
+**What the investigation changed or constrains:**
+
+1. **netCDF detection in `canam_ncout` (changed).** GEM's CMake passes no
+   netCDF flags. The converter finds `netcdf.mod` and the libraries through
+   the environment that `computational_environment` loads. The netCDF flags
+   in `imsi-compiler-config-intel.yaml` (`netcdf-fortran_4.6.2`) are used
+   only by the mkmf and fcm builds (CanCPL, CanDIAG, NEMO).
+
+   The library used to take `nf-config` from `PATH` first. On U3, `PATH`
+   also ends with the CCCma conda directory, whose `nf-config`, if it has
+   one, would give a `netcdf.mod` from another compiler. The library now
+   compiles a small `use netcdf` probe and takes the first source that
+   works:
+   - `NETCDF_FORTRAN_INCLUDE_DIR`, if set;
+   - the compiler environment alone, as the converter does;
+   - `nf-config`.
+
+   Quantization is turned on when the chosen module has
+   `nf90_def_var_quantize`. The choice is printed in the CanAM build log
+   (`.compile-canam_<pid>.log`, in the run directory). On U3 expect
+   `canam_ncout: netCDF-Fortran from compiler environment; link:
+   netcdff;netcdf`.
+
+   Tested here (gfortran 13.3) in six configurations, all with the
+   expected result:
+   - environment only;
+   - `nf-config` only;
+   - environment with a wrong-compiler `nf-config` first on `PATH` (the
+     environment module is used);
+   - neither (stops with a clear message);
+   - an explicit directory;
+   - quantization forced on without support (stops).
+
+   The probe also detects quantization when it is present.
+2. **Intel flags (checked).** The ECCC presets for Granite Rapids compile
+   all GEM-tree Fortran with these flags:
+   - `-convert big_endian -assume byterecl -fp-model source -fpe0`
+     `-stand f08 -xgraniterapids`;
+   - Debug adds `-O0 -g3 -ftrapuv`;
+   - `EXTRA_CHECKS` adds `-check all`.
+
+   `-fpe0` stops the program on an invalid floating-point operation, which
+   includes an ordered comparison (`<`, `>`) with a NaN. The only NaNs the
+   new code makes are SMM fill values for destination cells the source grid
+   does not cover, and the Yin-Yang grid covers every cell. The self-checks
+   mask NaNs with `ieee_is_nan` before comparing, and the library's unit
+   tests pass with gfortran's equivalent traps. `-convert big_endian`
+   affects only Fortran unformatted I/O, not netCDF. The new code has not
+   yet been compiled with ifx; the first HPC build is that test.
+3. **OpenMP at run time (constraint).** `regrid_apply` and
+   `regrid_rotate_winds` are OpenMP loops. Each output value is summed in
+   the same order whatever the thread count, so results do not depend on
+   it. The existing converter has no OpenMP regions.
+
+   `regrid_fst2nc.sh` runs one converter per month and level type side by
+   side (up to 24 in a 12-month chunk) and does not set `OMP_NUM_THREADS`.
+   In SMM mode each converter would start as many threads as the batch
+   system allows, so the converters must then run with
+   `OMP_NUM_THREADS=1`. ESMF mode never enters these loops, so today's job
+   is unaffected.
+4. **Weight files and the shared namelist (constraint).** All converters of
+   a `regrid_fst2nc` job read the same `regridding_settings.nml`.
+   `write_weights` must therefore never be set there, or every converter
+   would write the same file at once. Weights are made once, with
+   `weights_only` (`make_yy_regrid_weights.sh`), before any parallel
+   conversion. The grid comes from the time-invariant output file
+   `<chunk start>_00000000`, which every chunk's rebuilt output contains.
+
+**Steps on ECCC HPC.**
+
+1. Set up two runs of the same model and experiment, in a directory where
+   the code may live (as for any IMSI run). The first uses the feature
+   branch. The second uses the fork's `develop_canesm`, which is frozen at
+   `f4ce89b2b`, the commit the branch starts from; it provides the
+   unmodified converter for the bit-identity check.
+
+   The 7-day CI AMIP experiment is the cheapest test.
+
+   ```bash
+   imsi setup --repo=https://github.com/JeremyFyke/canesm.git --ver=feature/inline-netcdf-output --exp=CanAM6-0-MR_ci-cmip7-amip --model=CanAM6-0-MR_p1 --runid=<initials>-ncout-01
+   ```
+
+   ```bash
+   imsi setup --repo=https://github.com/JeremyFyke/canesm.git --ver=develop_canesm --exp=CanAM6-0-MR_ci-cmip7-amip --model=CanAM6-0-MR_p1 --runid=<initials>-ncbase-01
+   ```
+
+2. Run `imsi build` in both run directories. In the feature run's
+   `.compile-canam_<pid>.log`, check for the `canam_ncout: netCDF-Fortran
+   from ...` line and for compiler errors in `canam_ncout` or the
+   converter. Both runs should then have `bin/canam_fst2nc`.
+3. In the feature run, run `imsi save-restarts` and `imsi submit`. The
+   baseline run does not need to be submitted. The feature run's
+   `regrid_fst2nc` job already uses the modified converter in ESMF mode
+   (the default), so a successful job is the first check of the default
+   path.
+4. After the first chunk's `regrid_fst2nc` job, run the comparison. Use an
+   interactive or batch job on a PPP node, not a login node: the
+   `regrid_fst2nc` job's resources (12 cores, 120 GB) are ample. In the
+   feature run directory, load the run's environment:
+
+   ```bash
+   source config/computational_environment
+   ```
+
+   ```bash
+   source config/shell_parameters
+   ```
+
+   Then fetch the chunk's rebuilt output and the output settings, as
+   `regrid_fst2nc.sh` does. The exact names are in that job's listing:
+   `access gem_output ${model}gem` and
+   `access output_settings ${model_rs_atm}canamg_outcfg`. Do this before
+   the run's clean-up jobs remove them.
+
+   Finally run the driver. Set `PYTHON` to a Python with numpy and netCDF4
+   if `python3` lacks them.
+
+   ```bash
+   ${CANESM_SRC_ROOT}/CanAM/scripts/validate_regrid_smm.sh -g gem_output -c output_settings -d 2003010100 -n 7 -r 1.0 -t ${EXEC_STORAGE_DIR}/canam_fst2nc -b <baseline run directory>/bin/canam_fst2nc
+   ```
+
+   The driver makes the weight file from `gem_output/model/2003010100_00000000`.
+   It then runs three conversions, one thread each:
+   - the baseline converter in ESMF mode;
+   - the modified converter in ESMF mode;
+   - the modified converter in SMM mode.
+
+   Finally it checks that baseline and modified ESMF outputs are
+   bit-identical, and that SMM matches ESMF within 1e-5 relative. Results,
+   logs and reports go to `./regrid_smm_validation`. Exit status 0 means
+   every check passed.
+5. Optionally, after a run of at least one month, repeat with `-m` to
+   exercise the converter's monthly mode (`canam_fst2nc 01 <YYYYMMDD> ...`),
+   which `regrid_fst2nc.sh` uses for chunks longer than 31 days.
+
+**Later: SMM in the `regrid_fst2nc` job.** This is not needed for the
+validation. It would be the first production use of the weights, and it
+must keep ESMF as the default:
+
+- Add `env_params` to the CanAM model configurations:
+  `AGCM_REGRID_METHOD` (default `ESMF`) and `AGCM_REGRID_WEIGHTS` (the
+  database name of a weight file, default empty).
+- When `AGCM_REGRID_METHOD` is `SMM`, `regrid_fst2nc.sh` does three things:
+  - Gets the weight file with `access`, from the input-file database like
+    the other `input_files`. If no name is given, it makes the file once
+    from `${start_yyyymmddhh}_00000000` with `make_yy_regrid_weights.sh`
+    before the parallel loop, and `save`s it for later chunks.
+  - Adds `regrid_method` and `weights_file` to the namelist.
+  - Runs the converters with `OMP_NUM_THREADS=1`.
+- A weight file depends on the model grid (`grid_label_atm`, e.g. `YY100`)
+  and the output resolution (`AGCM_HXY_RES`). Name it after both, e.g.
+  `canam_regrid_weights_YY100_1.0deg_v1.nc`. `check_smm_weights` stops the
+  converter if the file does not match the model output.
+- For production, prefer reviewed weight files in the input-file database
+  (made once, reproducible). Making them per run is for development.
+
+**CI notes (pre-existing, outside this work):**
+
+- `tests/ci/build-ci` checks only for `maingemdm`. `canam_fst2nc` is built
+  by the same `make`, though, so a compile error in `canam_ncout` or the
+  converter still fails the CanAM build. Adding `canam_fst2nc` to
+  `AGCM_EXECS` would make the check explicit.
+- `build-ci` collects `.compile-canesm*` logs, but `imsi-tmp-compile.sh`
+  writes `.compile-canam_<pid>.log` and similar, so no logs are collected.
+- These jobs run on ECCC's GitLab, not on the GitHub forks.
 
 #### Exit criteria
 
