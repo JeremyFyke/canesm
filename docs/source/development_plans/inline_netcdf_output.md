@@ -1,6 +1,6 @@
 # Development plan: inline whole-domain netCDF output for GEM/CanAM and coupled CLASSIC
 
-*Status: draft plan, December 2026; Phase 0 complete. Branch: `feature/inline-netcdf-output`.
+*Status: draft plan, December 2026; Phase 0 complete; Phase 2 proof of concept validated on HPC (7-day run). Branch: `feature/inline-netcdf-output`.
 Design revised 2026-12-03: the model writes native Yin-Yang netCDF, and lat-lon files are made
 by a post-processing job (see D3 and section 7).*
 
@@ -647,9 +647,30 @@ Checked so far:
   a 3e-6 relative difference in the bit-identity check, a 1e-3 difference
   in the SMM check, and failed conversions.
 
-**Not yet done:** compiling the converter changes (`regrid_canamg_mod.F90`,
-`canamg_fst2nc.F90`), which need ESMF, librmn and vgrid, and the HPC
-validation (steps below).
+**HPC validation (2026-12-03): passed.** On ECCC U3 (PPP7), with the IMSI
+build (Intel oneAPI 2025.1.0):
+
+- The converter changes compile with ifx and the ECCC flags, inside the
+  normal `imsi build`.
+- The input was 7 days of `CanAM6-0-MR_p1` output (`YY100`) from a run of
+  the 7-day CI AMIP experiment (runid `jf-ncout-01`, from 2003-01-01). Its
+  rebuilt output was converted to 1.0° lat-lon, in "00" mode, for model and
+  pressure levels.
+- Unmodified converter (`develop_canesm`, `f4ce89b2b`) vs modified
+  converter, both ESMF: 416 files, all bit-identical (tolerance 0).
+- Modified converter, SMM with the weight file made by
+  `make_yy_regrid_weights.sh` vs ESMF: 416 files, all within 1e-5
+  relative, with no missing-value mismatches.
+
+The validation did not exercise the post-processing `regrid_fst2nc` job,
+which is off by default (step 3), or the converter's monthly mode (step 5).
+Lessons for the steps below:
+
+- Uncompressed output from the three cases does not fit in a run
+  directory's quota (one converter failed with `NetCDF: HDF error`). With
+  `-z` the output was 11 GB per case. Use `-z` and an `-o` on a large file
+  system.
+- The comparisons read every variable whole and take tens of minutes.
 
 To build and run the unit tests where gfortran (or ifx) and
 netCDF-Fortran are available:
@@ -862,7 +883,7 @@ with the same compiler and flags, and linked statically into
    if `python3` lacks them.
 
    ```bash
-   ${CANESM_SRC_ROOT}/CanAM/scripts/validate_regrid_smm.sh -g gem_output -c output_settings -d 1979010100 -n 31 -r 1.0 -t ${EXEC_STORAGE_DIR}/canam_fst2nc -b <baseline run directory>/bin/canam_fst2nc
+   ${CANESM_SRC_ROOT}/CanAM/scripts/validate_regrid_smm.sh -g gem_output -c output_settings -d 1979010100 -n 31 -r 1.0 -t ${EXEC_STORAGE_DIR}/canam_fst2nc -b <baseline run directory>/bin/canam_fst2nc -z -o <large file system>/regrid_validation/run_1m
    ```
 
    The driver makes the weight file from `gem_output/model/1979010100_00000000`.
@@ -873,8 +894,11 @@ with the same compiler and flags, and linked statically into
 
    Finally it checks that baseline and modified ESMF outputs are
    bit-identical, and that SMM matches ESMF within 1e-5 relative. Results,
-   logs and reports go to `./regrid_smm_validation`. Exit status 0 means
-   every check passed.
+   logs and reports go to the `-o` directory (default
+   `./regrid_smm_validation`). Give `-o` on a file system with room for
+   three copies of the output, and use `-z`: in the 7-day validation each
+   copy was 11 GB even compressed, and a run directory's quota was too
+   small. Exit status 0 means every check passed.
 5. Repeat with `-m` and a new output directory (`-o`) to exercise the
    converter's monthly mode (`canam_fst2nc 01 <YYYYMMDD> ...`), which
    `regrid_fst2nc.sh` uses for chunks longer than 31 days. Pass the first
