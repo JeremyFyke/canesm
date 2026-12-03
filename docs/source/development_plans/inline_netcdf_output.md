@@ -1,17 +1,23 @@
 # Development plan: inline whole-domain netCDF output for GEM/CanAM and coupled CLASSIC
 
-*Status: draft plan, December 2026; Phase 0 complete. Branch: `feature/inline-netcdf-output`.*
+*Status: draft plan, December 2026; Phase 0 complete. Branch: `feature/inline-netcdf-output`.
+Design revised 2026-12-03: the model writes native Yin-Yang netCDF, and lat-lon files are made
+by a post-processing job (see D3 and section 7).*
 
 ## 1. Goal
 
 Make the CanAM executable (GEM dynamics + CanAM physics, including coupled
-CLASSIC) write **analysis-ready, whole-domain netCDF files directly**, with
-user-configurable output frequency and time operations (instantaneous, mean,
-min, max), and retire the FST-tile → rebuild → regrid post-processing chain.
+CLASSIC) write **whole-domain netCDF files directly on its native Yin-Yang
+grid**, with user-configurable output frequency and time operations
+(instantaneous, mean, min, max). A lightweight post-processing job then makes
+regular lat-lon files from them with precomputed weights. Together these
+retire the FST-tile → rebuild → ESMF-regrid post-processing chain.
 
 Concretely, a 3-D atmospheric field such as air temperature must come out of
-the model as a single file with dimensions `(lon, lat, lev, time)`, covering
-the whole globe and every output time of the file's period.
+the model as a single file with dimensions `(x, y, panel, lev, time)`,
+covering the whole globe (both panels) and every output time of the file's
+period. Post-processing turns it into one `(lon, lat, lev, time)` file.
+Both are archived.
 
 ### Scope
 
@@ -77,8 +83,9 @@ All references are relative to the CanESM super-repo.
 ### D1. A netCDF backend at the existing write funnel
 
 - New CanAM-owned module(s), e.g. `CanAM/gem/interface/io/canam_ncout_*.F90`,
-  containing: output-stream registry, time-operation engine, regridding
-  (weight application + wind rotation), and the netCDF writer.
+  containing: output-stream registry, time-operation engine, rotation of
+  winds to geographic components, and the netCDF writer (the `canam_ncout`
+  library from Phase 2). The model does no horizontal regridding (D3).
 - A small hook in `out_stkecr.F90` (plus `out_open_file.F90`, `out_cfile.F90`,
   `out_outdir.F90`) routes planes to the new backend instead of `fstecr`.
 - Namelist switch in `&out`: `Out3_format_S = 'FST' | 'NC' | 'BOTH'`
@@ -97,15 +104,17 @@ All references are relative to the CanESM super-repo.
   `outcfg.out`.
 - The plane distribution in `out_stkecr` is changed from round-robin to
   "send to owner". All levels of `TT` reach the rank that owns `TT`, which
-  writes each regridded plane straight into its slot
-  (`start=[1,1,k,t]`); no 3-D buffering is required.
+  writes each Yin-Yang plane (both panels, as the I/O ranks already
+  assemble them today) straight into its slot (`start=[1,1,1,k,t]`); no 3-D
+  buffering is required.
 - Result: one file per variable, e.g. `TT` with dimensions
-  `(lon, lat, alevel, time)`; 2-D fields `(lon, lat, time)`; soil fields
-  `(lon, lat, sdepth, time)`; vegetation-tiled fields with `vegtype`.
+  `(x, y, panel, alevel, time)`; 2-D fields `(x, y, panel, time)`; soil
+  fields with `sdepth`; vegetation-tiled fields with `vegtype`.
 - No parallel HDF5 is needed; parallelism comes from different ranks owning
   different files. Load balance by weighting ownership with field size
   (number of levels × output frequency) if needed.
-- Chunking: one horizontal plane per chunk, `(nlon, nlat, 1, 1)`.
+- Chunking: one horizontal plane (both panels) per chunk,
+  `(nx, ny, 2, 1, 1)`.
 - Model-level and pressure-level versions of a variable are distinct files
   with their own vertical coordinate (`alevel`/`alevhalf` with `ap`, `b`,
   bounds; or `plev`). The near-surface diagnostic level (`write_diag_lev`,
@@ -115,22 +124,68 @@ All references are relative to the CanESM super-repo.
   Output streams with a frequency of a month or longer still use monthly
   files; yearly means go in yearly files.
 
-### D3. Regridding inside the model with precomputed weights
+### D3. Native Yin-Yang output from the model; lat-lon in post-processing
 
-- Every owner rank holds full Yin and Yang planes, so regridding to lat-lon
-  is a local sparse matrix-vector product.
-- Weights (including the Goddard overlap correction and the land-mask
-  variant) are generated **offline once per grid pair** with the same ESMF
-  setup as `regrid_canamg_mod.F90:yyg_esmf_fields_definition`, saved to a
-  netCDF weights file, and read at model start. GEM gains a netCDF
-  dependency only, not ESMF.
-- Wind components are rotated from panel-relative to geographic (as in
-  `read_wind_fields`) before regridding.
-- Optional native Yin-Yang output (`panel=2, nj, ni` with 2-D lat/lon
-  coordinates) for verification and for users wanting native data,
-  controlled by a switch in the `&out` namelist,
-  `Out3_native_yy_L = .false.` (default **off**). When on, native files are
-  written in addition to the lat-lon files and carry the `_yy` suffix (D6).
+*Revised 2026-12-03. The first draft regridded to lat-lon inside the model,
+with native output optional and off by default. Native output is now the
+model's only output, and lat-lon files are made after the run.*
+
+Why:
+
+- **Nothing is lost.** The regridding is a fixed linear operator
+  (`out = S f`, Phase 2), and so is the wind rotation. Time means and sums
+  therefore give the same result whether they are taken before or after
+  regridding, up to round-off.
+- **The model stays simple.** It reads no weights, needs no output
+  resolution, and a regridding problem never requires rerunning a
+  simulation: only the post-processing job is rerun.
+- **Flexibility.** Other resolutions, grids or methods can be produced later
+  from the archived native files.
+- **Consistency with NEMO**, which also writes its native grid through XIOS
+  and leaves regridding to post-processing (CMIP's `gn` and `gr` grids).
+- **Size.** A 1° Yin-Yang plane (about 2 × 270 × 90 points, including the
+  overlap) is smaller than a 1° lat-lon plane (360 × 180).
+
+Native files (written by the model):
+
+- Dimensions `(x, y, panel)` with `panel = 2` (Yin, Yang), 2-D `lon(x, y,
+  panel)` and `lat(x, y, panel)`, and cell corners
+  (`lon_vertices`/`lat_vertices` with 4 vertices) so that standard tools
+  (CDO, xESMF, `ncremap`) can also regrid them.
+- **Cell area** (`cell_measures = "area: cell_area"`) and the **overlap
+  weight** (Goddard weight, today's `GMSK`), referenced from each data
+  variable. A correct global mean is `sum(a g f) / sum(a g)`; the files
+  document this in an attribute.
+- **Winds as geographic east/north components** on the native grid. The
+  model rotates them from panel-relative to geographic with a fixed 2x2
+  matrix per point, computed once at start-up (as the Phase 2 weight
+  generator does with `gdlluvfuv`). Users of native files then need no
+  rotation, and the regridder treats wind components like any other field.
+  This is the order the converter uses today (rotate, then regrid).
+- **Nonlinear quantities are computed in the model**, on the native grid:
+  `tmax`/`tmin` and derived fields such as wind speed. A regridded daily
+  maximum is then "the daily maximum, regridded", the usual meaning for
+  gridded products.
+
+Lat-lon files (written by post-processing, Phase 5):
+
+- A Fortran program, `canam_yy2ll`, built on the `canam_ncout` library
+  (netCDF only: no ESMF, librmn or MPI), applies the Phase 2 weight matrix to
+  each horizontal plane of a native file and writes the lat-lon file with the
+  same metadata, vertical axis, time axis and bounds.
+- **Missing values.** Where source values are missing (e.g. land-only
+  CLASSIC fields over ocean), the weights are renormalised over the valid
+  source points: `out_i = sum_j S_ij f_j / sum_j S_ij` over valid `j`, and
+  `out_i` is missing when the valid fraction is below a threshold. Fields
+  without missing values give exactly the plain product. This is a
+  library addition (`regrid_apply` with a mask).
+- **Weights** are made once per pair of Yin-Yang grid and lat-lon resolution
+  with the Phase 2 tools, reviewed, and stored in the input-file database
+  under a name that states both (e.g.
+  `canam_regrid_weights_YY100_1.0deg_v1.nc`). The regridder checks that a
+  weight file matches the native file (grid shape, coordinates, overlap
+  weights) before use, as `check_smm_weights` does in the converter.
+- GEM gains a netCDF dependency only, never ESMF.
 
 ### D4. Time operations: extend `outcfg.out`
 
@@ -180,9 +235,9 @@ Engine:
   `gem_run.F90`), reading fields through the existing `phy_get` / dynamics
   accessors. Physics code does not need to change.
 - At each output time the buffer is finalised (e.g. divided by the sample
-  count) and passed into the D2/D3 path (gather → owner → regrid → write).
-  Averaging before conservative (linear) regridding is equivalent to
-  averaging after, and much cheaper.
+  count) and passed into the D2 path (gather → owner → write on the native
+  grid). Because the later regridding is linear (D3), averaging on the
+  native grid is equivalent to averaging after regridding.
 - Masked averaging with per-point sample counts for pressure levels that
   are intermittently below ground, and for land-only (CLASSIC) fields.
 - Memory: roughly 25–30 MB per averaged 3-D field in total at 100 km
@@ -213,6 +268,11 @@ the same pattern, with one variable per file:
 <expname>_<freq>_<startdate>_<enddate>_<VAR>[_plev][_<op>][_yy].nc
 ```
 
+The model writes the native files, which carry `_yy`. The post-processing
+regridder writes lat-lon files with the same name without `_yy`, so the
+lat-lon names that downstream tools read do not depend on the grid
+handling. Both sets are archived.
+
 - `<expname>`: the run identifier, the same value NEMO uses for
   `@expname@` in a coupled run, so both components' files sort together.
 - `<freq>`: the output frequency, using the XIOS tokens `3h`, `6h`, `1d`,
@@ -225,16 +285,16 @@ the same pattern, with one variable per file:
 - `<op>`: the time operation. Means carry no tag (as NEMO output, which is
   averaged by default); other operations are tagged `_inst`, `_max`,
   `_min`, `_sum`.
-- `_yy`: native Yin-Yang grid (only with `Out3_native_yy_L = .true.`).
+- `_yy`: native Yin-Yang grid (every file the model writes).
 
 Examples:
 
 ```
-<runid>_1m_20000101_20000131_TT_plev.nc   # monthly-mean air temperature, pressure levels
-<runid>_6h_20000101_20000131_TT_inst.nc   # 6-hourly instantaneous, model levels
-<runid>_3h_20000101_20000131_PR.nc        # 3-hourly mean precipitation
-<runid>_1d_20000101_20000131_TJ_max.nc    # daily maximum screen temperature
-<runid>_1m_20000101_20000131_TT_yy.nc     # monthly mean, native Yin-Yang
+<runid>_1m_20000101_20000131_TT_plev_yy.nc  # monthly-mean air temperature, pressure levels, native (model)
+<runid>_1m_20000101_20000131_TT_plev.nc     # the same, regridded to lat-lon (post-processing)
+<runid>_6h_20000101_20000131_TT_inst_yy.nc  # 6-hourly instantaneous, model levels, native
+<runid>_3h_20000101_20000131_PR_yy.nc       # 3-hourly mean precipitation, native
+<runid>_1d_20000101_20000131_TJ_max.nc      # daily maximum screen temperature, lat-lon
 ```
 
 Downstream (CanPROC, CanDIAG, `ncconv`) and the run database `save`/`access`
@@ -385,6 +445,9 @@ exists on `canesm` and `CanAM`.
 reproduces the converter's ESMF regridding of Yin-Yang output to the
 regular lat-lon grid. Also provide the netCDF writer that the model will use
 from Phase 3 onwards. The converter's default behaviour does not change.
+Under the revised design (D3), these weights and `regrid_apply` are the core
+of the post-processing regridder of Phase 5, so this validation remains
+needed.
 
 #### Findings from the converter code that shape the design
 
@@ -713,15 +776,32 @@ with the same compiler and flags, and linked statically into
    `f4ce89b2b`, the commit the branch starts from; it provides the
    unmodified converter for the bit-identity check.
 
-   The 7-day CI AMIP experiment is the cheapest test.
+   Use a run of **exactly one calendar month**. The AMIP post-processing
+   scripts assume whole months (`rpnfstd_2_cccma.sh`, `regrid_fst2nc.sh`,
+   the monthly CanDIAG decks). The 7-day CI experiment
+   (`CanAM6-0-MR_ci-cmip7-amip`) does not fit them: a first attempt failed in
+   post-processing with `File mc_<runid>_2003_m02_gs does not exist in the
+   database`. CI never notices, because it checks only that the model job
+   ends.
 
    ```bash
-   imsi setup --repo=https://github.com/JeremyFyke/canesm.git --ver=feature/inline-netcdf-output --exp=CanAM6-0-MR_ci-cmip7-amip --model=CanAM6-0-MR_p1 --runid=<initials>-ncout-01
+   imsi setup --repo=https://github.com/JeremyFyke/canesm.git --ver=feature/inline-netcdf-output --exp=CanAM6-0-MR_cmip7-amip --model=CanAM6-0-MR_p1 --runid=<initials>-ncout-02
    ```
 
    ```bash
-   imsi setup --repo=https://github.com/JeremyFyke/canesm.git --ver=develop_canesm --exp=CanAM6-0-MR_ci-cmip7-amip --model=CanAM6-0-MR_p1 --runid=<initials>-ncbase-01
+   imsi setup --repo=https://github.com/JeremyFyke/canesm.git --ver=develop_canesm --exp=CanAM6-0-MR_cmip7-amip --model=CanAM6-0-MR_p1 --runid=<initials>-ncbase-02
    ```
+
+   In the feature run, before `imsi config` (step 3), edit
+   `imsi_configuration_<runid>.yaml` so that the run is January 1979 in one
+   chunk:
+   - `end_time`: `'1979-01-31'` (the experiment starts in 1979);
+   - `model_chunk_size` and `postproc_chunk_size`: `P1MS` (the defaults are
+     `P12MS`).
+
+   After `imsi config`, check that
+   `config/postproc_submission_job_start-stop_dates` lists a single chunk
+   covering the whole of January 1979.
 
 2. Run `imsi build` in both run directories. In the feature run's
    `.compile-canam_<pid>.log`, check for the `canam_ncout: netCDF-Fortran
@@ -733,7 +813,8 @@ with the same compiler and flags, and linked statically into
    chunk's `gem` (rebuilt model output) and `canamg_outcfg` (output
    settings) after the diagnostics. In a one-chunk run they would be gone
    by the time the run finishes. Set `with_delhistFE: 0` in
-   `imsi_configuration_<runid>.yaml`, then run `imsi config`.
+   `imsi_configuration_<runid>.yaml` (with the step 1 edits), then run
+   `imsi config`.
 
    Then run `imsi save-restarts` and `imsi submit`. The baseline run does
    not need to be submitted. The feature run's
@@ -764,10 +845,10 @@ with the same compiler and flags, and linked statically into
    if `python3` lacks them.
 
    ```bash
-   ${CANESM_SRC_ROOT}/CanAM/scripts/validate_regrid_smm.sh -g gem_output -c output_settings -d 2003010100 -n 7 -r 1.0 -t ${EXEC_STORAGE_DIR}/canam_fst2nc -b <baseline run directory>/bin/canam_fst2nc
+   ${CANESM_SRC_ROOT}/CanAM/scripts/validate_regrid_smm.sh -g gem_output -c output_settings -d 1979010100 -n 31 -r 1.0 -t ${EXEC_STORAGE_DIR}/canam_fst2nc -b <baseline run directory>/bin/canam_fst2nc
    ```
 
-   The driver makes the weight file from `gem_output/model/2003010100_00000000`.
+   The driver makes the weight file from `gem_output/model/1979010100_00000000`.
    It then runs three conversions, one thread each:
    - the baseline converter in ESMF mode;
    - the modified converter in ESMF mode;
@@ -777,13 +858,16 @@ with the same compiler and flags, and linked statically into
    bit-identical, and that SMM matches ESMF within 1e-5 relative. Results,
    logs and reports go to `./regrid_smm_validation`. Exit status 0 means
    every check passed.
-5. Optionally, after a run of at least one month, repeat with `-m` to
-   exercise the converter's monthly mode (`canam_fst2nc 01 <YYYYMMDD> ...`),
-   which `regrid_fst2nc.sh` uses for chunks longer than 31 days.
+5. Repeat with `-m` and a new output directory (`-o`) to exercise the
+   converter's monthly mode (`canam_fst2nc 01 <YYYYMMDD> ...`), which
+   `regrid_fst2nc.sh` uses for chunks longer than 31 days. Pass the first
+   run's weight file with `-w` to skip making it again.
 
-**Later: SMM in the `regrid_fst2nc` job.** This is not needed for the
-validation. It would be the first production use of the weights, and it
-must keep ESMF as the default:
+**Optional interim step: SMM in the `regrid_fst2nc` job.** This is not
+needed for the validation. Under the revised design (D3) the
+`regrid_fst2nc` job is retired in Phase 6, so this is worth doing only if
+the converter's ESMF cost matters before then. It must keep ESMF as the
+default:
 
 - Add `env_params` to the CanAM model configurations:
   `AGCM_REGRID_METHOD` (default `ESMF`) and `AGCM_REGRID_WEIGHTS` (the
@@ -824,10 +908,24 @@ must keep ESMF as the default:
 
 ### Phase 3 — Native-grid whole-domain netCDF from the model
 
+This is now the model's main output (D3).
+
 - Output-stream registry built from `outcfg.out`; owner assignment (D2).
-- Hook in `out_stkecr`; `Out3_format_S` switch; Yin-Yang native netCDF.
+- Hook in `out_stkecr`; `Out3_format_S` switch; native Yin-Yang files with
+  the `canam_ncout` writer, which gains:
+  - cell corners (`lon_vertices`, `lat_vertices`);
+  - cell area, with `cell_measures`;
+  - the overlap (Goddard) weight variable, referenced from each data
+    variable.
+- Rotate winds to geographic east/north on the native grid: 2x2
+  coefficients per point, computed once at start-up from `gdlluvfuv`, and
+  applied with `regrid_rotate_winds`.
 - Cover `out_href`, `out_vref`, `phy_output_xgrid` extras.
-- Test in `BOTH` mode against FST from the same run.
+- Link `netcdff` into the GEM executable (the CanAM build already finds it
+  for `canam_fst2nc`, Phase 2).
+- Test in `BOTH` mode against FST from the same run. Values should agree to
+  the 12-bit FST packing, and rotated winds should match the converter's
+  rotation.
 
 ### Phase 4 — Generic time operations (`outcfg.out` extension)
 
@@ -838,22 +936,47 @@ must keep ESMF as the default:
 - Verify against existing hand-coded accumulators (e.g. `FSRC tmean 3h`
   vs `3H27`), paying attention to radiation-step weighting.
 
-### Phase 5 — In-model regridding to lat-lon
+### Phase 5 — Lat-lon files in post-processing (`canam_yy2ll`)
 
-- Read weights at start; apply on owner ranks; wind rotation; write
-  lat-lon files in the converter's layout (D6).
-- Validate in `BOTH` mode against the Phase 1 reference (tolerance-based:
-  field-wise max/RMS differences, global means, conservation checks).
+*Replaces "in-model regridding" (decision of 2026-12-03, section 7).*
+
+- New Fortran program `canam_yy2ll` (in `CanAM/gem/ncout/` or
+  `CanAM/gem/utils/`), linking only `canam_ncout` and netCDF. It reads one
+  native file, checks that the weight file matches it, regrids every
+  horizontal plane (level × time), and writes the lat-lon file (D6 name
+  without `_yy`) with the same variable metadata, vertical axis, time axis
+  and bounds, plus lat-lon bounds and cell area.
+- Library addition: `regrid_apply` with missing values, renormalising over
+  valid source points with a minimum-coverage threshold (D3).
+- Built by the CanAM CMake build and copied to the run's `bin/` by
+  `imsi-tmp-compile.sh`, next to `canam_fst2nc` (one more name in its list).
+- A post-processing job runs it on each month's native files. Files are
+  independent, so the job runs several programs side by side, each with
+  `OMP_NUM_THREADS=1`.
+- Weight files for the supported grid pairs (e.g. YY100 → 1°) are made with
+  the Phase 2 tools and stored in the input-file database.
+- Validate in `BOTH` mode, for the same run:
+  - native netCDF → `canam_yy2ll`;
+  - FST → `canam_fst2nc` (ESMF), the Phase 1 reference.
+
+  Differences should come only from the 12-bit FST packing. Check field-wise
+  max/RMS differences, global means and conservation.
 
 ### Phase 6 — Switch-over and sequencing changes
 
 - Set `Out3_format_S='NC'` in the imsi configurations (`imsi-config/`,
   `CanAM/configs/*`).
-- Remove the `tiled_gem` save, `gem_rebuild_output` and `regrid_fst2nc`
-  jobs from the sequencing; update archive/dump suffix lists in
-  `imsi-config/post-processing/*.yaml`.
-- Point CanPROC / CanDIAG / `ncconv` input at the new files; adjust only
+- In the sequencing, replace the `tiled_gem` save and the
+  `gem_rebuild_output` and `regrid_fst2nc` jobs with a save of the native
+  files and the `canam_yy2ll` job.
+- **Archive both** native (`_yy`) and lat-lon files: update the
+  archive/dump suffix lists in `imsi-config/post-processing/*.yaml`.
+- Point CanPROC / CanDIAG / `ncconv` input at the lat-lon files; adjust only
   where names or layout differ.
+- The weight generator reads the grid and `GMSK` from FST output (Phase 2).
+  Once FST output is off, new weight files need either one run with FST
+  output (`BOTH` mode) per new grid, or a generator that reads the native
+  netCDF files. Decide in this phase.
 
 ### Phase 7 — Retire hand-coded accumulators and polish
 
@@ -870,10 +993,12 @@ must keep ESMF as the default:
   the same simulation with identical model state.
 - Comparisons: per-variable max absolute and RMS differences against
   tolerance thresholds set by the 12-bit FST packing; global and area-
-  weighted means; conservation of fluxes through regridding; CF compliance
-  (`cfchecks`); and CanPROC/`ncconv` end-to-end runs on the new output.
-- Unit tests for the standalone pieces (weight application, wind rotation,
-  time-operation engine) runnable without the full GEM stack.
+  weighted means (on native files, weighted by cell area and overlap
+  weight); conservation of fluxes through regridding; CF compliance
+  (`cfchecks`); and CanPROC/`ncconv` end-to-end runs on the lat-lon output.
+- Unit tests for the standalone pieces (weight application with and without
+  missing values, wind rotation, time-operation engine, `canam_yy2ll` on
+  synthetic files) runnable without the full GEM stack.
 
 ## 6. Risks
 
@@ -887,6 +1012,16 @@ must keep ESMF as the default:
   the physics bus and plane distribution early (Phase 3).
 - **Environment**: GEM needs ECCC's librmn / rpncomm / vgrid stack;
   integration testing happens on ECCC HPC, not in CI.
+- **Native-grid users**: global means and other integrals on native files
+  must use the overlap weights, or they double-count the overlap. Mitigated
+  by writing the weights into every file with an explanatory attribute
+  (D3).
+- **Missing-value regridding**: the coverage threshold and renormalisation
+  change values near coastlines for land-only fields compared with today.
+  Agree the threshold with CLASSIC users before Phase 6.
+- **Storage**: archiving both native and lat-lon files roughly doubles the
+  archived atmospheric output (a 1° native plane is about 0.75 of a 1°
+  lat-lon plane).
 
 ## 7. Decisions and open questions
 
@@ -894,11 +1029,22 @@ Decided (2026-12-03):
 
 - Files are monthly (D2).
 - File naming follows NEMO (D6).
-- Native Yin-Yang output is available behind `Out3_native_yy_L`, default
-  off (D3).
 - The Phase 1 baseline is done after the Phase 2 proof of concept.
+
+Revised (2026-12-03), superseding "native Yin-Yang output behind a switch,
+default off":
+
+- The model writes **native Yin-Yang netCDF only**; it does no horizontal
+  regridding (D3).
+- Lat-lon files are made in **post-processing by a Fortran program**
+  (`canam_yy2ll`) built on `canam_ncout`, with the Phase 2 weights (Phase 5).
+- **Both** native and lat-lon files are archived (Phase 6).
 
 Open:
 
 1. Agreement with CanPROC / `ncconv` maintainers on reading the new file
    names (Phase 6).
+2. Minimum valid-coverage threshold for regridding fields with missing
+   values (D3, Phase 5).
+3. How weight files for new grids are made once FST output is off
+   (Phase 6).
