@@ -727,12 +727,21 @@ with the same compiler and flags, and linked statically into
    `.compile-canam_<pid>.log`, check for the `canam_ncout: netCDF-Fortran
    from ...` line and for compiler errors in `canam_ncout` or the
    converter. Both runs should then have `bin/canam_fst2nc`.
-3. In the feature run, run `imsi save-restarts` and `imsi submit`. The
-   baseline run does not need to be submitted. The feature run's
+3. In the feature run, first stop the post-processing from deleting the
+   files step 4 needs. The AMIP post-processing profile sets
+   `with_delhistFE: 1`, and its `clean_run_files` job then deletes each
+   chunk's `gem` (rebuilt model output) and `canamg_outcfg` (output
+   settings) after the diagnostics. In a one-chunk run they would be gone
+   by the time the run finishes. Set `with_delhistFE: 0` in
+   `imsi_configuration_<runid>.yaml`, then run `imsi config`.
+
+   Then run `imsi save-restarts` and `imsi submit`. The baseline run does
+   not need to be submitted. The feature run's
    `regrid_fst2nc` job already uses the modified converter in ESMF mode
    (the default), so a successful job is the first check of the default
    path.
-4. After the first chunk's `regrid_fst2nc` job, run the comparison. Use an
+4. Once the first chunk's `regrid_fst2nc` job has succeeded, run the
+   comparison. The rest of the run need not have finished. Use an
    interactive or batch job on a PPP node, not a login node: the
    `regrid_fst2nc` job's resources (12 cores, 120 GB) are ample. In the
    feature run directory, load the run's environment:
@@ -748,8 +757,8 @@ with the same compiler and flags, and linked statically into
    Then fetch the chunk's rebuilt output and the output settings, as
    `regrid_fst2nc.sh` does. The exact names are in that job's listing:
    `access gem_output ${model}gem` and
-   `access output_settings ${model_rs_atm}canamg_outcfg`. Do this before
-   the run's clean-up jobs remove them.
+   `access output_settings ${model_rs_atm}canamg_outcfg`. With
+   `with_delhistFE: 0` (step 3) they stay in the run's database.
 
    Finally run the driver. Set `PYTHON` to a Python with numpy and netCDF4
    if `python3` lacks them.
