@@ -824,8 +824,11 @@ needs the netCDF libraries at run time (step 3e).
    `imsi_configuration_<runid>.yaml` so that the run is January 1979 in one
    chunk:
    - `end_time`: `'1979-01-31'` (the experiment starts in 1979);
-   - `model_chunk_size` and `postproc_chunk_size`: `P1MS` (the defaults are
-     `P12MS`).
+   - `model_chunk_size`, `model_internal_chunk_size` and
+     `postproc_chunk_size`: `P1MS` (the defaults are `P12MS`). IMSI requires
+     the internal chunk to divide the model chunk; leaving
+     `model_internal_chunk_size` at `P12MS` stops `imsi config` with
+     `Misaligned start dates in model_submission_job and model_inner_loop`.
 
    After `imsi config`, check that
    `config/postproc_submission_job_start-stop_dates` lists a single chunk
@@ -1488,8 +1491,9 @@ bit-identical to the FST-only baseline (`fst_bitcmp`).
    ```
 
    Before `imsi config`, edit `imsi_configuration_<runid>.yaml`:
-   - `end_time`: `'1979-01-31'`; `model_chunk_size` and
-     `postproc_chunk_size`: `P1MS`;
+   - `end_time`: `'1979-01-31'`; `model_chunk_size`,
+     `model_internal_chunk_size` and `postproc_chunk_size`: `P1MS` (all
+     three: see Phase 2);
    - in the CanAM component's `namelists:`, under `canam_settings:` (next to
      `tracer_config`, `phys_parm`, `adjustable_parm`), add
 
