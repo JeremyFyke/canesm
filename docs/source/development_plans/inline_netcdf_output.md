@@ -90,7 +90,8 @@ All references are relative to the CanESM super-repo.
 - A small hook in `out_fstecr.F90` (plus `out_open_file.F90`,
   `out_cfile.F90`, `out_href.F90`, `out_vref_mod.F90`) routes planes to the
   new backend as well as, or instead of, FST (Phase 3 design).
-- Switch in a CanAM namelist group, `&canam_ncout` in `canam_settings`:
+- Switch in a CanAM namelist group, `&canam_ncout`, written in the
+  `canam_settings` template like CanAM's other groups:
   `ncout_format = 'FST' | 'NC' | 'BOTH'` (`BOTH` for validation; default
   `FST` until the switch-over phase). GEM's `&out` namelist is unchanged.
 - Changes to vendored ECCC/RPN code under `CanAM/gem/RPN_GEM` are kept to
@@ -1017,8 +1018,13 @@ stated otherwise.
 9. **End of run.** `stop_world_view` calls CanAM's `phy_terminate`
    (`CanAM/gem/interface/api/`), so files can be closed without a change to
    GEM code.
-10. **CanAM namelists.** CanAM reads its own groups from `canam_settings`
-    (`CanAM/glue/comopen10.F90`).
+10. **CanAM namelists.** In the stand-alone CanAM, `comopen10.F90` reads
+    the groups from the file `canam_settings`. Under GEM, the run scripts
+    append the `canam_settings` template to GEM's namelist file
+    (`gem_prep_agcm_settings.sh`), and CanAM reads its groups from that
+    file (`model_settings.nml`, GEM's `Path_nml_S`) through `phy_nml`.
+    Note: each GEM rank runs in its own tile directory (`YIN/000-000`, ...),
+    so a file in the working directory is not found by a relative name.
 11. **Physics output window.** `itf_phy_output` passes
     `[1 + Grd_bsc_ext1, G_ni - Grd_bsc_ext1]` (and the same in y) to
     `out_href`. The converter regrids dynamics and physics fields with one
@@ -1041,9 +1047,11 @@ stated otherwise.
 - **Activation.** The regular-output callers (`out_dyn`'s regular block and
   `itf_phy_output`) set a flag, `ncout_capture_L`, on entry and clear it on
   exit. Restarts and cascade output never set it, so they always write FST.
-- **Switch and options**, read by CanAM from a new group `&canam_ncout` in
-  `canam_settings`, not from GEM's `&out`, so GEM's namelist is unchanged
-  (D1):
+- **Switch and options**, read from a new CanAM group `&canam_ncout`, not
+  from GEM's `&out`, so GEM's namelists are unchanged (D1). It is written in
+  the `canam_settings` template, which the run scripts append to GEM's
+  namelist file, and is read from that file (`Path_nml_S`, finding 10), as
+  CanAM's other groups are:
   - `ncout_format` = `'FST'` (default), `'NC'` or `'BOTH'`;
   - `ncout_expname` (the run identifier for file names; default: the
     output label `Out3_etik_S`);
@@ -1079,11 +1087,21 @@ stated otherwise.
 - **Static grid fields.** At the first netCDF output, the ranks gather the
   following, and every Yin I/O rank receives the complete set. The fields
   are written into every file:
-  - `lon` and `lat` (from `geomh_lonrx`, `geomh_latrx`);
-  - `lon_vertices` and `lat_vertices` (4 corners, from a grid of cell-face
-    coordinates and `gdll`);
-  - `cell_area` (`DXDY`, as FST `DX`);
-  - `yy_weight` (`GRDMASK`, as FST `GMSK`).
+  - `lon` and `lat`, and `lon_vertices` and `lat_vertices` (4 corners at
+    the midpoints of neighbouring rotated coordinates, as GEM's u and v
+    points are). All are computed in double precision from GEM's own
+    definition of the panel grid: the global rotated coordinates `G_xg_8`
+    and `G_yg_8`, and the rotation `Grd_rot_8`. They therefore depend only
+    on the global index, not on the MPI layout. (A first version used
+    `geomh_latrx`/`geomh_lonrx` and `gdllfxy`, which are single precision:
+    up to 2.7e-4 degrees off near the poles, and different in the last bit
+    between MPI layouts.)
+  - `cell_area`, with the formula the physics uses for `DXDY` (FST `DX`);
+  - `yy_weight` (`geomh_mask_8`, the physics' `GRDMASK`, FST `GMSK`).
+
+  Each quantity travels through the real32 collection as two planes, `hi`
+  and `lo = x - hi`, which the writers add back up, so the files carry
+  double precision values.
 - **Vertical axes.**
   - Model levels: `alevel` (thermodynamic) or `alevhalf` (momentum), with
     `ap` and `b` from the vertical-grid descriptor, as the converter does.
@@ -1119,27 +1137,67 @@ stated otherwise.
 - **Output only in netCDF (`'NC'`).** The regular-output FST writes are
   skipped:
   - `out_fstecr` returns after the netCDF branch;
-  - `out_open_file`, `out_cfile`, `out_href` and `out_vref_itf` return early
-    while `ncout_capture_L` is set.
+  - `out_open_file`, `out_href` and `out_vref_itf` skip their FST work
+    while `out_ncout_skip_fst()` is true (regular output being captured in
+    `'NC'` mode); `out_cfile` then has no file to close.
 
   Restarts are unaffected. Phase 3 is validated in `'BOTH'` mode.
 
-**Code changes.** Hooks in vendored GEM code, each marked `!CanAM-ncout`:
+**Requirement: GEM stays usable without CanAM.** GEM must build and run
+unchanged outside CanAM, as standalone GEM with `rpnphy` or with no physics,
+with no dependency on CanAM or netCDF. The design meets it this way:
 
-- `out_fstecr` (the branch);
-- `out_dyn` and `itf_phy_output` (set and clear the flag, and pass the
-  interval and operation of each output set);
-- `out_open_file`, `out_cfile`, `out_href`, `out_vref_mod` (early return in
-  `'NC'` mode);
-- the GEM CMake files (link `canam_ncout` and netCDF into `maingemdm`).
+- **Hooks call one gemdyn module only.** The hooks in vendored GEM files
+  (`out_fstecr`, `out_dyn`, `itf_phy_output`, `out_open_file`, `out_href`,
+  `out_vref_mod`, `stop_world_view`) call only the gemdyn module
+  `out_ncout` (`gemdyn/src/base/out_ncout.F90`). They contain no `#ifdef`.
+- **The guard is in `out_ncout.F90` only.** Its CanAM-dependent code is
+  compiled only when the preprocessor flag `HAVE_CANAM_NCOUT` is defined.
+  - With the flag, it is the real adapter: it uses `canam_ncout_model_mod`,
+    and through it netCDF.
+  - Without the flag, it is a stub with no `use` of any module and no
+    reference to CanAM or netCDF. `out_ncout_active()` and
+    `out_ncout_skip_fst()` return `.false.`, and every other entry point
+    does nothing. Every hook is then inert: the `out_fstecr` branch is not
+    taken, and the early returns in `'NC'` mode never fire.
+- **The flag is set only in the CanAM case.** GEM's `src/CMakeLists.txt`
+  defines `HAVE_CANAM_NCOUT` for `gemdyn` (PRIVATE) only in the branch that
+  detects the CanAM build, where it sets `phy_LIBRARIES` to `cccmaphy`, and
+  only if the `canam_ncout` target exists. A cache option `GEM_CANAM_NCOUT`
+  (default `ON`) turns it off there too, which gives the stub build for
+  testing. The flag is set on no other target.
+- **Linking goes through `cccmaphy`.** `canam_ncout` and netCDF-Fortran
+  reach gemdyn only through `cccmaphy`'s link line
+  (`target_link_libraries(cccmaphy PUBLIC canam_ncout)` in
+  `CanAM/CMakeLists.txt`). GEM's own targets name neither.
 
-New CanAM code:
+Verification (step 3d): see "Model hooks and adapter (step 3d)" below.
 
-- `CanAM/gem/interface/io/canam_ncout_model_mod.F90`: options, plane
-  stack, collection, owners, wind pairs, static grid fields and the file
-  table;
-- the call from `phy_terminate`;
-- reading `&canam_ncout`.
+**Code changes.** Hooks in vendored GEM code, each marked `!CanAM-ncout`,
+with no `#ifdef`:
+
+- `out_fstecr`: the branch (`out_ncout_fstecr`, then return in `'NC'` mode);
+- `out_dyn` (regular output only) and `itf_phy_output`:
+  `out_ncout_begin`, `out_ncout_set` for each output set (interval and
+  operation) and `out_ncout_end`;
+- `out_open_file`, `out_href` and `out_vref_mod`: no FST file and no
+  descriptors in `'NC'` mode. `out_cfile` needs no change: it does nothing
+  when no file was opened;
+- `stop_world_view`: `out_ncout_terminate` closes the files. It is called
+  there rather than from `phy_terminate`, which runs only when there is
+  physics;
+- the CMake files, as described above.
+
+New code:
+
+- `gemdyn/src/base/out_ncout.F90` (module `out_ncout`): the GEM-side
+  adapter. It is CanAM code placed in gemdyn because it needs gemdyn's
+  modules: level classes, units, wind pairs and rotation, the plane stack,
+  and collection on the output ranks;
+- `CanAM/gem/interface/io/canam_ncout_model_mod.F90`: options
+  (`&canam_ncout`), the field registry, owners, forwarding of planes to
+  owners, static grid fields and the file table. It has no gemdyn
+  dependency.
 
 Library additions (`canam_ncout`, step 3b), **done 2026-12-03**:
 
@@ -1219,6 +1277,155 @@ Local build and test run (step 3c), **done 2026-12-03**:
   Physics output still needs the HPC run (CanAM physics needs its input
   files); here its code is compile-checked only.
 
+#### Model hooks and adapter (step 3d)
+
+**Status: done 2026-12-03 for dynamics output, checked locally with GEM's
+DCMIP-2016 case 163.** Physics output and a production run are still to be
+checked at ECCC (see "Still to check" below).
+
+What was built: the hooks and the CMake guard described under "Code changes"
+and "Requirement: GEM stays usable without CanAM"; the adapter `out_ncout`;
+and `canam_ncout_model_mod`. Points found while building it:
+
+- **Flush calls.** GEM's `out_cfile` and `out_href` call `out_fstecr` with
+  `F_empty_stk_L = .true.` to flush the stack, passing placeholders for the
+  other arguments. So `out_ncout_fstecr` is a thin entry with assumed-size
+  arguments: it flushes, or hands over to `capture_planes`, which sizes its
+  arrays. An earlier version sized automatic arrays from the placeholder
+  level count and crashed at random on some ranks.
+- **Time step.** The time axis uses GEM's output time step `Out_deet` (the
+  FST `deet`), not `Step_dt`. They differ in the DCMIP small-planet cases,
+  where `Step_dt` is scaled down.
+- **Options file.** `&canam_ncout` is read from GEM's namelist file
+  (`Path_nml_S`), because each rank runs in its own tile directory
+  (finding 10). All ranks must agree on `ncout_format`; this is checked
+  across all ranks at start-up.
+- **2-D fields in model-level output.** `out_gmm` writes 2-D fields
+  (`IRT`, `ART`, ...) with one level of value 0 and kind `Level_kind_ip1`.
+  A single plane at level 0 is therefore classed as 2-D.
+- **Grid in double precision**, layout-independent (see "Static grid fields"
+  above).
+
+Differences from the design text above, all deliberate:
+
+- File names get a level token where one variable exists on two kinds of
+  level: `_mom` for `GZ` and `PX` on momentum levels (they also exist on
+  thermodynamic levels), `_sfc` for surface fields.
+- Output intervals that are not whole hours, days, months or years get a
+  step token, e.g. `4ts` (XIOS style). Monthly sets are recognised from
+  their list of steps.
+- Values are in SI units where GEM's FST output is not: m s-1 (FST knots),
+  Pa (FST hPa), K (FST °C), m (`ME`). The adapter inverts GEM's own FST
+  conversion with GEM's constants (`knams_8` = 0.514791, `tcdk_8` = 273.15,
+  `grav_8`), so the netCDF holds the model's values. The FST-to-netCDF
+  converter (`regrid_canamg_mod.F90`) uses 0.514444, 273.16 and 9.8, so its
+  files differ from the model's values by 0.067 % (winds), 0.01 K and
+  0.06 % (geopotential). See open point 5.
+- `plev` keeps GEM's exact pressure levels (e.g. 10851.1 Pa). FST labels
+  them in whole hPa through `ip1` (109 hPa).
+- `alevel` has no `standard_name`: GEM's hybrid log-pressure coordinate has
+  none in CF. Its formula is in the `formula` attribute, with `ap` and `b`.
+- The files are closed from `stop_world_view` (`out_ncout_terminate`), not
+  from `phy_terminate`, which runs only with physics.
+
+**netCDF output against FST (`BOTH` mode).** DCMIP 163, 6 hours, output
+every 2 hours: 16 files (12 on model or pressure levels, 4 two-dimensional),
+4 output times, 1933 records. Run in two MPI layouts: 1 x 2 tiles per panel
+(one writer) and 2 x 2 tiles per panel (two writers, so planes are forwarded
+to the owners of their files). The FST files were read with `fst_dump`
+(`devtools/gfortran_dcmip`), and the comparison was done by script.
+
+- Every netCDF record has exactly one matching FST record (name, time step,
+  level).
+- Fields other than winds and `P0`: bit-identical to FST, in both layouts.
+  `P0`: equal to FST × 100 within 5e-8 relative (float rounding of the unit
+  conversion).
+- Winds: `UU` and `VV` (east, north) agree with librmn's rotation of the FST
+  pair (`gdlluvfuv`) within 9e-7 of the largest wind speed, and with an exact
+  double-precision rotation from the grid geometry within 8e-7, also near
+  the poles. `UV` agrees within 7e-8.
+- Grid:
+  - the sum of `cell_area × yy_weight` is 4πR² for R = 53093.49 m, the DCMIP
+    small planet (Earth / 120), so the overlap weights cover the sphere once;
+  - every cell centre is inside its four vertices, and every cell is
+    counter-clockwise;
+  - the Yin panel is exactly regular;
+  - Yang equals the Yin-Yang transform of Yin within 1.5e-6 degrees. That
+    residual is GEM's own: its Yang rotation is built from single-precision
+    angles, and the dynamics uses the same rotation.
+  - The grid is identical in the two layouts. The model fields are not,
+    because GEM's results depend on the layout (e.g. `P0` by 0.016 Pa).
+- Time axis 0, 1/12, 1/6 and 1/4 days, `noleap`; `fx` file for `ME`.
+- `cfchecks` (CF 1.8): no errors in any file, and one warning per file
+  (the `panel` flag variable has no units, as in step 3b).
+- `NC` mode, both layouts: the netCDF files are identical to those of the
+  `BOTH` run, the regular `dm`/`dp` FST files are not written, and every
+  other file is still written.
+
+**Standalone-GEM compatibility (requirement above).**
+
+1. *The stub builds and links.* With the flag undefined (`-DGEM_CANAM_NCOUT=OFF`
+   in the CanAM build), GEM builds and links `maingemdm`.
+   - `HAVE_CANAM_NCOUT` appears in no `flags.make`; in the normal CanAM build,
+     only in gemdyn's.
+   - The stub `out_ncout.o` has 7 symbols and no undefined ones.
+   - No gemdyn object of the stub build references `canam_ncout` or `nf90_`.
+   - The stub part of `out_ncout.F90` also compiles alone with plain
+     gfortran (`-std=f2018`), with no include paths.
+2. *FST output is unchanged by the hooks.* DCMIP 163 FST output of a binary
+   built without the hooks, compared with:
+   - the hooked binary with no `&canam_ncout`;
+   - the hooked binary with `ncout_format = 'FST'`;
+   - the stub binary with `ncout_format = 'BOTH'` (it writes no netCDF).
+
+   Each was run in both layouts (4 files and 1941 records; 8 files and 1949
+   records). With `fst_bitcmp`, every record's metadata and decoded values
+   are identical in all six comparisons. `fstcomp` also reports no
+   differences.
+
+   A few files differ in some bytes outside the records. A second run of the
+   unmodified binary differs from the first in the same way. The cause is
+   librmn: `add_dir_page` (`xdf98.c`) zeroes only half of each new directory
+   page, because it counts the page length in 32-bit words where the page is
+   in 64-bit units. The other half keeps whatever was on the heap, which shows
+   up in the unused directory slots and in the header checksum. So FST output
+   has to be compared record by record, not with `cmp`. The bug could be
+   reported to ECCC (RPN-SI).
+3. *Upstream GEM with rpnphy.* GEM 5.2.9-u3 from github.com/ECCC-ASTD-MRD/gem
+   (the version CanAM vendors, with rpnphy 6.2.5-u3) was built twice with
+   gfortran: unchanged, and with the seven hooks and `out_ncout.F90` added.
+   The upstream `src/CMakeLists.txt` has no CanAM branch, so the flag is not
+   defined, and no `flags.make` of either build contains it.
+   - Both build and link `maingemdm` with rpnphy. In the hooked build,
+     `out_ncout.o` is the stub (7 symbols, none undefined), and no gemdyn
+     object references `canam_ncout` or `nf90_`.
+   - DCMIP 163 with both binaries (rpnphy linked, run without physics as
+     the case is set up). The hooked binary was run with no `&canam_ncout`
+     and with `ncout_format = 'BOTH'`, in the 1 x 2 layout, and with no
+     `&canam_ncout` in the 2 x 2 layout. All three are identical to the
+     unchanged binary with `fst_bitcmp` (1941 and 1949 records) and
+     `fstcomp`, and write no netCDF. In 1 x 2 the files are byte-identical.
+     In 2 x 2, two files differ in bytes outside the records only (the
+     librmn directory page above).
+   - A run with rpnphy physics cannot be done here: every upstream physics
+     configuration needs GEM's input database (`gem_dbase`, from
+     `collaboration.cmc.ec.gc.ca`), and this container's network does not
+     reach that host. **ECCC check:** run a standard physics configuration
+     (e.g. `GEM_cfgs_GY_FISL_H`) with and without the hooks and compare with
+     `fstcomp` or `fst_bitcmp`. That run exercises the physics-output hooks
+     (`itf_phy_output`), which the DCMIP case does not.
+
+**Still to check at ECCC.**
+
+- Physics output (`itf_phy_output`): multi-plane fields, `accum` and
+  `average` sets (bounds and `cell_methods`), monthly files across a month
+  boundary, and the physics output window (open point 1). Here these parts
+  are compiled only.
+- The rpnphy physics run above.
+- The one-month AMIP validation (next section), with the Intel build.
+
+#### Validation on HPC and open points
+
 **Validation (`BOTH` mode, one month of AMIP).**
 
 - Non-wind fields, and the static fields against FST `LA`, `LO`, `DX` and
@@ -1238,6 +1445,12 @@ Local build and test run (step 3c), **done 2026-12-03**:
 3. Whether owners should call `nf90_sync` after each output step (safer if
    the model crashes, slower).
 4. The cost of forwarding planes to owners at HR025 (Phase 7 check).
+5. The FST-to-netCDF converter's unit constants (`regrid_canamg_mod.F90`:
+   273.16 K, 0.514444 m s-1 per knot, g = 9.8) differ from GEM's (273.15,
+   0.514791, 9.80616), which the inline output uses (step 3d). Its files are
+   therefore off by 0.01 K, 0.067 % and 0.06 % from the model's values.
+   Decide whether to switch the converter to GEM's constants; until then,
+   comparisons between converter and inline files must allow for it.
 
 ### Phase 4 — Generic time operations (`outcfg.out` extension)
 
