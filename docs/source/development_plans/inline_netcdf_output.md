@@ -1035,7 +1035,13 @@ stated otherwise.
     `out_href`. The converter regrids dynamics and physics fields with one
     grid, so the two must have the same size on Yin-Yang grids
     (`Grd_bsc_ext1 = 0`). To be confirmed in the first run (open point 1
-    below).
+    below). **Result (step 3e): they differ.** `gem_grid_param` always sets
+    `Grd_bsc_ext1 = 2` (points added to de-stagger u and v for the
+    physics). With the production output grid (`grid=1,model`, the whole
+    panel), dynamics output covers `1..G_ni` x `1..G_nj` (307 x 119 for
+    CanAM6-0-MR) and physics output `3..G_ni-2` x `3..G_nj-2` (303 x 115).
+    The inline output therefore uses the physics window for every file
+    (step 3e).
 
 #### Design
 
@@ -1481,6 +1487,33 @@ difference. The netCDF files are identical to the `BOTH` run's, and
 `check_ncout_files.py` passes. `BOTH` output is unchanged: its FST is
 bit-identical to the FST-only baseline (`fst_bitcmp`).
 
+**First attempt: one netCDF grid for dynamics and physics.** The first
+`NC` run stopped at its first dynamics output with `canam_ncout FATAL:
+out_ncout: output window 1 307 1 119 differs from the netCDF grid 3 305 3
+117`. The physics output (`itf_phy_output`) leaves out `Grd_bsc_ext1` = 2
+points on each side of the panel; the dynamics output, on the production
+`grid=1,model`, does not (finding 11, open point 1). The DCMIP case did not
+show it: it has no physics and writes the `core` grid, which lies inside
+the physics domain.
+
+The adapter now takes, for every output, the part of its output grid inside
+the physics domain, `[1 + Grd_bsc_ext1, G_ni - Grd_bsc_ext1]` x
+`[1 + Grd_bsc_ext1, G_nj - Grd_bsc_ext1]` (`flush_stack`). Dynamics and
+physics then give the same window (303 x 115 per panel for CanAM6-0-MR),
+whichever comes first; output grids that really differ (e.g. a `core` grid
+next to a `model` grid) still stop the run with a clear message. The points
+left out are outside the panel's own part of the sphere (`yy_weight` 0; the
+other panel covers them), so nothing is lost. FST output is unchanged.
+
+Tested here (DCMIP with `grid=1,model`, `BOTH`, 1 x 2 and 2 x 2): the netCDF
+grid is 305 x 117 per panel (`G_ni` x `G_nj` = 309 x 121); every record
+equals the FST record without its 2 outer rows and columns (scalars
+bit-identical, `P0` within 5e-8, winds within 9e-7); `NC` files are
+identical to `BOTH`; `check_ncout_files.py` passes, with the same total
+area as on the `core` grid. On the `core` grid the files are unchanged. A
+`model` and a `core` grid in one run stop with `output window 14 296 14 108
+gives a netCDF grid other than 3 307 3 119`.
+
 **Steps.**
 
 1. Set up a run of the feature branch, as in Phase 2 (one calendar month,
@@ -1653,6 +1686,8 @@ Tested here (gfortran, DCMIP):
 
 1. Confirm that dynamics and physics planes have the same size on
    Yin-Yang grids (finding 11), e.g. with `r.fstinfo` on existing output.
+   **Settled by the first `NC` run: they differ by `Grd_bsc_ext1` = 2
+   points on each side; the netCDF grid is the physics window (step 3e).**
 2. The meaning of each `accum` field (sum or running total) for
    `cell_methods`.
 3. Whether owners should call `nf90_sync` after each output step (safer if
