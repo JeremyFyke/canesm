@@ -1444,19 +1444,39 @@ not:
 
 It does not compare with FST; that is the `BOTH`-mode validation below.
 
-**Known limitation: the model job fails after GEM ends.** In CanAM the
-dynamics restart is not a GEM restart file: `post_canam_imsi.sh` calls
-`gem_bundle_restart.sh`, which builds `GEMDYN_RESTART.fst` from the
-regular-output `dm` files of the final step (`laststep_<nsteps>`,
-`gemdyn_rstrt_inp_prefix_list=dm`). In `NC` mode the model writes no `dm`
-files. The script prints `Retiling 0 dm files` and stops with an `editfst`
-or `chmod` error (it runs under `set -e`). The physics restart (`rs`
-files, written by `itf_phy_outrst` outside the capture) is not affected,
-and the netCDF files are complete by then: they are closed in
-`stop_world_view`, before the executable exits. maestro then stops the
-flow, so no post-processing runs; it could not work anyway, since
-`rebuild_agcm_tiles` needs the FST output. For a one-chunk test this is
-acceptable. Multi-chunk runs need a fix (open point 6).
+**Restarts in `NC` mode.** In CanAM the dynamics restart is not a GEM
+restart file: `post_canam_imsi.sh` calls `gem_bundle_restart.sh`, which
+builds `GEMDYN_RESTART.fst` from the regular-output `dm` files of the final
+step (`laststep_<nsteps>`, `gemdyn_rstrt_inp_prefix_list=dm`). Without
+them the script prints `Retiling 0 dm files` and stops (it runs under
+`set -e`). So in `NC` mode the adapter still writes the FST files of the
+dynamics output (`dm`, `dp`) of the run's last step (open point 6, option
+(a)). The last step is the one at which `gem_muststop` ends the time loop
+and which can be known in advance:
+- `Step_total` (the end of the forecast);
+- a step of `Fcst_rstrt_S`, which is how CanAM ends each chunk
+  (`canesm6_run.sh` sets it to the chunk length and leaves `Fcst_end_S` at
+  365 days).
+A stop on wall-clock time cannot be foreseen; GEM then restarts from its
+own restart files. The physics restart (`rs` files, `itf_phy_outrst`) is
+written outside the capture and is not affected. Physics output stays
+netCDF only.
+
+The model job therefore ends normally. Post-processing still expects
+FST output for every step (`rebuild_agcm_tiles`, conversion), so in
+`NC` mode it fails or has nothing to do; it is switched over in Phase 6.
+The netCDF files are complete by the time the model job ends: they are
+closed in `stop_world_view`, before the executable exits.
+
+Tested here (DCMIP, gfortran), against `BOTH` runs of the same binary:
+- 12-step runs (1 x 2 and 2 x 2): the `NC` run writes FST only at step 12;
+- a run ended by `Fcst_rstrt_S = 8p` (`Fcst_end_S` = 24 steps), which
+  writes GEM's restart at step 8: FST only at step 8.
+In all three, each FST file holds exactly the `BOTH` file's records of
+that step plus its grid descriptor (`voir` keys), and `fstcomp` finds no
+difference. The netCDF files are identical to the `BOTH` run's, and
+`check_ncout_files.py` passes. `BOTH` output is unchanged: its FST is
+bit-identical to the FST-only baseline (`fst_bitcmp`).
 
 **Steps.**
 
@@ -1483,8 +1503,10 @@ acceptable. Multi-chunk runs need a fix (open point 6).
      The group exists in the `CanAM6_YY100_AMIP` template with
      `ncout_format = 'FST'`, so IMSI only edits its values. `ncout_dir`
      must be absolute. Put it outside the run directory: nothing saves
-     `<output directory>/netcdf` (the default), and the job fails before
-     any saving step. The model creates the directory. Files are netCDF-4,
+     `<output directory>/netcdf` (the default) yet. The model creates the
+     directory and any missing parents; an existing directory is fine, but
+     it should hold no `*_yy.nc` files of an earlier attempt, which
+     `check_ncout_files.py` would report as overlaps. Files are netCDF-4,
      deflate level 1; allow at least the size of a month of the run's FST
      output.
 
@@ -1515,6 +1537,8 @@ acceptable. Multi-chunk runs need a fix (open point 6).
    - `time axis in days since 1979-01-01 00:00:00, noleap calendar`;
    - `<n> writer(s) on the Yin panel`;
    - `regular FST output is off (restarts stay FST)`;
+   - once, at the last step: `last step of the run: its dynamics output is
+     also written to FST (CanAM dynamics restart)`;
    - `capturing REGDYN output of step ...` and `capturing REGPHY output of
      step ...` at the output steps;
    - at the end, `end of run, <n> netCDF output field(s) registered`.
@@ -1564,8 +1588,11 @@ acceptable. Multi-chunk runs need a fix (open point 6).
 
    Also look at `ncdump -h` of a few files (dynamics on model and pressure
    levels, a physics instantaneous field and a `_sum` field), and check that
-   `output/cfg_0000/laststep_*` has the `rs` files but no `dm`, `dp`,
-   `pm` or `pp` files.
+   `output/cfg_0000/laststep_*` has the `rs` files and the `dm` and `dp`
+   files of the last step only, and no `pm` or `pp` files. The model job
+   should then bundle the restart normally (`Retiling <n> dm files`) and
+   end without error; post-processing jobs that need FST output for every
+   step are expected to fail.
 6. Report back:
    - the `grep` of step 4;
    - the summary line of `check_ncout_files.py` and its `FAIL`/`WARN`
@@ -1623,11 +1650,13 @@ Tested here (gfortran, DCMIP):
    therefore off by 0.01 K, 0.067 % and 0.06 % from the model's values.
    Decide whether to switch the converter to GEM's constants; until then,
    comparisons between converter and inline files must allow for it.
-6. Restarts in `NC` mode (step 3e). CanAM's dynamics restart is built from
-   the regular-output `dm` files of the final step, which `NC` mode does
-   not write, so a multi-chunk `NC` run cannot continue. Options:
+6. Restarts in `NC` mode (step 3e). **Settled: option (a) is implemented**
+   (see step 3e). CanAM's dynamics restart is built from the
+   regular-output `dm` files of the final step, which `NC` mode would
+   otherwise not write, so a multi-chunk `NC` run could not continue.
+   Options:
    - (a) in `NC` mode, still write the FST files of the final step of the
-     run (`out_ncout_skip_fst` false at `Step_total`). Small, in the
+     run (`out_ncout_skip_fst` false at the last step). Small, in the
      adapter, no script change; costs one output step of FST per chunk.
    - (b) write the dynamics restart separately: an output set or a
      restart write of only the fields the bundle needs. This needs a
