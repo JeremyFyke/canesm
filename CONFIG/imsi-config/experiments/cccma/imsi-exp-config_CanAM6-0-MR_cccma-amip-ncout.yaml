@@ -1,0 +1,23 @@
+experiments:
+  CanAM6-0-MR_cccma-amip-ncout:
+    description: 'One-month CMIP7 AMIP test of inline netCDF output (canam_ncout, NC-only mode) on the native Yin-Yang grid'
+    inherits_from: CanAM6-0-MR_cmip7-amip
+    start_time: '1979-01-01'
+    end_time: '1979-01-31'
+    # Use one-month chunks; after `imsi setup`, run:
+    #   imsi -f override -o sequencing_config/CanAM6-1month
+    #   imsi -f config
+    components:
+      CanAM:
+        namelists:
+          canam_settings:
+            canam_ncout:
+              # 'NC': netCDF only. The last step's dynamics output is still written to FST
+              # for the CanAM restart. 'BOTH' writes FST and netCDF, 'FST' is the default.
+              ncout_format: "'NC'"
+              ncout_expname: "'{{runid}}'"
+              # The model expands $VAR and ${VAR} from its environment (a backslash before
+              # the $ is dropped). RUNID_ROOT is exported by config/shell_parameters
+              # ({{storage_dir}}/canesm_runs/<runid>), so the files go to
+              # <storage_dir>/canesm_runs/<runid>/ncout. YAML single quotes: '' is one quote.
+              ncout_dir: '''\${RUNID_ROOT}/ncout'''

@@ -1,0 +1,10 @@
+# One-month model and post-processing chunks, for short CanAM test runs
+# (e.g. the CanAM6-0-MR_cccma-amip-ncout experiment). Apply after `imsi setup` with
+#   imsi -f override -o sequencing_config/CanAM6-1month
+#   imsi -f config
+# model_internal_chunk_size must divide model_chunk_size, so all three are set.
+sequencing:
+  run_dates:
+    model_chunk_size: P1MS
+    model_internal_chunk_size: P1MS
+    postproc_chunk_size: P1MS

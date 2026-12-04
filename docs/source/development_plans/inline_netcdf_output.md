@@ -1066,7 +1066,10 @@ stated otherwise.
   - `ncout_format` = `'FST'` (default), `'NC'` or `'BOTH'`;
   - `ncout_expname` (the run identifier for file names; default: the
     output label `Out3_etik_S`);
-  - `ncout_dir` (default `<output directory>/netcdf`);
+  - `ncout_dir` (default `<output directory>/netcdf`; an absolute path, in
+    which `$NAME` and `${NAME}` are replaced from the model's environment,
+    a backslash before the `$` being dropped, so the IMSI-style
+    `\${RUNID_ROOT}/ncout` works; an unset variable stops the run);
   - `ncout_deflate_level` (default 1) and `ncout_quantize_nsd` (default 0,
     off).
 - **Collection and owners.** The netCDF stack is gathered with
@@ -1516,39 +1519,65 @@ gives a netCDF grid other than 3 307 3 119`.
 
 **Steps.**
 
-1. Set up a run of the feature branch, as in Phase 2 (one calendar month,
-   January 1979, one chunk):
+1. Set up the run from the experiment `CanAM6-0-MR_cccma-amip-ncout`
+   (`CONFIG/imsi-config/experiments/cccma/`). It inherits
+   `CanAM6-0-MR_cmip7-amip`, runs January 1979 and sets the `canam_ncout`
+   group:
 
-   ```bash
-   imsi setup --repo=https://github.com/JeremyFyke/canesm.git --ver=feature/inline-netcdf-output --exp=CanAM6-0-MR_cmip7-amip --model=CanAM6-0-MR_p1 --runid=<initials>-ncout-03
+   ```yaml
+   canam_ncout:
+     ncout_format: "'NC'"
+     ncout_expname: "'{{runid}}'"
+     ncout_dir: '''\${RUNID_ROOT}/ncout'''
    ```
 
-   Before `imsi config`, edit `imsi_configuration_<runid>.yaml`:
-   - `end_time`: `'1979-01-31'`; `model_chunk_size`,
-     `model_internal_chunk_size` and `postproc_chunk_size`: `P1MS` (all
-     three: see Phase 2);
-   - in the CanAM component's `namelists:`, under `canam_settings:` (next to
-     `tracer_config`, `phys_parm`, `adjustable_parm`), add
+   The model expands `${RUNID_ROOT}` from the environment that
+   `config/shell_parameters` exports (the backslash is IMSI's usual escape
+   and is dropped), so the files go to
+   `<storage_dir>/canesm_runs/<runid>/ncout`: on the large file system and
+   outside the run's work directory (nothing saves `<output
+   directory>/netcdf`, the default, yet). The model creates the directory;
+   an existing one should hold no `*_yy.nc` files of an earlier attempt,
+   which `check_ncout_files.py` would report as overlaps. Files are
+   netCDF-4, deflate level 1; allow at least the size of a month of the
+   run's FST output. One-month chunks come from the option
+   `sequencing_config/CanAM6-1month` (`model_chunk_size`,
+   `model_internal_chunk_size` and `postproc_chunk_size` all `P1MS`; see
+   Phase 2), applied after setup. Use a new runid for each attempt (the
+   first, `jf-ncout-03`, was set up by hand):
 
-     ```yaml
-     canam_ncout:
-       ncout_format: "'NC'"
-       ncout_expname: "'<runid>'"
-       ncout_dir: "'<large file system>/ncout_test/<runid>'"
-     ```
+   ```bash
+   imsi setup --repo=https://github.com/JeremyFyke/canesm.git --ver=feature/inline-netcdf-output --exp=CanAM6-0-MR_cccma-amip-ncout --model=CanAM6-0-MR_p1 --runid=jf-ncout-04
+   ```
 
-     The group exists in the `CanAM6_YY100_AMIP` template with
-     `ncout_format = 'FST'`, so IMSI only edits its values. `ncout_dir`
-     must be absolute. Put it outside the run directory: nothing saves
-     `<output directory>/netcdf` (the default) yet. The model creates the
-     directory and any missing parents; an existing directory is fine, but
-     it should hold no `*_yy.nc` files of an earlier attempt, which
-     `check_ncout_files.py` would report as overlaps. Files are netCDF-4,
-     deflate level 1; allow at least the size of a month of the run's FST
-     output.
+   ```bash
+   cd jf-ncout-04
+   ```
 
-   After `imsi config`, check the group:
-   `grep -rA4 '&canam_ncout' config/`.
+   ```bash
+   imsi -f override -o sequencing_config/CanAM6-1month
+   ```
+
+   ```bash
+   imsi -f config
+   ```
+
+   Then check the result:
+
+   ```bash
+   grep -rA4 '&canam_ncout' config/
+   ```
+
+   ```bash
+   grep -E '_chunk_size|end_time' imsi_configuration_jf-ncout-04.yaml
+   ```
+
+   The group should read `ncout_format = 'NC'`, `ncout_expname =
+   'jf-ncout-04'` and `ncout_dir = '\${RUNID_ROOT}/ncout'` (or the same
+   without the backslash); the three chunk sizes `P1MS`, `end_time`
+   1979-01-31. A `{{runid}}` left unrendered would only change the file
+   names; an unset variable stops the model with `environment variable
+   RUNID_ROOT ... is not set or empty`.
 2. `imsi build`. In `.compile-canam_<pid>.log`, check for compiler errors
    or warnings in `out_ncout.F90`, `canam_ncout_model_mod.F90` and the
    `canam_ncout` library (`canam_ncout: netCDF-Fortran from ...` should be
@@ -1580,7 +1609,8 @@ gives a netCDF grid other than 3 307 3 119`.
 
    Expected:
    - `canam_ncout: ncout_format = NC`;
-   - `netCDF output in <ncout_dir>, run identifier <runid>`;
+   - `netCDF output in <storage_dir>/canesm_runs/<runid>/ncout, run
+     identifier <runid>` (the expanded directory, `<ncout_dir>` below);
    - `time axis in days since 1979-01-01 00:00:00, noleap calendar`;
    - `<n> writer(s) on the Yin panel`;
    - `regular FST output is off (restarts stay FST)`;
@@ -1654,6 +1684,10 @@ Tested here (gfortran, DCMIP):
 - `'NC'` with a nested absolute `ncout_dir` that did not exist creates it
   and writes the same 16 files as the default directory, identical apart
   from `title` and `expname`;
+- `ncout_dir` values `${NCOUT_ROOT}/\$NCOUT_SUB/nc` and
+  `\${RUNID_ROOT}/ncout` write to the expanded directory; with the variable
+  unset the model stops with `environment variable NCOUT_ROOT (in ...) is
+  not set or empty`;
 - `check_ncout_files.py` passes on that output (`--radius 53093.5`, the
   DCMIP small planet). On synthetic files on the same grid it passes:
   - two-month `inst`, mean and running-sum series;
