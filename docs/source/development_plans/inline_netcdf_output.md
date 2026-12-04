@@ -1519,15 +1519,25 @@ bit-identical to the FST-only baseline (`fst_bitcmp`).
 2. `imsi build`. In `.compile-canam_<pid>.log`, check for compiler errors
    or warnings in `out_ncout.F90`, `canam_ncout_model_mod.F90` and the
    `canam_ncout` library (`canam_ncout: netCDF-Fortran from ...` should be
-   printed). Then check that the model finds its libraries:
+   printed). Then check that the model finds its libraries in the run's
+   environment. `maingemdm` links the shared netCDF-Fortran of the
+   `hdf5-netcdf4` package that `config/computational_environment` loads,
+   with no RPATH, so in a shell without it `ldd` reports
+   `libnetcdff.so.7 => not found`. In a fresh shell:
+
+   ```bash
+   source config/computational_environment
+   ```
 
    ```bash
    ldd bin/maingemdm | grep -iE 'netcdf|hdf5|not found'
    ```
 
-   A `not found` means the model job would stop at start-up. The netCDF
-   module loaded by the build (Phase 2) must then also be loaded in the
-   run's environment.
+   Every library should resolve to an `/fs/ssm/...` path. (Checked on U3:
+   it does.) If the model job still stops at start-up with `error while
+   loading shared libraries`, its environment lacks the package; the fix
+   would be to link netCDF-Fortran by full path, so that the binary carries
+   an RPATH.
 3. `imsi save-restarts` and `imsi submit`.
 4. In the model job's `rank.0.oe` (or its listing):
 
