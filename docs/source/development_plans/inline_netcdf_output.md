@@ -715,7 +715,9 @@ following:
 `CanAM/gem` is part of GEM's CMake tree: `RPN_GEM/src/CMakeLists.txt`
 adds `../../`. So `canam_ncout` is configured and built by the same `make`,
 with the same compiler and flags, and linked statically into
-`canam_fst2nc`. `maingemdm` does not link it.
+`canam_fst2nc`. `maingemdm` does not link it in Phase 2; from Phase 3
+(step 3d) it does, through the adapter `out_ncout`, so the model then
+needs the netCDF libraries at run time (step 3e).
 
 **Conclusion: the default setup and build flow needs no change.**
 
@@ -1424,6 +1426,176 @@ to the owners of their files). The FST files were read with `fst_dump`
 - The rpnphy physics run above.
 - The one-month AMIP validation (next section), with the Intel build.
 
+#### Step 3e: first `NC`-only run on HPC
+
+**Purpose.** A first run of the inline output as it will be used: the Intel
+build, CanAM6-0-MR at production resolution and layout, CanAM physics, and
+`ncout_format = 'NC'`, for one month. It checks what the container could
+not:
+- compiling the new code with ifx, and linking `maingemdm` with netCDF
+  (since step 3d it does, through the adapter);
+- the netCDF libraries at run time;
+- every output set of the production configuration
+  (`output_settings_level0`), including physics output (`itf_phy_output`),
+  the `accum` sets (written as `_sum` files with time bounds) and
+  multi-plane physics fields;
+- whole-month files, the step-0 record and the month boundary;
+- the cost, against the usual model time.
+
+It does not compare with FST; that is the `BOTH`-mode validation below.
+
+**Known limitation: the model job fails after GEM ends.** In CanAM the
+dynamics restart is not a GEM restart file: `post_canam_imsi.sh` calls
+`gem_bundle_restart.sh`, which builds `GEMDYN_RESTART.fst` from the
+regular-output `dm` files of the final step (`laststep_<nsteps>`,
+`gemdyn_rstrt_inp_prefix_list=dm`). In `NC` mode the model writes no `dm`
+files. The script prints `Retiling 0 dm files` and stops with an `editfst`
+or `chmod` error (it runs under `set -e`). The physics restart (`rs`
+files, written by `itf_phy_outrst` outside the capture) is not affected,
+and the netCDF files are complete by then: they are closed in
+`stop_world_view`, before the executable exits. maestro then stops the
+flow, so no post-processing runs; it could not work anyway, since
+`rebuild_agcm_tiles` needs the FST output. For a one-chunk test this is
+acceptable. Multi-chunk runs need a fix (open point 6).
+
+**Steps.**
+
+1. Set up a run of the feature branch, as in Phase 2 (one calendar month,
+   January 1979, one chunk):
+
+   ```bash
+   imsi setup --repo=https://github.com/JeremyFyke/canesm.git --ver=feature/inline-netcdf-output --exp=CanAM6-0-MR_cmip7-amip --model=CanAM6-0-MR_p1 --runid=<initials>-ncout-03
+   ```
+
+   Before `imsi config`, edit `imsi_configuration_<runid>.yaml`:
+   - `end_time`: `'1979-01-31'`; `model_chunk_size` and
+     `postproc_chunk_size`: `P1MS`;
+   - in the CanAM component's `namelists:`, under `canam_settings:` (next to
+     `tracer_config`, `phys_parm`, `adjustable_parm`), add
+
+     ```yaml
+     canam_ncout:
+       ncout_format: "'NC'"
+       ncout_expname: "'<runid>'"
+       ncout_dir: "'<large file system>/ncout_test/<runid>'"
+     ```
+
+     The group exists in the `CanAM6_YY100_AMIP` template with
+     `ncout_format = 'FST'`, so IMSI only edits its values. `ncout_dir`
+     must be absolute. Put it outside the run directory: nothing saves
+     `<output directory>/netcdf` (the default), and the job fails before
+     any saving step. The model creates the directory. Files are netCDF-4,
+     deflate level 1; allow at least the size of a month of the run's FST
+     output.
+
+   After `imsi config`, check the group:
+   `grep -rA4 '&canam_ncout' config/`.
+2. `imsi build`. In `.compile-canam_<pid>.log`, check for compiler errors
+   or warnings in `out_ncout.F90`, `canam_ncout_model_mod.F90` and the
+   `canam_ncout` library (`canam_ncout: netCDF-Fortran from ...` should be
+   printed). Then check that the model finds its libraries:
+
+   ```bash
+   ldd bin/maingemdm | grep -iE 'netcdf|hdf5|not found'
+   ```
+
+   A `not found` means the model job would stop at start-up. The netCDF
+   module loaded by the build (Phase 2) must then also be loaded in the
+   run's environment.
+3. `imsi save-restarts` and `imsi submit`.
+4. In the model job's `rank.0.oe` (or its listing):
+
+   ```bash
+   grep -a 'canam_ncout' rank.0.oe | sort | uniq -c
+   ```
+
+   Expected:
+   - `canam_ncout: ncout_format = NC`;
+   - `netCDF output in <ncout_dir>, run identifier <runid>`;
+   - `time axis in days since 1979-01-01 00:00:00, noleap calendar`;
+   - `<n> writer(s) on the Yin panel`;
+   - `regular FST output is off (restarts stay FST)`;
+   - `capturing REGDYN output of step ...` and `capturing REGPHY output of
+     step ...` at the output steps;
+   - at the end, `end of run, <n> netCDF output field(s) registered`.
+
+   Any `canam_ncout FATAL:` line stops the run; its message names the
+   cause. Also look for `canam_ncout: WARNING` (incomplete records) and
+   `is written twice at one time` (the same field in two output sets).
+   Compare the model's wall time with a recent FST run of the same
+   configuration.
+5. Check the files, on a PPP node, with a Python that has numpy and
+   netCDF4:
+
+   ```bash
+   python3 ${CANESM_SRC_ROOT}/CanAM/gem/utils/check_ncout_files.py <ncout_dir> > check_ncout.txt; echo $?
+   ```
+
+   The script (no FST, no `rpnpy`) checks every `*_yy.nc` file:
+   - names (D6) against the global attributes;
+   - one data variable with the expected dimensions and `cell_methods`;
+   - the noleap time axis: increasing, spaced at the frequency of the
+     name, `time_bnds` exactly for non-`inst` fields, not reversed or
+     overlapping;
+   - every record in the file's month (the model's rule), and the name's
+     dates equal to the first and last day of data;
+   - no NaN, infinity or fill value;
+   - consecutive files of a series continue without a gap;
+   - one grid in all files, and `sum(cell_area * yy_weight)` equal to
+     4 pi R^2 with R = 6371220 m.
+
+   It prints one line per file (records x levels, first and last time,
+   minimum, maximum, area-weighted mean, units) and exits with 1 if any
+   check fails. Expected for January 1979, from `output_settings_level0`:
+   - names `<runid>_<freq>_19790101_19790131_<VAR>[_plev]_<op>_yy.nc`;
+   - `fx` files, one record at 1 January 00:00, for the step-0 sets (`ME`,
+     `LA`, `LO`, `DX`, `GMSK`, ...);
+   - `6h` and `1d` instantaneous files (step sets 7 and 3) from 1 January
+     00:00 to 1 February 00:00 (125 and 32 records; the record at
+     1 February 00:00 belongs to January);
+   - `_sum` files for the `accum` sets, at the frequencies that
+     `israd_hr` and `isbeg_hr` take in the run, and `1m` for `PWM` and
+     `VMXX`; their bounds run from the previous output, the last one to
+     1 February 00:00. A step-0 record has zero-length bounds.
+   A warning `time bounds overlap` on a `_sum` file means a running total
+   rather than a sum since the last output (open point 2). Check that the
+   ranges are physical (e.g. `TT` in K, `P0` in Pa, `GZ` in m, physics
+   fields in their FST units).
+
+   Also look at `ncdump -h` of a few files (dynamics on model and pressure
+   levels, a physics instantaneous field and a `_sum` field), and check that
+   `output/cfg_0000/laststep_*` has the `rs` files but no `dm`, `dp`,
+   `pm` or `pp` files.
+6. Report back:
+   - the `grep` of step 4;
+   - the summary line of `check_ncout_files.py` and its `FAIL`/`WARN`
+     lines;
+   - the model's wall time;
+   - the number and total size of the netCDF files (`du -sh`, `ls | wc -l`);
+   - the end of the model job's listing.
+
+Tested here (gfortran, DCMIP):
+- the template group, unchanged (`'FST'`), gives FST files identical to a
+  run without it (`fst_bitcmp`) and no netCDF directory;
+- `'NC'` with a nested absolute `ncout_dir` that did not exist creates it
+  and writes the same 16 files as the default directory, identical apart
+  from `title` and `expname`;
+- `check_ncout_files.py` passes on that output (`--radius 53093.5`, the
+  DCMIP small planet). On synthetic files on the same grid it passes:
+  - two-month `inst`, mean and running-sum series;
+  - `6h` and `1m` sums with a zero-length step-0 record;
+  - a series continued by a second chunk with another time origin.
+  It fails each of these broken cases with a clear message:
+  - a missing record, or a gap between files;
+  - NaN and fill values;
+  - wrong end date, frequency or calendar;
+  - a record of the next month, or a `1m` record not at the start of a
+    month;
+  - missing or unexpected `time_bnds`;
+  - wrong `cell_methods`, or two data variables;
+  - a grid that differs;
+  - a truncated file, or a bad name.
+
 #### Validation on HPC and open points
 
 **Validation (`BOTH` mode, one month of AMIP).**
@@ -1451,6 +1623,16 @@ to the owners of their files). The FST files were read with `fst_dump`
    therefore off by 0.01 K, 0.067 % and 0.06 % from the model's values.
    Decide whether to switch the converter to GEM's constants; until then,
    comparisons between converter and inline files must allow for it.
+6. Restarts in `NC` mode (step 3e). CanAM's dynamics restart is built from
+   the regular-output `dm` files of the final step, which `NC` mode does
+   not write, so a multi-chunk `NC` run cannot continue. Options:
+   - (a) in `NC` mode, still write the FST files of the final step of the
+     run (`out_ncout_skip_fst` false at `Step_total`). Small, in the
+     adapter, no script change; costs one output step of FST per chunk.
+   - (b) write the dynamics restart separately: an output set or a
+     restart write of only the fields the bundle needs. This needs a
+     change to `gem_bundle_restart.sh` and agreement on the fields.
+   (a) is the simple fix for Phase 3; (b) belongs with Phase 6.
 
 ### Phase 4 — Generic time operations (`outcfg.out` extension)
 
